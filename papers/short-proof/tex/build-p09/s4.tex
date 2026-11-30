@@ -1,0 +1,356 @@
+\subsection{Kummer maps, triangles of primes, tied traces, Hecke strings}\label{ssec:p9-kummer}
+
+Files \leanfile{New/Congruences/FirstOrder/KummerMaps} (866 lines), \emph{Kummer maps};
+\leanfile{New/Congruences/FirstOrder/TateTwistCocycles} (299 lines), \emph{Cocycles of Tate twists:
+the even part and the triangle cost}; \leanfile{New/Congruences/FirstOrder/TiedTraces} (816 lines),
+\emph{Tied traces and the dictionary at one auxiliary place};
+\leanfile{New/Congruences/FirstOrder/TrianglePrimes} (706 lines), \emph{Taylor--Wiles places in a
+triangle for the even classes, with prescribed Frobenii};
+\leanfile{New/Congruences/FirstOrder/AuxiliaryPrimeTie} (714 lines), \emph{The family of operators
+at the auxiliary places}; \leanfile{New/Congruences/FirstOrder/HeckeStrings} (496 lines),
+\emph{Chains of roots for weak lifts, and Hecke-stable subspaces of forms}. The subsection supplies
+the inputs of Theorem~\ref{thm:p9-ribetlemma}: the auxiliary places and hypothesis (7) for the
+characters (Galois cohomology over $\fE$), and the trace relations (3) (operators on forms at the
+auxiliary places).
+
+\subsubsection*{Kummer maps} In this paragraph and the next, $\fE$ is a CM field with an embedding
+into $\OmAlg$ containing a primitive $5040$-th root of unity, $F$ its maximal real subfield,
+$G=\Gamma_\fE$, $\mathrm{cyc}_\nu$ the cyclotomic character modulo $\ell^{\nu}$ and
+$G_\nu=\ker\mathrm{cyc}_\nu$. A \emph{Frobenius datum} $x$ of\/ $\fE$
+\textup{(}\leanname{FrobeniusDatum}, \leanfile{Lib/GaloisRep/Main/Defs}\textup{)} is a finite place
+$w_x$ of prime norm, a place $A_x$ of\/ $\OmAlg$ over it and $\varphi_x\in G$ whose inverse is an
+arithmetic Frobenius element at $A_x$; $\gamma_x$ is the tame generator at $A_x$. The datum is
+\emph{$\nu$-split} if $\ell\notin w_x$ and $\mathrm{cyc}_\nu(\varphi_x)=1$
+\textup{(}\leanname{IsNuSplitPlace}\textup{)}; $w_x^{+}$ is the place of $F$ below $w_x$.
+
+\begin{definition}\lean{Selmer.IsKummerMap}{New/Congruences/FirstOrder/KummerMaps}\label{lean:IsKummerMap}\label{def:p9-kummer}
+Let $\nu,e$ be natural numbers and $x=(x_i)_{i\in I}$ a finite family of $\nu$-split Frobenius
+data. The \emph{Kummer setting} \leanname{kummerSetting} is the relation setting over $F$
+\textup{(}\leanname{RelationSetting}, \leanfile{Lib/ClassField/GreenbergWiles/Relations}\textup{)}
+for the module $\Z/\ell^{\nu}$ on which $\Gal(\OmAlg/F)$ acts through the inverse of the $e$-th
+power of a character $\mathrm{cyc}^{+}_\nu$ that restricts to $\mathrm{cyc}_\nu$ on $G$
+\textup{(}\leanname{tateTwistPlus}\textup{)}, with the open subgroup
+\leanname{cyclotomicKerPlus}, local primes the places below $\ell$ and below
+the $w_{x_i}$, and local conditions: at a place above $\ell$ the functions on the decomposition
+group that vanish on the elements with $\mathrm{cyc}^{+}=1$; at the other local primes the
+functions that vanish identically. For a finite set $T$ of finite places of $F$, a map
+$\psi:G\to\Z/\ell^{\nu}$ is a \emph{Kummer map of exponent $e$ for $x$ off\/ $T$} if there is a
+relation $y$ of the Kummer setting off\/ $T$ \textup{(}\leanname{IsRelation}\textup{)} with
+$y(g)(a)=a\psi(g)/\ell^{\nu}\in\Q/\Z$ for all $g\in G$, $a\in\Z/\ell^{\nu}$.
+\end{definition}
+
+A relation in the sense of \leanname{IsRelation} is a locally constant map $y$ from
+$\Gal(\OmAlg/F)$ to the character module that vanishes off the open subgroup, is additive on it,
+transforms under conjugation by the cyclotomic character times the dual action, is unramified off
+$T$, and satisfies the reciprocity law $\sum_jy(\mathrm{frob}_j)(z(\mathrm{tameGenerator}_j))=0$
+for every finite family of split primes outside $T$ and every cocycle $z$ of the setting that is
+allowed to ramify at these primes.
+
+\begin{theorem}\lean{Selmer.IsKummerMap.hasKummerType}{New/Congruences/FirstOrder/KummerMaps}\label{lean:IsKummerMap.hasKummerType}\label{lean:hasKummerType}
+\leanalso{Selmer.IsKummerMap.nsmul_apply_tameGenerator_eq_zero}{New/Congruences/FirstOrder/KummerMaps}\label{lean:IsKummerMap.nsmul_apply_tameGenerator_eq_zero}\label{lean:nsmul_apply_tameGenerator_eq_zero}
+\leanalso{Selmer.exists_card_lt_finrank_kummerReductions}{New/Congruences/FirstOrder/KummerMaps}\label{lean:exists_card_lt_finrank_kummerReductions}
+\label{thm:p9-kummer}
+Let $\nu,e,I,x,T$ be as in Definition~\ref{def:p9-kummer}.
+\begin{enumerate}
+\item If $\psi$ is a Kummer map of exponent $e$ for $x$ off\/ $T$, then $\psi$ has Kummer type
+\textup{(}\leanname{HasKummerType}$(\nu,e,\psi)$\textup{)}: $\psi$ is locally constant;
+$\psi(ab)=\psi(a)+\psi(b)$ for $a,b\in G_\nu$; $\psi(a^{c})=-\psi(a)$ for $a\in G_\nu$; and
+$\psi(gag^{-1})=\mathrm{cyc}_\nu(g)^{e+1}\psi(a)$ for $g\in G$, $a\in G_\nu$.
+\item Let $\psi$ be such a Kummer map and suppose the places below the $w_{x_i}$ and below $\ell$
+lie in $T$. Let $(w_j)_{j\in J}$ be a finite family of $\nu$-split Frobenius data with
+$j\mapsto w_{w_j}^{+}$ injective and with values outside $T$, $\cO$ a coefficient ring, and $z$ an
+even class of exponent $e$ for $\{w_{w_j}\}$ with values in $\cO/\ell^{\nu}$ such that
+$z(\varphi_{x_i})=0$ for all $i$. If $j\in J$ and $n\in\N$ are such that
+$\psi(\varphi_{w_i})=0$ for all $i\ne j$ and $2\psi(\varphi_{w_j})$ divides $n$ in
+$\Z/\ell^{\nu}$, then $n\cdot z(\gamma_{w_j})=0$.
+\item Suppose $\nu>0$, $\fE$ has at least $4$ infinite places and $i\mapsto w_{x_i}^{+}$ is
+injective. Then there is a finite set $T$ of finite places of\/ $F$ containing the local primes of
+the Kummer setting such that the space of reductions modulo $\ell$ of the Kummer maps off\/ $T$
+\textup{(}\leanname{kummerReductions}\textup{)} has dimension $>\#I$ over $\Z/\ell$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The four properties are the fields \leanname{isLocallyConstant}, \leanname{map_mul} and
+\leanname{map_conj} of the relation, read on $G$; the sign under $a\mapsto a^{c}$ is the
+conjugation rule at a complex conjugation, where $\mathrm{cyc}_\nu=-1$ and $\mathrm{cyc}^{+}_\nu=1$.
+(2) By Lemma~\leanref{Selmer.IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero}(2) it suffices
+to treat $u\circ z$ for additive maps $u$ to $\Z/\ell^{\nu}$. Twice such a cocycle, extended to
+$\Gal(\OmAlg/F)$, is a cocycle of the Kummer setting ramified only at the $w_{w_j}^{+}$
+(\leanname{two_nsmul_comp_ofGalPlus_mem_cocycles}), and the reciprocity law of the relation gives
+$\sum_j\psi(\varphi_{w_j})\cdot2\cdot z(\gamma'_j)=0$ for tame generators $\gamma'_j$ of order
+$\ell^{\nu}$ (\leanname{IsKummerMap.sum_eq_zero}). Under the hypotheses a single term remains, and
+$z(\gamma_{w_j})$ is a multiple of $z(\gamma'_j)$
+(\leanname{exists_apply_eq_nsmul_of_mem_evenClasses}). (3) This is the count
+\leanname{RelationSetting.exists_pow_le_card_reductions} of
+\leanfile{Lib/ClassField/GreenbergWiles/RelationsModL} applied to the Kummer setting: it gives $T$
+with at least $\ell^{k+1}$ reductions, $k$ the number of local primes not above $\ell$, and
+$\#I\le k$.
+\end{proof}
+
+\begin{proposition}[Triangle cost for Tate twists]\lean{Selmer.hasTriangleCost_tateTwist}{New/Congruences/FirstOrder/TateTwistCocycles}\label{lean:hasTriangleCost_tateTwist}
+\label{prop:p9-trianglecost}
+Let $\cO$ be a coefficient ring, $J$ a finite linearly ordered type, and suppose
+\leanname{IsPrimeTriangle}$(\nu,w,\tau,\varphi,g_0,t_\xi,\mathrm{ty},h,c)$. Let $e<t_\xi$, $Z$ an
+$\cO$-submodule of the functions $G\to\cO/\ell^{\nu}$ and $b\in\N\cup\{\infty\}$ such that
+\begin{enumerate}
+\item $Z\subseteq\mathrm{selmerModule}(\mathrm{tateTwist}(e),
+\{v\mid\ell\}\cup\{w_j\}\cup\{\bar w_j\},\emptyset,\cO/\ell^{\nu})$;
+\item every $z\in Z$ that is unramified off\/ $\ell$ satisfies
+$(\mathrm{cyc}^{-1}(g_0)^{e}-1)\cdot z(g_0)=0$;
+\item $\mathrm{relLength}\bigl(Z,\{\text{functions obeying }\mathrm{crysRelations}
+(\mathrm{tateTwist}(e))\}\bigr)+\len_\cO\mathrm{shaOdd}(\cO,e,\nu)\le b$.
+\end{enumerate}
+Then $Z$ has triangle cost $b$ for
+$(\tau,\tau',\varphi,\varphi',\{j:\mathrm{ty}(j)=e\},\ell^{h})$ with
+$\tau'_j=(\tau_j^{c})^{-1}$ and $\varphi'_j=(\varphi_j^{c})^{-1}$.
+\end{proposition}
+\begin{proof}
+The set $\mathcal A$ of Definition~\ref{def:p9-common}(1) is \leanname{shaLocalSet} for the
+exponent $e$. For a cocycle $z$ of a Tate twist, $z(\tau'_j)=-z(\tau_j^{c})$, so the agreement
+conditions of part (a) say that the even part $z+z\circ(\cdot)^{c}$ vanishes at the earlier
+$\tau_i$ and $\varphi_i$; the even part is an even class
+(\leanname{add_conjGal_mem_evenClasses}), and field (d) of the triangle gives (a). For part (b):
+the first relative length is bounded by the first term of (3), since cocycles obeying the
+crystalline relations vanish on $\mathcal A$. A member of $Z_1$ vanishes at all tame generators
+and their conjugate inverses, hence is unramified off $\ell$
+(Lemma~\leanref{Selmer.IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero}(1)); its even part
+vanishes at the $\varphi_j$, hence at the test points by field (b), hence, using (2) and field (e),
+is killed by $\ell^{h}$; what remains is odd and is bounded by the length of \leanname{shaOdd}
+(\leanname{relLength_torsionBy_le_length_shaOdd}).
+\end{proof}
+
+\begin{theorem}[Triangles of primes exist]\lean{Selmer.exists_isPrimeTriangle}{New/Congruences/FirstOrder/TrianglePrimes}\label{lean:exists_isPrimeTriangle}
+\label{thm:p9-triangle}
+Let $t_\xi$, $N\ne0$, $y$, $h$ be natural numbers, $\gamma\in G$ and $W$ a set of Frobenius data
+of\/ $\fE$. Suppose:
+\begin{enumerate}
+\item the image of\/ $\fE$ in $\OmAlg$ lies in the cyclotomic field
+\textup{\leanname{cycloField}}$(N)$, and $N+t_\xi<y$;
+\item every closed subgroup of\/ $G$ containing $\gamma$ and the kernel of the cyclotomic
+character is $G$; and $\mathrm{cyc}(\gamma)^{a}-1$ divides $\ell^{h}$ in $\Z_\ell$ for all
+$0<a<t_\xi$;
+\item $\ell\le y^{2}$ or $h=0$; $\fE$ has at least $4$ infinite places;
+\item for every $\nu$ and $g\in G$ there is $\delta\in G$ with $\mathrm{cyc}(\delta)=1$ such that
+$W$ belongs to the filter of most Frobenii at $\delta^{\ell^{\nu}}g$.
+\end{enumerate}
+Then there exist a finite linearly ordered type $J$ and a monotone map
+$\mathrm{ty}:J\to\{e<t_\xi:0<e\}$ such that for every $\nu>0$ there exist Taylor--Wiles places
+$Q$ of modulus $\ell^{\nu}$ indexed by $J$ \textup{(}\leanname{TaylorWilesPlaces}: Frobenius data
+at pairwise non-conjugate distinct places with $\ell^{\nu}\mid q-1$\textup{)} whose Frobenius data
+lie in $W$ and such that
+\leanname{IsPrimeTriangle}$(\nu,Q.\mathrm{place},(\gamma_j),(\varphi_j),\gamma^{-1},t_\xi,
+\mathrm{ty},y\cdot h,y^{22}\cdot h)$ holds for the tame generators $\gamma_j$ and Frobenius
+elements $\varphi_j$ of\/ $Q$.
+\end{theorem}
+\begin{proof}
+A finite set $s$ of test points with trivial cyclotomic character, of cardinality at most $y^{20}$,
+detects together with $\gamma^{-1}$ the cocycles of all Tate twists unramified off $\ell$
+(\leanname{OddPart.exists_detecting_points_mem_ker}, \leanfile{Lib/Cyclotomic/OddSha}). $J$ is the
+set of pairs (exponent $0<e<t_\xi$, test point) in lexicographic order and $\mathrm{ty}$ the first
+projection. For $\nu>0$ the Frobenius data are chosen one after another along $J$
+(\leanname{Selmer.TriangleEntry.exists_forall_mayFollow}): an entry at $j=(e,g)$ consists of a
+Frobenius datum in $W$ and a Kummer map of exponent $e$ for the earlier data, not in the span
+modulo $\ell$ of the earlier maps of the same exponent; such a map exists by
+Theorem~\ref{thm:p9-kummer}(3), and the next datum is found by (4)
+(\leanname{Selmer.TriangleEntry.exists_mayFollow}). The places lie over distinct primes of $F$,
+which gives Taylor--Wiles places $Q$. Field (a) is \leanname{Selmer.TriangleEntry.isTameGeneratorFamily};
+field (d) is \leanname{Selmer.TriangleEntry.nsmul_tameGenerator_eq_zero_of_mayFollow}, which rests
+on Theorem~\ref{thm:p9-kummer}(2); the last clause of field (b) is the property that even classes
+take the value $2z(g)$ at the Frobenius element chosen for the test point $g$
+(\leanname{Selmer.evenClasses_eventually_eq_two_nsmul}, from the Kummer type). Fields (c) and (e)
+follow from (2) by \leanname{Selmer.mul_prod_pow_sub_pow_dvd}, using
+$4(\mathrm{cyc}(\gamma)^{e}-1)^{2}\mid\ell^{3h}$. The count in field (b): if $\ell\le y^{2}$ then
+$\#J\le t_\xi y^{20}$ and $\#s+1\le2y^{20}$, so $(\#J+\#s+1)\cdot yh\le y^{22}h$; if $h=0$ it is
+trivial.
+\end{proof}
+
+\subsubsection*{Tied traces at auxiliary places} Now $\fE$ is a CM field with a CM type, Weil data
+and an embedding into $\OmAlg$; $\mathsf n$ is a non-empty finite type; $B$ is base data of weight
+$\varkappa$ on the standard space of rank $\mathsf n$ with stabiliser bound $c$; $Q$ is a family
+of Taylor--Wiles places of modulus $\ell^{\nu}$ indexed by a finite type $J$, with places $w_j$,
+Frobenius elements $\varphi_j$ and tame generators $\gamma_j$. $\mathcal F_Q$ and
+$\mathcal F_\emptyset$ are the forms of\/ $B$ of level $Q$ and of the empty level;
+$\mathcal A$ is the algebra over the valuation ring $\Zlbar$ of\/ $\Qlbar$ of the endomorphisms of\/
+$\mathcal F_Q$ preserving the $\ell$-integral forms; $\mathbb T$ is the Hecke algebra
+\leanname{B.heckeAlgebra}: the functions $s$ on the eigensystems of level $Q$ with values in
+$\Qlbar$ whose diagonal operator $T(s)$ lies in $\mathcal A$. $\Gamma=\prod_j\GL_{\mathsf n}(\F_{w_j})$
+acts on $\mathcal F_Q$ through $\rho_Q$, with norms $\mathrm{Nm}$ and $\mathrm{Nm}_j$. The standing
+hypotheses are:
+\begin{itemize}
+\item[(OL)] every $w_j$ is off the level of\/ $B$ \textup{(}\leanname{IsOffLevel}: $w_j$ and
+$\bar w_j$ are not places of\/ $B$, $\ell\notin w_j$, and the forms of each eigensystem are Hecke
+eigenforms at $w_j$\textup{)};
+\item[(TW)] $N_x(g)=a(g)\cdot x.\mathrm{galRep}(g)$ for every isotypic space $x$, for a fixed
+homomorphism $a:G\to\Zlbar$ \textup{(}\leanname{IsGalRepTwist}\textup{)};
+\item[(TA)] $a(\gamma_j)=1$ for all $j$.
+\end{itemize}
+For $P\in\Zlbar[X]$ and $h,g\in G$ the function $x\mapsto\tr(P(N_x(h))N_x(g))$ is an element
+$\tr[P(h)g]$ of\/ $\mathbb T$ \textup{(}\leanname{traceElement}\textup{)}, and
+$\mathrm{tt}_j[P;g]=\tr[P(\varphi_j)\gamma_jg]-\tr[P(\varphi_j)g]$
+\textup{(}\leanname{tameTrace}\textup{)}. For $H:J\to\Zlbar[X]$ the \emph{tied ideal}
+\textup{(}\leanname{tiedIdeal}\textup{)} is the ideal of\/ $\mathbb T[\alpha_j:j\in J]$ generated
+by the elements $\ell^{\nu}\tr[g]$ and
+$\tr[(X-1)(\gamma_j)\,g]-\alpha_j\tr[((X-1)H_j)(\varphi_j)\,g]$, $g\in G$, $j\in J$. A \emph{local
+choice} at $j$ \textup{(}\leanname{LocalChoice}\textup{)} consists of a uniformiser $\varpi$ and a
+unit of the completion at $w_j$ that the local Artin map sends to $\varphi_j$ and $\gamma_j$, and a
+homomorphism $\mathrm{ind}:\F_{w_j}^{\times}\to\Z/\ell^{\nu}$ with value $1$ at the residue of the
+unit; the \emph{diamond} element is defined from it.
+
+\begin{proposition}[Dictionary at one place]\lean{Patching.BaseLevel.tameTrace_smul_eq_diamond_sub_one}{New/Congruences/FirstOrder/TiedTraces}\label{lean:BaseLevel.tameTrace_smul_eq_diamond_sub_one}\label{lean:tameTrace_smul_eq_diamond_sub_one}
+\leanalso{Patching.BaseLevel.tameTrace_smul_eq_aevalHecke}{New/Congruences/FirstOrder/TiedTraces}\label{lean:BaseLevel.tameTrace_smul_eq_aevalHecke}\label{lean:tameTrace_smul_eq_aevalHecke}
+\label{prop:p9-dictionary}
+Assume \textup{(OL)}, \textup{(TW)}, \textup{(TA)}. Let $j\in J$, $P$ a local choice at $j$,
+$p\in\Zlbar[X]$, $g\in G$, $x$ an eigensystem of level $Q$, $\psi$ an additive character of\/
+$\Z/\ell^{\nu}$ and $y\in\mathcal F_Q$ with $y\in x$.
+\begin{enumerate}
+\item If\/ $\GL_{\mathsf n}(\F_{w_j})$ acts on $y$ through $\psi\circ\mathrm{ind}\circ\det$
+\textup{(}\leanname{indDet}\textup{)}, then
+$\iota_\ell^{-1}\bigl(\mathrm{tt}_j[p;g](x)\bigr)\,y
+=\iota_\ell^{-1}\bigl(\tr[p(\varphi_j)g](x)\bigr)\cdot(\langle P\rangle-1)y$, where
+$\langle P\rangle$ is the action of the diamond element.
+\item If\/ $\psi(\abs{\mathsf n}!)\ne1$ and the stabiliser of the first coordinate line acts on
+$y$ through $\psi\circ\mathrm{ind}$ of the first entry \textup{(}\leanname{indLine}\textup{)}, then
+$\iota_\ell^{-1}\bigl(\mathrm{tt}_j[p;g](x)\bigr)\,y
+=\iota_\ell^{-1}\bigl(\mathrm{tt}_j[1;g](x)\bigr)\cdot p(\tilde U)\,y$, where $p(\tilde U)$
+\textup{(}\leanname{aevalHecke}\textup{)} is the polynomial $p(a(\varphi_j)X)$ evaluated at the
+Hecke operator of the double coset of\/ $\mathrm{diag}(\varpi,1,\dots,1)$ for the pro-Iwahori
+subgroup at $w_j$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In (1), $y$ lies in a parahoric eigenspace, and the compatibility of $x.\mathrm{galRep}$ with
+Iwahori types (\leanname{isParahoricCompatible_galRep},
+\leanfile{Lib/GaloisRep/LocalGlobal/IwahoriCompatibility}) shows that $\gamma_j$ acts as the scalar
+$\iota_\ell\psi(1)$; this is also the eigenvalue of the diamond element. In (2) the inertia
+operator $x.\mathrm{galRep}(\gamma_j)-1$ has rank one on the relevant line and the Frobenius
+element acts on it as $\tilde U$ (\leanname{hecke_eq_frob_on_parahoricEigenspace}, same file); the
+hypothesis $\psi(\abs{\mathsf n}!)\ne1$ separates the eigenvalue.
+\end{proof}
+
+\begin{theorem}[The family of operators]\lean{Patching.BaseLevel.exists_deformed_norm_family}{New/Congruences/FirstOrder/AuxiliaryPrimeTie}\label{lean:BaseLevel.exists_deformed_norm_family}\label{lean:exists_deformed_norm_family}
+\label{thm:p9-family}
+Assume \textup{(OL)}, \textup{(TW)}, \textup{(TA)}. Let $H:J\to\Zlbar[X]$, $t_0\ne0$ and
+$\delta'\in\mathbb T$ be such that for every $j$ and every eigensystem $x$ of level $Q$ that is an
+eigensystem of the empty level with $\delta'(x)\ne0$, the Hecke polynomial $P_x$ of $x$ at $w_j$
+has a root chain: there is $S\in\C[X]$ with
+$P_x(a(\varphi_j)^{-1}X)=\prod_{i<t_0}(X-q_{w_j}^{i})\cdot S$ and $S\mid H_j$
+\textup{(}\leanname{HasRootChain}\textup{)}. Let $\mathrm{red}:\mathcal A\to R$ be a ring
+homomorphism that vanishes on every $x$ with $2\abs{\mathsf n}!\cdot x=\ell^{\nu}y$ for some $y$
+\textup{(}\leanname{IsReductionMod}\textup{)}. Put $\delta=c^{2}T(\delta')$. Then there exist
+families $\mathcal N,Y$ of elements of\/ $\mathcal A$ indexed by the subsets of\/ $J$ such that:
+every $T(s)$, $s\in\mathbb T$, commutes with every $\mathcal N_U$;
+$\mathcal N_\emptyset=\mathrm{Nm}$; for every $G'$ in the tied ideal,
+$\mathrm{red}\bigl(\sum_{U\subseteq J}\mathcal N_{U^{c}}\cdot T(\mathrm{coeff}_{\mathbf 1_U}G')
+\bigr)=0$; for every $U$,
+$\mathrm{red}(\delta^{\#J}\mathcal N_U)=\mathrm{red}(Y_U\,\mathrm{Nm})$; and
+$Y_\emptyset=\delta^{\#J}$.
+\end{theorem}
+\begin{proof}
+At each $j$ an operator $\partial_j\in\mathcal A$ made of translates at $w_j$ is constructed
+(\leanname{exists_mul_traceElement_tameGenerator_eq_frob}) with
+$\mathrm{Nm}_j\,T(\tr[(X-1)(\gamma_j)g])=0$,
+$\mathrm{red}(\partial_j\,T(\tr[(X-1)(\gamma_j)g]))
+=\mathrm{red}(\mathrm{Nm}_j\,T(\tr[((X-1)H_j)(\varphi_j)g]))$, and
+$\mathrm{red}(c\,\partial_j(\rho_Q(g)-1))=\mathrm{red}(\mathrm{Nm}_jZ)$ with
+$T(\delta')\mathrm{Nm}\,Z=0$ for $g$ in the factor at $j$. It is a weighted norm (``logarithm'')
+over the cosets of the stabiliser of a line, the weights being the values of $\mathrm{ind}$; the
+two identities come from Proposition~\ref{prop:p9-dictionary}, the transfer computation of
+Lemma~\ref{lem:p9-oneprime}(2) and the root chain, which makes the polynomial
+$(X-q^{t_0-1})H_j$ of $\tilde U$ act as required. $\mathcal N_U$ is the product over $j$ of
+$\partial_j$ for $j\in U$ and of\/ $\mathrm{Nm}_j$ for $j\notin U$; the operators at different
+places commute. The third property is checked on the generators of the tied ideal: a
+generator $\ell^{\nu}\tr[g]$ gives a multiple of $\ell^{\nu}$, and a generator of the second kind
+is handled by the first two identities (\leanname{map_top_coeff_mul_C_sub_X_mul_C_eq_zero}). The
+fourth property is Lemma~\ref{lem:p9-oneprime}(1), with the averaging operator $\Psi$ of
+\leanname{exists_higman_operator} and the third identity.
+\end{proof}
+
+\begin{theorem}[The top coefficient clears denominators]\lean{Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForms}{New/Congruences/FirstOrder/AuxiliaryPrimeTie}\label{lean:BaseLevel.smul_top_coeff_mem_ellIntegralForms}\label{lean:smul_top_coeff_mem_ellIntegralForms}
+\leanalso{Patching.BaseLevel.exists_diagOp_mem_ellIntegralForms}{New/Congruences/FirstOrder/AuxiliaryPrimeTie}\label{lean:BaseLevel.exists_diagOp_mem_ellIntegralForms}\label{lean:exists_diagOp_mem_ellIntegralForms}
+\label{thm:p9-topcoeff}
+Assume \textup{(OL)}, \textup{(TW)}, \textup{(TA)}, and let $H:J\to\Zlbar[X]$ and $t_0\ne0$.
+\begin{enumerate}
+\item Let $A,\delta_0\in\mathbb T$, $n_0\in\Zlbar$, $\mathcal D\in\mathbb T[\alpha_j]$,
+$l,y\in\mathcal F_Q$ and $d\in\N$. Suppose: the root chain hypothesis of
+Theorem~\ref{thm:p9-family} holds for $\delta'=A\delta_0$;
+$(2\abs{\mathsf n}!)\cdot(n_0c^{2})^{\#J+1}$ divides $\ell^{\nu}$ in $\Zlbar$;
+$(\delta_0-n_0)\mathcal D$ lies in the tied ideal; $l\in\mathcal F_\emptyset$ and $d\cdot l$ is
+$\ell$-integral; $T(A\delta_0)l=n_0T(A)y$; $T(\delta_0)y=n_0y$; and
+$T(\mathrm{coeff}_{\mathbf 1_U}\mathcal D)y=0$ for every $U\ne J$. Then
+$d\cdot c\cdot T\bigl(A^{\#J+1}\mathrm{coeff}_{\mathbf 1_J}\mathcal D\bigr)y$ is $\ell$-integral.
+\item Let $(\delta_i)_{i\in\iota}$ be functions on the eigensystems of level $Q$ with values in
+$\Qlbar$, $K$ a finite type, $\mathrm{sel}:K\to\iota$, $\lambda:K\to\Zlbar$, $\mathcal X$ a set of
+eigensystems of level $Q$, $\pi\in\mathcal X$, $m\in\Qlbar$ and
+$\mathrm{bound}\in[0,\infty]$; put $\Delta_0(x)=\prod_{k\in K}(\lambda_k-\delta_{\mathrm{sel}(k)}(x))$.
+Suppose: the coefficients of the characteristic polynomials of all $N_x(\sigma)$ have norm
+$\le1$; for every $j$ and every eigensystem $x$ of level $Q$ that is of the empty level, has
+$\Delta_0(x)\ne0$ and is congruent to $\pi$ \textup{(}\leanname{IsCongruent}\textup{)}, the Hecke
+polynomial of $x$ at $w_j$ has a root chain for $(H_j,q_{w_j},a(\varphi_j)^{-1},t_0)$;
+$(2\abs{\mathsf n}!)\cdot((\prod_k\lambda_k)c^{2})^{\#J+1}$ divides $\ell^{\nu}$; and for every
+$\Zlbar$-subalgebra $S$ of the families of polynomials indexed by the eigensystems and every
+$S$-submodule $\mathcal J$ that is a trace ideal for
+$((N_x),\ell^{\nu},(\gamma_j),(\varphi_j),H)$ there is $r\in\Qlbar$ that is a common Ribet element
+for $(\mathcal J,\delta,\pi)$ with $v_\ell(m\,r)\le\mathrm{bound}$. Then there exists a function
+$s$ on the eigensystems of level $Q$ with $v_\ell(m\,s(\pi))\le\mathrm{bound}$ such that for every
+$l\in\mathcal F_\emptyset$, every $d\in\N$ with $d\cdot l$ $\ell$-integral, and every
+$y\in\mathcal F_\emptyset$ such that \textup{(a)} every diagonal operator of a function vanishing
+on $\mathcal X$ kills $y$ and \textup{(b)} the diagonal operator of every function vanishing where
+$\Delta_0$ vanishes takes the same value on $l$ and on $y$: the form
+$d\cdot c\cdot\mathrm{diagOp}(s)\,y$ is $\ell$-integral.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Put $i=\#J$, $\delta=c^{2}A\delta_0$, $n_1=n_0c^{2}$ and write
+$\ell^{\nu}=2\abs{\mathsf n}!\,n_1^{i+1}\mu'$. A reduction $\mathrm{red}$ is chosen such that
+$\mathrm{red}(a)=\mathrm{red}(b)$ implies $a-b\in n_1^{i+1}\mu'\mathcal A$
+(\leanname{exists_isReductionMod}, \leanname{isSMulRegular_integralEnd}). Let $\mathcal N,Y$ be the
+families of Theorem~\ref{thm:p9-family} for $\delta'=A\delta_0$ and
+$G''=\sum_U\mathcal N_{U^{c}}T(\mathrm{coeff}_{\mathbf 1_U}\mathcal D)$. Since
+$\delta^{i+1}-n_1^{i+1}A^{i+1}$ is a multiple of $\delta_0-n_0$, its product with $\mathcal D$ is
+in the tied ideal, and the third property gives
+$\mathrm{red}(n_1^{i+1}T(A^{i+1})G'')=\mathrm{red}(T(\delta)^{i+1}G'')$; by the first and fourth
+properties this equals $\mathrm{red}(G')$ with
+$G'=\sum_UY_{U^{c}}\mathrm{Nm}\,T(\delta\,\mathrm{coeff}_{\mathbf 1_U}\mathcal D)$. Hence
+$n_1^{i+1}T(A^{i+1})G''-G'=n_1^{i+1}\mu'W$ with $W\in\mathcal A$. An integral operator $\Psi$ gives
+$u=\Psi(d\cdot l)$ with $\mathrm{Nm}(u)=dc\,l$ (\leanname{exists_norm_apply_eq_smul}), and the
+hypotheses on $l$ and $y$ give $G'u=n_1^{i+1}dc\,T(A^{i+1}\mathrm{coeff}_{\mathbf 1_J}\mathcal D)y$
+(\leanname{sum_mul_residueRep_apply_eq_smul}). Dividing by $n_1^{i+1}\ne0$:
+$dc\,T(A^{i+1}\mathrm{coeff}_{\mathbf 1_J}\mathcal D)y=(T(A^{i+1})G''-\mu'W)(u)$, and $u$ is
+$\ell$-integral.
+(2) The image of the tied ideal under evaluation at the eigensystems is a trace ideal, so the
+hypothesis gives a common Ribet element, which is lifted to $f\in\mathbb T[\alpha_j]$ and
+$\beta_i\in\mathbb T$ with $\beta_if$ in the tied ideal
+(\leanname{exists_heckeAlgebra_ribetElement}). Part (1) is applied with $A$ the indicator of the
+systems congruent to $\pi$ (\leanname{exists_indicator_isCongruent}),
+$\delta_0=\prod_k(\lambda_k-\beta_{\mathrm{sel}(k)})$, $n_0=\prod_k\lambda_k$ and
+$\mathcal D=f$; $s$ is the function of $A^{\#J+1}\mathrm{coeff}_{\mathbf 1_J}f$.
+\end{proof}
+
+\subsubsection*{Hecke strings} The root chains needed above come from the string of characters in
+the trace of a lift.
+
+\begin{proposition}\lean{Selmer.eventually_exists_hasRootChain}{New/Congruences/FirstOrder/HeckeStrings}\label{lean:eventually_exists_hasRootChain}
+\label{prop:p9-rootchain}
+Let $\Dat$ be data, $O$ a descent pair over $\fE$ with $\mathsf n$ non-empty, $x$ an isotypic
+space of forms of the weight of\/ $O$ on the standard space containing a non-zero form, and
+$u=\eta_O\cdot x.\mathrm{galRep}$. Suppose that $1$ is a root of the characteristic polynomial of
+$u(g)$ for every $g$, and that all coefficients of these characteristic polynomials have norm
+$\le1$. Then for most Frobenius data $y$ of\/ $\fE$: for every $S\in\Qlbar[X]$ with
+$1\le\norm{S(1)}$ such that the characteristic polynomial of $u(\varphi_y)$ and
+$S\cdot\prod_{j<t_O}(X-\mathrm{cyc}^{-1}(\varphi_y)^{j})$ differ coefficientwise by elements of
+norm $<1$, there exists $e\in\Zlbar[X]$ with $e(1)=1$ such that the Hecke polynomial of $x$ at
+$w_y$ has a root chain for
+$\bigl(e,\,q_{w_y},\,\iota_\ell^{-1}(\eta_O(\varphi_y))^{-1},\,t_O\bigr)$.
+\end{proposition}
+\begin{proof}
+For most Frobenius data the characteristic polynomial of $x.\mathrm{galRep}(\varphi_y)$ is
+coefficientwise close to the Hecke polynomial (the definition of \leanname{Attached} with
+Input~\leanref{Isotypic.attached_galRep}), and the non-zero form has this Hecke polynomial at a
+split place off $\ell$. Local--global compatibility at such a place
+(Input~\leanref{GaloisRep.sphericalCompat_std}) and the root $1$ of the characteristic polynomials
+give the exact roots $X_0(w)q_w^{i}$, $i<t_O$, of the Hecke polynomial
+(\leanname{isRoot_hecke_chain}), so the scaled Hecke polynomial is divisible by
+$\prod_{i<t_O}(X-q^{i})$ (\leanname{prod_X_sub_C_dvd_comp_of_hasHeckePolyAt}). The cofactor is
+congruent to $S$, and $\norm{S(1)}\ge1$ allows a multiple of it to be normalised to an integral
+polynomial $e$ with $e(1)=1$ (\leanname{exists_integral_multiple_eval_one}).
+\end{proof}

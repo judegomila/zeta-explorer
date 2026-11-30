@@ -1,0 +1,2021 @@
+% p06.tex -- Part P6: Spanning II (reading units G027--G034).
+% Files: New/Spanning/RemainingTerms/{FrameParts,FramesOverLattice,LatticesOfCorank,SchurOrbit,
+% Denominators,LinkVectors,Size,Cut,Gain,Count,Sum}, New/Spanning/MainTerm/*, New/Spanning/Frames/*.
+\emergencystretch=10em
+
+This part contains the three estimates that the second moment argument of Section~\ref{sec:p5}
+takes as inputs. All of them are statements about a filling $S$ over a CM field $E$
+(Definition~\leanref{Filling}), not about the data $\Dat$. The first is the bound for the
+remaining terms of the second moment (Theorems~\ref{thm:p6-remaining} and~\ref{thm:p6-meet});
+the second is the bound for the main term over the open reductions that fix given vectors
+(Theorem~\ref{thm:p6-energy}), together with the count of bad types
+(Lemma~\ref{lem:p6-badtypes}); the third is a theory of the densities of two frames at one
+place, which supplies the local bounds of the Bessel systems at the infinite places
+(Theorem~\ref{thm:p6-localbounds}) and the sieve system at a finite set of finite places
+(Theorem~\ref{thm:p6-finitesieve}). The part covers the 43 files of
+\leanfile{New/Spanning/RemainingTerms} (eleven of them), \leanfile{New/Spanning/MainTerm} and
+\leanfile{New/Spanning/Frames}, 29{,}284 lines. It exports six results, all to
+Section~\ref{sec:p5}; they are listed in \S\ref{ssec:p6-exports}.
+
+\smallskip\noindent\textbf{Taken from other parts.}
+From Section~\ref{sec:p3}: the good tuples (Definition~\leanref{Data.goodTupleFamilies}) and
+the idempotents \leanname{tupleIdem}. From Section~\ref{sec:p5}: fillings and admissible
+fillings (Definitions~\leanref{Filling}, \leanref{Filling.IsAdmissible}), Bessel systems
+(Definition~\leanref{BesselSystem}), the remaining terms
+(Definition~\leanref{Filling.remainingTerms}), and the tools of its last subsection, cited by
+name: \leanname{siegel_lemma}, \leanname{tsum_sublatticeDiscriminant_inv_le},
+\leanname{HasCellRank.maxGauge_eq}, \leanname{exists_mem_classUnipotent₀_frameImage_mul_eq},
+\leanname{exists_isAddFundamentalDomain_columnLattice}, \leanname{amplitudeMajorant_sq_le},
+\leanname{lintegral_boxCutoff_le_of_average}, \leanname{exists_hasLevelLifts_linkDiscSq_le},
+\leanname{enorm_integral_pairKernel_cut_le}. From the library (Section~\ref{sec:inputs}):
+\leanname{classSum_eq_mul_normDensity}, \leanname{IntegralPlace.enorm_localDensity_le},
+\leanname{idealZeta_intAdeles_pow_le}, the floor groups and floor measures of
+\leanfile{Lib/DiscreteSeries/Bruhat}, and the place structures \leanname{Floors.Place},
+\leanname{IntegralPlace}.
+
+\subsection{The remaining terms: frames, lattices, orbits}\label{ssec:p6-frames}
+
+\begin{notation}\label{def:p6-notation}
+The following objects are defined in Section~\ref{sec:p5}; they are recalled with the letters
+used in this part, which are the letters of the filling and not those of the data $\Dat$.
+
+\emph{Field and shape.} $E$ is a CM number field with a chosen complex embedding $\Phi_v$ at
+each infinite place $v$ (\leanname{CMType}); $f$ is the number of infinite places;
+$\Af$ and $\widehat{\cO}$ are the finite adeles of $E$ and their integral subring. A shape
+$\mathfrak s$ consists of a natural number $\varrho$, a finite set $\kappa$ and an element
+$k_0\in\kappa$; $k=\#\kappa$, $n=\varrho+1$. The index set
+$\mathcal B=\{e_a\}_{a<\varrho}\sqcup(\kappa\sqcup\{z\})\sqcup\{e_a^*\}_{a<\varrho}$
+(\leanname{𝔰.BesselIndex}) has $r_{\mathfrak s}=2\varrho+k+1$ elements; its middle part
+$\kappa\sqcup\{z\}$ is $\mathrm{Mid}$. The frame is $(e_0,\dots,e_{\varrho-1},z)$. For a hermitian
+matrix $T$ on $\mathrm{Mid}$, $J(T)$ (\leanname{T.splitGram}) pairs $e_a$ with $e_a^*$ and is $T$
+on the middle; $G(T)$ is its unitary group. For a matrix $\gamma$ on $\mathcal B$, $\gamma f$ is
+the $\mathcal B\times(\varrho+1)$ matrix of its columns at the frame, $Z(\gamma)$ the
+$(\varrho+1)\times(\varrho+1)$ matrix of the entries of $J(T)\gamma$ at the frame
+(\leanname{frameGram}; the \emph{frame products}), and $\delta_l(Z)$ the leading minor of
+order~$l$. The groups $\mathsf U\supseteq\mathsf U^0$ are \leanname{besselU} (block upper
+unitriangular for the levels $a$ of $e_a$, $\varrho$ of the middle, $2\varrho-a$ of $e_a^*$) and
+its subgroup \leanname{besselU0} of elements that fix the frame.
+
+\emph{Filling.} $S$ is a filling of shape $\mathfrak s$ over $E$: a prime $N\ge5$, two primes
+$p_0,p_1\ne N$ with $M=p_0p_1$, a real $b$, an idele $\pi$ with $\pi\bar\pi=N$
+(\leanname{piN}), a generator $\varpi$ of the different (\leanname{deltaE}), two sets of
+chosen finite places, and a Bessel system at each infinite place, subject to the size
+conditions of Definition~\leanref{Filling}. $G(E)$ is $G(T)$ for $T=\mathrm{diag}(1_\kappa,-N)$
+over $E$ and $G_f$ the unitary group of the lattice form over $\Af$
+(\leanname{S.GFin}); $K\le G_f$ is the subgroup of integral elements
+(\leanname{latticeStabilizer}), $\mathrm{red}\colon K\to\mathrm{Res}_S$ the reduction to the
+product of the groups $\GL_{\mathcal B}$ over the residue fields of the chosen places
+(\leanname{ResidueGL}; its elements are called reductions) and $K(M)$ the image of its kernel.
+$\mathrm{Cl}_S$ is the finite set of classes, $h_c$ the representative of a class $c$, and
+$[\gamma]_{c,c'}=h_c^{-1}\gamma h_{c'}\in G_f$ for $\gamma\in G(E)$. The terms over a block
+$(c,s,c')$ are $\Gamma(c,s,c')=\{\gamma\in G(E):[\gamma]_{c,c'}\in K,\ \mathrm{red}[\gamma]_{c,c'}=s\}$
+(\leanname{termsOver}). $\mathsf U_c$ is the group of the $u\in\mathsf U$ (rational points) with
+$h_c^{-1}uh_c\in K(M)$ and $\mathsf U_c^0=\mathsf U_c\cap\mathsf U^0$ (the \emph{moves}).
+
+\emph{Amplitudes.} For $\sigma\in\{\mathrm{full},\mathrm{cut}\}$ the amplitude
+$a^\sigma(c,c',\gamma)$ is the integral over archimedean points of the product of two cutoffs
+and the Bessel kernel, and the block is
+$A^\sigma_T(c,s,c')=\sum'_{\gamma\in T\cap\Gamma(c,s,c')}a^\sigma(c,c',\gamma)$
+(\leanname{amplitudeSum}); $A^\flat$ is the case $\mathrm{cut}$. The majorant
+$\widehat a^{\,\sigma}(c,c',\gamma)\in[0,\infty]$ (\leanname{amplitudeMajorant}) is the same
+integral with the norm of the kernel.
+
+\emph{Terms.} $\mathsf g(\gamma)=\det Z\,\overline{\det Z}-N^2\delta_\varrho(Z)\overline{\delta_\varrho(Z)}$
+for $Z=Z(\gamma)$ (\leanname{termDisc}) and $\abs{\mathsf g}(\gamma)=\prod_v\abs{\Phi_v\mathsf g(\gamma)}$.
+A term $\gamma$ has cell rank $j\in\{0,\dots,\varrho+1\}$, written $\mathrm{CR}_j(\gamma)$
+(\leanname{HasCellRank}), if a pair of norm one occurs from $j$ on, $\delta_j(Z(\gamma))\ne0$, and
+$\varrho<j\iff\mathsf g(\gamma)\ne0$; $\mathrm{cr}(\gamma)$ is a chosen cell rank
+(\leanname{cellRank}). The link $\mathrm{lk}(\gamma)$ is a subspace of
+$E^{\mathrm{Mid}\sqcup\mathrm{Mid}}$ of dimension $k+1$, and $\Upsilon_\gamma$ the link isometry
+of $E^{\mathrm{Mid}}$. $\Gamma^*$ is the set of remaining terms. A set $T\subseteq G(E)$ is
+\emph{stable} if $u^{-1}\gamma u'\in T\iff\gamma\in T$ for $u,u'\in\mathsf U$. A term is
+\emph{near} if it moves some boxed point to a boxed point; a \emph{near representative} for
+$(c,c')$ is a near term that is the chosen element of its double coset
+$\mathsf U_c^0\gamma\,\mathsf U_{c'}^0$.
+
+\emph{Constants.} $\nu$ is \leanname{unipotentCovolume}; $d_S=\#$\leanname{BesselCoord};
+$\mathcal D_{\mathrm{id}}$ and $\mathcal D_{\mathrm{main}}$ are \leanname{identitySecondMoment}
+and \leanname{mainSecondMoment}; $\tau=b^{kf/4}$ (\leanname{tailScale}, a real power);
+$n_p=\#\mathrm{red}(\mathsf S)\cdot\#\mathrm{Cl}_S/N^{kf}$ (\leanname{pairCountScale}, with
+$\mathsf S$ the group \leanname{besselS}); $H_S=b^{n^3f}$ (\leanname{discriminantBound});
+$\mathcal D_j=\mathcal D_{\mathrm{main}}$ if $\varrho<j$ and $\mathcal D_{\mathrm{id}}/\tau^{16}$
+otherwise (\leanname{cellRankSecondMoment}).
+
+\emph{Standing hypotheses.} (R): $E$ contains a primitive root of unity of order $5040$
+(\leanname{HasPrimitiveRoot5040}). (A): $S$ is admissible. (W): $E$ carries Weil data
+(\leanname{WeilData}, a class that extends (R)). Each statement names the ones it has.
+
+\emph{Conventions.} Inequalities ``in $[0,\infty]$'' are between extended nonnegative reals; a
+real number on one side is read through $x\mapsto\max(x,0)$ (\leanname{ENNReal.ofReal}).
+$\sum'$ is an unconditional sum (in $[0,\infty]$ always defined; in a normed space $0$ if the
+family is not summable). Subtraction of natural numbers is truncated; $x^{-1}=0$ for $x=0$.
+$\# B\in\N\cup\{\infty\}$ is the cardinality of a set.
+\end{notation}
+
+The remaining terms are bounded by three independent estimates, called size, gain and count in
+the head notes: a bound for the sum of the amplitudes over one orbit of a term under the moves,
+in terms of a gauge of the term; an upper bound for the discriminant of the lattice common to
+two terms over one block by the product of their gauges; and a bound for the number of terms
+whose lattice contains a given lattice. The first and third are prepared in this subsection, the
+second in \S\ref{ssec:p6-sum}, where the three are combined.
+
+\smallskip\noindent\textbf{Lattices.}
+An $\widehat{\cO}$-submodule $L$ of $\Af^{\,\kappa}$ is a \emph{lattice of rank $r$}
+(\leanname{IsLatticeOfRank}) if it is the image of $\widehat{\cO}^{\,r}$ under $x_{\A}a$ with
+$x$ a $\kappa\times r$ matrix over $E$ that has a left inverse and $a\in\GL_r(\Af)$; then
+$\disc_r(L)=\sqrt{[\det(B^*B)]}$ for $B=x_{\A}a$, where $[\,\cdot\,]$ is the generalised index
+(\leanname{genIndex}: the inverse of the Haar modulus at a unit, $0$ at a non-unit), and
+$\disc_r(L)=0$ if $L$ is not such a lattice. For a class $c$, $C^0_c$ is the
+$\mathrm{Mid}\times\kappa$ matrix \leanname{classCoordX₀}, $\Lambda^0_c=\{v:C_c^0v\ \text{integral}\}$
+(\leanname{classLatticeX₀}), and the \emph{lattice of a term}
+$L_{c,c'}(\gamma)\le\Lambda^0_c$ (\leanname{termLattice}) is the set of the $v\in\Lambda^0_c$
+whose products with the middle part of the frame of $[\gamma]_{c,c'}$ lie in $M$ times the
+lattice spanned by the conjugate transposes of the first $\varrho$ rows of the frame products of
+$[\gamma]_{c,c'}$. For $t\in\mathrm{red}(\mathsf S)$ and a pair $p=(c',\gamma)$,
+\leanname{IsNearTermAt}$(c,t,p)$ says: $\gamma$ is a near representative for $(c,c')$, has some
+cell rank, and lies over a block $(c,s,c')$ whose reduction $s$ has label $t$ (the second
+component of $s$ in the decomposition of $\mathrm{Res}_S$ along $\mathrm{red}(\mathsf S)$).
+
+\smallskip
+File \leanfile{New/Spanning/RemainingTerms/FrameParts} (691 lines; ``The part in $X_0$ of a
+frame, moves, and lifts of a lattice'') has 34 lemmas on matrices over $\Af$ and on the rows
+$\kappa$ of a frame: a move changes that part by $M\eta\,\Xi_0$, a lattice inside the lattice of
+a term lifts, and two parts congruent modulo $M\delta$ differ by a move. File
+\leanfile{New/Spanning/RemainingTerms/FramesOverLattice} (608 lines; ``Counting frames over a
+lattice of small discriminant'') uses them for the count.
+
+\begin{theorem}\lean{Filling.encard_setOf_isNearTermAt_and_le_termLattice_le}{New/Spanning/RemainingTerms/FramesOverLattice}\label{thm:p6-framecount}
+Assume \textup{(R)} and \textup{(A)}. Let $c$ be a class, $t\in\mathrm{red}(\mathsf S)$, $r$ and
+$l$ natural numbers with $r+l=k$, and $L$ a lattice of rank $r$ in $\Af^{\,\kappa}$ with
+$L\le\Lambda^0_c$ and $\disc_r(L)\le H_S$. Then, in $[0,\infty]$,
+the set of the pairs $p=(c_p,\gamma_p)\in\mathrm{Cl}_S\times G(E)$ with
+\leanname{IsNearTermAt}$(c,t,p)$ and $L\le L_{c,c_p}(\gamma_p)$ has at most
+$b^{\,2000\,n^6(l+1)f}$ elements.
+\end{theorem}
+
+\begin{proof}
+The set is a frame set for $c$ (\leanname{IsFrameSet}): its members are near, each member $p$
+lies over a block $(c,s,c_p)$ for some reduction $s$, and two members $p,q$ with
+$(u\gamma_p)f=(u'\gamma_q)f$ for some moves $u,u'\in\mathsf U^0_c$ are equal. This separation
+modulo moves is \leanname{IsNearTermAt.eq_of_frameImage_eq}, which uses the common label $t$ and
+(A). All members have a cell rank, which is a separate hypothesis of the count. The count of a
+frame set (\leanname{IsFrameSet.encard_le}) is by three rounds of colouring with the pigeonhole lemma
+\leanname{encard_le_of_encard_range_le}. First by the cell rank: at most $\varrho+2\le b^{2f}$
+colours. Then, within one cell rank, by the matrix of frame products $Z(\gamma_p)$: at most $b^{270n^3f}$
+colours. A frame set with one matrix of products, all of whose lattices contain
+$L=\langle y_{\A}a\rangle$, has at most $b^{(366n^4+2n^3(\varrho+ln+n\varrho))f}$ members
+(\leanname{IsFrameSet.encard_le_of_frameProducts_eq}, which uses the lemmas of
+\leanfile{New/Spanning/RemainingTerms/FrameParts} and
+\leanname{exists_mem_classUnipotent₀_frameImage_mul_eq}: the last round ends with two members
+whose frames differ by a move, and these are equal by the separation modulo moves). The
+product of the three counts is $b^{e f}$ with
+$e=2+270n^3+366n^4+2n^3(\varrho+ln+n\varrho)\le2000n^6(l+1)$ (the file closes the comparison of
+exponents by \leanname{ring_nf} and \leanname{lia}).
+\end{proof}
+
+File \leanfile{New/Spanning/RemainingTerms/LatticesOfCorank} (828 lines; ``Sums over lattices
+of given corank and small discriminant'').
+
+\begin{theorem}\lean{Filling.sum_discriminant_inv_le}{New/Spanning/RemainingTerms/LatticesOfCorank}\label{thm:p6-latticesum}
+Assume \textup{(R)} and \textup{(A)}. Let $r,l$ be natural numbers with $r+l=k$. Then, in
+$[0,\infty]$,
+\[
+\sum_{c\in\mathrm{Cl}_S}\ \sideset{}{'}\sum_{L}\ \bigl(\disc_r(L)^{k}\bigr)^{-1}
+\ \le\ \frac{\#\mathrm{Cl}_S}{N^{kf}}\cdot\tau^{\,l+1},
+\]
+where for each $c$ the inner sum is over the $\widehat{\cO}$-submodules $L$ of $\Af^{\,\kappa}$
+that are lattices of rank $r$ with $L\le\Lambda^0_c$ and $\disc_r(L)\le H_S$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal G$ be the unitary group of the standard form on $\kappa$ over $\Af$,
+$\mathcal K_0$ its standard level and $\mathcal Q$ the quotient of $\mathcal K_0$ by the
+preimage $\mathcal K_\pi$ of $K$. The field \leanname{le_relIndex} of (A) gives
+$(N^k/b)^f\le\#\mathcal Q<\infty$. The averaging lemma
+\leanname{sum_classes_le_of_sum_translates_le} reduces the claim to: for every $u\in\mathcal G$, the sum over
+$\varphi\in\mathcal Q$ of the inner sums at the classes $[u\,\varphi_{\mathrm{out}}]$ is at most
+$\#\mathcal Q\cdot\tau^{l+1}/N^{kf}$. Each inner sum is bounded by a sum over the lattices in
+$u\,\widehat{\cO}^{\,\kappa}$ of a weight (\leanname{tsum_discriminant_inv_le_of_out_eq}); for
+each such lattice $L$ the sum over $\varphi$ is bounded through the saturated lattice of a
+subspace $V_L$ in which $L$ has finite index (\leanname{exists_sum_discWeightIfRowVanishes_le});
+and the sum over the subspaces $V$ with $\dim V+l=k$ of the inverse powers of their
+discriminants is bounded by \leanname{tsum_sublatticeDiscriminant_inv_le}, which rests on
+\leanname{siegel_lemma}. By
+\leanname{mul_rootDiscr_pow_le_tailScale_pow_div} the resulting constant is at most
+$\tau^{l+1}/b^f=(N^k/b)^f\cdot\tau^{l+1}/N^{kf}\le\#\mathcal Q\cdot\tau^{l+1}/N^{kf}$.
+\end{proof}
+
+\smallskip\noindent\textbf{Schur's test on an orbit.}
+File \leanfile{New/Spanning/RemainingTerms/SchurOrbit} (1003 lines; ``Schur's test for one
+orbit''). For a term $\gamma$ over $(c,s,c')$ let
+$\mathcal O_{c,c'}(\gamma)=\mathsf U_c^0\,\gamma\,\mathsf U_{c'}^0$ be its orbit. The gauges are
+\begin{align*}
+\mathrm{mn}_j(\gamma)&=\abs{\Nm_{E/\Q}\delta_j(Z(\gamma))}\big/N^{2(j-\varrho)f},\\
+\mathrm{mg}_j(c,c',\gamma)&=\abs{\Nm_{E/\Q}\,\delta_{\mathcal S_j}(Z(\gamma))}\big/\bigl(\mathrm{ind}_j([\gamma]_{c,c'})\,\mathrm{ind}_j([\gamma]_{c,c'}^{-1})\,N^f\bigr),\\
+\mathrm{Mg}_j(c,c',\gamma)&=\max\bigl(\mathrm{mg}_j(c,c',\gamma),\ \abs{\mathsf g}(\gamma)\bigr)
+\end{align*}
+(\leanname{minorNorm}, with $j-\varrho$ truncated; \leanname{minorGauge};
+\leanname{maxGauge}), where $\delta_{\mathcal S_j}$ is the minor on the rows and columns
+$\mathcal S_j=\{a\le\varrho:a<j\ \text{or}\ a=\varrho\}$ and $\mathrm{ind}_j(g)$ is the index
+\leanname{isotropicRowsIndex}. The orbit bound is
+$\mathrm{ob}_j(x)=\tau^2\sqrt{\mathcal D_j/\bigl(n_p\,(M^{2\min(\varrho,j)f}x)^k\bigr)}$
+(\leanname{orbitBound}).
+
+\begin{theorem}\lean{Filling.sq_tsum_amplitudeMajorant_doubleCoset_le}{New/Spanning/RemainingTerms/SchurOrbit}\label{thm:p6-schur}
+Assume \textup{(R)} and \textup{(A)}. Let $c,c'$ be classes, $s$ a reduction,
+$j\in\{0,\dots,\varrho+1\}$ with $j\ne0$, and $\gamma\in\Gamma(c,s,c')$ with $\mathrm{CR}_j(\gamma)$.
+Put $i=\min(\varrho,j)$. Then, in $[0,\infty]$,
+\[
+\Bigl(\ \sideset{}{'}\sum_{\delta\in\mathcal O_{c,c'}(\gamma)}\widehat a^{\,\mathrm{cut}}(c,c',\delta)\Bigr)^{2}
+\ \le\ \Bigl(\nu\cdot d_S\cdot\tau^2\cdot\bigl(b^{13}/M^2\bigr)^{\,i\,k\,f}\Bigr)^{2}\cdot
+\Bigl(\frac{N^{f}}{\mathrm{mg}_j(c,c',\gamma)}\Bigr)^{k}.
+\]
+\end{theorem}
+
+\begin{lemma}\lean{Filling.tsum_amplitudeMajorant_orbit_le}{New/Spanning/RemainingTerms/SchurOrbit}\label{lem:p6-orbit}
+Under the hypotheses of Theorem~\ref{thm:p6-schur} assume also
+$\abs{\mathsf g}(\gamma)\le N^f\cdot\mathrm{mn}_j(\gamma)$. Then, in $[0,\infty]$,
+\[
+\sideset{}{'}\sum_{\delta\in\mathcal O_{c,c'}(\gamma)}\widehat a^{\,\mathrm{cut}}(c,c',\delta)\ \le\
+\nu\cdot\mathrm{ob}_j\bigl(\mathrm{Mg}_j(c,c',\gamma)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p6-schur} and Lemma~\ref{lem:p6-orbit}]
+The idea is Schur's test with the weight ``ratio of frame volumes to the power $-(k+i)$''. By
+\leanname{amplitudeMajorant_sq_le} the square of a majorant is at most the product of two Schur
+integrals, one for $\delta$ and one for $\delta^{-1}$; by the Cauchy--Schwarz inequality for the
+counting measure on the orbit,
+$(\sum'\widehat a)^2\le\bigl(\sum'_\delta\mathrm{SI}(c,c',\delta)\bigr)\bigl(\sum'_\delta\mathrm{SI}(c',c,\delta^{-1})\bigr)$,
+and inversion maps $\mathcal O_{c,c'}(\gamma)$ into $\mathcal O_{c',c}(\gamma^{-1})$. Each
+factor is bounded by \leanname{tsum_schurIntegral_le}: the orbit is covered by sets of lattice
+translates of one of its points, on which the Schur weights at a boxed point are dominated by
+the translates of one function with integral at most a product $\prod_v\mathsf K_j(\gamma,v)$ of
+local constants (\leanname{tsum_orbit_le_of_isLatticeTranslate},
+\leanname{exists_tsum_schurWeight_le}); the sum of the weights is averaged over a fundamental
+domain of the column lattice (\leanname{exists_isAddFundamentalDomain_columnLattice},
+\leanname{lintegral_boxCutoff_le_of_average}), which gives the factor $\nu\cdot d_S$; and the
+local constants are bounded by \leanname{prod_kernelBound_le}.
+Applied to $\gamma$ and to $\gamma^{-1}$ (\leanname{termsOver.inv},
+\leanname{HasCellRank.inv}, \leanname{minorNorm_inv}), the two bounds multiply to the
+right side, since $N^f/\mathrm{mg}_j=\bigl(\mathrm{ind}_j(t)/\sqrt{\mathrm{mn}_j}\bigr)\bigl(\mathrm{ind}_j(t^{-1})/\sqrt{\mathrm{mn}_j}\bigr)$
+for $t=[\gamma]_{c,c'}$ (\leanname{HasCellRank.minorGauge_eq}; this is where (R) enters). For the
+lemma: under the additional hypothesis $\mathrm{Mg}_j=\mathrm{mg}_j>0$ at $\gamma$
+(\leanname{HasCellRank.maxGauge_eq}). Comparing squares, it remains to compare two real numbers:
+$d_S\le b^{2kf}=\tau^8$ (field \leanname{card_besselCoord_le} of (A)),
+$(\tau^{32})^i=((b^4)^{ikf})^2$, and two inequalities between $\mathcal D_j$, $n_p$, $M$ and $b$
+(\leanname{div_tailScale_pow_mul_identitySecondMoment_le_cellRankSecondMoment} and
+\leanname{b_pow_div_M_sq_le}: $b^{13}/M^2\le(b^4M)^{-1}$); after these the
+two sides agree by the definitions of $\mathcal D_{\mathrm{id}}$ and $n_p$.
+\end{proof}
+
+\smallskip\noindent\textbf{Bases modulo the common isotropic space; link vectors.}
+Files \leanfile{New/Spanning/RemainingTerms/Denominators} (246 lines; ``Denominators: bases of
+$A^+/I_\gamma$ and $\gamma A^+/I_\gamma$'') and \leanfile{New/Spanning/RemainingTerms/LinkVectors}
+(466 lines; ``The vectors $z^+$ and $\Upsilon_\gamma^{-1}z^+$''). Let $I_\gamma$ be the
+intersection of the spans of the columns $e_a$ and $\gamma e_a$, $a<\varrho$
+(\leanname{commonIsotropic}). Let $z^+\in E^{\mathrm{Mid}}$ be the vector with $1$ at $z$ and
+$0$ on $\kappa$, $\Omega_\gamma$ the $\mathrm{Mid}\times2$ matrix with columns $z^+$ and
+$\Upsilon_\gamma^{-1}z^+$ (\leanname{linkVectors}), and $P=\mathrm{diag}(1_\kappa,N)$
+(\leanname{positiveGram}).
+
+\begin{theorem}\lean{Filling.HasCellRank.linearIndependent_mkQ_frameImage_and_sup_eq}{New/Spanning/RemainingTerms/Denominators}\label{thm:p6-denominators}
+Assume \textup{(R)}. Let $j\in\{0,\dots,\varrho+1\}$ and $\gamma\in G(E)$ with $\mathrm{CR}_j(\gamma)$.
+Then:
+\begin{enumerate}
+\item the classes modulo $I_\gamma$ of the columns $(1f)_a$, $a\in\mathcal S_j$, are linearly
+independent over $E$, and the span of these columns together with $I_\gamma$ is the column span
+of $1f$;
+\item the same holds with $\gamma f$ in place of $1f$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both parts are instances of \leanname{linearIndependent_mkQ_col_and_colSpan_sup_eq}, a lemma
+of linear algebra over a field: for a matrix $F$, a subspace $I$ and a finite set $s$ of column
+indices such that (i) $I$ lies in the column span of $F$, (ii) $Fy\in I$ implies $y=0$ for $y$
+supported in $s$ and (iii) every $y$ can be changed on $s$ so that $Fy\in I$, the columns in $s$
+are independent modulo $I$ and span, with $I$, the column span of $F$. Take $I=I_\gamma$ and
+$s=\mathcal S_j$.
+
+For $F=\gamma f$ (\leanname{HasCellRank.linearIndependent_mkQ_frameImage_coe_and_sup_eq}): (i) is
+\leanname{commonIsotropic_le_colSpan_frameImage_coe}. (ii) is
+\leanname{HasCellRank.eq_zero_of_mem_commonIsotropic}: let $y$ be supported in $\mathcal S_j$
+with $(\gamma f)y\in I_\gamma$. Since $(\gamma f)y$ lies in the span of the $\gamma e_a$,
+$a<\varrho$, and the columns of $\gamma f$ are independent, $y_\varrho=0$, so $y$ vanishes at
+every index $\ge j$. Since $(\gamma f)y$ is also a combination $(1f)x$ of the columns of $1f$,
+the entries of $Z(\gamma)y$ at the rows $a<j$ vanish
+(\leanname{HasCellRank.frameProducts_mulVec_eq_zero_of_shared}; for $j\le\varrho$ the vector
+$Z(\gamma)y$ is supported at the row $\varrho$, and for $j=\varrho+1$ one has
+$\mathsf g(\gamma)\ne0$, the column spans of $1f$ and $\gamma f$ meet in $0$, and $y=0$). Then
+$y=0$ because $\delta_j(Z(\gamma))\ne0$
+(\leanname{HasCellRank.eq_zero_of_frameProducts_mulVec_eq_zero}, through the matrix
+\leanname{paddedLeading} of the first $j$ rows of $Z(\gamma)$ completed by rows of the identity,
+whose determinant is $\delta_j(Z(\gamma))$). (iii) is
+\leanname{HasCellRank.exists_mem_commonIsotropic}: if $\varrho<j$ there is nothing to change
+outside $\mathcal S_j$; otherwise $\mathsf g(\gamma)=0$ and the flag statement
+\leanname{HasCellRank.flagSpan_coe_sup_commonIsotropic}, that the span of the $\gamma e_a$,
+$a<\varrho$, is the sum of the span of the $\gamma e_a$, $a<j$, and $I_\gamma$, splits the part
+of $(\gamma f)y$ along the $\gamma e_a$.
+
+For $F=1f$ (\leanname{HasCellRank.linearIndependent_mkQ_frameImage_one_and_sup_eq}): (i) is
+\leanname{commonIsotropic_le_colSpan_frameImage_one}; (ii) is the case of $\gamma^{-1}$, which
+has the cell rank $j$ (\leanname{HasCellRank.inv}), since $(1f)x\in I_\gamma$ if and only if
+$(\gamma^{-1}f)x\in I_{\gamma^{-1}}$
+(\leanname{frameImage_one_mulVec_mem_commonIsotropic_iff}); (iii) is
+\leanname{HasCellRank.exists_mem_commonIsotropic} with the flag statement
+\leanname{HasCellRank.flagSpan_one_sup_commonIsotropic}. The instance (R) is a binder of the
+statement for $1f$ only; the lemmas cited for that case are stated in Lean without it.
+\end{proof}
+
+\begin{theorem}\lean{Filling.linearIndependent_linkVectors_and_prod_norm_det}{New/Spanning/RemainingTerms/LinkVectors}\label{thm:p6-linkvectors}
+Assume \textup{(R)}. Let $\gamma\in G(E)$ with $\mathsf g(\gamma)\ne0$ and let $c,c'$ be classes.
+Then the two columns of $\Omega_\gamma$ are linearly independent over $E$, and
+\[
+\prod_v\bigl\lVert\Phi_v\det\bigl(\Omega_\gamma^*P\,\Omega_\gamma\bigr)\bigr\rVert
+=N^{f}\cdot\abs{\mathsf g}(\gamma)\,\big/\,\mathrm{mg}_{\varrho+1}(c,c',\gamma).
+\]
+\end{theorem}
+
+\begin{proof}
+A term with $\mathsf g(\gamma)\ne0$ has cell rank $\varrho+1$ (\leanname{hasCellRank_last}). By
+\leanname{HasCellRank.det_gram_linkVectors_mul}, for a term of cell rank $j$ and
+$\delta=\delta_j(Z(\gamma))$ one has
+$\det(\Omega_\gamma^*P\Omega_\gamma)\cdot\delta\bar\delta=N^2\,\mathsf g(\gamma)$; hence the determinant is not zero
+and $x\mapsto\Omega_\gamma x$ is injective. For the product formula,
+\leanname{HasCellRank.minorGauge_eq} at $j=\varrho+1$, where the index
+$\mathrm{ind}_{\varrho+1}$ is $1$, gives
+$\mathrm{mg}_{\varrho+1}(c,c',\gamma)=\prod_v\lVert\Phi_v\delta_{\varrho+1}(Z(\gamma))\rVert^2/N^f$;
+take the product over $v$ of the determinant identity and insert the definition of
+$\abs{\mathsf g}$.
+\end{proof}
+
+\subsection{Size, cut, gain, count and their sum}\label{ssec:p6-sum}
+
+File \leanfile{New/Spanning/RemainingTerms/Size} (789 lines; ``The orbit bound: a bound for a
+block of amplitudes; the second moment of a set of terms'').
+
+\begin{definition}\lean{Filling.secondMoment}{New/Spanning/RemainingTerms/Size}\leanalso{Filling.linkSecondMoment}{New/Spanning/RemainingTerms/Size}\label{def:p6-moments}
+Let $V$ be a normed additive commutative group, $A\colon\mathrm{Cl}_S\times\mathrm{Res}_S\times\mathrm{Cl}_S\to V$
+a family of blocks and $\Omega\subseteq\mathrm{Res}_S$. The \emph{second moment} is the real
+number
+\[
+\mathsf E(A,\Omega)=\sum_{c}\sum_{c'}\sum_{s\in\Omega}\frac{\lVert A(c,s,c')\rVert^2}{\nu^2}.
+\]
+For $T\subseteq G(E)$ the \emph{link second moment} is the element of $[0,\infty]$
+\[
+\mathsf L(T,\Omega)=\sideset{}{'}\sum_{c}\ \sideset{}{'}\sum_{c'}\ \sideset{}{'}\sum_{s\in\Omega}\ \sideset{}{'}\sum_{\Lambda}\
+\bigl\lVert A^\flat_{T\cap\{\gamma:\,\mathrm{lk}(\gamma)=\Lambda\}}(c,s,c')\bigr\rVert^{2},
+\]
+where $\Lambda$ runs over all $E$-subspaces of $E^{\mathrm{Mid}\sqcup\mathrm{Mid}}$. It is not
+divided by $\nu^2$.
+\end{definition}
+
+The file proves Minkowski's inequality
+$\sqrt{\mathsf E(A+B,\Omega)}\le\sqrt{\mathsf E(A,\Omega)}+\sqrt{\mathsf E(B,\Omega)}$
+(\leanname{sqrt_secondMoment_add_le}) and, under (R) and (A), the comparison of full and cut
+blocks $\mathsf E(A^{\mathrm{full}}_U-A^\flat_U,\Omega)\le(b^{40})^{-1}\mathcal D_{\mathrm{id}}$ for
+every $U\subseteq G(E)$ (\leanname{secondMoment_sub_cut_le}); both are used in
+Section~\ref{sec:p5}.
+
+A reduction $s$ \emph{agrees} (\leanname{Agrees}) if the unipotent character takes equal values
+at $u,u'\in K$ with values in $\mathsf U$ whenever $\mathrm{red}(u)\,s=s\,\mathrm{red}(u')$. The
+\emph{gauge} and the \emph{size} of a term are
+\begin{gather*}
+\mathsf g^*_j(c,c',\gamma)=M^{2\min(\varrho,j)f}\cdot\mathrm{Mg}_j(c,c',\gamma),\\
+\mathrm{sz}(c,c',\gamma)=\mathrm{ob}_{\mathrm{cr}(\gamma)}\bigl(\mathrm{Mg}_{\mathrm{cr}(\gamma)}(c,c',\gamma)\bigr)
+\end{gather*}
+(\leanname{levelGauge}, \leanname{termSize}), and for $T\subseteq G(E)$ the set $\mathrm{NR}_T(c,s,c')$ (\leanname{nearRepresentativesOver})
+consists of the $\gamma\in T\cap\Gamma(c,s,c')$ such that $s$ agrees, $\gamma$ is a near
+representative for $(c,c')$ and $\mathrm{CR}_{\mathrm{cr}(\gamma)}(\gamma)$ holds.
+
+\begin{theorem}[Size]\lean{Filling.enorm_amplitudeSum_le_tsum_termSize}{New/Spanning/RemainingTerms/Size}\label{thm:p6-size}
+Assume \textup{(R)} and \textup{(A)}. Let $T\subseteq G(E)$ be stable with $T\subseteq\Gamma^*$.
+Then for all classes $c,c'$ and every reduction $s$, in $[0,\infty]$,
+\[
+\bigl\lVert A^\flat_T(c,s,c')\bigr\rVert\ \le\ \sideset{}{'}\sum_{\gamma\in\mathrm{NR}_T(c,s,c')}\nu\cdot\mathrm{sz}(c,c',\gamma).
+\]
+\end{theorem}
+
+\begin{proof}
+Split $T$ by the value $j$ of $\mathrm{cr}$; each part is stable
+(\leanname{Filling.isStable_hasCellRank}), consists of terms of cell rank $j$, and $j\ne0$ since
+a term of cell rank $0$ is not a remaining term
+(\leanname{NormOnePairOccursFrom.notMem_remainingTerms}). For one $j$ the block is bounded by
+\leanname{enorm_amplitudeSum_le_orbitBound}, as follows. If $s$ does not agree, the block is $0$
+(\leanname{amplitudeSum_eq_zero_of_not_agrees}). Otherwise split the part once more by the
+stable condition $N^f\mathrm{mn}_j(\gamma)<\abs{\mathsf g}(\gamma)$.
+\begin{enumerate}
+\item Where it holds, $\mathsf g(\gamma)\ne0$, $j=\varrho+1$ and
+$\mathrm{Mg}_j=\abs{\mathsf g}(\gamma)$. The block is unfolded with the cutoff
+(\leanname{hasSum_amplitudeSum_of_cutoff}) into a sum over near representatives $\rho$, for which
+$\abs{\mathsf g}(\rho)\ge1$ (\leanname{isIntegral_termDisc}); each integral is bounded by the open
+cell bound \leanname{enorm_integral_pairKernel_cut_le} at every infinite place, and the product
+over $v$ by $\nu\cdot\mathrm{ob}_{\varrho+1}(\abs{\mathsf g}(\rho))$
+(\leanname{enorm_amplitudeSum_le_orbitBound_top}, \leanname{prod_pairingBoundSq_le}).
+\item Where it fails, \leanname{enorm_amplitudeSum_le_of_termDiscNorm_le} bounds the block by
+the sum over the near representatives $\rho$ of the orbit sums of the majorants, and
+Lemma~\ref{lem:p6-orbit} bounds each orbit sum by $\nu\cdot\mathrm{ob}_j(\mathrm{Mg}_j(c,c',\rho))$.
+\end{enumerate}
+In both cases the representatives lie in $\mathrm{NR}_T(c,s,c')$ and the summand is
+$\nu\cdot\mathrm{sz}$ by the definition of the size; the sums over $j$ are recombined by
+\leanname{ENNReal.tsum_fiberwise}.
+\end{proof}
+
+\smallskip\noindent\textbf{The cut.}
+File \leanfile{New/Spanning/RemainingTerms/Cut} (707 lines; ``The cut: from the lattice of a
+link to the vectors common to two links''). Let $T_N=\mathrm{diag}(1_\kappa,-N)$, let $Z_z$ be the
+$2\times(\mathrm{Mid}\sqcup\mathrm{Mid})$ matrix with the $z$-row of $T_N$ on each half, and
+$Q=\tfrac12\mathrm{diag}(T_N,T_N)+N^{-1}Z_z^*Z_z$ (\leanname{linkMetric}). For a matrix $v$ over
+$E$ with rows $\mathrm{Mid}\sqcup\mathrm{Mid}$ and $e\in\GL(\Af)$ put
+$\Delta(v,e)=\abs{\Nm_{E/\Q}\det(v^*Qv)}\cdot[\det e]^2$ (\leanname{linkDiscSq}). For two terms,
+$C(\gamma,\gamma')\le E^\kappa$ is the image of $\mathrm{lk}(\gamma)\cap\mathrm{lk}(\gamma')\cap\ker Z_z$
+under restriction to the coordinates $\kappa$ of the first half (\leanname{commonLink}), and
+$i(\gamma,\gamma')=k+1-\dim(\mathrm{lk}(\gamma)\cap\mathrm{lk}(\gamma'))$
+(\leanname{linkCorank}). For a class $c$ and a subspace $V\le E^\kappa$, $\mathrm{Sat}_c(V)$ is
+the saturated lattice of $V$ in $\Lambda^0_c$; the \emph{common part} is
+$\mathrm{Sat}_c(C(\gamma,\gamma'))\cap L_{c,c'}(\gamma)$, the \emph{pair lattice} is
+$L_{12}=\mathrm{Sat}_c(C(\gamma,\gamma'))\cap L_{c,c'}(\gamma)\cap L_{c,c'}(\gamma')$, and
+$d_{12}(\gamma,\gamma')=\disc_{\dim C(\gamma,\gamma')}(L_{12})$
+(\leanname{pairDiscriminant}). $t(g)$ is the torsion index of $g\in G_f$
+(\leanname{torsionIndex}), and $\mathrm{mt}(s)\in\N$ is the product of the primes $p_i$ over the
+pairs $(w,\varepsilon)$ of a chosen place $w$ above $p_i$, $i\in\{0,1\}$, and a Boolean
+$\varepsilon$ at which the reduction $s$ meets (\leanname{meetNorm}, \leanname{MeetsAt}; the
+Boolean selects the action of $s$ at $w$ or its conjugate-inverse action, so that a place at
+which $s$ meets for both values contributes $p_i^2$).
+
+\begin{definition}\lean{Filling.LinkSplitting}{New/Spanning/RemainingTerms/Cut}\label{def:p6-splitting}
+Let $c,c'$ be classes, $j\in\{0,\dots,\varrho+1\}$, $x,i\in\N$ and $\gamma,\gamma'\in G(E)$. A
+\emph{link splitting} of type $(c,c',j,x,\gamma,\gamma',i)$ consists of a finite type
+$\mathcal C$, matrices $m_{\mathrm c}$ (columns $\mathcal C$) and $m_{\mathrm o}$ ($i$ columns)
+over $E$ with rows $\mathrm{Mid}\sqcup\mathrm{Mid}$, an element $e\in\GL_i(\Af)$ and a
+$\mathcal C\times i$ matrix $h$ over $\Af$, such that:
+\begin{enumerate}
+\item the column span of $m_{\mathrm c}$ is $\mathrm{lk}(\gamma)\cap\mathrm{lk}(\gamma')$; the
+column span of $m_{\mathrm o}$ lies in $\mathrm{lk}(\gamma)$; $m_{\mathrm o}t\in\mathrm{lk}(\gamma)\cap\mathrm{lk}(\gamma')$
+implies $t=0$; and the column span of $(m_{\mathrm c}\mid m_{\mathrm o})$ is $\mathrm{lk}(\gamma)$;
+\item $(m_{\mathrm c})_{\A}h+(m_{\mathrm o})_{\A}e$ has integral lifts for $(c,\gamma)$
+(\leanname{HasIntegralLifts});
+\item the common part is a lattice of rank $\dim C(\gamma,\gamma')$;
+\item with $d$ the discriminant of the common part in that rank,
+\[
+\bigl(t([\gamma]_{c,c'})\cdot d\cdot x\bigr)^2\cdot\Delta(m_{\mathrm o},e)\ \le\ \mathsf g^*_j(c,c',\gamma)^2 .
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Cut]\lean{Filling.nonempty_linkSplitting}{New/Spanning/RemainingTerms/Cut}\label{thm:p6-cut}
+Assume \textup{(R)}. Let $s$ be a reduction that agrees, $\gamma\in\Gamma(c,s,c')$ with
+$\mathrm{CR}_j(\gamma)$, $\gamma'\in G(E)$, and $x\in\N$ with $x\le\mathrm{mt}(s)$ such that, if
+$x\ne1$, then $\varrho<j$ and $i(\gamma,\gamma')=0$. Then a link splitting of type
+$(c,c',j,x,\gamma,\gamma',i(\gamma,\gamma'))$ exists.
+\end{theorem}
+
+\begin{proof}
+The Lean proof has 90 lines.
+\begin{enumerate}
+\item Choose a matrix $m$ with a left inverse whose column span is
+$\mathrm{lk}(\gamma)\cap\mathrm{lk}(\gamma')\cap\ker Z_z$, extend it by $u$ to a basis of
+$\mathrm{lk}(\gamma)\cap\mathrm{lk}(\gamma')$ and by $y$ to a basis of $\mathrm{lk}(\gamma)$, each
+extension orthogonal to the previous columns for $Q$ (\leanname{exists_isKernelExtension}; $Q$ is
+nondegenerate on the spaces concerned by \leanname{det_gram_linkMetric_ne_zero}).
+\item \leanname{exists_hasLevelLifts_linkDiscSq_le} gives $g\in\GL(\Af)$ such that the basis
+$((m\mid u)\mid y)$ with $g$ has level lifts and
+$t([\gamma]_{c,c'})^2\,\Delta(((m\mid u)\mid y),g)\le\bigl(M^{2\min(\varrho,j)f}\,\mathrm{mg}_j/N^f\bigr)^2$.
+By orthogonality (\leanname{HasLevelLifts.exists_orthogonal_split}, twice) $\Delta$ factors:
+$\Delta(m,a)\,\Delta(u,v_0)\,\Delta(y,v)=\Delta(((m\mid u)\mid y),g)$.
+\item The common part is a lattice of rank $\dim C$, the number of columns of $m$, and its
+squared discriminant is at most $\Delta(m,a)$ (\leanname{HasLevelLifts.discriminant_sq_le}). The
+number of columns of $y$ is $i(\gamma,\gamma')$, by counting dimensions with
+$\dim\mathrm{lk}(\gamma)=k+1$.
+\item $u$ has at most $1+(j-\varrho)$ columns, and exactly $2$ if $x\ne1$; $Z_zu$ has a left
+inverse. \leanname{minorNorm_sq_le_linkDiscSq_mul} gives
+$x^2\,\mathrm{mn}_j(\gamma)^2\le\Delta(u,v_0)\cdot G^2$ with
+$G=\max(\abs{\mathsf g}(\gamma),N^f\mathrm{mn}_j(\gamma))$. Its proof pairs $u$ with the
+link vectors of Theorem~\ref{thm:p6-linkvectors} and uses a Liouville-type inequality for Gram
+determinants (\leanname{liouville_gram}); the factor $x$ comes from
+\leanname{HasIntegralLifts.le_genIndex_det_zRowBlockDiagonal}, which uses $x\le\mathrm{mt}(s)$.
+\item The splitting is $\mathcal C=$ the columns of $(m\mid u)$, $m_{\mathrm c}=(m\mid u)$,
+$m_{\mathrm o}=y$, $e=v$. Multiplying the inequality (4) of the definition by
+$\mathrm{mn}_j^2>0$, the left side is at most
+$t^2\,\Delta(m,a)\Delta(y,v)\cdot\Delta(u,v_0)G^2=t^2\,\Delta(((m\mid u)\mid y),g)\,G^2$, which by step~2,
+\leanname{HasCellRank.maxGauge_eq} and \leanname{HasCellRank.minorGauge_eq} is at most
+$\mathsf g^*_j(c,c',\gamma)^2\,\mathrm{mn}_j^2$.
+\end{enumerate}
+\end{proof}
+
+\smallskip\noindent\textbf{The gain.}
+File \leanfile{New/Spanning/RemainingTerms/Gain} (921 lines; ``The gain: a discriminant bound
+for the common lattice of two terms over one block'').
+
+\begin{theorem}[Gain]\lean{Filling.pairDiscriminant_sq_le}{New/Spanning/RemainingTerms/Gain}\label{thm:p6-gain}
+Assume \textup{(R)}. Let $s$ be a reduction that agrees, $x\in\N$ with $x\le\mathrm{mt}(s)$,
+$\gamma,\gamma'\in\Gamma(c,s,c')$, and $j,j'$ with $\mathrm{CR}_j(\gamma)$ and
+$\mathrm{CR}_{j'}(\gamma')$. Put $X=x$ if $\varrho<j$ and $i(\gamma,\gamma')=0$, and $X=1$
+otherwise. Then
+\[
+\bigl(d_{12}(\gamma,\gamma')\cdot X\bigr)^2\ \le\ (2/M)^{2\,i(\gamma,\gamma')\,f}\cdot
+\bigl(\mathsf g^*_j(c,c',\gamma)\cdot\mathsf g^*_{j'}(c,c',\gamma')\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:p6-cut} is applied to $(\gamma,\gamma')$ and to $(\gamma',\gamma)$, with $X$ in
+the place of $x$ (if $X\ne1$ the links are equal, so $\mathsf g(\gamma')\ne0$ and $\varrho<j'$
+as well). Let $\Delta,\Delta'$ be the values $\Delta(m_{\mathrm o},e)$ of the two splittings and
+$d,d'$ the discriminants of the two common parts. Divided by $M$, the form $\mathrm{diag}(T_N,-T_N)$ pairs the complements of the two
+splittings integrally (\leanname{HasIntegralLifts.isIntMatrix_linkForm}) and nondegenerately,
+and a Liouville-type inequality for Gram determinants (\leanname{liouville_gram}) gives
+$1\le\bigl((2/M)^{2if}\bigr)^2\Delta\Delta'$ (\leanname{LinkSplitting.one_le_mul_linkDiscSq}).
+Multiplying the two inequalities (4) of Definition~\ref{def:p6-splitting} and taking square
+roots: $t\,d\cdot t'd'\cdot X^2\le(2/M)^{2if}\,\mathsf g^*_j\,\mathsf g^*_{j'}$
+(\leanname{torsionIndex_mul_discriminant_commonPart_le}), with $t,t'$ the torsion indices of
+$[\gamma]_{c,c'}$, $[\gamma']_{c,c'}$. Finally the pair lattice has index dividing $t'$ in the
+common part of $(\gamma,\gamma')$ and index dividing $t$ in that of $(\gamma',\gamma)$
+(\leanname{submoduleIndex_pairLattice_dvd_torsionIndex}), so $d_{12}\le d\,t'$ and
+$d_{12}\le d'\,t$ (\leanname{isLatticeOfRank_and_pairDiscriminant_le}), and
+$d_{12}^2\le t\,d\cdot t'd'$.
+\end{proof}
+
+The file also shows $\mathsf g^*_j(c,c',\gamma)\le H_S$ for a near term over a block with
+$\mathrm{CR}_j(\gamma)$, under (R) and (A) (\leanname{IsNear.levelGauge_le}); hence
+$d_{12}\le H_S$ for near pairs.
+
+\smallskip\noindent\textbf{The count.}
+File \leanfile{New/Spanning/RemainingTerms/Count} (214 lines; ``The sum over pairs of near
+terms''). A pair $q=(\gamma,\gamma')$ is a \emph{near pair over an agreeing block} for $(c,c')$
+(\leanname{IsNearPairOverAgreeingBlock}) if both are near representatives for $(c,c')$ with
+$\mathrm{CR}_{\mathrm{cr}}$, and there is a reduction $s$ that agrees with
+$\gamma,\gamma'\in\Gamma(c,s,c')$. For $l\in\N$, $\mathrm{NP}_l(c,c')$
+(\leanname{boundedDiscNearPairs}) is the set of such pairs with $\dim C(\gamma,\gamma')+l=k$ and
+$d_{12}(\gamma,\gamma')\le H_S$.
+
+\begin{theorem}[Count]\lean{Filling.sum_pairDiscriminant_inv_le}{New/Spanning/RemainingTerms/Count}\label{thm:p6-count}
+Assume \textup{(R)} and \textup{(A)}. For every natural number $l\le n^3$, in $[0,\infty]$,
+\[
+\sum_{c}\sum_{c'}\ \sideset{}{'}\sum_{q\in\mathrm{NP}_l(c,c')}\bigl(d_{12}(q_1,q_2)^k\bigr)^{-1}\ \le\ \tau^{\,l+2}\cdot n_p .
+\]
+\end{theorem}
+
+\begin{proof}
+If $k<l$ the index sets are empty. Otherwise put $r=k-l$. For fixed $c$, a pair
+$(c';\gamma,\gamma')$ in $\mathrm{NP}_l(c,c')$ determines a label $t\in\mathrm{red}(\mathsf S)$
+(\leanname{exists_isLabelledPair_of_isNearPairOverAgreeingBlock}) and the lattice $L=L_{12}$,
+of rank $r$, inside $\Lambda^0_c$, with $\disc_r(L)\le H_S$ and
+$L\le L_{c,c'}(\gamma)$, $L\le L_{c,c'}(\gamma')$. The number of pairs with given $(t,L)$ is at
+most the square of the count of Theorem~\ref{thm:p6-framecount}, that is $b^{2e}$ with
+$e=2000n^6(l+1)f$, and $b^{2e}\le\tau$ since $2e\le10^5n^9f$ for $l\le n^3$
+(\leanname{two_mul_count_exponent_le}, \leanname{pow_le_tailScale}). By the
+counting lemma \leanname{tsum_le_tsum_mul_of_encard_le} the sum over pairs is at most $\tau$
+times $\#\mathrm{red}(\mathsf S)$ times the sum over $L$ of $(\disc_r(L)^k)^{-1}$, and
+Theorem~\ref{thm:p6-latticesum} bounds the sum over $c$ and $L$ by
+$(\#\mathrm{Cl}_S/N^{kf})\,\tau^{l+1}$. The product is $\tau^{l+2}n_p$.
+\end{proof}
+
+\smallskip\noindent\textbf{The sum.}
+File \leanfile{New/Spanning/RemainingTerms/Sum} (836 lines; ``The remaining terms: a bound for
+their sum''). Two terms are \emph{in the same link class} (\leanname{InSameLinkClass}) if
+$\mathsf g(\gamma)\ne0$, $\mathsf g(\gamma')\ne0$ and $\mathrm{lk}(\gamma)=\mathrm{lk}(\gamma')$.
+The three estimates are combined in \leanname{sum_termSize_mul_le}: let $P(c,c')$ be sets of
+near pairs over agreeing blocks and $B\ge0$; if for every pair in $P(c,c')$ there are reals
+$\eta>0$ and $D$ with $(d_{12}\eta)^2\le\mathsf g^*_{\mathrm{cr}(\gamma)}\mathsf g^*_{\mathrm{cr}(\gamma')}$,
+$\mathcal D_{\mathrm{cr}(\gamma)}\le D$, $\mathcal D_{\mathrm{cr}(\gamma')}\le D$ and
+$\tau^{(k-\dim C(\gamma,\gamma'))+6}D/\eta^k\le B$, then
+$\sum_c\sum_{c'}\sum'_{q\in P(c,c')}\mathrm{sz}(c,c',q_1)\,\mathrm{sz}(c,c',q_2)\le\tau\cdot B$.
+Indeed, by the definition of the orbit bound the product of two sizes is
+$\tau^4\sqrt{\mathcal D_{\mathrm{cr}(\gamma)}\mathcal D_{\mathrm{cr}(\gamma')}}\big/\bigl(n_p\,(\mathsf g^*\mathsf g^{*\prime})^{k/2}\bigr)
+\le\tau^4D/(n_p\,(d_{12}\eta)^k)$, which is at most $B/(\tau^{l+2}n_p)\cdot(d_{12}^k)^{-1}$ for
+$l=k-\dim C$; Theorem~\ref{thm:p6-count} sums this to $B$ for each $l\le n^3$, and
+$n^3+1\le\tau$.
+
+\begin{theorem}\lean{Filling.sum_termSize_mul_not_inSameLinkClass_le}{New/Spanning/RemainingTerms/Sum}\label{thm:p6-apart}
+Assume \textup{(R)} and \textup{(A)}. Then, in $[0,\infty]$,
+\[
+\sum_c\sum_{c'}\ \sideset{}{'}\sum_{q}\ \mathrm{sz}(c,c',q_1)\cdot\mathrm{sz}(c,c',q_2)\ \le\ \mathcal D_{\mathrm{id}}\big/b^{kf},
+\]
+where for given $c,c'$ the index $q$ runs over the near pairs over agreeing blocks for $(c,c')$
+that are not in the same link class.
+\end{theorem}
+
+\begin{theorem}\lean{Filling.sum_termSize_mul_inSameLinkClass_le}{New/Spanning/RemainingTerms/Sum}\label{thm:p6-same}
+Assume \textup{(R)} and \textup{(A)}. Let $z\ne0$ be a natural number. Then, in $[0,\infty]$,
+\[
+\sum_c\sum_{c'}\ \sideset{}{'}\sum_{q}\ \mathrm{sz}(c,c',q_1)\cdot\mathrm{sz}(c,c',q_2)\ \le\ \bigl(b^{2f}/z\bigr)^k\cdot\mathcal D_{\mathrm{main}},
+\]
+where for given $c,c'$ the index $q$ runs over the near pairs over agreeing blocks for $(c,c')$
+that are in the same link class and for which there exists a reduction $s$ with
+$z\le\mathrm{mt}(s)$ and $q_1\in\Gamma(c,s,c')$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:p6-apart} and~\ref{thm:p6-same}]
+Both apply \leanname{sum_termSize_mul_le}, with the gain of Theorem~\ref{thm:p6-gain}. For
+Theorem~\ref{thm:p6-apart} take $B=\mathcal D_{\mathrm{id}}/\tau^{10}$, so that
+$\tau B\le\mathcal D_{\mathrm{id}}/\tau^4=\mathcal D_{\mathrm{id}}/b^{kf}$. If $i(\gamma,\gamma')=0$
+the links are equal; as the pair is not in the same link class, $\mathsf g(\gamma)=\mathsf g(\gamma')=0$,
+neither cell rank is $\varrho+1$, $\dim C=k$, and $\mathcal D_j=\mathcal D_{j'}=\mathcal D_{\mathrm{id}}/\tau^{16}$:
+take $\eta=1$, $D=\mathcal D_{\mathrm{id}}/\tau^{16}$, and the budget is
+$\tau^6\mathcal D_{\mathrm{id}}/\tau^{16}=B$. If $i=i(\gamma,\gamma')\ne0$ then $k-\dim C\le i+1$;
+take $\eta=(M/2)^{if}$ and $D=\mathcal D_{\mathrm{main}}$; the budget
+$\tau^{i+7}\mathcal D_{\mathrm{main}}/(M/2)^{ifk}\le B$ follows from the field
+\leanname{mainSecondMoment_le} of (A),
+$\mathcal D_{\mathrm{main}}\le(M/b^6)^{kf}\mathcal D_{\mathrm{id}}$, and $b^{19}\le M$
+(\leanname{pow_mul_mainSecondMoment_div_le}): here the gain $(M/2)^{-ifk}$ of one differing
+link vector cancels the excess of $\mathcal D_{\mathrm{main}}$ over $\mathcal D_{\mathrm{id}}$. For
+Theorem~\ref{thm:p6-same} take $B=\tau^7\mathcal D_{\mathrm{main}}/z^k$; then
+$\tau B=(b^{2f}/z)^k\mathcal D_{\mathrm{main}}$ since $\tau^8=b^{2kf}$. For a pair of the index
+set the reduction $s$ of the last condition is the reduction of the near pair
+(\leanname{eq_of_mem_termsOver}), $i(\gamma,\gamma')=0$ and $\varrho<\mathrm{cr}(\gamma)$, so
+Theorem~\ref{thm:p6-gain} with $x=z$ gives $(d_{12}z)^2\le\mathsf g^*\mathsf g^{*\prime}$; take
+$\eta=z$, $D=\mathcal D_{\mathrm{main}}$, and $k-\dim C\le1$.
+\end{proof}
+
+\begin{theorem}\lean{Filling.secondMoment_remainingTerms_le}{New/Spanning/RemainingTerms/Sum}\label{lean:secondMoment_remainingTerms_le}\label{thm:p6-remaining}
+Assume \textup{(R)} and \textup{(A)}. Let $w\ge0$ be real and $\Omega\subseteq\mathrm{Res}_S$.
+If, in $[0,\infty]$,
+\[
+\mathsf L\bigl(\{\gamma\in G(E):\mathsf g(\gamma)\ne0\},\ \Omega\bigr)\ \le\ w\cdot\nu^2,
+\]
+then
+\[
+\mathsf E\bigl(A^\flat_{\Gamma^*},\ \Omega\bigr)\ \le\ w+\mathcal D_{\mathrm{id}}\big/b^{kf}.
+\]
+\end{theorem}
+
+\begin{proof}
+For a stable $T\subseteq\Gamma^*$ and a block, split $T$ into the pieces
+$T\cap\{\mathsf g\ne0,\ \mathrm{lk}=\Lambda\}$, one for each subspace $\Lambda$, and the piece
+$T\cap\{\mathsf g=0\}$ (\leanname{piece}); each piece is stable (\leanname{IsStable.inter_piece}). By Theorem~\ref{thm:p6-size} for each piece and
+the expansion of the square of a sum of norms
+(\leanname{enorm_amplitudeSum_sq_le}),
+\[
+\lVert A^\flat_T(c,s,c')\rVert^2\le\sideset{}{'}\sum_\Lambda\bigl\lVert A^\flat_{T\cap\{\mathsf g\ne0,\,\mathrm{lk}=\Lambda\}}(c,s,c')\bigr\rVert^2
++\nu^2\sideset{}{'}\sum_{q}\mathrm{sz}(c,c',q_1)\,\mathrm{sz}(c,c',q_2),
+\]
+the second sum over the pairs of elements of $\mathrm{NR}_T(c,s,c')$ that are not in the same
+link class (two representatives of different pieces are not in the same link class). Apply this to $T=\Gamma^*$ (\leanname{isStable_remainingTerms}), for which
+$\Gamma^*\cap\{\mathsf g\ne0\}=\{\mathsf g\ne0\}$, and sum over $c,c'$ and $s\in\Omega$. The first
+terms sum to $\mathsf L(\{\mathsf g\ne0\},\Omega)\le w\nu^2$. A pair determines its reduction
+(\leanname{eq_of_mem_termsOver}), so the second terms sum to at most $\nu^2$ times the sum of
+Theorem~\ref{thm:p6-apart}. Dividing by $\nu^2>0$ gives the claim.
+\end{proof}
+
+\begin{theorem}\lean{Filling.linkSecondMoment_le_of_le_meetNorm}{New/Spanning/RemainingTerms/Sum}\label{lean:linkSecondMoment_le_of_le_meetNorm}\label{thm:p6-meet}
+Assume \textup{(R)} and \textup{(A)}. Let $\Omega\subseteq\mathrm{Res}_S$ and let $z\ne0$ be a
+natural number with $z\le\mathrm{mt}(s)$ for every $s\in\Omega$. Then, in $[0,\infty]$,
+\[
+\mathsf L\bigl(\{\gamma\in G(E):\mathsf g(\gamma)\ne0\},\ \Omega\bigr)\ \le\ \bigl(b^{2f}/z\bigr)^k\cdot\mathcal D_{\mathrm{main}}\cdot\nu^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+For a subspace $\Lambda$ the set $\{\mathsf g\ne0\}\cap\{\mathrm{lk}=\Lambda\}$ is stable and
+contained in $\Gamma^*$. By Theorem~\ref{thm:p6-size} applied twice
+(\leanname{enorm_amplitudeSum_mul_le}), the square of its block over $(c,s,c')$ is at most
+$\nu^2$ times the sum of $\mathrm{sz}\cdot\mathrm{sz}$ over the pairs of its near
+representatives; for $s\in\Omega$ such a pair is a near pair over an agreeing block, in the same
+link class, with $z\le\mathrm{mt}(s)$ and first term over $(c,s,c')$. The map from
+$((s,\Lambda),q)$ to $q$ is injective, since a pair determines $s$ and $\Lambda$. Summing over
+$c,c'$ and applying Theorem~\ref{thm:p6-same} gives the bound.
+\end{proof}
+
+
+\subsection{The main term: sieve systems, the sieve over all places, global to local}\label{ssec:p6-sieve}
+
+The main term is the link second moment over the terms with $\mathsf g(\gamma)\ne0$. A block of
+such terms with one link is a finite sum of orbit sums indexed by \emph{heads}
+$p=(p_0,\dots,p_{\varrho-1},t)$, the diagonal entries of the Weyl element in the decomposition
+$\gamma=u^{-1}w_p\sigma u'$ of the big cell, and each orbit sum factors into a Kloosterman sum at
+a finite set $T$ of finite places and an orbital integral at the infinite places. The square of
+the block is thus a sum over pairs of heads with a common last entry of a product of local
+densities. The sieve removes the entries of the heads one at a time: by Poisson summation over
+$E\subseteq\prod_v\C\times E_T$, the sum of a density over a common entry is at most a constant
+times its integral over that entry (the density one step lower) plus a sum over nonzero
+frequencies, which is small because the densities decay in the frequency. Only an inequality for
+nonnegative functions is needed, so the summation formula is used in a one-sided form.
+
+File \leanfile{New/Spanning/MainTerm/SieveSystem} (330 lines; ``Sieve systems over places:
+products, positivity and lower semicontinuity'').
+
+\begin{definition}\lean{SieveSystem}{New/Spanning/MainTerm/SieveSystem}\label{def:p6-sievesystem}
+Let $C$ be a commutative ring with a measure and $V$ a topological space. A \emph{head} is a
+sequence $p\colon\N\to V$; $p[i\mapsto x]$ is $p$ with the value at $i$ replaced by $x$. Let
+$u\colon C\to V$, $\iota\colon V\to C$, $\ell\in\N$, forms
+$J\colon\N\to(\N\to V)\to(\N\to V)\to\C$, a function $\psi\colon C\to\C$, a real $B_0$, weights
+$\Lambda\colon\N\to(\N\to V)\to\R$ and a decay $\beta\colon C\to\R$ be given. They form a
+\emph{sieve system}, $\text{\leanname{SieveSystem}}(u,\iota,\ell,J,\psi,B_0,\Lambda,\beta)$, if:
+\begin{enumerate}
+\item $\psi(0)=1$;
+\item for all $i\le\ell$, heads $p,q$ and $\xi\in C$, the function
+$g(c)=\psi(\xi c)\,J_{i+1}\bigl(p[i\mapsto u(c)],q[i\mapsto u(c)]\bigr)$ is integrable on $C$; if
+$\xi=0$ then $\int_Cg=J_i(p,q)$; and if $\xi$ is a unit then
+$\bigl\lVert\int_Cg\bigr\rVert\le\beta(\xi)\,\bigl(\Lambda_i(p)\Lambda_i(q)\bigr)$;
+\item for every finite family of heads $(a_i)$ and $t\in V$ with $a_i(\ell)=t$ for all $i$, the
+matrix $\bigl(J_{\ell+1}(a_i,a_j)\bigr)_{i,j}$ is positive semidefinite;
+\item $(p,q)\mapsto J_{\ell+1}(p,q)$ is continuous;
+\item $\lVert J_0(p,q)\rVert\le B_0$ for all $p,q$;
+\item for all $i<\ell$ and heads $p,q$, if $\xi=\iota(p_i)-\iota(q_i)$ is a unit then
+$\lVert J_{i+1}(p,q)\rVert\le\beta(\xi)\,\bigl(\Lambda_{i+1}(p)\Lambda_{i+1}(q)\bigr)$.
+\end{enumerate}
+\end{definition}
+
+The file proves that a sieve system on $C$ and sieve systems on $\C$ indexed by a finite set $\tau$
+multiply to a sieve system on $(\tau\to\C)\times C$ with the product forms
+(\leanname{SieveSystem.pi}), that $\sum_{p,q}J_{i+1}(a_p,a_q)\ge0$ for $i\le\ell$ and heads with a
+common entry of index $i$ (\leanname{SieveSystem.sum_nonneg}), and that this sum is lower
+semicontinuous in the heads (\leanname{SieveSystem.lowerSemicontinuousAt_sum}). The weights at
+$\C$ are $\mathrm{hw}_{R,K,i}(p)=\prod_{l<i}w_l$ with $w_l=\max(1,\abs{p_0\cdots p_l}^{-1})^K$ if
+$\abs{p_0\cdots p_l}\le R$ and $w_l=0$ otherwise (\leanname{headWeight}), and
+$\mathrm{dp}_e(x)=x^e\min(1,x)^6$ (\leanname{dampedPower}).
+
+\smallskip\noindent\textbf{Frequencies.}
+File \leanfile{New/Spanning/MainTerm/Frequencies} (282 lines; ``Sums over frequencies''). For
+$\nu\in E$ let $\mathrm{den}(\nu)$ be the denominator ideal (\leanname{denominator}).
+
+\begin{theorem}\lean{sum_height_inv_cube_le}{New/Spanning/MainTerm/Frequencies}\label{thm:p6-frequencies}
+Let $E$ be a totally complex number field with chosen embeddings $\Phi_v$ and $f$ infinite
+places. For every finite subset $X$ of $E$,
+\[
+\sum_{\nu\in X}\Bigl(\prod_v\bigl(\max(1,\abs{\Phi_v\nu})^{-1}\bigr)^{6}\Bigr)\cdot\bigl(\Nm(\mathrm{den}\,\nu)^{-1}\bigr)^3
+\ \le\ \bigl(64\cdot38\cdot e^4\bigr)^f .
+\]
+\end{theorem}
+
+\begin{proof}
+Group the sum by the denominator $\mathfrak b$. The elements of $X$ with denominator
+$\mathfrak b$ fall into $\Nm\mathfrak b$ classes modulo the integers, and a sum of
+$\prod_v\max(1,\abs{\Phi_v\nu})^{-6}$ over elements that pairwise differ by integers is at most
+$(64\cdot38)^f$, by sorting them into squares of side $1/2$ at each place (\leanname{squareCorner},
+\leanname{squareIndex}); so the sum over the elements with denominator $\mathfrak b$ is at most
+$\Nm\mathfrak b\cdot(64\cdot38)^f$ (\leanname{sum_weight_filter_denominator_eq_le}). There
+remains $(64\cdot38)^f\sum_{\mathfrak b}(\Nm\mathfrak b)^{-2}$, and the sum over ideals is at most
+$\exp(2[E:\Q])=e^{4f}$.
+\end{proof}
+
+\smallskip\noindent\textbf{One-sided Poisson summation and the sieve.}
+File \leanfile{New/Spanning/MainTerm/GlobalSieve} (1206 lines; ``One-sided Poisson summation,
+sums over frequencies, and the sieve over all places''). Let $T$ be a finite set of finite
+places of $E$, $E_T$ the product of the completions at $T$ (\leanname{LocProd}), $\cO_T$ its ring
+of integers, $y_T$ the image of $y\in E$, and $\cO_E^T\subseteq E$ the ring of elements integral
+at every place outside $T$ (\leanname{ratIntegralOff}). The character of $E_T$ is
+$\psi_T(x)=\psi_f(-\varpi^{-1}x)$ (\leanname{charOnPlaces}, with $x$ extended by $0$ outside
+$T$), and on $\prod_v\C\times E_T$ the character is
+$\psi_{\infty,T}(x_\infty,x_T)=\prod_v\exp(x_v-\bar x_v)\cdot\psi_T(x_T)$ (\leanname{globalChar}).
+For $l\colon\{v\}\to\C$ and $t\in E$, $\mathrm{rp}_l(t)=\bigl((l_v\Phi_v(t))_v,\,t_T\bigr)$
+(\leanname{ratPoint}).
+
+\begin{lemma}[One-sided Poisson summation]\lean{Filling.sum_ratPoint_le_mul_add_integral_of_fourier_le}{New/Spanning/MainTerm/GlobalSieve}\label{lem:p6-poisson}
+Let $S$ be a filling over $E$ and $T$ a finite set of finite places. Let
+\begin{enumerate}
+\item $r_v>0$ be real numbers, one for each infinite place;
+\item $\mathcal V$ be a finite set of units of $E$ contained in $\cO_E^T$;
+\item $\beta\colon\prod_v\C\times E_T\to\R$ and $\varepsilon,M_0\in\R$ be such that for every
+finite set $X$ of nonzero elements of $\cO_E^T$,
+$\sum_{y\in X}\beta\bigl(\mathrm{rp}_{l}(y)\bigr)\le\varepsilon$ with
+$l_v=\bigl(2\pi i/\Phi_v\varpi\bigr)/r_v$;
+\item $\phi\colon\prod_v\C\times E_T\to\R$ be integrable with $\phi\ge0$, and $M_0\ge0$;
+\item $\phi$ be lower semicontinuous at $\mathrm{rp}_r(t)$ for every $t\in\mathcal V$;
+\item for every unit $\xi$ of the ring $\prod_v\C\times E_T$,
+$\bigl\lVert\int\psi_{\infty,T}(\xi x)\,\phi(x)\,dx\bigr\rVert\le\beta(\xi)\,M_0$.
+\end{enumerate}
+Then
+\[
+\sum_{t\in\mathcal V}\phi\bigl(\mathrm{rp}_r(t)\bigr)\ \le\ \frac{\vol(\widehat{\cO})}{\prod_vr_v^2}\cdot\Bigl(\varepsilon M_0+\int\phi\Bigr),
+\]
+where $\vol(\widehat{\cO})=2^{f}/\sqrt{\abs{\disc E}}$ is the constant \leanname{volÔ}.
+\end{lemma}
+
+\begin{proof}
+Extend $\phi$ to a function $G$ on the adeles of $E$ by the indicator of $\widehat{\cO}$ at the
+places outside $T$ and the scaling by $r$ at the infinite places
+(\leanname{extendToAdeles}). Its Fourier transform at $y/\varpi$, $y\in E$, vanishes unless $y$
+is a $T$-integer, and for a $T$-integer $y$ its norm is $c=\vol(\widehat{\cO})/\prod r_v^2$ times
+$\bigl\lVert\int\psi_{\infty,T}(\mathrm{rp}_l(y)x)\phi(x)dx\bigr\rVert$. At $y=0$ this integral
+is $\int\phi$; for $y\ne0$ the point $\mathrm{rp}_l(y)$ is a unit, hypothesis~(6) applies, and
+hypothesis~(3) sums the bounds. Hence the sum of the norms of the transform of $G$ over any
+finite set of rational points is at most $c(\varepsilon M_0+\int\phi)$. The library statement
+\leanname{IsDualFamily.sum_le_of_fourier} (for a nonnegative integrable function on the adeles
+of a totally complex field, lower semicontinuous at the rational points concerned, the sum of
+its values at rational points is at most any bound for the finite sums of the norms of its
+transform at rational points) concludes, since $G$ at the image of $t$ is $\phi(\mathrm{rp}_r(t))$.
+\end{proof}
+
+At an infinite place $v$ let $\kappa_v=\re\bigl(M\Phi_v(\varpi)/(2\pi i)\bigr)$
+(\leanname{realM}) and $\mathrm{fs}_v(a)=\kappa_v^{2(\varrho-a)}/N$ (\leanname{frameScaleSq}).
+The constants of the sieve are
+\[
+\mathrm{pc}(a)=\frac{\vol(\widehat{\cO})}{\prod_v\mathrm{fs}_v(a)^2},\qquad
+\mathrm{dc}=\prod_v\Theta\cdot\Bigl(\frac{\abs{\kappa_v}^{2\varrho+1}}{MN}\Bigr)^{k-n^7}
+\]
+(\leanname{poissonConst}, \leanname{decayConst}), with $\Theta$ the constant \leanname{scaledVolumeRatio} of the shape, and the decay at $T$ is
+$\mathrm{fd}_T(\xi)=\sqrt{[\xi]}^{\,k-n^7}\big/[\cO_T:\{r:\xi r\in\cO_T\}]^3\cdot b^{n^9f}$
+(\leanname{frequencyDecay}). The difference $k-n^7$ is exact for a filling (field
+\leanname{pow_chain}). For $p\colon\{0,\dots,\varrho-1\}\to E^\times$ and $t\in E^\times$,
+$\mathrm{pad}(p,t)$ is the head with entries $p_a$ for $a<\varrho$, $t$ at $\varrho$ and $1$
+after (\leanname{padTuple}); $\mathrm{uo}(c)$ is $c$ if $c$ is a unit and $1$ otherwise
+(\leanname{unitOrOne}); the weights at $T$ are \leanname{finHeadWeight}.
+
+\begin{theorem}[The sieve]\lean{Filling.sieve}{New/Spanning/MainTerm/GlobalSieve}\label{thm:p6-sieve}
+Assume \textup{(A)}; let $T$ be a finite set of finite places of $E$. Let
+\begin{enumerate}
+\item $\mathcal A$ be a finite set of units of $E$ with $t\in\cO_E^T$ and $t^{-1}\in\cO_E^T$ for
+every $t\in\mathcal A$;
+\item $M^{-1}\in\cO_E^T$;
+\item $J_T$ be forms on pairs of heads in $E_T^\times$ and $m_T$ a real number such that
+$\text{\leanname{SieveSystem}}\bigl(\mathrm{uo},\iota_T,\varrho,J_T,\psi_T,m_T,\text{\leanname{finHeadWeight}}(n^6),\mathrm{fd}_T\bigr)$
+holds on the ring $E_T$, with $\iota_T(w)=(M^{-1})_T\cdot w^{-1}$;
+\item $U_0\subseteq\mathcal A$ be a finite set of units.
+\end{enumerate}
+For $p\colon\{0,\dots,\varrho-1\}\to\mathcal A$ and $t\in E^\times$ put
+$x_v(p,t)_i=\mathrm{uo}\bigl(\mathrm{fs}_v(i)\cdot\Phi_v(\mathrm{pad}(p,t)_i)\bigr)\in\C^\times$ and
+$y(p,t)_i=(\mathrm{pad}(p,t)_i)_T$. Then, with $J^{(v)}$ the forms \leanname{bandLimit} of the
+Bessel system of $S$ at $v$ and $\deg_v$ its degree,
+\begin{multline*}
+\re\sum_{t\in U_0}\ \sum_{p,q}\Bigl(\prod_vJ^{(v)}_{n}\bigl(x_v(p,t),x_v(q,t)\bigr)\Bigr)\cdot J_{T,n}\bigl(y(p,t),y(q,t)\bigr)\\
+\le\ \Bigl(\prod_{i<n}\mathrm{pc}(i)\Bigr)\cdot\Bigl(\Bigl(\prod_v\frac{1+(b^{-1})^{10}}{\deg_v}\Bigr)\cdot m_T+b^{\,2403\,n^9f}\cdot\mathrm{dc}\Bigr),
+\end{multline*}
+the inner sum over all $p,q\colon\{0,\dots,\varrho-1\}\to\mathcal A$.
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+\item By \leanname{SieveSystem.pi}, the system $J_T$ and the systems $J^{(v)}$ (the first part
+of the local bounds \leanname{HasLocalBounds} of each Bessel system, see
+Theorem~\ref{thm:p6-localbounds}) multiply to a sieve system of length $\varrho$ on
+$\prod_v\C\times E_T$ with bottom bound $m=\bigl(\prod_v(1+b^{-10})/\deg_v\bigr)m_T$.
+\item For $i\le n$ let $\Sigma_i$ be the sum over $t\in\mathcal A$ and over pairs of heads of
+length $i$ with entries in $\mathcal A$ and common entry $t$ of index $i-1$ of the real part of
+$J_i$ at the scaled heads (\leanname{densitySum}). The left side of the theorem is at most
+$\Sigma_n$: the terms are nonnegative (\leanname{SieveSystem.sum_nonneg}) and $U_0\subseteq\mathcal A$.
+\item One step (\leanname{densitySum_succ_le_mul_densitySum_add}): for fixed lower entries,
+split the pairs $(p,q)$ of heads of length $i$ by whether their entries of index $i-1$
+coincide. Pairs with different entries are bounded by property~(6)
+(\leanname{re_le_of_last_entries_ne}); for a common entry, Lemma~\ref{lem:p6-poisson} with
+$r_v=\mathrm{fs}_v(i-1)$, whose hypotheses are supplied by properties (2)--(4) of the system,
+gives $\Sigma_{i}\le\mathrm{pc}(i-1)\cdot(\Sigma_{i-1}+\text{error})$.
+\item The decay sums to at most $\varepsilon=\mathrm{dc}\cdot b^{2002n^9f}$ over the nonzero
+$T$-integers: at the infinite places by the damped power, at $T$ by $\mathrm{fd}_T$, through
+Theorem~\ref{thm:p6-frequencies} (\leanname{sum_frequencies_le}, \leanname{BoundsDecay}).
+The sums of the weights over heads are bounded by $\Gamma\prod_{a<i}\mathrm{pc}(a)$ with
+$\Gamma=b^{400n^9f}$. Iterating step~3 (\leanname{densitySum_le}) gives
+$\Sigma_n\le\prod_{i<n}\mathrm{pc}(i)\cdot(m+2(\varrho+1)\Gamma\varepsilon)$, and
+$2(\varrho+1)\le k\le b\le b^{n^9f}$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\smallskip\noindent\textbf{Kloosterman sums and the passage to a set of places.}
+Files \leanfile{New/Spanning/MainTerm/KloostermanSum} (255 lines; ``The orbital integral at the
+finite places is a Kloosterman sum''), \leanfile{New/Spanning/MainTerm/FillingLevel} (558
+lines; ``The place and level of a set of primes, orbit sums and the set of entries'') and
+\leanfile{New/Spanning/MainTerm/GlobalToLocal} (942 lines; ``Class sums as orbit sums, and
+unfolding at a set of primes''). The objects at a finite place are those of
+\S\ref{ssec:p6-finite}: a finite place structure $P$ on a ring $A$ (\leanname{IntegralPlace}), a
+place datum $F$ with level unit $g_F$ and congruence subgroup $K(g_F)$, an intermediate group
+$K(g_F)\le Z\le K(1)$, its finite set of cosets $Z/K(g_F)$ with chosen representatives
+$\hat a$, the extended Bessel character $\chi$ and the Bessel vector
+$W_Z(y)=(\chi(y\hat a^{-1}))_a$. For $W\colon G\to\C^I$ and a measure $\mu$ the orbital integral
+is the vector $\mathrm{OI}_\mu(W,\gamma)_{(i,j)}=\int W(y)_i\overline{W(\gamma^{-1}y)_j}\,d\mu(y)$
+(\leanname{besselOrbitalIntegral}), and the Kloosterman sum is
+\[
+\mathrm{Kl}_F(x,s)=\sideset{}{'}\sum_{(w,w')}\chi(\hat w)\,\overline{\chi(\hat w')}\cdot\mathbf 1\bigl[s^{-1}\hat w^{-1}x\,\hat w'\in K(g_F)\bigr]
+\]
+(\leanname{PlaceData.kloostermanSum}), the sum over pairs of elements of the type of cosets
+\leanname{PlaceData.UnipotentCosets}, with chosen representatives $\hat w$.
+
+\begin{theorem}\lean{Floors.IntegralPlace.IsLargeLatticeData.besselOrbitalIntegral_besselVector_apply}{New/Spanning/MainTerm/KloostermanSum}\label{thm:p6-kloosterman}
+Let $F$ be a large lattice datum for the finite place structure $P$
+(Definition~\ref{def:p6-latticedata}), $\mathsf M$ its group measure, $Z$ an intermediate group,
+$x,s\in G$, and $a,a'\in Z/K(g_F)$ with $s^{-1}\hat a\,\hat a'^{-1}\in K(g_F)$. Then
+\[
+\mathrm{OI}_{\mathsf M}(W_Z,x)_{(a,a')}=\mathsf M\bigl(K(g_F)\bigr)\cdot\mathrm{Kl}_F(x,s),
+\]
+with $\mathsf M(K(g_F))$ read as a real number.
+\end{theorem}
+
+\begin{proof}
+Substitute $y\mapsto y\hat a'$ (right invariance of $\mathsf M$). The integrand
+$\chi(y\hat a'\hat a^{-1})\overline{\chi(x^{-1}y)}$ is right invariant under the open subgroup
+$K(g_F)$ of finite measure, and equals $\chi(\hat qs^{-1})\overline{\chi(x^{-1}\hat q)}$ on the
+coset $q$. The integral is $\mathsf M(K(g_F))$ times the sum over $G/K(g_F)$
+(\leanname{integral_comp_quotientMk}), and a lemma of the file identifies this sum with the
+Kloosterman sum.
+\end{proof}
+
+For a filling $S$ and a conjugation-stable finite set $T$ of finite places let
+$\mathrm{pr}_T\colon G_f\to G_T$ be the map of components at $T$ (\leanname{toPlaces}), where
+$G_T$ is the unitary group of the lattice form over $E_T$; an element of $G_f$ is
+\emph{integral off $T$} if it and its inverse have entries integral at every place outside $T$
+(\leanname{IsIntegralOff}). The orbit sum of $\gamma\in G(E)$ over a block is
+\[
+\mathrm{ca}^\sigma(c,s,c';\gamma)=\sideset{}{'}\sum_{(u,u')\in\mathsf U(E)^2}\mathbf 1_{\Gamma(c,s,c')}(u\gamma u'^{-1})\cdot a^\sigma(c,c',u\gamma u'^{-1})
+\]
+(\leanname{cosetAmplitude}).
+$\mathcal E_S$ is the finite set of the units $\delta/\delta'$ with $\delta,\delta'$ in a finite
+set of bounded nonzero integers of $E$ (\leanname{entrySet}).
+
+\begin{definition}\lean{Filling.IsFillingData}{New/Spanning/MainTerm/FillingLevel}\label{def:p6-fillingdata}
+Let $T$ be a conjugation-stable finite set of finite places, $P$ a finite place structure on
+$E_T$ and $F$ a place datum of type
+$\text{\leanname{PlaceData}}\bigl(\{1,\dots,k-(6\varrho+13)\},\ \text{lattice form over }E_T,\ \varrho+1+2\varrho+5\bigr)$.
+Then $F$ is a \emph{filling datum at $T$} if $F$ is a large lattice datum for $P$, the
+character of $P$ is $\psi_T$, and $g_F$ is the image of $M$ in $E_T^\times$. (The difference
+$k-(6\varrho+13)$ is exact for a filling.)
+\end{definition}
+
+\begin{theorem}\lean{Filling.exists_isFillingData}{New/Spanning/MainTerm/FillingLevel}\label{thm:p6-fillingdata}
+Assume \textup{(W)}. For every filling $S$ over $E$ and every conjugation-stable finite set $T$
+of finite places there exist a finite place structure $P$ on $E_T$ and a place datum $F$ of the
+type of Definition~\ref{def:p6-fillingdata} that is a filling datum at $T$.
+\end{theorem}
+
+\begin{proof}
+\leanname{exists_integralPlace} gives $P$ with character $\psi_T$. Since
+$k=(k-(6\varrho+13))+2(3\varrho+6)+1$, Theorem~\ref{thm:p6-latticedata} with the integral
+self-conjugate elements $N$ and $M$ of $E_T$ gives a lattice datum with $g_F=M$. It is large:
+the zeta bound is \leanname{idealZeta_intAdeles_pow_le} with the field
+$(\varrho+1)[E:\Q]\le2^{2\varrho}$ of the filling; $3\varrho+5<9n$ and $53n\le k-(6\varrho+13)$
+follow from $1000(2\varrho+2)\le k$; $\psi_T(x+\bar x)=1$ because $\bar\varpi=-\varpi$; and
+$G_T$ is unimodular.
+\end{proof}
+
+\begin{lemma}\lean{Filling.exists_amplitudeSum_eq_sum_cosetAmplitude}{New/Spanning/MainTerm/GlobalToLocal}\label{lem:p6-classsum}
+Assume \textup{(W)} and \textup{(A)}; let $T$ be a conjugation-stable finite set of finite
+places. Let $c,c'$ be classes, $s$ a reduction and $\Lambda$ a subspace of
+$E^{\mathrm{Mid}\sqcup\mathrm{Mid}}$, and write $T_\Lambda=\{\gamma:\mathsf g(\gamma)\ne0,\ \mathrm{lk}(\gamma)=\Lambda\}$
+(\leanname{termsOfLink}). Assume:
+\begin{enumerate}
+\item $t\in\cO_E^T$ and $t^{-1}\in\cO_E^T$ for every $t\in\mathcal E_S$;
+\item $A^\flat_{T_\Lambda}(c,s,c')\ne0$;
+\item $\delta_l(Z(\gamma))\ne0$ for every $\gamma\in\Gamma(c,s,c')$ and every $l\in\{0,\dots,\varrho\}$.
+\end{enumerate}
+Then there exist $t\in E^\times$, $\sigma\in G(E)$ and $\mathbf k\in K$ such that the
+proposition \leanname{NamesLink} holds for $(T,c,s,c',\Lambda,t,\sigma,\mathbf k)$ and
+\[
+A^\flat_{T_\Lambda}(c,s,c')=\sum_{p\colon\{0,\dots,\varrho-1\}\to\mathcal E_S}\mathrm{ca}^{\mathrm{cut}}\bigl(c,s,c';\ w_{\mathrm{pad}(p,t)}\,\sigma\bigr).
+\]
+\end{lemma}
+
+Here \leanname{NamesLink} is a structure of propositions which records that $\sigma$ lies in the
+floor group $H_\varrho$, has last frame product $t$ with $N^2<\abs{\Phi_vt}^2$ for all $v$,
+determines the link $\Lambda$, that $[\sigma]_{c,c'}$ is integral off $T$, that $t\in\mathcal E_S$,
+and that $\mathrm{red}(\mathbf k)=s$.
+
+\begin{proof}
+By (2) some $\gamma_0\in T_\Lambda\cap\Gamma(c,s,c')$ has nonzero cut amplitude. By (3) and the
+big cell decomposition (\leanname{exists_big_cell_decomp}), $\gamma_0=u_0^{-1}(w_{p_0}\sigma)u_0'$
+with $u_0,u_0'\in\mathsf U$ and $\sigma\in H_\varrho$; the link of $\gamma_0$ is that of
+$w_1\sigma$, and the last frame product $\theta$ of $\sigma$ has $\theta\bar\theta-N^2\ne0$, a
+factor of $\mathsf g(\gamma_0)$. Every term of $T_\Lambda\cap\Gamma(c,s,c')$ with nonzero cut
+amplitude decomposes in the same way; equality of links forces the same $\sigma$, and the
+entries of its head lie in $\mathcal E_S$ because the leading minors of a near term are bounded
+nonzero integers (\leanname{head_and_last_mem_entrySet}). The map
+$(p,u,u')\mapsto u\,w_{\mathrm{pad}(p,t)}\sigma\,u'^{-1}$ is injective, the amplitudes over the
+block are summable, and summing fibrewise over $p$ gives the formula; each inner sum is an orbit
+sum, since all its terms have link $\Lambda$.
+\end{proof}
+
+\begin{theorem}\lean{Filling.IsFillingData.scaledOrbitalIntegral_smul_eq_cosetAmplitude}{New/Spanning/MainTerm/GlobalToLocal}\label{thm:p6-unfold}
+Assume \textup{(W)} and \textup{(A)}; let $T$ be conjugation-stable, $F$ a filling datum at $T$
+for $P$, and assume that $M^{-1}$ is integral at every place outside $T$. Let
+$\sigma\in G(E)$, $p\colon\N\to E^\times$, $c,c'$ classes, $Z$ an intermediate group of $F$,
+$\mathbf k\in K$, $a,a'\in Z/K(g_F)$ and $\varsigma\in\{\mathrm{full},\mathrm{cut}\}$. Assume
+$\sigma\in H_\varrho$; $p_j^{-1}\in\cO_E^T$ for every $j<\varrho$; $[w_p\sigma]_{c,c'}$ is integral
+off $T$; and $\mathrm{pr}_T(\mathbf k)^{-1}\hat a\,\hat a'^{-1}\in K(g_F)$. Put $q=p_T$,
+$\gamma=w_p\sigma$ and $l=\mathrm{pr}_T([\sigma]_{c,c'})^{-1}$. Then, as vectors,
+\[
+\bigl[\mathcal J_Z(q,l)\bigr]_{(a,a')}\cdot\mathrm{OI}_{\vol}\bigl(W^\varsigma_S,\gamma_\infty\bigr)
+=\mathrm{hd}_\varrho(q,1)\cdot\mathsf M\bigl(K(g_F)\bigr)\cdot\mathrm{ca}^{\varsigma}\bigl(c,\mathrm{red}(\mathbf k),c';\gamma\bigr),
+\]
+where $\mathcal J_Z$ is the scaled orbital integral and $\mathrm{hd}$ the head density of
+\S\ref{ssec:p6-finite} (both real numbers $\mathrm{hd}$, $\mathsf M(\cdot)$ read through
+\leanname{toReal}), $W^\varsigma_S$ is the product of the Bessel functions of $S$ and
+$\gamma_\infty$ the image of $\gamma$ at the infinite places.
+\end{theorem}
+
+\begin{proof}
+By definition $\mathcal J_Z(q,l)=\mathrm{hd}_\varrho(q,1)\cdot\mathrm{OI}_{\mathsf M}(W_Z,w_ql^{-1})$
+and $w_ql^{-1}=\mathrm{pr}_T([\gamma]_{c,c'})$. Theorem~\ref{thm:p6-kloosterman} turns the
+coordinate $(a,a')$ into $\mathsf M(K(g_F))\cdot\mathrm{Kl}_F(\mathrm{pr}_T[\gamma]_{c,c'},\mathrm{pr}_T\mathbf k)$.
+The Kloosterman sum times the orbital integral at infinity is the orbit sum by
+\leanname{IsFillingData.cosetAmplitude_eq_kloostermanSum_smul}. Its ingredients are:
+membership of a term in a block and in the principal level is read off the component at $T$
+(\leanname{IsFillingData.reduction_eq_iff}, \leanname{IsFillingData.mem_principalLevel_iff},
+which use integrality off $T$); the unipotent character of $S$ is the character $\psi$ of $P$
+at the sum of simple roots (\leanname{IsFillingData.psi_simpleRootSum_eq_unipotentChar}); and the
+sum of the amplitudes over the rational points of $\mathsf U\times\mathsf U$ unfolds to the
+orbital integral at infinity (\leanname{hasSum_besselOrbitalIntegral_cosetAmplitude}).
+\end{proof}
+
+\subsection{Siegel's formula as an inequality; the energy estimate; bad types}\label{ssec:p6-energy}
+
+File \leanfile{New/Spanning/MainTerm/SiegelTopBound} (968 lines; ``Siegel's formula as an upper
+bound, and domination of class sums by the density at the last entry''). After the unfolding,
+what remains at the top of the sieve is a sum over the classes and over the terms $\sigma$ with
+one last entry $t$; the vector $x$ of the entries of $\sigma$ at $(x_l,z)$ satisfies
+$N\cdot x^*x=t\bar t-N^2$, so the sum is a sum over the representations of a number by the
+hermitian form of rank $k$, class by class. Siegel's formula evaluates such a sum by a product
+of local densities; the file uses the library form \leanname{classSum_eq_mul_normDensity}, bounds
+the density outside $T$ by $1+b^{-6}$, and keeps the density at $T$ as an integral over a
+sphere. Notation: $e_\pi(t,x)$ is the vector with middle coordinates $x$ on $\kappa$ and last
+coordinate determined by $t$, in the lattice basis (\leanname{vectorOfLastEntry});
+$\lambda^\kappa_\beta$ is the fiber measure of the standard form on the sphere of index $\beta$
+(\leanname{normFiberMeasure}); $\beta_\pi(t)$ is \leanname{lastEntrySphereIndex}; $\pi_T$ is the
+component of $\pi$ at $T$; $c_S$ is \leanname{siegelConst}; $\abs{\,\cdot\,}_P$ is the modulus of
+$P$; $H=H_{\varrho+1}$ is \leanname{besselH}.
+
+\begin{theorem}[Siegel's formula as an inequality]\lean{Filling.IsFillingData.siegel_sum_le_lintegral_sphere}{New/Spanning/MainTerm/SiegelTopBound}\label{thm:p6-siegel}
+Assume \textup{(W)} and \textup{(A)}; let $T$ be conjugation-stable with $M^{-1}$ integral
+outside $T$ and $N^{-1}\in\cO_E^T$, and $F$ a filling datum at $T$ for $P$. Let
+$\Psi\colon E_T^{\,\mathcal B}\to\R_{\ge0}$ be such that
+\begin{enumerate}
+\item $\Psi$ has compact support;
+\item for all $v$ in a neighbourhood of $0$ and all $x$: $\Psi(x+v)=\Psi(x)$;
+\item $\Psi(\mathsf kx)=\Psi(x)$ for all $\mathsf k\in H\cap K(g_F)$ and all $x$.
+\end{enumerate}
+Let $s$ be a finite set of pairs $z=(z_1,z_2)$ with $z_1\in\mathrm{Cl}_S$ and $z_2\in E^\kappa$, and
+$t\in E$, such that $N^2<\abs{\Phi_vt}^2$ for every infinite place $v$; $N\cdot(z_2^*z_2)=t\bar t-N^2$
+for every $z\in s$; and every entry of $x_z=(z_1)_{\mathrm{out}}^{-1}z_2$ is integral outside $T$,
+for every $z\in s$. Then, in $[0,\infty]$,
+\begin{multline*}
+\sum_{z\in s}\Psi\bigl((e_\pi(t,x_z))_T\bigr)\ \le\
+\Bigl((1+(b^{-1})^6)\cdot\#\mathrm{Cl}_S\cdot c_S\cdot\Bigl(\prod_v\bigl(\abs{\Phi_vt}^2-N^2\bigr)\Bigr)^{k-1}\Bigr)\\
+\cdot\Bigl(\abs{\pi_T}_P^{-1}\int\Psi\bigl(e_{\pi_T}(t_T,y)\bigr)\,d\lambda^\kappa_{\beta_{\pi_T}(t_T)}(y)\Bigr).
+\end{multline*}
+\end{theorem}
+
+\begin{proof}
+Put $\beta=(t\bar t-N^2)/N$, self-conjugate with $\re\Phi_v\beta>0$. Let $f_0$ be the locally
+constant function on $\Af^{\,\kappa}$ equal to $\Psi(e_{\pi_T}(t_T,y_T))$ on the vectors integral
+outside $T$ and $0$ elsewhere; it has compact support and is invariant under the source level
+(by (3) and the field \leanname{sourceLevel_eq} of (A)). The library statement
+\leanname{classSum_eq_mul_normDensity} (rank $k\ge3$) evaluates the sum over the classes $h$ of
+$\sum'_{v^*v=\beta}f_0(h^{-1}v)$ as a constant $C$ times the norm density of $f_0$ at $\beta$.
+Each $z\in s$ is one term of this class sum. The norm density is bounded by the integral of
+$\Psi\circ e_{\pi_T}$ over the sphere at $T$, the factor from the places outside $T$ being
+absorbed in $1+b^{-6}$
+(\leanname{IsFillingData.enorm_normDensity_le_mul_lintegral_normFiberMeasure}); the constant $C$
+is evaluated by \leanname{siegel_constant_eq}.
+\end{proof}
+
+The second statement of the file needs the density at the last entry
+$\mathrm{led}_{\pi,Z}(p,q)$ (\leanname{lastEntryDensity}, \S\ref{ssec:p6-finite}) and the mass
+ratio $\rho(Z)=\mathsf M(Z)\,\mathsf M(K(g_F))/\mathrm{fl}^2$ (\leanname{massRatio}).
+
+\begin{theorem}\lean{Filling.IsFillingData.sum_mul_norm_sum_cosetAmplitude_sq_le_lastEntryDensity}{New/Spanning/MainTerm/SiegelTopBound}\label{thm:p6-domination}
+Assume \textup{(W)} and \textup{(A)}; let $T$, $P$, $F$ be as in Theorem~\ref{thm:p6-siegel},
+with $N^{-1}\in\cO_E^T$ and the lattice basis of $S$ and its inverse integral outside $T$. Let
+$\varsigma\in\{\mathrm{full},\mathrm{cut}\}$, $Z$ an intermediate group, $I$ and $J$ finite
+types, $c,c'\colon I\to\mathrm{Cl}_S$, $\gamma\colon I\to G(E)$, $\mathsf k\colon I\to K$,
+$\theta\in E^\times$, $i_0\in I$, heads $h\colon J\to(\N\to E^\times)$, a complex $J\times J$
+matrix $R$, $\rho\colon J\to\R$ and $\lambda\in\R$. Assume:
+\begin{enumerate}
+\item $i\mapsto(c_i,c'_i,\mathrm{red}\,\mathsf k_i,\gamma_i)$ is injective;
+\item $\gamma_i\in H_\varrho$ and the last frame product of $\gamma_i$ is $\theta$, for all $i$;
+\item $N^2<\abs{\Phi_v\theta}^2$ for every infinite place $v$;
+\item $\mathrm{pr}_T(\mathsf k_i)\in Z$ and $[\gamma_i]_{c_i,c'_i}$ is integral off $T$, for all $i$;
+\item $h_j(\varrho)=\theta$ for all $j$, and $h_j(l),h_j(l)^{-1}\in\cO_E^T$ for all $j$ and $l<\varrho$;
+\item for every $i$, $R$ is the Gram matrix of the vectors
+$\rho_j\cdot\mathrm{OI}_{\vol}\bigl(W^\varsigma_S,(w_{h_j}\gamma_i)_\infty\bigr)$, $j\in J$;
+\item $\rho_j\cdot\mathrm{hd}_\varrho((h_j)_T,1)=\lambda\cdot\sqrt{\bigl(\prod_v(\abs{\Phi_v\theta}^2-N^2)\bigr)^{k-1}}$ for all $j$.
+\end{enumerate}
+Then
+\begin{multline*}
+\sum_{i\in I}\lambda^2\Bigl\lVert\sum_{j\in J}\mathrm{ca}^\varsigma\bigl(c_i,\mathrm{red}\,\mathsf k_i,c'_i;\ w_{h_j}\gamma_i\bigr)\Bigr\rVert^2\\
+\le(1+(b^{-1})^6)\cdot\mathrm{ssc}_S\cdot\re\sum_{p,q\in J}R_{pq}\cdot\frac{\mathrm{led}_{\pi_T,Z}\bigl((h_p)_T,(h_q)_T\bigr)}{\rho(Z)},
+\end{multline*}
+with $\mathrm{ssc}_S$ the constant \leanname{scaledSiegelConst}.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:p6-unfold} each orbit sum is a coordinate of a scaled orbital integral at $T$
+times the orbital integral at infinity; (6) and (7) turn the squared norm of the sum over $j$
+into the head sum $\sum_{p,q}R_{pq}\langle\mathcal J_Z(h_p,l),\mathcal J_Z(h_q,l)\rangle$ at the
+point $l$ of $\gamma_i$. The head sums of the terms $i$ over one point $e$ of the last vector quadric add up to
+at most the fiber pairing sum $\sum R_{pq}\,\mathrm{fp}_{Z,h_p,h_q}(e)$
+(\leanname{IsFillingData.mul_sum_norm_sum_cosetAmplitude_sq_le_fiberPairing}; hypothesis (1) is
+used here), which is
+nonnegative (Lemma~\ref{lem:p6-toppos}) and agrees on the quadric with a function $\Psi$
+satisfying (1)--(3) of Theorem~\ref{thm:p6-siegel}. That theorem, applied to the finite set of
+points, bounds the sum over the points by the integral of $\Psi$ over the sphere, which is
+$\re\sum R_{pq}\,\mathrm{led}$ by the definition of the density at the last entry. The power of
+$\prod_v(\abs{\Phi_v\theta}^2-N^2)$ of Theorem~\ref{thm:p6-siegel} cancels against $\lambda^2$
+by (7), and $\mathrm{ssc}_S$ is $\#\mathrm{Cl}_S\cdot c_S$ times a constant that bounds
+$\rho(Z)$ (\leanname{IsFillingData.exists_scaledSiegelConst_eq_and_massRatio_le}).
+\end{proof}
+
+File \leanfile{New/Spanning/MainTerm/FiniteSieveSystem} (332 lines; ``The sieve system at the
+finite places''). For a chosen place $w$ above $p_0$ a \emph{frame vector} $d_w$ is a sign and
+a nonzero vector of $\F_w^{\varrho+1}$ (\leanname{FrameVector}); for a finite set $\Sigma$ of
+chosen places above $p_0$ and a family $d$, $\mathrm{Fix}(\Sigma,d)\le\mathrm{Res}_S$ is the group
+of reductions whose component at each $w\in\Sigma$ (or its inverse adjoint, according to the
+sign) fixes the vector of the frame given by $d_w$ (\leanname{fixer}).
+
+\begin{theorem}\lean{Filling.IsFillingData.exists_intermediateGroup_sieveSystem}{New/Spanning/MainTerm/FiniteSieveSystem}\label{thm:p6-finitesieve}
+Assume \textup{(W)} and \textup{(A)}; let $T$ be conjugation-stable with $M^{-1}$ integral outside
+$T$, and $F$ a filling datum at $T$ for $P$. Let $\Sigma$ be a finite set of chosen places above
+$p_0$ and $d$ a family of frame vectors. Then there exists an intermediate group $Z$ of $F$ such
+that
+\begin{enumerate}
+\item for every $\mathsf k\in K$ with $\mathrm{red}(\mathsf k)\in\mathrm{Fix}(\Sigma,d)$:
+$\mathrm{pr}_T(\mathsf k)\in Z$;
+\item on the ring $E_T$, with entries in $E_T^\times$,
+a sieve system
+\[
+\text{\leanname{SieveSystem}}\bigl(\mathrm{uo},\ \iota_T,\ \varrho,\ J,\ \psi_T,\ B_0,\ \Lambda,\ \mathrm{fd}_T\bigr),
+\qquad B_0=\frac{1+(b^{-1})^6}{(b^{6k})^{\#\Sigma}},
+\]
+with weights $\Lambda=\text{\leanname{finHeadWeight}}(n^6)$
+holds, where $\iota_T(u)=(M^{-1})_T\cdot u^{-1}$ and
+$J_j(p,q)=\mathcal I_j(p,q;W_Z;1)/\rho(Z)$ for $j\le\varrho$,
+$J_j(p,q)=\mathrm{led}_{\pi_T,Z}(p,q)/\rho(Z)$ for $j>\varrho$, with $\mathcal I_j$ the form of
+floor $j$ (Definition~\ref{def:p6-floorform}).
+\end{enumerate}
+\end{theorem}
+
+In the Lean file this declaration carries the keyword \texttt{lemma}.
+
+\begin{proof}
+$Z$ is the group of Theorem~\ref{thm:p6-places}; it gives (1) and the inequality
+$\varkappa(Z)\,\mathsf M(K)\,(b^{6k})^{\#\Sigma}\le\varkappa(K)\,\mathsf M(Z)$ for the mass
+integrals. The fields of the sieve system are verified one by one. Bottom bound: the form of
+floor $0$ is the mass integral, which Theorem~\ref{thm:p6-mass} bounds by its main term plus an
+error, and the inequality above divides the main term by $(b^{6k})^{\#\Sigma}$
+(\leanname{IsFillingData.exists_intermediateGroup_norm_floorForm_div_le}). Descent (2) for
+$j<\varrho$: Theorem~\ref{thm:p6-descent} with the gauge of the filling datum and the cut vector
+$W_Z$ (Theorem~\ref{thm:p6-cutvector}); for $j=\varrho$: Theorem~\ref{thm:p6-ledint}. The two
+decay bounds (2) and (6): Theorem~\ref{thm:p6-finitedecay}, cases (a) and (b), with $t=k-n^7$
+and $K'=n^6$, rewritten with $\mathrm{fd}_T$ (\leanname{IsFillingData.norm_floorForm_div_massRatio_le}).
+Positivity (3): Lemma~\ref{lem:p6-toppos}. Continuity (4): \leanname{continuous_lastEntryDensity}.
+\end{proof}
+
+File \leanfile{New/Spanning/MainTerm/EnergyEstimate} (686 lines; ``Main-term bound for the
+second moment over open reductions fixing given vectors''). A reduction $s$ is \emph{open}
+(\leanname{IsOpenElement}) if there is a chosen place $w$ above $p_0$ such that all leading minors
+of orders $0,\dots,\varrho$ of the frame products of the component of $s$ at $w$ are nonzero.
+
+\begin{theorem}[Energy estimate]\lean{Filling.linkSecondMoment_isOpenElement_le}{New/Spanning/MainTerm/EnergyEstimate}\label{lean:linkSecondMoment_isOpenElement_le}\label{thm:p6-energy}
+Assume \textup{(W)} and \textup{(A)}. Let $\Sigma$ be a finite set of chosen places above $p_0$
+and $d$ a family of frame vectors. Then, in $[0,\infty]$,
+\begin{multline*}
+\mathsf L\bigl(\{\gamma\in G(E):\mathsf g(\gamma)\ne0\},\ \{s\in\mathrm{Fix}(\Sigma,d):\ s\ \text{open}\}\bigr)\\
+\le\ \bigl(1+(b^4)^{-1}\bigr)\cdot\bigl((b^{6k})^{-1}\bigr)^{\#\Sigma}\cdot\mathcal D_{\mathrm{main}}\cdot\nu^2 .
+\end{multline*}
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+\item \leanname{exists_places_integralOff} gives a conjugation-stable finite set $T$ outside
+which the elements of $\mathcal E_S$ are units, $M^{-1}$, $N^{-1}$ are integral and the lattice
+basis is integral with its inverse; Theorem~\ref{thm:p6-fillingdata} gives $P$ and $F$, and
+Theorem~\ref{thm:p6-finitesieve} gives $Z$.
+\item It suffices to bound every finite sum of nonzero terms $\lVert A^\flat_{T_\Lambda}(c,s,c')\rVert^2$
+over tuples $(c,c',s,\Lambda)$. For an open $s$ the leading minors of the terms over the block
+do not vanish, so Lemma~\ref{lem:p6-classsum} writes each block as a sum of orbit sums over the
+heads $\mathrm{pad}(p,\theta)$, $p\colon\{0,\dots,\varrho-1\}\to\mathcal E_S$, with data
+$(\theta,\sigma,\mathsf k)$; the tuples $(c,c',\mathrm{red}\,\mathsf k,\sigma)$ are distinct
+because $\sigma$ determines the link.
+\item Split the tuples by the value of $\theta$. For one $\theta$,
+Theorem~\ref{thm:p6-domination} applies with $J$ the set of maps $p$, $R$ the Gram matrix of the
+scaled orbital integrals at infinity, which by the second part of \leanname{HasLocalBounds}
+is the product over $v$ of the top forms $J^{(v)}_n$ at the scaled heads, and $\lambda$ a
+normalising constant (\leanname{normalizingConst}). The right sides, summed over
+$\theta\in\mathcal E_S$, are $(1+b^{-6})\,\mathrm{ssc}_S$ times the left side of the sieve.
+\item Theorem~\ref{thm:p6-sieve} with $\mathcal A=\mathcal E_S$ and the sieve system of
+Theorem~\ref{thm:p6-finitesieve}, $m_T=(1+b^{-6})/(b^{6k})^{\#\Sigma}$, bounds it by
+$\prod_{i<n}\mathrm{pc}(i)\cdot\bigl(\prod_v(1+b^{-10})/\deg_v\cdot m_T+b^{2403n^9f}\mathrm{dc}\bigr)$.
+\item The constants are compared by \leanname{sieve_constant_le} (which needs
+$\#\Sigma\le f$, the number of chosen places above $p_0$) and
+\leanname{scaledSiegelConst_mul_decayConst_le}; both rest on the size conditions of the filling
+and on the fields of (A). After division by $\lambda^2>0$
+(\leanname{normalizingConst_sq_pos}) the bound is
+$(1+(b^4)^{-1})\,((b^{6k})^{-1})^{\#\Sigma}\,\mathcal D_{\mathrm{main}}\,\nu^2$: the product of
+the Siegel constant, the Poisson constants and the inverse degrees reproduces
+$\mathcal D_{\mathrm{main}}\nu^2$, and the term with $\mathrm{dc}$ is an error.\qedhere
+\end{enumerate}
+\end{proof}
+
+File \leanfile{New/Spanning/MainTerm/BadTypes} (274 lines; ``The share of non-allowed
+polynomials and the bad share'') is independent of the preceding files.
+
+\begin{lemma}[Bad types]\lean{re_coeff_one_sub_sum_tupleIdem_le}{New/Spanning/MainTerm/BadTypes}\label{lem:p6-badtypes}
+Let $\mathsf n$ and $\iota$ be finite types, $(\F_w)_{w\in\iota}$ finite fields, $Q,M_0,r,f_0$
+natural numbers with $M_0\ne0$, and $\varepsilon,L$ real numbers. Assume $\#\F_w=Q$ for all $w$;
+$\#\mathsf n=r$; $\#\iota=f_0$; $1<r$; $r<Q$; $\varepsilon\le1$; $(1+M_0+2r)/Q\le\varepsilon$; and
+$2r\bigl(2(r\log Q)+1\bigr)\cdot L\le f_0$. Then the coefficient at the identity of the element
+$1-\sum_{c}\text{\leanname{tupleIdem}}(\mathsf n,c)$ of the group algebra, the sum over the good
+tuples $c\in\text{\leanname{goodTuples}}(M_0,r)$, satisfies
+\[
+\re\Bigl(1-\sum_{c}\text{\leanname{tupleIdem}}(\mathsf n,c)\Bigr)_{1}\ \le\ f_0\,\varepsilon+e^{-L}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $m=(1-r/Q)/Q^r$ and $u=1/(2r(2r\log Q+1))$. Each good tuple contributes at least $m^{f_0}$
+to the real part of the coefficient (\leanname{prod_le_re_tupleIdem_coeff_one}). A tuple
+of allowed polynomials that are not all non-primitive is good (\leanname{mem_goodTuples}).
+Hence, with $\mathrm{al}_w$ and $\mathrm{np}_w$ the numbers of allowed and of non-primitive
+polynomials at $w$,
+\begin{multline*}
+(1-\varepsilon)^{f_0}\le\prod_w\mathrm{al}_w\,m\le\Bigl(\#\{\text{good tuples}\}+\prod_w\mathrm{np}_w\Bigr)m^{f_0}\\
+\le\sum_c\re\bigl(\text{\leanname{tupleIdem}}(\mathsf n,c)\bigr)_1+e^{-f_0u},
+\end{multline*}
+the first step by \leanname{one_sub_le_card_allowed_mul} (which uses
+$(1+M_0+2r)/Q\le\varepsilon$) and the last by \leanname{card_not_primitive_mul_le}. Bernoulli's inequality
+$1-f_0\varepsilon\le(1-\varepsilon)^{f_0}$ (where $\varepsilon\le1$ is used) and $L\le f_0u$
+conclude.
+\end{proof}
+
+\subsection{Two frames at one place}\label{ssec:p6-twoframes}\label{ssec:p6-finite}
+
+The 23 files of \leanfile{New/Spanning/Frames} bound the local forms that enter the sieve: at
+the place $\C$ they produce the local bounds of a Bessel system
+(Theorem~\ref{thm:p6-localbounds}), and at a finite set of finite places, read as one ring, the
+statements used in the proof of Theorem~\ref{thm:p6-finitesieve}. Both cases are instances of
+one abstract setting. The idea: a form $\mathcal I_j(p,q)$ is an integral over a \emph{position} $x\in G$ and a
+point $g$ of products of two correlations of a function $W$, at $(g,gx)$ and at
+$(w_p^{-1}g,w_p^{-1}gx)$. A frequency in the entry of index $j$, or two heads with different
+entries, makes the integral over one floor oscillate, and Plancherel's formula on the quadric of
+that floor converts this into a gain. A position far from the identity forces some frame vector
+to be \emph{deep} (to have a small set of stable products), and deep vectors are rare; the
+positions are cut into dyadic shells by their height, and a few factors of the gain pay for the
+sum over the shells.
+
+\smallskip\noindent\textbf{Setting.}
+$A$ is a commutative ring with an involution, a topology and a measure, with a structure $P$ of
+\emph{place} (\leanname{Floors.Place}, a library class): a modulus $\abs{\,\cdot\,}_P\colon A\to[0,\infty]$,
+a character $\psi$, a constant $c_P$ (\leanname{kernelBound}), an element $\tau$ with
+$\tau+\bar\tau=1$, a skew unit $\delta$ and a measure on the skew elements. $\mathfrak s$ is a
+shape and $T$ a matrix on $\mathrm{Mid}$ over $A$ with $J=J(T)$ hermitian and invertible;
+$G=G(T)$. The \emph{floor} of $e_a$ and $e_a^*$ is $a$, of $z$ is $\varrho$, of $x_i$ is
+$\varrho+1$. $H_l$ (\leanname{floorGroup}) is the group of isometries that fix the basis
+vectors of floor below $l$; $R_l$ (\leanname{partialUnitriangularGroup}) the group unitriangular
+on the first $l$ vectors of the frame; $U_{<l}$ is \leanname{unipotentBelow}; $N_a\le H_a$ the
+Heisenberg group of floor $a$ (\leanname{floorUnipotent}); $H=H_{\varrho+1}$. For a sequence
+$p\colon\N\to A^\times$ and $j\le\varrho$, $w^{(j)}_p$ (\leanname{weylElem}) maps
+$e_a\mapsto p_ae_a^*$, $e_a^*\mapsto\bar p_a^{-1}e_a$ for $a<j$ and fixes the other basis vectors;
+$d^{(j)}_{p,q}$ is the diagonal quotient of two Weyl elements (\leanname{weylRatio});
+$\sigma_0(u)$ is the sum of the entries of $u$ at consecutive frame vectors
+(\leanname{simpleRootSum}); $Z(x)$ the frame products. $\mu*\nu$ is convolution of measures on
+$G$.
+
+Files \leanfile{New/Spanning/Frames/Lengths} (639 lines; ``Sizes, lengths and balanced
+frames'') and \leanfile{New/Spanning/Frames/TwoGauges} (435 lines; ``Comparing the lengths at
+two points; minors and heads'').
+
+\begin{definition}\lean{Floors.Size}{New/Spanning/Frames/Lengths}\label{def:p6-size}
+Let $A$ be a commutative ring with involution and $T$ a matrix on $\mathrm{Mid}$ over $A$. A
+\emph{size} for $T$ is a family of subsets $A_{(i)}\subseteq A$, $i\in\N$, such that:
+$A_{(i)}A_{(j)}\subseteq A_{(i+j)}$; a sum of at most $r_{\mathfrak s}+1$ elements of $A_{(i)}$
+lies in $A_{(i+1)}$; $-x\in A_{(i)}\iff x\in A_{(i)}$ and $\bar x\in A_{(i)}\iff x\in A_{(i)}$;
+$0,1\in A_{(i)}$ for every $i$; and the entries of $J(T)$ and of $J(T)^{-1}$ lie in $A_{(1)}$.
+A vector or matrix has size $i$ if all its entries lie in $A_{(i)}$. A sequence
+$p\colon\N\to A^\times$ is a \emph{head of length $j$} (\leanname{IsHead}) if
+$(p_0\cdots p_{l-1})^{-1}\in A_{(1)}$ for every $l\le j$.
+\end{definition}
+
+\notread{The docstring names the two cases in view: at a real place $x$ has size $i$ if
+$\abs x\le L^i$; at the finite places if $\alpha^ix$ is integral.} The file defines the length of
+a vector at a point $g$ (``$g^{-1}y$ has size $i$'', \leanname{LengthLeAt}), induced lengths on
+the quotients along the frame, balanced frame vectors, and proves 50 closure rules for sizes of
+sums, products, determinants and adjoints.
+
+\begin{lemma}\lean{Floors.Size.hasMatrixSize_of_isHead}{New/Spanning/Frames/TwoGauges}\label{lem:p6-head}
+Let $J(T)$ be hermitian and invertible and let a size for $T$ be given. Let $K\subseteq G$,
+$j\in\N$, $p\colon\N\to A^\times$ and $s,g\in G$. Assume: every element of $K$ has size $1$;
+$j\le\varrho$; there is $\eta\in R_j$ with $\eta\,(w^{(j)}_p)^{-1}g\in K$; $s\in R_j$ and
+$sg\in K$; $p$ is a head of length $j$; and $s\in U_{<j}$. Then $g$ has size $60n^2$ and
+$(w^{(j)}_p)^{-1}g$ has size $99n^2$.
+\end{lemma}
+
+\begin{proof}
+Comparing the two points down the quotients along the frame, the file shows that $p_a$,
+$p_a^{-1}$ and the column $e_a^*$ of $s$ have size $10n$ for $a<j$
+(\leanname{head_entries_mem_ofSize}). Then $s^{-1}$ has size $(40n+16)j+5$
+(\leanname{hasMatrixSize_inv_of_mem_unipotentBelow}), $g=s^{-1}(sg)$ has
+size $(40n+16)j+7\le60n^2$, the inverse of the Weyl element has size $10n$
+(\leanname{hasMatrixSize_weylElem_inv}), and
+$10n+60n^2+1\le99n^2$.
+\end{proof}
+
+File \leanfile{New/Spanning/Frames/Levels} (849 lines; ``Place data, floor measures and
+depth'').
+
+\begin{definition}\lean{Floors.PlaceData}{New/Spanning/Frames/Levels}\label{def:p6-placedata}
+In the setting above let $\iota$ be a finite type and $m\in\N$. A \emph{place datum}
+$F\in\text{\leanname{PlaceData}}(\iota,T,m)$ consists of a hyperbolic basis of the middle space
+(\leanname{HyperbolicBasis}: a matrix $B$ with $B^*TB$ the sum of a hyperbolic plane, $m$
+hyperbolic planes and the standard form on $\iota$, with $k+1=\#\iota+2m+2$ and
+$\abs{\det T}_P=1$), two s-finite measures $\theta_{\mathrm{top}}$ and $\eta_H\ne0$ on $G$, a unit
+$g_F$ (the \emph{level unit}), a set $\mathcal C_F$ of pairs of vectors (\emph{close pairs}), a
+set $K_F\subseteq G$ (the \emph{box}) and a set $\mathcal P_F\subseteq G$ (\emph{positions}),
+such that:
+\begin{enumerate}
+\item $\theta_{\mathrm{top}}$ is carried by $H_\varrho$ and its image under $x\mapsto x^{-1}z$ is
+the quadric measure of the top floor;
+\item $\eta_H$ is carried by $H$, is right invariant under $H$, and
+$\eta_H\{h:\exists u\in\mathsf U,\ u(hg)\in K_F\}\le1$ for every $g\in G$;
+\item $\bar g_F=g_F$;
+\item $\mathcal C_F$ is open, contains $0$ and has compact closure;
+\item $K_F$ is compact and $\mathcal P_F$ is measurable.
+\end{enumerate}
+\end{definition}
+
+The \emph{floor measures} are $\theta_l=\text{\leanname{weylLaw}}_l*\eta_l$ for $l<\varrho$,
+with $\eta_l$ the Heisenberg measure of floor $l$ and \leanname{weylLaw}$_l$ the image of the
+measure of density $\abs c_P^{\,k+1+2(\varrho-(l+1))}$ on $A$ under $c\mapsto w_l(c)^{-1}$;
+$\theta_\varrho=\theta_{\mathrm{top}}$; $\theta_{\varrho+1}=\eta_H$. The partial group measures
+are $\mathsf m(l,i)=(\eta_{l+i-1}*\theta_{l+i-1})*\cdots*(\eta_l*\theta_l)$, the \emph{group
+measure} is $\mathsf M=\mathsf m(0,\varrho+2)$, $\mathsf m_j=\mathsf m(0,j)$, and
+$\Theta_{\ge l}=\theta_{\varrho+1}*\cdots*\theta_l$. A point $g$ is \emph{near at $j$} if
+$\xi g\in K_F$ for some $\xi\in R_j$. For $a<\varrho$ and $x,y\in G$ the set of \emph{stable
+products} $\mathfrak d_a(x,y)\subseteq A$ consists of the coordinates $\omega(e_a^*)$ of the
+vectors $\omega$ orthogonal to the $e_b$, $b<a$, that have a lift $\omega'$ modulo these with
+$(x^{-1}\omega,(xy)^{-1}\omega')\in\mathcal C_F$; the \emph{depth} is
+$\mathrm{dp}_a(x,y)=\vol(\mathfrak d_a(x,y))^{-1}$, and the \emph{depth weight}
+$\wp_j(x,y)=\prod_{a<j}(\mathrm{dp}_a(x,y)^{-1})^{s_F}$ with $s_F=N_F-(3n+1+m)$ and $N_F$ the
+number of free indices of $F$ (\leanname{volumeExponent}, \leanname{FreeIndex}). The modulus of
+floor $l$ is $\mu_l(u)=\abs u_P^{\,k+1+2(\varrho-(l+1))}\abs u_P^{1/2}$, $\mu_l=\mu_l(g_F)$.
+
+\begin{lemma}\lean{Floors.PlaceData.lintegral_partialGroupMeasure_weylElem_inv_mul}{New/Spanning/Frames/Levels}\label{lem:p6-weylinv}
+Let $F$ be a place datum whose group measure is a Haar measure, $j\le\varrho+2$,
+$p\colon\N\to A^\times$ and $\Phi\colon G\to[0,\infty]$ measurable with $\Phi(\gamma g)=\Phi(g)$
+for all $\gamma\in H_j$ and $g\in G$. Then
+$\int\Phi\bigl((w^{(j)}_p)^{-1}g\bigr)\,d\mathsf m_j(g)=\int\Phi(g)\,d\mathsf m_j(g)$.
+\end{lemma}
+
+\begin{proof}
+$\mathsf M=\mathsf m(j,\varrho+2-j)*\mathsf m_j$; the first factor is carried by $H_j$, whose
+elements commute with $w^{(j)}_p$, and is right invariant under $H_j$. So $\mathsf m(j,\cdot)$ commutes with the unit mass at $w_p^{-1}$ under convolution, and by
+the left invariance of the Haar measure $\mathsf M$ the measures $\delta_{w_p^{-1}}*\mathsf m_j$
+and $\mathsf m_j$ have the same convolution with $\mathsf m(j,\cdot)$. A cancellation lemma of
+the file for functions invariant under $H_j$ concludes.
+\end{proof}
+
+File \leanfile{New/Spanning/Frames/Correlations} (566 lines; ``The scale, near points and
+partial correlations'').
+
+\begin{definition}\lean{Floors.Gauge}{New/Spanning/Frames/Correlations}\label{def:p6-gauge}
+A \emph{gauge} $\Gamma$ for a place datum $F\in\text{\leanname{PlaceData}}(\iota,T,m)$ is a size
+$(A_{(i)})$ for $T$ together with a constant $\Lambda=\Lambda_\Gamma\in[0,\infty]$ (the
+\emph{loss}) such that: every $A_{(j)}$ is compact; $2\le\Lambda<\infty$; $m\le9n$; $1\le c_P$;
+$g_F\in A_{(1)}$; the basis matrix of $F$ has size $1$; $\tau\delta^{-1}\in A_{(1)}$; every element
+of $K_F$ has size $1$; for $(\omega_1,\omega_2)\in\mathcal C_F$ the vectors $\omega_1$ and
+$g_F^{-1}(\omega_1-\omega_2)$ have size $1$; for every $i$, if $g_F^{-1}\in A_{(1)}$ there is a
+unit $c$ with $c^{-1}\in A_{(i+2)}$ and $(c\omega_1,c\omega_2)\in\mathcal C_F$ for all
+$\omega_1,\omega_2$ of size $i$; $\abs u_P\le\Lambda^j$ for every unit $u\in A_{(j)}$;
+$\vol(A_{(j)})\le\Lambda^{j+1}$; twice the block rank of $F$ is at most $\#\iota$; there is an
+s-finite kernel that disintegrates the volume over the skew elements with the mass of the
+vectors of size $j$ at most $\Lambda^{\mathrm{blockRank}\cdot(j+1)}$; and for all $g\in K_F$,
+$z\in\mathcal P_F$ and every matrix $v$ with $\varrho$ rows and columns the free indices, the set
+of common vectors of $(g,z,v)$ has a common bound in the sense of \leanname{IsCommonBound}.
+\end{definition}
+
+The \emph{position ball} $\mathcal P_\Gamma$ is the set of the
+$z\in\mathcal P_F$ with $g_F^{-1}(z-1)$ of size $1$ (\leanname{positionsOfSize}).
+
+\begin{definition}\label{def:p6-floorform}
+Let $F$ be a place datum, $I$ a finite type and $W\colon G\to\C^I$.
+\begin{enumerate}
+\item $W$ is \emph{cut for $F$} (\leanname{PlaceData.IsCut}) if it is strongly measurable and
+bounded, $W(ux)=\psi(g_F^{-1}\sigma_0(u))W(x)$ for $u\in\mathsf U$, and every $x$ with $W(x)\ne0$
+has $ux\in K_F$ for some $u\in\mathsf U$.
+\item For $d\in G$ the frame correlation is $\mathsf k^d(g,y)=\langle W(g),W(dy)\rangle$; for a
+kernel $\mathsf k$ the partial correlation is
+$\mathsf k_j(g,y)=\int\mathsf k(xg,xy)\,d\Theta_{\ge j}(x)$ (\leanname{partialCorrelation}).
+\item For $j\in\N$, heads $p,q$, a position $x$, a weight $\omega\colon G\to\C$ and $g\in G$,
+\begin{multline*}
+\mathrm{fi}_j(p,q;x;\omega;g)=\\
+\iint\omega(\sigma\tau^{-1})\,
+\mathsf k^1_{j+1}(\sigma g,\sigma gx)\,\overline{\mathsf k^{d}_{j+1}\bigl(v^{-1}\sigma g,\ v^{-1}\sigma gx\bigr)}\,d\theta_j(\tau)\,d\theta_j(\sigma),
+\end{multline*}
+with $d=d^{(j)}_{p,q}$ and $v=\sigma w^{(j)}_p\tau^{-1}$ (\leanname{formIntegrand}). The
+\emph{form of floor $j$} is
+\[
+\mathcal I_j(p,q;W;\omega)=\mathrm{hd}_j(p,q)\cdot\int_{G\times G}\mathrm{fi}_j(p,q;x;\omega;g)\,d(\mathsf M\otimes\mathsf m_j)(x,g)
+\]
+(\leanname{floorForm}; one Bochner integral over the pairs (position, point) against the product
+measure, not an iterated integral), with the head density, read as a real number,
+\[
+\mathrm{hd}_j(p,q)=\prod_{a<j}\bigl(\abs{p_aq_a}_P^{1/2}\bigr)^{k+1+2(\varrho-(a+1))}.
+\] $\mathsf F_j(p,q;x;\omega)=\int\lVert\mathrm{fi}_j(p,q;x;\omega;g)\rVert\,d\mathsf m_j(g)$
+(\leanname{formIntegrandL1Norm}), and $\mathrm{Maj}_j(p,q;x)$ is the majorant
+\leanname{formMajorant}, the same integral with the norms of the two correlations integrated
+separately over the floor.
+\item $\lVert W\rVert^2_{\mathrm{pair}}=\iint\lvert\langle W(x),W(y)\rangle\rvert^2\,d\Theta_{\ge0}(y)\,d\Theta_{\ge0}(x)$
+(\leanname{pairingNormSq}). For a kernel $\mathsf k$ and a position $x$ the weighted second
+moment $\mathcal B^{\mathsf k}_j(x)\in[0,\infty]$ (\leanname{weightedSquareIntegral}) is the
+integral against $\theta_{j-1}*\cdots*\theta_0$ of the sum over the floors $l\ge j$ of the
+iterated integrals of $\wp_l(g,x)\,\lvert\mathsf k_{l+1}(g,gx)\rvert^2$; for a gauge $\Gamma$,
+\[
+\mathcal P_\Gamma(j,p,q;x)=\Bigl(\prod_{a<j}\mu_a(p_a^{-1})\Bigr)^2\bigl(\Lambda^{10^6n^3}\bigr)^3\,
+\mathcal B^{\mathsf k^1}_0(x)\,\mathcal B^{\mathsf k^{d}}_j(x)
+\]
+(\leanname{weightedSquareProduct}).
+\end{enumerate}
+\end{definition}
+
+Table~\ref{tab:p6-steps} reproduces the plan of the folder from the head note of
+\leanfile{New/Spanning/Frames/Lengths}. The statements of the steps that are stated below were
+read; the descriptions of the steps are the head note's.
+
+\begin{longtable}{@{}r p{0.50\textwidth} p{0.40\textwidth}@{}}
+\caption{The thirteen steps of the head note of \leanfile{New/Spanning/Frames/Lengths}.}\label{tab:p6-steps}\\
+\toprule
+ & step (head note) & stated here as\\
+\midrule
+\endfirsthead
+\toprule
+ & step (head note) & stated here as\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & \notread{Gauges, lengths of vectors and balanced frames.} & Definitions~\ref{def:p6-size}, \ref{def:p6-gauge}\\
+2 & \notread{A density is an integral over a position and two frames.} & Definition~\ref{def:p6-floorform}, Theorem~\ref{thm:p6-descent}\\
+3 & \notread{The positions are cut into shells by their height; a few factors of the gain pay for the sum over the shells.} & Theorem~\ref{thm:p6-shells}\\
+4 & \notread{The finite places, taken together: the decay in the frequency and the mass on the congruence subgroup.} & Theorems~\ref{thm:p6-finitedecay}, \ref{thm:p6-mass}\\
+5 & \notread{The gain in the mass from the fixed vectors, and the resulting system.} & Theorems~\ref{thm:p6-places}, \ref{thm:p6-finitesieve}\\
+6 & \notread{The mass at a real place, against the uncut Bessel function.} & proof of Theorem~\ref{thm:p6-localbounds} (\leanname{IsCutBessel.norm_floorForm_zero_le})\\
+7 & \notread{Plancherel's formula on a quadric, for the pivots and for the vectors after them.} & Lemma~\ref{lem:p6-parseval}\\
+8 & \notread{Depth, and a subspace of large rank that looks the same from both points.} & the definitions after Definition~\ref{def:p6-placedata}\\
+9 & \notread{Deep vectors are rare, and long coordinates force depth.} & \leanname{Gauge.floorMassLe_depth_pow}, \leanname{Gauge.lintegral_heisenbergMeasure_inv_depth_le} (not stated)\\
+10 & \notread{A position of large height has a deep vector after the head.} & Lemma~\ref{lem:p6-depth}\\
+11 & \notread{One frame, along the Heisenberg groups.} & Theorem~\ref{thm:p6-oneframe}\\
+12 & \notread{A weight made of depths separates the two frames.} & \leanname{Gauge.sq_lintegral_le_mul_lintegral} (in the proof of Theorem~\ref{thm:p6-gains})\\
+13 & \notread{The gains at one position: a frequency, two heads, a deep vector.} & Theorem~\ref{thm:p6-gains}\\
+\end{longtable}
+
+\smallskip\noindent\textbf{Plancherel, depth, descent, one frame.}
+Files \leanfile{New/Spanning/Frames/QuadricVolumes} (558 lines; ``Volumes on quadrics and on
+sections''), \leanfile{New/Spanning/Frames/QuadricPlancherel} (419 lines; ``Plancherel's
+formula on quadrics''), \leanfile{New/Spanning/Frames/Depth} (917 lines; ``Depth''),
+\leanfile{New/Spanning/Frames/Densities} (713 lines; ``The densities as integrals over pairs of
+frames'') and \leanfile{New/Spanning/Frames/OneFrame} (790 lines; ``One frame''). A kernel
+$\mathsf k$ is a \emph{pairing kernel} for $(j,d)$ (\leanname{IsPairingKernel}) if it is
+measurable, its partial correlations transform under $U_{<l}$ on both sides by the character
+$\psi(g_F^{-1}(\sigma_0(d\nu'd^{-1})-\sigma_0(\nu)))$, $d$ commutes with $H_j$, the integrals of
+$\lvert\mathsf k\rvert$ over $\Theta_{\ge l}$ are uniformly bounded, and
+$\mathsf k_l(g,y)\ne0$ implies that $g$ is near at $l$.
+
+\begin{lemma}[Parseval along a Heisenberg group]\lean{Floors.Gauge.parseval_heisenbergMeasure_le}{New/Spanning/Frames/QuadricPlancherel}\label{lem:p6-parseval}
+Let $\Gamma$ be a gauge for $F$, $a<\varrho$, $i,j,\varepsilon\in\N$, $\mathsf k$ a pairing kernel
+for $(a+1,d)$, $S\subseteq G$, $\Phi\colon G\to[0,\infty]$, $\xi,u\in A^\times$,
+$C\in[0,\infty]$ and $x,y\in G$. Assume:
+\begin{enumerate}
+\item for every $s\in N_a$: $g_F^{-1}\bigl(\sigma_0(dsd^{-1})-\sigma_0(s^\varepsilon)\bigr)=\xi\,\sigma_0(s)$;
+\item for every $\mathsf n\in N_a$ with $\Phi(\mathsf n)\ne0$: $\mathsf n\in S$ and
+$\Phi(\mathsf n)\le C\,\lvert\mathsf k_{a+1}(\mathsf n^\varepsilon x,\mathsf ny)\rvert^2$;
+\item for every $\mathsf n_0\in S$ there are $t\in R_{a+1}\cap H_a$ and $\mathsf q\in U_{<a+1}$
+such that $t\mathsf qx$ has size $i$ and, for every $\mathsf n\in S$, the vector
+$(t\mathsf n_0(t\mathsf n)^{-1}-1)e_a^*$ agrees, at the indices of level at least $a$, with a
+vector $v$ such that $u^{-1}v$ has size $j$.
+\end{enumerate}
+Then
+\[
+\int\Phi\,d\eta_a\ \le\ C\cdot\Bigl(\Bigl(\frac{c_P}{\abs{\xi u}_P}\Bigr)^{N_F}\cdot\mu_a(u)\cdot\Lambda^{100n(i+j+31)}\cdot
+\int\lvert\mathsf k_{a+2}(\sigma x,\sigma y)\rvert^2\,d\theta_{a+1}(\sigma)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+If the integral is not $0$, fix $\mathsf n_0\in N_a$ with $\Phi(\mathsf n_0)\ne0$ and $t,\mathsf q$
+from (3). After a reparametrisation of $N_a$ centred at $\mathsf n_0$ (the Heisenberg measure is
+invariant under $N_a$ and under conjugation by $H_{a+1}$), hypothesis (1) and the equivariance
+of the pairing kernel write $\mathsf k_{a+1}$ at the points of $N_a$ as a Fourier transform, on
+the quadric of floor $a+1$, of $\sigma\mapsto\mathsf k_{a+2}(\sigma x,\sigma y)$. The integral over the vectors $v$ of size $j$ is bounded by the Plancherel inequality on
+a quadric (\leanname{correlation_plancherel}), which loses $(c_P/\abs{\xi u}_P)^{N_F}$ and powers
+of $\Lambda$, and by the volume bound for the Heisenberg group (\leanname{lintegral_heisenbergMeasure_le}, in
+\leanfile{New/Spanning/Frames/QuadricVolumes}), which gives $\mu_a(u)$.
+\end{proof}
+
+\begin{lemma}\lean{Floors.Gauge.hasMatrixSize_sub_one_of_stableProducts}{New/Spanning/Frames/Depth}\label{lem:p6-depth}
+Let $\Gamma$ and $\Gamma'$ be gauges for $F$, with sizes $A_{(i)}$ and $A'_{(i)}$,
+$j\le\varrho$, $p,q$ heads of length $j$ for $\Gamma'$, and $x,y\in G$. Assume: if $j\ne0$ then $g_F^{-1}\in A'_{(1)}$ and
+$A'_{(10n)}\subseteq A_{(1)}$; there are $u,v\in\mathsf U$ with $ux\in K_F$, $v(xy)\in K_F$ and
+$g_F^{-1}(vxy-ux)$ of size $2$ for $\Gamma$; $(w^{(j)}_p)^{-1}x$ and $(w^{(j)}_q)^{-1}(xy)$ are
+near at $j$; and for every $a<\varrho$ with $j\le a$ there is a unit $c\in\mathfrak d_a(x,y)$
+with $c^{-1}\in A_{(1)}$. Then $g_F^{-1}(y-1)$ has size $99n$ for $\Gamma$.
+\end{lemma}
+
+\begin{proof}
+For $a<j$ a unit of $\mathfrak d_a(x,y)$ with inverse of size $1$ is produced from the heads in
+the gauge $\Gamma'$ (\leanname{Gauge.exists_unit_mem_stableProducts_of_isHead}) and the inclusion
+of sizes; for $a\ge j$ it is the hypothesis. With such units at all $a<\varrho$,
+\leanname{hasMatrixSize_sub_one_of_forall_stableProducts} bounds the position. In contrapositive
+form: a position of large height has a deep vector at some floor $a\ge j$.
+\end{proof}
+
+\begin{theorem}[Descent]\lean{Floors.Gauge.integral_weight_mul_floorForm_succ}{New/Spanning/Frames/Densities}\label{thm:p6-descent}
+Let $\Gamma$ be a gauge for $F$, $W$ cut for $F$, $p,q\colon\N\to A^\times$, $a<\varrho$,
+$t\in\C$ and $\varphi\colon A\to\C$ measurable with $\lvert\varphi\rvert\le1$. Assume
+$\int\mathrm{Maj}_a(p,q;x)\,d\mathsf M(x)\ne\infty$. Then the function
+\[
+c\ \longmapsto\ \varphi(c)\cdot\Bigl(t\cdot\mathcal I_{a+1}\bigl(p[a\mapsto\mathrm{uo}(c)],\ q[a\mapsto\mathrm{uo}(c)];\ W;\ 1\bigr)\Bigr)
+\]
+is integrable on $A$, and its integral is
+$t\cdot\mathcal I_a\bigl(p,q;W;\ x\mapsto\varphi(Z(x)_{a,a})\bigr)$.
+\end{theorem}
+
+\begin{proof}
+For $a<\varrho$ the floor measure is $\theta_a=\text{\leanname{weylLaw}}_a*\eta_a$, an integral
+over $c\in A$ of the translates by $w_a(c)^{-1}$ with density $\abs c_P^{k+1+2(\varrho-(a+1))}$.
+At a unit $c$ (almost every $c$): $\mathrm{hd}_{a+1}$ of the updated heads is
+$\mathrm{hd}_a(p,q)$ times that density, $w^{(a+1)}_{p[a\mapsto c]}=w^{(a)}_pw_a(c)$, the ratio of
+the heads is unchanged, $Z(w_a(c))_{a,a}=c$, and $\mathsf m_{a+1}=(\eta_a*\theta_a)*\mathsf m_a$.
+So the integral over $c$ of the forms of floor $a+1$ is the form of floor $a$ with the entry
+$Z_{a,a}$ as the variable of $\varphi$; integrability follows from the finiteness of the
+majorant (\leanname{PlaceData.integrable_and_integral_succ_eq_mul_floorForm}, applied at
+$b=a$).
+\end{proof}
+
+With $\varphi=\psi(\xi\,\cdot)$ this is property (2) of a sieve system below the top floor
+(\leanname{Gauge.integral_psi_mul_floorForm_succ}).
+
+\begin{theorem}[One frame]\lean{Floors.Gauge.lintegral_weightedSquareIntegral_le}{New/Spanning/Frames/OneFrame}\leanalso{Floors.Gauge.headDensity_mul_lintegral_le_mul_pairingNormSq}{New/Spanning/Frames/OneFrame}\label{thm:p6-oneframe}
+Let $F$ be a place datum whose group measure is a Haar measure.
+\begin{enumerate}
+\item Let $\Gamma$ be a gauge for $F$, $j\le\varrho$ and $\mathsf k$ a pairing kernel for
+$(j,d)$. Then
+\[
+\int_{\mathcal P_\Gamma}\mathcal B^{\mathsf k}_j(x)\,d\mathsf M(x)\ \le\ n\cdot\Bigl(\prod_{l<\varrho}\bigl(\mu_l\,c_P^{N_F}\Lambda^{4900n}\bigr)\cdot\iint\lvert\mathsf k(g,y)\rvert^2\,d\Theta_{\ge0}(y)\,d\Theta_{\ge0}(g)\Bigr).
+\]
+\item Let $\Gamma,\Gamma'$ be gauges for $F$, $W\colon G\to\C^I$ cut for $F$, $j\le\varrho$,
+$p,q\colon\N\to A^\times$ with $q$ a head of length $j$ for $\Gamma$, $S\subseteq\mathcal P_{\Gamma'}$,
+$e\in[0,\infty]$ and $f\colon G\to[0,\infty]$ with
+$f(x)^2\le e^2\cdot\mathcal P_\Gamma(j,p,q;x)$ for every $x\in S$. Then
+\[
+\mathrm{hd}_j(p,q)\cdot\int_Sf\,d\mathsf M\ \le\ e\cdot\Bigl(\prod_{l<\varrho}\mu_l\Bigr)\cdot c_P^{\,N_F\varrho}\cdot\Lambda_\Gamma^{1500000\,n^3}\cdot\Lambda_{\Gamma'}^{25000\,n^2}\cdot\lVert W\rVert^2_{\mathrm{pair}}\cdot\Lambda_\Gamma .
+\]
+\end{enumerate}
+In \textup{(2)} the head density is taken in $[0,\infty]$ and $f$ is not assumed measurable.
+\end{theorem}
+
+\begin{proof}
+(1) By induction down the floors it suffices to bound, for each floor $l$ with $j\le l\le\varrho$, the integral over the position
+ball of the weighted square of floor $l$ (\leanname{Gauge.lintegral_weightedSquare_le}). The
+file cuts the square of the correlation along the Heisenberg group of floor $l$
+(\leanname{Gauge.lintegral_cutSquare_le}), integrates the depth weight by the bounds for
+inverse depths (step 9 of Table~\ref{tab:p6-steps}) and uses Lemma~\ref{lem:p6-parseval} to
+pass from the correlation of floor $l+1$ to that of floor $l+2$; the constant per floor is
+$\mu_lc_P^{N_F}\Lambda^{4900n}$. (2) The two kernels $\mathsf k^1$
+(floor $0$) and $\mathsf k^d$, $d=d^{(j)}_{p,q}$ (floor $j$), are pairing kernels. By the Cauchy--Schwarz inequality and part (1) for $\Gamma'$ at the floors $0$ and $j$,
+$(\int_Sf)^2$ is at most $e^2$ times $D=(\prod_{a<j}\mu_a(p_a^{-1}))^2$, the powers of the
+losses, $(\prod_l\mu_lc_P^{N_F})^2\lVert W\rVert^4_{\mathrm{pair}}$ and the modulus
+$\mathcal J=\prod_{a<j}\abs{p_a/q_a}_P^{k+2(\varrho-a)}$ of the change of variable by $d$; and
+$\mathrm{hd}_j(p,q)^2D\mathcal J=\abs{(\prod_{a<j}q_a)^{-1}}_P\le\Lambda^2$ because $q$ is a head.
+\end{proof}
+
+\smallskip\noindent\textbf{Gains and shells.}
+Files \leanfile{New/Spanning/Frames/Gains} (1011 lines; ``Two frames: separation and the gains
+at one position'') and \leanfile{New/Spanning/Frames/Shells} (283 lines; ``The sum over the
+shells'').
+
+\begin{theorem}[Gains at one position]\lean{Floors.Gauge.formIntegrandL1Norm_sq_le_of_char}{New/Spanning/Frames/Gains}\leanalso{Floors.Gauge.formIntegrandL1Norm_sq_le_of_heads}{New/Spanning/Frames/Gains}\label{thm:p6-gains}
+Let $F$ be a place datum whose group measure is a Haar measure, $\Gamma$ a gauge for $F$, $W$
+cut for $F$, $j\le\varrho$, $p,q\colon\N\to A^\times$ with $p$ a head of length $j$ for
+$\Gamma$, $x\in\mathcal P_F$ and $\xi\in A^\times$.
+\begin{enumerate}
+\item \textup{(frequency)} Let $\eta\in A$ with $\psi(\eta z)=\psi(\xi z)$ for all
+$z\in A_{(200n^2)}$, and $\omega(y)=\psi(\eta\,Z(y)_{j,j})$. Then
+$\mathsf F_j(p,q;x;\omega)^2\le\bigl(c_P/\abs\xi_P\bigr)^{N_F}\cdot\mathcal P_\Gamma(j,p,q;x)$.
+\item \textup{(two heads)} Let $j=i+1$ and $\xi=g_F^{-1}(p_i^{-1}-q_i^{-1})$. Then
+$\mathsf F_j(p,q;x;1)^2\le\bigl(c_P/\abs\xi_P\bigr)^{N_F}\cdot\mathcal P_\Gamma(j,p,q;x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both rest on the separation inequality \leanname{Gauge.sq_lintegral_le_mul_lintegral}: if
+$f,B,B'\colon G\to[0,\infty]$ and $C\in[0,\infty]$ satisfy
+$f(g)^2\le C\cdot B(g)\wp_j(g,x)^{-1}\cdot B'(w_p^{-1}g)\wp_j(w_p^{-1}g,x)^{-1}$ at every $g$
+with $f(g)\ne0$, with $B,B'$ measurable, left invariant under $R_j$ and zero off the points near
+at $j$, then
+\[
+\Bigl(\int f\,d\mathsf m_j\Bigr)^2\le C\,\Bigl(\prod_{a<j}\mu_a(p_a^{-1})\cdot\Lambda^{10^6n^3}\Bigr)^2
+\int B\,d\vartheta_j\int B'\,d\vartheta_j
+\]
+with $\vartheta_j=\theta_{j-1}*\cdots*\theta_0$ (for $j\le\varrho$, $p$ a head of length $j$ and $x\in\mathcal P_F$). Its
+proof uses the Cauchy--Schwarz inequality with the weights crossed, Lemma~\ref{lem:p6-weylinv}
+and the integrals of the inverse depth weights over the unipotent directions (where the head
+$p$, $x\in\mathcal P_F$ and the invariance under $R_j$, which contains $H_j$, enter). (1) If the integrand at $g$ does not vanish, $g$ and $w_p^{-1}g$ are
+near at $j$, and by Lemma~\ref{lem:p6-head} the frame vectors that occur have sizes $60n^2+6$
+and $99n^2+6$; their product has size $200n^2$, so $\eta$ may be replaced by $\xi$. The inner
+integral over $\tau$ is then a Fourier transform on the quadric of floor $j$ at frequency
+$-\xi$, and \leanname{correlation_plancherel} bounds its second moment with the loss
+$(c_P/\abs\xi_P)^{N_F}$. (2) The difference of the last entries of the two heads enters the
+equivariance of the twisted correlation as the frequency $\xi$ along the Heisenberg group of
+floor $i$; Lemma~\ref{lem:p6-parseval} gives the gain
+(\leanname{Gauge.sq_lintegral_mul_comp_weylElem_inv_le_of_section}).
+\end{proof}
+
+A set $S\subseteq G$ is a \emph{shell of height} $h\in[1,\infty)$ for $(\Gamma,j,p,q,W)$
+(\leanname{Gauge.IsShell}) if it is covered by the position balls of at most $2h^{9n}$ gauges
+with losses at most $\Lambda_\Gamma h^2$, and for all $x\in S$ and $\varsigma<1$ with
+$\Lambda_\Gamma^{1200n^2}\le\varsigma^{400n^2}h$ every active point has a vector of depth at
+least $(\varsigma^2)^{-1}$ at some floor $a\ge j$ (\leanname{HasDeepVector}).
+$F$ has \emph{floor mass at most $V$} at $j$ (\leanname{FloorMassLe}$(j,V,1)$) if
+$\theta_j\{\sigma:\sigma g\ \text{near at}\ j+1\}\le V$ for every $g$.
+
+\begin{theorem}[Sum over the shells]\lean{Floors.Gauge.lintegral_le_of_shells}{New/Spanning/Frames/Shells}\label{thm:p6-shells}
+Let $F$ be a place datum whose group measure is a Haar measure, $\Gamma$ a gauge, $W$ cut for
+$F$, $j\le\varrho$, $p,q$ heads of length $j$ for $\Gamma$, $u\in\N$, $f\colon G\to[0,\infty]$,
+$e,V\in[0,\infty]$ and $(S_i)_{i\in\N}$ subsets of $G$. Assume: $S_i$ is a shell of height $2^i$
+for every $i$; the support of $f$ lies in $\bigcup_iS_i$; $F$ has floor mass at most $V$ at $j$
+and $1\le V$; $f(x)\le\mathrm{Maj}_j(p,q;x)$ for all $x$; if $e<1$, then
+$f(x)^2\le(Ve^{s_F})^2\cdot\mathcal P_\Gamma(j,p,q;x)$ for all $x\in\mathcal P_F$; and
+$9\cdot10^7n^4+u\le s_F$. Then
+\[
+\mathrm{hd}_j(p,q)\cdot\int_Gf\,d\mathsf M\ \le\ V\cdot\min(1,e)^{u}\cdot\Lambda_\Gamma^{4\cdot10^8n^4}\cdot
+\Bigl(\prod_{l<\varrho}\mu_l\Bigr)c_P^{\,N_F\varrho}\,\lVert W\rVert^2_{\mathrm{pair}} .
+\]
+\end{theorem}
+
+\begin{proof}
+On one shell of height $h$ two bounds are available for $f^2$: the gain $e$ of the hypothesis,
+and, from the deep vector, the bound of the majorant by $V^2\varsigma^{2s_F}\mathcal P_\Gamma$
+(\leanname{Gauge.formMajorant_sq_le_of_hasDeepVector}) with $\varsigma$ as small as a negative
+power of $h$ allows. Theorem~\ref{thm:p6-oneframe}(2), applied on each of the at most $2h^{9n}$
+position balls of the cover, turns the pointwise bound into a bound for the integral; the
+powers of $h$ lost in the cover and in the losses are paid by $9\cdot10^7n^4$ of the $s_F$
+factors of $\varsigma$, leaving $h^{-1}$ (\leanname{Gauge.IsShell.setLIntegral_le_inv_height}).
+The sum of $2^{-i}$ over the shells is $2\le\Lambda_\Gamma^{10^8n^4}$.
+\end{proof}
+
+\smallskip\noindent\textbf{The place $\C$.}
+Files \leanfile{New/Spanning/Frames/RealPlaceGauge} (1337 lines; ``Floor measures at the
+complex place: Haar measure, place datum and gauge''), \leanfile{New/Spanning/Frames/RealShells}
+(744 lines; ``Cut Bessel functions at $\C$: integration of the local estimates over shells'')
+and \leanfile{New/Spanning/Frames/RealBandLimits} (758 lines; ``The normalized cell integral
+$\Xi$ and the local bounds at $\C$ for cut Bessel functions''). Here $A=\C$, $T$ is the standard
+form $\mathrm{diag}(1_\kappa,-1)$ and $G=G_1$. For reals $\rho,b$ and $\mathsf s\in\N$ the
+proposition \leanname{RealPlaceSizes}$(\mathfrak s,\rho,\mathsf s,b)$ is the conjunction of
+$\rho=b^{6n+2}$, $8r_{\mathfrak s}\le\rho$, $k=\mathsf s+3n+6$, $10^9n^3<\mathsf s$, $n^7\le k$,
+$10^8\le\varrho$ and $2\le b$. Under it the file defines a place datum $F_\C$ with $m=0$,
+$\iota=\kappa\setminus\{k_0\}$, level unit $1$, box $\{x:\lVert x\rVert\le\rho\}$ (operator norm),
+close pairs $\{\lvert u_1\rvert^2+\lvert u_2\rvert^2<1\}$ and all of $G_1$ as positions
+(\leanname{complexData}), and for every $L\ge\rho$ a gauge $\Gamma_L$ with
+$A_{(i)}=\{\abs x\le L^i\}$ (\leanname{RealPlaceSizes.gauge}).
+
+\begin{choice}\lean{Floors.RealPlaceSizes.haarRatio}{New/Spanning/Frames/RealPlaceGauge}\label{def:p6-haarratio}
+Under \leanname{RealPlaceSizes}$(\mathfrak s,\rho,\mathsf s,b)$ fix $\lambda\in[0,\infty]$ with
+$\mathsf M_{F_\C}=\lambda\cdot\vol_{G_1}$; such a $\lambda$ exists because the group measure is
+right invariant and s-finite.
+\end{choice}
+
+\begin{lemma}\lean{Floors.RealPlaceSizes.haarRatio_ne_zero_and_groupMeasure_eq_smul}{New/Spanning/Frames/RealPlaceGauge}\label{lem:p6-haar}
+Under \leanname{RealPlaceSizes}$(\mathfrak s,\rho,\mathsf s,b)$: \textup{(i)} $\lambda\ne0$ and
+$\lambda\ne\infty$; \textup{(ii)} $\mathsf M_{F_\C}=\lambda\cdot\vol_{G_1}$; \textup{(iii)} for
+every measurable $f\colon G_1\to[0,\infty]$ that is left invariant under $\mathsf U$,
+$\int f\,d\Theta_{\ge0}=\lambda\int f\,d\mu_{\mathsf U\backslash G_1}$ with
+$\mu_{\mathsf U\backslash G_1}$ the measure \leanname{besselQuotMeasure}; \textup{(iv)}
+$\bigl(\mathrm{volU}(k)/\mathrm{volU}(r_{\mathfrak s})\bigr)\cdot\lambda\le1$, with
+$\mathrm{volU}$ the volumes of unitary groups of the library.
+\end{lemma}
+
+\begin{proof}
+(ii) is the choice. $\lambda\ne0$ since the partial group measures are not zero. Finiteness
+and (iv) are \leanname{RealPlaceSizes.haarRatio_le}, which rests on the lemmas
+\leanname{RealPlaceSizes.leGramFibre_partialGroupMeasure} on the fibres of the frame Gram map.
+(iii) is \leanname{RealPlaceSizes.lintegral_quotientMeasureFrom_eq_haarRatio_mul}.
+\end{proof}
+
+A continuous $W^\flat\colon G_1\to\C^I$ is a \emph{cut Bessel function} of a continuous
+$W_0$ with sizes $(\rho,\mathsf s,b)$ in degree $\mathsf f$, for a homomorphism
+$\mathrm{rep}$ from $\Un(\kappa)$ to the unitary $I\times I$ matrices
+(\leanname{IsCutBessel}), if $(W_0,W^\flat)$ is a cut pair for $(b,\mathsf f,\mathrm{rep})$ in the
+sense of Section~\ref{sec:p5} (\leanname{IsCutPair}), \leanname{RealPlaceSizes} holds, and every
+matrix that commutes with $\mathrm{rep}$ is scalar. Then $W^\flat$ is cut for $F_\C$. The
+constant of the forms is
+$\mathsf c=\mathrm{volU}(k)/\mathrm{volU}(r_{\mathfrak s})/(\lambda\cdot\#I)^2$
+(\leanname{formConst}).
+
+\begin{lemma}\lean{Floors.IsCutBessel.norm_floorForm_le}{New/Spanning/Frames/RealShells}\label{lem:p6-realshells}
+Let $W^\flat$ be a cut Bessel function as above with $I$ nonempty, $j\le\varrho$,
+$p,q\colon\N\to\C^\times$, $y\in\C^\times$ and $\omega\colon G_1\to\C$ with
+$\lvert\omega\rvert\le1$. Assume that for every gauge $\Gamma$ of $F_\C$ for which $p$ is a head
+of length $j$, and every $x\in G_1$,
+$\mathsf F_j(p,q;x;\omega)^2\le\bigl(c_P/\abs y_P\bigr)^{N_F}\cdot\mathcal P_\Gamma(j,p,q;x)$.
+Then
+with $R=b^{60n^2}$,
+\[
+\#I\cdot\bigl\lvert\mathsf c\cdot\mathcal I_j(p,q;W^\flat;\omega)\bigr\rvert\ \le\
+\Theta\, b^{2000n^9}\cdot\mathrm{dp}_{k-n^7}\bigl(\abs y^{-1}\bigr)\cdot\bigl(\mathrm{hw}_{R,n^6,j}(p)\,\mathrm{hw}_{R,n^6,j}(q)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+If some partial product of $p$ or $q$ exceeds $R$ in absolute value, the form vanishes
+(\leanname{floorForm_eq_zero_of_lt}) and the right side is nonnegative. Otherwise there is
+$L\ge\rho$ with $p,q$ heads for $\Gamma_L$ and $L^{n^6}\le\rho^{n^6}\mathrm{hw}(p)\mathrm{hw}(q)$
+(\leanname{exists_gauge_isHead}). The dyadic shells of positions are shells for $\Gamma_L$
+(\leanname{isShell_dyadicShell}), and Theorem~\ref{thm:p6-shells} applies
+(\leanname{formConst_mul_lintegral_le}) with the gain read off the hypothesis for $\Gamma_L$:
+at $\C$, $c_P=\pi^2$, $\abs y_P=\abs y^2$ and $N_F=k-5$. The constants are compared with
+$\Theta\,b^{2000n^9}\mathrm{dp}_{k-n^7}(\abs y^{-1})$ by \leanname{shell_bound_le_dampedPower}.
+\end{proof}
+
+A Bessel system (Definition~\leanref{BesselSystem}) carries forms $J$ with the \emph{local
+bounds} $\text{\leanname{HasLocalBounds}}(b,W^\flat,\deg,J)$: (a) the sieve system
+$\text{\leanname{SieveSystem}}(\mathrm{uo},\,z\mapsto z^{-1},\,\varrho,\,J,\,\psi_\C,\,B_0,\,\Lambda,\,\beta)$
+on the ring $\C$ with $\psi_\C(c)=e^{c-\bar c}$, $B_0=(1+(b^{-1})^{10})/\deg$,
+$\Lambda=\mathrm{hw}_{b^{60n^2},\,n^6}$ and
+$\beta(\xi)=\Theta\,b^{2000n^9}\,\mathrm{dp}_{k-n^7}(\abs\xi^{-1})$, and (b) for all $\sigma\in H_\varrho$ and heads $p,q$ with
+$Z(\sigma)_{\varrho,\varrho}=p_\varrho=q_\varrho$, $J_n(p,q)$ is the inner product of the
+normalised orbital integrals of $W^\flat$ at $(\sigma,p)$ and $(\sigma,q)$
+(\leanname{normalizedOrbitalIntegral}).
+
+\begin{theorem}[Local bounds at $\C$]\lean{Floors.exists_hasLocalBounds_of_isCutBessel}{New/Spanning/Frames/RealBandLimits}\label{lean:exists_hasLocalBounds_of_isCutBessel}\label{thm:p6-localbounds}
+Let $I$ be a nonempty finite type and $W^\flat$ a cut Bessel function of $W_0$ with sizes
+$(\rho,\mathsf s,b)$ in degree $\mathsf f$. Let $\deg$ be a real number such that
+\begin{enumerate}
+\item $0<\deg$;
+\item $\int_{G_1}\bigl\lvert\int\langle W_0(y),W_0(yx)\rangle\,d\mu_{\mathsf U\backslash G_1}(y)\bigr\rvert^2dx\le\deg^{-1}\cdot(\#I)^2$ in $[0,\infty]$;
+\item $\deg\cdot\Theta\le b^{4r_{\mathfrak s}^2}$;
+\item for every real $T_0\ge1$: $\deg\cdot\vol\{g\in G_1:\lVert g\rVert\le T_0\}\le T_0^{\,9r_{\mathfrak s}^2}b^{99r_{\mathfrak s}^2}$ in $[0,\infty]$;
+\item $4000n\le\mathsf f$.
+\end{enumerate}
+Then there exist forms $J$ with $\text{\leanname{HasLocalBounds}}(b,W^\flat,\deg,J)$.
+\end{theorem}
+
+In the Lean file this declaration carries the keyword \texttt{lemma}.
+
+\begin{proof}
+Put $J_i(p,q)=\mathsf c\cdot\mathcal I_i(p,q;W^\flat;1)$ for $i\le\varrho$ and
+$J_i(p,q)=\langle\Xi(p),\Xi(q)\rangle$ for $i>\varrho$, with $\Xi$ the normalised cell integral
+of the file. Property (2) of a sieve system is Theorem~\ref{thm:p6-descent} for $i<\varrho$
+(\leanname{IsCutBessel.integrable_and_integral_wave_mul_floorForm_succ}) and
+\leanname{IsCutBessel.integrable_and_integral_wave_mul_inner_normalizedCellIntegral} for
+$i=\varrho$; its decay bound and property (6) are
+Lemma~\ref{lem:p6-realshells} with the gains of Theorem~\ref{thm:p6-gains}(1) and (2)
+(\leanname{IsCutBessel.norm_floorForm_wave_le}, \leanname{IsCutBessel.norm_floorForm_heads_le}),
+the factor $\#I\ge1$ being dropped. Property (3) holds because the top form is a Gram matrix,
+(4) by continuity of $\Xi$ (\leanname{IsCutBessel.continuous_normalizedCellIntegral}). The
+bottom bound (5), $\lvert J_0\rvert\le(1+b^{-10})/\deg$, is
+\leanname{IsCutBessel.norm_floorForm_zero_le}: the form of floor $0$ is an integral of the
+squared correlation of $W^\flat$, which is compared with the correlation of the uncut $W_0$
+(\leanname{IsCutBessel.enorm_quotientPairing_sub_le},
+\leanname{IsCutBessel.setLIntegral_quotientPairing_sq_le}) and bounded by hypothesis~(2);
+hypotheses (3)--(5) enter in these comparisons. Part (b) of the local bounds is
+\leanname{IsCutBessel.inner_normalizedCellIntegral_eq_of_last_entry}.
+\end{proof}
+
+\smallskip\noindent\textbf{The finite places.}
+Files \leanfile{New/Spanning/Frames/StandardLevel} (1009 lines; ``Place data and gauges at a
+finite place from the lattice of integral vectors''),
+\leanfile{New/Spanning/Frames/BesselVector} (699 lines; ``The Bessel vector at the finite
+places''), \leanfile{New/Spanning/Frames/FiniteDepth} (548 lines; ``Depth, heads and far
+positions at the finite places'') and \leanfile{New/Spanning/Frames/FiniteShells} (730 lines;
+``Shells, decay and mass at the finite places''). Now $A$ is a semilocal field with involution
+and $P$ a finite place structure (\leanname{IntegralPlace}, a library class extending
+\leanname{Floors.Place}): its ring of integers $\cO$ contains $\tau$, $\delta$ and $\delta^{-1}$,
+$c_P=1$, $\psi$ is self-dual for $\cO$, and $\abs x_P=[x]^{-1}$. For a unit $g$,
+$K(g)\le G$ is the group of integral isometries $\mathsf k$ with $g^{-1}(\mathsf k-1)$ integral.
+
+\begin{definition}\lean{Floors.IntegralPlace.IsLatticeData}{New/Spanning/Frames/StandardLevel}\leanalso{Floors.IntegralPlace.IsLargeLatticeData}{New/Spanning/Frames/StandardLevel}\label{def:p6-latticedata}
+A place datum $F$ is a \emph{lattice datum} for $P$ if: $J(T)$ is unimodular over $\cO$, the
+basis matrix is integral, $g_F$ is integral and $\bar g_F=g_F$; $\vol(\cO^\times)\le\theta_{\mathrm{top}}(K_F)$,
+$K_F=K(1)$, $\eta_H(K_F)=1$, the close pairs are the congruent pairs of level $g_F$, and
+$\mathcal P_F=\{y^{-1}uy:\ y\in G,\ u\in\mathsf U\}\cdot K(g_F)$; and there is a vector $u$ with
+$u^*J(T)$ the coordinate at $z$ and $u_z=0$. A lattice datum
+$F\in\text{\leanname{PlaceData}}(\iota,T,m+1)$ is \emph{large} if moreover
+$\zeta_\cO(m)^n\le1+2^{-n}$ for the ideal zeta function of $\cO$, $m<9n$, $53n\le\#\iota$,
+$\psi(x+\bar x)=1$ for all $x$, and $G$ is unimodular. An \emph{intermediate group} is a subgroup
+$Z$ with $K(g_F)\le Z\le K(1)$; $\mathrm{fl}=\prod_{l<\varrho}\mu_l$ (\leanname{unipotentMass});
+$\varkappa(Z)=\int\bigl\lvert\int_Z\chi(yxy^{-1})\,d\mathsf M(y)\bigr\rvert^2d\mathsf M(x)$
+(\leanname{massIntegral}); $\rho(Z)=\mathsf M(Z)\mathsf M(K(g_F))/\mathrm{fl}^2$.
+\end{definition}
+
+\begin{theorem}\lean{Floors.IntegralPlace.exists_isLatticeData}{New/Spanning/Frames/StandardLevel}\label{thm:p6-latticedata}
+Let $A$, $P$ be as above, $\iota$ a finite type, $m\in\N$, $g\in A^\times$ and $N\in A$ such that
+$J$ of the lattice form $T_N$ (\leanname{latticeMiddleGram}) is hermitian and invertible. If
+$N\in\cO$, $\bar N=N$, $g\in\cO$, $\bar g=g$ and $k=\#\iota+2m+1$, then there is a place datum
+$F\in\text{\leanname{PlaceData}}(\iota,T_N,m)$ that is a lattice datum for $P$ with $g_F=g$.
+\end{theorem}
+
+\begin{proof}
+$J(T_N)$ is unimodular; an integral hyperbolic basis exists by the rank identity
+(\leanname{IntegralPlace.exists_isIntMatrix_hyperbolicBasis}); the measures
+$\theta_{\mathrm{top}}$ and $\eta_H$ are supplied by
+\leanname{IntegralPlace.exists_measure_floorGroup_top} and
+\leanname{IntegralPlace.exists_right_invariant_measure_besselH}; the box is $K(1)$, which is
+open and compact.
+\end{proof}
+
+For a large lattice datum the file constructs gauges $\Gamma_\alpha$, $\alpha$ an integral
+self-conjugate unit, with $A_{(j)}=\{x:\alpha^jx\in\cO\}$ and loss $2/\abs\alpha_P$
+(\leanname{gauge}), and shows that $\mathsf M$ is a Haar measure.
+
+\begin{theorem}\lean{Floors.IntegralPlace.IsLargeLatticeData.isCut_besselVector}{New/Spanning/Frames/BesselVector}\label{thm:p6-cutvector}
+Let $F$ be a large lattice datum and $Z$ an intermediate group. Then the Bessel vector $W_Z$ is
+cut for $F$.
+\end{theorem}
+
+\begin{proof}
+Each coordinate $\chi(y\hat a^{-1})$ has absolute value at most $1$ and is continuous; the
+transformation law under $\mathsf U$ is that of $\chi$; and $\chi(x)\ne0$ implies
+$x\in\mathsf UK(g_F)\subseteq\mathsf UK_F$.
+\end{proof}
+
+\begin{theorem}[Decay at the finite places]\lean{Floors.IntegralPlace.IsLargeLatticeData.enorm_floorForm_le}{New/Spanning/Frames/FiniteShells}\label{thm:p6-finitedecay}
+Let $F$ be a large lattice datum, $Z$ an intermediate group, $j\le\varrho$, $K',t\in\N$ with
+$t+10^{10}n^4\le k$ and $10^{10}n^4\le K'$, $p,q\colon\N\to A^\times$, $\xi\in A^\times$ and
+$\omega\colon G\to\C$. Assume one of: \textup{(a)} $\omega(x)=\psi(\xi\cdot Z(x)_{j,j})$ for all
+$x$; \textup{(b)} $j=i+1$, $\omega=1$ and $\xi=g_F^{-1}(p_i^{-1}-q_i^{-1})$. Then, in
+$[0,\infty]$,
+\[
+\bigl\lvert\mathcal I_j(p,q;W_Z;\omega)\bigr\rvert\le\rho(Z)\Bigl(\sqrt{[\xi]}^{\,t}\bigl(\mathrm{di}(\xi)^{-1}\bigr)^{6}\bigl(2/\abs{g_F}_P\bigr)^{K'}\mathrm{fhw}_{K',j}(p)\,\mathrm{fhw}_{K',j}(q)\Bigr),
+\]
+with $\mathrm{di}(\xi)=[\cO:\{r\in\cO:\xi r\in\cO\}]$ (\leanname{denomIndex}) and $\mathrm{fhw}$ the weights \leanname{finHeadWeight}.
+\end{theorem}
+
+\begin{proof}
+The form is bounded by $\mathrm{hd}_j(p,q)$ times the integral of $\mathsf F_j\le\mathrm{Maj}_j$.
+If the majorant vanishes identically the form is $0$. Otherwise there is a gauge
+$\Gamma_\alpha$ for which $p,q$ are heads, with a bound for the powers of its loss in terms of
+the weights and $(2/\abs{g_F}_P)^{K'}$ (\leanname{exists_gauge_of_formMajorant_ne_zero}), and a
+unit $\eta$ such that the pointwise gain of Theorem~\ref{thm:p6-gains} holds with frequency
+$\eta$ in either case (a), (b) (\leanname{exists_unit_formIntegrandL1Norm_sq_le}). The sum
+over the dyadic shells of positions (\leanname{lintegral_shells_le}, an application of
+Theorem~\ref{thm:p6-shells} with $u=t+12$) gives the gain $\min(1,\sqrt{[\eta]})^{t+12}$, since
+$c_P=1$; it is split into $\sqrt{[\xi]}^{\,t}$ and six powers of the denominator index
+(\leanname{min_sqrt_genIndex_pow_le}).
+\end{proof}
+
+\begin{theorem}[Mass]\lean{Floors.IntegralPlace.IsLargeLatticeData.massIntegral_le_main_add_error}{New/Spanning/Frames/FiniteShells}\label{thm:p6-mass}
+Let $F$ be a large lattice datum, $Z$ an intermediate group, $Q\in[0,\infty]$ and $t\in\N$ with
+$2\le Q$; $\abs c_P\le Q^{-1}$ for every unit $c\in\cO$ with $c^{-1}\notin\cO$; and
+$t+2\cdot10^9n^4\le k$. Then
+\[
+\varkappa(Z)\ \le\ \mathsf M(Z)\cdot\mathsf M(K(g_F))\cdot\bigl(\mathsf M(Z)+(Q^{-1})^t\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Split the outer integral over $K(g_F)$ and its complement. On $K(g_F)$ the integral is
+$\mathsf M(Z)^2\mathsf M(K(g_F))$ (\leanname{setLIntegral_congruenceSubgroup_integral_sq}). Off
+$K(g_F)$ the integrand is at most $\mathrm{Maj}_0(1,1;x)\cdot\mathrm{fl}^2$, and the integral of
+the majorant over the complement of $K(g_F)$ is at most $(Q^{-1})^t\rho(Z)$
+(\leanname{setLIntegral_compl_congruenceSubgroup_le}, under the same three hypotheses);
+$\rho(Z)\mathrm{fl}^2=\mathsf M(Z)\mathsf M(K(g_F))$.
+\end{proof}
+
+\smallskip\noindent\textbf{The top floor.}
+Files \leanfile{New/Spanning/Frames/FiberMeasures} (524 lines; ``Fiber measures of the standard
+form, and the top quadric by its last entry''), \leanfile{New/Spanning/Frames/TopCorrelation}
+(760 lines; ``Scaled orbital integrals of the finite Bessel vector on the floor group'') and
+\leanfile{New/Spanning/Frames/TopFloor} (746 lines; ``The density at the last entry''). The
+scaled orbital integral is
+$\mathcal J_Z(p,l)=\mathrm{hd}_\varrho(p,1)\cdot\mathrm{OI}_{\mathsf M}\bigl(W_Z,w^{(\varrho)}_pl^{-1}\bigr)$
+(\leanname{scaledOrbitalIntegral}); the fiber pairing at a vector $e$ is
+$\mathrm{fp}_{Z,p,q}(e)=\int\langle\mathcal J_Z(p,hl_0),\mathcal J_Z(q,hl_0)\rangle\,d\eta_H(h)$ if
+$e=l_0^{-1}z$ for some $l_0\in H_\varrho$ (a chosen one), and $0$ otherwise
+(\leanname{fiberPairing}); for the lattice form and $\pi\in A^\times$ the density at the last
+entry is
+\[
+\mathrm{led}_{\pi,Z}(p,q)=\abs\pi_P^{-1}\cdot\int\mathrm{fp}_{Z,p,q}\bigl(e_\pi(p_\varrho,x)\bigr)\,d\lambda^\kappa_{\beta_\pi(p_\varrho)}(x)
+\qquad(\text{\leanname{lastEntryDensity}}).
+\]
+
+\begin{theorem}\lean{Floors.HyperbolicBasis.integral_floorQuadricMeasure_top}{New/Spanning/Frames/FiberMeasures}\label{thm:p6-fiber}
+Let $A$, $P$ be a finite place, $F$ a hyperbolic basis for the lattice form $T_N$ with $J(T_N)$
+hermitian and invertible, $\pi\in A^\times$ with $\pi\bar\pi=N$, $2\le k$, and
+$f\colon A^{\mathcal B}\to\C$ continuous with compact support. Then
+$t\mapsto\abs\pi_P^{-1}\int f(e_\pi(t,x))\,d\lambda^\kappa_{\beta_\pi(t)}(x)$ is integrable on $A$,
+and its integral is the integral of $f$ against the quadric measure of the top floor.
+\end{theorem}
+
+\begin{proof}
+The top quadric is parametrised by the last entry $t$ and a point of the sphere of index
+$\beta_\pi(t)$ in the definite part, through a measure preserving map from a product
+(\leanname{HyperbolicBasis.measurePreserving_vectorOfLastEntry_flatChart}); the claim is Fubini's theorem, $\abs\pi_P^{-1}$ being finite and nonzero.
+\end{proof}
+
+\begin{lemma}\lean{Floors.IntegralPlace.IsLargeLatticeData.floorForm_top_eq_integral}{New/Spanning/Frames/TopCorrelation}\leanalso{Floors.IntegralPlace.IsLargeLatticeData.floorForm_top_eq_integral_floorQuadric}{New/Spanning/Frames/TopFloor}\label{lem:p6-topform}
+Let $F$ be a large lattice datum, $Z$ an intermediate group, $p,q\colon\N\to A^\times$,
+$\xi\in A$ and $\varphi(x)=\psi(\xi\cdot Z(x)_{\varrho,\varrho})$.
+\begin{enumerate}
+\item $l\mapsto\varphi(l^{-1})\langle\mathcal J_Z(p,l),\mathcal J_Z(q,l)\rangle$ is integrable for
+$\mathsf m(\varrho,2)$, and its integral is $\mathcal I_\varrho(p,q;W_Z;\varphi)$.
+\item If $\Phi\colon A^{\mathcal B}\to\C$ is continuous and agrees with $\mathrm{fp}_{Z,p,q}$ on
+the quadric of the vectors $l^{-1}z$ (\leanname{lastVectorQuadric}), then
+$\mathcal I_\varrho(p,q;W_Z;\varphi)=\int\psi\bigl(\xi\,(J(T)e)_z\bigr)\,\Phi(e)\,d\theta^{\mathrm{quad}}_{\mathrm{top}}(e)$,
+the integral against the quadric measure of the top floor.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At the top floor the form integrand is a fourfold integral over $\eta_H$ and
+$\theta_\varrho$; a change of variables that has the same law
+(\leanname{IdentDistrib.integral_eq}) and Fubini's theorem rewrite it as the integral over
+$l\in H_\varrho$ of the pairing of two orbital integrals, the weight $\varphi$ being
+bi-invariant under $H$. (2) By (1) and $\mathsf m(\varrho,2)=\eta_H*\theta_\varrho$, the form is
+$\iint f(hl)\,d\eta_H(h)\,d\theta_\varrho(l)$; $Z((hl)^{-1})_{\varrho,\varrho}=(J(T)\,l^{-1}z)_z$,
+the inner integral is $\psi(\cdot)\,\mathrm{fp}(l^{-1}z)$, and $l\mapsto l^{-1}z$ maps
+$\theta_\varrho$ to the quadric measure.
+\end{proof}
+
+\begin{lemma}\lean{Floors.IntegralPlace.IsLargeLatticeData.sum_fiberPairing_nonneg}{New/Spanning/Frames/TopFloor}\label{lem:p6-toppos}
+Let $F$ be a large lattice datum, $Z$ an intermediate group, $R$ a positive semidefinite complex
+matrix on a finite type $\mathcal J$, $\omega\colon\mathcal J\to(\N\to A^\times)$ and
+$e\in A^{\mathcal B}$. Then $0\le\sum_{a,a'}R_{aa'}\,\mathrm{fp}_{Z,\omega_a,\omega_{a'}}(e)$ in the
+order of $\C$.
+\end{lemma}
+
+\begin{proof}
+If $e=l^{-1}z$, the sum is the integral over $\eta_H$ of the head sums
+\[
+\sum_{a,a'}R_{aa'}\langle\mathcal J_Z(\omega_a,hl),\mathcal J_Z(\omega_{a'},hl)\rangle\ \ge\ 0;
+\]
+otherwise
+all fiber pairings are $0$. The file derives from it, for heads with a common last entry, the
+positive semidefiniteness of $(\mathrm{led}_{\pi,Z}(a_i,a_j))$ used in
+Theorem~\ref{thm:p6-finitesieve}.
+\end{proof}
+
+\begin{theorem}\lean{Floors.IntegralPlace.IsLargeLatticeData.integral_lastEntryDensity}{New/Spanning/Frames/TopFloor}\label{thm:p6-ledint}
+Let $A$, $P$ be a finite place whose units are open with the subspace topology
+(\leanname{IsOpenUnits}), $F\in\text{\leanname{PlaceData}}(\iota,T_N,m+1)$ a large lattice datum
+for the lattice form, $Z$ an intermediate group, $\pi\in A^\times$ with $\pi\bar\pi=N$,
+$p,q\colon\N\to A^\times$ and $\xi\in A$. Then the function
+$t\mapsto\psi(\xi t)\cdot\mathrm{led}_{\pi,Z}\bigl(p[\varrho\mapsto\mathrm{uo}(t)],q[\varrho\mapsto\mathrm{uo}(t)]\bigr)$
+is integrable on $A$, and its integral is
+$\mathcal I_\varrho\bigl(p,q;W_Z;\ x\mapsto\psi(\xi\cdot Z(x)_{\varrho,\varrho})\bigr)$.
+\end{theorem}
+
+In the Lean file this declaration carries the keyword \texttt{lemma}.
+
+\begin{proof}
+The fiber pairing agrees on the quadric with a locally constant function $\Phi$ of compact
+support (\leanname{exists_step_function_eqOn_fiberPairing}). Apply
+Theorem~\ref{thm:p6-fiber} to $e\mapsto\psi(\xi(Je)_z)\Phi(e)$: the slice at a unit $t$ is the
+integrand of the theorem, because the fiber pairing reads the heads only below $\varrho$, almost
+every point $e_\pi(t,x)$ of the sphere lies on the quadric, and $(Je_\pi(t,x))_z=t$. Then
+Lemma~\ref{lem:p6-topform}(2).
+\end{proof}
+
+\smallskip\noindent\textbf{Fixed lines.}
+File \leanfile{New/Spanning/Frames/FixedLines} (897 lines; ``Groups that fix given vectors at
+chosen places have a small mass integral''). Back to a filling $S$ and a conjugation-stable
+finite set $T$ of finite places with a finite place structure $P$ on $E_T$.
+
+\begin{lemma}\lean{Filling.volume_integers_diff_intUnits_le}{New/Spanning/Frames/FixedLines}\label{lem:p6-nonunits}
+Assume \textup{(W)} and \textup{(A)}, and let $T$ be contained in the set of the chosen places
+and their conjugates (\leanname{chosenPlacesAndConj}). Then $2\le b^9$ and
+$\vol(\cO_T\setminus\cO_T^\times)\le(b^9)^{-1}$, in $[0,\infty]$.
+\end{lemma}
+
+In the Lean file this declaration carries the keyword \texttt{theorem}.
+
+\begin{proof}
+Up to a null set a non-unit of $\cO_T$ is divisible by the uniformiser at some $w\in T$; the
+multiples of that uniformiser have volume $q_w^{-1}\le(b^{10})^{-1}$, and $\#T\le b$. The proof
+uses no field of (A).
+\end{proof}
+
+\begin{theorem}\lean{Filling.IsFillingData.exists_intermediateGroup_one_place}{New/Spanning/Frames/FixedLines}\leanalso{Filling.IsFillingData.exists_intermediateGroup_places}{New/Spanning/Frames/FixedLines}\label{thm:p6-places}
+Assume \textup{(W)} and \textup{(A)}; let $F$ be a filling datum at $T$ for $P$, $\Sigma$ a
+finite set of chosen places above $p_0$, $d$ a family of frame vectors, and $K=K(1)\le G_T$.
+\begin{enumerate}
+\item \textup{(one place)} Let $T_0$ be a finite set of finite places with $M^{-1}$ integral
+outside $T_0$, and let $o$ be either nothing or an element $w$ of $\Sigma$; in the second case
+assume that a finite place $j$ lies in $T$ if and only if $j\in T_0$ and ($j=w$ or $\bar j=w$).
+Then there is an intermediate group $Z$ of $F$ such that $\mathrm{pr}_T(\mathsf k)\in Z$ for every
+$\mathsf k$ in the integral subgroup of $G_f$ with $\mathrm{red}(\mathsf k)\in\mathrm{Fix}(\Sigma,d)$,
+and $\varkappa(Z)\cdot\mathsf M(K)\cdot B_o\le\varkappa(K)\cdot\mathsf M(Z)$ in $[0,\infty]$, where
+$B_o=1$ if $o$ is nothing and $B_o=b^{6k}$ otherwise.
+\item \textup{(all places)} Assume $M^{-1}$ integral outside $T$. Then there is an intermediate
+group $Z$ of $F$ with the same first property and
+$\varkappa(Z)\cdot\mathsf M(K)\cdot\bigl(b^{6k}\bigr)^{\#\Sigma}\le\varkappa(K)\cdot\mathsf M(Z)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $o$ is nothing take $Z=K$, the image of the integral subgroup. Otherwise $T$ consists of
+$w$ and $\bar w$; let $Z$ be the image under $\mathrm{pr}_T$ of the preimage under
+$\mathrm{red}$ of the fixer of the vector $d_w$ at $w$. It contains $K(g_F)$, and its index in
+$K$ is $p_0^{\,r_{\mathfrak s}}-1$, the number of nonzero vectors over the residue field
+(\leanname{index_comap_vectorFixer}, which uses the surjectivity of $\mathrm{red}$, a field of
+(A)). For an intermediate group of this index the comparison of mass integrals is
+\leanname{IsFillingData.massIntegral_mul_le_of_relIndex_eq}; its proof uses
+Theorem~\ref{thm:p6-mass} with $Q=b^9$, which Lemma~\ref{lem:p6-nonunits} allows.
+(2) Partition $T$ by the map sending a place to the element of $\Sigma$ that it or its conjugate
+equals, or to nothing. Each fibre $T_i$ is conjugation-stable, carries a filling datum
+(Theorem~\ref{thm:p6-fillingdata}) and, by (1) with $T_0=T$, a group $Z_i$. Under the
+isomorphism of $G_T$ with the product of the $G_{T_i}$ the groups $K$ and $K(g_F)$ are products,
+and the mass integral and the measure of a product group are the products of those of the
+factors up to constants that are the same for $Z$ and $K$
+(\leanname{toFibers}, with the component maps \leanname{evalFiber}). The product of the $B_i$ is $(b^{6k})^{\#\Sigma}$.
+\end{proof}
+
+\subsection{What this part exports}\label{ssec:p6-exports}
+
+To Section~\ref{sec:p5}, and to no other part: Definition~\ref{def:p6-sievesystem}
+(\leanname{SieveSystem}); Theorem~\ref{thm:p6-remaining}
+(\leanname{secondMoment_remainingTerms_le}); Theorem~\ref{thm:p6-meet}
+(\leanname{linkSecondMoment_le_of_le_meetNorm}); Theorem~\ref{thm:p6-energy}
+(\leanname{linkSecondMoment_isOpenElement_le}); Lemma~\ref{lem:p6-badtypes}
+(\leanname{re_coeff_one_sub_sum_tupleIdem_le}); and Theorem~\ref{thm:p6-localbounds}
+(\leanname{exists_hasLocalBounds_of_isCutBessel}).
+The statements of this part are about an arbitrary admissible filling; that the filling of the
+data $\Dat$ is admissible, and the choice of $\Omega$, $z$, $\Sigma$ and $d$, belong to
+Section~\ref{sec:p5}.
+\par
+\emergencystretch=2em

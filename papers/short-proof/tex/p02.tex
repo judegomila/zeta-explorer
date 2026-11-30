@@ -1,0 +1,1708 @@
+% p02.tex -- Part P2: Derivatives of theta functions.
+% Source units: G005 (Divisibility, Field), G006 (FormalGroup, Vacuum I),
+% G007 (Vacuum II, Sharpness I), G008 (Sharpness/BoundAttained).
+\emergencystretch=6em
+
+This part covers the 23 files of the folder \leanfile{New/Derivatives} (12{,}391 lines). It
+contains: a statement on $p$-adic power series, by which a series $F$ such that $F(\varpi z)$ is
+an integral series times the exponential of a prescribed sum of couplings has Taylor
+coefficients along products of minors divisible by a power of $p$ read off from column counts
+(Theorems~\ref{thm:p2-charges} and~\ref{thm:p2-count}); the arithmetic of $\fE$ that enters,
+with its Weil data, the chosen places and the characters $\chiz$, $\chiM$, $\chiMloc$; the
+proof that products of theta functions of a CM elliptic curve along a resolution of the
+identity have this normal form at the primes that do not split in $\fK$
+(Theorem~\ref{thm:p2-thetanormal}); the integral vacuum $\vacint$, the standard data, and the
+integrality, divisibility and conjugates of their jets; and a statement in the opposite
+direction: for degrees near the weights, some Taylor coefficient of an indicator datum has
+$p$-adic norm at least $p^{-\locF}$ (Theorem~\ref{thm:p2-attained}). Exports:
+Subsection~\ref{ssec:p2-exports}.
+
+\smallskip\noindent\textbf{Taken from other parts.}
+Parameters, fields and places (\leanref{Parameters}); the data (\leanref{Data}) with the
+weights $\wt$, $\wtj{j}$ (\leanref{Data.weight}, \leanref{Data.liftWeight}); the scale
+inequalities (\leanref{Data.scale_inequalities}) through the mark \LOG; the file of
+Definition~\leanref{Seesaw.IsAdmissibleCombination}, used in
+Proposition~\ref{prop:p2-stable}; the local prime sums $\locsum(y,\sigma)$ and $\locF$
+(\leanref{Data.localPrimeSum}, \leanref{Data.localPrimeSumTotal}). From the inputs:
+\leanref{CMLattice}, \leanref{CMLattice.θ}, \leanref{CMLattice.chowla_selberg},
+\leanref{jet}, \leanref{schurJet}, \leanref{WeilData}, \leanref{Space.vacElem},
+\leanref{finHeisenbergOp}, \leanref{IsThetaFunction}.
+
+\smallskip\noindent\textbf{Conventions.}
+Wherever $\iota_p$ occurs, the prime $p$ comes with a fixed ring homomorphism
+$\iota_p\colon\C\to\Cp$ (the class \leanname{PadicPlace p}). $\cO_p$ is the ring of the
+$x\in\Cp$ with $\norm{x}\le1$ (\leanname{valRingCp p}); $\norm{p}=p^{-1}$; ``integral'' means
+``with coefficients in $\cO_p$''. For a series $F$: $F(az)$ is $F$ with every variable
+multiplied by $a$; $[z^\mu]F$ is the coefficient at the multi-index $\mu$, of degree
+$\abs\mu$; $\mu!=\prod_x\mu_x!$; $\exp(G)$ is the exponential series with $G$ substituted;
+$\pi\mid G$ means that the constant series $\pi\in\cO_p$ divides the integral series $G$;
+$v_p(n)$ is \leanname{padicValNat}. The jet of $F$ along a polynomial $Q$ (\leanref{jet}) is
+written $Q(\partial)F(0)$; on a monomial it is $\mu!\,[z^\mu]F$. Infinite sums are Lean's
+\leanname{tsum}, with value $0$ for a family that is not summable. The numbers attached to
+$p$ and the prime $d$ are those of \leanfile{Lib/CM/FormalGroup/PrimeNotation}: $\pi_p$ is
+$i\sqrt d$ if $p=d$ and $p$ otherwise (\leanname{piPrime}; in $\cO_p$ through $\iota_p$,
+\leanname{piPrimeInt}); $\varepsilon_p$ is $1/2$ if $p=d$ and $1$ otherwise
+(\leanname{piPrimeValuation}), so $\norm{\pi_p}=p^{-\varepsilon_p}$; $q_p$ is $p^2$ if
+$\chiK(p)=-1$ and $p$ otherwise (\leanname{primeNorm});
+\begin{gather*}
+\rho_p=\frac{\varepsilon_p}{q_p-1},\qquad \gamma_p=\frac1{p-1}-\rho_p,\\
+I_p^\circ=\{e\in\N: p=d\ \text{or}\ (\chiK(p)=-1\ \text{and}\ e\ \text{odd})\},\qquad
+I_p=\{e\in I_p^\circ:e>0\}
+\end{gather*}
+{\sloppy The Lean names are \leanname{varpiValuation}, \leanname{gammaPrime},
+\leanname{partnerExponents}, and for the set $I_p$ it is
+\leanname{positivePartnerExponents}. ``$p$ does not split'' means $\chiK(p)\ne1$.\par}
+
+\subsection{The normal form and the divisibility of jets along products of minors}
+\label{ssec:p2-normalform}
+
+Files \leanfile{New/Derivatives/Divisibility/NullFrames} (447 lines; ``The change of
+directions''), \leanfile{New/Derivatives/Divisibility/NormalForm} (419 lines; ``Couplings and
+the normal form''), \leanfile{New/Derivatives/Divisibility/Count} (829 lines; ``Divisibility
+of the jets of a series with the normal form along products of minors'').
+
+The idea. Let $F(\varpi z)=W\exp(c_\varpi\Xi)$ with $W$ integral, $c_\varpi=\varpi^{p+1}/p$
+possibly of norm above $1$, and $\Xi$ an integral combination of $p$-power powers of couplings
+$\Gamma_e=\sum z_{(\tau,i)}^{p^e}z_{(\tau',i)}$ of a place $\tau$ with a partner $\tau'$. If
+linear forms are substituted so that every $\Gamma_e$ becomes divisible by $\pi_p$, the
+exponential is integral up to a given degree (Lemma~\ref{lem:p2-subst}). A jet along a
+product of minors is a jet of such a substituted series; the linear forms are built from
+``directions'', which can be changed by integral matrices so that the pairings entering the
+couplings are divisible by $\pi_p$, at the price of the determinants
+(Proposition~\ref{prop:p2-directions}). The price against the gain $\gamma_p$ for each box
+is the predicted divisibility (Definition~\ref{def:p2-predicted}).
+
+In this subsection $p$ is a prime, $\Phi_0$ and $I$ are finite types, $S$ a set of natural
+numbers, $\mathrm{pr}\colon\N\to\Phi_0\to\Phi_0$ a map (a \emph{partner rule}),
+$\lambda\colon\N\to\N\to\cO_p$, $\varpi\in\Cp$ and $c_\varpi=\varpi^{p+1}/p$. In the theorems
+$\Phi_0=\PhiE$ and
+\begin{equation}\label{eq:p2-partner}
+\mathrm{pr}_e\tau=(-p^{e})\cdot\tau\qquad(\leanname{P.partner s p e τ}),
+\end{equation}
+the product in $\PhiE$ of $\tau$ with the place named by the integer $-p^e$ (the identity
+place if $-p^e$ is not prime to $\qo$); this definition is in
+\leanfile{New/Derivatives/FormalGroup/ThetaProducts}.
+
+\begin{definition}[Couplings and the normal form]
+\lean{HasNormalForm}{New/Derivatives/Divisibility/NormalForm}
+\label{def:p2-normalform}
+In the variables $z_{(\tau,i)}$, $(\tau,i)\in\Phi_0\times I$, put
+\[
+\Gamma_e=\sum_{(\tau,i)\in\Phi_0\times I}z_{(\tau,i)}^{\,p^e}\,z_{(\mathrm{pr}_e\tau,\,i)},
+\qquad
+\Xi=\sum_{(e,j)\in S\times\N}\lambda_{e,j}\,\Gamma_e^{\,p^j}\ \in\cO_p[[z]]
+\]
+(\leanname{coupling}, \leanname{couplingSum}; the family is summable for coefficientwise
+convergence, \leanname{hasSum_couplingSum}). A series $F\in\Cp{}[[z]]$ \emph{has the normal form} for
+$(S,\mathrm{pr},\varpi,\lambda)$ if there exists $W\in\cO_p[[z]]$ with
+\[
+F(\varpi z)=W\cdot\exp\bigl(c_\varpi\,\Xi\bigr)\qquad\text{in }\Cp{}[[z]].
+\]
+\end{definition}
+
+\begin{lemma}\lean{HasNormalForm.norm_coeff_subst_le_one}{New/Derivatives/Divisibility/NormalForm}
+\label{lem:p2-subst}
+Let $F$ have the normal form for $(S,\mathrm{pr},\varpi,\lambda)$. Let $\pi\in\cO_p$ with
+$\norm{c_\varpi\pi}\le p^{-1/(p-1)}$, let $T$ be a type, $Z_x\in\cO_p[[T]]$
+$(x\in\Phi_0\times I)$ series with constant coefficient $0$, and $B\in\N$ such that
+$\pi\mid\Gamma_e(Z)$ for every $e\in S$ with $e\le\floor{\log_pB}$. Then for every multi-index
+$\mu$ with $\abs{\mu}\le B$ the coefficient $[z^\mu]\,F(\varpi Z)$ has norm at most $1$. Here
+$F(\varpi Z)$ is $F$ with $\varpi Z_x$ substituted for $z_x$, and $\floor{\log_pB}$ is
+\leanname{Nat.log p B}, which is $0$ for $B=0$.
+\end{lemma}
+
+\begin{proof}
+$F(\varpi Z)=W(Z)\exp(c_\varpi\Xi(Z))$ with $W(Z)$ integral. The terms
+$\lambda_{e,j}\Gamma_e(Z)^{p^j}$ with $p^{e+j}>B$ have order above $B$; for the others
+$e\le\floor{\log_pB}$ and $\pi\mid\Gamma_e(Z)$. So the coefficients of $\Xi(Z)$ in degrees
+at most $B$ are divisible by $\pi$ (\leanname{dvd_coeff_subst_couplingSum}), and then those
+of $\exp(c_\varpi\Xi(Z))$ are integral (\leanname{norm_coeff_expSubst_le_one},
+\leanfile{Lib/General/Algebra/SeriesBounds}).
+\end{proof}
+
+Three closure properties are used later: \leanname{HasNormalForm.of_dvd_sub} (if
+$\norm{c_\varpi\pi}\le p^{-1/(p-1)}$, $\Xi'$ is integral with $\Xi'(0)=0$, $\pi\mid\Xi'-\Xi$
+and $F(\varpi z)=W\exp(c_\varpi\Xi')$ with $W$ integral, then $F$ has the normal form for
+$\lambda$); \leanname{HasNormalForm.rescale} (for $a\in\cO_p$, $F(az)$ has the normal form for
+$\lambda'_{e,j}=a^{(p^e+1)p^j}\lambda_{e,j}$); \leanname{HasNormalForm.exists_of_norm_eq}
+($\varpi\ne0$ may be replaced by any $\varpi'$ of the same norm, with another $\lambda$).
+
+\emph{Column counts.} A map $c\colon\Phi_0\to\N\to\N$ is a family of \emph{column counts}:
+$c_\tau(h)$ is the number of columns of height $h$ at $\tau$ (Lean writes $\kappa$). For
+$N\in\N$ put
+\[
+a_\tau=\sum_{h<N,\ h=1}c_\tau(h),\qquad
+a'_\tau=\sum_{h<N,\ h\ne1}c_\tau(h),\qquad
+l_\tau=\sum_{h<N,\ h\ne1}h\,c_\tau(h)
+\]
+(\leanname{heightOneColumns}, \leanname{lowColumnCount}, \leanname{lowBoxCount}), and let
+$B=\sum_{\tau}\sum_{h<N}h\,c_\tau(h)$ be the number of boxes (\leanname{boxes c N}). Columns
+of height $0$ are counted in $a'_\tau$, that is, among the columns of height other than one.
+
+\begin{definition}[Deduction term, exempt pairs]
+\lean{deductionTerm}{New/Derivatives/Divisibility/NullFrames}
+\label{def:p2-deduction}
+Let $\Phi_0$ be a type with decidable equality, $p,N,e\in\N$ (no primality is assumed), $c$
+column counts, $\mathrm{ev}$ a finite subset of $\Phi_0$ and $\sigma,\sigma'\in\Phi_0$. With
+$t_\tau=a_\tau$ if $\tau\notin\mathrm{ev}$ and $t_\tau=0$ if $\tau\in\mathrm{ev}$, the
+\emph{deduction term} is the real number
+\[
+\mathrm{ded}_{p,N}(c,\mathrm{ev};\sigma,\sigma',e)=
+\min\Bigl(\frac{t_\sigma}{p^e},\ a'_{\sigma'}+t_{\sigma'}\Bigr)+\frac{a'_\sigma}{p^e}
++\min\Bigl(\frac{l_\sigma}{p^e},\ l_{\sigma'}\Bigr).
+\]
+A pair of heights $(h,h')$ is \emph{exempt} for $(\mathrm{ev},\sigma,\sigma')$ if $h=1$ and
+($\sigma\in\mathrm{ev}$, or both $h'=1$ and $\sigma'\in\mathrm{ev}$)
+\textup{(\leanname{IsExemptPair})}.
+\end{definition}
+
+\begin{proposition}[Change of directions]
+\lean{exists_newDirection_dvd}{New/Derivatives/Divisibility/NullFrames}
+\label{prop:p2-directions}
+Let $p$ be a prime, $\Phi_0$ and $\mathsf n$ finite types, $\Phi_0$ with decidable equality,
+$\pi\in\cO_p$ with $\pi\mid p$, $\mathrm{pr}$ a partner rule, $S$ a finite set of natural
+numbers, $N\in\N$, $c$ column counts, $\mathrm{ev}$ a finite subset of $\Phi_0$ and
+$y\colon\Phi_0\to\mathsf n\to\N\to\cO_p$. Then there exists a family of matrices
+$g(\tau,h)\in M_{h}(\cO_p)$ $(\tau\in\Phi_0,\ h\in\N)$ such that, with
+$\beta^{\tau,h,k}_a=\sum_{k'<h}g(\tau,h)_{k,k'}\,y(\tau,a,k')$ for $k<h$ and $a\in\mathsf n$
+\textup{(\leanname{newDirection})}:
+\begin{enumerate}
+\item for all $e\in S$, $\tau\in\Phi_0$, $h,h'\in\N$, $k<h$, $k'<h'$ such that $(h,h')$ is not
+exempt for $(\mathrm{ev},\tau,\mathrm{pr}_e\tau)$:
+$\ \pi\mid\sum_{a\in\mathsf n}\bigl(\beta^{\tau,h,k}_a\bigr)^{p^e}\,
+\beta^{\mathrm{pr}_e\tau,h',k'}_a$;
+\item $\displaystyle\norm{\pi}^{\,\sum_{e\in S}\sum_{\tau\in\Phi_0}
+\mathrm{ded}_{p,N}(c,\mathrm{ev};\tau,\mathrm{pr}_e\tau,e)}\ \le\
+\prod_{\tau\in\Phi_0}\prod_{h<N}\norm{\det g(\tau,h)}^{\,c_\tau(h)}$ \quad(a real power on
+the left).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every element of $\cO_p$ has a $p^e$-th root in $\cO_p$; roots are chosen. For finitely many
+vectors $A_i\in\cO_p^{h}$ with moduli $\alpha_i$ there is $g\in M_h(\cO_p)$ with
+$\det g\mid\prod_i\alpha_i$ and $\alpha_i\mid(gA_i)_k$ for all $i,k$
+(\leanname{exists_det_dvd_prod_and_dvd_mulVec}). For each $e$ and $\sigma$ a \emph{congruence
+choice} is made (\leanname{exists_congruenceChoice_cost_eq_and_covers}): for each height it
+prescribes whether the rows at the source $\sigma$, or at the partner, are made divisible
+entrywise or only in one pairing with the first direction of the other side, with the
+modulus $\mathrm{root}_e(\pi)$ at the source and $\pi$ at the partner, according to which
+argument of each minimum in Definition~\ref{def:p2-deduction} is the smaller. Its cost is the
+deduction term and it covers every pair of heights that is not exempt. The matrix
+$g(\tau,h)$ imposes all congruences prescribed at $(\tau,h)$. Claim~(1) follows case by
+case, using $\pi\mid p$ for a pairing imposed at the source
+(\leanname{dvd_sum_pow_mul_of_root_dvd}); claim~(2) from
+$\norm{\mathrm{root}_e(\pi)}=\norm{\pi}^{1/p^e}$
+(\leanname{norm_rpow_sum_cost_eq_prod_congruenceModulus}).
+\end{proof}
+
+Let $\mathsf n$, $\mathsf n'$ be finite types. For column counts $c$,
+\leanname{WeylIndex n' c} (\leanfile{Lib/GLn/SchurModule/Basic}) is the type of families
+$i'=(i'_\tau)_{\tau}$ of fillings, from a finite set fixed by choice, of the columns of
+heights $h<\abs{\mathsf n'}$ at $\tau$: for the $j$-th column of height $h$ and a box $b<h$
+there is a row $i'_\tau(h,j,b)\in\mathsf n'$. \notread{By the docstrings the chosen fillings
+index a basis of the Weyl module of the shape $c_\tau$.}
+
+\begin{definition}[Product of minors]\lean{minorProd}{New/Derivatives/Divisibility/Count}
+\label{def:p2-minorprod}
+Let $\Phi_0$, $\mathsf n$, $\mathsf n'$ be finite types, $\mathsf n'$ with decidable equality,
+$R$ a commutative ring, $c$ column counts, $i'$ in \leanname{WeylIndex n' c} and
+$y\colon\Phi_0\to\mathsf n\to\N\to R$. In the variables $z_{(\tau,b,a)}$,
+$(\tau,b,a)\in\Phi_0\times\mathsf n'\times\mathsf n$,
+\[
+\mathrm{P}_{i',y}=\prod_{\tau\in\Phi_0}\ \prod_{h<\abs{\mathsf n'}}\ \prod_{j<c_\tau(h)}
+\det\Bigl(\sum_{a\in\mathsf n}y(\tau,a,k)\,z_{(\tau,\,i'_\tau(h,j,b),\,a)}\Bigr)_{b,k<h}.
+\]
+\end{definition}
+
+\begin{definition}[Predicted divisibility; charges]
+\lean{predictedDivisibility}{New/Derivatives/Divisibility/Count}
+\label{def:p2-predicted}
+Let $\Phi_0$ be a finite type with decidable equality, $d$ a prime, $p,N\in\N$ ($p$ is not
+assumed prime), $\mathrm{pr}$ a partner rule and $c$ column counts. With $x^+=\max(x,0)$, the
+\emph{predicted divisibility} is the real number
+\begin{multline*}
+\mathrm{pd}_{d,p}(\mathrm{pr},c,N)=\varepsilon_p\sum_{e\in I_p}\ \sum_{\tau\in\Phi_0}
+\Bigl(\bigl(\tfrac{a_\tau}{p^e}-a_{\mathrm{pr}_e\tau}-a'_{\mathrm{pr}_e\tau}\bigr)^{+}
++\bigl(\tfrac{l_\tau}{p^e}-l_{\mathrm{pr}_e\tau}\bigr)^{+}-\tfrac{a'_\tau}{p^e}\Bigr)\\
+-\ [p=d]\cdot\tfrac12\sum_{\tau\in\Phi_0}\Bigl(\min\bigl(a_\tau,\,a_{\mathrm{pr}_0\tau}
++a'_{\mathrm{pr}_0\tau}\bigr)+a'_\tau+\min\bigl(l_\tau,\,l_{\mathrm{pr}_0\tau}\bigr)\Bigr),
+\end{multline*}
+where the sum over $e$ is an infinite sum over $\N$ of terms that are $0$ for $e\notin I_p$,
+and $[p=d]$ is $1$ or $0$. For a finite subset $\mathrm{ev}$ of $\Phi_0$, $c^\circ$
+\textup{(\leanname{eraseHeightOne})} denotes the column counts with $c^\circ_\tau(1)=0$ for $\tau\in\mathrm{ev}$ and $c^\circ_\tau(h)=c_\tau(h)$
+otherwise. A map $\mathrm{ch}\colon\Phi_0\to\N\to\mathsf n'\to\N$ is a \emph{charge exponent} \textup{(\leanname{IsChargeExponent})}
+for a map $\tau\mapsto\tau'$ of $\Phi_0$ and $\mathrm{ev}$ if for all $\tau\in\Phi_0$, $h\in\N$,
+$b\in\mathsf n'$: if $\tau\in\mathrm{ev}$, or both $h=1$ and $\tau'\in\mathrm{ev}$, then
+$\mathrm{ch}(\tau,1,b)\ne0$ or $\mathrm{ch}(\tau',h,b)\ne0$. The \emph{filling charge} \textup{(\leanname{fillingCharge})} of
+$i'$ is
+$\mathrm{ch}(i')=\sum_\tau\sum_{h<\abs{\mathsf n'}}\sum_{j<c_\tau(h)}\sum_{b<h}
+\mathrm{ch}(\tau,h,i'_\tau(h,j,b))$.
+\end{definition}
+
+For $p$ and $d$ prime the series in $\mathrm{pd}$ is summable, and
+\begin{equation}\label{eq:p2-pd}
+\varepsilon_p\sum_{e\in I_p^\circ}\sum_{\tau}\mathrm{ded}_{p,N}(c,\emptyset;\tau,\mathrm{pr}_e\tau,e)
+=\gamma_p\,B-\mathrm{pd}_{d,p}(\mathrm{pr},c,N)
+\end{equation}
+(\leanname{mul_tsum_deductionAt}; by $u-\min(u,u')=(u-u')^+$ and
+$\sum_{e\in I_p}p^{-e}=\gamma_p/\varepsilon_p$).
+
+\begin{theorem}\sloppy\lean{Parameters.norm_jet_minorProd_le_of_isChargeExponent}{New/Derivatives/Divisibility/Count}
+\label{lean:norm_jet_minorProd_le_of_isChargeExponent}\label{thm:p2-chargeexp}
+Let $\Par$ be parameters, $s\in\N$, $p$ a prime with $\iota_p$, $\mathsf n$ and $\mathsf n'$
+finite types, $\mathsf n'$ with decidable equality, $c\colon\PhiE\to\N\to\N$, $\varpi\in\Cp$,
+$\lambda\colon\N\to\N\to\cO_p$ and $F\in\Cp{}[[z_{(\tau,b,a)}]]$ with
+$(\tau,b,a)\in\PhiE\times\mathsf n'\times\mathsf n$. Assume:
+\begin{enumerate}
+\item $\chiK(p)\ne1$;
+\item $\norm{\varpi}=p^{-\rho_p}$;
+\item $F$ has the normal form for $(I_p^\circ,\mathrm{pr},\varpi,\lambda)$ with the partner
+rule~\eqref{eq:p2-partner} and $I=\mathsf n'\times\mathsf n$;
+\item $\mathrm{ev}$ is a finite subset of $\PhiE$ and $\mathrm{ch}$ is a charge exponent for
+$\mathrm{pr}_e$ and $\mathrm{ev}$, for every $e\in I_p^\circ$.
+\end{enumerate}
+Let $i'$ be in \leanname{WeylIndex n' c} and $y\colon\PhiE\to\mathsf n\to\N\to\cO_p$. Put
+$N=\abs{\mathsf n'}$, let $B$ be the number of boxes of $c$ in heights below $N$, and
+$D=\sum_{e\in I_p^\circ,\ e\le\floor{\log_pB}}\ \sum_{\tau\in\PhiE}
+\mathrm{ded}_{p,N}(c,\mathrm{ev};\tau,\mathrm{pr}_e\tau,e)$. Then
+\[
+\norm{\mathrm P_{i',y}(\partial)F(0)}\ \le\
+p^{\ \mathrm{ch}(i')-\bigl(\gamma_pB\ -\ \varepsilon_pD\ -\
+\abs{\PhiE}\,N^3\,(\floor{\log_pB}+1)\bigr)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $\pi=\pi_p$; then $\pi\mid p$ and $\norm\pi=p^{-\varepsilon_p}$.
+\begin{enumerate}
+\item Proposition~\ref{prop:p2-directions} for the exponents $e\in I_p^\circ$,
+$e\le\floor{\log_pB}$, gives $g(\tau,h)$ with
+$\norm{\pi}^{D}\le\prod\norm{\det g(\tau,h)}^{c_\tau(h)}$ and directions $\beta$ whose
+pairings are divisible by $\pi$ off the exempt pairs.
+\item In new variables $X_{(h,k,\tau,b)}$ ($k<h<N$; at most $\abs{\PhiE}N^3$ of them) let $G$
+be $F$ with $\varpi\sum_{h,k}p^{\mathrm{ch}(\tau,h,b)}\beta^{\tau,h,k}_aX_{(h,k,\tau,b)}$
+substituted for $z_{(\tau,b,a)}$, and $Q_{i'}$ the product over the columns of
+$\det(X_{(h,k,\tau,i'_\tau(h,j,b))})_{b,k<h}$, homogeneous of degree $B$. The chain rule for
+jets gives (\leanname{norm_jet_columnDetProd_subst})
+\[
+\norm{Q_{i'}(\partial)G(0)}=\norm{\varpi}^{B}\,p^{-\mathrm{ch}(i')}
+\prod_{\tau}\prod_{h<N}\norm{\det g(\tau,h)}^{c_\tau(h)}\cdot\norm{\mathrm P_{i',y}(\partial)F(0)}.
+\]
+\item The coefficients of $G$ in degrees at most $B$ are integral by
+Lemma~\ref{lem:p2-subst} with $\pi=\pi_p$: $\norm{c_\varpi\pi_p}=p^{-1/(p-1)}$ by (1) and (2)
+(\leanname{Parameters.norm_pow_succ_div_mul_piPrimeInt}), and $\pi\mid\Gamma_e$ after the
+substitution by step~(1) off the exempt pairs and, at an exempt pair, by the factor $p$ that
+hypothesis (4) puts into one of the two forms
+(\leanname{dvd_subst_coupling_directionSubst_of_charges}).
+\item Hence $\norm{Q_{i'}(\partial)G(0)}\le p^{\,\abs{\PhiE}N^3(\floor{\log_pB}+1)-B/(p-1)}$,
+by Legendre's formula for the factor $\mu!$ of a monomial of degree $B$
+(\leanname{norm_jet_le_of_isHomogeneous}).
+\item Divide by the factor of step~(2), which is at least
+$p^{-\rho_pB-\mathrm{ch}(i')-\varepsilon_pD}$, and use $\gamma_p=1/(p-1)-\rho_p$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}\lean{Parameters.norm_jet_minorProd_le_of_charges}{New/Derivatives/Divisibility/Count}
+\label{lean:norm_jet_minorProd_le_of_charges}\label{thm:p2-charges}
+Let $\Par$, $s$, $p$, $\iota_p$, $\mathsf n$, $\mathsf n'$, $c$, $\varpi$, $\lambda$, $F$ be as in
+Theorem~\ref{thm:p2-chargeexp}, with its hypotheses \textup{(1)--(3)}. Let $\mathrm{ev}$ be a
+finite subset of $\PhiE$ and $\mathrm{ch}\colon\PhiE\to\N\to\mathsf n'\to\N$ such that for all
+$e\in I_p^\circ$, $\tau\in\PhiE$, $h\in\N$, $b\in\mathsf n'$, writing $\tau'=\mathrm{pr}_e\tau$:
+if $c_\tau(1)\ne0$ and $c_{\tau'}(h)\ne0$ and \textup{(}$\tau\in\mathrm{ev}$, or both $h=1$ and
+$\tau'\in\mathrm{ev}$\textup{)}, then $\mathrm{ch}(\tau,1,b)\ne0$ or
+$\mathrm{ch}(\tau',h,b)\ne0$. Let $i'$ and $y$ be as before, $N=\abs{\mathsf n'}$, $B$ the
+number of boxes of $c$ and $B^\circ$ that of $c^\circ$ \textup{(}heights below
+$N$\textup{)}. Then
+\[
+\norm{\mathrm P_{i',y}(\partial)F(0)}\ \le\
+p^{\ \mathrm{ch}(i')-\bigl(\mathrm{pd}_{d,p}(\mathrm{pr},c^\circ,N)\ +\ \gamma_p\,(B-B^\circ)\ -\
+\abs{\PhiE}\,N^3\,(1+\log_p\max(B,1))\bigr)},
+\]
+where $\log_p$ is the real logarithm to the base $p$ and $B-B^\circ$ is a difference of real
+numbers.
+\end{theorem}
+
+\begin{proof}
+Replace $\mathrm{ch}(\tau,h,b)$ by $1$ wherever $c_\tau(h)=0$: this gives a charge exponent
+for every $\mathrm{pr}_e$, $e\in I_p^\circ$, with the same filling charge.
+Theorem~\ref{thm:p2-chargeexp} applies. The deduction terms for $(c,\mathrm{ev})$ are those
+for $(c^\circ,\emptyset)$ and are non-negative, so $\varepsilon_pD$ is at most the full sum,
+which by~\eqref{eq:p2-pd} for $c^\circ$ is $\gamma_pB^\circ-\mathrm{pd}_{d,p}(\mathrm{pr},c^\circ,N)$
+(\leanname{mul_sum_deductionTerm_le}); and $\floor{\log_pB}\le\log_p\max(B,1)$.
+\end{proof}
+
+\begin{theorem}\lean{Parameters.norm_jet_minorProd_le_of_hasNormalForm}{New/Derivatives/Divisibility/Count}
+\label{lean:norm_jet_minorProd_le_of_hasNormalForm}\label{thm:p2-count}
+Let $\Par$, $s$, $p$, $\iota_p$, $\mathsf n$, $\mathsf n'$, $c$, $\varpi$, $\lambda$, $F$ be as in
+Theorem~\ref{thm:p2-chargeexp}, with its hypotheses \textup{(1)--(3)}, and let $i'$ be in
+\leanname{WeylIndex n' c} and $y\colon\PhiE\to\mathsf n\to\N\to\cO_p$. Then, with
+$N=\abs{\mathsf n'}$ and $B$ the number of boxes of $c$ in heights below $N$,
+\[
+\norm{\mathrm P_{i',y}(\partial)F(0)}\ \le\
+p^{-\bigl(\mathrm{pd}_{d,p}(\mathrm{pr},c,N)\ -\ \abs{\PhiE}\,N^3\,(1+\log_p\max(B,1))\bigr)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:p2-charges} with $\mathrm{ev}=\emptyset$ and $\mathrm{ch}=0$.
+\end{proof}
+
+\begin{lemma}\lean{exists_norm_schurJet_le_norm_jet_minorProd}{New/Derivatives/Divisibility/Count}
+\label{lem:p2-schurminor}
+Let $p$ be a prime, $\Phi_0$, $\mathsf n$, $\mathsf n'$ finite types with decidable equality,
+and $c$ column counts that fit the ranks \textup{(\leanname{FitsRanks}:}
+$\abs{\mathsf n}\le\abs{\mathsf n'}$ and $c_\tau(h)=0$ for all $\tau$ and
+$\abs{\mathsf n}<h<\abs{\mathsf n'}$\textup{)}. Let $F\in\Cp{}[[z_{(\tau,b,a)}]]$, $i'$ in
+\leanname{WeylIndex n' c} and $i$ in \leanname{WeylIndex n c}. Then there exists
+$y\colon\Phi_0\to\mathsf n\to\N\to\cO_p$ with
+\[
+\norm{\mathrm{schurJet}_c(F)_{i',i}}\ \le\ \norm{\mathrm P_{i',y}(\partial)F(0)},
+\]
+where $\mathrm{schurJet}_c(F)$ is the matrix of Definition~\leanref{schurJet}.
+\end{lemma}
+
+\begin{proof}
+Under the hypothesis on the ranks, $\mathrm P_{i',y}=\sum_{t}b_t(y)\,\mathrm{schur}_c(z)_{i',t}$
+over $t$ in \leanname{WeylIndex n c}, with polynomials $b_t$ of
+\leanfile{Lib/GLn/SchurModule/Basic} (\leanname{minorProd_eq_sum}) whose reductions modulo
+the maximal ideal of $\cO_p$ are linearly independent
+(\leanname{GL.linearIndependent_nablaBasis_mul_detPow}). For such $b_t$ and any
+$\alpha_t\in\Cp$ there is an integral point $y$ with
+$\norm{\alpha_{i}}\le\norm{\sum_t\alpha_tb_t(y)}$
+(\leanname{exists_norm_le_norm_sum_mul_eval}: divide by the $\alpha_t$ of largest norm; the
+residue field is infinite). Take $\alpha_t=\mathrm{schurJet}_c(F)_{i',t}$.
+\end{proof}
+
+\begin{longtable}{@{}p{0.36\textwidth}p{0.47\textwidth}p{0.11\textwidth}@{}}
+\caption{Auxiliary lemmas of \leanfile{New/Derivatives/Divisibility}.}\label{tab:p2-count}\\
+\toprule
+Lean name & statement & used in\\
+\midrule
+\endfirsthead
+\bottomrule
+\endfoot
+\leanname{jet_columnDetProd_subst} & over a commutative ring: the jet along $Q_{i'}$ of $F$
+with the linear forms of the directions substituted is $\prod(\det g(\tau,h)\cdot{}$row
+factors$)$ times $\mathrm P_{i',y}(\partial)F(0)$ & \ref{thm:p2-chargeexp}\\
+\leanname{dvd_subst_coupling} & if $\pi\mid p$ and
+$\pi\mid\sum_{x}\zeta(x,o)^{p^e}\zeta((\mathrm{pr}_ex_1,x_2),q)$ for all $o,q$, then
+$\pi\mid\Gamma_e$ after the substitution of $\sum_o\zeta(x,o)X_o$ for $z_x$ ($\zeta$ an
+integral matrix) & \ref{thm:p2-chargeexp}\\
+\leanname{residue_coeff_pderiv_couplingSum},
+\leanname{exists_eq_single_of_residue_coeff_pderiv_ne_zero} & for $0\notin S$: the coefficient
+of $z_x^{p^e}$ in $\partial_{(\mathrm{pr}_ex_1,x_2)}\Xi$, $e\in S$, has the residue of
+$\lambda_{e,0}$; a coefficient of $\partial_y\Xi$ with nonzero residue stands at the exponent
+of some $z_x^{p^e}$ with $e\in S$ and $(\mathrm{pr}_ex_1,x_2)=y$ &
+\ref{prop:p2-couplingfamily}\\
+\end{longtable}
+
+\subsection{The field \texorpdfstring{$E$}{E}: different, primes, Weil data, chosen places}
+\label{ssec:p2-field}
+
+Files \leanfile{New/Derivatives/Field/PrimeDecomposition} (878 lines; ``Different and prime
+decomposition of the CM field $E=K(\zeta)$''), \leanfile{New/Derivatives/Field/WeilData} (545
+lines; ``Weil data of the CM field $E=K(\zeta)$ and the number $s_0$''),
+\leanfile{New/Derivatives/Field/ChosenPlaces} (455 lines; ``Chosen places, characters of given
+weight, finiteness of pairs and sizes of the different'').
+
+Here $\Par$ are parameters, $s\in\N$, $f=\abs{\PhiE}$, and $\cmPhi{v}\colon\fE\to\C$ is the
+embedding of the CM type at $v\in\PhiE$. The group $\PhiE\cong\Gal(\fE/\fK)$,
+$v\mapsto\sigma_v$, acts on the finite places of $\fE$ by $v\cdot w=\sigma_v^{-1}(w)$;
+$\bar w$ is the conjugate place. In $\OEf$ write $\beta_\fK=(1+\sqrt{-d})/2$
+(\leanname{betaKInE}) and $\sqrt{-d}$ (\leanname{sqrtNegDInE}); the natural-number quotient in
+$\beta_\fK\bar\beta_\fK=(d+1)/4$ is exact since $d\equiv7\bmod8$.
+
+\begin{longtable}{@{}p{0.40\textwidth}p{0.55\textwidth}@{}}
+\caption{Generators of differents (\leanfile{New/Derivatives/Field/PrimeDecomposition}).}
+\label{tab:p2-different}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endfirsthead
+\bottomrule
+\endfoot
+\leanname{relDifferentGen}, \leanname{differentIdeal_eq_span_relDifferentGen} &
+$P'(\zetaq)$, the derivative of the $\qo$-th cyclotomic polynomial at $\zetaq$, generates the
+different of $\OEf$ over $\OKf$; $P'(\zetaq)\mid\qo$\\
+\leanname{differentGenPhase}, \leanname{deltaE} & $\deltaE=u\cdot P'(\zetaq)\sqrt{-d}$ with a
+unit $u$ of $\OEf$ fixed by choice such that $\bar u\,\overline{P'(\zetaq)}=u\,P'(\zetaq)$\\
+\leanname{differentIdeal_eq_span_deltaE}, \leanname{star_deltaE} & $\deltaE$ generates the
+different of $\OEf$ over $\Z$, and $\overline{\deltaE}=-\deltaE$\\
+\leanname{prod_deltaE_eq_rootDiscr_pow}, \leanname{infinitePlace_apply_deltaE} &
+$\prod_{v\in\PhiE}\abs{\deltaE}_v=\rdE^{\,f}$ and $\abs{\deltaE}_v=\abs{P'(\zetaq)}_v\sqrt d$
+for every $v$ ($\abs{x}_v=\abs{\cmPhi v(x)}$)\\
+\end{longtable}
+
+\begin{proposition}\lean{Parameters.smul_eq_iff_exists_frobElem_pow}{New/Derivatives/Field/PrimeDecomposition}
+\label{lean:smul_eq_iff_exists_frobElem_pow}\label{prop:p2-frob}
+Let $p$ be a prime with $p\nmid\qo d$, $w$ a finite place of $\fE$ with $p\in w$, $v\in\PhiE$,
+and let $(\vartheta_0,\epsilon)$ be either $(\mathrm{id},1)$ or $(\text{complex conjugation},-1)$,
+$\vartheta_0$ a ring automorphism of $\OEf$ and $\epsilon\in\Z$. Then $v\cdot w=\vartheta_0^{-1}(w)$ if and only if there is $n\in\N$ with
+\[
+(v,\epsilon)=\bigl(\chiK(p)\,p,\ \chiK(p)\bigr)^{n}\qquad\text{in the monoid }\PhiE\times\Z,
+\]
+where $\chiK(p)\,p$ stands for the place named by this integer
+\textup{(\leanname{P.frobElem s p})} and $\vartheta_0^{-1}(w)$ is Mathlib's
+\leanname{HeightOneSpectrum.comap} of $w$ along $\vartheta_0$ \notread{\textup{(}the prime
+ideal of the $x$ with $\vartheta_0(x)\in w$\textup{)}}.
+\end{proposition}
+
+\begin{proof}
+If $v\cdot w=\vartheta_0^{-1}(w)$, then $\sigma_v\circ\vartheta_0^{-1}$ induces an
+endomorphism of the finite field $\OEf/w$, a power of the Frobenius: there is $n$ with
+$\sigma_vx\equiv(\vartheta_0x)^{p^n}\bmod w$ for all $x$; the converse is immediate. Both
+sides are ring homomorphisms and $\OEf$ is generated by $\zetaq$ and $\beta_\fK$, so the
+congruence holds for all $x$ if and only if it holds at $\zetaq$, which says that $v$ is the
+place named by $\epsilon p^n$ (as $p\nmid\qo$), and at $\beta_\fK$, which says
+$\chiK(p)^n=\epsilon$ (as $p\ne2$, $p\nmid d$)
+(\leanname{forall_map_galOfPlaceInt_eq_pow_iff},
+\leanname{map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow}).
+\end{proof}
+
+Consequences, for a prime $p\equiv1\bmod\qo d$ and $w\ni p$: $v\cdot w=w$ only for $v=1$,
+and $v\cdot w\ne\bar w$ for all $v$ (\leanname{smul_eq_self_iff_eq_one},
+\leanname{smul_ne_star}).
+
+\begin{definition}[The idele $\alpha$ and the Weil data of $\fE$]
+\lean{Parameters.α}{New/Derivatives/Field/WeilData}
+\leanalso{Parameters.instWeilDataE}{New/Derivatives/Field/WeilData}
+\label{lean:instWeilDataE}\label{def:p2-weildata}
+The finite idele $\alpha$ of $\fE$ has the component $P'(\zetaq)^{-1}$ at the finite places $w$
+with $\beta_\fK\in w$ and the component $1$ at the others. The Weil data of $\fE$
+\textup{(}an instance of the class of Definition~\leanref{WeilData}\textup{)} consist of: a
+splitting character $\upsilon$ of $\fE$, taken as an arbitrary element of the nonempty type of
+splitting characters; the element $\jmath=-1/\sqrt{-d}$; and the idele $\alpha$.
+\end{definition}
+
+Nonemptiness of the type of splitting characters is \leanname{nonempty_splittingChar}
+(\leanfile{Lib/ClassField/Global/CMSplittingCharacters}); its hypothesis, that every root of
+unity of $\fE$ is $\delta/\bar\delta$ for a unit $\delta$ with $\prod_v\cmPhi v(\delta)=1$,
+holds with $\delta$ a power of $\zetaq^{\qo/4}(\zetaq-1)$. The self-duality field, that
+$\jmath\alpha\bar\alpha$ has at each finite place the valuation of the inverse different, is
+\leanname{v_neg_inv_sqrtNegDInE_mul_alpha_mul_star}: at most one of $\beta_\fK$,
+$\bar\beta_\fK=1-\beta_\fK$ lies in $w$, and if neither does then $P'(\zetaq)\notin w$; so
+$\alpha\bar\alpha P'(\zetaq)$ is a unit at every $w$.
+
+\begin{definition}\lean{Parameters.vacuumRoot}{New/Derivatives/Field/WeilData}
+\label{lean:vacuumRoot}\label{def:p2-vacuumroot}
+$s_0=\bigl(\chi_{\mathrm{fin}}(\alpha)^{-1}\bigr)^{1/f}\in\C$, the principal complex power
+\textup{(}Mathlib's \leanname{cpow}\textup{)}, where $\chi_{\mathrm{fin}}(a)=\upsilon(1,a)\,
+\abs{(1,a)}^{-1/2}$ on finite ideles \textup{(\leanname{chiFin})}. The number $s_0$ depends on
+the splitting character chosen in Definition~\ref{def:p2-weildata}.
+\end{definition}
+
+\begin{proposition}\lean{Parameters.norm_gal_vacuumRoot}{New/Derivatives/Field/WeilData}
+\label{lean:norm_gal_vacuumRoot}\label{prop:p2-vacuumroot}
+For parameters $\Par$, $s\in\N$ and every $\sigma\in\Gal(\C/\fK)$:
+$\ \abs{\sigma(s_0)}^2=\rdE/\sqrt d$.
+\end{proposition}
+
+\begin{proof}
+A positive power of $\chi_{\mathrm{fin}}(\alpha)$, hence of $s_0$, lies in $\fK$
+(\leanname{exists_chiFin_alpha_pow_mem}), so $\abs{\sigma s_0}=\abs{s_0}$. As
+$\abs{\upsilon}=1$, $\abs{s_0}^{2f}$ is the idele norm of $(1,\alpha)$, which is
+$\prod_v\abs{P'(\zetaq)}_v$ by the product formula, $\alpha\bar\alpha P'(\zetaq)$ being a
+unit at every finite place (\leanname{ideleAbs_alpha_eq_prod}); by
+Table~\ref{tab:p2-different} this is $(\rdE/\sqrt d)^f$.
+\end{proof}
+
+From here on $\Dat$ is data for $\Par$, the exponent $s$ is that of the data
+(\leanname{D.towerExp}), $\Mlev=\pz\po$, and $\bar\pi$ denotes the integer \leanname{D.piMBar} of $\fK$, a field of the data with
+$\bar\pi\,\overline{\bar\pi}=\Mlev$.
+
+\begin{definition}[Chosen places, residue characters]
+\lean{Data.piM}{New/Derivatives/Field/ChosenPlaces}
+\leanalso{Data.IsChosen}{New/Derivatives/Field/ChosenPlaces}
+\leanalso{Data.chiMLocal}{New/Derivatives/Field/ChosenPlaces}
+\label{def:p2-chosen}
+$\piM\in\OEf$ is the complex conjugate of the image of $\bar\pi$ in $\OEf$. A finite place $w$
+of $\fE$ is \emph{chosen} if $\piM\in w$. For a chosen place $w$ let $\chiMloc_w$ be the
+$\qt$-th power of a character of the residue field of $w$ of order $\qt^2$, fixed by choice;
+for the other finite places $\chiMloc_w=1$.
+\end{definition}
+
+A chosen place contains $\pz$ or $\po$ and has residue field of $\pz$ or $\po$ elements,
+since $p_i\equiv1\bmod\qo d$ (\leanname{isChosen_iff}, \leanname{q_eq_levelPrime}); there are
+finitely many; a character of order $\qt^2$ exists because $\qt^2\mid p_i-1$. For chosen $w$
+the order of $\chiMloc_w$ is $\qt$ (\leanname{orderOf_chiMLocal}).
+
+\begin{choice}\lean{Data.chiZero}{New/Derivatives/Field/ChosenPlaces}
+\leanalso{Data.chiM}{New/Derivatives/Field/ChosenPlaces}
+\label{ch:p2-chars}
+Fix characters $\chiz$ and $\chiM$ of the norm-one adeles of $\fE$, trivial on $\fE$
+\textup{(}elements of \leanname{AutChar D.E}\textup{)}, with the properties
+\textup{(\leanname{chiZero_hasWeight}, \leanname{chiM_hasWeight})}: $\chiz$ has weight
+$v\mapsto-\wtj0(v)$ and trivial tame part; $\chiM$ has weight $0$ and tame part $\chiMloc$.
+\end{choice}
+
+Here $\mu$ \emph{has weight} $e\colon\PhiE\to\Z$ \emph{and tame part} $(\psi_w)_w$
+(\leanname{AutChar.HasWeight}, \leanfile{Lib/ClassField/HeckeCharacter/Basic}) if only
+finitely many $\psi_w$ are nontrivial and
+$\mu(u)=\prod_vu_v^{e(v)}\prod_w\psi_w(u\bmod w)$ for every $u$ with integral finite part.
+Existence (\leanname{exists_char_hasWeight}: for all $a,n\in\N$, weight $-a\,\wtj0$ and tame
+part $\chiMloc^n$) follows from the library criterion
+\leanname{exists_hasWeight_of_prod_eq_one}: the right side must be $1$ on the $u\in\fE$ with
+$u\bar u=1$ and integral image. Such $u$ is a power of $\zetaq$; the infinite part is $1$
+since $\wtj0(v)\equiv r^8\bmod\qo$ and $N_{\fE/\fK}(\zetaq)=1$, the tame part since
+$\chiMloc_w$ is a $\qt$-th power and $\qo\mid\qt$.
+
+\begin{definition}[Pairs]\lean{Data.CriticalPair}{New/Derivatives/Field/ChosenPlaces}
+\label{def:p2-pair}
+A \emph{pair} $\mathfrak p=(\nu,z)$ consists of a character $\nu$ in \leanname{AutChar D.E}, a
+map $c\colon\PhiE\to\N$, a family $\psi=(\psi_w)_w$ of complex characters of the residue
+fields of the finite places of $\fE$, and $z\in\N$, such that: $\nu$ has weight $v\mapsto-c(v)$
+and tame part $\psi$; $\psi_w=1$ for every $w$ that is not chosen; $1\le z\le t$;
+$z\le c(v)$ and $c(v)\le4b$ for every $v\in\PhiE$ \textup{(}the last an inequality of real
+numbers\textup{)}.
+\end{definition}
+
+The type of pairs is finite (\leanname{Data.finite_criticalPair}), by
+\leanname{finite_setOf_hasWeight}.
+
+\begin{lemma}\lean{Data.hasLogBound_deltaE}{New/Derivatives/Field/ChosenPlaces}
+\leanalso{Data.rootDisc_mem_Icc}{New/Derivatives/Field/ChosenPlaces}
+\label{lean:hasLogBound_deltaE}\label{lean:rootDisc_mem_Icc}\label{lem:p2-different}
+For data $\Dat$ and every $v\in\PhiE$: $\ x^{10}\le\abs{\deltaE}_v\le x^{12}$, in the form of the
+two instances $\abs{\deltaE}_v\le\exp(12\log x)$ and $\exp(10\log x)\le\abs{\deltaE}_v$ of the
+size mechanism. Moreover $x^{10}\le\rdE\le x^{12}$.
+\end{lemma}
+
+\begin{proof}
+There is $A>0$ with $\abs{\log A}\le\cPar$ and $\abs{\deltaE}_v=A\cdot\Tdeg(s)\cdot\sqrt d$
+(\leanname{exists_abs_log_le_and_apply_deltaE_eq}): the $\qo$-th cyclotomic polynomial is the
+$\qz$-th one at $X^{\Tdeg}$, so $\abs{P'(\zetaq)}_v=A\,\Tdeg$ with $A$ the absolute value of
+the derivative of the $\qz$-th cyclotomic polynomial at a primitive $\qz$-th root of unity,
+and $\abs{\log A}$ is a summand of $\cPar$. Then $x^{10}\le A\,\Tdeg\sqrt d\le x^{12}$ \LOG,
+and $\rdE^{\,f}=\prod_v\abs{\deltaE}_v$.
+\end{proof}
+
+\subsection{The formal group and the exponential factor}\label{ssec:p2-formal}
+
+Files \leanfile{New/Derivatives/FormalGroup/FrobeniusCongruence} (431 lines; ``Frobenius
+congruence for $\theta$ and the coefficient of $z^{p-1}$ in $x$''),
+\leanfile{New/Derivatives/FormalGroup/Exponent} (749 lines; ``The exponent on one curve''),
+\leanfile{New/Derivatives/FormalGroup/Resolution} (255 lines; ``Resolutions of the identity
+and power series in the compositions $y(\mu_iz)$''),
+\leanfile{New/Derivatives/FormalGroup/ThetaProducts} (479 lines; ``The normal form of theta
+products at non-split primes'').
+
+Let $d\equiv7\bmod8$ be a prime (the class \leanname{PrimeSevenModEight d}) and $C$ a CM
+lattice for $d$ (\leanref{CMLattice}), with lattice $\Lambda$, point $t_C$ and number $a_1$.
+Its functions are $\theta_C$ (\leanref{CMLattice.θ}), $x_C(z)=\wp(z+t_C)-\wp(t_C)$ and
+$y_C(z)=\tfrac12(\wp'(z+t_C)-a_1x_C(z))$ (\leanname{translatedX}, \leanname{translatedY}).
+For a prime $p$ with $\iota_p$, $\theta,x,y\in\Cp{}[[z]]$ are their Taylor series at $0$ with
+$\iota_p$ applied to the coefficients, and $g=-\log\theta$ (\leanname{negLogTheta}). The ring
+$\cO_p[[y]]$ is the set of the $G(y)$ with $G\in\cO_p[[X]]$ (\leanname{integralSeriesRing});
+for linear forms $\mu_j\colon X\to\Cp$ $(j\in J)$ on a finite set $X$ of variables,
+$\cO_p[[y(\mu_jz)]]$ is the set of the $G((y(\mu_jz))_j)$ with $G$ integral in variables
+indexed by $J$, where $y(\mu_jz)$ is $y$ with $\sum_x\mu_j(x)z_x$ substituted
+(\leanname{multiSeriesRing}, \leanfile{Lib/CM/Integrality/LogTheta}).
+
+The idea: multiplication by $\pi_p$ is an endomorphism of the curve of degree $q_p$ which,
+for $\chiK(p)\ne1$, reduces to the Frobenius; this gives a congruence between
+$\theta(\pi_pz)$ and $\theta(z)^{q_p}$. Hence $g$ is, up to integral factors of $\theta$ and
+after a scaling $z\mapsto\varpi z$, the scalar $c_\varpi$ times a series in the monomials
+$z^{p^e}\cdot z$ and their $p^j$-th powers. For a product of copies of $\theta$ along the
+linear forms of a resolution of the identity these monomials add up to the couplings.
+
+\begin{proposition}[Frobenius congruence]
+\sloppy\lean{CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul}{New/Derivatives/FormalGroup/FrobeniusCongruence}
+\leanalso{CMLattice.exists_negLogTheta_frobenius_congruence}{New/Derivatives/FormalGroup/FrobeniusCongruence}
+\label{lean:exists_rescale_theta_eq_pow_mul_one_add_smul}%
+\label{lean:exists_negLogTheta_frobenius_congruence}\label{prop:p2-frobcong}
+Let $d\equiv7\bmod8$ be a prime, $C$ a CM lattice for $d$ and $p$ a prime with $\iota_p$ and
+$\chiK(p)\ne1$. Then there exist $H,H'\in\cO_p[[y]]$ with
+\[
+\theta(\pi_pz)=\theta(z)^{q_p}\,(1+\pi_pH),\qquad q_p\,g(z)-g(\pi_pz)=\pi_pH'.
+\]
+\end{proposition}
+
+\begin{proof}
+Multiplication by $\pi_p$ maps $\Lambda$ to itself with index $q_p$, and
+$\theta_C(\pi_pz)=\theta_C(z)^{q_p}R(x_C(z))$ for a polynomial $R$ with $2\deg R<q_p$
+(\leanname{exists_rescale_theta_eq_pow_mul_aeval}). As series, $R(x)=\exp(q_pg-g(\pi_pz))$,
+and the coefficients of $q_pg-g(\pi_pz)$ below degree $q_p$ have norm at most $\norm{\pi_p}$
+(\leanname{norm_coeff_smul_negLogTheta_sub_rescale_le}); so those of $R-1$ have norm at most
+$\norm{\pi_p}$ (\leanfile{Lib/General/Algebra/SeriesBounds}), and $H=\pi_p^{-1}(R(x)-1)$ is an
+integral polynomial in $x$, in $\cO_p[[y]]$. For the second identity,
+$G=\pi_p^{-1}(q_pg-g(\pi_pz))$ has $\exp(\pi_pG)=1+\pi_pH$, whence $G\in\cO_p[[y]]$
+(\leanname{IsSeriesGenerator.mem_of_expSubst_smul_eq}).
+\end{proof}
+
+\begin{theorem}[The exponent on one curve]
+\lean{CMLattice.exists_exponent_tsum}{New/Derivatives/FormalGroup/Exponent}
+\label{thm:p2-exponent}
+Let $p$ be a prime with $\iota_p$, $d\equiv7\bmod8$ a prime and $C$ a CM lattice for $d$. If
+$\chiK(p)\ne1$, there exist $\varpi\in\Cp$, series $\Xi,W\in\cO_p[[X]]$ in one variable and
+$\lambda\colon\N\to\N\to\cO_p$ such that
+\begin{enumerate}
+\item $\norm{\varpi}=p^{-\rho_p}$;
+\item $\Xi(0)=0$;
+\item $\theta(\varpi z)=W\cdot\exp\bigl(c_\varpi\,\Xi\bigr)$, $c_\varpi=\varpi^{p+1}/p$;
+\item $\pi_p\ \big|\ \Xi-\sum_{(e,j)\in I_p^\circ\times\N}\lambda_{e,j}\,(X^{p^e}X)^{p^j}$ in
+$\cO_p[[X]]$;
+\item if $\chiK(p)=-1$, then $\lambda_{e,0}$ is a unit of $\cO_p$ for every odd $e\in\N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+\item Let $g^\flat$ be the part of $g$ in the degrees $n\equiv p+1\bmod(q_p-1)$
+(\leanname{negLogThetaPart}). Then $\exp(g^\flat-g)\in\cO_p[[y]]$: $(q_p-1)(g^\flat-g)$ is a
+sum of terms $\zeta_0^{-i(p+1)}g(\zeta_0^iz)-g$ with $\zeta_0$ a primitive $(q_p-1)$-th root
+of unity (\leanname{expSubst_negLogThetaPart_sub_mem}).
+\item Let $T$ be the part of $y$ in the degrees $\equiv1\bmod(q_p-1)$
+(\leanname{formalParam}). The library gives $\varpi$ with $\norm\varpi=p^{-\rho_p}$ and an
+integral $Y$ with $T(\varpi z)=\varpi Y$ and $[z^n]Y\equiv1$ or $0\bmod\pi_p$ according as
+$n$ is a power of $q_p$ or not (\leanname{exists_scaled_formalParam},
+\leanfile{Lib/CM/FormalGroup/FormalParameter}).
+\item Put $\Xi_1=-c_\varpi^{-1}\,g^\flat(\varpi z)$ (\leanname{exponentSeries}). As
+$\theta=\exp(g^\flat-g)\exp(-g^\flat)$, there is an integral $W$ with
+$\theta(\varpi z)=W\exp(c_\varpi\Xi_1)$ (\leanname{exists_rescale_theta_eq_mul_expSubst}).
+\item The second identity of Proposition~\ref{prop:p2-frobcong}, in the degrees
+$\equiv p+1$ and rescaled, gives $l\in\cO_p$ with
+$\norm{(1-\pi_p^n/q_p)[z^n]\Xi_1-l\,[z^n]Y^{i_0}}\le\norm{\pi_p}$ for all $n$, where $i_0=2$
+if $p=d$ and $i_0=p+1$ otherwise (\leanname{exists_functional_equation_exponentSeries}).
+So $\Xi_1$ is the image of an integral $\Xi$ with $\Xi\equiv l\,Y^{p+1}$ if $\chiK(p)=-1$ and
+$\Xi\equiv l\,(Y^2-\tfrac12X^2)$ if $p=d$, modulo $\pi_p$, and $\Xi(0)=0$.
+\item For $\chiK(p)=-1$: $Y\equiv\sum_jX^{p^{2j}}$, so
+$Y^{p+1}\equiv\bigl(\sum_{i\ \mathrm{odd}}X^{p^i}\bigr)\bigl(\sum_{i\ \mathrm{even}}X^{p^i}\bigr)
+=\sum_{e\ \mathrm{odd}}\sum_{j}(X^{p^e}X)^{p^j}$; this is (4) with $\lambda_{e,j}=l$. For
+$p=d$ a similar computation gives (4) with $I_p^\circ=\N$
+(\leanname{CMLattice.exists_exponentSeries_tsum_of_ramified}).
+\item For $\chiK(p)=-1$, $l$ is a unit: $l\equiv[z^{p+1}]\Xi_1=-p\,[z^{p+1}]g$, and
+$g''=2[z^2]g+x$ gives $[z^{p-1}]x=p(p+1)[z^{p+1}]g$; the coefficient $[z^{p-1}]x$ has norm
+$1$ (\leanname{norm_coeff_taylorVia_translatedX_eq_one}).\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{definition}[Resolutions, integrality above $p$, theta products]
+\lean{IsResolution}{New/Derivatives/FormalGroup/Resolution}
+\label{def:p2-resolution}
+Let $\fE$ be a CM field with a CM type, $\mathsf n$ a type with decidable equality and $J$ a
+finite type. A family $u\colon J\to\mathsf n\to\fE$ with $\mathsf m\colon J\to\N$ is a
+\emph{resolution of the identity} if for all pairs $(w,a),(w',a')$ of an infinite place and an
+element of $\mathsf n$
+\[
+\sum_{j\in J}\mathsf m_j\,\cmPhi w(u_{j,a})\,\overline{\cmPhi{w'}(u_{j,a'})}
+=\begin{cases}1&(w,a)=(w',a')\\0&\text{otherwise.}\end{cases}
+\]
+An element $y\in\fE$ is \emph{integral above} a natural number $p$ \textup{(\leanname{IsIntegralAbove})} if its valuation is at
+most $1$ at every finite place containing $p$. For a prime $p$ with $\iota_p$ the \emph{forms}
+of $u$ \textup{(\leanname{daggerForms})} are $\mu_j(w,a)=\iota_p\bigl(\overline{\cmPhi w(u_{j,a})}\bigr)\in\Cp$. For a CM
+lattice $C$, a finite type $X$, $\mu\colon J\to X\to\Cp$ and $\mathsf m\colon J\to\N$, the
+\emph{theta product} \textup{(\leanname{thetaProd})} is $\Theta(\mu,\mathsf m)=\prod_{j\in J}\theta(\mu_jz)^{\mathsf m_j}
+\in\Cp{}[[z_x:x\in X]]$.
+\end{definition}
+
+\begin{choice}\lean{Parameters.cmCurve}{New/Derivatives/Vacuum/TightFrames}
+\leanalso{Parameters.cmPeriod}{New/Derivatives/Vacuum/TightFrames}
+\label{ch:p2-curve}
+Fix a CM lattice $C_\Par$ for $d$ and $\Omega_0\in\C^\times$ such that the lattice of $C_\Par$ is
+$\Omega_0\OKf$ \textup{(\leanname{latticeModule_cmCurve}; existence by
+\leanname{QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal} of
+\leanfile{Lib/CM/GoodReduction})}.
+\end{choice}
+
+\begin{theorem}[Normal form of theta products]
+\lean{Parameters.exists_hasNormalForm}{New/Derivatives/FormalGroup/ThetaProducts}
+\label{lean:exists_hasNormalForm}\label{thm:p2-thetanormal}
+Let $p$ be a prime with $\iota_p$, $\Par$ parameters and $s\in\N$. If $\chiK(p)\ne1$, there
+exist $\varpi\in\Cp$ and $\lambda\colon\N\to\N\to\cO_p$ such that
+\begin{enumerate}
+\item $\norm{\varpi}=p^{-\rho_p}$;
+\item if $\chiK(p)=-1$, then $\lambda_{e,0}$ is a unit of $\cO_p$ for every odd $e$;
+\item for all finite types $\mathsf n$ \textup{(}with decidable equality\textup{)} and $J$,
+every resolution of the identity $(u,\mathsf m)$ over $\fE$ with all $u_{j,a}$ integral above
+$p$, and every $H\in\cO_p[[y(\mu_jz):j\in J]]$ for the forms $\mu$ of $u$: the series
+$\Theta(\mu,\mathsf m)\cdot H$ for the curve $C_\Par$ has the normal form for
+$(I_p^\circ,\mathrm{pr},\varpi,\lambda)$ with the partner rule~\eqref{eq:p2-partner}, in the
+variables indexed by $\PhiE\times\mathsf n$.
+\end{enumerate}
+The numbers $\varpi$ and $\lambda$ do not depend on $\mathsf n$, $J$, $u$, $\mathsf m$, $H$.
+\end{theorem}
+
+\begin{proof}
+Take $\varpi,\Xi,W,\lambda$ from Theorem~\ref{thm:p2-exponent} for $C_\Par$, and let
+$L_j=\sum_x\mu_j(x)z_x$; the $\mu_j(x)$ are integral.
+\begin{enumerate}
+\item $\bigl(\Theta(\mu,\mathsf m)H\bigr)(\varpi z)=\bigl(\prod_jW(L_j)^{\mathsf m_j}\cdot
+H(\varpi z)\bigr)\exp\bigl(c_\varpi\sum_j\mathsf m_j\,\Xi(L_j)\bigr)$ with $H(\varpi z)$
+integral (\leanname{rescale_thetaProd_eq_mul_expSubst},
+\leanname{rescale_mem_range_of_mem_multiSeriesRing}).
+\item For $e\in I_p^\circ$, $\tau\in\PhiE$ and $y\in\fE$ integral above $p$,
+\begin{equation}\label{eq:p2-frobplace}
+\norm{\iota_p\bigl(\overline{\cmPhi\tau(y)}\bigr)^{p^e}-
+\iota_p\bigl(\cmPhi{\mathrm{pr}_e\tau}(y)\bigr)}\le\norm{\pi_p}
+\end{equation}
+(\leanname{norm_conj_pow_sub_partner_le}): modulo the prime of $\OEf$ defined by $\iota_p$
+and $\tau$, the maps $x\mapsto x^{p^e}$ and $x\mapsto\sigma_{-p^e}(\bar x)$ agree at
+$\zetaq$, and at $\sqrt{-d}$ because either $p=d$ and $\sqrt{-d}\equiv0$, or $\chiK(p)=-1$
+and $e$ is odd (\leanname{forall_map_galOfPlaceInt_eq_pow_iff}); this is the case $y\in\OEf$,
+and in general a multiple $ny$ with $p\nmid n$ is integral.
+\item Hence $L_j^{p^e}\equiv\sum_{(\tau,a)}\iota_p(\cmPhi{\mathrm{pr}_e\tau}(u_{j,a}))
+z_{(\tau,a)}^{p^e}$ modulo $\pi_p$, and the resolution identity, read as
+$\sum_j\mathsf m_j\,\iota_p(\cmPhi{\tau'}(u_{j,a}))\,L_j=z_{(\tau',a)}$, gives
+$\sum_j\mathsf m_j\,L_j^{p^e}L_j\equiv\Gamma_e$
+(\leanname{piPrimeInt_dvd_sum_linearSeries_sub_coupling}).
+\item By (4) of Theorem~\ref{thm:p2-exponent} and additivity of $p^j$-th powers modulo
+$\pi_p$, $\ \pi_p\mid\sum_j\mathsf m_j\Xi(L_j)-\sum_{(e,j)}\lambda_{e,j}\Gamma_e^{p^j}$
+(\leanname{dvd_sum_subst_sub_couplingSum}).
+\item Conclude by \leanname{HasNormalForm.of_dvd_sub}, with
+$\norm{c_\varpi\pi_p}=p^{-1/(p-1)}$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{The integral vacuum, tight frames, integrality and conjugates of jets}
+\label{ssec:p2-vacuum}
+
+Files \leanfile{New/Derivatives/Vacuum/TightFrames} (933 lines; ``Scale of theta Taylor
+series, tight frames, jet series along lines''),
+\leanfile{New/Derivatives/Vacuum/IntegralVacuum} (656 lines; ``The integral vacuum
+$\theta^\circ$: integrality and bounds of its values, standard data at $p$''),
+\leanfile{New/Derivatives/Vacuum/JetIntegrality} (326 lines; ``Integrality of jets of theta
+products and stability of standard data''), \leanfile{New/Derivatives/Vacuum/Scale} (154
+lines; ``The scale of the Taylor series of a vector''),
+\leanfile{New/Derivatives/Vacuum/ShortVectors} (809 lines; ``Tight frames in
+$\mathfrak a_0$''), \leanfile{New/Derivatives/Vacuum/StandardDataProducts} (552 lines;
+``Standard data as products of theta functions of the curve''),
+\leanfile{New/Derivatives/Vacuum/Divisibility} (275 lines; ``Integrality and divisibility of
+the derivatives of standard data'').
+
+\emph{Setting} (objects of \leanfile{Lib/Weil}). A hermitian space with a point $V$ over
+$\fE$ with index type $\mathsf n$ (\leanname{Space E n ε}) is \emph{standard}
+(\leanname{Space.IsStd}) if its signs are $1$ and its point is the identity; examples are
+$I_{\mathsf n}$ with Gram matrix $1$ (\leanname{stdSpace}) and the space
+$\Hom(I_{\mathsf n},I_{\mathsf n'})$ of $\mathsf n'\times\mathsf n$ matrices
+(\leanname{Space.hom}). The model $\mathcal S(V)$ is a complex Banach space of functions on
+adelic vectors $\mathsf n\to\A_\fE$, with the Heisenberg operators $\varrho_V(y)$, the Weil
+representation $\omega_V$, the vacuum $\mathrm{vac}_V$ (\leanref{Space.vacElem}) and the theta
+functional $\theta_V$, where $\theta_V(\varrho_V(y)F)=F(y)$. For
+$x\colon\mathsf n\to\Af(\fE)$, $\mathrm{fin}(x)$ is the adelic vector with infinite part $0$
+and finite part $\alpha x$ (\leanname{finVec}); $\varrho^{\mathrm{fin}}_V(x)$
+(\leanref{finHeisenbergOp}) is $\varrho_V(\mathrm{fin}(x))$ times a value of a character; the
+\emph{finite part} of $\mathcal S(V)$ is the span of the
+$\varrho^{\mathrm{fin}}_V(x)\mathrm{vac}_V$. $\mathfrak a_0$ is the lattice of the
+$\gamma\in\fE$ with $\alpha^{-1}\gamma$ integral. For $F\in\mathcal S(V)$, $\vartheta_F$ is
+the function \leanname{entireTheta F} on $\C^{\PhiE\times\mathsf n}$, and for $a\in\C$ the
+\emph{jet series} $\mathrm J_a(F)$ (\leanname{V.jetSeries a F}) is a power series over $\C$ in
+the variables $z_{(\tau,i)}$, linear in $F$, with $\mathrm J_{ab}(F)=\mathrm J_b(F)(az)$; for
+signs $1$ and $F$ in the finite part, the Taylor series at $0$ of
+$t\mapsto\vartheta_F(a\,t\,v)$ is
+$\mathrm J_a(F)$ on the line through $v$ (\leanname{taylor_line_eq_subst_jetSeries}). A
+family $w\colon J\to\fE$ is a \emph{tight frame of length $M$ with multiplicities
+$\mathsf m$} (\leanname{IsTightFrame w m M}) if every $w_j$ lies in $\mathfrak a_0$ and
+$\sum_j\mathsf m_j\cmPhi\sigma(w_j)\overline{\cmPhi\tau(w_j)}=M\delta_{\sigma\tau}$ for all
+$\sigma,\tau\in\PhiE$.
+
+The idea: along a tight frame, a product of theta functions of $C_\Par$ in the linear forms
+$z\mapsto\sum_\tau\overline{\cmPhi\tau(w_j)}z_\tau$ is the function $\vartheta_F$ of a vector
+$F$ of the finite part, because the frame identity turns the sum of the hermitian forms of
+the factors into the standard form. The vacuum is a finite combination of translates of such
+an $F$, so the statements of Subsections~\ref{ssec:p2-normalform} and~\ref{ssec:p2-formal}
+pass to the jets of translates of the vacuum.
+
+\begin{choice}\lean{Parameters.chowlaSelbergUnit}{New/Derivatives/Vacuum/TightFrames}
+\label{lean:chowlaSelbergUnit}\label{ch:p2-csunit}
+Fix $u_{\mathrm{CS}}\in\C$ with the properties of Input~\leanref{CMLattice.chowla_selberg} for
+the curve $C_\Par$: $\norm{\iota_p(u_{\mathrm{CS}})}=1$ for every prime $p$ and every
+$\iota_p$, and $\area(C_\Par^\sigma)\cdot\abs{\sigma(u_{\mathrm{CS}})}^2=\pi\,e^{\cCS}\,(2\pi/\sqrt d)$
+for every $\sigma\in\Gal(\C/\fK)$, where $C_\Par^\sigma$ is the conjugate lattice
+\textup{(\leanname{galConjugate} of \leanfile{Lib/CM/ConjugateCurve}: a chosen CM lattice
+for $d$ whose invariant $a_1$ is $\sigma(a_1(C_\Par))$, \leanname{galConjugate_a₁}; for
+$\sigma=1$ it is not by definition $C_\Par$)}.
+\end{choice}
+
+\begin{definition}[Scale of the jets]\lean{Parameters.jetScale}{New/Derivatives/Vacuum/TightFrames}
+\label{lean:jetScale}\label{def:p2-jetscale}
+For parameters $\Par$ and $s\in\N$:
+$\ \varpi_\fE=s_0/u_{\mathrm{CS}}$ \textup{(\leanname{periodFactor})},
+$\ \mathrm{sc}_\fE=\varpi_\fE\cdot\sqrt{2\pi/\sqrt d}\,\big/\,\Omega_0$
+\textup{(\leanname{jetScale}; the square roots are real, the factor $\sqrt{2\pi/\sqrt d}$ is
+\leanname{areaScale})}.
+\end{definition}
+
+\begin{proposition}\lean{Parameters.norm_jetScale_sq}{New/Derivatives/Vacuum/Scale}
+\label{lean:norm_jetScale_sq}\label{prop:p2-jetscale}
+For parameters $\Par$ and $s\in\N$: $\ \abs{\mathrm{sc}_\fE}^2=\bigOm^{-1}$, where
+$\bigOm=e^{\cCS}\cdot2\pi/\rdE$.
+\end{proposition}
+
+\begin{proof}
+The general statement is the following
+(\leanname{norm_gal_periodFactor_div_mul_areaScale_sq} of
+\leanfile{New/Derivatives/Vacuum/IntegralVacuum}): if $\sigma\in\Gal(\C/\fK)$ and
+$\omega\in\C^\times$ have $\area(C_\Par^\sigma)=\abs\omega^2\sqrt d/2$, then
+$\abs{\sigma(\varpi_\fE)\sqrt{2\pi/\sqrt d}/\omega}^2=\bigOm^{-1}$. It follows by dividing
+$\abs{\sigma(s_0)}^2=\rdE/\sqrt d$ (Proposition~\ref{prop:p2-vacuumroot}) by the formula of
+Choice~\ref{ch:p2-csunit} for $\sigma$. The proposition is the case $\sigma=1$,
+$\omega=\Omega_0$, and the hypothesis on the area is verified as follows. The lattice
+$C_\Par^{1}$ has the invariant $a_1$ of $C_\Par$ (\leanname{galConjugate_a₁}), and two CM
+lattices for $d$ with the same $a_1$ have the same area
+(\leanname{CMLattice.area_eq_of_a₁_eq}: each contains a multiple of the other by an isogeny
+whose degree is a natural number, and the two degrees have product $1$). Hence
+$\area(C_\Par^{1})=\area(C_\Par)=\abs{\Omega_0}^2\sqrt d/2$, the last equality because the
+lattice of $C_\Par$ is $\Omega_0\OKf$ (Choice~\ref{ch:p2-curve}).
+\end{proof}
+
+At a prime $p$, $\norm{\iota_p(\varpi_\fE)}$ is the inverse of the norm of $\alpha$ at the
+place of $\fE$ defined by $x\mapsto\iota_p(\cmPhi\tau(\bar x))$, for every $\tau$
+(\leanname{norm_iota_periodFactor}); it is $1$ if $p\nmid\qo$; and if $\alpha^{-1}u_{j,i}$ is
+integral at the finite places containing $p$, the numbers $\iota_p(\varpi_\fE)\mu_j(x)$ are
+integral for the forms $\mu$ of $u$ (\leanname{norm_periodFactor_mul_daggerForms_le_one}).
+
+\begin{lemma}\lean{Parameters.isTightFrame_pow}{New/Derivatives/Vacuum/TightFrames}
+\label{lean:isTightFrame_pow}\label{lem:p2-framepow}
+Let $z\in\fE$ be a primitive $\qo$-th root of unity. Then $(z^i)_{i<\qo}$ is a tight frame of
+length $\qo$ with multiplicities $1$.
+\end{lemma}
+
+\begin{proof}
+$z^i\in\OEf\subset\mathfrak a_0$, and the frame sum is the geometric sum of the $\qo$-th root
+of unity $\cmPhi\sigma(z)/\cmPhi\tau(z)$, which is $1$ only for $\sigma=\tau$.
+\end{proof}
+
+\begin{proposition}[Theta products along a tight frame]
+\sloppy\lean{Parameters.exists_isResolutionProduct_of_isTightFrame}{New/Derivatives/Vacuum/TightFrames}
+\label{lean:exists_isResolutionProduct_of_isTightFrame}\label{prop:p2-resprod}
+Let $\Par$ be parameters, $s\in\N$, $\mathsf n$ a finite type with decidable equality, $V$ a
+standard space over $\fE$ with index type $\mathsf n$, $M,N_\delta\in\N$, $J$ a finite type,
+$w\colon J\to\fE$, $\mathsf m\colon J\to\N$, $\delta\in\OKf$ and
+$x\colon J\times\mathsf n\to\N^3$. Assume $N_\delta\ne0$, $\delta\bar\delta=N_\delta$, $w$ is
+a tight frame of length $M$ with multiplicities $\mathsf m$, and the triple
+$x_{(j,k)}=(x_1,x_2,x_3)$ has $x_1+2x_2+3x_3=\mathsf m_j$ for all $(j,k)$. Then for every CM
+lattice $C$ for $d$ and every $a\in\Lambda_C$ with
+$\area(C)=\abs{a}^2/N_\delta\cdot M\cdot\sqrt d/2$ there exists $F\in\mathcal S(V)$ such that,
+with $b=a/\bar\delta$:
+\begin{enumerate}
+\item $F$ lies in the finite part, the sections $f_{j,k}$ defined below are entire, and
+for all $\gamma\colon\mathsf n\to\fE$ and $z\in\C^{\PhiE\times\mathsf n}$
+\[
+\vartheta_{\varrho_V(\mathrm{fin}(\alpha^{-1}\gamma))F}(z)=\prod_{(j,k)\in J\times\mathsf n}
+\bigl(T^{\mathsf m_j}_{t_{j,k}(\gamma)}f_{j,k}\bigr)\bigl(A_{j,k}(z)\bigr),
+\]
+where
+\[
+A_{j,k}(z)=\frac{b}{\sqrt{2\pi/\sqrt d}}\sum_{\tau}\overline{\cmPhi\tau(w_j)}\,z_{(\tau,k)},\qquad
+t_{j,k}(\gamma)=-b\sum_{\tau}\cmPhi\tau(\gamma_k)\overline{\cmPhi\tau(w_j)},
+\]
+$f_{j,k}=\theta_C^{x_1}(\sigma_C^2)^{x_2}G_C^{x_3}$ is the monomial section of $x_{(j,k)}$
+\textup{(\leanname{monomialSection}; $\sigma_C$ the sigma function, $G_C$ the function
+\leanname{translatedYThetaCube} of \leanfile{Lib/CM/Sigma/Basic})} and $T^{m}_{t}$ is the
+twisted translation of weight $m$ by $t$ \textup{(\leanname{twistedTranslate}; the three
+assertions of this item are the fields \leanname{mem_finitePart}, \leanname{differentiable},
+\leanname{entireTheta_translate} of the structure \leanname{IsResolutionProduct})};
+\item for every prime $p$, every $\iota_p$ and every $y\colon\mathsf n\to\Af(\fE)$:
+$\norm{\iota_p(F(\mathrm{fin}(y)))}\le1$;
+\item $\vartheta_F$ is a theta function for the subgroup $\bar\delta\,\mathfrak a_0^{\mathsf n}$
+in the sense of Definition~\leanref{IsThetaFunction}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By the frame identity, $\abs\delta^2=N_\delta$ and the area hypothesis, the sum over $(j,k)$
+of the hermitian forms of weight $\mathsf m_j$ of $C$ pulled back by $A_{j,k}$ is
+$(u,v)\mapsto\bar u\cdot v$ (\leanname{sum_pullForm_resolutionLinearForm_apply}). The product
+$S=\prod f_{j,k}\circ A_{j,k}$ is entire, each $f_{j,k}$ is a section of weight $\mathsf m_j$,
+and the $A_{j,k}$ map $\bar\delta\mathfrak a_0^{\mathsf n}$ into $\Lambda_C$; so $S$ is a
+theta function for $\bar\delta\mathfrak a_0^{\mathsf n}$, and
+\leanname{Space.exists_entireTheta_eq_of_isThetaFunction}
+(\leanfile{Lib/Weil/Construction/FourierInversion}) gives $F$ in the finite part with
+$\vartheta_F=S$. For (2), $F(\mathrm{fin}(y))$ is a product of values of the sections at
+torsion points of $C$, integral at every prime (\leanname{hasIntegralValues_monomialSection},
+\leanfile{Lib/CM/Integrality/TorsionValues}).
+\end{proof}
+
+\begin{proposition}[Vacuum of rank one]
+\lean{Parameters.exists_mul_vacElem_integral_bounded}{New/Derivatives/Vacuum/IntegralVacuum}
+\label{prop:p2-rankone}
+Let $\Par$ be parameters. There exists $C_0\in\N$ such that for every $s\in\N$ there exists
+$c\in\C$, $c\ne0$, such that, with $\mathrm{vac}$ the vacuum of the standard space of rank one
+over $\fE$ \textup{(\leanname{stdSpace (P.E s) Unit})}:
+\begin{enumerate}
+\item for every prime $p$, every $\iota_p$ and every finite adele $x$ of $\fE$:
+$\norm{\iota_p(c\cdot\mathrm{vac}(\mathrm{fin}(x)))}\le1$;
+\item for every $\sigma\in\Gal(\C/\fK)$ and every finite adele $x$:
+$\abs{\sigma(c\cdot\mathrm{vac}(\mathrm{fin}(x)))}\le\exp(C_0\,\qo^2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:p2-resprod}, for the powers $\zetaq^i$, each repeated $\qo$ times,
+$\delta=\qo$, the sections $\theta_{C_\Par}$ and $a=\Omega_0$, gives $F$ of rank one with
+$\theta_V(F)=1$ whose values at finite points are products of $\qo\cdot\qo$ values at $0$ of
+translates of $\theta_{C_\Par}$ by points of $\fK\Omega_0$
+(\leanname{exists_isThetaProduct_cmCurve}). By Fourier inversion on the finite Heisenberg
+group, $c\cdot\mathrm{vac}$ is, for some $c\ne0$, a sum of $(\qo^2)^{f}$ finite Heisenberg
+operators applied to one translate of $F$
+(\leanname{IsThetaProduct.exists_smul_vacElem_eq_sum}); this gives (1). For (2): the
+conjugates over $\fK$ of those values of translates are bounded by one number $M_0$
+(\leanname{exists_norm_gal_torsion_value_le}), and there are at most $e^{2\qo^2}$ terms;
+take $C_0=\ceil{M_0}+2$.
+\end{proof}
+
+\begin{choice}\sloppy\lean{Parameters.vacuumBoundConst}{New/Derivatives/Vacuum/IntegralVacuum}
+\leanalso{Parameters.vacuumScale}{New/Derivatives/Vacuum/IntegralVacuum}
+\label{lean:vacuumScale}\label{ch:p2-vacscale}
+Fix a natural number \leanname{P.vacuumBoundConst} with the property of $C_0$ in
+Proposition~\ref{prop:p2-rankone} and, for each $s$, a number $c_{\mathrm{vac}}=c_{\mathrm{vac}}(s)\in\C$
+\textup{(\leanname{P.vacuumScale s})} with the properties of $c$ there for this constant
+\textup{(\leanname{isVacuumScale_vacuumScale})}.
+\end{choice}
+
+The constant \leanname{P.vacuumBoundConst} is the first summand of $\cPar$.
+
+\begin{definition}[Integral vacuum, standard data]
+\sloppy\lean{Parameters.intVacuum}{New/Derivatives/Vacuum/IntegralVacuum}
+\leanalso{Parameters.standardData}{New/Derivatives/Vacuum/IntegralVacuum}
+\label{lean:intVacuum}\label{lean:standardData}\label{def:p2-intvacuum}
+For a space $V$ over $\fE$ with finite index type $\mathsf n$:
+$\ \vacint_V=c_{\mathrm{vac}}^{\,\abs{\mathsf n}}\cdot\mathrm{vac}_V\in\mathcal S(V)$. For a
+prime $p$ with $\iota_p$ and $\delta\in\OKf$, the \emph{standard data of level $\delta$} is
+the submodule of $\mathcal S(V)$ over the ring $\{c\in\C:\norm{\iota_p c}\le1\}$ spanned by
+the vectors $\varrho^{\mathrm{fin}}_V(x)\vacint_V$ for the $x\colon\mathsf n\to\Af(\fE)$ such
+that $\delta x_i$ is integral at every finite place containing $p$, for all $i$
+\textup{(the subgroup \leanname{integralAfter δ})}.
+\end{definition}
+
+\begin{proposition}[Values of the integral vacuum]
+\sloppy\lean{Parameters.norm_intVacuum_le_one}{New/Derivatives/Vacuum/IntegralVacuum}
+\leanalso{Parameters.norm_ringEquiv_intVacuum_le}{New/Derivatives/Vacuum/IntegralVacuum}
+\leanalso{Parameters.exists_intVacuum_ne_zero}{New/Derivatives/Vacuum/IntegralVacuum}
+\label{lean:norm_intVacuum_le_one}\label{lean:norm_ringEquiv_intVacuum_le}%
+\label{lean:exists_intVacuum_ne_zero}\label{prop:p2-vacvalues}
+Let $V$ be a standard space over $\fE$ with finite index type $\mathsf n$
+\textup{(}decidable equality\textup{)} and $x\colon\mathsf n\to\Af(\fE)$. Then
+$\norm{\iota_p(\vacint_V(\mathrm{fin}(x)))}\le1$ for every prime $p$ and every $\iota_p$; for
+every ring automorphism $\sigma$ of $\C$,
+\[
+\abs{\sigma\bigl(\vacint_V(\mathrm{fin}(x))\bigr)}\le
+\exp\bigl(\leanname{P.vacuumBoundConst}\cdot\qo^2\bigr)^{\abs{\mathsf n}};
+\]
+and there exists $x$ with $\vacint_V(\mathrm{fin}(x))\ne0$.
+\end{proposition}
+
+\begin{proof}
+For a standard space, $\vacint_V(\mathrm{fin}(x))$ is the product over $i\in\mathsf n$ of
+the values $c_{\mathrm{vac}}\mathrm{vac}(\mathrm{fin}(x_i))$ of rank one
+(\leanname{intVacuum_finVec_eq_prod}); and for a ring automorphism $\sigma$ of $\C$, either
+$\sigma$ or its composite with complex conjugation lies in $\Gal(\C/\fK)$. If all values
+vanished, the inner product of the vacuum with itself would be $0$; it is $1$.
+\end{proof}
+
+\begin{theorem}[Conjugates of jets]
+\sloppy\lean{Parameters.exists_isJetConjugate_translates}{New/Derivatives/Vacuum/IntegralVacuum}
+\label{lean:exists_isJetConjugate_translates}\label{thm:p2-jetconj}
+Let $\Par$ be parameters and $s\in\N$. There exists a map
+$\beta\colon\Gal(\C/\fK)\to\Af(\fE)$ such that for every finite type $\mathsf n$ with
+decidable equality and every standard space $V$ over $\fE$ with index type $\mathsf n$ there
+exists $F$ in the finite part of $\mathcal S(V)$ with:
+\begin{enumerate}
+\item $\theta_V(F)=1$;
+\item the finite part of $\mathcal S(V)$ is contained in the $\C$-span of the translates
+$\varrho_V(\mathrm{fin}(x))F$, $x\colon\mathsf n\to\Af(\fE)$;
+\item for every $\sigma\in\Gal(\C/\fK)$ there exist $t\in\C$ with $\abs t^2=\bigOm^{-1}$ and
+$F'$ in the finite part such that for all $x\colon\mathsf n\to\Af(\fE)$ the series
+$\sigma\bigl(\mathrm J_{\mathrm{sc}_\fE}(\varrho_V(\mathrm{fin}(x))F)\bigr)$, with $\sigma$
+applied to the coefficients, equals
+$\mathrm J_{t}\bigl(\varrho_V(\mathrm{fin}(\beta(\sigma)x))F'\bigr)$ with each variable
+$z_{(v,i)}$ renamed $z_{(\pi_\sigma^{-1}v,\,i)}$, where $\pi_\sigma$ is the multiplication in
+$\PhiE$ by the place of $\sigma\circ\cmPhi1$ \textup{(\leanname{placePerm}; the relation
+\leanname{IsJetConjugate})}.
+\end{enumerate}
+The map $\beta$ does not depend on $\mathsf n$ and $V$; $t$ and $F'$ may depend on $\sigma$
+and $V$.
+\end{theorem}
+
+\begin{proof}
+$F$ is the vector of the proof of Proposition~\ref{prop:p2-rankone}, formed for $V$; (2)
+follows from the expression of $c\cdot\mathrm{vac}_V$ by finite Heisenberg operators applied
+to a translate of $F$. For (3), \leanname{CMLattice.complex_multiplication_theta}
+(\leanfile{Lib/CM/ChowlaSelberg}) supplies for each $\sigma$ a number $\omega_\sigma$ with
+$\area(C_\Par^\sigma)=\abs{\omega_\sigma}^2\sqrt d/2$, a finite adele $\beta_\sigma$ of $\fK$,
+and \notread{the statement that $\sigma$ maps the Taylor series of the translate of
+$\theta_{C_\Par}$ by $x\Omega_0$, $x\in\fK$, to that of the translate of
+$\theta_{C_\Par^\sigma}$ by $x'\omega_\sigma$ for the $x'\in\fK$ near $\beta_\sigma x$}. Put
+$\beta(\sigma)=\beta_\sigma$, let $F'$ be the corresponding product for $C_\Par^\sigma$,
+$\omega_\sigma$, and $t=\sigma(\varpi_\fE)\sqrt{2\pi/\sqrt d}/\omega_\sigma$, with
+$\abs t^2=\bigOm^{-1}$ by the general statement in the proof of
+Proposition~\ref{prop:p2-jetscale}. Both translates
+are locally constant in $x$ and the vectors $\alpha^{-1}\gamma$, $\gamma$ rational, are
+dense; for these the jet series are products of the Taylor series of the factors
+(\leanname{IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq}).
+\end{proof}
+
+The docstring of the Lean statement says that the translates of $F$ ``span the finite
+part''; the statement has the inclusion (2) only.
+
+\begin{proposition}[Integrality of jets of theta products]
+\lean{CMLattice.norm_jet_thetaProd_pow_mul_le_one}{New/Derivatives/Vacuum/JetIntegrality}
+\label{lean:norm_jet_thetaProd_pow_mul_le_one}\label{prop:p2-jetint}
+Let $p$ be a prime with $\iota_p$, $J$ and $X$ finite types, $d\equiv7\bmod8$ a prime, $C$ a
+CM lattice for $d$, $\nu\colon J\to X\to\Cp$ with $\norm{\nu_j(x)}\le1$ for all $j,x$,
+$\mathsf m\colon J\to\N$, $n\in\N$, and $H\in\cO_p[[y(d\nu_jz):j\in J]]$. Let $R$ be a
+commutative ring, $\varphi\colon R\to\Cp$ a ring homomorphism with $\norm{\varphi(r)}\le1$ for
+all $r\in R$, and $Q$ a polynomial over $R$ in the variables $X$. Then
+\[
+\norm{(\varphi Q)(\partial)\bigl(\Theta(d\nu,\mathsf m)^{n}\cdot H\bigr)(0)}\le1 .
+\]
+\end{proposition}
+
+\begin{proof}
+The subring $\mathcal R$ of $\Cp{}[[z]]$ generated by $\cO_p[[y(d\nu_jz)]]$ and the series
+$\theta(d\nu_jz)$, $g'(d\nu_jz)$ (\leanname{jetRing}) has elements with integral constant
+coefficient and is stable under partial derivatives:
+$\partial_x\theta(\mu z)=-\mu(x)\theta(\mu z)g'(\mu z)$ and
+$\partial_xg'(d\nu_jz)=\nu_j(x)(d\,g'')(d\nu_jz)$ with $d\,g''\in\cO_p[[y]]$ (here the factor
+$d$ is used). A jet along a monomial is the constant coefficient of an iterated derivative.
+\end{proof}
+
+\begin{proposition}[Stability of standard data]
+\lean{Parameters.finHeisenbergOp_mem_standardData}{New/Derivatives/Vacuum/JetIntegrality}
+\leanalso{Parameters.omega_mem_standardData}{New/Derivatives/Vacuum/JetIntegrality}
+\label{lean:finHeisenbergOp_mem_standardData}\label{lean:omega_mem_standardData}%
+\label{prop:p2-stable}
+Let $V$ be a space over $\fE$ with finite index type $\mathsf n$ \textup{(}decidable
+equality\textup{)}, $p$ a prime with $\iota_p$, $\delta\in\OKf$ and $F$ in the standard data
+of level $\delta$. If $x\colon\mathsf n\to\Af(\fE)$ has $\delta x_i$ integral at the places
+containing $p$, then $\varrho^{\mathrm{fin}}_V(x)F$ is in the standard data of level $\delta$.
+If $g$ is an element of the finite adelic group $\Gf$ of $V$ whose components at the places
+containing $p$ are integral \textup{(\leanname{integralAbove n p})}, then $\omega_V(1,g)F$ is
+in the standard data of level $\delta$.
+\end{proposition}
+
+\begin{proof}
+Induction on the span. The composite of two finite Heisenberg operators is one such operator
+times a value of the additive character, of $\iota_p$-norm $1$; and
+$\omega_V(1,g)\varrho^{\mathrm{fin}}_V(x)\vacint_V$ is a finite sum of vectors
+$\varrho^{\mathrm{fin}}_V(x')\vacint_V$ with $x'$ in the same subgroup, times the multiplier
+of $g^{-1}$, of $\iota_p$-norm $1$ by \leanname{Parameters.norm_finMultiplier_eq_one}
+(\leanfile{New/UpperBound/Seesaw/AdmissibleCombinations}).
+\end{proof}
+
+\emph{Tight frames in $\mathfrak a_0$.} Let $j_0=\ceil{\log_2\qo}$, $Q_\zeta$ the quotient of
+the $\qo$-th cyclotomic polynomial by $X-\zetaq$,
+$e_i=\bar\beta_\fK^{\,j_0}\,[X^i]Q_\zeta/P'(\zetaq)\in\fE$ (\leanname{dualVector}) and
+$h_0=\qo\bigl(1+\sum_{i<\varphi(\qo)}\sum_{\tau}\abs{\cmPhi\tau(e_i)}^2\bigr)
++\beta_\fK^{j_0}+\bar\beta_\fK^{j_0}\in\C$ (\leanname{dualResolutionFactor}). For a prime $p$
+with $\iota_p$, $y\in\fE$ \emph{has a unit linear form} at $p$ if
+$\norm{\iota_p(\varpi_\fE\,\overline{\cmPhi\tau(y)})}=1$ for every $\tau\in\PhiE$
+(\leanname{HasUnitLinearForm}).
+
+\begin{proposition}\lean{Parameters.exists_isTightFrame_coprime}{New/Derivatives/Vacuum/ShortVectors}
+\leanalso{Parameters.exists_isTightFrame_of_coprime}{New/Derivatives/Vacuum/ShortVectors}
+\label{lean:exists_isTightFrame_coprime}\label{lean:exists_isTightFrame_of_coprime}%
+\label{prop:p2-coprimeframe}
+\textup{(a)} For parameters $\Par$ and $s\in\N$ there exist $h\in\N$, a finite type $J$ and
+$v\colon J\to\fE$ such that $v$ is a tight frame of length $h$ with multiplicities $1$,
+$h=h_0$ in $\C$, $h$ is coprime to $\qo$, and $v_j=\zetaq\,e_{\varphi(\qo)-1}$ for some $j$.
+
+\textup{(b)} Let $v\colon J\to\fE$ be a tight frame of length $h$ with multiplicities $1$,
+$h$ coprime to $\qo$, and $M,R\in\N$ with $\qo h+R(\qo+h)\le M$. Then there are
+multiplicities $\mathsf m$ on $\{0,\dots,\qo-1\}\sqcup J$, all at least $R$, for which the
+family $(\zetaq^i)_{i<\qo}\sqcup v$ is a tight frame of length $M$.
+\end{proposition}
+
+\begin{proof}
+(a) Without the factor $\bar\beta_\fK^{j_0}$ the $e_i$ are the basis of $\fE/\fK$ dual to the
+powers of $\zetaq$ under the trace; with it they lie in $\mathfrak a_0$. The orbit of
+$y\in\mathfrak a_0$ under the powers of $\zetaq$ and the group $\PhiE$ is a tight frame of
+length $\qo\sum_\tau\abs{\cmPhi\tau(y)}^2$ (\leanname{isTightFrame_orbit}). Joining the powers
+of $\zetaq^{-1}$ with the orbits of the $e_i$ and replacing pairs of vectors
+(\leanname{IsTightFrame.replace_pairs}) adds the integer
+$\beta_\fK^{j_0}+\bar\beta_\fK^{j_0}$, which is prime to $\qo$. (b) As $h$ and $\qo$ are
+coprime, $M-R(\qo+h)=a\qo+bh$ with $a,b\in\N$; take the powers of $\zetaq$ with multiplicity
+$a+R$ (Lemma~\ref{lem:p2-framepow}) and $v$ with multiplicity $b+R$.
+\end{proof}
+
+\begin{theorem}\lean{Data.exists_isTightFrame}{New/Derivatives/Vacuum/ShortVectors}
+\label{lean:exists_isTightFrame}\label{thm:p2-frame}
+For data $\Dat$ there exist a finite type $J$, $w\colon J\to\fE$ and
+$\mathsf m\colon J\to\N$ such that $w$ is a tight frame of length $\Mlev$ with
+multiplicities $\mathsf m$, $6fb\le\mathsf m_j$ for all $j$, and for every prime $p$ and every
+$\iota_p$ some $w_j$ has a unit linear form at $p$.
+\end{theorem}
+
+\begin{proof}
+Take $h,v$ from Proposition~\ref{prop:p2-coprimeframe}(a); $h\le b$ \LOG{}
+(\leanname{le_b_of_eq_dualResolutionFactor}) and $\qo h+\ceil{6fb}(\qo+h)\le\Mlev$ \LOG, so
+part~(b) applies with $R=\ceil{6fb}$. For the unit form: if $\bar\beta_\fK$ is a unit at the
+place of $\iota_p$ and $\tau$, then $\norm{\iota_p\varpi_\fE}=1$ and $y=1=\zetaq^0$ serves;
+otherwise $\norm{\iota_p\varpi_\fE}$ is the norm of $P'(\zetaq)$ at that place and
+$y=\zetaq e_{\varphi(\qo)-1}$, whose image has the inverse norm, serves
+(\leanname{exists_hasUnitLinearForm}).
+\end{proof}
+
+\begin{proposition}[Jet series of standard data]
+\sloppy\lean{Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul}{New/Derivatives/Vacuum/StandardDataProducts}
+\label{lean:exists_jetSeries_map_eq_thetaProd_pow_mul}\label{prop:p2-stdprod}
+Let $V$ be a standard space over $\fE$ with finite index type $\mathsf n$
+\textup{(}decidable equality\textup{)}, $p$ a prime with $\iota_p$, $\delta\in\OKf$ with
+$\delta\ne0$, $N_\delta\in\N$ with $\delta\bar\delta=N_\delta$, and $F$ in the standard data of
+level $\delta$. Then there exist a finite type $J$, $u\colon J\to\mathsf n\to\fE$ and
+$\mathsf m\colon J\to\N$ such that $(u,\mathsf m)$ is a resolution of the identity,
+$\alpha^{-1}u_{j,i}$ is integral at every finite place containing $p$ for all $j,i$, and
+there exists $H\in\cO_p[[y(\mu_jz):j\in J]]$, $\mu$ the forms of $u$, with
+\[
+\iota_p\Bigl(\mathrm J_{\,\bar\delta\sqrt{2\pi/\sqrt d}/\Omega_0}(F)\Bigr)=
+\Theta(\mu,\mathsf m)^{N_\delta}\cdot H\qquad\text{for the curve }C_\Par .
+\]
+\end{proposition}
+
+\begin{proof}
+There is a tight frame $w$ of length $b_0^2$ with $b_0$ prime to $p$ and multiplicities $1$
+(\leanname{exists_coprime_isTightFrame_sq}). Proposition~\ref{prop:p2-resprod} for it gives
+$F_0$ in the finite part such that the jet series of its translates by rational vectors are
+products of Taylor series of translates of $\theta_{C_\Par}$ along the forms of $w/b_0$, and
+$\vacint_V$ is a combination with $\iota_p$-integral coefficients of translates of $F_0$ by
+vectors $y$ with $b_0y$ integral (\leanname{exists_isVacuumExpansion}). For points $t_i$ with
+$\delta t_i\in\Lambda$, the product of the Taylor series of the translates of $\theta$ by
+the $t_i$ along the forms $\iota_p(\bar\delta)\mu_i$ is $\prod_i\theta(\mu_iz)^{N_\delta}$
+times a series of $\cO_p[[y(\mu_iz)]]$, multiplication by $\bar\delta$ being an endomorphism
+of degree $N_\delta$
+(\leanname{CMLattice.exists_prod_twistedTranslate_eq_thetaProd_mul}). The resolution has to
+be the same for all the summands of $F$, so the following is carried through. For $k\in\N$
+let $\mathcal M_k$ be the set of the vectors for which the factorisation of the statement
+holds with the resolution $w/(b_0k)$ and the multiplicities $k^2$; it is a module over the
+ring $\{c\in\C:\norm{\iota_pc}\le1\}$ (\leanname{thetaMultiples}). For a translate
+$\varrho_V(\mathrm{fin}(x))F_0$ with $\delta x$ integral at the places containing $p$ there
+is $m$ prime to $p$ such that the translate lies in $\mathcal M_k$ for every nonzero
+multiple $k$ of $m$: the translate equals the translate by $\alpha^{-1}\gamma$ for a
+rational $\gamma$ with $m'\delta\gamma_c\in\mathfrak a_0$ for all $c\in\mathsf n$, for some $m'$ prime to $p$
+(\leanname{exists_rho_finiteImage_eq_and_coprime_mul_mem}), so with $m=m'b_0$ the shifts
+are taken to periods by $k\delta$ for every multiple $k$ of $m$, and
+\leanname{mem_thetaMultiples_of_jetSeries_eq_prod} applies for nonzero $k$. A generator
+$\varrho^{\mathrm{fin}}_V(x)\vacint_V$ of the standard data is a combination, with
+coefficients in that ring, of finitely many translates $\varrho_V(\mathrm{fin}(x+y))F_0$
+(\leanname{exists_finHeisenbergOp_rho_eq_smul}); the product of their numbers $m$ serves for
+it. By induction on the span, with the product of the two numbers for a sum and the same
+number for a scalar multiple, there is $m$ prime to $p$ with $F\in\mathcal M_k$ for every
+nonzero multiple $k$ of $m$. The statement is $F\in\mathcal M_m$: $J=I\times\mathsf n$ for
+the index type $I$ of $w$, $u=w/(b_0m)$ in each coordinate
+(\leanname{resolutionVectors}), $\mathsf m=m^2$; this is a resolution of the identity
+integral above $p$ since $b_0m$ is prime to $p$.
+\end{proof}
+
+\begin{theorem}[Integrality and divisibility of the jets of standard data]
+\lean{Parameters.norm_jet_jetSeries_le_pow}{New/Derivatives/Vacuum/Divisibility}
+\leanalso{Parameters.exists_hasNormalForm_jetSeries}{New/Derivatives/Vacuum/Divisibility}
+\label{lean:norm_jet_jetSeries_le_pow}\label{lean:exists_hasNormalForm_jetSeries}%
+\label{thm:p2-stdjets}
+Let $V$ be a standard space over $\fE$ with finite index type $\mathsf n$
+\textup{(}decidable equality\textup{)} and $p$ a prime with $\iota_p$.
+
+\textup{(a)} Let $\delta\in\OKf$, $\delta\ne0$, $F$ in the standard data of level $\delta$,
+$u\in\C$, $l\in\N$ and $Q$ a polynomial in the variables $\PhiE\times\mathsf n$ with
+coefficients $c\in\C$ such that $\norm{\iota_pc}\le1$, homogeneous of degree $l$. Then
+\[
+\norm{\iota_p\bigl(Q(\partial)\,\mathrm J_{u\,\mathrm{sc}_\fE}(F)(0)\bigr)}\le
+\norm{\iota_p\bigl(u/(\bar\delta d)\bigr)}^{\,l}.
+\]
+
+\textup{(b)} Let $\chiK(p)\ne1$, $F$ in the standard data of level $1$ and $u\in\C$ with
+$\norm{\iota_pu}\le1$. Then there exist $\varpi\in\Cp$ and $\lambda\colon\N\to\N\to\cO_p$ with
+$\norm\varpi=p^{-\rho_p}$ such that $\iota_p\bigl(\mathrm J_{u\,\mathrm{sc}_\fE}(F)\bigr)$ has
+the normal form for $(I_p^\circ,\mathrm{pr},\varpi,\lambda)$ with the partner
+rule~\eqref{eq:p2-partner}.
+\end{theorem}
+
+\begin{proof}
+(a) It suffices to treat $u=\bar\delta d$, since a jet along a homogeneous polynomial of
+degree $l$ scales by the $l$-th power. By Proposition~\ref{prop:p2-stdprod},
+$\iota_p\mathrm J_{\bar\delta d\,\mathrm{sc}_\fE}(F)=\Theta(d\nu,\mathsf m)^{N_\delta}H'$ with
+$\nu=\iota_p(\varpi_\fE)\mu$ integral and $H'$ in the ring of the $y(d\nu_jz)$;
+Proposition~\ref{prop:p2-jetint} applies.
+(b) Here $p\nmid\qo$, so $\norm{\iota_p\varpi_\fE}=1$. Proposition~\ref{prop:p2-stdprod} with
+$\delta=1$ writes $\iota_p\mathrm J_{\sqrt{2\pi/\sqrt d}/\Omega_0}(F)$ as
+$\Theta(\mu,\mathsf m)H$ for a resolution integral above $p$;
+Theorem~\ref{thm:p2-thetanormal} gives the normal form, and \leanname{HasNormalForm.rescale}
+with the integral scalar $\iota_p(u\varpi_\fE)$ keeps it, with a changed $\lambda$.
+\end{proof}
+
+\begin{theorem}[Divisibility at the primes that do not split]
+\sloppy\lean{Parameters.norm_jet_minorProd_jetSeries_le}{New/Derivatives/Vacuum/Divisibility}
+\leanalso{Parameters.norm_schurJet_jetSeries_le_of_charges}{New/Derivatives/Vacuum/Divisibility}
+\label{lean:norm_jet_minorProd_jetSeries_le}\label{lean:norm_schurJet_jetSeries_le_of_charges}%
+\label{thm:p2-stddiv}
+Let $\Par$ be parameters, $s\in\N$, $\mathsf n,\mathsf n'$ finite types with decidable
+equality, $p$ a prime with $\iota_p$ and $\chiK(p)\ne1$, $c\colon\PhiE\to\N\to\N$ column
+counts, $V=\Hom(I_{\mathsf n},I_{\mathsf n'})$, $F$ in the standard data of level $1$ of
+$\mathcal S(V)$, and $u\in\C$ with $\norm{\iota_pu}\le1$. Put
+$\mathcal F=\mathrm J_{u\,\mathrm{sc}_\fE}(F)$, a series in the variables $z_{(\tau,b,a)}$,
+$N=\abs{\mathsf n'}$, and let $B$ be the number of boxes of $c$ in heights below $N$.
+
+\textup{(a)} For every $i'$ in \leanname{WeylIndex n' c} and
+$y\colon\PhiE\to\mathsf n\to\N\to\cO_p$:
+\[
+\norm{\mathrm P_{i',y}(\partial)\,\iota_p(\mathcal F)(0)}\le
+p^{-\bigl(\mathrm{pd}_{d,p}(\mathrm{pr},c,N)-\abs{\PhiE}N^3(1+\log_p\max(B,1))\bigr)}.
+\]
+
+\textup{(b)} Assume that $c$ fits the ranks of $\mathsf n,\mathsf n'$
+\textup{(}Lemma~\ref{lem:p2-schurminor}\textup{)}. Let $\mathrm{ev}$ be a finite subset of
+$\PhiE$ and $\mathrm{ch}\colon\PhiE\to\N\to\mathsf n'\to\N$ a charge exponent for
+$\mathrm{pr}_e$ and $\mathrm{ev}$ for every $e\in I_p^\circ$. Then for all $i'$ in
+\leanname{WeylIndex n' c} and $i$ in \leanname{WeylIndex n c}, with $B^\circ$ the number of
+boxes of $c^\circ$:
+\[
+\norm{\iota_p(\mathrm{schurJet}_c(\mathcal F)_{i',i})}\le
+p^{\mathrm{ch}(i')-(\mathrm{pd}_{d,p}(\mathrm{pr},c^\circ,N)+\gamma_p(B-B^\circ)-
+\abs{\PhiE}N^3(1+\log_p\max(B,1)))},
+\]
+with $B-B^\circ$ a difference of real numbers.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:p2-stdjets}(b) gives the normal form of $\iota_p(\mathcal F)$. Part (a) is
+Theorem~\ref{thm:p2-count}. For (b), the Schur jet commutes with $\iota_p$,
+Lemma~\ref{lem:p2-schurminor} bounds the entry by a jet along some $\mathrm P_{i',y}$ with
+integral $y$, and Theorem~\ref{thm:p2-charges} applies; its charge hypothesis is weaker than
+the one assumed here.
+\end{proof}
+
+\subsection{The bound is attained}\label{ssec:p2-sharp}
+
+Files \leanfile{New/Derivatives/Sharpness/OneCurve} (354 lines; ``Derivatives of integral
+expansions''), \leanfile{New/Derivatives/Sharpness/LeastValuation} (613 lines; ``Least
+valuations of coefficients of theta products''),
+\leanfile{New/Derivatives/Sharpness/Couplings} (623 lines; ``Least valuations along
+couplings''), \leanfile{New/Derivatives/Sharpness/NearPairs} (472 lines; ``Near pairs of
+$b$-places and the losses in the sharpness bound''),
+\leanfile{New/Derivatives/Sharpness/Cases} (690 lines; ``The valuation bound
+$v(l!)+\mathrm{val}_{12}(l)\le S_p+2\sum v(B_\tau)$ for every prime''),
+\leanfile{New/Derivatives/Sharpness/BoundAttained} (447 lines; ``Sharpness of the valuation
+bound'').
+
+This subsection goes in the direction opposite to Theorem~\ref{thm:p2-stddiv}: it produces
+Taylor coefficients whose valuation is not larger than the local prime sum. On one curve,
+some series of $\cO_p[[y]]$ has $n$-th derivative at $0$ of norm at least $p^{-\gamma_pn}$
+(Proposition~\ref{prop:p2-katz}). For a theta product with the normal form at an inert
+prime, the factor $\exp(c_\varpi\Xi)$ with $\norm{c_\varpi}>1$ produces coefficients of
+negative valuation along the monomials of the couplings
+(Proposition~\ref{prop:p2-couplingfamily}); here the unit coefficients $\lambda_{e,0}$ of
+Theorem~\ref{thm:p2-thetanormal} are used. Finally a theta product times monomials in the
+$y(\mu_jz)$ along a tight frame is the jet series of a vector with integral values, and
+Fourier inversion expresses that vector by indicator data
+(Propositions~\ref{prop:p2-twelve}, \ref{prop:p2-indicator}).
+
+\begin{proposition}\lean{CMLattice.katz_divisibility_limit}{New/Derivatives/Sharpness/OneCurve}
+\label{lean:katz_divisibility_limit}\label{prop:p2-katz}
+Let $d\equiv7\bmod8$ be a prime, $C$ a CM lattice for $d$ and $p$ a prime with $\iota_p$. For
+every $n\in\N$ there exists $G\in\cO_p[[y]]$ with
+$\ (p^{-\gamma_p})^n\le\norm{n!\,[X^n]G}$.
+\end{proposition}
+
+\begin{proof}
+Let $c_n=\sup\{\norm{n!\,[X^n]G}:G\in\cO_p[[y]]\}$ (\leanname{maxDerivNorm}); then
+$0\le c_n\le1$, $c_0=1$, the supremum is attained, and $c_{m+n}\le c_mc_n$
+(\leanname{maxDerivNorm_add_le}, from the expansion of $y(z_0+z_1)^j$). For $n+1=q_p^{\,j}$
+the series $T\in\cO_p[[y]]$ of the proof of Theorem~\ref{thm:p2-exponent} has
+$\norm{[X^{n+1}]T}=(p^{\rho_p})^n$, and $\norm{(n+1)!}\ge p^{-n/(p-1)}$, so
+$c_{n+1}\ge(p^{-\gamma_p})^{n}$ (\leanname{pow_le_maxDerivNorm_of_eq_primeNorm_pow}). If
+$c_n<b^n$ for some $n$, with $b=p^{-\gamma_p}$, then $c_q\le c_n^{\floor{q/n}}$ would be
+smaller than $b^q$ for all large $q$ (\leanname{pow_le_of_submultiplicative}).
+\end{proof}
+
+\begin{definition}[Least valuation]\lean{CMLattice.LeastValLE}{New/Derivatives/Sharpness/LeastValuation}
+\label{lean:LeastValLE}\label{def:p2-leastval}
+Let $C$ be a CM lattice for $d$, $p$ a prime with $\iota_p$, $J$ and $X$ finite types,
+$\mu\colon J\to X\to\Cp$, $\mathsf m\colon J\to\N$, $n\in\N$, $\nu$ a multi-index on $X$ and
+$r\in\R$. We write $\mathrm{val}_n(\nu)\le r$ \textup{(}for $C,\mu,\mathsf m$\textup{)} if
+there exist $H_1,\dots,H_n\in\cO_p[[y(\mu_jz):j\in J]]$ and multi-indices
+$\alpha_1,\dots,\alpha_n$ on $X$ with $\sum_c\alpha_c=\nu$ and
+\[
+p^{-r}\le\prod_{c=1}^{n}\norm{[z^{\alpha_c}]\bigl(H_c\cdot\Theta(\mu,\mathsf m)\bigr)} .
+\]
+\end{definition}
+
+The relation is monotone in $r$ and additive: $\mathrm{val}_n(\nu)\le r$ and
+$\mathrm{val}_{n'}(\nu')\le r'$ give $\mathrm{val}_{n+n'}(\nu+\nu')\le r+r'$; and
+$\mathrm{val}_n(0)\le0$ (\leanname{LeastValLE.mono}, \leanname{LeastValLE.add},
+\leanname{leastValLE_zero}). The $H_c$ can be taken to be monomials in the $y(\mu_jz)$ of
+degree at most $\abs\nu$ (\leanname{LeastValLE.exists_monomial}). Several copies are used for
+the following reason (\leanname{leastValLE_of_copySubst}, \leanname{leastValLE_of_rescale}):
+for $\delta_c\in\Cp$ of norm at most $1$, a bound
+$p^{-r}\le\norm{[z^\nu]\prod_{c\le n}(H_c\Theta)(\delta_cz)}$ implies
+$\mathrm{val}_n(\nu)\le r$, by the ultrametric inequality; and since $-1$ is a sum of four
+squares in $\Z_p$, there are six $\delta_c\in\Z_p$ with $\delta_1=1$ and
+$\sum_c\delta_c^2=0$, for which $\prod_c\Theta(\delta_cz)$ lies in $\cO_p[[y(\mu_jz)]]$, has
+constant term $1$ and an inverse in that ring
+(\leanname{exists_scaledThetaProd_mem_mul_eq_one}).
+
+\begin{proposition}\lean{CMLattice.leastValLE_of_unit_coefficients}{New/Derivatives/Sharpness/LeastValuation}
+\leanalso{CMLattice.leastValLE_zero_of_span}{New/Derivatives/Sharpness/LeastValuation}
+\label{lean:leastValLE_of_unit_coefficients}\label{lean:leastValLE_zero_of_span}%
+\label{prop:p2-unitcoeff}
+Let $d\equiv7\bmod8$ be a prime, $C$, $p$, $\iota_p$, $J$, $X$, $\mu$, $\mathsf m$ as in
+Definition~\ref{def:p2-leastval}.
+
+\textup{(a)} If $j_0\in J$ has $\norm{\mu_{j_0}(x)}=1$ for all $x\in X$, then for every
+multi-index $\nu$: $\ \mathrm{val}_6(\nu)\le\gamma_p\abs\nu-\sum_{x\in X}v_p(\nu_x!)$.
+
+\textup{(b)} Let $X$ have decidable equality. If there are $a\colon X\to J\to\cO_p$ and
+$s'\in\Cp$ with $\norm{s'}=1$ and $\sum_{j\in J}a_{x,j}\mu_j(x')=s'$ for $x=x'$ and $0$
+otherwise, for all $x,x'\in X$, then $\mathrm{val}_6(\nu)\le0$ for every multi-index $\nu$.
+\end{proposition}
+
+\begin{proof}
+(a) Take $G$ from Proposition~\ref{prop:p2-katz} for $n=\abs\nu$ and $G_1=G(\mu_{j_0}z)$.
+With the six scalars above and the inverse $U$ of $\prod_c\Theta(\delta_cz)$, the factors
+$H_1=G_1U$, $H_c=1$ $(c>1)$ have $\prod_c(H_c\Theta)(\delta_cz)=G_1$, and
+$\norm{[z^\nu]G_1}=\norm{\abs\nu!\,[X^{\abs\nu}]G}\cdot p^{\sum_xv_p(\nu_x!)}$ since the
+coefficients of $\mu_{j_0}$ are units. (b) $G_x=\sum_ja_{x,j}\,y(\mu_jz)$ has lowest term
+$s'z_x$, so $\prod_xG_x^{\nu_x}\cdot\Theta$ has a unit coefficient at $z^\nu$:
+$\mathrm{val}_1(\nu)\le0$; add $\mathrm{val}_5(0)\le0$.
+\end{proof}
+
+\begin{definition}[Coupling families]\lean{IsCouplingFamily}{New/Derivatives/Sharpness/Couplings}
+\label{def:p2-couplingfamily}
+Let $\Phi_0$ be a type, $\mathrm{pr}$ a partner rule, $\Phi_1$ a finite subset of $\Phi_0$ and
+$e\colon\Phi_0\to\N$. Then $(\Phi_1,e)$ is a \emph{coupling family} if $e_\tau$ is odd for
+every $\tau\in\Phi_1$, and for all $\tau,\tau_1\in\Phi_1$ and all odd $e'\le e_\tau$:
+$\mathrm{pr}_{e'}\tau_1=\mathrm{pr}_{e_\tau}\tau$ implies $\tau_1=\tau$ and $e'=e_\tau$. For
+$j\colon\Phi_0\to\N$ and a natural number $p$ put, as multi-indices on
+$\Phi_0\times\{*\}$,
+$\ \nu'=\sum_{\tau\in\Phi_1}p^{e_\tau}j_\tau\,[\tau]$ and
+$\nu''=\sum_{\tau\in\Phi_1}j_\tau\,[\mathrm{pr}_{e_\tau}\tau]$
+\textup{(\leanname{powerDegree}, \leanname{partnerDegree})}, and
+$\abs j=\sum_{\tau\in\Phi_1}j_\tau$.
+\end{definition}
+
+\begin{proposition}\lean{CMLattice.leastValLE_six_of_isCouplingFamily}{New/Derivatives/Sharpness/Couplings}
+\label{lean:leastValLE_six_of_isCouplingFamily}\label{prop:p2-couplingfamily}
+Let $d\equiv7\bmod8$ be a prime, $C$ a CM lattice for $d$, $p$ a prime with $\iota_p$, $J$ and
+$\Phi_0$ finite types, $\mu\colon J\to\Phi_0\times\{*\}\to\Cp$, $\mathsf m\colon J\to\N$,
+$\mathrm{pr}$ a partner rule, $\varpi\in\Cp$, $\lambda\colon\N\to\N\to\cO_p$, $\Phi_1$ a
+finite subset of $\Phi_0$ and $e\colon\Phi_0\to\N$. Assume:
+\begin{enumerate}
+\item $\chiK(p)=-1$ and $2<p$;
+\item $\norm{\mu_j(x)}\le1$ for all $j,x$, and $\norm\varpi=p^{-\rho_p}$;
+\item $\lambda_{a,0}$ is a unit for every odd $a$;
+\item $\Theta(\mu,\mathsf m)$ has the normal form for $(I_p^\circ,\mathrm{pr},\varpi,\lambda)$;
+\item $(\Phi_1,e)$ is a coupling family for $\mathrm{pr}$.
+\end{enumerate}
+Then for every $j\colon\Phi_0\to\N$ both of the following hold:
+\begin{align*}
+\mathrm{val}_6(\nu'+\nu'')&\le-\abs j,\\
+\mathrm{val}_6(\nu'+\nu'')&\le\gamma_p\abs{\nu'+\nu''}-\abs j-\sum_xv_p(\nu'_x!)-\sum_xv_p(\nu''_x!).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+For inert $p$, $\norm{c_\varpi}=p^{1-1/(p-1)}>1$, and (4) gives
+$\Theta(\varpi z)=W\exp(c_\varpi\Xi)=:F_1$ with $W$ a unit. There are six scalars
+$\delta_c\in\Z_p$, $\delta_1=1$, with $U=\prod_cF_1(\delta_cz)$ integral and $U(0)=1$. In two
+sets of variables let $G=F_1(z'+z'')\prod_{c>1}F_1(\delta_cz')$. A derivative in a variable
+$z''_x$ multiplies $G$ by $c_\varpi(\partial_x\Xi)(z'+z'')+B$ with $B$ integral; hence the
+jet of $G$ along $z'^{\nu'}z''^{\nu''}$ is $c_\varpi^{\abs j}$ times the jet along
+$z'^{\nu'}$ of $gG$, with $g$ integral, $g(z',0)\equiv\prod_{\tau\in\Phi_1}
+(\partial_{(\mathrm{pr}_{e_\tau}\tau,*)}\Xi)^{j_\tau}$ modulo the maximal ideal, and
+$G(z',0)=U$ (\leanname{exists_jet_prod_copySubst_couplingSubst}). By the last row of
+Table~\ref{tab:p2-count} and the conditions of a coupling family, the reduction of
+$\partial_{(\mathrm{pr}_{e_\tau}\tau,*)}\Xi$, restricted to the variables of $\Phi_1$, has
+the lowest term $\bar\lambda_{e_\tau,0}\,z_\tau^{p^{e_\tau}}$; by (3) the coefficient of $gU$
+at $z'^{\nu'}$ is a unit, so
+$\norm{\nu''!}\cdot\norm{[z'^{\nu'}z''^{\nu''}]G}=\norm{c_\varpi}^{\abs j}$
+(\leanname{IsCouplingFamily.norm_coeff_pairExponent}). Removing the scaling by $\varpi$
+gives $\mathrm{val}_6(\nu'+\nu'')\le\abs j/(p-1)-\abs j-\rho_p\abs{\nu'+\nu''}
+-\sum_xv_p(\nu''_x!)$. The claims follow from $\abs{\nu'}\ge p\abs j$, $\abs{\nu''}=\abs j$,
+$\rho_p(p+1)=1/(p-1)$, and from $\sum_xv_p(\nu'_x!)\le\abs{\nu'}/(p-1)$.
+\end{proof}
+
+From here on $\Dat$ is data. Recall
+$\locsum(y,\sigma)=\varepsilon_p\sum_{e\in I_p}(y/p^e-\wt(-p^e\sigma))^+$ and
+$\locF=\sum_{\sigma\in\PhiE}\locsum(\wt(\sigma),\sigma)$ (\leanref{Data.localPrimeSum},
+\leanref{Data.localPrimeSumTotal}). For a family $w\colon J\to\fE$ the \emph{resolution
+forms} at $p$ are $\mu^w_j(\tau,*)=\iota_p(\varpi_\fE\,\overline{\cmPhi\tau(w_j)})$
+(\leanname{Parameters.resolutionForms}), and $\Theta^w=\Theta(\mu^w,\mathsf m)$ for the curve
+$C_\Par$. If $w$ is a tight frame of length $\Mlev$ with multiplicities $\mathsf m$, the
+vectors $w_j/\bar\pi$ with the multiplicities $\mathsf m$ form a resolution of the identity;
+for $\chiK(p)\ne1$ they are integral above $p$, and $\mu^w$ is the family of forms of this
+resolution times $\iota_p(\varpi_\fE\overline{\bar\pi})$, of norm $1$
+(\leanname{isResolution_resolutionVectors}, \leanname{norm_taylorScale}).
+
+\begin{definition}[Near pairs, loss product, degrees near the weights]
+\lean{Data.IsNearPair}{New/Derivatives/Sharpness/NearPairs}
+\leanalso{Data.lossProduct}{New/Derivatives/Sharpness/NearPairs}
+\leanalso{Data.IsNearWeights}{New/Derivatives/Sharpness/Cases}
+\label{lean:IsNearPair}\label{def:p2-near}
+For $p\in\N$, $\tau\in\PhiE$ and $e\in\N$, $(\tau,e)$ is a \emph{near pair at $p$} if
+$e\in I_p$, $2e<\lz$, $\tau\in\Phib$ and $(-p^e)\tau\in\Phib$. Let
+$n^\sharp=\ceil{6b/k}$ \textup{(\leanname{lossFactorCount})}; for $l\in\N$ the \emph{loss
+product} is $\mathrm B(l)=(l^-+1)(l^-+2)\cdots(l^-+n^\sharp)$ with $l^-=l-n^\sharp$ in
+truncated subtraction. A multi-index $l$ on $\PhiE\times\{*\}$ is \emph{near the weights} if
+$\wt(\tau)\le l_\tau\le\wt(\tau)+x^{42}$ for all $\tau$.
+\end{definition}
+
+\begin{longtable}{@{}p{0.37\textwidth}p{0.58\textwidth}@{}}
+\caption{Near pairs and the loss product (\leanfile{New/Derivatives/Sharpness/NearPairs});
+$p$ is a prime.}\label{tab:p2-near}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endfirsthead
+\bottomrule
+\endfoot
+\leanname{notMem_bPlaces_of_two_partners} & if $\chiK(p)\ne1$, $p\le k$ and $0<i<j<\lz$, then
+$\sigma$, $(-p)^i\sigma$, $(-p)^j\sigma$ are not all $b$-places (from the field
+\leanname{sparse} of the data)\\
+\leanname{IsNearPair.exponent_unique}, \leanname{IsNearPair.eq_and_eq_of_partner_eq} & if
+$\chiK(p)\ne1$ and $p\le k$: near pairs $(\tau,e)$, $(\tau,e')$ have $e=e'$; near pairs
+$(\tau,e)$, $(\tau',e')$ with $(-p^e)\tau=(-p^{e'})\tau'$ have $\tau=\tau'$, $e=e'$\\
+\leanname{padicValNat_factorial_le_add_lossProduct},
+\leanname{lossFactorCount_div_sub_one_le} & $v_p(l!)\le v_p((l-n^\sharp)!)+v_p(\mathrm B(l))$
+(truncated subtraction); $n^\sharp/p-1\le v_p(\mathrm B(l))$\\
+\leanname{mul_sum_weight_sub_localPrimeSumTotal} &
+$\gamma_p\sum_\tau\wt(\tau)-\locF=\varepsilon_p\sum_\tau R_\tau$ with
+$R_\tau=\sum_{e\in I_p}\min\bigl(\wt(\tau)/p^e,\wt(-p^e\tau)\bigr)$\\
+\leanname{partnerMinSum_le} & if every near pair $(\tau,e)$ at $p$ has $e=e_0$ and
+$\wt(\tau)/p^e\le c+1$ ($c\ge0$), then $R_\tau\le c+1+\lz\cdot(a/\xone)+2b/(kp)$\\
+\leanname{error_le_padicValNat_lossProduct} & if $p\le k$:
+$\ 3(\logb+2)+x^{42}+1+\lz\cdot(a/\xone)+2b/(kp)\le v_p(\mathrm B(l))$ for every $l\in\N$
+\LOG\\
+\end{longtable}
+
+\begin{theorem}\lean{Data.leastValLE_twelve}{New/Derivatives/Sharpness/Cases}
+\label{lean:leastValLE_twelve}\label{thm:p2-twelveval}
+Let $\Dat$ be data, $p$ a prime with $\iota_p$, $l$ a multi-index on $\PhiE\times\{*\}$ near
+the weights, $J$ a finite type, $w\colon J\to\fE$ a tight frame of length $\Mlev$ with
+multiplicities $\mathsf m$, and $j_0\in J$ with $\norm{\mu^w_{j_0}(x)}=1$ for all
+$x\in\PhiE\times\{*\}$. Then, for the curve $C_\Par$, the forms $\mu^w$ and the
+multiplicities $\mathsf m$,
+\[
+\mathrm{val}_{12}(l)\le\locF+2\sum_{\tau\in\PhiE}v_p\bigl(\mathrm B(l_\tau)\bigr)-
+\sum_{\tau\in\PhiE}v_p(l_\tau!) .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Case $\chiK(p)=1$.} Then $I_p$ is empty, $\locF=0$ and $\gamma_p=0$; use
+Proposition~\ref{prop:p2-unitcoeff}(a) on six copies and $\mathrm{val}_6(0)\le0$.
+
+In the two remaining cases $13\le p$, since every prime below $13$ divides $\qo$ and the
+primes dividing $\qo$ split (\leanname{Parameters.thirteen_le_of_chiK_ne_one} of
+\leanfile{New/Reduction/Data/FieldsAndPlaces}); this gives the hypothesis $2<p$ of
+Proposition~\ref{prop:p2-couplingfamily} and $3\le p$ of
+\leanname{sum_padicValNat_factorial_le_add}.
+
+\emph{Case $\chiK(p)\ne1$ and $k<p$.} Then $d\le k$ \LOG, so $p\ne d$ and $p$ is inert.
+Theorem~\ref{thm:p2-thetanormal} for the resolution $w/\bar\pi$ and $H=1$ gives the normal
+form of $\Theta^w$ with unit $\lambda_{e,0}$
+(\leanname{exists_hasNormalForm_resolutionForms}). All places with the exponent $1$ form a
+coupling family, $\tau\mapsto(-p)\tau$ being bijective. With
+$j_\tau=\min(\floor{(l_\tau-n^\sharp)/p},l_{(-p)\tau})$ one has $l=\nu'+\nu''+\eta$ for a
+multi-index $\eta$. The first bound of Proposition~\ref{prop:p2-couplingfamily} gives
+$\mathrm{val}_6(\nu'+\nu'')\le-\sum_\tau j_\tau$, and
+Proposition~\ref{prop:p2-unitcoeff}(b) with the resolution identity gives
+$\mathrm{val}_6(\eta)\le0$. Finally
+$v_p(l_\tau!)-j_\tau\le\locsum(\wt(\tau),\tau)+2v_p(\mathrm B(l_\tau))$
+(\leanname{padicValNat_factorial_sub_min_le}), by Table~\ref{tab:p2-near} and
+$(\wt(\tau)/p-\wt((-p)\tau))^+\le\locsum(\wt(\tau),\tau)$.
+
+\emph{Case $\chiK(p)\ne1$ and $p\le k$.} Let $\Phi_1$ be the set of the $\tau$ that start a
+near pair at $p$, with its exponent $e_\tau$, unique by Table~\ref{tab:p2-near}, and
+$j_\tau=\floor{l_\tau/p^{e_\tau}}$. This is a coupling family
+(\leanname{isCouplingFamily_of_isNearPair}) and $l=\nu'+\nu''+\eta$ for a multi-index
+$\eta$. The bound
+$\mathrm{val}_6(\nu'+\nu'')\le\gamma_p\abs{\nu'+\nu''}-\sum_{\tau\in\Phi_1}j_\tau
+-\sum_xv_p(\nu'_x!)-\sum_xv_p(\nu''_x!)$ holds (\leanname{leastValLE_six_of_isNearPair}),
+in two cases. The prime $p$ need not be inert here: the case contains $p=d$. If $\Phi_1$ is
+empty, in particular if $p=d$, where no near pair exists (\leanname{IsNearPair.ne_d}), then
+$\nu'+\nu''=0$ and the bound is $\mathrm{val}_6(0)\le0$. Otherwise $p$ is inert
+(\leanname{IsNearPair.inert}), $\Theta^w$ has the normal form with unit $\lambda_{e,0}$ as
+in the previous case, and the bound is the second bound of
+Proposition~\ref{prop:p2-couplingfamily}. This and
+Proposition~\ref{prop:p2-unitcoeff}(a) for $\eta$, with the form of $w_{j_0}$, give
+$\mathrm{val}_{12}(l)\le\gamma_p\abs l-\sum_\tau j_\tau-\sum_x\bigl(v_p(\nu'_x!)+v_p(\nu''_x!)
++v_p(\eta_x!)\bigr)$. The factorials are compared with those of $l$ at the cost
+$3f(\logb+2)$ (\leanname{sum_padicValNat_factorial_le_add}), and
+$\gamma_p\abs l-\sum_\tau j_\tau+3f(\logb+2)\le\locF+\sum_\tau v_p(\mathrm B(l_\tau))$ by the
+last three rows of Table~\ref{tab:p2-near}: the minimum
+$\min(\wt(\tau)/p^e,\wt(-p^e\tau))$ is large only at a near pair, where it is at most
+$j_\tau+1$; all other terms are absorbed by the loss product.
+\end{proof}
+
+\emph{Twelve copies and indicator data.} Let $V_{12}=\Hom(I_{\{*\}},I_{\{1,\dots,12\}})$, a
+standard space with index type $\{1,\dots,12\}\times\{*\}$ (\leanname{D.twelveSpace}),
+$\mathrm{Tay}=\mathrm J_{\overline{\bar\pi}\,\mathrm{sc}_\fE}$ on $\mathcal S(V_{12})$, with
+values in the series in the variables $z_{(\tau,\beta)}$,
+$(\tau,\beta)\in\PhiE\times\{1,\dots,12\}$ (\leanname{D.twelveTaylor}; $\overline{\bar\pi}$
+the complex conjugate of $\bar\pi\in\C$), and for a modulus $\mathfrak m$ of $\fE$
+(\leanname{Modulus}) and a $12\times1$ matrix $y_0$ over $\OEf/\mathfrak m$ let
+$\mathrm{ind}_{\mathfrak m}(y_0)\in\mathcal S(V_{12})$ be the \emph{indicator datum}
+\leanname{D.indicatorDatum 𝔪 y₀}, the library vector \leanname{modDatum} for the function
+that is $1$ at $y_0$ and $0$ elsewhere and the vacuum vector of the Fock space.
+\notread{By the docstrings its part at infinity is the Gaussian, its part at the places
+dividing $\mathfrak m$ is the indicator of the class $y_0$, and at the other finite places
+it agrees with the vacuum.} For a series $\Psi$ in the variables $z_\tau$, $\Psi^{(\beta)}$
+is $\Psi$ in the variables of the copy $\beta$.
+
+\begin{proposition}\sloppy\lean{Data.exists_integral_isThetaFunction_twelveTaylor_eq}{New/Derivatives/Sharpness/BoundAttained}
+\label{lean:exists_integral_isThetaFunction_twelveTaylor_eq}\label{prop:p2-twelve}
+Let $\Par$ be parameters, $p$ a prime with $\iota_p$, $\Dat$ data, $J$ a finite type,
+$w\colon J\to\fE$ a tight frame of length $\Mlev$ with multiplicities $\mathsf m$, and
+$e\colon\{1,\dots,12\}\to J\to\N$ with $3\,e_\beta(j)\le\mathsf m_j$ for all $\beta,j$. Then
+there exists $F\in\mathcal S(V_{12})$ such that
+\begin{enumerate}
+\item $\iota_p\bigl(\mathrm{Tay}(F)\bigr)=\prod_{\beta=1}^{12}
+\Bigl(\prod_{j\in J}y(\mu^w_jz)^{e_\beta(j)}\cdot\Theta^w\Bigr)^{(\beta)}$;
+\item $\norm{\iota_p(F(\mathrm{fin}(u)))}\le1$ for every
+$u\colon\{1,\dots,12\}\times\{*\}\to\Af(\fE)$;
+\item $\vartheta_F$ is a theta function for the subgroup
+$\overline{\bar\pi}\cdot\mathfrak a_0^{\,12}$, where $\overline{\bar\pi}$ is the conjugate of
+the image of $\bar\pi$ in $\fE$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:p2-resprod} for $V_{12}$, $\delta=\bar\pi$, $N_\delta=\Mlev$, the frame
+$w$, the curve $C_\Par$, $a=\Omega_0$ and the triples
+$(\mathsf m_j-3e_\beta(j),0,e_\beta(j))$, of degree $\mathsf m_j$, gives (2) and (3). For
+(1), the jet series of $F$ at the scale $\overline{\bar\pi}\,\mathrm{sc}_\fE$ is the product
+of the Taylor series of the monomial sections in the forms with coefficients
+$\varpi_\fE\overline{\cmPhi\tau(w_j)}$ (\leanname{IsResolutionProduct.jetSeries_translate};
+the scales cancel by the definition of $\mathrm{sc}_\fE$), and off a discrete set the section
+$\theta_C^{a}G_C^{c}$ equals $\theta_C^{a+3c}y_C^{c}$ (\leanname{monomialSection_eq}).
+\end{proof}
+
+\begin{proposition}\sloppy\lean{Data.exists_norm_le_norm_indicatorDatum}{New/Derivatives/Sharpness/BoundAttained}
+\leanalso{Data.exists_le_norm_coeff_indicatorDatum}{New/Derivatives/Sharpness/BoundAttained}
+\label{lean:exists_norm_le_norm_indicatorDatum}\label{lean:exists_le_norm_coeff_indicatorDatum}%
+\label{prop:p2-indicator}
+Let $\Par$ be parameters, $p$ a prime with $\iota_p$, $\Dat$ data, $\mathfrak m$ a modulus of
+$\fE$ whose ideal is $(\piM)$, and $y\colon\{1,\dots,12\}\times\{*\}\to\Af(\fE)$.
+
+\textup{(a)} Let $F\in\mathcal S(V_{12})$ satisfy \textup{(2)} and \textup{(3)} of
+Proposition~\ref{prop:p2-twelve}, and let $L\colon\mathcal S(V_{12})\to\C$ be a $\C$-linear
+map. Then there exists a $12\times1$ matrix $y_0$ over $\OEf/\mathfrak m$ with
+\[
+\norm{\iota_p\bigl(\Mlev^{12f}\cdot L(F)\cdot\mathrm{vac}_{V_{12}}(\mathrm{fin}(y))\bigr)}\le
+\norm{\iota_p\bigl(L(\mathrm{ind}_{\mathfrak m}(y_0))\bigr)} .
+\]
+
+\textup{(b)} Let $J$ be a finite type, $w\colon J\to\fE$ a tight frame of length $\Mlev$ with
+multiplicities $\mathsf m$, $l$ a multi-index on $\PhiE\times\{*\}$ with
+$3\abs l\le\mathsf m_j$ for all $j$, and $r\in\R$ with $\mathrm{val}_{12}(l)\le r$ for
+$C_\Par,\mu^w,\mathsf m$. Then there exist a multi-index $\gamma$ on
+$\PhiE\times\{1,\dots,12\}$ and a $12\times1$ matrix $y_0$ over $\OEf/\mathfrak m$ with
+$\sum_{\beta}\gamma_{(\tau,\beta)}=l_\tau$ for all $\tau\in\PhiE$ and
+\[
+p^{-r}\cdot\norm{\iota_p\bigl(\Mlev^{12f}\cdot\vacint_{V_{12}}(\mathrm{fin}(y))\bigr)}\le
+\norm{\iota_p\bigl(c_{\mathrm{vac}}^{12}\cdot[z^\gamma]\,\mathrm{Tay}(\mathrm{ind}_{\mathfrak m}(y_0))\bigr)} .
+\]
+\end{proposition}
+
+\begin{proof}
+(a) Fourier inversion for $\vartheta_F$ with periods $\overline{\bar\pi}\mathfrak a_0^{12}$
+(\leanname{Space.exists_fourier_coefficients},
+\leanfile{Lib/Weil/Construction/FourierInversion}) gives finitely many $u_i\in\fE^{12}$ with
+$\bar\pi u_i\in\mathfrak a_0^{12}$ and $a_i\in\C$ such that $a_i\cdot\mathrm{vac}$ is a sum of
+finite Heisenberg operators applied to the translate of $F$ by $-u_i$, and
+$\sum_ia_i\,\varrho(\mathrm{fin}(\alpha^{-1}u_i))\mathrm{vac}=\Mlev^{12f}F$. By the first
+identity and (2), $\norm{\iota_p(a_i\,\mathrm{vac}(\mathrm{fin}(y)))}\le1$. Since
+$\mathfrak m=(\piM)$ and $\bar\pi u_i$ is integral, each translate of the vacuum by $u_i$ is
+a sum over $y_0$ of indicator data times values of the additive character
+(\leanname{exists_rho_finVec_vacElem_eq_sum_modDatum},
+\leanfile{Lib/General/Algebra/LevelModulus}). Hence
+$\Mlev^{12f}L(F)\mathrm{vac}(\mathrm{fin}(y))$ is a sum of terms of $\iota_p$-norm at most
+$\norm{\iota_pL(\mathrm{ind}_{\mathfrak m}(y_0))}$; take $y_0$ where this is largest.
+
+(b) By the remarks after Definition~\ref{def:p2-leastval} there are multi-indices
+$\alpha_1,\dots,\alpha_{12}$ with sum $l$ and exponents $e_\beta\colon J\to\N$ of degree at
+most $\abs l$ with
+\[
+p^{-r}\le\prod_{\beta}\norm{[z^{\alpha_\beta}]\Bigl(\prod_jy(\mu^w_jz)^{e_\beta(j)}\cdot\Theta^w\Bigr)}.
+\]
+Then
+$3e_\beta(j)\le3\abs l\le\mathsf m_j$, and Proposition~\ref{prop:p2-twelve} gives $F$. Let
+$\gamma$ be equal to $\alpha_\beta$ on the copy $\beta$; by (1) the product of the twelve
+coefficients is $\iota_p([z^\gamma]\mathrm{Tay}(F))$. Apply (a) to
+$L=c_{\mathrm{vac}}^{12}\cdot[z^\gamma]\circ\mathrm{Tay}$ and use
+$\vacint_{V_{12}}=c_{\mathrm{vac}}^{12}\mathrm{vac}_{V_{12}}$.
+\end{proof}
+
+\begin{lemma}\lean{Data.norm_map_mul_intVacuum_le}{New/Derivatives/Sharpness/BoundAttained}
+\label{lean:norm_map_mul_intVacuum_le}\label{lem:p2-tbound}
+Let $\Dat$ be data, $l\colon\PhiE\to\N$ with $l(\tau)\le\wt(\tau)+x^{42}$ for all $\tau$,
+$y\colon\{1,\dots,12\}\times\{*\}\to\Af(\fE)$ and $\sigma$ a ring automorphism of $\C$. Then
+\[
+\abs{\sigma\Bigl(\Bigl(\Mlev^{12f}\prod_{\tau\in\PhiE}\mathrm B(l(\tau))^2\Bigr)\cdot
+\vacint_{V_{12}}(\mathrm{fin}(y))\Bigr)}\le\exp\Bigl(\frac{f\,m}{k}\cdot b\Bigr),
+\]
+the first factor being a natural number.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:p2-vacvalues} and \leanname{P.vacuumBoundConst}${}\le\cPar$, the
+conjugate of the value of $\vacint_{V_{12}}$ is at most $\exp(12\,\cPar\,\qo^2)$;
+$\mathrm B(l)\le(2b+n^\sharp)^{n^\sharp}$ since $l(\tau)\le\wt(\tau)+x^{42}\le2b$; and
+$12f\log\Mlev+2f\,n^\sharp\log(2b+n^\sharp)+12\,\cPar\,\qo^2\le(fm/k)\,b$ \LOG.
+\end{proof}
+
+\begin{theorem}[The bound is attained]
+\lean{Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}{New/Derivatives/Sharpness/BoundAttained}
+\label{lean:exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}\label{thm:p2-attained}
+Let $\Par$ be parameters, $\Dat$ data and $l\colon\PhiE\to\N$ with
+$\wt(\tau)\le l(\tau)\le\wt(\tau)+x^{42}$ for all $\tau\in\PhiE$. Then there exists $t\in\C$
+such that
+\begin{enumerate}
+\item $t\ne0$;
+\item $\abs{\sigma(t)}\le\exp\bigl(\frac{f\,m}{k}\cdot b\bigr)$ for every ring automorphism
+$\sigma$ of $\C$;
+\item for every modulus $\mathfrak m$ of $\fE$ whose ideal is $(\piM)$, every prime $p$ and
+every $\iota_p$, there exist a multi-index $\gamma$ on $\PhiE\times\{1,\dots,12\}$ and a
+$12\times1$ matrix $y_0$ over $\OEf/\mathfrak m$ with
+$\sum_{\beta=1}^{12}\gamma_{(\tau,\beta)}=l(\tau)$ for all $\tau\in\PhiE$ and
+\[
+p^{-\locF}\ \le\ \norm{\iota_p\Bigl(\frac{c_{\mathrm{vac}}^{12}}{t}\cdot\prod_{\tau\in\PhiE}l(\tau)!\cdot
+[z^\gamma]\,\mathrm{Tay}\bigl(\mathrm{ind}_{\mathfrak m}(y_0)\bigr)\Bigr)} .
+\]
+\end{enumerate}
+The number $t$ is found before $\mathfrak m$, $p$ and $\iota_p$; $\gamma$ and $y_0$ depend on
+them.
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+\item Choose $y$ with $c_0=\vacint_{V_{12}}(\mathrm{fin}(y))\ne0$
+(Proposition~\ref{prop:p2-vacvalues}) and a tight frame $w$ of length $\Mlev$ with
+multiplicities $\mathsf m_j\ge6fb$ as in Theorem~\ref{thm:p2-frame}.
+\item Put $t=\Mlev^{12f}\prod_\tau\mathrm B(l(\tau))^2\cdot c_0$. It is nonzero, and (2) is
+Lemma~\ref{lem:p2-tbound}.
+\item Fix $\mathfrak m$, $p$, $\iota_p$, and $j_0$ such that $w_{j_0}$ has a unit linear form
+at $p$, that is, $\norm{\mu^w_{j_0}(x)}=1$ for all $x$. Read $l$ as a multi-index on
+$\PhiE\times\{*\}$; it is near the weights, and $3\abs l\le3f\cdot2b\le\mathsf m_j$.
+\item Theorem~\ref{thm:p2-twelveval} gives $\mathrm{val}_{12}(l)\le r$ with
+$r=\locF+2\sum_\tau v_p(\mathrm B(l(\tau)))-\sum_\tau v_p(l(\tau)!)$.
+\item Proposition~\ref{prop:p2-indicator}(b) gives $\gamma$ and $y_0$ with the sum condition
+and $p^{-r}\norm{\iota_p(\Mlev^{12f}c_0)}\le\norm{\iota_p(\,\cdot\,)}$, where the argument on
+the right is $c_{\mathrm{vac}}^{12}[z^\gamma]\mathrm{Tay}(\mathrm{ind}_{\mathfrak m}(y_0))$.
+\item Divide by
+$\norm{\iota_p(t)}=\norm{\iota_p(\Mlev^{12f}c_0)}\,p^{-2\sum_\tau v_p(\mathrm B(l(\tau)))}$ and
+multiply by $\norm{\prod_\tau l(\tau)!}=p^{-\sum_\tau v_p(l(\tau)!)}$: the loss products
+cancel against the factor $\prod\mathrm B^2$ of $t$, the factorials against the factor
+$\prod l(\tau)!$ of the statement, and $p^{-\locF}$ remains on the left.\qedhere
+\end{enumerate}
+\end{proof}
+
+The statement holds for every prime $p$, split or not. The number $t$ is not shown to be
+algebraic; its images under all ring automorphisms of $\C$ are bounded.
+
+\subsection{What this part exports}\label{ssec:p2-exports}
+
+To Part~1: the constant of Choice~\ref{ch:p2-vacscale}, a summand of $\cPar$; the chosen places and $\piM$ (Definition~\ref{def:p2-chosen}). To the upper bound
+(Parts~3 and~4): the Weil data of $\fE$ (Definition~\ref{def:p2-weildata}); the characters
+$\chiz$, $\chiM$, $\chiMloc$ (Definition~\ref{def:p2-chosen}, Choice~\ref{ch:p2-chars}); the
+normal form and the predicted divisibility (Definitions~\ref{def:p2-normalform},
+\ref{def:p2-predicted}); the integral vacuum and the standard data
+(Definition~\ref{def:p2-intvacuum}) with their stability (Proposition~\ref{prop:p2-stable}),
+the bound for the conjugates of the values (Proposition~\ref{prop:p2-vacvalues}), the
+conjugates of jets (Theorem~\ref{thm:p2-jetconj}) and $\abs{\mathrm{sc}_\fE}^2=\bigOm^{-1}$
+(Proposition~\ref{prop:p2-jetscale}); the tight frame of Theorem~\ref{thm:p2-frame}; the
+divisibility of jets of standard data (Theorem~\ref{thm:p2-stddiv}); the near pairs
+(Definition~\ref{def:p2-near}). To the lower bound (Parts~7, 8, 9): the pairs
+(Definition~\ref{def:p2-pair}), and to Part~8 the statement that the bound is attained
+(Theorem~\ref{thm:p2-attained}).
+\par
+\emergencystretch=2em

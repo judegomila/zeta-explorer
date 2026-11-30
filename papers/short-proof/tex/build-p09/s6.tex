@@ -1,0 +1,496 @@
+\subsection{Anticyclotomic twists with small Selmer groups}\label{ssec:p9-twisting}
+
+Files of \leanfile{New/Congruences/Selmer}: \leanfile{AuxiliaryPrimes} (496 lines), \emph{Auxiliary
+primes, anticyclotomic characters, slopes and ties}; \leanfile{SelmerData} (721), \emph{Selmer data,
+tied Selmer groups and classes as functions}; \leanfile{Count} (559), \emph{The dual of a tied
+Selmer group and the count}; \leanfile{Mirror} (707), \emph{Reciprocity at conjugate primes};
+\leanfile{OneSystem} (473), \emph{The universal twist and one system of equations for all twists};
+\leanfile{Descent} (704), \emph{The descent}; \leanfile{Untied} (578), \emph{The failure to be
+tied}; \leanfile{StickelbergerSystems} (324), \emph{Stickelberger systems};
+\leanfile{StickelbergerLine} (539), \emph{Stickelberger systems on a line}; \leanfile{Line} (686),
+\emph{Restriction to a line}; \leanfile{RootsOfUnity} (513), \emph{Roots of unity $\zeta$ with
+polynomials hardly more divisible at $\zeta-1$ than at given points}; \leanfile{GeneralTheorem}
+(456), \emph{Twisting, general form}; \leanfile{MainSummands} (354), \emph{Main summands are Selmer
+data}; \leanfile{ClassSums} (477), \emph{$L$-values of a pair as integral measures, and avatars of
+tame characters}; \leanfile{LValueSystems} (408), \emph{The Stickelberger systems of the
+$L$-values}; \leanfile{TwistingTheorem} (451), \emph{The twisting theorem}.
+
+\subsubsection*{The idea} The subsection ends with Theorem~\ref{thm:p9-twisting}: for finitely
+many main summands $R_i$ there is one $m$-fold twist $\tau$ such that for every power
+$\tw=\tau^{j}$, $1\le j\le m$, the Selmer groups of the twists $\psi_\tw R_i$ have normalised
+length at most the twist error, and the ratios of $L$-values of all ramified pairs have valuation
+at most the twist error. The twist is a character of $\ell$-power order ramified at a set $Q$ of
+auxiliary primes. The auxiliary primes are chosen by a descent: with each new prime the Selmer
+group that is \emph{tied} at the earlier primes (the value at the tame generator is a prescribed
+multiple, the slope, of the value at Frobenius) loses length, until its length is at most a
+\emph{global term} plus local terms; the count is a Greenberg--Wiles formula, and a reciprocity
+law at conjugate primes bounds the dual. The ties are then removed at a controlled cost, and the
+Selmer groups of all twists unramified outside $Q$ of order dividing $\ell^{N}$ are seen as
+kernels of one matrix over a polynomial ring in variables $X_v$, $v\in Q$, the twist at
+$(\zeta_v)$ being the point $X_v=\zeta_v-1$. A polynomial $P$ bounds all these lengths and has
+small valuation at one point of small norm; the same holds for the polynomials that interpolate
+the $L$-values (a Stickelberger system). An elementary statement on polynomials over $\Zlbar$ then
+gives roots of unity $\zeta_v$ at which all these polynomials, for all $m$ powers at once, have
+valuation hardly larger.
+
+\subsubsection*{Selmer data and tied primes} In the first seven files $\fE$ is any CM field with
+an embedding into $\OmAlg$, $\cO$ is the ring of integers of a finite extension of\/ $\Q_\ell$
+\textup{(}\leanname{PadicIntegerRing}\textup{)} with valuation $v_\cO$, and $g_b$ for a sign $b$
+denotes $g$ or $(g^{c})^{-1}$.
+
+\begin{definition}[Selmer datum]\lean{Selmer.SelmerDatum}{New/Congruences/Selmer/SelmerData}\label{lean:SelmerDatum}
+\label{def:p9-selmerdatum}
+Let $S_0$ be a finite set of finite places, $g_0\in\Gamma_\fE$ and $\mathsf n$ a finite type. A
+\emph{Selmer datum} $T$ for $(S_0,g_0)$ over $\cO$ of rank $\mathsf n$ consists of:
+\begin{enumerate}
+\item $\mathsf n\ne\emptyset$ and a homomorphism $\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$ whose
+reductions modulo $\ell^{M}$ are locally constant for every $M$ and whose values span
+$M_{\mathsf n}(\cO)$ over $\cO$;
+\item a finite set $S$ of finite places with $\{v\mid\ell\}\subseteq S\subseteq S_0$ such that
+$\rho=1$ on $\mathrm{inertiaAbove}(S^{c})$;
+\item for each $w\mid\ell$ a finitely generated $\cO$-module $Z_w$ of functions from the
+decomposition group at the chosen place over $w$ to $\cO^{\mathsf n}$, consisting of cocycles and
+containing the coboundaries, with
+$\sum_{w\mid\ell}\rk_\cO Z_w\le(\#\{w\mid\ell\}+f_\fE)\cdot\abs{\mathsf n}$, $f_\fE$ the number of
+infinite places of\/ $\fE$;
+\item $\gamma_*\in\mathrm{inertiaAbove}(S\setminus\{v\mid\ell\})$ and $\zeta_*\in\cO$ with
+$\rho((\gamma_*)_b)=\zeta_*\cdot1$ for both signs and $\zeta_*^{2}-1$ a unit;
+\item the finiteness of the following terms. The \emph{global term} is
+$\sup_{a\ne0}\len_\cO\mathrm{conjDualHom}(\rho,a)$, where \leanname{conjDualHom}$(\rho,a)$ is the
+module of $\cO$-linear maps $\eta$ from $(\cO/a)^{\mathsf n}$ to its character module with
+$\eta(\rho(g)u)(m)=\eta(u)\bigl(\mathrm{cyc}(g^{c})\rho((g^{c})^{-1})m\bigr)$. The \emph{places
+term} is the sum over $v\in S$, $v\nmid\ell$, of
+$\sup_{a\ne0}\bigl(\len_\cO(\text{local cocycles at }v\text{ modulo }a)
+-\len_\cO(\cO/a)^{\mathsf n}\bigr)$ \textup{(}truncated subtraction\textup{)}. The \emph{first prime
+term} is $\sum_bv_\cO(\det(\rho((g_0)_b)-1))$.
+\end{enumerate}
+$\beta_T\in\N\cup\{\infty\}$ is the sum of the three terms \textup{(}it is finite\textup{)}. The
+\emph{class relations} of\/ $T$ are the relations that hold on the $Z_w$, pushed forward to
+$\Gamma_\fE$, together with evaluation at $\gamma_*$.
+\end{definition}
+
+\begin{definition}[Tied primes and ties]\lean{Selmer.tieRelations}{New/Congruences/Selmer/AuxiliaryPrimes}\label{lean:tieRelations}
+\leanalso{Selmer.SelmerDatum.tiedSelmer}{New/Congruences/Selmer/SelmerData}\label{lean:SelmerDatum.tiedSelmer}\label{lean:tiedSelmer}
+\label{def:p9-tied}
+\begin{enumerate}
+\item Auxiliary prime data of modulus $q$ \textup{(}\leanname{AuxPrimeData}\textup{)} are a place
+of\/ $\OmAlg$, elements $\gamma,\varphi\in\Gamma_\fE$ and a homomorphism
+$\lambda:\Gamma_\fE\to\Z/q$. They are data \emph{at} a finite place $P$ for a set $\Sigma$ of
+places \textup{(}\leanname{IsAuxPrimeDataAt}\textup{)} if\/ $\lambda$ comes from $\Un(1)$ for
+$(\Sigma,\{P\})$, $q_P\equiv1\bmod q$, the place lies over $P$, $\varphi$ is a Frobenius element
+there, $P\notin\Sigma$, $\bar P\ne P$, and $\gamma$ is the tame generator there, with
+$\lambda(\gamma)=1$.
+\item Let $x$ assign to each finite place auxiliary prime data
+$(\gamma_v,\varphi_v,\lambda_v)$ of modulus $\ell^{N}$ and a family of \emph{slopes}
+$s_v(i)\in\cO$, $i\in\iota$. For predicates $V_i$ on $\Gamma_\fE$, a set $W\subseteq\Gamma_\fE$, a
+place $P_0$ and a finite set $J$ of places,
+\leanname{IsTiedPrimes}$(\ell,S_0,V,W,N,P_0,J,x)$ says: $J$ is auxiliary for $S_0$; $P_0\in J$;
+the data at each $v\in J$ are auxiliary prime data at $v$ for $\{w\mid\ell\}$; for $v\in J$,
+$v\ne P_0$, and $w\in J$, $\lambda_w(\varphi_v)$ is $1$ if $w=P_0$ and $0$ otherwise;
+$\varphi_{P_0}\in W$; the slopes at $P_0$ are $0$; the places of\/ $S_0$ and of\/
+$J\setminus\{P_0\}$ do not divide $q_{P_0}$; and if $s_v(i)\ne0$ then $V_i$ holds at
+$\varphi_v$ and at $(\varphi_v^{c})^{-1}$.
+\item The \emph{tie relations} of $(J,x,i)$ are the relations
+$c((\gamma_v)_b)=s_v(i)\,c((\varphi_v)_b)$, $v\in J$, $b=\pm$.
+\item For a Selmer datum $T$, finite sets $R,J$ of places and $a\in\cO$, the \emph{tied Selmer
+module} $\mathrm{Sel}_R(J;i,a)$ is
+$\mathrm{selmerModule}\bigl(\rho,\,S\cup R\cup\bar R,\,
+\text{class relations}\cup\text{tie relations of }(J,x,i),\,\cO/a\bigr)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\lean{Selmer.exists_isAuxPrimeDataAt}{New/Congruences/Selmer/AuxiliaryPrimes}\label{lean:exists_isAuxPrimeDataAt}
+\leanalso{Selmer.SelmerDatum.span_image_sahGroup_eq_top}{New/Congruences/Selmer/SelmerData}\label{lean:SelmerDatum.span_image_sahGroup_eq_top}\label{lean:span_image_sahGroup_eq_top}
+\label{prop:p9-auxprime}
+\begin{enumerate}
+\item Let $N\in\N$, $S$ and $R$ finite sets of finite places, $z\in\Gamma_\fE$ in the normal
+closure of\/ $\mathrm{inertiaAbove}(R\setminus(S\cup\bar S\cup\{v\mid\ell\}))$, and $W$ a
+neighbourhood of $z$. Then there exist a finite place $P\notin R\cup\bar R$ with $q_P$ prime and
+auxiliary prime data of modulus $\ell^{N}$ with $\varphi\in W$, $\lambda(\varphi)=0$, which are
+data at $P$ for every $\Sigma\subseteq S\cup\{v\mid\ell\}$.
+\item Let $T$ be a Selmer datum, $H$ the subgroup of\/ $\Gamma_\fE$ generated by the commutators
+$[g,\gamma_*]$ and $[g,\gamma_*^{c}]$ \textup{(}\leanname{sahGroup}\textup{)}, $a\in\cO$, and
+$z:\Gamma_\fE\to(\cO/a)^{\mathsf n}$ a cocycle for $\rho$ with $z(\gamma_*)=0$ and some coordinate
+of some value a unit. Then the $\cO$-span of $z(H)$ is $(\cO/a)^{\mathsf n}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) A finite set of places is found off which the ideles are generated by principal ideles and
+units; a character of the idele class group of order $\ell^{N}$ ramified only at one new place
+$P$ exists when the Frobenius element at $P$ fixes the $\ell^{N}$-th roots of the units of that
+set (\leanname{Selmer.exists_anticyclotomicChar_of_frob_fixes_roots}), and Chebotarev's theorem
+(Input~\leanref{chebotarev}) supplies $P$ with Frobenius element in $W$; the hypothesis on $z$
+ensures that the open set meets the required Frobenius classes. (2) Since $\rho(\gamma_*)$ is a
+scalar $\zeta_*\ne1$ with $\zeta_*-1$ a unit and $z(\gamma_*)=0$, the cocycle satisfies
+$\rho(g)z(h)=z(ghg^{-1})$ on $H$ and $z([g,\gamma_*])=(1-\zeta_*)z(g)$, so the span of $z(H)$ is
+stable under $\rho$ and contains a vector with a unit coordinate; the values of $\rho$ span the
+matrix ring. \notread{The head note calls the identity Sah's lemma.}
+\end{proof}
+
+\begin{theorem}[Count and mirror]\lean{Selmer.SelmerDatum.exists_length_tiedSelmer_le}{New/Congruences/Selmer/Count}\label{lean:SelmerDatum.exists_length_tiedSelmer_le}\label{lean:exists_length_tiedSelmer_le}
+\leanalso{Selmer.SelmerDatum.length_dualSelmer_le}{New/Congruences/Selmer/Mirror}\label{lean:SelmerDatum.length_dualSelmer_le}\label{lean:length_dualSelmer_le}
+\label{thm:p9-count}
+Let $T$ be a Selmer datum and suppose \leanname{IsTiedPrimes}$(\ell,S_0,V,W,N,P_0,J,x)$, where
+$V_i(g)$ holds exactly when $\rho(g)\equiv1\bmod\ell^{M}$; let $M<N$ and $a\mid\ell^{M}$.
+\begin{enumerate}
+\item There exist a choice $A$ of a place of\/ $\OmAlg$ over each finite place and a finite set
+$R$ of finite places such that
+$\len_\cO\mathrm{Sel}_J(J;i,a)\le\len_\cO\mathrm{Sel}^{*}+\text{places term of }T$, where
+$\mathrm{Sel}^{*}$ \textup{(}\leanname{dualSelmer}\textup{)} is the module of relations off\/
+$R\setminus\{P_0,\bar P_0\}$ of the relation setting \leanname{tiedSetting} built from $T$, $J$,
+$x$, $i$, $a$ and $A$.
+\item For every such $A$ and $R$: if $z\in\mathrm{Sel}_J(J;i,a)$ has a value with a unit
+coordinate, and for every place $P$ and data $l$ that form a new auxiliary prime
+\textup{(}\leanname{IsNewAuxiliaryPrime}\textup{)} the pair of values of $z$ at $\varphi_l$ and
+its conjugate inverse is the pair of values at the tame generator of a class of\/
+$\mathrm{Sel}_{J\cup\{P\}}(J;i,a)$, then $\len_\cO\mathrm{Sel}^{*}\le\text{global term of }T$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The tied Selmer module is the module of cocycles of the setting, and the inequality between
+the lengths of cocycles and relations is the Greenberg--Wiles count of
+\leanfile{Lib/ClassField/GreenbergWiles} with estimated local terms: above $\ell$ the modules
+$Z_w$ and the rank bound (3) of the datum, at the places of $S$ the places term, at the tied
+primes the tie, which makes the local condition a line; the terms
+$\len(\cO/a)^{\mathsf n}\cdot(1+\#S'+f_\fE)$ cancel. (2) Under the hypothesis on new primes, the
+pairing $(y,z)\mapsto y(h^{c})$ against $z(h)$, $h\in H$, is well defined: a bilinear form on $H$
+built from $y\in\mathrm{Sel}^{*}$ and $z$ vanishes (\leanname{mirrorForm_eq_zero}), by the
+reciprocity law of the relation at a new auxiliary prime with Frobenius element near $h$ and near
+$h^{c}$ (Proposition~\ref{prop:p9-auxprime}(1) supplies it). Since $z(H)$ spans
+(Proposition~\ref{prop:p9-auxprime}(2)), each $y$ gives $\eta_y$ in
+\leanname{conjDualHom}$(\rho,a)$ with $\eta_y(z(h))=y(h^{c})$, and $y\mapsto\eta_y$ is injective.
+\end{proof}
+
+\begin{theorem}[One system; descent]\lean{Selmer.exists_sharp_polynomial}{New/Congruences/Selmer/OneSystem}\label{lean:exists_sharp_polynomial}
+\leanalso{Selmer.exists_isTiedPrimes_card_le_and_length_le}{New/Congruences/Selmer/Descent}\label{lean:exists_isTiedPrimes_card_le_and_length_le}
+\label{thm:p9-descent}
+\begin{enumerate}
+\item Let $\ell\ne0$, $M$, $q$ be natural numbers, $(h_j)_{j\in\sigma}$ a finite family of locally
+constant homomorphisms $\Gamma_\fE\to\Z/q$, $\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$ a homomorphism
+with locally constant reduction modulo $\ell^{M}$, $S$ a finite set of places and $L$ a set of
+relations. For a ring homomorphism $e:\cO\to\cO'$ and a point $x:\sigma\to\cO'$ let
+$\mathrm{Sel}(x)$ \textup{(}\leanname{selmerAtPoint}\textup{)} be the Selmer module modulo
+$\ell^{M}$ of the twist of $e\circ\rho$ by the value at $x$ of the universal character
+$g\mapsto\prod_j(1+X_j)^{h_j(g)}$, with the relations $e(L)$. Let $\cO_0$ be a discrete valuation
+ring of characteristic zero, $e_0:\cO\to\cO_0$ and $x_0:\sigma\to\cO_0$. Then there exists
+$P\in\cO[X_j:j\in\sigma]$ with $v_{\cO_0}(P(x_0))=\len_{\cO_0}\mathrm{Sel}(x_0)$ such that
+$\len_{\cO'}\mathrm{Sel}(x)\le v_{\cO'}(P(x))$ for every discrete valuation ring $\cO'$ of
+characteristic zero, every $e$ and every $x$.
+\item Let $\iota$ be a finite type and $T_i$, $i\in\iota$, Selmer data for $(S_0,g_0)$ over
+$\cO$ of ranks $\mathsf n_i$. Suppose $g_0\in\mathrm{inertiaAbove}(S_0\setminus\{v\mid\ell\})$;
+let $M$ be such that $2\abs{\mathsf n_i}v_\cO(\ell^{M})+1$ is less than the order of the residue
+field of\/ $\cO$ for all $i$; and let $W$ be a neighbourhood of $g_0$. Then there exists
+$s\in\N$ such that for every $N>M$ there exist $P_0$, $J$ and $x$ with
+\leanname{IsTiedPrimes}$(\ell,S_0,V,W,N,P_0,J,x)$ for
+$V_i(g)\Leftrightarrow\rho_i(g)\equiv1\bmod\ell^{M}$, with $\#J\le s$, and with
+$\len_\cO\mathrm{Sel}^{T_i}_J(J;i,\ell^{M})\le\text{global term}+\text{places term of }T_i$ for
+all $i$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The Selmer modules at all points are the kernels of one matrix $A$ over $\cO[X_j]$ evaluated
+at the point (\leanname{Selmer.exists_matrix_selmerAtPoint_equiv}): cocycles modulo $\ell^{M}$
+factor through a finite quotient, and the cocycle relations, the vanishing on inertia and the
+relations $L$ are linear with coefficients polynomial in the $X_j$. The length of the kernel of a
+matrix over $\cO'/\ell^{M}$ is at most the valuation of every maximal minor, with equality for a
+suitable one (\leanname{Selmer.exists_isLeast_length_selmerAtPoint}); $P$ is the minor that
+attains the least valuation at $(e_0,x_0)$. (2) Start with one tied prime $P_0$ with slopes $0$
+and Frobenius element in $W$ (\leanname{exists_isTiedPrimes_singleton}). As long as some
+$\mathrm{Sel}_J(J;i,\varpi^{e})$ is longer than the bound, Theorem~\ref{thm:p9-count} shows that
+its hypothesis (2) fails for a suitable class $z$: there is a new auxiliary prime $P$ with data
+$l$ such that the values of $z$ at Frobenius are not values at the tame generator of a class
+ramified at $P$. Adjoining $P$ with a suitable slope, a unit chosen outside finitely many residue
+classes, which is possible by the bound on the residue field
+(\leanname{exists_unit_residue_notMem}), makes the total length of the tied Selmer modules
+strictly smaller (\leanname{exists_slope_totalTiedLength_lt}). The total length at the start is
+bounded independently of $N$ (\leanname{exists_totalTiedLength_le}), which bounds the number of
+steps.
+\end{proof}
+
+\begin{lemma}[Removing the ties]\lean{Selmer.IsTiedPrimes.relLength_tied_le}{New/Congruences/Selmer/Untied}\label{lean:IsTiedPrimes.relLength_tied_le}\label{lean:relLength_tied_le}
+\leanalso{Selmer.IsTiedPrimes.relLength_tieRelations_le_sum_addVal_det}{New/Congruences/Selmer/Untied}\label{lean:IsTiedPrimes.relLength_tieRelations_le_sum_addVal_det}\label{lean:relLength_tieRelations_le_sum_addVal_det}
+\label{lem:p9-untied}
+Suppose \leanname{IsTiedPrimes}$(\ell,S_0,V,W,N,P_0,J,x)$ with $N\ne0$, let $i\in\iota$, and let
+$\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$ be a homomorphism with $\rho\equiv1\bmod\ell^{M}$ on
+$\mathrm{inertiaAbove}(S_0^{c})$ and at every $g$ with $V_i(g)$. Let $S$ be a set of finite
+places and $L$ a set of relations.
+\begin{enumerate}
+\item Let $\cO'$ be a discrete valuation ring, $e:\cO\to\cO'$ and $y\in\cO'$ such that for all
+$\alpha\in\cO'$, $y\mid\alpha-1$ implies $\ell^{M}\mid\sum_{j<\ell^{N}}\alpha^{j}$. For a set $L'$
+of relations let $\mathrm{Sel}_{\mathrm{line}}(L')$ \textup{(}\leanname{selmerOnLine}\textup{)} be
+the module $\mathrm{Sel}(x)$ of Theorem~\ref{thm:p9-descent}(1) for the characters
+$(\lambda_v)_{v\in J}$, the relations $L'$ and the point $x_{P_0}=y$, $x_v=e(s_v(i))y$ for
+$v\ne P_0$. Then
+\begin{multline*}
+\mathrm{relLength}\bigl(\mathrm{Sel}_{\mathrm{line}}(L),\,
+\mathrm{Sel}_{\mathrm{line}}(L\cup\text{ties of }(J\setminus\{P_0\},x,i))\bigr)\\
+\le v_{\cO'}\Bigl(\prod_{v\in J\setminus\{P_0\}}\prod_{b}
+\det\bigl((1+y)\,e\rho((\varphi_v)_b)-1\bigr)\Bigr).
+\end{multline*}
+\item Let $\cO$ be a discrete valuation ring, $M\le N$, and $g_0\in\Gamma_\fE$ such that
+$\rho((\varphi_{P_0})_b)\equiv\rho((g_0)_b)\bmod\ell^{M}$ for both signs. Then, with
+$\mathrm{Sel}(L')=\mathrm{selmerModule}(\rho,S,L',\cO/\ell^{M})$ \textup{(}no twist\textup{)},
+\[
+\mathrm{relLength}\bigl(\mathrm{Sel}(L),\,\mathrm{Sel}(L\cup\text{ties of }(\{P_0\},x,i))\bigr)
+\le\sum_bv_\cO\bigl(\det(\rho((g_0)_b)-1)\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A Frobenius element $\varphi_v$ and the tame generator $\gamma_v$ satisfy the tame relation, and
+on the line the twist is $1+y$ to the power $\lambda_v$ at $\gamma_v$; a cocycle on the line
+therefore satisfies $((1+y)\rho(\varphi_v)-1)\cdot(\text{tie at }v)=0$
+(\leanname{Selmer.IsTiedPrimes.frob_sub_one_smul_tie_eq_zero_of_selmerOnLine}), so the failure of
+the tie at $v$ lies in the kernel of $(1+y)e\rho((\varphi_v)_b)-1$ on
+$(\cO'/\ell^{M})^{\mathsf n}$, whose length is at most the valuation of the determinant. (2) is
+the case $y=0$, $I=\{P_0\}$.
+\end{proof}
+
+The term in (2) is the first prime term of Definition~\ref{def:p9-selmerdatum}; it is the reason
+why $g_0$ and a neighbourhood $W$ of it occur in the tied primes.
+
+\subsubsection*{Stickelberger systems}
+
+\begin{definition}\lean{Selmer.StickelbergerSystem}{New/Congruences/Selmer/StickelbergerSystems}\label{lean:StickelbergerSystem}
+\label{def:p9-stickelberger}
+For a finite set $Q$ of finite places, $\mathrm{Cl}_Q$ \textup{(}\leanname{U1ClassGroup}\textup{)}
+is the group of finite adeles $u$ with $u\bar u=1$ modulo the subgroup generated by the principal
+ones and by those that are units everywhere and congruent to $1$ at the places of\/ $Q$. For a
+function $f$ on $\Gamma_\fE$ and $a\in\Zlbar[\mathrm{Cl}_Q]$,
+$\mathrm{ev}(f,a)=\sum_ca_cf(\mathrm{galoisLift}(c))$ \textup{(}\leanname{groupRingEval};
+\leanname{galoisLift} is a chosen lift through the Artin map\textup{)}. A \emph{Stickelberger
+system} $Y$ for $(\ell,S_0,g_0)$ consists of a continuous homomorphism
+$\theta_Y:\Gamma_\fE\to\Qlbar^{\times}$, trivial on $\mathrm{inertiaAbove}(S_0^{c})$, with
+$\theta_Y(g_0)\ne1$; a list of integers \textup{(}the exponents\textup{)}; and for every finite
+set $Q$ an element $\Theta_Q\in\Zlbar[\mathrm{Cl}_Q]$, such that
+$\mathrm{ev}(1,\Theta_\emptyset)\ne0$ and
+\[
+\mathrm{ev}(\psi,\Theta_{Q\cup\{P\}})=\mathrm{ev}(\psi,\Theta_Q)\cdot
+\prod_{e\in\text{exponents}}\ \prod_{\varepsilon=\pm1}
+\bigl(1-(\theta_Y(\varphi)\psi(\varphi))^{\varepsilon}q_P^{-e}\bigr)
+\]
+for every $Q$, every $P\notin Q$ with $Q\cup\{P\}$ auxiliary for $S_0$, every homomorphism
+$\psi:\Gamma_\fE\to\Qlbar$ from $\Un(1)$ for $(\{v\mid\ell\},Q)$ and every Frobenius element
+$\varphi$ for $q_P$ at a place over $P$. Its number is
+$\beta_Y=v_\ell(\mathrm{ev}(1,\Theta_\emptyset))+\#\text{exponents}\cdot2\,v_\ell(\theta_Y(g_0)-1)$.
+\end{definition}
+
+\begin{proposition}\lean{Selmer.StickelbergerSystem.exists_point_ellVal_universalChar_le}{New/Congruences/Selmer/StickelbergerLine}\label{lean:StickelbergerSystem.exists_point_ellVal_universalChar_le}\label{lean:exists_point_ellVal_universalChar_le}
+\label{prop:p9-stickline}
+Let $Y$ be a Stickelberger system for $(\ell,S_0,g_0)$ and suppose
+\leanname{IsTiedPrimes}$(\ell,S_0,U,W,N,P_0,J,x)$. Let $M,s_0\in\N$ and $\varrho\ge0$ rational with
+$\beta_Y+1<M$, $M\le v_\ell(\theta_Y(\varphi_{P_0})-\theta_Y(g_0))$, $1\le s_0$,
+$2\cdot\#\text{exponents}\cdot\#J\le s_0$, $s_0\varrho<1$ and $M\le N\varrho$. Then there exists
+$y:J\to\Zlbar$ with $\varrho\le v_\ell(y_j)$ for all $j$ such that the polynomial
+$\mathrm{ev}\bigl(g\mapsto\prod_{j\in J}(1+X_j)^{\lambda_j(g)},\Theta_J\bigr)$ has valuation at
+most $\beta_Y+s_0\varrho$ at $y$.
+\end{proposition}
+\begin{proof}
+On the line through $P_0$ the polynomial for $J$ is the polynomial $R_0$ for $\{P_0\}$ times a
+product $R_1$ of Euler factors at the other primes, by the norm relation and the field
+\leanname{char_frob_eq_ite} of the tied primes. In the Gauss valuation of radius $\varrho$,
+$R_0$ has valuation at most $v(R_0(0))\le\beta_Y$: the Euler factor at $P_0$ at the trivial
+character is close to the one at $g_0$ by the hypothesis on $\theta_Y(\varphi_{P_0})$, and
+$q_{P_0}\equiv1$. $R_1$ has Gauss valuation at most $s_0\varrho$ by the count of factors. A
+polynomial of Gauss valuation less than $N\varrho$ takes a value of at most that valuation at some
+point of valuation $\ge\varrho$.
+\end{proof}
+
+\begin{definition}\lean{Selmer.TwistPolynomials}{New/Congruences/Selmer/Line}\label{lean:TwistPolynomials}
+\leanalso{Selmer.IsSmallTwist}{New/Congruences/Selmer/GeneralTheorem}\label{lean:IsSmallTwist}
+\label{def:p9-twistpoly}
+Let $\cO$ be a coefficient ring, $T_i$ \textup{(}$i\in I$\textup{)} Selmer data for $(S_0,g_0)$
+over $\cO$ and $Y_k$ \textup{(}$k\in\mathcal K$\textup{)} Stickelberger systems for
+$(\ell,S_0,g_0)$. For a finite set $Q$ of places, a homomorphism $\psi:\Gamma_\fE\to\Qlbar$ and
+$b\in[0,\infty]$, \leanname{T.TwistedLengthLe}$(Q,\psi,b)$ says: for all large $\cO'\supseteq\cO$
+there is $\psi':\Gamma_\fE\to\cO'$ equal to $\psi$ such that the divisible Selmer length of the
+twist of\/ $T$ by $\psi'$, with ramification allowed at $Q\cup\bar Q$, has normalised length
+$\le b$.
+\begin{enumerate}
+\item \leanname{TwistPolynomials}$(T,Y,s_0,\varrho,N)$, for $s_0,N\in\N$ and a rational
+$\varrho\ge0$, is the type of the following data: a finite set $Q$ auxiliary for $S_0$ with
+$2\#Q\le s_0$; homomorphisms $\lambda_v:\Gamma_\fE\to\Z/\ell^{N}$, $v\in Q$, from $\Un(1)$ for
+$(\{w\mid\ell\},\{v\})$, each taking the value $1$ at some element of inertia above $v$;
+polynomials $P_i,P_k\in\Zlbar[X_v:v\in Q]$ and points $x_i,x_k:Q\to\Zlbar$ with all coordinates
+of valuation $\ge\varrho$, such that $v_\ell(P_i(x_i))\le\beta_{T_i}+s_0\varrho$
+\textup{(}$\beta_{T_i}$ as a normalised length\textup{)} and
+$v_\ell(P_k(x_k))\le\beta_{Y_k}+s_0\varrho$; and for all $\zeta:Q\to\Zlbar$ with
+$\zeta_v^{\ell^{N}}=1$, writing $\psi_\zeta=\prod_v\zeta_v^{\lambda_v}$
+\textup{(}\leanname{pointChar}\textup{)}:
+$\mathrm{ev}(\psi_\zeta,\Theta^{Y_k}_Q)=P_k((\zeta_v-1)_v)$ for all $k$, and for all $i$, if
+$v_\ell(P_i((\zeta_v-1)_v))<\beta_{T_i}+1$ then
+\leanname{TwistedLengthLe}$(Q,\psi_\zeta,v_\ell(P_i((\zeta_v-1)_v)))$ holds for $T_i$.
+\item \leanname{IsSmallTwist}$(T,Y,\varepsilon,Q,\psi)$, for a real $\varepsilon\ge0$: $\psi$ is
+from $\Un(1)$ for $(\{v\mid\ell\},Q)$; $\psi^{\ell^{h}}=1$ for some $h$; for every $v\in Q$ there
+is $g\in\mathrm{inertiaAbove}(\{v\})$ with $\psi(g)\ne1$;
+\leanname{TwistedLengthLe}$(Q,\psi,\beta_{T_i}+\varepsilon)$ for all $i$;
+$v_\ell(\mathrm{ev}(\psi,\Theta^{Y_k}_Q))\le\beta_{Y_k}+\varepsilon$ for all $k$; and
+$\sum_{w\in Q\cup\bar Q}v_\ell(\psi(\gamma_w)-1)\le\varepsilon$ for every choice of tame
+generators $\gamma_w$ at places over the $w$.
+\item \leanname{IsTorsionLevel}$(T,M)$: for all $i$, $\beta_{T_i}+1<M$ \textup{(}normalised\textup{)}
+and $2\abs{\mathsf n_i}v_\cO(\ell^{M})+1$ is less than the order of the residue field of\/ $\cO$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{Selmer.exists_twistPolynomials}{New/Congruences/Selmer/Line}\label{lean:exists_twistPolynomials}
+\leanalso{Selmer.exists_rootsOfUnity_ellVal_eval_le_add}{New/Congruences/Selmer/RootsOfUnity}\label{lean:exists_rootsOfUnity_ellVal_eval_le_add}
+\leanalso{Selmer.exists_anticyclotomic_twist}{New/Congruences/Selmer/GeneralTheorem}\label{lean:exists_anticyclotomic_twist}
+\label{thm:p9-general}
+Let $I$, $\mathcal K$ be finite types and $T$, $Y$ as in Definition~\ref{def:p9-twistpoly}.
+\begin{enumerate}
+\item Suppose $g_0\in\mathrm{inertiaAbove}(S_0\setminus\{v\mid\ell\})$ and
+\leanname{IsTorsionLevel}$(T,M)$. Then there exists $s_0\ge1$ such that for every rational
+$\varrho$ with $0<\varrho$ and $s_0\varrho<1$, for all sufficiently large $N$,
+\leanname{TwistPolynomials}$(T,Y,s_0,\varrho,N)$ is non-empty.
+\item Let $s_0\in\N$, $\varrho>0$ rational, $\beta\ge0$ and $\varepsilon>0$ real. Then there
+exists $h_0\in\N$ such that for all finite types $\sigma$, $\iota$, all polynomials
+$P_i\in\Zlbar[X_j:j\in\sigma]$ and points $x_i:\sigma\to\Zlbar$ \textup{(}$i\in\iota$\textup{)}
+with $\#\sigma\le s_0$, $\varrho\le v_\ell(x_i(j))$ for all $i,j$ and
+$\sum_iv_\ell(P_i(x_i))\le\beta$, there exists $\zeta:\sigma\to\Zlbar$ with
+$\zeta_j^{\ell^{h_0}}=1$, $v_\ell(\zeta_j-1)\le\varrho$ and
+$v_\ell(P_i((\zeta_j-1)_j))\le v_\ell(P_i(x_i))+\varepsilon$ for all $i$.
+\item Suppose $\{v\mid\ell\}\subseteq S_0$,
+$g_0\in\mathrm{inertiaAbove}(S_0\setminus\{v\mid\ell\})$, \leanname{IsTorsionLevel}$(T,M)$,
+$m\ge1$ and $\varepsilon>0$. Then there exist a finite set $Q$ auxiliary for $S_0$ and a
+homomorphism $\psi:\Gamma_\fE\to\Qlbar$ such that
+\leanname{IsSmallTwist}$(T,Y,\varepsilon,Q,\psi^{j})$ holds for every $1\le j\le m$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Theorem~\ref{thm:p9-descent}(2), with a neighbourhood $W$ of $g_0$ on which the conditions
+of Lemma~\ref{lem:p9-untied}(2) and Proposition~\ref{prop:p9-stickline} on the Frobenius element
+at $P_0$ hold, gives tied primes $J$ with $\#J\le s$ for every $N>M$; $Q=J$ and the $\lambda_v$
+are the characters of the tied primes. The polynomial $P_i$ is the sharp polynomial of
+Theorem~\ref{thm:p9-descent}(1) for the datum $T_i$ at the point $x_i$ on the line of slopes,
+where the Selmer module is the tied one up to the cost of removing the ties
+(Lemma~\ref{lem:p9-untied}): its valuation at $x_i$ is at most the global term plus the places
+term plus the first prime term plus the valuation of the tie polynomial, which is at most
+$s_0\varrho$ on a point of valuation $\varrho$. The implication on
+\leanname{TwistedLengthLe} passes from lengths modulo $\ell^{M}$ to divisible coefficients; this
+uses $v(P_i)<\beta_{T_i}+1<M$. The polynomials $P_k$ and points $x_k$ are those of
+Proposition~\ref{prop:p9-stickline}.
+(2) Put $\delta=\min(\varepsilon,1)/(s_0+2)$. The variables are replaced one at a time
+(\leanname{exists_ellVal_eval_update_le_add}): for one variable $j$ there is a root of unity
+$\zeta$ of order dividing $\ell^{h_0}$ with $v_\ell(\zeta-1)\le\varrho$ such that replacing the
+$j$-th coordinate of every point by $\zeta-1$ raises each valuation, and their sum, by at most
+$\delta$, provided the sum $B$ of the valuations satisfies
+$B<\delta\sum_h(h+1)^{-1}$, the sum over the $h<h_0$ for which the roots of unity of order
+$\ell^{h}$ have $v_\ell(\zeta-1)\le\varrho$. Such an $h_0$ exists for $B=\beta+1$ because the
+harmonic series diverges.
+(3) Take $s_0$ from (1), $\varrho$ with $s_0\varrho\le\varepsilon/2$, apply (2) in a form for all
+exponents $j\le m$ (the polynomials $P((1+X)^{j}-1)$) with $\varepsilon/2$, choose $N\ge h_0$ and
+twist polynomials, and let $\psi=\psi_\zeta$. The ramification sum is
+$\sum_vv_\ell(\zeta_v^{j}-1)\le2\#Q\,\varrho\le s_0\varrho$.
+\end{proof}
+
+\subsubsection*{The data of the main summands and of the $L$-values}
+
+\begin{proposition}\lean{Selmer.IsMainSummandLike.eventually_exists_selmerDatum}{New/Congruences/Selmer/MainSummands}\label{lean:IsMainSummandLike.eventually_exists_selmerDatum}\label{lean:eventually_exists_selmerDatum}
+\label{prop:p9-ms-datum}
+Let $\Dat$ be data, $R$ of rank $\mathsf n$ with \leanname{IsMainSummandLike}$(\Dat,h,J,R)$, and
+$w$ a chosen place with $\ell\notin w$, with tame generator $\gamma_w$. Then for all large
+coefficient rings $\cO$ there exists a Selmer datum $T$ for
+$(\mathrm{badPlaces}(\Dat,\ell),\gamma_w)$ over $\cO$ of rank $\mathsf n$ such that $\rho_T$ is a
+lattice in $R$, the places of\/ $T$ are $\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat)$, the local
+relations of\/ $T$ are $\mathrm{crysRelations}(\rho_T)$, and the normalised length of $\beta_T$ is
+at most $(4f+3)\cdot\abs{\mathsf n}\cdot v_\ell(\#\GL_{rt})$.
+\end{proposition}
+\begin{proof}
+For all large $\cO$ there is a lattice $u$ in $R$ whose values span the matrix ring and an
+element $g$ with cyclotomic character $p_l^{\abs{\mathsf n}}$ on which $u$ is a scalar (fields
+(2), (3) of Definition~\ref{def:p9-msl} with \leanname{eventually_exists_isLatticeIn}); field (4)
+gives $\gamma_*$, $\zeta_*$ with $\zeta_*^{2}-1$ a unit
+(\leanname{IsMainSummandLike.exists_mem_inertiaAbove_eq_smul_one_isUnit}). The datum has
+$\rho=u$, the stated places, and $Z_v$ the crystalline cocycles at $v$, whose ranks satisfy the
+bound (3) of Definition~\ref{def:p9-selmerdatum} by
+\leanname{IsMainSummandLike.sum_finrank_crysCocyclesAt_le} (from
+Proposition~\ref{prop:p9-cryscount} and the condition on negative jumps). The global term has
+normalised length at most $\abs{\mathsf n}v_\ell(\#\GL_{rt})$
+(\leanname{IsMainSummandLike.normLength_congruenceTerm_le}, from the scalar element $g$), and the
+places term plus the first prime term at $\gamma_w$ at most
+$(4f+2)\abs{\mathsf n}v_\ell(\#\GL_{rt})$
+(\leanname{IsMainSummandLike.normLength_placeTerms_add_firstPrimeTerms_le}, from field (1)).
+\end{proof}
+
+\begin{proposition}\lean{Data.CriticalPair.exists_isTwistMeasure}{New/Congruences/Selmer/ClassSums}\label{lean:CriticalPair.exists_isTwistMeasure}\label{lean:exists_isTwistMeasure}
+\leanalso{Selmer.exists_tameChar_invAvatar_eq}{New/Congruences/Selmer/ClassSums}\label{lean:exists_tameChar_invAvatar_eq}
+\leanalso{Selmer.exists_stickelbergerSystem_β_le_and_norm_eq}{New/Congruences/Selmer/LValueSystems}\label{lean:exists_stickelbergerSystem_β_le_and_norm_eq}
+\label{prop:p9-lvalues}
+\begin{enumerate}
+\item Let $\mathfrak p=(\nu,z)$ be a ramified pair. There exists
+$F:\{\text{tame characters}\}\to\C$ such that $F$ is the integral algebraic part of
+Lemma~\leanref{isIntegralMeasure_integralAlgebraicPart} whenever
+\leanname{HasLiftRank} holds for $\mathfrak p$, and such that $F$ is a twist measure
+\textup{(}\leanname{IsTwistMeasure}$(I,m',F)$\textup{)} with $I=\{0,1\}$, $m'=1$ if $z=1$ and
+$I=\{z\}$, $m'=0$ otherwise: $F(1)\ne0$; $F$ is an integral measure at every tame character; if
+$\tw'$ differs from $\tw$ only by one more place $v$ in its modulus, then
+$F(\tw')=F(\tw)\prod_{l\in I}\prod_{\varepsilon=\pm1}(1-a_v(\nu\tw)^{\varepsilon}q_v^{-l})$; and
+for every twist $\tw$,
+$F(\tw)=F(1)\cdot(\Nm Q_\tw)^{m'}\cdot\mathfrak p.\mathrm{ratio}(\tw)^{m'+1}$.
+\item Let $I$ be auxiliary for $\mathrm{badPlaces}(\Dat,\ell)$ and $\psi:\Gamma_\fE\to\Qlbar$ a
+homomorphism from $\Un(1)$ for $(\{v\mid\ell\},I)$. Then there is a tame character $\tw$ with
+$Q_\tw=I$ and $\psi=\psi_\tw$.
+\item Let $w$ be a chosen place with $\ell\notin w$, $\mathfrak p$ a ramified pair and
+$\delta$ a sign. Then there is a Stickelberger system $Y$ for
+$(\ell,\mathrm{badPlaces}(\Dat,\ell),\gamma_w)$ with
+$\beta_Y\le v_\ell(\mathrm{ev}(1,\Theta_\emptyset))+4v_\ell(q_w-1)$ such that for every twist
+$\tw$ with $Q_\tw$ auxiliary and $\psi_\tw$ from $\Un(1)$ for $(\{v\mid\ell\},Q_\tw)$:
+$\norm{\mathrm{ev}(\psi_\tw,\Theta_{Q_\tw})}=\norm{\mathrm{ev}(1,\Theta_\emptyset)}\cdot
+\norm{\iota_\ell(\mathfrak p.\mathrm{ratio}(\tw,\delta))}^{e}$, with $e=2$ if $z=1$ and $e=1$
+otherwise.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) For $z>1$ the function is the integral algebraic part, whose value at a twist is the central
+$L$-value divided by a period by Lemma~\leanref{ratio_eq_algPart_div}; the Euler factor at a new
+place is the factor removed from the partial $L$-function. For $z=1$ the file gives a separate
+construction (\leanname{exists_isTwistMeasure_of_z_eq_one}). (2) The idele character $\eta$ of
+$\psi$ is trivial on rational points and on the integral points congruent to $1$ at $I$, hence
+is a character with tame part at $I$; the Artin map is surjective
+(Input~\leanref{artinMap_surjective}). (3) $\theta_Y$ is the avatar of the character of the pair
+(with the sign), unramified outside the bad places and non-trivial at $\gamma_w$ since
+$\mathfrak p$ is ramified; the elements $\Theta_Q$ are obtained from $F$ as measures on
+$\mathrm{Cl}_Q$; the norm relation is the third property of $F$ read through (2), and the norm
+identity is the fourth; $2\cdot\#I\cdot v_\ell(\theta_Y(\gamma_w)-1)\le4v_\ell(q_w-1)$.
+\end{proof}
+
+\begin{theorem}[Twisting theorem]\lean{Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe}{New/Congruences/Selmer/TwistingTheorem}\label{lean:exists_mFoldTwist_hasDivisibleSelmerLengthLe}
+\label{thm:p9-twisting}
+Let $\Dat$ be data, $\iota$ an isomorphism for $\ell$, $I$ a finite type and $R_i$, $i\in I$,
+$\ell$-adic representations of ranks $\mathsf r_i$ such that for each $i$ there are $h$ and $J$
+with \leanname{IsMainSummandLike}$(\Dat,h,J,R_i)$. Then there exists an $m$-fold twist $\tau$
+such that for every $1\le j\le m$, with $\tw=\tau^{j}$:
+\begin{enumerate}
+\item \leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q_\tw,\psi_\tw,e^{\mathrm{tw}}_\ell)$;
+\item for every $i$ there are $\gamma\in\Gamma_\fE$ and $\zeta\in\Zlbar$ with
+\leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R_i,Q_\tw,\gamma,\zeta,e^{\mathrm{tw}}_\ell)$;
+\item for every ramified pair $\mathfrak p$ and every sign $\epsilon$,
+$v_\ell\bigl(\iota(\mathfrak p.\mathrm{ratio}(\tw,\epsilon))\bigr)\le e^{\mathrm{tw}}_\ell$.
+\end{enumerate}
+Here $e^{\mathrm{tw}}_\ell=(4f+3)\cdot r\cdot v_\ell(\#\GL_{rt})+(1/2)^{\ell}$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item Take a chosen place $w_0$ above $\pz\po$ prime to $\ell$, with $q_{w_0}=p_{i_0}$
+(\leanname{exists_chosen_notMem_placesDividing}), and $g_0$ its tame generator. Write
+$c=(4f+3)\,r\,v_\ell(\#\GL_{rt})$ and $\varepsilon=(1/2)^{\ell}$.
+\item Proposition~\ref{prop:p9-ms-datum}, at one coefficient ring $\cO$ good for all $i$, gives
+Selmer data $T_i$ with $\beta_{T_i}\le c$ and \leanname{IsTorsionLevel}$(T,c+2)$; the ranks are at
+most $r$.
+\item For each ramified pair and sign, Proposition~\ref{prop:p9-lvalues}(3) gives a Stickelberger
+system; there are finitely many.
+\item Theorem~\ref{thm:p9-general}(3) gives $Q$ and $\psi$ with
+\leanname{IsSmallTwist}$(T,Y,\varepsilon,Q,\psi^{j})$ for $1\le j\le m$. By
+Proposition~\ref{prop:p9-lvalues}(2), $\psi=\psi_\tau$ for a tame character $\tau$ with modulus
+$Q$, and the powers of $\psi$ are the avatars of the powers of $\tau$. Since $\psi^{j}$ is
+ramified at every $v\in Q$, the tame part of $\tau$ has $j$-th power $\ne1$ at $v$: $\tau$ is an
+$m$-fold twist.
+\item (1) follows from the ramification sum and $\varepsilon\le e^{\mathrm{tw}}_\ell$. (2): with
+$\gamma=\gamma_*$ and $\zeta=\zeta_*$ of\/ $T_i$, the twisted length bound
+$\beta_{T_i}+\varepsilon\le c+\varepsilon$ is the bound of
+Definition~\ref{def:p9-selmerlength}, the local relations being the crystalline relations.
+(3): by the norm identity of the system and its bound, the valuation is at most
+$4v_\ell(q_{w_0}-1)+\varepsilon$, and $v_\ell(p_{i_0}-1)\le v_\ell(\#\GL_{rt})$
+(\leanname{ellVal_levelPrime_pow_sub_one_le}). \qedhere
+\end{enumerate}
+\end{proof}

@@ -1,0 +1,568 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./wrap.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(../preamble.tex (/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/array.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/newunicodechar/newunicodechar.sty
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/underscore/underscore.sty)
+==> First Aid for underscore.sty applied!
+(/usr/local/texlive/2026/texmf-dist/tex/latex/firstaid/underscore-ltx.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+)))
+
+Package newunicodechar Warning: Redefining Unicode character on input line 127.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 132.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 139.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 140.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 140.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 141.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 142.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 143.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 146.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 151.
+
+
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(./wrap.aux) (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/color.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./wrap.out) (./wrap.out) (../p02.tex
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+
+LaTeX Warning: Reference `lean:Parameters' on page 1 undefined on input line 20
+.
+
+
+LaTeX Warning: Reference `lean:Data' on page 1 undefined on input line 20.
+
+
+LaTeX Warning: Reference `lean:Data.weight' on page 1 undefined on input line 2
+1.
+
+
+LaTeX Warning: Reference `lean:Data.liftWeight' on page 1 undefined on input li
+ne 21.
+
+
+LaTeX Warning: Reference `lean:Data.scale_inequalities' on page 1 undefined on 
+input line 22.
+
+
+LaTeX Warning: Reference `lean:Seesaw.IsAdmissibleCombination' on page 1 undefi
+ned on input line 23.
+
+
+LaTeX Warning: Reference `lean:Data.localPrimeSum' on page 1 undefined on input
+ line 25.
+
+
+LaTeX Warning: Reference `lean:Data.localPrimeSumTotal' on page 1 undefined on 
+input line 25.
+
+
+LaTeX Warning: Reference `lean:CMLattice' on page 1 undefined on input line 26.
+
+
+
+LaTeX Warning: Reference `lean:CMLattice.θ' on page 1 undefined on input line 
+26.
+
+
+LaTeX Warning: Reference `lean:CMLattice.chowla_selberg' on page 1 undefined on
+ input line 26.
+
+
+LaTeX Warning: Reference `lean:jet' on page 1 undefined on input line 27.
+
+
+LaTeX Warning: Reference `lean:schurJet' on page 1 undefined on input line 27.
+
+
+LaTeX Warning: Reference `lean:WeilData' on page 1 undefined on input line 27.
+
+
+LaTeX Warning: Reference `lean:Space.vacElem' on page 1 undefined on input line
+ 27.
+
+
+LaTeX Warning: Reference `lean:finHeisenbergOp' on page 1 undefined on input li
+ne 28.
+
+
+LaTeX Warning: Reference `lean:IsThetaFunction' on page 1 undefined on input li
+ne 28.
+
+
+LaTeX Warning: Reference `lean:jet' on page 1 undefined on input line 38.
+
+
+Underfull \hbox (badness 2635) in paragraph at lines 58--62
+\T1/lmr/m/n/10.95 (+20) (419 lines; ``Cou-plings and the nor-mal form''), \T1/l
+mtt/m/n/10.95 New/Derivatives/
+[1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/l
+ocal/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2
+026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2026/texmf-
+dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc
+/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/
+lm-mathex.enc}]
+Underfull \hbox (badness 10000) in paragraph at lines 114--120
+\T1/lmr/m/n/10.95 (+20) are in-te-gral (\T1/lmtt/m/n/10.95 norm_-coeff_-expSubs
+t_-le_-one\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/10.95 Lib/General/Algebra/
+[2]
+Underfull \hbox (badness 2269) in paragraph at lines 136--140
+\T1/lmr/m/n/10.95 (+20) (\T1/lmtt/m/n/10.95 heightOneColumns\T1/lmr/m/n/10.95 (
++20) , \T1/lmtt/m/n/10.95 lowColumnCount\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/
+10.95 lowBoxCount\T1/lmr/m/n/10.95 (+20) ), and let $\OML/lmm/m/it/10.95 B \OT1
+/lmr/m/n/10.95 (+20) =
+
+Underfull \hbox (badness 1127) in paragraph at lines 136--140
+[][] [][] \OML/lmm/m/it/10.95 h c[]\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.9
+5 h\OT1/lmr/m/n/10.95 (+20) )$ \T1/lmr/m/n/10.95 (+20) be the num-ber of boxes 
+(\T1/lmtt/m/n/10.95 boxes c N\T1/lmr/m/n/10.95 (+20) ). Columns of
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ot1lmss.fd) [3] [4] [5]
+Underfull \hbox (badness 1521) in paragraph at lines 305--316
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 2.8. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9
+ (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Parameters.norm_-jet_-minorProd
+_-le_-of_-charges\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+Underfull \hbox (badness 3471) in paragraph at lines 350--358
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 2.10. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 exists_-norm_-schurJet_-le_-norm
+_-jet_-minorProd\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+Underfull \hbox (badness 1168) in paragraph at lines 350--358
+\OML/lmm/m/it/10.95 i[]$ \T1/lmr/m/it/10.95 (+20) in \T1/lmtt/m/it/10.95 WeylIn
+dex n' c \T1/lmr/m/it/10.95 (+20) and $\OML/lmm/m/it/10.95 i$ \T1/lmr/m/it/10.9
+5 (+20) in \T1/lmtt/m/it/10.95 WeylIndex n c\T1/lmr/m/it/10.95 (+20) . Then the
+re ex-ists
+
+LaTeX Warning: Reference `lean:schurJet' on page 6 undefined on input line 361.
+
+
+
+Underfull \hbox (badness 6016) in paragraph at lines 377--377
+[]\T1/lmr/m/n/10.95 (+20) Table 2.1: Aux-il-iary lem-mas of \T1/lmtt/m/n/10.95 
+New/Derivatives/
+
+Underfull \hbox (badness 10000) in paragraph at lines 384--384
+[]|\T1/lmtt/m/n/10.95 jet_-columnDetProd_-
+
+Underfull \hbox (badness 1132) in paragraph at lines 384--386
+\T1/lmr/m/n/10.95 (+20) along $\OML/lmm/m/it/10.95 Q[]$ \T1/lmr/m/n/10.95 (+20)
+ of $\OML/lmm/m/it/10.95 F$ \T1/lmr/m/n/10.95 (+20) with the lin-ear
+
+Underfull \hbox (badness 10000) in paragraph at lines 387--390
+[]|\T1/lmr/m/n/10.95 (+20) if $\OML/lmm/m/it/10.95 ^^Y \OMS/lmsy/m/n/10.95 j \O
+ML/lmm/m/it/10.95 p$ \T1/lmr/m/n/10.95 (+20) and $\OML/lmm/m/it/10.95 ^^Y \OMS/
+lmsy/m/n/10.95 j
+
+Underfull \hbox (badness 10000) in paragraph at lines 387--390
+[][] \OML/lmm/m/it/10.95 ^^P\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 x; o\
+OT1/lmr/m/n/10.95 (+20) )[]\OML/lmm/m/it/10.95 ^^P\OT1/lmr/m/n/10.95 (+20) (([]
+[]\OML/lmm/m/it/10.95 x[]; x[]\OT1/lmr/m/n/10.95 (+20) )\OML/lmm/m/it/10.95 ; q
+\OT1/lmr/m/n/10.95 (+20) )$ \T1/lmr/m/n/10.95 (+20) for
+
+Underfull \hbox (badness 10000) in paragraph at lines 391--392
+[]|\T1/lmtt/m/n/10.95 residue_-coeff_-pderiv_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 391--392
+\T1/lmtt/m/n/10.95 couplingSum\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/10.95 exis
+ts_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 391--392
+\T1/lmtt/m/n/10.95 eq_-single_-of_-residue_-
+[6]
+Underfull \hbox (badness 10000) in paragraph at lines 424--424
+[]|\T1/lmtt/m/n/10.95 relDifferentGen\T1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 424--424
+\T1/lmtt/m/n/10.95 differentIdeal_-eq_-span_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 429--429
+[]|\T1/lmtt/m/n/10.95 differentIdeal_-eq_-span_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 431--431
+[]|\T1/lmtt/m/n/10.95 prod_-deltaE_-eq_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 431--431
+\T1/lmtt/m/n/10.95 rootDiscr_-pow\T1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 431--431
+\T1/lmtt/m/n/10.95 infinitePlace_-apply_-
+ [7]
+
+LaTeX Warning: Reference `lean:WeilData' on page 8 undefined on input line 472.
+
+
+
+Underfull \hbox (badness 6316) in paragraph at lines 467--475
+\OML/lmm/m/it/9 $\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivatives/Field/We
+ilData\T1/lmr/m/n/9 (+20) )  [](also \T1/lmtt/m/n/9 Parameters.instWeilDataE\T1
+/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+Underfull \hbox (badness 2698) in paragraph at lines 477--485
+[]\T1/lmr/m/n/10.95 (+20) Nonemptiness of the type of split-ting char-ac-ters i
+s \T1/lmtt/m/n/10.95 nonempty_-
+
+Underfull \hbox (badness 3449) in paragraph at lines 486--492
+[][]\T1/lmr/bx/n/10.95 (+20) Definition 2.13. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/
+sc/9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Parameters.vacuumRoot\T1/lm
+r/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivatives/Field/
+[8]
+Underfull \hbox (badness 3291) in paragraph at lines 514--522
+\T1/lmtt/m/n/9 New/Derivatives/Field/ChosenPlaces\T1/lmr/m/n/9 (+20) )  [](also
+ \T1/lmtt/m/n/9 Data.IsChosen\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivativ
+es/
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/ueuf.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-euf.cfg) [9]
+Underfull \hbox (badness 7415) in paragraph at lines 562--568
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 2.18. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.hasLogBound_-deltaE\T1/lmr/
+m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivatives/Field/
+
+LaTeX Warning: Reference `lean:CMLattice' on page 10 undefined on input line 59
+0.
+
+
+LaTeX Warning: Reference `lean:CMLattice.θ' on page 10 undefined on input line
+ 591.
+
+
+Underfull \hbox (badness 1546) in paragraph at lines 609--615
+[][]\T1/lmr/bx/n/10.95 (+20) Proposition 2.19 \T1/lmr/m/n/10.95 (+20) (Frobe-ni
+us con-gru-ence)\T1/lmr/bx/n/10.95 (+20) . []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 CMLattice.exists_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 609--615
+\T1/lmtt/m/n/9 rescale_-theta_-eq_-pow_-mul_-one_-add_-smul\T1/lmr/m/n/9 (+20) 
+; \T1/lmtt/m/n/9 New/Derivatives/FormalGroup/
+[10] [11]
+Underfull \hbox (badness 1163) in paragraph at lines 729--733
+\OML/lmm/m/it/10.95 H\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 $z\OT1/lmr/m
+/n/10.95 (+20) )$ \T1/lmr/m/n/10.95 (+20) in-te-gral (\T1/lmtt/m/n/10.95 rescal
+e_-thetaProd_-eq_-mul_-expSubst\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/10.95 res
+cale_-
+[12]
+
+LaTeX Warning: Reference `lean:Space.vacElem' on page 13 undefined on input lin
+e 779.
+
+
+LaTeX Warning: Reference `lean:finHeisenbergOp' on page 13 undefined on input l
+ine 783.
+
+[13]
+
+LaTeX Warning: Reference `lean:CMLattice.chowla_selberg' on page 14 undefined o
+n input line 807.
+
+
+Underfull \hbox (badness 1616) in paragraph at lines 832--846
+\T1/lmtt/m/n/10.95 div_-mul_-areaScale_-sq \T1/lmr/m/n/10.95 (+20) of \T1/lmtt/
+m/n/10.95 New/Derivatives/Vacuum/IntegralVacuum\T1/lmr/m/n/10.95 (+20) ):
+[14]
+Underfull \hbox (badness 3323) in paragraph at lines 866--878
+[][]\T1/lmr/bx/n/10.95 (+20) Proposition 2.28 \T1/lmr/m/n/10.95 (+20) (Theta pr
+od-ucts along a tight frame)\T1/lmr/bx/n/10.95 (+20) . []\T1/lmr/m/n/9 (+20) (\
+T1/lmr/m/sc/9 (+20) Lean\T1/lmr/m/n/9 (+20) :
+
+Underfull \hbox (badness 10000) in paragraph at lines 866--878
+\T1/lmtt/m/n/9 Parameters.exists_-isResolutionProduct_-of_-isTightFrame\T1/lmr/
+m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivatives/
+
+LaTeX Warning: Reference `lean:IsThetaFunction' on page 15 undefined on input l
+ine 898.
+
+
+Underfull \hbox (badness 7397) in paragraph at lines 903--914
+\T1/lmr/m/n/10.95 (+20) and \T1/lmtt/m/n/10.95 Space.exists_-entireTheta_-eq_-o
+f_-isThetaFunction \T1/lmr/m/n/10.95 (+20) (\T1/lmtt/m/n/10.95 Lib/Weil/
+[15]
+Underfull \hbox (badness 10000) in paragraph at lines 944--951
+\T1/lmtt/m/n/9 IntegralVacuum\T1/lmr/m/n/9 (+20) )  [](also \T1/lmtt/m/n/9 Para
+meters.vacuumScale\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivatives/Vacuum/
+
+Underfull \hbox (badness 2302) in paragraph at lines 944--951
+\T1/lmtt/m/n/9 IntegralVacuum\T1/lmr/m/n/9 (+20) )  [][] \T1/lmr/m/n/10.95 (+20
+) Fix a nat-u-ral num-ber \T1/lmtt/m/n/10.95 P.vacuumBoundConst \T1/lmr/m/n/10.
+95 (+20) with
+
+Underfull \hbox (badness 10000) in paragraph at lines 956--966
+\T1/lmtt/m/n/9 intVacuum\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivatives/Va
+cuum/IntegralVacuum\T1/lmr/m/n/9 (+20) )  [](also \T1/lmtt/m/n/9 Parameters.
+
+Underfull \hbox (badness 2809) in paragraph at lines 956--966
+\T1/lmtt/m/n/9 standardData\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivatives
+/Vacuum/IntegralVacuum\T1/lmr/m/n/9 (+20) )  [][][] \T1/lmr/m/n/10.95 (+20) For
+ a space $\OML/lmm/m/it/10.95 V$
+
+Underfull \hbox (badness 5036) in paragraph at lines 969--978
+\T1/lmtt/m/n/9 norm_-ringEquiv_-intVacuum_-le\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n
+/9 New/Derivatives/Vacuum/IntegralVacuum\T1/lmr/m/n/9 (+20) )  [](also
+[16]
+Underfull \hbox (badness 10000) in paragraph at lines 994--1001
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 2.33 \T1/lmr/m/n/10.95 (+20) (Con-ju-gates
+ of jets)\T1/lmr/bx/n/10.95 (+20) . []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 (+20)
+ Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Parameters.exists_-
+
+Underfull \hbox (badness 7203) in paragraph at lines 994--1001
+\T1/lmtt/m/n/9 isJetConjugate_-translates\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 N
+ew/Derivatives/Vacuum/IntegralVacuum\T1/lmr/m/n/9 (+20) )  [][] \T1/lmr/m/it/10
+.95 (+20) Let
+[17]
+Underfull \hbox (badness 2181) in paragraph at lines 1061--1072
+[][]\T1/lmr/bx/n/10.95 (+20) Proposition 2.35 \T1/lmr/m/n/10.95 (+20) (Sta-bil-
+ity of stan-dard data)\T1/lmr/bx/n/10.95 (+20) . []\T1/lmr/m/n/9 (+20) (\T1/lmr
+/m/sc/9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Parameters.
+
+Underfull \hbox (badness 1968) in paragraph at lines 1092--1099
+[][]\T1/lmr/bx/n/10.95 (+20) Proposition 2.36. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m
+/sc/9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Parameters.exists_-isTight
+Frame_-coprime\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+Underfull \hbox (badness 3792) in paragraph at lines 1092--1099
+\T1/lmtt/m/n/9 Derivatives/Vacuum/ShortVectors\T1/lmr/m/n/9 (+20) )  [](also \T
+1/lmtt/m/n/9 Parameters.exists_-isTightFrame_-of_-
+[18]
+Underfull \hbox (badness 1142) in paragraph at lines 1137--1146
+[][]\T1/lmr/bx/n/10.95 (+20) Proposition 2.38 \T1/lmr/m/n/10.95 (+20) (Jet se-r
+ies of stan-dard data)\T1/lmr/bx/n/10.95 (+20) . []\T1/lmr/m/n/9 (+20) (\T1/lmr
+/m/sc/9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Parameters.
+
+Underfull \hbox (badness 10000) in paragraph at lines 1137--1146
+\T1/lmtt/m/n/9 exists_-jetSeries_-map_-eq_-thetaProd_-pow_-mul\T1/lmr/m/n/9 (+2
+0) ; \T1/lmtt/m/n/9 New/Derivatives/Vacuum/
+[19]
+Underfull \hbox (badness 5008) in paragraph at lines 1223--1233
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 2.40 \T1/lmr/m/n/10.95 (+20) (Di-vis-i-bil
+-ity at the primes that do not split)\T1/lmr/bx/n/10.95 (+20) .
+
+Underfull \hbox (badness 2671) in paragraph at lines 1223--1233
+[]\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/
+m/n/9 Parameters.norm_-jet_-minorProd_-jetSeries_-le\T1/lmr/m/n/9 (+20) ; \T1/l
+mtt/m/n/9 New/Derivatives/Vacuum/
+
+Underfull \hbox (badness 1769) in paragraph at lines 1223--1233
+\T1/lmtt/m/n/9 Divisibility\T1/lmr/m/n/9 (+20) )  [](also \T1/lmtt/m/n/9 Parame
+ters.norm_-schurJet_-jetSeries_-le_-of_-charges\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m
+/n/9 New/
+[20]
+Underfull \hbox (badness 4341) in paragraph at lines 1265--1275
+ \T1/lmr/m/n/10.95 (+20) 2.5.\T1/lmr/bx/n/10.95 (+20) The bound is at-tained.[]
+[] \T1/lmr/m/n/10.95 (+20) Files \T1/lmtt/m/n/10.95 New/Derivatives/Sharpness/
+
+Overfull \hbox (2.68518pt too wide) in paragraph at lines 1265--1275
+\T1/lmtt/m/n/10.95 OneCurve \T1/lmr/m/n/10.95 (-20) (354 lines; ``Deriva-tives 
+of in-te-gral ex-pan-sions''), \T1/lmtt/m/n/10.95 New/Derivatives/
+
+Underfull \hbox (badness 1466) in paragraph at lines 1265--1275
+\T1/lmr/m/n/10.95 (+20) theta prod-ucts''), \T1/lmtt/m/n/10.95 New/Derivatives/
+Sharpness/Couplings \T1/lmr/m/n/10.95 (+20) (623 lines;
+
+Underfull \hbox (badness 8075) in paragraph at lines 1265--1275
+\T1/lmr/m/n/10.95 (+20) ``Least val-u-a-tions along cou-plings''), \T1/lmtt/m/n
+/10.95 New/Derivatives/Sharpness/
+
+Overfull \hbox (1.72212pt too wide) in paragraph at lines 1288--1293
+[][]\T1/lmr/bx/n/10.95 (-20) Proposition 2.41. []\T1/lmr/m/n/9 (-20) (\T1/lmr/m
+/sc/9 (-20) Lean\T1/lmr/m/n/9 (-20) : \T1/lmtt/m/n/9 CMLattice.katz_-divisibili
+ty_-limit\T1/lmr/m/n/9 (-20) ; \T1/lmtt/m/n/9 New/Derivatives/
+
+Underfull \hbox (badness 1642) in paragraph at lines 1306--1313
+[][]\T1/lmr/bx/n/10.95 (+20) Definition 2.42 \T1/lmr/m/n/10.95 (+20) (Least val
+-u-a-tion)\T1/lmr/bx/n/10.95 (+20) . []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 (+20
+) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 CMLattice.LeastValLE\T1/lmr/m/n/9 (+
+20) ; \T1/lmtt/m/n/9 New/
+[21]
+Underfull \hbox (badness 3039) in paragraph at lines 1357--1369
+[][]\T1/lmr/bx/n/10.95 (+20) Definition 2.44 \T1/lmr/m/n/10.95 (+20) (Cou-pling
+ fam-i-lies)\T1/lmr/bx/n/10.95 (+20) . []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 (+
+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 IsCouplingFamily\T1/lmr/m/n/9 (+20
+) ; \T1/lmtt/m/n/9 New/
+[22]
+
+LaTeX Warning: Reference `lean:Data.localPrimeSum' on page 23 undefined on inpu
+t line 1414.
+
+
+LaTeX Warning: Reference `lean:Data.localPrimeSumTotal' on page 23 undefined on
+ input line 1415.
+
+
+Underfull \hbox (badness 3229) in paragraph at lines 1439--1439
+[]\T1/lmr/m/n/10.95 (+20) Table 2.3: Near pairs and the loss prod-uct (\T1/lmtt
+/m/n/10.95 New/
+
+Underfull \hbox (badness 10000) in paragraph at lines 1446--1446
+[]|\T1/lmtt/m/n/10.95 notMem_-bPlaces_-of_-two_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 1449--1449
+[]|\T1/lmtt/m/n/10.95 IsNearPair.exponent_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 1449--1449
+\T1/lmtt/m/n/10.95 unique\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/10.95 IsNearPai
+r.
+
+Underfull \hbox (badness 10000) in paragraph at lines 1452--1453
+[]|\T1/lmtt/m/n/10.95 padicValNat_-factorial_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 1452--1453
+\T1/lmtt/m/n/10.95 le_-add_-lossProduct\T1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 1452--1453
+\T1/lmtt/m/n/10.95 lossFactorCount_-div_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 1455--1455
+[]|\T1/lmtt/m/n/10.95 mul_-sum_-weight_-sub_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 1460--1460
+[]|\T1/lmtt/m/n/10.95 error_-le_-padicValNat_-
+[23] [24]
+Underfull \hbox (badness 10000) in paragraph at lines 1540--1547
+[][]\T1/lmr/bx/n/10.95 (+20) Proposition 2.48. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m
+/sc/9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.exists_-integral_-isT
+hetaFunction_-
+
+Underfull \hbox (badness 6173) in paragraph at lines 1540--1547
+\T1/lmtt/m/n/9 twelveTaylor_-eq\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivat
+ives/Sharpness/BoundAttained\T1/lmr/m/n/9 (+20) )  [][] \T1/lmr/m/it/10.95 (+20
+) Let $\OML/lmm/m/it/10.95 P$ \T1/lmr/m/it/10.95 (+20) be
+[25]
+Underfull \hbox (badness 10000) in paragraph at lines 1568--1574
+\T1/lmtt/m/n/9 Derivatives/Sharpness/BoundAttained\T1/lmr/m/n/9 (+20) )  [](als
+o \T1/lmtt/m/n/9 Data.exists_-le_-norm_-coeff_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 1596--1609
+\T1/lmtt/m/n/10.95 fourier_-coefficients\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/
+10.95 Lib/Weil/Construction/FourierInversion\T1/lmr/m/n/10.95 (+20) )
+
+Underfull \hbox (badness 3471) in paragraph at lines 1624--1628
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 2.50. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.norm_-map_-mul_-intVacuum_-
+le\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Derivatives/
+[26]) [27] [28] (./wrap.aux)
+
+LaTeX Warning: There were undefined references.
+
+ )
+(see the transcript file for additional information)</usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/amsfonts/euler/eufm10.pfb></usr/local/texlive/2026/
+texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026/texmf-dist
+/fonts/type1/public/lm/lmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/ty
+pe1/public/lm/lmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public
+/lm/lmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi6.
+pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/l
+ocal/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi9.pfb></usr/local/texliv
+e/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/public/lm/lmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
+c/lm/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.
+pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmss10.pfb></usr/
+local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmss8.pfb></usr/local/texli
+ve/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/lm/lmsy6.pfb></usr/local/texlive/2026/texmf-dist/fo
+nts/type1/public/lm/lmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/l
+mtt9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtti10.pfb>
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.
+pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msb
+m10.pfb>
+Output written on wrap.pdf (28 pages, 551504 bytes).
+Transcript written on wrap.log.

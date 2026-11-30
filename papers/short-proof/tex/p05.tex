@@ -1,0 +1,2064 @@
+% p05.tex -- Part P5, Spanning I: the second moment and its unfolding.
+% Units G019--G026 (editor's reference; unit numbers do not appear in the text).
+
+This part states the results of the folder \leanfile{New/Spanning} that lead to the statement
+that the translates of the Poincar\'e map of the data are spread over the target forms
+(Theorem~\leanref{Data.isSpread_goodPoincare}), from which Part~1 derives Theorem~B. It covers the
+subfolders \leanfile{SecondMoment}, \leanfile{Multiplicities}, \leanfile{Bessel},
+\leanfile{Unfolding} and twelve files of \leanfile{RemainingTerms} (48 files, 30{,}177 lines). The
+order is: linear algebra of second moments (\S\ref{ssec:p5-moments}); the application to the data,
+with the moment bounds as inputs (\S\ref{ssec:p5-spanning}); equality of multiplicities
+(\S\ref{ssec:p5-mult}); Bessel functions at a real place (\S\ref{ssec:p5-bessel}); fillings
+(\S\ref{ssec:p5-filling}); the unfolding (\S\ref{ssec:p5-unfolding}); the moment bounds and the
+Poincar\'e series (\S\ref{ssec:p5-momentbounds}); first tools for the remaining terms
+(\S\ref{ssec:p5-tools}). The part exports the definitions of near isometry, spread family, Bessel
+system, filling and amplitude sum, the map $\Poin$ and the dimension statements for the target
+forms.
+
+\smallskip
+\emph{Taken from other parts.} From Part~1: the data $\Dat$ and its numbers, the mark \LOG. From
+Part~3: $\Poin$ at a point (Definition~\leanref{Data.poincareAt}) with
+Lemma~\leanref{inner_poincareAt}, the forms of principal level, the good forms and the target
+forms (Definitions~\leanref{Data.principalForms}, \leanref{Data.goodForms},
+\leanref{Data.targetForms}), $\Wsp{j}$ (\leanref{Data.spaceW}), the doubled parameter
+(\leanref{Data.paramW}), $\ez$ with Lemma~\leanref{Data.isCentralProj_e₀}. From Part~6:
+Theorems~\leanref{secondMoment_remainingTerms_le}, \leanref{linkSecondMoment_le_of_le_meetNorm},
+\leanref{linkSecondMoment_isOpenElement_le}, \leanref{re_coeff_one_sub_sum_tupleIdem_le},
+\leanref{exists_hasLocalBounds_of_isCutBessel} and Definition~\leanref{SieveSystem}. From Part~7:
+the single lift (\leanref{Data.singleLift}) and Lemma~\leanref{Data.exists_isSteep}. From Part~10:
+Definition~\leanref{IsSteep} and Theorem~\leanref{IsSteep.exists_isStationary}. From the inputs:
+Input~\leanref{trace_eq_of_isCuspidalAt}.
+
+% =====================================================================
+\subsection{Functions of positive type, near isometries, spread families}\label{ssec:p5-moments}
+% =====================================================================
+
+File \leanfile{New/Spanning/SecondMoment/PositiveType} (211 lines; ``Functions of positive type and
+singular minors'') and file \leanfile{New/Spanning/SecondMoment/FewTranslates} (551 lines; ``Few
+translates fill''). Neither file refers to the data. The idea of the second file: if a map
+$B\colon\mathcal S\to\mathcal T$ is close to an isometry and the operators $B\adj\rho(s)B$,
+$s\in\Gamma$, are small in mean square, then by Cauchy--Schwarz the translates $\rho(s)B$ cannot
+all map a large subspace into a given subspace of $\mathcal T$; a greedy choice then finds few
+translates whose images span almost all of $\mathcal T$.
+
+\begin{lemma}\lean{card_mul_sum_det_eq_zero_le}{New/Spanning/SecondMoment/PositiveType}
+\label{lem:p5-postype}
+Let $G$ be a finite group, $H$ a complex inner product space, $u\colon G\to H$ a map, $\F$ a finite
+field with $q$ elements, $n$ and $m$ finite index sets, $\pi\colon G\to\GL_n(\F)$ a homomorphism,
+$A_0,A_1$ two $n\times m$ matrices over $\F$, and $\Theta\colon G\to\R$. Let $Y$ be real. Suppose:
+\begin{enumerate}
+\item $\Theta(s)\ge 0$ for all $s$, and $\inner{u(a)}{u(b)}=\Theta(a^{-1}b)$ for all $a,b\in G$;
+\item $Y\ge 0$;
+\item for every $v\in\F^m$, $v\ne0$, with $g^{-\mathsf T}$ the inverse transpose of $g$:
+ \[\sum_{s\,:\,A_0v=\pi(s)A_0v}\Theta(s)\le Y\qquad\text{and}\qquad
+ \sum_{s\,:\,A_1v=\pi(s)^{-\mathsf T}A_1v}\Theta(s)\le Y .\]
+\end{enumerate}
+Then
+\[
+ q\cdot\sum_{s\,:\,\det(A_1^{\mathsf T}\pi(s)A_0)=0}\Theta(s)\ \le\ 2\sum_{s\in G}\Theta(s)
+ +q^{\abs m}\sqrt{q^{\abs n}}\cdot Y .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a primitive additive character $\psi$ of $\F$ and put $Z(s)=A_1^{\mathsf T}\pi(s)A_0$. For
+$y,v\in\F^m$ nonzero, $(yZ(s))\cdot v=(A_1y)\cdot(\pi(s)A_0v)$, and
+the lemma \leanname{re_sum_addChar_dotProduct_mul_le} of the file (a Cauchy--Schwarz bound for
+$\re\sum_s\psi(x\cdot\pi(s)z)\Theta(s)$ in terms of the two sums over stabilisers) with (3) gives
+$\re\sum_s\psi((yZ(s))\cdot v)\Theta(s)\le\sqrt{q^{\abs n}}\,Y$. If $y=0$ or $v=0$ the sum is
+$\sum_s\Theta(s)$. The mean over $v$ of $\psi((yZ(s))\cdot v)$ is $1$ if $yZ(s)=0$ and $0$
+otherwise (\leanname{expect_addChar_dotProduct}), so averaging over $v$ and summing over $y$ gives
+$\sum_y\sum_{s:\,yZ(s)=0}\Theta(s)\le 2\sum_s\Theta(s)+q^{\abs m}\sqrt{q^{\abs n}}\,Y$. A singular
+$m\times m$ matrix has at least $q$ row vectors in its left kernel
+(\leanname{card_le_card_filter_vecMul_eq_zero}); with $\Theta\ge0$ this bounds the left side from
+below by $q\sum_{s:\det Z(s)=0}\Theta(s)$.
+\end{proof}
+
+In the rest of this subsection $\mathcal S$, $\mathcal T$ are finite-dimensional complex inner
+product spaces; $\mathrm{pr}_U$ is the orthogonal projection onto a subspace $U$
+(\leanname{orthoProj}).
+
+\begin{definition}\lean{hilbertSchmidtNorm}{New/Spanning/SecondMoment/FewTranslates}
+\leanalso{IsNearIsometry}{New/Spanning/SecondMoment/FewTranslates}
+\leanalso{IsSpread}{New/Spanning/SecondMoment/FewTranslates}\label{def:p5-spread}
+\begin{enumerate}
+\item For a linear map $A\colon\mathcal S\to\mathcal T$, the Hilbert--Schmidt norm
+ $\norm{A}_{\mathrm{HS}}$ is the norm of the vector $(A e_i)_i\in\mathcal T^{\dim\mathcal S}$, for
+ the orthonormal basis $(e_i)$ of $\mathcal S$ given by Mathlib's \leanname{stdOrthonormalBasis}.
+\item For a real $\varepsilon$, $A$ is a \emph{near isometry with defect $\varepsilon$}
+ (\leanname{IsNearIsometry A ε}) if for every subspace $U$ of $\mathcal S$
+ \[\dim U-\varepsilon\dim\mathcal S\ \le\ \norm{A\circ\mathrm{pr}_U}_{\mathrm{HS}}^{2}.\]
+\item Let $\mathcal I$ be a type, $\mathcal V$ a complex vector space, $\mathcal W$ a complex
+ module, $B=(B_s)_{s\in\mathcal I}$ a family of linear maps $\mathcal V\to\mathcal W$ and $\eta$
+ real. The family is \emph{spread with defect $\eta$} (\leanname{IsSpread B η}) if for every
+ subspace $L$ of $\mathcal W$, with $\alpha=\dim L/\dim\mathcal W$, there is $s\in\mathcal I$ with
+ \[\dim B_s^{-1}(L)\ \le\ \bigl((1+\alpha)/2+\eta\bigr)\cdot\dim\mathcal V .\]
+ Here $\dim$ is Mathlib's \leanname{finrank} (zero for a space of infinite dimension), the
+ quotient is a quotient of real numbers, and $x/0=0$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{isSpread_of_second_moment}{New/Spanning/SecondMoment/FewTranslates}
+\label{thm:p5-onetranslate}
+Let $\Gamma$ be a finite group and $\rho$ a representation of $\Gamma$ on $\mathcal T$. Let
+$\mathrm{pr}_0$ be an endomorphism of $\mathcal T$, $B\colon\mathcal S\to\mathcal T$ linear and
+$\varepsilon$ real. Suppose:
+\begin{enumerate}
+\item $\inner{\rho(s)x}{\rho(s)y}=\inner xy$ for all $s\in\Gamma$ and $x,y\in\mathcal T$;
+\item $\mathrm{pr}_0$ is a symmetric projection and commutes with every $\rho(s)$;
+\item $\varepsilon\ge0$;
+\item $\mathrm{pr}_0\circ B$ is a near isometry with defect $\varepsilon$;
+\item $\dim\range(\mathrm{pr}_0)\cdot\sum_{s\in\Gamma}\norm{B\adj\rho(s)B}_{\mathrm{HS}}^2
+ \ \le\ \#\Gamma\cdot\bigl((1+\varepsilon)(\dim\mathcal S)^2\bigr)$.
+\end{enumerate}
+Then the family $s\mapsto\mathrm{pr}_0\,\rho(s)\,B$, read as maps
+$\mathcal S\to\range(\mathrm{pr}_0)$, is spread with defect $\tfrac32\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+Let $L\subseteq\range(\mathrm{pr}_0)$, let $W$ be its image in $\mathcal T$ and
+$\alpha$ the quotient of $\dim L$ by $d_0=\dim\range(\mathrm{pr}_0)$. Then
+$\dim W=\alpha d_0$, also when $d_0=0$.
+\begin{enumerate}
+\item By Cauchy--Schwarz for the vectors of the operators $\rho(s)BB\adj\rho(s)^{-1}$
+ (\leanname{sq_sum_hilbertSchmidtNorm_orthoProj_comp_le}, which uses (1)),
+ $\bigl(\sum_s\norm{\mathrm{pr}_W\rho(s)B}^2\bigr)^2\le\dim W\cdot\#\Gamma\cdot
+ \sum_s\norm{B\adj\rho(s)B}^2$. With (5) the right side is at most
+ $\alpha(1+\varepsilon)(\#\Gamma\dim\mathcal S)^2\le\bigl(\tfrac{\alpha+1+\varepsilon}{2}\bigr)^2
+ (\#\Gamma\dim\mathcal S)^2$ by the inequality of the arithmetic and geometric means.
+\item Hence some $s$ has $\norm{\mathrm{pr}_W\rho(s)B}^2\le\tfrac{\alpha+1+\varepsilon}2
+ \dim\mathcal S$.
+\item Let $W'$ be the preimage of $L$ under $\mathrm{pr}_0\rho(s)B$. For $x\in W'$,
+ $\rho(s)\mathrm{pr}_0Bx=\mathrm{pr}_W\rho(s)Bx$: by (2) the left side is
+ $\mathrm{pr}_0\rho(s)Bx\in W$, and $\rho(s)Bx-\mathrm{pr}_0\rho(s)Bx$ is orthogonal to
+ $W\subseteq\range(\mathrm{pr}_0)$. Therefore, $\rho(s)$ being an isometry by (1),
+ $\norm{\mathrm{pr}_0B\,\mathrm{pr}_{W'}}_{\mathrm{HS}}\le\norm{\mathrm{pr}_W\rho(s)B}_{\mathrm{HS}}$.
+\item By (4) for $U=W'$, $\dim W'-\varepsilon\dim\mathcal S\le
+ \norm{\mathrm{pr}_0B\mathrm{pr}_{W'}}^2$; with step~2,
+ $\dim W'\le\bigl(\tfrac{1+\alpha}2+\tfrac32\varepsilon\bigr)\dim\mathcal S$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}\lean{IsSpread.exists_few_le_finrank_iSup_range}{New/Spanning/SecondMoment/FewTranslates}
+\label{thm:p5-few}
+Let $\mathcal V$, $\mathcal W$ be finite-dimensional complex vector spaces with $\mathcal V\ne0$
+and $0<\dim\mathcal W$, let $B=(B_s)_{s\in\mathcal I}$ be a family of linear maps
+$\mathcal V\to\mathcal W$ and $\varepsilon$ a real number with $0<\varepsilon<1/16$. Suppose that
+$B$ is spread with defect $\tfrac32\varepsilon$. Then there is a finite set $t\subseteq\mathcal I$
+with
+\begin{align*}
+ \#t\cdot\dim\mathcal V&\le\tfrac52\bigl(1+\log\bigl((16\varepsilon)^{-1}\bigr)\bigr)
+ \dim\mathcal W,\\
+ (1-16\varepsilon)\dim\mathcal W&\le\dim\sum_{s\in t}\range B_s .
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Put $\mathrm{rate}=2\dim\mathcal V/(5\dim\mathcal W)>0$. One step
+(\leanname{IsSpread.exists_codim_le}): if a subspace $L$ of $\mathcal W$ has
+$16\varepsilon\dim\mathcal W<\dim\mathcal W-\dim L$, the spread property for $L$ gives $s$ with
+$\dim\mathcal W-\dim(L+\range B_s)\le(1-\mathrm{rate})(\dim\mathcal W-\dim L)$, by rank--nullity
+for $B_s$ modulo $L$. At $L=0$ this shows $\mathrm{rate}\le1$. By induction on $l$
+(\leanname{IsSpread.exists_codim_le_max}) there is, for every natural number $l$, a set $t$ with
+$\#t\le l$ and $\dim\mathcal W-\dim\sum_{s\in t}\range B_s\le
+\max\bigl(16\varepsilon,\exp(-l\cdot\mathrm{rate})\bigr)\dim\mathcal W$. Take
+$l=\ceil{\log((16\varepsilon)^{-1})/\mathrm{rate}}$; then
+$\log((16\varepsilon)^{-1})\le l\cdot\mathrm{rate}\le1+\log((16\varepsilon)^{-1})$, the maximum
+is $16\varepsilon$, and $\#t\dim\mathcal V\le l\dim\mathcal V=\tfrac52(l\cdot\mathrm{rate})
+\dim\mathcal W$.
+\end{proof}
+
+\begin{lemma}\lean{finrank_biSup_range_le}{New/Spanning/SecondMoment/FewTranslates}
+Let $\mathcal V$, $\mathcal W$ be finite-dimensional complex vector spaces, $(B_s)_{s\in\mathcal I}$
+linear maps $\mathcal V\to\mathcal W$, $t$ a finite subset of $\mathcal I$ and $U$ a subspace of
+$\mathcal V$. Then, as real numbers,
+\[\dim\sum_{s\in t}\range B_s\ \le\ \dim\sum_{s\in t}B_s(U)+\#t\cdot(\dim\mathcal V-\dim U).\]
+\end{lemma}
+
+\begin{proof}
+Choose a complement $C$ of $U$; the span of the ranges is the sum of the spans of the $B_s(U)$ and
+of the $B_s(C)$, and $\dim\sum_{s\in t}B_s(C)\le\#t\cdot\dim C$
+(\leanname{finrank_biSup_map_le}).
+\end{proof}
+
+{\sloppy Four further lemmas of \leanfile{FewTranslates} are cited later. (a)
+\leanname{isNearIsometry_of_hilbertSchmidtNorm_le}: if $\varepsilon\ge0$ and
+$\norm{A\adj A-1}_{\mathrm{HS}}^2\le\varepsilon^2\dim\mathcal S$, then $A$ is a near isometry with
+defect $\varepsilon$. (b) \leanname{IsNearIsometry.mono}: the defect may be increased. (c)
+\leanname{IsNearIsometry.finrank_range_pos}: if $\mathcal S\ne0$, $\mathrm{pr}_0$ is an
+endomorphism of $\mathcal T$ and $\mathrm{pr}_0\circ B$ is a near isometry with defect
+$\varepsilon<1$, then $0<\dim\range(\mathrm{pr}_0)$. (d) \leanname{IsNearIsometry.proj_comp}: if
+$A$ is a near isometry with defect $\varepsilon$, $\mathrm{pr}$ a symmetric projection of
+$\mathcal T$ and $\norm{(1-\mathrm{pr})A}_{\mathrm{HS}}^2\le\delta\dim\mathcal S$, then
+$\mathrm{pr}\circ A$ is a near isometry with defect $\varepsilon+\delta$.\par}
+
+% =====================================================================
+\subsection{The spanning statement for the Poincar\'e map of the data}\label{ssec:p5-spanning}
+% =====================================================================
+
+File \leanfile{New/Spanning/SecondMoment/SpanningTheorem} (368 lines; ``The dimension of the
+target and one good translate of the Poincar\'e map''). The file applies
+Theorem~\ref{thm:p5-onetranslate} to the map $\Poin$ of Definition~\ref{def:p5-poincare}
+(\S\ref{ssec:p5-momentbounds}), with $\Gamma=\Gbar$, $\rho$ the representation of $\Gbar$ on the
+forms of principal level on $\Ysp0$ (\leanname{D.principalRep (D.spaceY 0)}) and
+$\mathrm{pr}_0=\rho(\ez)$. The two hypotheses (4), (5) are obtained from the unfolding identity
+(Theorem~\ref{thm:p5-blocksD}) and from the three moment bounds of \S\ref{ssec:p5-momentbounds}.
+The factor $\deg\cdot\mathrm{mass}$ that bounds the dimension of the target cancels the
+denominator of the main amount $\mathcal D_{\mathrm{main}}$ of the second moment.
+
+Notation, defined in \S\S\ref{ssec:p5-filling}--\ref{ssec:p5-unfolding}: $S$ is the filling
+of the data (Choice~\ref{ch:p5-filling}), with classes $\mathrm{Cl}_S$, Bessel coordinates
+$I_S$, $d_S=\#\mathrm{Cl}_S\cdot\#I_S$, degree $\deg_S$, covolume $\nu_S$, finite group
+$\Gbar_S$ and $\mathcal D_{\mathrm{main}}=d_S^2/(\deg_S\cdot\mathrm{mass}(\fE,r))$;
+$\mathrm{mass}(\fE,r)$ is the library's \leanname{mass} (\leanfile{Lib/Adelic/Unitary/Defs}), the
+class sum of $1$ for the standard space of rank $r$ and its standard level. For the data,
+$\Gbar_S$ is identified with $\Gbar$ by uncurrying the index, and
+\leanname{D.levelRepresentation} is $\rho$ read on $\Gbar_S$.
+
+\begin{theorem}\lean{Data.targetDim_le_card_mul_besselDegree_mul_mass}{New/Spanning/SecondMoment/SpanningTheorem}% alias labels for the short names used in OUTLINE.md
+\label{lean:targetDim_le_card_mul_besselDegree_mul_mass}
+\label{thm:p5-targetdim}
+For the data $\Dat$, as real numbers:
+$\dimT\ \le\ \#\Gbar\cdot\deg_S\cdot\mathrm{mass}(\fE,r)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\leanref{Data.targetDim_eq_finrank_goodForms_spaceW} at $j=m$ ($1\le m$ \LOG), $\dimT$
+is the dimension of the good forms on $\Wsp m$, a subspace of the forms of principal level on
+$\Wsp m$. The latter space has dimension
+$\#\Gbar\cdot\mathrm{mass}(\fE,r)\cdot\prod_v d(v)$, $d(v)$ the formal degree of the parameter
+\leanname{D.paramW v} for the signs all equal to $+1$
+(\leanname{finrank_principalForms_spaceW}): $\Wsp m$ is definite, the forms of principal level
+are identified with algebraic forms (\leanname{Space.algFormEquiv}), the intersections of the
+rational points with the conjugates of the chosen level are trivial
+(\leanname{D.classAut_eq_bot_of_le_chosenLevel}, which uses $r\le2\nj m$ \LOG), so that the number
+of double cosets is the class sum of $1$, equal to $\#\Gbar\cdot\mathrm{mass}(\fE,r)$, and the
+dimension of the weight space is $\prod_vd(v)$ (\leanname{IsHCParam.prod_formalDegree}). Finally
+$\prod_vd(v)=\deg_S$: both are the value of \leanname{weylDimensionPoly} at the parameter, by the
+field \leanname{deg_eq} of Lemma~\ref{lem:p5-existsbessel} and by the library statement
+\leanname{Orbital.harish_chandra_degree_and_orbital}
+(\leanfile{Lib/DiscreteSeries/Character/FormalDegree}).
+\end{proof}
+
+\begin{definition}\lean{Data.goodPoincare}{New/Spanning/SecondMoment/SpanningTheorem}
+\label{def:p5-goodpoincare}
+For the data $\Dat$ and $\gamma\in\Gbar$, the linear map
+$\Dat.\mathrm{goodPoincare}(\gamma)$ from the source forms to the target forms is
+$\#\Gbar\cdot\rho(\ez)\circ\rho(\gamma)\circ\Poin$, where $\rho(\ez)$ is corestricted to its range
+(the composite of \leanname{D.goodProjTranslate γ},
+\leanfile{New/Spanning/Unfolding/FillingAdmissible}, with $\Poin$).
+\end{definition}
+
+The file also defines the positive real number
+$c_{\Poin}=\bigl(\vol(J)\cdot\nu_S\bigr)^{-1/2}$ (\leanname{D.poincareScale}), $J$ the principal
+level of $S$, and the \emph{scaled Poincar\'e map}
+$P=c_{\Poin}\cdot\Poin\circ\kappa_{\Dat}^{-1}\colon\C^{\mathrm{Cl}_S\times I_S}\to
+\{\text{forms of principal level on }\Ysp0\}$ (\leanname{D.scaledPoincare}), where
+$\kappa_{\Dat}$ is the linear isomorphism of the source forms with the Euclidean space
+$\C^{\mathrm{Cl}_S\times I_S}$ of \S\ref{ssec:p5-momentbounds}
+(\leanname{D.sourceFormCoords}). The standard inner product of that space serves as the inner
+product of the source.
+
+\begin{theorem}[Unfolding]\lean{Data.hasAmplitudeBlocks_scaledPoincare}{New/Spanning/SecondMoment/SpanningTheorem}% alias labels for the short names used in OUTLINE.md
+\label{lean:hasAmplitudeBlocks_scaledPoincare}
+\label{thm:p5-blocksD}
+For the data $\Dat$, the scaled Poincar\'e map $P$ has amplitude blocks for
+\leanname{D.levelRepresentation} in the sense of Definition~\ref{def:p5-blocks}: for every
+$s\in\Gbar_S$ and all $(c,i),(c',i')\in\mathrm{Cl}_S\times I_S$,
+\[
+ \inner{\rho(s)P e_{(c',i')}}{P e_{(c,i)}}
+ \ =\ A^{\mathrm{full}}_{\mathrm{univ}}(c,s,c')_{(i,i')}\,/\,\nu_S ,
+\]
+with the amplitude sum of Definition~\ref{def:p5-amplitude} over the set of all rational points.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:p5-seriesperiod}, $\Poin\circ\kappa_{\Dat}^{-1}$ is the map
+\leanname{poincareMap} of the fit $\Dat.\mathrm{filling\_fits}$ (Lemma~\ref{lem:p5-fits}). By
+Theorem~\ref{thm:p5-petersson}, applied to a lift $k$ of $s$ to the standard level
+(\leanname{liftResidue}), the inner products of the translates of this map are $\vol(J)$ times the
+amplitude sums; $\vol(J)>0$, and \leanname{hasAmplitudeBlocks_smul_of_inner_eq}
+(\leanfile{New/Spanning/Unfolding/Moments}) turns this into the statement for the multiple by
+$(\vol(J)\nu_S)^{-1/2}$. The hypothesis that $S$ is admissible is the instance of
+Theorem~\ref{thm:p5-admissibleD}.
+\end{proof}
+
+\begin{theorem}\sloppy\lean{Data.bad_types_rare}{New/Spanning/SecondMoment/SpanningTheorem}% alias labels for the short names used in OUTLINE.md
+\label{lean:bad_types_rare}
+\label{thm:p5-badtypes}
+For the data $\Dat$ and $i\in\{0,1\}$ let $g_i$ (\leanname{D.goodIdempotentAbove i}) be the
+element of the group algebra of $\prod_{w}\GL_r(\Fw)$, $w$ over the chosen places above $p_i$,
+equal to the sum of the idempotents \leanname{tupleIdem} of the tuples in
+\leanname{goodTuples (P.q₂ D.towerExp) r}. Then:
+\begin{enumerate}
+\item for both $i$, $g_i$ is a central idempotent (\leanname{IsCentralProj});
+\item the tensor element $g_0\otimes g_1$ (\leanname{piTensorElem}) acts, through the
+ representation \leanname{D.levelRepresentation}, as $\rho(\ez)$;
+\item for both $i$, $\re\bigl((1-g_i)(1)\bigr)\le(b^8)^{-1}/2$, where $(1-g_i)(1)$ is the
+ coefficient at the unit element.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) is \leanname{isCentralProj_sum_tupleIdem}; (2) is the lemma
+\leanname{D.levelRepresentation_goodIdempotentAbove_eq} of the file. (3)
+(\leanname{D.re_coeff_one_sub_goodIdempotentAbove_le}) Apply
+Lemma~\leanref{re_coeff_one_sub_sum_tupleIdem_le} of Part~6 to the $f$ chosen places above $p_i$
+(\leanname{card_chosenPlaces}), whose residue fields have $q=p_i$ elements
+(\leanname{card_resField_eq_levelPrime}), with $M=q_2$ (\leanname{P.q₂ D.towerExp}), with
+$\varepsilon=(1+q_2+2r)/p_i$ and with $L=9\lambda$, where $\lambda$ is the number
+\leanname{D.logB} of the data (written $\log b$ in Part~1). Its hypotheses are $1<r$, $r<p_i$,
+$\varepsilon\le1$ and $2r\bigl(2r\log p_i+1\bigr)\cdot9\lambda\le f$, each of them \LOG. It gives
+\[\re\bigl((1-g_i)(1)\bigr)\ \le\ f\cdot\frac{1+q_2+2r}{p_i}+\exp(-9\lambda),\]
+and the right side is at most $(b^8)^{-1}/2$ \LOG.
+\end{proof}
+
+\begin{theorem}\lean{Data.isNearIsometry_e₀_comp_scaledPoincare}{New/Spanning/SecondMoment/SpanningTheorem}% alias labels for the short names used in OUTLINE.md
+\label{lean:isNearIsometry_e₀_comp_scaledPoincare}
+\leanalso{Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le}{New/Spanning/SecondMoment/SpanningTheorem}% alias labels for the short names used in OUTLINE.md
+\label{lean:sum_hilbertSchmidtNorm_scaledPoincare_sq_le}
+\label{thm:p5-twohyp}
+For the data $\Dat$:
+\begin{enumerate}
+\item $\rho(\ez)\circ P$ is a near isometry with defect $5\,(b^4)^{-1}$;
+\item for a given structure of finite type on $\Gbar$ (an instance hypothesis),
+ \[\sum_{\gamma\in\Gbar}\norm{P\adj\rho(\gamma)P}_{\mathrm{HS}}^2\ \le\
+ (1+9/b^4)\cdot\mathcal D_{\mathrm{main}} .\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Rewrite $\rho(\ez)$ by Theorem~\ref{thm:p5-badtypes}\,(2) and apply
+Theorem~\ref{thm:p5-blocks-iso} to Theorem~\ref{thm:p5-blocksD}, to the unitarity of the
+representation and to Theorem~\ref{thm:p5-badtypes}\,(1), (3). (2) Theorem~\ref{thm:p5-blocks-sum}
+gives the bound for the sum over $\Gbar_S$; the two sums correspond under uncurrying.
+\end{proof}
+
+\begin{lemma}\lean{Data.finrank_targetForms_ne_zero}{New/Spanning/SecondMoment/SpanningTheorem}% alias labels for the short names used in OUTLINE.md
+\label{lean:finrank_targetForms_ne_zero}
+\label{lem:p5-targetne}
+For the data $\Dat$, the dimension of the space of target forms is not $0$.
+\end{lemma}
+
+\begin{proof}
+The target forms are the range of $\rho(\ez)$; apply \leanname{IsNearIsometry.finrank_range_pos}
+to Theorem~\ref{thm:p5-twohyp}\,(1), with $5(b^4)^{-1}<1$ \LOG; the
+source $\C^{\mathrm{Cl}_S\times I_S}$ is not zero since both index sets are nonempty.
+\end{proof}
+
+\begin{theorem}\lean{Data.isSpread_goodPoincare}{New/Spanning/SecondMoment/SpanningTheorem}% alias labels for the short names used in OUTLINE.md
+\label{lean:isSpread_goodPoincare}
+\label{thm:p5-spreadgood}
+For the data $\Dat$, the family $\gamma\mapsto\Dat.\mathrm{goodPoincare}(\gamma)$,
+$\gamma\in\Gbar$, is spread with defect $\tfrac32\cdot(8b^2)^{-1}$: for every subspace $L$ of the
+target forms, with $\alpha=\dim L/\dimT$, there is $\gamma\in\Gbar$ such that the preimage of $L$
+under $\Dat.\mathrm{goodPoincare}(\gamma)$ has dimension at most
+$\bigl((1+\alpha)/2+\tfrac32(8b^2)^{-1}\bigr)$ times the dimension of the space of source forms.
+\end{theorem}
+
+\begin{proof}
+We verify the hypotheses of Theorem~\ref{thm:p5-onetranslate} for $\Gamma=\Gbar$, $\rho$,
+$\mathrm{pr}_0=\rho(\ez)$, $B=P$ and $\varepsilon=(8b^2)^{-1}$. (1) Right translation preserves
+the inner product of forms (\leanname{Space.inner_formRep}). (2) $\ez$ is a central idempotent
+(Lemma~\leanref{Data.isCentralProj_e₀}), so $\rho(\ez)$ commutes with $\rho(\gamma)$ and is a
+symmetric projection (\leanname{IsCentralProj.isSymmetricProjection}). (4) By
+Theorem~\ref{thm:p5-twohyp}\,(1) and \leanname{IsNearIsometry.mono}, since
+$5(b^4)^{-1}\le(8b^2)^{-1}$ \LOG. (5) Multiply Theorem~\ref{thm:p5-twohyp}\,(2) by the bound of
+Theorem~\ref{thm:p5-targetdim}: the factor $\deg_S\cdot\mathrm{mass}(\fE,r)$ cancels the
+denominator of $\mathcal D_{\mathrm{main}}$ and leaves
+$\dimT\cdot\sum_\gamma\norm{P\adj\rho(\gamma)P}^2\le\#\Gbar\,(1+9/b^4)\,d_S^2$
+(\leanname{targetDim_mul_sum_hilbertSchmidtNorm_sq_le}); $d_S$ is the dimension of the source
+(\leanname{finrank_source_eq_sourceDim}) and $9/b^4\le(8b^2)^{-1}$ \LOG. The theorem gives the
+statement for $\gamma\mapsto\rho(\ez)\rho(\gamma)P$; the scalars $\#\Gbar$ and $c_{\Poin}$ are
+nonzero and $\kappa_{\Dat}$ is an isomorphism, so the dimensions of the preimages are those for
+$\Dat.\mathrm{goodPoincare}(\gamma)$.
+\end{proof}
+
+% =====================================================================
+\subsection{Equality of multiplicities}\label{ssec:p5-mult}
+% =====================================================================
+
+File \leanfile{New/Spanning/Multiplicities/HeckeEigensystems} (490 lines; ``Spherical Hecke
+operators away from the level, and eigensystems'') and file
+\leanfile{New/Spanning/Multiplicities/EqualMultiplicities} (412 lines; ``Equality of
+multiplicities''). The idea: an operator that is spherical away from the chosen places, multiplied
+by an idempotent \leanname{tupleIdem} of a good tuple family, is given by a test function that is
+cuspidal at one chosen place; the library's comparison of traces
+(Input~\leanref{trace_eq_of_isCuspidalAt}) then gives the same trace on the forms of principal
+level of two hermitian spaces of rank $r$ whose signs differ only at the infinite places.
+
+In this subsection $\epsilon,\epsilon'$ are sign vectors on the index set \leanname{D.RowIndex}
+(of cardinality $r$) and $V$, $V'$ hermitian spaces over $\fE$ with these signs
+(\leanname{Space D.E D.RowIndex ε}); $\rho_V$ is the representation of the finite adelic unitary
+group $\Gf$ on the forms of principal level on $V$. The \emph{gap hypothesis for $\epsilon$} is
+the instance hypothesis that for every infinite place $v$ the integer vector
+\leanname{D.paramW v}, read as a parameter for the signs $\epsilon$, satisfies
+\leanname{HCParam.HasGap D.gap} (\leanfile{Lib/DiscreteSeries/FlenstedJensen/Defs}): its entries
+$l_i$ are pairwise distinct, $l_i+r-1$ is even for all $i$, and $2\gap\le\abs{l_i-l_j}$ whenever
+$\epsilon_i\ne\epsilon_j$.
+
+\begin{definition}\lean{Data.heckeAlgebra}{New/Spanning/Multiplicities/HeckeEigensystems}
+\label{def:p5-hecke}
+Let $G^{M}$ (\leanname{D.offLevelGroup}) be the subgroup of $\Gf$ of the elements with component
+$1$ at every chosen place, and \leanname{D.sphericalAlgebra} the subalgebra of $\C[G^{M}]$ of the
+elements whose image in $\C[\Gf]$ lies in the library's \leanname{universalLevelAlgebra} of the
+chosen level (the elements that preserve the vectors fixed by the chosen level in every complex
+representation of $\Gf$; \leanfile{Lib/Adelic/TraceFormula/LevelAlgebra}).
+\begin{enumerate}
+\item The \emph{Hecke algebra away from the chosen places}, \leanname{D.heckeAlgebra}, is the
+ subalgebra of $\prod_{\epsilon,V}\End(\text{forms of principal level on }V)$, the product over
+ all sign vectors and all hermitian spaces with these signs, of the families $T=(T_V)$ for which
+ there is $\xi\in$ \leanname{D.sphericalAlgebra} with $T_VF=\rho_V(\xi)F$ for all $\epsilon$, $V$
+ and $F$.
+\item For a pair $x=(w,i)$ of a finite place of $\fE$ and a natural number,
+ \leanname{D.heckeOperator x} $\in$ \leanname{D.heckeAlgebra} is the family
+ $V\mapsto T_{w,i}$ (the library's \leanname{heckeSplit}, restricted to the forms of principal
+ level) if $w\ne\bar w$ and neither $w$ nor $\bar w$ is a chosen place
+ (\leanname{D.IsSplitOffLevel w}), and $0$ otherwise.
+\item For $\lambda\colon\{\text{finite places of }\fE\}\times\N\to\C$, the \emph{eigenpart}
+ \leanname{D.eigenPart V λ} is the intersection over all $x$ of the eigenspaces of
+ $(\leanname{D.heckeOperator x})_V$ for the eigenvalue $\lambda(x)$ (so it is $0$ unless
+ $\lambda(w,i)=0$ at the pairs where the operator is $0$).
+\item \leanname{D.heckeOnGood V} is the homomorphism of monoids from the algebra
+ \leanname{D.heckeAlgebra} to the endomorphisms of the good forms on $V$, $T\mapsto T_V$ restricted (the good forms are the
+ range of $\rho_V(\ez)$, which commutes with $T_V$).
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\sloppy\lean{Data.trace_mul_tupleIdem_eq}{New/Spanning/Multiplicities/EqualMultiplicities}% alias labels for the short names used in OUTLINE.md
+\label{lean:trace_mul_tupleIdem_eq}
+\label{lem:p5-tracetuple}
+Let $V$, $V'$ have signs $\epsilon$, $\epsilon'$, with the gap hypothesis for $\epsilon$ and for
+$\epsilon'$. Let $T\in$ \leanname{D.heckeAlgebra} and let $c$ be a member of the good tuple
+families \leanname{D.goodTupleFamilies}, with idempotent $e_c$ (\leanname{tupleIdem}). Then
+\[
+ \tr\bigl(T_V\cdot\rho_V(e_c)\bigr)=\tr\bigl(T_{V'}\cdot\rho_{V'}(e_c)\bigr),
+\]
+the traces on the forms of principal level on $V$ and on $V'$.
+\end{lemma}
+
+\begin{proof}
+Let $\xi$ be a spherical element giving $T$, and $x$ a chosen place at which the polynomial $c_x$
+is a label and irreducible (\leanname{exists_isPrimitivePolynomial}). The element
+$\phi=\xi\cdot e_c$ of $\C[\Gf]$ lies in the universal level algebra of the chosen level and acts
+as $T_W\rho_W(e_c)$ on the forms of principal level of every space $W$. Its test function is
+cuspidal at $x$ (\leanname{isCuspidalAt_convIndicator_tupleIdem},
+\leanfile{Lib/Adelic/TraceFormula/CuspidalType}). Input~\leanref{trace_eq_of_isCuspidalAt}
+applies: its hypotheses are that $f$ is even (\leanname{D.f_even}), that $2\le r$, and that both
+parameters have the gap $500r^3+10r^5\le\gap$ (from the gap hypotheses by
+\leanname{HCParam.HasGap.mono}; the two size inequalities \LOG).
+\end{proof}
+
+\begin{theorem}\sloppy\lean{Data.trace_heckeOnGood_eq}{New/Spanning/Multiplicities/EqualMultiplicities}% alias labels for the short names used in OUTLINE.md
+\label{lean:trace_heckeOnGood_eq}
+\leanalso{Data.finrank_goodForms_inf_eigenPart_eq}{New/Spanning/Multiplicities/EqualMultiplicities}% alias labels for the short names used in OUTLINE.md
+\label{lean:finrank_goodForms_inf_eigenPart_eq}
+\label{thm:p5-equalmult}
+Let $V$, $V'$ be hermitian spaces with signs $\epsilon$, $\epsilon'$ on \leanname{D.RowIndex},
+with the gap hypothesis for $\epsilon$ and for $\epsilon'$.
+\begin{enumerate}
+\item For every $T\in$ \leanname{D.heckeAlgebra}, the trace of \leanname{D.heckeOnGood V T} on
+ the good forms on $V$ equals the trace of \leanname{D.heckeOnGood V' T} on the good forms on
+ $V'$.
+\item For every $\lambda\colon\{\text{finite places of }\fE\}\times\N\to\C$,
+ with $\mathcal G_V$ the space of good forms on $V$ and $\mathcal E_V(\lambda)$ the eigenpart
+ \leanname{D.eigenPart V λ}:
+ $\dim\bigl(\mathcal G_V\cap\mathcal E_V(\lambda)\bigr)
+ =\dim\bigl(\mathcal G_{V'}\cap\mathcal E_{V'}(\lambda)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $\rho_V(\ez)$ is an idempotent whose range is the good forms and $T_V\rho_V(\ez)$ maps
+into them, the trace of \leanname{heckeOnGood V T} is $\tr(T_V\rho_V(\ez))=\sum_c
+\tr(T_V\rho_V(e_c))$, the sum over the good tuple families
+(\leanname{trace_heckeOnGood_eq_sum}); apply Lemma~\ref{lem:p5-tracetuple} to each term.
+(2) The forms of principal level are finite-dimensional under the gap hypothesis; the eigenparts
+span them (\leanname{iSup_eigenPart_eq_top}) and only finitely many are nonzero
+(\leanname{finite_setOf_inf_eigenPart_ne_bot}). Let $\mathcal F$ be the finite set of $\mu$ with
+nonzero eigenpart on $V$ or on $V'$. By interpolation in the operators
+\leanname{heckeOperator x} there is $T\in$ \leanname{D.heckeAlgebra} that is the identity on the
+$\lambda$-parts and zero on the $\mu$-parts, $\mu\in\mathcal F\setminus\{\lambda\}$, for all
+spaces at once (\leanname{exists_hecke_proj_eigenPart}). For this $T$,
+\leanname{heckeOnGood V T} is a projection onto the good forms in the $\lambda$-part, whose trace
+is the dimension of its image (\leanname{trace_heckeOnGood_eq_finrank}); (1) gives the equality.
+\end{proof}
+
+\begin{theorem}\lean{Data.targetDim_eq_finrank_goodForms_spaceW}{New/Spanning/Multiplicities/EqualMultiplicities}% alias labels for the short names used in OUTLINE.md
+\label{lean:targetDim_eq_finrank_goodForms_spaceW}
+For the data $\Dat$ and every $j$ with $1\le j\le m$ (\leanname{D.LiftIndex}), $\dimT$ equals the
+dimension of the space of good forms on $\Wsp j$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:p5-equalmult}\,(1) for $V=\Ysp0$, $V'=\Wsp j$ and $T=1$; the two gap hypotheses
+are the instances \leanname{hasGap_signsY_paramW} and \leanname{hasGap_paramW} of
+\leanfile{New/UpperBound/Objects/Rows}.
+\end{proof}
+
+
+% =====================================================================
+\subsection{Bessel functions at a real place}\label{ssec:p5-bessel}
+% =====================================================================
+
+Files of \leanfile{New/Spanning/Bessel}: \leanfile{Basic} (1057 lines; ``Bessel systems at a real
+place: length and norm bounds, lattice basis, discriminant''), \leanfile{GramSection} (692; ``The
+Gram section $\gamma_Z$ of the frame Gram matrix map on the unitary group $G_1$''),
+\leanfile{Orthonormality} (217; ``Normalisation of a Bessel function and of its cut''),
+\leanfile{MeanValue} (621; ``The mean value inequality over the Gram matrix of two frames''),
+\leanfile{SobolevBound} (655; ``Unfolding bounds over $G_1$ and the $L^2$ bound at the section
+$\gamma_Z$ via Sobolev''), \leanfile{Average} (161; ``The group of the Bessel period at a real
+place''), \leanfile{OpenCellBound} (725; ``Bounds near a point of $\Omega$ and the open cell bound
+for a Bessel system''), \leanfile{OpenCellPairing} (274; ``One pairing on the open cell, at all
+places together''), \leanfile{LargeFunction} (771; ``Bessel systems of discrete series type and a
+Bessel function large at a point''), \leanfile{CutTailBound} (465; ``The Bessel function at a real
+place: decay and cut''), \leanfile{SchurBound} (323; ``Schur's bound for a Bessel function and its
+derivatives'').
+
+\subsubsection*{Notation at a real place}
+A \emph{shape} $\mathfrak s=(\hyp,\kappa,k_0)$ (\leanname{Shape},
+\leanfile{Lib/General/Groups/BesselGroups}) consists of a natural number $\hyp$, a finite type
+$\kappa$ and an element $k_0\in\kappa$. Put $n=\hyp+1$, $k=\#\kappa$ and $r=2\hyp+k+1$. The
+index set \leanname{BesselIndex} labels a basis $e_1,\dots,e_\hyp$; $x_i$ ($i\in\kappa$); $z$;
+$e_1^*,\dots,e_\hyp^*$. The hermitian form $h$ with Gram matrix $J_1$ pairs $e_a$ with $e_a^*$ by
+$1$, has $h(x_i,x_j)=\delta_{ij}$, $h(z,z)=-1$ and is zero on the other pairs of basis vectors;
+$G_1$ (\leanname{𝔰.G₁}, \leanfile{Lib/DiscreteSeries/Bessel/Basic}) is its unitary group over
+$\C$. The \emph{frame} is
+$f=(f_0,\dots,f_\hyp)=(e_1,\dots,e_\hyp,z)$; for $y\in G_1$ the \emph{frame vectors} are
+$y^{-1}f_\alpha$ and the \emph{frame Gram matrix} is $Z(y)=\bigl(h(f_\alpha,yf_\beta)\bigr)_{
+\alpha,\beta}$ (\leanname{realFrameGram}). Subgroups, defined in the library for the unitary
+group of any such form over a ring with involution: $\mathsf U$ (\leanname{besselU}), the
+elements $u$ with $u_{ij}=\delta_{ij}$ whenever $\mathrm{level}(j)\le\mathrm{level}(i)$, the level
+being $a$ on $e_a$, $\hyp$ on the $x_i$ and $z$, and $2\hyp-a$ on $e_a^*$; $\mathrm{Fix}$
+(\leanname{besselFixer}), the elements that fix the frame; $\mathsf U^0=\mathsf U\cap\mathrm{Fix}$
+(\leanname{besselU0}); $H$ (\leanname{besselH}) and the \emph{Bessel subgroup}
+$\mathsf R_0=\mathsf U\cdot H$ (\leanname{besselS}; the product decomposition is the library lemma
+\leanname{mem_besselS}). The unitary group $\Un(\kappa)$ of the standard form on $\C^\kappa$ acts
+on the $x_i$ and embeds in $G_1$ (\leanname{embedH}). For $u\in\mathsf U$,
+$\sigma(u)=\sum_{a<\hyp}u_{f_a,f_{a+1}}$ (\leanname{simpleRootSum}), and
+$\mathrm{wave}(c)=\exp(c-\bar c)$. For a finite type $I$ and a homomorphism
+$\mathrm{rep}\colon\Un(\kappa)\to\Un(I)$, a \emph{Bessel function for $\mathrm{rep}$}
+(\leanname{IsBesselFunction}) is a bounded, strongly measurable $F\colon G_1\to\C^I$ with
+$F(uy)=\mathrm{wave}(\sigma(u))F(y)$ for $u\in\mathsf U$ and
+$F(\mathrm{embedH}(h)y)=\mathrm{rep}(h)F(y)$ for $h\in\Un(\kappa)$. The measure
+$\mu_{\mathsf U\backslash G}$ on $G_1$ is the library's \leanname{besselQuotMeasure}
+\notread{(the measure that computes integrals over $\mathsf U\backslash G_1$)}. Integrals
+$\int^{-}$ are lower Lebesgue integrals with values in $[0,\infty]$ and $\norm{\cdot}_e$ is the
+norm read in $[0,\infty]$.
+
+\begin{definition}\lean{besselLength}{New/Spanning/Bessel/Basic}\label{def:p5-length}
+For $y\in G_1$, the \emph{Bessel length} is
+$\len(y)=\inf_{s\in\mathsf R_0}\bigl(\norm{sy}+1\bigr)$. For real $\rho$, the \emph{frame box}
+$\mathrm{Box}(\rho)$ (\leanname{frameBox}) is the set of $y$ with
+$\norm{y^{-1}f_\alpha}\le\rho$ for all $\alpha$. For real $b$:
+$\len_b(y)=\max\bigl(1,\len(y)/b^{6n}\bigr)$ (\leanname{scaledBesselLength}), and $y$ is
+\emph{in the cut} (\leanname{InCut y b}) if $\len(y)\le b^{6n+2}$. For a
+complex $n\times n$ matrix $Z$ with leading principal minor $d$ of order $\hyp$:
+$\mathsf g(Z)=\abs{\det Z}^2-\abs d^2$ (\leanname{gramDiscReal}, the real part of
+\leanname{frameDisc 1 Z}; for a ring with involution and an element $N$,
+\leanname{frameDisc N Z} is $\det Z\,\overline{\det Z}-N^2d\bar d$).
+\end{definition}
+
+The length is compared with the Gram--Schmidt vectors $o_\alpha(y)$ of the frame vectors
+(\leanname{orthoFrame}, not normalised): if $\len(y)\le\mu$ then
+$\mu^{-1}\le\norm{o_\alpha(y)}\le\mu$ for all $\alpha$ (\leanname{norm_orthoFrame_mem_Icc}); if
+$\mu\ge1$ and $\mu^{-1}\le\norm{o_\alpha(y)}\le\mu$ for all $\alpha$ then
+$\len(y)\le8(\hyp+1)\mu$ (\leanname{besselLength_le_of_norm_orthoFrame}); a variant with a dual
+family of vectors is \leanname{besselLength_le_of_dual}.
+
+\begin{definition}\lean{BesselSystem}{New/Spanning/Bessel/Basic}\label{def:p5-besselsystem}
+Let $\mathfrak s$ be a shape, $b$ real and $f$ a natural number. A \emph{Bessel system}
+(\leanname{BesselSystem 𝔰 b f}) consists of: a finite nonempty type $I$ (\leanname{Index}); two
+continuous maps $W^{\mathrm{full}},W^{\mathrm{cut}}\colon G_1\to\C^I$ (\leanname{besselFn}); a
+real $\deg>0$; a homomorphism $\mathrm{rep}\colon\Un(\kappa)\to\Un(I)$; a family
+$J_i(\mathbf p,\mathbf q)\in\C$ for $i\in\N$ and sequences
+$\mathbf p,\mathbf q\colon\N\to\C^\times$ (\leanname{bandLimit}); such that
+\begin{enumerate}
+\item (\leanname{isCutPair}, the structure \leanname{IsCutPair b f rep W}) both $W^{\mathrm{full}}$
+ and $W^{\mathrm{cut}}$ are Bessel functions for $\mathrm{rep}$; $W^{\mathrm{full}}$ is integrable
+ for $\mu_{\mathsf U\backslash G}$;
+ $\int^{-}\norm{W^{\mathrm{full}}}_e^2\,d\mu_{\mathsf U\backslash G}=\#I$ and
+ $\int^{-}\norm{W^{\mathrm{cut}}}_e^2\,d\mu_{\mathsf U\backslash G}\le\#I$; if
+ $W^{\mathrm{cut}}(y)\ne0$ then $y$ is in the cut;
+ $\int^{-}\norm{W^{\mathrm{cut}}-W^{\mathrm{full}}}_e^2\,d\mu_{\mathsf U\backslash G}
+ \le\bigl((b^{-1})^{r^3f}\bigr)^2\cdot\#I$; if $W^{\mathrm{cut}}(y)\ne W^{\mathrm{full}}(y)$ then
+ $b^{6n+2}/2<\len(y)$; and there are a measurable $\mathcal A\colon G_1\to[0,\infty]$, invariant
+ under left translation by $\mathsf R_0$, and $\bar a\in[0,\infty)$ with
+ $\len_b(y)^{3r^3f}\cdot\norm{W^{t}(y)}_e\le\mathcal A(y)\le\bar a$ for both $t$ and all $y$, and
+ $\bar a\cdot\int^{-}\mathcal A\,d\mu_{\mathsf U\backslash G}\le b^{400r^2}\cdot\#I$
+ (\leanname{IsDecayMajorant});
+\item (\leanname{irreducible}) every complex $I\times I$ matrix that commutes with all
+ $\mathrm{rep}(h)$ is scalar;
+\item (\leanname{hasSchurBound}) for every real $B\ge b^5$, the Schur bound of
+ Definition~\ref{def:p5-schur} holds for
+ $(W^{\mathrm{full}},\mathrm{rep},B,\deg^{-1}\cdot\#I)$;
+\item (\leanname{eight_mul_rank_le}) $8r\le b$;
+\item (\leanname{hasLocalBounds}, the predicate \leanname{HasLocalBounds} for $(b,W^{\mathrm{cut}},\deg,J)$) with
+ $E_n=(1+(b^{-1})^{10})/\deg$, $\Lambda$ the weight \leanname{headWeight} with the arguments $b^{60n^2}$ and $n^6$ and
+ $\beta(\xi)=\leanname{𝔰.scaledVolumeRatio}\cdot b^{2000n^9}\cdot
+ \mathrm{dampedPower}(k-n^7,\norm{\xi}^{-1})$ (truncated subtraction;
+ $\mathrm{dampedPower}(j,x)$, Lean \leanname{dampedPower}, is $x^j\min(1,x)^6$), the family $J$ is a sieve system in the sense of
+ Definition~\leanref{SieveSystem} with the arguments \leanname{unitOrOne}, $z\mapsto z^{-1}$,
+ $\hyp$, $J$, $\mathrm{wave}$, $E_n$, $\Lambda$, $\beta$; and for every
+ $\sigma\in$ \leanname{floorGroup 𝔰.ϱ} and all $\mathbf p,\mathbf q$ with
+ $Z(\sigma)_{\hyp\hyp}=p_\hyp=q_\hyp$: $J_{n}(\mathbf p,\mathbf q)$ is the inner product of the
+ two vectors \leanname{normalizedOrbitalIntegral} of $(\sigma,W^{\mathrm{cut}})$ at $\mathbf p$ and at $\mathbf q$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{RealPlace.HasSchurBound}{New/Spanning/Bessel/Basic}\label{def:p5-schur}
+For $\mathsf W\colon G_1\to\C^I$ and $D\in[0,\infty]$, \leanname{SchurLe W D} is the statement
+that for every integrable $\varphi\colon G_1\to\C$
+\[\int^{-}\Bigl\lVert\int_{G_1}\varphi(y)\,\mathsf W(\gamma y)\,dy\Bigr\rVert_e^{2}
+ d\mu_{\mathsf U\backslash G}(\gamma)\ \le\ D\cdot\int^{-}_{G_1}\norm{\varphi(y)}_e^2\,dy .\]
+For a real $B$, \leanname{HasSchurBound W rep B D} holds if there is a family $(F_w)$ of
+continuous maps $G_1\to\C^I$, indexed by the lists $w$ of pairs of basis indices, with
+$\mathsf W=F_{[\,]}$ and, for every $w$: $F_w$ is a Bessel function for $\mathrm{rep}$; for every
+curve $\gamma\colon\R\to G_1$, complex matrix $X$ and real $t$, if $s\mapsto\gamma(s)$ has
+derivative $\gamma(t)X$ at $t$ then $F_w\circ\gamma$ has derivative
+$\sum_{a,c}X_{ac}F_{(a,c)::w}(\gamma(t))$ at $t$; and if the length of $w$ is at most $2n^2$, then
+\leanname{SchurLe} $(F_w,\,B^{2\len(w)}\cdot D)$.
+\end{definition}
+
+\subsubsection*{The Gram section and the mean value inequality}
+The idea of the files \leanfile{GramSection}, \leanfile{MeanValue}, \leanfile{SobolevBound} and
+\leanfile{OpenCellBound}: on the set of $\gamma\in G_1$ whose frame Gram matrix lies in an open
+set $\Omega$, $\gamma$ is determined by $Z(\gamma)$ up to the left and right action of
+$\mathrm{Fix}$, and there is an explicit section $Z\mapsto\gamma_Z$; Haar measure dominates the
+measure $c_G\,\mathsf g(Z)^{k-1}dZ$ times the two fixer measures, so that an $L^2$ bound on $G_1$
+gives a bound at the points $\gamma_Z$ after a Sobolev step in $Z$. Here $\Omega$ (\leanname{Shape.openCell}) is the set of $Z$ with $\det Z\ne0$ and
+$\abs{(Z^{-1})_{\hyp\hyp}}<1$; equivalently $0<\mathsf g(Z)$ (\leanname{mem_openCell_iff}). The
+\emph{Gram section} $\gamma_Z\in G_1$ (\leanname{RealPlace.gramSection}) has the matrix
+\leanname{sectionMatrix Z Zᴴ}, an explicit formula, if $Z\in\Omega$, and is $1$ otherwise. The
+file \leanfile{GramSection} shows: $Z\mapsto\gamma_Z$ is measurable; $Z(\gamma_Z)=Z$ for
+$Z\in\Omega$ (\leanname{realFrameGram_gramSection}); under a boundedness condition
+\leanname{IsBoundedInCell Z C} with $C\ge4$ the matrix of $\gamma_Z$ has norm at most $C^{18}$
+and its real derivative in $Z$ has norm at most $C^{25}$
+(\leanname{IsBoundedInCell.norm_sectionMatrix_le}); and for $Z\in\Omega$ and $\gamma\in G_1$ with
+$Z(\gamma)=Z$ there are $u,u'\in\mathsf U^0$ and $h,l\in\Un(\kappa)$ with
+$\gamma=u\,\mathrm{embedH}(h)\,\gamma_Z\,(u'\,\mathrm{embedH}(l))^{-1}$
+(\leanname{RealPlace.exists_eq_mul_gramSection_mul}, by the library's form of Witt's theorem,
+\leanfile{Lib/Adelic/Witt/WittTheorem}).
+
+\begin{theorem}[Mean value inequality]\lean{RealPlace.lintegral_gramSection_le}{New/Spanning/Bessel/MeanValue}% alias labels for the short names used in OUTLINE.md
+\label{lean:lintegral_gramSection_le}
+\label{thm:p5-meanvalue}
+Let $\varphi\colon G_1\to[0,\infty]$ be measurable. Then
+\[
+ \int^{-}_{Z\in\Omega}c_G\,\mathsf g(Z)^{k-1}\int^{-}_{s'\in G_1}\int^{-}_{s\in G_1}
+ \varphi\bigl(s'\gamma_Zs\bigr)\,d\eta(s)\,d\eta(s')\,dZ\ \le\ \int^{-}_{G_1}\varphi(\gamma)\,d\gamma ,
+\]
+where $dZ$ is Lebesgue measure on the complex $n\times n$ matrices, $d\gamma$ is the Haar measure
+\leanname{volume} of $G_1$, $\eta$ is the measure \leanname{fixerHaar 𝔰} (the image of the
+product of the Haar measures of $\Un(\kappa)$ and of $\mathsf U^0$ under
+$(h,u)\mapsto u\cdot\mathrm{embedH}(h)$, by \leanname{lintegral_fixerHaar}),
+$c_G=\frac{\mathrm{volU}(k)}{\mathrm{volU}(r)}\cdot\frac{2\pi^k}{(k-1)!}$
+(\leanname{𝔰.openCellConst}, with $\mathrm{volU}(j)=\prod_{i<j}2\pi^{i+1}/i!$), and the exponent
+$k-1$ is a truncated subtraction.
+\end{theorem}
+
+\begin{proof}
+Up to a constant the left side is the integral of $\varphi$ for the convolution with $\eta$ of
+the measure \leanname{gramSectionMeasure}, the image of $\mathsf g(Z)^{k-1}dZ\times\eta$ under
+$(Z,s)\mapsto s\gamma_Z$. The file shows that this measure satisfies the library predicate
+\leanname{LeGramFibre} (\leanname{leGramFibre_gramSectionMeasure}, by changes of variables in
+frame coordinates), and the library lemma \leanname{LeGramFibre.mconv_fixerHaar_le} bounds the
+convolution by the multiple of Haar measure.
+\end{proof}
+
+\begin{theorem}[Open cell bound]\lean{BesselSystem.exists_isOpenCellBound}{New/Spanning/Bessel/OpenCellBound}
+\label{thm:p5-opencell}
+Let $X$ be a Bessel system for $(\mathfrak s,b,f)$ with full function $W$, $\rho$ real and
+$\gamma,y_1\in G_1$. Suppose $0<\mathsf g(Z(\gamma))$, $y_1\in\mathrm{Box}(\rho)$,
+$\gamma^{-1}y_1\in\mathrm{Box}(\rho)$ and $b\le\rho$. Then there exist a set
+$\mathcal K\subseteq G_1$, a measure $\nu$ on $G_1$, a measure $\mathsf m$ on
+$T=\Un(\kappa)\times\mathsf U^0$ (\leanname{𝔰.FixerFactors}) and a map $\tau\colon T\to G_1$ such
+that \leanname{X.IsOpenCellBound} holds for $(\gamma,\rho,\mathcal K,\nu,\mathsf m,\tau)$, that is:
+\begin{enumerate}
+\item $\mathcal K$ is compact; $\tau$ is measurable with values in $\mathrm{Fix}$; $\mathsf m$ is
+ a probability measure; $\nu$ is finite;
+\item for every measurable bounded $\varphi\colon G_1\to\C$ (the library predicate
+ \leanname{IsL2Contraction}),
+ \[\int^{-}_T\sum_{i,j\in I}\Bigl\lVert\int_{\mathcal K}\varphi(y)\,
+ W(\gamma\tau(x)y)_i\,\overline{W(\tau(x)y)_j}\,dy\Bigr\rVert_e^2\,d\mathsf m(x)
+ \ \le\ \int^{-}\norm{\varphi}_e^2\,d\nu ;\]
+\item $\nu(G_1)\le\mathrm{pairingBoundSq}(\gamma,\deg,\rho,\#I)$, where, with
+ $\mathsf g=\mathsf g(Z(\gamma))$,
+ \[\mathrm{pairingBoundSq}(\gamma,\deg,\rho,d)=\bigl(\rho^{9n}/\mathsf g\bigr)^{10^5n^4}\cdot
+ d^{2}\big/\bigl(\deg\cdot c_G\cdot(\mathsf g/2)^{k-1}\bigr);\]
+\item for $\mathsf m$-almost every $x$, every $y\in\mathrm{Box}(\rho)$ with
+ $\len(\gamma\tau(x)y)\le\rho$ lies in $\mathcal K$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $M=\rho^{9n}/\mathsf g(Z)\ge\rho$, $Z=Z(\gamma)\in\Omega$.
+\leanname{exists_mul_eq_mul_gramSection_mul} gives $s\in\mathsf R_0$ and a measurable $\tau$ with
+values in $\mathrm{Fix}$ such that $\gamma\tau(h,u)=s\,\gamma_Z\,(u\,\mathrm{embedH}(h))^{-1}$.
+The kernel bound \leanname{BesselSystem.exists_isKernelBound_gramSection} at this $M$ produces
+$\mathcal K$ (a tube over a base $\mathcal B\subseteq\mathsf U^0$, library lemma
+\leanname{exists_tube}), $\mathsf m$ (the normalised restriction of Haar measure to
+$\Un(\kappa)\times\mathcal B$) and $\nu$ (a multiple of
+$\mathbf 1_{\mathcal K}\norm{W}_e^2\,d\gamma$). The contraction (2) is the Sobolev bound of the
+file \leanfile{SobolevBound} at the section $\gamma_Y$, $Y$ near $Z$: it uses
+Theorem~\ref{thm:p5-meanvalue}, the bounds for the Gram section and field (3) of the Bessel
+system for the derivatives $F_w$, $\len(w)\le2n^2$. The constant in (3) is
+$\mathrm{pairingBoundSq}$ by unfolding.
+\end{proof}
+
+\begin{theorem}[One pairing]\lean{BesselSystem.enorm_integral_pairKernel_cut_le}{New/Spanning/Bessel/OpenCellPairing}% alias labels for the short names used in OUTLINE.md
+\label{lean:enorm_integral_pairKernel_cut_le}
+\label{thm:p5-pairing}
+Let $\iota$ be a finite type, $X=(X_\wp)_{\wp\in\iota}$ a family of Bessel systems for
+$(\mathfrak s,b,f)$ with index sets $I_\wp$ and degrees $\deg_\wp$,
+$\gamma,y'\in G_1^{\iota}$, $\rho\in\R^\iota$ and $\varphi\colon G_1^\iota\to\C$. For
+$t\in\{\mathrm{full},\mathrm{cut}\}$ let $K^t(\gamma,y)\in\C^{\mathbf I\times\mathbf I}$,
+$\mathbf I=\prod_\wp I_\wp$, be the vector with coordinates
+$\prod_\wp W^t_\wp(y_\wp)_{i(\wp)}\,\overline{W^t_\wp(\gamma_\wp^{-1}y_\wp)_{j(\wp)}}$
+(\leanname{pairKernel}). Suppose:
+\begin{enumerate}
+\item $0<\mathsf g(Z(\gamma_\wp))$ for every $\wp$;
+\item $y'_\wp\in\mathrm{Box}(\rho_\wp)$ and $\gamma_\wp^{-1}y'_\wp\in\mathrm{Box}(\rho_\wp)$ for
+ every $\wp$;
+\item $b^{6n+2}\le\rho_\wp$ for every $\wp$;
+\item $\varphi$ is measurable, $\abs{\varphi(y)}\le1$ for all $y$, and $\varphi(sy)=\varphi(y)$
+ whenever $s_\wp\in\mathrm{Fix}$ for every $\wp$;
+\item for every $y$: if $\varphi(y)K^{\mathrm{cut}}(\gamma,y)\ne0$ then
+ $y_\wp\in\mathrm{Box}(\rho_\wp)$ for every $\wp$.
+\end{enumerate}
+Then $y\mapsto\varphi(y)K^{\mathrm{cut}}(\gamma,y)$ has compact support, and
+\begin{align*}
+ \Bigl\lVert\int\varphi(y)K^{\mathrm{cut}}(\gamma,y)\,dy\Bigr\rVert_e\ \le\ {}&
+ \sqrt{\textstyle\prod_{\wp}\mathrm{pairingBoundSq}(\gamma_\wp,\deg_\wp,\rho_\wp,\#I_\wp)}\\
+ &+\int^{-}\norm{\varphi(y)}_e\,
+ \norm{K^{\mathrm{full}}(\gamma,y)-K^{\mathrm{cut}}(\gamma,y)}_e\,dy .
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+The file treats the kernel with $\gamma$ on the other factor (\leanname{piKernel}); the two are
+exchanged by an isometry and $\gamma\mapsto\gamma^{-1}$, and
+$\mathsf g(Z(\gamma^{-1}))=\mathsf g(Z(\gamma))$. For the full kernel
+(\leanname{exists_isCompact_enorm_integral_piKernel_le}, under $b\le\rho_\wp$):
+Theorem~\ref{thm:p5-opencell} at each $\wp$ and the product of the $L^2$ contractions (library
+lemma \leanname{IsL2Contraction.pi}) bound the mean over $x\in T^\iota$ of the squared norm of the
+integral over $\prod\mathcal K_\wp$ by $\prod_\wp\nu_\wp(G_1)$; some $x$ outside the null set of
+property (4) does not exceed the mean, and $\varphi$ is unchanged under the shift by $\tau(x)$.
+The passage to the cut kernel (\leanname{hasCompactSupport_and_enorm_integral_piKernel_le}), under
+(3) and (5), gives the compact support and the second term.
+\end{proof}
+
+\subsubsection*{A Bessel function of discrete series type}
+Let $\varepsilon$ be a sign vector on \leanname{BesselIndex} with a unitary frame for $J_1$
+(\leanname{UnitarySignFrame 𝔰 ε}), $l$ a parameter for $\varepsilon$ (\leanname{HCParam ε},
+\leanfile{Lib/DiscreteSeries/FlenstedJensen/Defs}) with discrete series coefficient $c_l$
+(\leanname{dsCoeff}, Flensted-Jensen's integral) and formal degree $d_l$, and $l_H$ a parameter
+for $\Un(\kappa)$. The Bessel group at the real place is $R=\mathsf U\rtimes H$
+(\leanname{𝔰.besselGraph}) with the measure \leanname{besselGraphMeasure}. For $x_0\in G_1$, a
+unitary representation $\mathrm{rep}$ of $\Un(\kappa)$ on $\C^I$ and $v\in\C^I$, the
+\emph{Bessel average} $W_{x_0,v}=\leanname{besselAverage l rep x₀ v}$ is the function
+$y\mapsto\int_R\leanname{besselIntegrand}(y,s)\,ds$ (\leanfile{New/Spanning/Bessel/Average}); the
+integrand is built from $c_l$ at the conjugate by $x_0$, the character
+$\mathrm{wave}\circ\sigma$ and $\mathrm{rep}$. The condition \leanname{HasLargeGap A} is
+\leanname{HasGap} with the gap $500N_0^3+A$, $N_0$ the number of indices.
+
+\begin{theorem}\lean{DiscreteSeries.IsSteep.exists_stationary_point}{New/Spanning/Bessel/LargeFunction}% alias labels for the short names used in OUTLINE.md
+\label{lean:IsSteep.exists_stationary_point}
+\label{thm:p5-stationary}
+Let $\Xi$ be a finite type, $l$ and $l_H$ as above, $e$ an equivalence
+$\Xi\sqcup\{0,\dots,2\hyp+1\}\simeq\leanname{BesselIndex}$, $\tau_0$ an equivalence
+$\Xi\sqcup\{*\}\simeq\kappa$, $B,b,\beta$ real and $a_0,L,A$ natural numbers. Suppose:
+\begin{enumerate}
+\item $l$ is steep for $(B,e)$ in the sense of Definition~\leanref{IsSteep};
+\item the lowest $K$-type of $l_H$ (\leanname{lowestKType}) is $a_0$ at $\tau_0(*)$ and $0$ at
+ the other indices;
+\item $1\le B$; $3B+a_0\le b^2$; $8nr\le b$;
+\item $l$ and $l_H$ satisfy \leanname{HasLargeGap A};
+\item $\abs{l_i}\le L$ for all $i$ and $\abs{(l_H)_i}\le L$ for all $i\in\kappa$;
+\item $10^{12}\le\beta$; $r+k+L\le\beta$; $10^{30}\cdot\bigl((r+k)^2\log\beta\bigr)^3\le A$.
+\end{enumerate}
+Then there is $x_0\in G_1$ with $\len(x_0)\le b^{5n}$ and
+\[
+ \mu_R\bigl(\mathcal B(x_0)\bigr)\ \le\
+ \beta^{20(r+k)^2}\cdot\Bigl\lVert\int_R\Lambda_{x_0}(s)\,d\mu_R(s)\Bigr\rVert .
+\]
+Here $j_{x_0}$ is the homomorphism \leanname{besselPairHom x₀} from $R$ to a product of two
+matrix groups; $\mathcal B(x_0)$ is the set of $s\in R$ for which the first component of
+\leanname{subOnePair} of $j_{x_0}$ at $s$ has norm at most $1$, which by the definition of
+\leanname{subOnePair} is the set $\{s:\norm{j_{x_0}(s)_1-1}\le1\}$; the left side is the real
+value of its measure; and $\Lambda_{x_0}$ is the integrand
+\leanname{laplaceIntegrand} of Part~10 for $(l,l_H,j_{x_0},\phi)$ with
+$\phi(s)=\sigma(s_1)-\overline{\sigma(s_1)}$, that is
+$c_l\bigl(x_0^{-1}s_1x_0\bigr)\cdot\overline{c_{l_H}(s_2)}\cdot
+\exp\bigl(\overline{\sigma(s_1)}-\sigma(s_1)\bigr)$ with the first argument read in the frame.
+\end{theorem}
+
+\begin{proof}
+Theorem~\leanref{IsSteep.exists_isStationary} of Part~10 (with second parameter $l_H$, $d=\hyp$,
+$B'=a_0$) gives a stationary position with $\abs{(\mu^av_1)_i}\le(3B+a_0)^{2\hyp+2}=:M$ for
+$a\le2\hyp$, $\mu$ the diagonal matrix of the lowest $K$-type of $l$. The lemma
+\leanname{IsPosition.exists_mul_eq_frameCols_and_besselLength_le} turns it into a point $x_0$
+with $\len(x_0)\le8n\sqrt r\,M\le b^{5n}$, by (3). Then
+Theorem~\leanref{IsStationary.period_lower_bound_of_surjective} of Part~10, for $\mu_R$,
+$j_{x_0}$ and $\sigma$ (its hypotheses on $j_{x_0}$ are lemmas of the file), bounds by
+$\beta^{20(r+k)^2}\norm{\int\Lambda_{x_0}}$ the measure of the set where both components of
+$j_{x_0}(s)$ have norm at most $\beta+1$; this set contains $\mathcal B(x_0)$, the second
+component being unitary.
+\end{proof}
+
+\begin{lemma}\lean{DiscreteSeries.besselBallVolume_le_of_period}{New/Spanning/Bessel/LargeFunction}% alias labels for the short names used in OUTLINE.md
+\label{lean:besselBallVolume_le_of_period}
+\label{lem:p5-ballvolume}
+In the setting above let $\mathrm{rep}$ be continuous, $l$ satisfy \leanname{HasLargeGap A},
+$P\ge0$ real, $v\in\C^I$ with
+$\inner{v}{\mathrm{rep}'(h)v}=c_{l_H}(h)$ for every $h\in\Un(\kappa)$
+($\mathrm{rep}'$ is \leanname{besselValueRep rep}), and suppose that the inequality of
+Theorem~\ref{thm:p5-stationary} holds at $x_0$ with $P$ in place of $\beta^{20(r+k)^2}$. Then
+\[
+ \leanname{besselBallVolume x₀}\ \le\ P\cdot\Bigl(d_l\cdot\int^{-}
+ \norm{W_{x_0,v}(y)}_e^2\,d\mu_{\mathsf U\backslash G}(y)\Bigr),
+\]
+where \leanname{besselBallVolume x₀}
+$=\mu_R\{s:\norm{(\leanname{besselPairHom x₀}\,s)_1-1}\le1\}\in[0,\infty]$.
+\end{lemma}
+
+\begin{proof}
+At $h=1$ the hypothesis on $v$ gives $\norm v=1$. The period integral equals
+$\inner{v}{W_{x_0,v}(x_0)}$, and this equals $d_l\int\norm{W_{x_0,v}}^2$
+(\leanname{formalDegree_mul_integral_norm_sq_besselAverage}, a reproducing property of
+$d_lc_l$), a nonnegative real number.
+\end{proof}
+
+\begin{theorem}[Decay and cut]\lean{exists_isCutPair_besselAverage}{New/Spanning/Bessel/CutTailBound}
+\label{thm:p5-cutpair}
+In the setting above let $A,L,m_0$ be natural numbers, $f$ a nonzero natural number, $b$ real,
+$x_0\in G_1$, $v\in\C^I$, and $W=W_{x_0,v}$. Suppose:
+\begin{enumerate}
+\item $l$ satisfies \leanname{HasLargeGap A}, and $\abs{l_a}\le L$ for every index $a$;
+\item $\mathrm{rep}$ is continuous and $\norm v=1$;
+\item $\leanname{besselBallVolume x₀}\le b^{m_0}\cdot\bigl(d_l\cdot\int^{-}\norm{W(y)}_e^2\,
+ d\mu_{\mathsf U\backslash G}(y)\bigr)$;
+\item $\len(x_0)\le b^{5n}$;
+\item $2000\le b$; $100\le r$; $m_0+99r^2\le400r^2$; $r+L+1\le b^4$; $3r^3f\le A$.
+\end{enumerate}
+Then there exist a real $c$ and a continuous $F\colon G_1\to\C^I$ such that $F(y)=c\cdot W(y)$ for
+all $y$; $F*(d_lc_l)=F$ (the convolution \leanname{convolve}, $c_l$ read in the frame); and
+\leanname{IsCutPair b f rep} holds for the pair $(F,F^{\flat})$, where
+$F^\flat(y)=\leanname{besselCutoff}(b^{6n+2},\len(y))\cdot F(y)$ (\leanname{besselCut b F}).
+\end{theorem}
+
+\begin{proof}
+$W$ is a Bessel function with $W*(d_lc_l)=W$ (\leanname{convolve_besselAverage}), hence
+continuous, and integrable for $\mu_{\mathsf U\backslash G}$. The integral
+$\int^{-}\norm W_e^2$ is finite and, by (3) and \leanname{besselBallVolume_ne_zero}, not zero;
+choose $c$ with $c^2\int^{-}\norm W_e^2=\#I$ and put $F=cW$. The cutoff is a continuous function
+of $\len$, bounded by $1$ and invariant under $\mathsf R_0$, which gives the fields on $F^\flat$.
+The decay majorant (\leanname{exists_isDecayMajorant_besselAverage}) is
+$\mathcal A=\abs c\,\Phi$ with $\Phi(y)=\int^{-}_R(2/\norm{x_0^{-1}s_1y})^{9r^2}ds$ and
+$\bar a=\abs c\cdot16^{9r^2}\cdot\leanname{besselBallVolume x₀}$; it uses the decay of $c_l$ with
+exponent $3r^3f\le A$, (3) and $m_0+99r^2\le400r^2$. The $L^2$ bound for $F^\flat-F$ is
+\leanname{IsDecayMajorant.lintegral_sq_besselCut_sub_le}.
+\end{proof}
+
+\begin{theorem}[Schur bound]\lean{IsBesselFunction.hasSchurBound_of_convolve_eq}{New/Spanning/Bessel/SchurBound}
+\label{thm:p5-schurbound}
+In the setting above let $A,L$ be natural numbers, $F\colon G_1\to\C^I$ and $B$ real. Suppose:
+$l$ satisfies \leanname{HasLargeGap A}; $\abs{l_a}\le L$ for every index $a$; $F$ is a Bessel
+function for $\mathrm{rep}$, integrable for $\mu_{\mathsf U\backslash G}$; $F*(d_lc_l)=F$; and
+$(r+1)^4\,(L+r+1+2n^2)\le B$. Then
+\leanname{HasSchurBound} $\bigl(F,\mathrm{rep},B,\,d_l^{-1}\cdot\int^{-}\norm{F(y)}_e^2\,
+d\mu_{\mathsf U\backslash G}(y)\bigr)$ holds.
+\end{theorem}
+
+\begin{proof}
+\leanname{exists_derivative_kernels} gives functions $X_w$ on $G_1$, indexed by words $w$, with
+$X_{[\,]}=d_lc_l$, such that right differentiation along the matrix unit $(a,c)$ sends $X_w$ to
+$X_{(a,c)::w}$, and with $\int\norm{X_w}^2/d_l\le\bigl((r+1)^4(L+r+1+\len(w))\bigr)^{2\len(w)}$.
+Put $F_w=F*X_w$. These are Bessel functions (left equivariance is preserved by right
+convolution) and satisfy the chain rule. For $\len(w)\le2n^2$ and integrable $\varphi$, the
+integral $\int\varphi(y)F_w(\gamma y)\,dy$ is a double convolution, and the library bound
+\leanname{IsBoundedMeasurable.lintegral_sq_convolve_convolve_le}
+(\leanfile{Lib/DiscreteSeries/Bessel/SchurBound}) for the idempotent kernel $d_lc_l$ gives the
+factor $(\int\norm{X_w}^2/d_l)\cdot D\le B^{2\len(w)}D$.
+\end{proof}
+
+% =====================================================================
+\subsection{Fillings}\label{ssec:p5-filling}
+% =====================================================================
+
+File \leanfile{New/Spanning/Unfolding/Setup} (761 lines; ``The data, standing hypotheses and
+amplitudes of the filling theorem''), file \leanfile{New/Spanning/Bessel/FillingData} (552;
+``Filling data from admissible data, with Bessel systems at the real places''), file
+\leanfile{New/Spanning/Unfolding/FrameMass} (354; ``Masses of spheres and of frames'') and file
+\leanfile{New/Spanning/Unfolding/FillingAdmissible} (785; ``Filling data for admissible data: fit
+to $Y_0$, Bessel bounds, standing hypotheses''). A filling collects what the second moment needs
+of a CM field, a level and Bessel functions, so that the unfolding of
+\S\S\ref{ssec:p5-unfolding}--\ref{ssec:p5-momentbounds} and Part~6 are independent of the data
+$\Dat$. In \S\S\ref{ssec:p5-filling}--\ref{ssec:p5-tools}, $E$ is a field with a CM type
+(\leanname{CMType E}: a CM number field with a chosen complex embedding $\cmPhi v$ for each
+infinite place $v$), $f$ is the number of its infinite places, and $\mathfrak s$ is a shape.
+
+\begin{definition}\lean{Filling}{New/Spanning/Unfolding/Setup}\label{def:p5-filling}
+A \emph{filling} $S$ for $(E,\mathfrak s)$ consists of the data of Table~\ref{tab:p5-filling},
+subject to the conditions listed there.
+\end{definition}
+
+\begin{longtable}{@{}p{0.27\textwidth}p{0.69\textwidth}@{}}
+\caption{The fields of \leanname{Filling E 𝔰} (\leanfile{New/Spanning/Unfolding/Setup}).}
+\label{tab:p5-filling}\\
+\toprule
+field & meaning\\
+\midrule
+\endfirsthead
+\toprule
+field & meaning\\
+\midrule
+\endhead
+\leanname{N}, \leanname{levelPrime}, \leanname{piN}, \leanname{deltaE}, \leanname{b} &
+ a natural number $N$; natural numbers $p_0,p_1$; a finite idele $\pi$; $\varpi\in\cO_E$; a real
+ $b$. Put $M=p_0p_1$\\
+\leanname{chosenPlaces} & two sets $\mathcal C_0,\mathcal C_1$ of finite places of $E$, each of
+ finite type\\
+\leanname{sourceLevel} & a subgroup $K_X$ of the finite adelic unitary group $\Gf(\kappa)$ of
+ the standard form on $E^\kappa$, with \leanname{IsLevel}: open and contained in the standard
+ level\\
+\leanname{besselSystem} & for every infinite place $v$ a Bessel system for
+ $(\mathfrak s,b,f)$, with index set $I_v$, functions $W_v^{t}$, degree $\deg_v$\\
+\midrule
+\leanname{classAut_eq_bot} & for every $g\in\Gf(\kappa)$, $\Gamma_f\cap gK_Xg^{-1}$ is trivial,
+ $\Gamma_f$ the image of the rational points\\
+\leanname{piN_mul_star}, \leanname{N_prime}, \leanname{N_split}, \leanname{piN_mem} &
+ $\pi\bar\pi=N$; $N$ is prime; at each finite place $w$, either $v(\pi_w)=1$, or $q_w=N$ and
+ $v(\pi_{\bar w})=1$; $\pi$ is integral\\
+\leanname{levelPrime_prime_and_ne}, \leanname{le_levelPrime}, \leanname{levelPrime_le} &
+ $p_i$ is prime and $p_i\ne N$; $b^{10}\le p_i$; $p_i\le b^{11}$\\
+\leanname{chosenPlaces_q}, \leanname{chosenPlaces_injective},
+\leanname{star_notMem_chosenPlaces}, \leanname{card_chosenPlaces} &
+ every $w\in\mathcal C_i$ has residue cardinality $p_i$; $\mathcal C_0$ and $\mathcal C_1$ are
+ disjoint; if $w\in\mathcal C_i$ then $\bar w\notin\mathcal C_j$ for all $i,j$;
+ $\#\mathcal C_i=f$\\
+\leanname{M_dvd_iff} & for an integral finite adele $x$: $M\mid x$ if and only if $x$ and
+ $\bar x$ reduce to $0$ at every chosen place\\
+\leanname{star_deltaE}, \leanname{span_deltaE} & $\bar\varpi=-\varpi$; the different of
+ $\cO_E$ over $\Z$ is generated by $\varpi$\\
+size conditions & $10^5\le\hyp$; $(1/2)^{\hyp}\le(b^{-1})^{6}$;
+ $(\hyp+1)[E:\Q]\le2^{2\hyp}$; $1000(2\hyp+2)^9\le k$; $1000(2\hyp+2)\le k$; $k\le f$;
+ $(200\,(fk)\,\mathrm{rd}_E)^{1000}\le b$; $f\le b/1000$; $k\le b$; $\mathrm{rd}_E\le b$;
+ $\hyp+1\le b$; $1000\le b$; $1\le b$; $M\le b^{23}$; $b^{19}\le M$; $5\le N$;
+ $10^{10}n^4\le n^6$, $3n^6+12\le n^7$, $n^7\le k$ (field \leanname{pow_chain}). With the two
+ bounds for $p_i$ these are 21 inequalities; $\mathrm{rd}_E$ is the root discriminant\\
+\bottomrule
+\end{longtable}
+
+\subsubsection*{Objects attached to a filling}
+For a commutative ring $R$ with involution, $S.G(R)$ is the unitary group of the form with
+$\hyp$ hyperbolic planes and middle block $\mathrm{diag}(1,\dots,1,-N)$ on the basis of
+\S\ref{ssec:p5-bessel}; $\mathsf U$, $\mathrm{Fix}$, $\mathsf U^0$, $H$, $\mathsf R_0$ denote the
+subgroups of \S\ref{ssec:p5-bessel} in any of these groups. The group $S.G_{\mathrm{fin}}$
+(\leanname{S.GFin}) is the unitary group over $\Af$ of the Gram matrix in the lattice basis
+(\leanname{latticeMiddleGram}); conjugation by the matrix \leanname{besselLatticeBasis 𝔰 π}
+identifies $S.G(\Af)$ with it (\leanname{toLatticeBasis}). Further:
+\begin{itemize}
+\item $K$ (\leanname{latticeStabilizer}): the elements of $S.G_{\mathrm{fin}}$ that are integral
+ with integral inverse; $\Gbar_S=\prod_{i\in\{0,1\}}\prod_{w\in\mathcal C_i}\GL(\Fw)$ on the index
+ set of the basis (\leanname{ResidueGL}); the \emph{reduction} $K\to\Gbar_S$
+ (\leanname{S.reduction}), entrywise at the chosen places; the \emph{principal level} $K(M)$, its
+ kernel; for a subgroup $A$ of $S.G_{\mathrm{fin}}$, $\bar A$ (\leanname{reducedImage A}) is the
+ image of $A\cap K$. We write $\bar{\mathsf R}_0$, $\bar{\mathsf U}$, $\bar H$ for the reduced
+ images of $\mathsf R_0$, $\mathsf U$, $H$.
+\item $\mathrm{Cl}_S$ (\leanname{Classes}): the double cosets
+ $\Gamma_f\backslash\Gf(\kappa)/K_X$; $h_c\in S.G_{\mathrm{fin}}$ (\leanname{classRep c}) is the
+ image under \leanname{inclHFin} (the embedding of $\Gf(\kappa)$ acting on the $x_i$, in the
+ lattice basis) of a chosen representative of $c$.
+ $I_S=\prod_vI_v$ (\leanname{BesselCoord}); $W^t(y)_i=\prod_vW^t_v(y_v)_{i_v}$ for
+ $y\in\Ginf=G_1^{\{v\}}$.
+\item \leanname{ratToFin}$\colon S.G(E)\to S.G_{\mathrm{fin}}$ and
+ \leanname{ratToInf}$\colon S.G(E)\to\Ginf$: the diagonal maps, the second composed at each $v$
+ with the conjugation by the diagonal matrix \leanname{basisScale v} that turns the form into
+ $J_1$. In running text $\gamma y$ stands for \leanname{ratToInf γ}$\cdot y$.
+\item\label{lean:termDisc}\label{lean:Filling.termDisc} $Z(\gamma)$ (\leanname{frameProducts γ}), for $\gamma\in S.G(E)$: the matrix
+ $\bigl(h(f_\alpha,\gamma f_\beta)\bigr)$ over $E$; the \emph{discriminant of the term}
+ $\mathrm{disc}(\gamma)=\leanname{frameDisc N}(Z(\gamma))\in E$ (\leanname{termDisc}).
+\item $\mu_v=\re\bigl(M\cmPhi v(\varpi)/(2\pi i)\bigr)$ (\leanname{realM v});
+ $\Lambda_S=\prod_v\prod_{a=0}^{\hyp}\bigl(\mu_v^{2(\hyp-a)}/N\bigr)^{k+2(\hyp-a)}$
+ (\leanname{frameScaleProd}); and, with $d=\hyp(\hyp+k)$ and $\vol(\hat\cO)$ the library's
+ \leanname{volÔ E},
+ \[\nu_S=\Bigl(\frac{M^{2d+\hyp}}{N^{k}}\Bigr)^{f}\Big/\vol(\hat\cO)^{d}\cdot
+ \Bigl(\sqrt{\sqrt{\abs{\disc E}}}\Bigr)^{\hyp}\Big/\Lambda_S
+ \qquad(\leanname{unipotentCovolume}).\]
+ For a map $e$ into the frame indices from a finite type $n'$, with $\gamma_v$ the component
+ at $v$ of \leanname{ratToInf γ} (\leanname{det_submatrix_realFrameGram_ratToInf}; the division
+ by $N$ is inside the product):
+ \[\det\bigl(Z(\gamma_v)_{e,e}\bigr)=\prod_{a\in n'}\bigl(\mu_v^{2(\hyp-e(a))}/N\bigr)
+ \cdot\cmPhi v\bigl(\det Z(\gamma)_{e,e}\bigr).\]
+\item $d_S=\#\mathrm{Cl}_S\cdot\#I_S$; $\deg_S=\prod_v\deg_v$;
+ $\mathcal D_{\mathrm{main}}=d_S^2/(\deg_S\cdot\mathrm{mass}(E,r))$;
+ $\mathcal D_{\mathrm{id}}=\#\bar{\mathsf R}_0\cdot d_S$ (\leanname{identitySecondMoment}).
+\end{itemize}
+
+\begin{definition}\lean{Filling.IsAdmissible}{New/Spanning/Unfolding/Setup}
+\label{def:p5-admissible}
+A filling $S$ is \emph{admissible} (the class \leanname{S.IsAdmissible}) if the following eleven
+conditions hold:
+\begin{enumerate}
+\item $K_X$ is the preimage of $K(M)$ under \leanname{inclHFin};
+\item the reduction $K\to\Gbar_S$ is surjective;
+\item $\abs{\cmPhi v(\varpi)}\le b$ for every infinite place $v$;
+\item $1\le\abs{\mu_v}$ for every $v$;
+\item $\abs{\mu_v}\le b^{23}$ for every $v$;
+\item $N\le b^{60n}$;
+\item $b^{11kf}\cdot\mathcal D_{\mathrm{id}}\le\mathcal D_{\mathrm{main}}$;
+\item $\mathcal D_{\mathrm{main}}\le(M/b^6)^{kf}\cdot\mathcal D_{\mathrm{id}}$;
+\item $\#I_S\le b^{2kf}$;
+\item $(N^k/b)^f\le[K_0:K_0\cap\leanname{inclHFin}^{-1}(K)]$, $K_0$ the standard level of
+ $\Gf(\kappa)$ (Mathlib's \leanname{relIndex}, zero if infinite);
+\item $\leanname{scaledSiegelConst}\le
+ \dfrac{(1+(b^{-1})^9)\cdot\mathcal D_{\mathrm{main}}\cdot\deg_S\cdot c_G^{\,f}}
+ {\vol(\hat\cO)^{n}}\cdot\Bigl(\dfrac{\nu_S\cdot\Lambda_S}{\#I_S}\Bigr)^{2}$, where
+ \leanname{scaledSiegelConst} is $\#\bar{\mathsf R}_0\cdot\leanname{unipotentOrder}\cdot
+ \#\mathrm{Cl}_S\cdot c_{\mathrm{Sie}}$ and
+ $c_{\mathrm{Sie}}=\bigl(\pi^k/(k-1)!/N^k\bigr)^{f}\cdot\sqrt{\sqrt{\abs{\disc E}}}\cdot
+ \vol(\hat\cO)^{k}$ (\leanname{siegelConst}).
+\end{enumerate}
+\end{definition}
+
+Two further standing hypotheses occur in the statements below: $E$ contains a primitive
+$5040$th root of unity (\leanname{HasPrimitiveRoot5040 E}), and $E$ carries Weil data
+(\leanname{WeilData E}, Part~2).
+
+\subsubsection*{The filling of the data}
+For the data $\Dat$ the shape is $(\hyp,X_0\text{-indices},k_0)$ (\leanname{D.shape}), so that
+$k=\rk\Xsp0$, the index set of the basis is \leanname{D.RowIndex} and $r$ is the rank of $\Ysp0$.
+A Bessel system $X$ is \emph{of discrete series type} $(l,\varkappa)$
+(\leanname{Filling.IsDiscreteSeriesBessel X l ϰ},
+\leanfile{New/Spanning/Bessel/LargeFunction}) if: $\deg$ is the value of
+\leanname{weylDimensionPoly} at $l$; $\mathrm{rep}$ is conjugate by an invertible matrix to the
+transpose of the library's Schur representation for the column counts $\varkappa$ at the
+transpose; $W^{\mathrm{full}}$ is fixed by right convolution with the kernel
+$d_l\overline{c_l}$; and $W^{\mathrm{full}}$ is a real multiple of a Bessel average $W_{x,v}$
+with integrable integrand.
+
+\begin{lemma}\lean{Data.exists_besselSystem}{New/Spanning/Bessel/FillingData}
+\label{lem:p5-existsbessel}
+For the data $\Dat$ and every infinite place $v$ of $\fE$ there exists a Bessel system for
+$(\Dat.\mathrm{shape},b,f)$ of discrete series type $(l,\varkappa)$ with
+$l=\leanname{D.paramW v}$ and $\varkappa=\leanname{D.columnCount v}$, for the signs of $\Ysp0$
+and a chosen unitary frame.
+\end{lemma}
+
+\begin{proof}
+Let $l=\leanname{D.paramW v}$; $\abs{l_i}\le3a$, and $l$ has the gap $\gap$ for the signs of
+$\Ysp0$, hence the large gap $r^7$ \LOG. The library's Schur representation for the column
+counts gives a continuous irreducible unitary $\mathrm{rep}$ and a unit vector $e$ with matrix
+coefficient $c_{l_H}$ (\leanname{exists_unitary_schur_rep}). Lemma~\leanref{Data.exists_isSteep}
+of Part~7, Theorem~\ref{thm:p5-stationary} and Lemma~\ref{lem:p5-ballvolume} give $x_0$ with
+$\len(x_0)\le b^{5n}$ and
+$\leanname{besselBallVolume x₀}\le b^{60(r+k)^2}\cdot d_l\int\norm{W_{x_0,e}}^2$.
+Theorem~\ref{thm:p5-cutpair} gives $F=cW_{x_0,e}$ and the cut pair $(F,F^\flat)$,
+Theorem~\ref{thm:p5-schurbound} gives field (3), and
+Theorem~\leanref{exists_hasLocalBounds_of_isCutBessel} of Part~6 gives $J$ with field (5).
+Finally $\deg=d_l>0$ is the value of \leanname{weylDimensionPoly} by the library statement
+\leanname{Orbital.harish_chandra_degree_and_orbital}. The size inequalities used are \LOG.
+\end{proof}
+
+\begin{choice}\lean{Data.filling}{New/Spanning/Bessel/FillingData}\label{ch:p5-filling}
+For the data $\Dat$, $\Dat.\mathrm{filling}$ is the filling for $(\fE,\Dat.\mathrm{shape})$ with
+$N=\Nlev$, $p_i$ the level primes, $\pi$ the principal idele of $\piN$, $\varpi=\deltaE$, the scale
+$b$ of the data, $\mathcal C_i$ the set of places containing $\piM$ and $p_i$, $K_X$ the level of
+$\Xsp0$ (\leanname{D.levelX 0}), and, at each infinite place $v$, a Bessel system fixed with the
+property of Lemma~\ref{lem:p5-existsbessel}. The conditions of Table~\ref{tab:p5-filling} are
+verified from statements of Parts~1--3. Of the 21 size inequalities, the two bounds
+$b^{10}\le p_i\le b^{11}$ are the membership \leanname{D.levelPrime_mem} of the data; the other
+19 (the 17 fields from \leanname{ten_pow_five_le_varrho} to \leanname{pow_chain}, the last with
+three inequalities) are \LOG, the rank $k$ being identified with the number of indices of $X_0$
+by \leanname{D.card_X₀} in \leanname{pow_le_k}, \leanname{thousand_mul_le_k},
+\leanname{k_le_f}, \leanname{mul_rootDiscr_pow_le}, \leanname{k_le_b} and the third part of
+\leanname{pow_chain}. The condition $p_i\ne N$ is also \LOG.
+\end{choice}
+
+\begin{lemma}\lean{Data.levelX_zero_eq_comap}{New/Spanning/Bessel/FillingData}% alias labels for the short names used in OUTLINE.md
+\label{lean:levelX_zero_eq_comap}
+For the data $\Dat$, the level \leanname{D.levelX 0} is the preimage of the principal level
+$K(M)$ of $\Dat.\mathrm{filling}$ under \leanname{inclHFin}.
+\end{lemma}
+
+\begin{proof}
+Elementwise: \leanname{inclHFin k} is integral if and only if $k$ satisfies the congruence
+modulo $\pi$ that defines the level, and then its reduction at a chosen place is $1$ if and only
+if that of $k$ is.
+\end{proof}
+
+\begin{theorem}\lean{Data.mainSecondMoment_div_identitySecondMoment_mem_Icc}{New/Spanning/Unfolding/FillingAdmissible}% alias labels for the short names used in OUTLINE.md
+\label{lean:mainSecondMoment_div_identitySecondMoment_mem_Icc}
+\label{thm:p5-ratio}
+For $S=\Dat.\mathrm{filling}$:
+$b^{11(kf)}\le\mathcal D_{\mathrm{main}}/\mathcal D_{\mathrm{id}}\le(\Mlev/b^6)^{kf}$.
+\end{theorem}
+
+\begin{proof}
+The file bounds the logarithm of the ratio from both sides by multiples of $fk\log b$, using the
+comparison of ratios of masses with the number \leanname{frameMass} (file \leanfile{FrameMass}),
+$\log(\#I_S((k-1)!)^f)\le fk\cdot\frac54\log b$, $b^{19}\le\Mlev$ and $1\le\log b$ \LOG.
+\end{proof}
+
+\begin{theorem}\lean[Data.filling.IsAdmissible]{Data.filling.IsAdmissible}{New/Spanning/Unfolding/FillingAdmissible}
+\label{thm:p5-admissibleD}
+For the data $\Dat$, the filling $\Dat.\mathrm{filling}$ is admissible. (In the file this is an
+anonymous instance of the class \leanname{D.filling.IsAdmissible}.)
+\end{theorem}
+
+\begin{proof}
+Condition (1) is Lemma~\leanref{Data.levelX_zero_eq_comap}; (2) is a strong approximation
+statement of the file; (3)--(5) follow from $\abs{\mu_v}=M\abs{\varpi}_v/(2\pi)$ and bounds for
+$\abs\varpi_v$ \LOG; (6) is a size bound \LOG; (7), (8) are Theorem~\ref{thm:p5-ratio}
+multiplied by $\mathcal D_{\mathrm{id}}>0$; (9)--(11) are size lemmas of the file for the
+Bessel systems, the index of the level and the constant of Siegel's formula.
+\end{proof}
+
+% =====================================================================
+\subsection{Unfolding: terms, cutoffs, amplitude sums}\label{ssec:p5-unfolding}
+% =====================================================================
+
+Files of \leanfile{New/Spanning/Unfolding}: \leanfile{BesselLevelStructure} (949 lines; ``Bessel
+data: level subgroup, Eichler maps and strong approximation for the unipotent group''),
+\leanfile{Terms} (628; ``Near terms in the filling theorem: frames, cell ranks, nearness and
+integrality''), \leanfile{Link} (944; ``Links of isometries, the link isometry $\Upsilon_\gamma$,
+and invariance under \leanname{besselU}''), \leanfile{ReducedPoints} (670; ``Eichler-type
+unipotent elements, colouring bounds and reduced points''), \leanfile{Packing} (538; ``Class
+cutoffs and counting frames in boxes''), \leanfile{CutoffIntegral} (749; ``The Bessel kernel and
+the integral of a class cutoff over the real unipotent group''), \leanfile{AmplitudeSums} (953;
+``Sums of amplitudes over blocks''). The inner product of two translated Poincar\'e series
+unfolds to a sum over rational elements $\gamma$ (the \emph{terms}) of integrals of
+$W(y)\otimes\overline{W(\gamma^{-1}y)}$ against cutoffs. This subsection defines these sums for a
+filling $S$ and gives their general properties.
+
+\begin{definition}\lean{Filling.termsOver}{New/Spanning/Unfolding/Setup}% alias labels for the short names used in OUTLINE.md
+\label{lean:termsOver}
+\leanalso{Filling.amplitudeSum}{New/Spanning/Unfolding/Setup}% alias labels for the short names used in OUTLINE.md
+\label{lean:amplitudeSum}\label{def:p5-amplitude}
+Let $S$ be a filling, $c,c'\in\mathrm{Cl}_S$, $s\in\Gbar_S$, $t\in\{\mathrm{full},\mathrm{cut}\}$.
+\begin{enumerate}
+\item $\leanname{termsOver}(c,s,c')$ is the set of $\gamma\in S.G(E)$ such that
+ $h_c^{-1}\cdot\leanname{ratToFin γ}\cdot h_{c'}$ lies in $K$ and has reduction $s$.
+\item $\mathsf U_c(M)$ (\leanname{classUnipotent c}) is the group of $u\in\mathsf U\subseteq
+ S.G(E)$ with $h_c^{-1}\,\leanname{ratToFin u}\,h_c\in K(M)$, and
+ $\mathsf U_c^0(M)=\mathsf U_c(M)\cap\mathsf U^0$ (\leanname{classUnipotent₀ c}).
+\item A \emph{residue domain} (\leanname{IsResidueDomain}) is a measurable set
+ $\mathcal D\subseteq\C^{\{v\}}$ whose points have $\abs{w_v}\le b^{26}$ for all $v$ and such
+ that every $w\in\C^{\{v\}}$ has exactly one translate $l+w\in\mathcal D$ with
+ $l\in\{(\cmPhi v(Mx))_v:x\in\cO_E\}$. The \emph{reduced points} of $\mathcal D$ are the
+ $y\in\Ginf$ for which all entries above the diagonal of the Gram--Schmidt coefficient matrices
+ of the frames of the $y_v$, rescaled to the rational frame (\leanname{ratTriangle}), lie in
+ $\mathcal D$.
+\item The \emph{class cutoff} $\beta_c\colon\Ginf\to[0,\infty]$ (\leanname{classCutoff c}) is
+ the product of the indicator of the reduced points of $\mathcal D_0$ and a function $\beta$
+ fixed with the properties: $\beta$ is measurable, and
+ $\sum_{u\in\mathsf U_c^0(M)}\beta(uy)=1$ for all $y$ (\leanname{exists_classCutoff_eq_mul}).
+ Here $\mathcal D_0$ is fixed by Hilbert's $\varepsilon$ as a residue domain if one exists.
+\item The \emph{Bessel kernel} (\leanname{besselKernel}) is the vector
+ $\mathcal K^t(\gamma,y)\in\C^{I_S\times I_S}$ with the coordinates
+ $W^t(y)_i\,\overline{W^t(\gamma^{-1}y)_j}$.
+ The \emph{amplitude} is the Bochner integral
+ \[\mathsf A^t(c,c',\gamma)=\int_{\Ginf}\bigl(\beta_c(y)\,\beta_{c'}(\gamma^{-1}y)\bigr)\cdot
+ \mathcal K^t(\gamma,y)\,dy\qquad(\leanname{amplitude}),\]
+ the scalar read as a real number ($\infty\mapsto0$), and the \emph{amplitude majorant} is
+ $\int^{-}\beta_c(y)\beta_{c'}(\gamma^{-1}y)\norm{\mathcal K^t(\gamma,y)}_e\,dy\in[0,\infty]$
+ (\leanname{amplitudeMajorant}).
+\item For a set $T\subseteq S.G(E)$, the \emph{amplitude sum} or \emph{block} is
+ \[A^t_T(c,s,c')=\sum_{\gamma\in T\cap\,\leanname{termsOver}(c,s,c')}\mathsf A^t(c,c',\gamma)
+ \ \in\ \C^{I_S\times I_S}\qquad(\leanname{amplitudeSum}),\]
+ with Mathlib's \leanname{tsum} (zero for a family that is not summable); $A_T=A_T^{\mathrm{full}}$
+ and $A_{\mathrm{univ}}$ is the case $T=S.G(E)$.
+\end{enumerate}
+\end{definition}
+
+Further predicates on $\gamma\in S.G(E)$ and $T\subseteq S.G(E)$ (file \leanfile{Terms} and
+\leanfile{Setup}): $T$ is \emph{stable} (\leanname{IsStable}) if $u^{-1}\gamma u'\in T\iff
+\gamma\in T$ for all $u,u'\in\mathsf U$; \emph{the characters agree at $\gamma$}
+(\leanname{CharsAgree γ}) if $\psi_S(u)=\psi_S(u')$ for all $u,u'\in\mathsf U$ with
+$u\gamma=\gamma u'$, where $\psi_S(u)=\psi_f\bigl(-\sigma(u)/(M\varpi)\bigr)$
+(\leanname{unipotentChar}, with the library's additive character $\psi_f$ of $\Af$); $\gamma$ is
+\emph{near} (\leanname{IsNear γ}) if there is a boxed point $y$ with $\gamma^{-1}y$ boxed, the
+\emph{boxed points} being the reduced points of $\mathcal D_0$ with every $y_v$ in the cut.
+
+\begin{definition}\lean{Filling.HasCellRank}{New/Spanning/Unfolding/Terms}% alias labels for the short names used in OUTLINE.md
+\label{lean:HasCellRank}
+For $j\in\{0,\dots,\hyp+1\}$ and $\gamma\in S.G(E)$, $\gamma$ \emph{has cell rank $j$}
+(\leanname{S.HasCellRank j γ}) if: \leanname{NormOnePairOccursFrom j γ} (there is $c\in E$ with $c\bar c=1$ such
+that \leanname{PairOccursAt γ c 1 a} holds for every frame index $a\ge j$); the leading principal
+minor of order $j$ of $Z(\gamma)$ is not zero; and $\hyp<j$ if and only if
+$\mathrm{disc}(\gamma)\ne0$.
+\end{definition}
+
+\begin{theorem}\lean{Filling.mem_reducedImage_besselU_iff_exists_termsOver}{New/Spanning/Unfolding/BesselLevelStructure}% alias labels for the short names used in OUTLINE.md
+\label{lean:mem_reducedImage_besselU_iff_exists_termsOver}
+Let $S$ be an admissible filling, $c\in\mathrm{Cl}_S$ and $s\in\Gbar_S$. Then $s\in\bar{\mathsf U}$
+if and only if there is $\gamma\in S.G(E)$ with $\gamma\in\mathsf U$ and
+$\gamma\in\leanname{termsOver}(c,s,c)$.
+\end{theorem}
+
+\begin{proof}
+If $s$ is the reduction of $k\in K\cap\mathsf U$: for an admissible filling every
+$u\in\mathsf U\subseteq S.G_{\mathrm{fin}}$ has a rational approximation $u_0\in\mathsf U$ with
+$u^{-1}\cdot h_c^{-1}u_0h_c\in K(M)$ and $\psi_S(u_0)=\psi_S(u)$
+(\leanname{exists_rat_approx_unipotentChar_eq}, from the density statement
+\leanname{besselU_dense}), and $\gamma\in\leanname{termsOver}(c,\bar k,d)$ if and only if
+$k^{-1}h_c^{-1}\gamma h_d\in K(M)$ (\leanname{mem_termsOver_reduction_iff}). Conversely, for
+$\gamma\in\mathsf U$ the element $h_c^{-1}\gamma h_c$ lies in $\mathsf U$
+(\leanname{translateByClassReps_mem_besselU}).
+\end{proof}
+
+\begin{theorem}\lean{Filling.termDisc_pos_or_eq_zero}{New/Spanning/Unfolding/Terms}% alias labels for the short names used in OUTLINE.md
+\label{lean:termDisc_pos_or_eq_zero}
+\leanalso{Filling.termDisc_eq_zero_iff}{New/Spanning/Unfolding/Link}% alias labels for the short names used in OUTLINE.md
+\label{lean:termDisc_eq_zero_iff}\label{thm:p5-termdisc}
+Let $S$ be a filling and $\gamma\in S.G(E)$.
+\begin{enumerate}
+\item Either ($0<\cmPhi v(\mathrm{disc}(\gamma))$ for every infinite place $v$, in the order of
+ $\C$ in which positive means real and positive, and $\det Z(\gamma)\ne0$), or
+ $\mathrm{disc}(\gamma)=0$.
+\item $\mathrm{disc}(\gamma)=0$ if and only if the $E$-span of the frame $f_0,\dots,f_\hyp$ and
+ the span of $\gamma f_0,\dots,\gamma f_\hyp$ have nonzero intersection.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For every $v$, $\cmPhi v(\mathrm{disc}(\gamma))$ equals its own absolute value
+(\leanname{map_termDisc_eq_norm}), which is positive if $\mathrm{disc}(\gamma)\ne0$; in that case
+$\gamma$ has cell rank $\hyp+1$ (\leanname{hasCellRank_last}), whose second condition is
+$\det Z(\gamma)\ne0$. (2) $\mathrm{disc}(\gamma)=0$ if and only if there are
+$x,y\in E^{\hyp+1}$, $y\ne0$, with $\sum_\alpha x_\alpha f_\alpha=\sum_\alpha y_\alpha\gamma
+f_\alpha$ (\leanname{termDisc_eq_zero_iff_exists}, proved through the link of $\gamma$, see
+below), and the vectors $\gamma f_\alpha$ are linearly independent.
+\end{proof}
+
+\subsubsection*{The link}
+For $\gamma\in S.G(E)$ the \emph{link} (\leanname{link γ}, \leanfile{New/Spanning/Bessel/Basic})
+is the $E$-submodule of pairs of middle coordinate vectors (indices $\kappa\sqcup\{z\}$, twice)
+obtained by taking the middle coordinates of $t$ and of $\gamma^{-1}t$ for all vectors $t$
+orthogonal to $e_1,\dots,e_\hyp$ and to $\gamma e_1,\dots,\gamma e_\hyp$. The link, the
+discriminant and the cell rank are unchanged under $\gamma\mapsto u^{-1}\gamma u'$,
+$u,u'\in\mathsf U$.
+
+\begin{lemma}\lean{Filling.mem_link_iff_linkIsometry}{New/Spanning/Unfolding/Link}% alias labels for the short names used in OUTLINE.md
+\label{lean:mem_link_iff_linkIsometry}
+Let $S$ be a filling and $\gamma\in S.G(E)$. There is a linear automorphism $\Upsilon_\gamma$ of
+$E^{\kappa\sqcup\{z\}}$ (\leanname{linkIsometry γ}; it preserves the positive form
+$\mathrm{diag}(1,\dots,1,N)$, \leanname{dotProduct_positiveGram_mulVec_linkIsometry}) with the
+following property. Write a pair of middle coordinate vectors as
+$p=(y_0+\lambda'z,\ y_0'+\lambda z)$ with $y_0,y_0'\in E^{\kappa}$ and $\lambda,\lambda'\in E$,
+and put
+\[p^{\mathrm{src}}=y_0+\lambda z,\qquad p^{\mathrm{tgt}}=y_0'+\lambda'z\qquad\text{in }E^{\kappa\sqcup\{z\}}\]
+(\leanname{linkSource}, \leanname{linkTarget}: the $\kappa$-coordinates of the first,
+respectively second, component of $p$, with the $z$-coordinate of the other component; the
+$z$-coordinates of the two components are exchanged). Then $p$ lies in the link of $\gamma$ if
+and only if $\Upsilon_\gamma(p^{\mathrm{src}})=p^{\mathrm{tgt}}$.
+\end{lemma}
+
+\begin{proof}
+The restrictions of $p\mapsto p^{\mathrm{src}}$ and of $p\mapsto p^{\mathrm{tgt}}$ to the link are linear bijections onto
+$E^{\kappa\sqcup\{z\}}$ (\leanname{linkSourceEquiv}, \leanname{linkTargetEquiv}), and
+$\Upsilon_\gamma$ is defined as the inverse of the first followed by the second; so
+$\Upsilon_\gamma(p^{\mathrm{src}})=p^{\mathrm{tgt}}$ for $p$ in the link (\leanname{linkIsometry_linkSource}).
+Conversely let $\Upsilon_\gamma(p^{\mathrm{src}})=p^{\mathrm{tgt}}$. There is $q$ in the link with
+$q^{\mathrm{src}}=p^{\mathrm{src}}$ (\leanname{exists_mem_link_linkSource_eq}), and then
+$q^{\mathrm{tgt}}=\Upsilon_\gamma(q^{\mathrm{src}})=p^{\mathrm{tgt}}$. A pair is determined by the two vectors
+$p^{\mathrm{src}}$ and $p^{\mathrm{tgt}}$, which together contain its four blocks of coordinates
+(\leanname{eq_of_linkSource_eq_of_linkTarget_eq}), so $p=q$.
+\end{proof}
+
+\subsubsection*{Reduced points, packing, the covolume}
+In the statements that follow, $E$ contains a primitive $5040$th root of unity and $S$ is an
+admissible filling, unless said otherwise.
+
+\begin{theorem}\lean{Filling.IsResidueDomain.isBoxPartitionOfUnity}{New/Spanning/Unfolding/ReducedPoints}% alias labels for the short names used in OUTLINE.md
+\label{lean:IsResidueDomain.isBoxPartitionOfUnity}
+\label{thm:p5-boxpartition}
+Let $\mathcal D$ be a residue domain and $c\in\mathrm{Cl}_S$. Then the indicator $\omega$ (with
+values $0,1\in[0,\infty]$) of the reduced points of $\mathcal D$ is a box partition of unity for
+$c$ (\leanname{IsBoxPartitionOfUnity c ω}): $\omega$ is measurable; if $\omega(y)\ne0$ then
+$y_v\in\mathrm{Box}\bigl(b^{27}\len(y_v)\bigr)$ for every $v$; for every
+$a\colon\mathsf U_c(M)\to[0,\infty]$ whose sum over each coset $\mathsf U_c^0(M)\gamma$ is $1$,
+and every $y$, $\sum_{\gamma\in\mathsf U_c(M)}a(\gamma)\,\omega(\gamma y)=1$; $\omega\le1$; and
+$\omega(sy)=\omega(y)$ whenever $s_v\in\mathrm{Fix}$ for all $v$.
+\end{theorem}
+
+\begin{proof}
+By \leanname{IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset} there is
+$u_0\in\mathsf U_c(M)$ such that, for $u\in\mathsf U_c(M)$, the point $uy$ is reduced if and only
+if $uu_0^{-1}\in\mathsf U_c^0(M)$; on this coset $a$ sums to $1$. (The elements of
+$\mathsf U_c(M)$ that move the entries above the diagonal are Eichler-type elements
+$1+M\bigl(x(u^{\mathsf H}J)-(u+x(\tau u^{\mathsf H}Ju-s))(x^{\mathsf H}J)\bigr)$ with $J$ the
+rational Gram matrix \leanname{S.ratGram},
+\leanname{exists_mem_classUnipotent_eq_one_add_smul}.) The box property is
+\leanname{IsResidueDomain.mem_frameBox} and the invariance \leanname{mul_mem_reducedPoints_iff}.
+\end{proof}
+
+\begin{theorem}[Packing]\lean{Filling.encard_image_frameImage_le}{New/Spanning/Unfolding/Packing}% alias labels for the short names used in OUTLINE.md
+\label{lean:encard_image_frameImage_le}
+\leanalso{Filling.tsum_le_of_le_classCutoff_mul}{New/Spanning/Unfolding/Packing}% alias labels for the short names used in OUTLINE.md
+\label{lean:tsum_le_of_le_classCutoff_mul}\label{thm:p5-packing}
+Let $S$ be admissible, $c\in\mathrm{Cl}_S$, $y\in\Ginf$, $R\ge1$ real, and $V$ a real subspace of
+$\bigl((\C^{r})^{n}\bigr)^{\{v\}}$. For $\gamma\in S.G(E)$ write $F(\gamma)$ for the family of the
+frame vectors of the points $(\gamma^{-1}y)_v$.
+\begin{enumerate}
+\item (No root of unity is assumed.) Let $A\subseteq S.G(E)$ be such that every $\gamma\in A$
+ lies in $\leanname{termsOver}(c,s,c')$ for some $s$, $c'$; $\len((\gamma^{-1}y)_v)\le
+ b^{6n+2}R$ and $(\gamma^{-1}y)_v\in\mathrm{Box}(b^{37n}R)$ for all $\gamma\in A$ and $v$; and
+ $F(\gamma)-F(\gamma')\in V$ for all $\gamma,\gamma'\in A$. Then the set of frame images
+ $\{\gamma f:\gamma\in A\}$ has at most $\bigl(b^{6n^2}R^2\bigr)^{\dim_\R V}$ elements.
+\item Let $E$ contain a primitive $5040$th root of unity, $s\in\Gbar_S$, $\alpha$ a type,
+ $x\in[0,\infty]$, and maps $\mathsf k\colon\alpha\to\mathrm{Cl}_S$,
+ $\gamma\colon\alpha\to S.G(E)$, $w\colon\alpha\to[0,\infty]$ such that: $(\mathsf k,\gamma)$ is
+ injective; and for all $p,q$ in the support of $w$:
+ $\gamma(p)\in\leanname{termsOver}(c,s,\mathsf k(p))$;
+ $\len((\gamma(p)^{-1}y)_v)\le b^{6n+2}R$ for all $v$;
+ $w(p)\le\beta_{\mathsf k(p)}(\gamma(p)^{-1}y)\cdot x$; and $F(\gamma(p))-F(\gamma(q))\in V$.
+ Then $\sum_{p\in\alpha}w(p)\le\bigl(b^{6n^2}R^2\bigr)^{\dim_\R V}\cdot x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Two elements $p,q\in A$ with different frame images have
+$\norm{F(p)-F(q)}\ge(N\rho)^{-1}$, $\rho=b^{37n}R$: otherwise the term $p^{-1}q$ moves the frame
+vectors of a point of a box by less than $(N\rho)^{-1}$ and then fixes the frame
+(\leanname{frameImage_eq_frameImage_one_of_close}). A volume count in $V$ gives the bound.
+(2) Colour the support by the frame image; by (1) there are at most
+$(b^{6n^2}R^2)^{\dim V}$ colours. Within the colour of $p$ the map
+$q\mapsto\gamma(q)^{-1}\gamma(p)$ is injective into $\mathsf U_{\mathsf k(p)}(M)$, and the
+translates of the class cutoff under this group sum to $1$
+(\leanname{tsum_classCutoff_eq_one}).
+\end{proof}
+
+\begin{theorem}\lean{Filling.lintegral_classCutoff_eq_unipotentCovolume}{New/Spanning/Unfolding/CutoffIntegral}% alias labels for the short names used in OUTLINE.md
+\label{lean:lintegral_classCutoff_eq_unipotentCovolume}
+\label{thm:p5-covolume}
+For every $c\in\mathrm{Cl}_S$ and $y\in\Ginf$:
+$\displaystyle\int^{-}_{\mathsf U^{\{v\}}}\beta_c\bigl((u_vy_v)_v\bigr)\,du=\nu_S$,
+the integral over the product, over the infinite places, of the groups $\mathsf U\subseteq G_1$
+with the product of the library's measures \leanname{besselHaar}.
+\end{theorem}
+
+\begin{proof}
+Let $\Gamma$ be the image of $\mathsf U_c(M)$ (\leanname{S.classUnipotent c}) in the product of
+the real groups $\mathsf U$ (\leanname{classUnipotentToInf c}). The translates of $\beta_c$ under
+$\mathsf U_c(M)$ sum to $1$ (\leanname{tsum_classCutoff_eq_one}), so the integral is the measure
+of any measurable set $B$ such that for every $u$ there is exactly one $\gamma\in\Gamma$ with
+$u\gamma\in B$ (\leanname{lintegral_classCutoff_eq_measure}). The coordinates
+\leanname{rowCoords} carry the measure to Lebesgue measure
+(\leanname{measurePreserving_rowCoords}), and there is a product of measurable sets in these
+coordinates, of total volume $\nu_S$, whose preimage is such a set $B$
+(\leanname{exists_box_existsUnique_rowCoords_mem}: $\Gamma$ translates the coordinates by
+lattices in a triangular way, and the sets are fundamental domains of these lattices).
+\end{proof}
+
+\begin{theorem}\lean{Filling.tsum_lintegral_enorm_besselKernel_sub_cut_le}{New/Spanning/Unfolding/AmplitudeSums}% alias labels for the short names used in OUTLINE.md
+\label{lean:tsum_lintegral_enorm_besselKernel_sub_cut_le}
+\leanalso{Filling.hasSum_amplitudeSum_of_cutoff}{New/Spanning/Unfolding/AmplitudeSums}% alias labels for the short names used in OUTLINE.md
+\label{lean:hasSum_amplitudeSum_of_cutoff}
+\label{thm:p5-changecutoff}
+Let $T\subseteq S.G(E)$, $c,c'\in\mathrm{Cl}_S$, $s\in\Gbar_S$ and
+$t\in\{\mathrm{full},\mathrm{cut}\}$.
+\begin{enumerate}
+\item $\displaystyle\sum_{d\in\mathrm{Cl}_S}\ \sum_{\gamma\in T\cap\leanname{termsOver}(c,s,d)}
+ \int^{-}_{\Ginf}\beta_c(y)\beta_d(\gamma^{-1}y)\,
+ \norm{\mathcal K^t(\gamma,y)-\mathcal K^{\mathrm{cut}}(\gamma,y)}_e\,dy
+ \ \le\ \nu_S\cdot\bigl(b^{k^3f}\bigr)^{-1}/2$.
+\item Let $T$ be stable and $\varphi\colon S.G(E)\times\Ginf\to[0,\infty]$ with
+ $\varphi(\gamma,\cdot)$ measurable for every $\gamma$ and
+ $\sum_{(u,u')\in\mathsf U_c(M)\times\mathsf U_{c'}(M)}\varphi(u\gamma u'^{-1},uy)=1$ for every
+ $\gamma\in X=T\cap\leanname{termsOver}(c,s,c')$ and every $y$. Then: the family
+ $\gamma\mapsto\int_{\Ginf}\varphi(\gamma,y)\cdot\mathcal K^t(\gamma,y)\,dy$, $\gamma\in X$
+ (scalars read as real numbers), has the sum $A^t_T(c,s,c')$; each of these integrands is
+ integrable; and $\sum_{\gamma\in X}\int^{-}\varphi(\gamma,y)
+ \norm{\mathcal K^t(\gamma,y)-\mathcal K^{\mathrm{cut}}(\gamma,y)}_e\,dy\le
+ \nu_S\cdot(b^{k^3f})^{-1}/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) In outline: a pointwise bound for the difference of the kernels in terms of the decay
+majorants of the Bessel systems (\leanname{enorm_besselKernel_sub_cut_le}); a bound for the sum
+over $d$ and $\gamma$ of the integrals of $\beta_c(y)\beta_d(\gamma^{-1}y)$ against these
+majorants (\leanname{tsum_lintegral_classCutoff_mul_majorant_le}; its proof uses
+Theorem~\ref{thm:p5-packing}\,(2), through \leanname{tsum_classCutoff_mul_inv_pow_le}, and
+Theorem~\ref{thm:p5-covolume}); and a numerical comparison
+of the resulting constant with $\nu_S(b^{k^3f})^{-1}/2$
+(\leanname{inv_pow_mul_unipotentCovolume_mul_card_le}). (2) The group
+$\mathsf U_c(M)\times\mathsf U_{c'}(M)$ acts on $X\times\Ginf$ by
+$(u,u')\cdot(\gamma,y)=(u\gamma u'^{-1},uy)$, preserving the product of counting and Haar
+measure and the kernel. Both $\varphi$ and $(\gamma,y)\mapsto\beta_c(y)\beta_{c'}(\gamma^{-1}y)$
+have orbit sums $1$, so they give the same integral of any invariant function; this is applied
+to the coordinates of the kernel and to the norm of the difference, with summability from (1).
+\end{proof}
+
+\begin{theorem}\lean{Filling.amplitudeSum_besselS_one_eq_ite}{New/Spanning/Unfolding/AmplitudeSums}% alias labels for the short names used in OUTLINE.md
+\label{lean:amplitudeSum_besselS_one_eq_ite}
+\label{thm:p5-identityblock}
+For $c,c'\in\mathrm{Cl}_S$ and $i,j\in I_S$: the coordinate $(i,j)$ of
+$A^{\mathrm{full}}_{\mathsf R_0}(c,1,c')$ is $\nu_S$ if $c=c'$ and $i=j$, and $0$ otherwise.
+\end{theorem}
+
+\begin{proof}
+An element of $\mathsf R_0$ over $(c,1,c')$ forces $c=c'$ and lies in $\mathsf U_c(M)$. For
+$c=c'$ apply Theorem~\ref{thm:p5-changecutoff}\,(2) with $T=\mathsf R_0$ and the weight
+$\varphi(\gamma,\cdot)=\beta_c$ for $\gamma=1$ and $0$ otherwise. The single term is
+$\int\beta_c(y)W(y)_i\overline{W(y)_j}\,dy$; the integrand apart from $\beta_c$ is invariant
+under $\mathsf U$, so by Theorem~\ref{thm:p5-covolume} the integral is
+$\nu_S\prod_v\int W_v(y)_{i_v}\overline{W_v(y)_{j_v}}\,d\mu_{\mathsf U\backslash G}$, and the
+functions $W_{v,i}$ are orthonormal (\leanname{BesselSystem.orthonormal}, from the normalisation
+and irreducibility fields).
+\end{proof}
+
+% =====================================================================
+\subsection{The moments; Poincar\'e series}\label{ssec:p5-momentbounds}
+% =====================================================================
+
+Files of \leanfile{New/Spanning/Unfolding}: \leanfile{Climbing} (1286 lines; ``Residue lifts,
+lattice charts and common flag vectors: which filling terms contribute''),
+\leanfile{ReducedGroups} (631; ``The finite groups $\bar U$, $\bar H$ and $\bar R$''),
+\leanfile{TermStructure} (897; ``The structure of a term''), \leanfile{SquareExpansion} (698;
+``The expansion of the squares and the second moment near the Bessel subgroup''),
+\leanfile{MomentBounds} (517; ``The second moment over the whole group''), \leanfile{Moments}
+(1253; ``The second moments of the operators $P^*sP$, and good forms''),
+\leanfile{PoincareSeries} (1027; ``Poincar\'e series of fitting spaces, unfolding, Petersson
+products and source form coordinates''), \leanfile{BesselFormula} (429; ``The Bessel function as
+an integral over $R(F_\infty)$''), \leanfile{SeriesPeriod} (755; ``The Poincar\'e map as a
+Poincar\'e series of the Bessel function'').
+
+For a family $A(c,s,c')$ of vectors and $\Omega\subseteq\Gbar_S$, Part~6 defines
+(Definition~\leanref{Filling.secondMoment})
+$\mathsf E(A,\Omega)=\sum_{c,c'}\sum_{s\in\Omega}\norm{A(c,s,c')}^2/\nu_S^2$ and, for
+$T\subseteq S.G(E)$, the link moment $\mathsf E^{\mathrm{link}}(T,\Omega)\in[0,\infty]$: the sum
+over $c$, $c'$, $s\in\Omega$ and submodules $\Lambda$ of
+$\norm{A^{\mathrm{cut}}_{T\cap\{\mathrm{link}=\Lambda\}}(c,s,c')}_e^2$. The plan: terms in
+$\mathsf R_0$ give the identity (Theorem~\ref{thm:p5-identityblock}); terms at which the
+characters do not agree give $0$; the rest are the remaining terms, bounded in Part~6; the sum
+over $\Gbar_S$ is reduced, by Lemma~\ref{lem:p5-postype} and an induction over the chosen places
+above $p_0$, to the open elements, which give the main term of Part~6.
+
+\begin{definition}\lean{Filling.meetNorm}{New/Spanning/Unfolding/Climbing}% alias labels for the short names used in OUTLINE.md
+\label{lean:meetNorm}
+\leanalso{Filling.fixer}{New/Spanning/Unfolding/Climbing}
+\leanalso{Filling.IsOpenElement}{New/Spanning/Unfolding/Climbing}% alias labels for the short names used in OUTLINE.md
+\label{lean:IsOpenElement}\label{def:p5-climbing}
+Let $S$ be a filling and $s\in\Gbar_S$. Let $P_M$ be the set of triples $p=(i,w,\varepsilon)$
+with $w\in\mathcal C_i$ and $\varepsilon$ a Boolean, and let $\alpha_p(s)$ be the matrix
+$s_{i,w}$ if $\varepsilon$ is false and $J^{-1}(s_{i,w})^{-\mathsf T}J$ if $\varepsilon$ is
+true, $J$ the Gram matrix of the lattice basis over $\Fw$ (\leanname{actionAt}).
+\begin{enumerate}
+\item $s$ \emph{meets at $p$} (\leanname{MeetsAt s p}) if there are
+ $x,y\in\Fw^{\hyp+1}$, $x\ne0$, with
+ $\sum_\alpha x_\alpha f_\alpha=\sum_\alpha y_\alpha\,\alpha_p(s)f_\alpha$. The \emph{meet norm}
+ is the natural number $\mathrm{meet}(s)=\prod_{p\in P_M,\ s\text{ meets at }p}p_{i(p)}$.
+\item A \emph{frame vector} at $w\in\mathcal C_i$ is a pair $d=(\varepsilon,v)$ with
+ $v\in\Fw^{\hyp+1}$, $v\ne0$; \leanname{vectorFixer w d} is the subgroup of the $s$ for which
+ $\alpha_{(i,w,\varepsilon)}(s)$ fixes $\sum_\alpha v_\alpha f_\alpha$. For a finite set
+ $\mathcal P\subseteq\mathcal C_0$ and a family $d=(d_w)_{w\in\mathcal C_0}$ of frame vectors,
+ $\mathrm{fixer}(\mathcal P,d)$ (\leanname{S.fixer}) is the intersection of the groups \leanname{vectorFixer w d_w},
+ $w\in\mathcal P$.
+\item $s$ is \emph{open} (\leanname{IsOpenElement s}) if there is $w\in\mathcal C_0$ such that
+ all leading principal minors of orders $0,\dots,\hyp$ of the frame Gram matrix of $s_{0,w}$ for
+ the lattice form over $\Fw$ are nonzero.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\lean{Filling.amplitudeSum_eq_zero_of_not_charsAgree}{New/Spanning/Unfolding/Climbing}% alias labels for the short names used in OUTLINE.md
+\label{lean:amplitudeSum_eq_zero_of_not_charsAgree}
+\label{lem:p5-notagree}
+Let $E$ contain a primitive $5040$th root of unity and $S$ be admissible. Let
+$t\in\{\mathrm{full},\mathrm{cut}\}$ and $T\subseteq S.G(E)$ be stable, such that the characters
+agree at no $\gamma\in T$. Then $A^t_T(c,s,c')=0$ for all $c,c'\in\mathrm{Cl}_S$ and
+$s\in\Gbar_S$.
+\end{lemma}
+
+\begin{proof}
+For every coset $x\in S.G(E)/\mathsf U_{c'}(M)$ fix a measurable cutoff $\varphi_x$ for the image
+of the stabiliser of $x$ in $\mathsf U_c(M)$ and an element of $\mathsf U_c(M)$ moving $x$ to a
+representative of its orbit. The weight
+$\mathrm{wt}(\gamma,y)=\beta_{c'}(\gamma^{-1}y)\,\mathbf 1_{\mathrm{reps}}(\gamma)\,
+\varphi_\gamma(y)$ has orbit sums $1$, so by Theorem~\ref{thm:p5-changecutoff}\,(2) the block is
+the sum over $\gamma$ of $\int\mathrm{wt}(\gamma,y)\mathcal K^t(\gamma,y)\,dy$. Each of these
+integrals is a multiple of an integral of the kernel against a cutoff for the image of the
+stabiliser of the coset of $\gamma$, and such an integral is $0$ when the characters do not
+agree at $\gamma$ (\leanname{integral_besselKernel_eq_zero_of_not_charsAgree}).
+\end{proof}
+
+\begin{lemma}\lean{Filling.meetNorm_le_genIndex_det}{New/Spanning/Unfolding/Climbing}% alias labels for the short names used in OUTLINE.md
+\label{lean:meetNorm_le_genIndex_det}
+\label{lem:p5-meetnorm}
+Let $E$ contain a primitive $5040$th root of unity, $S$ be a filling and $k\in K$ such that
+$\bar k=\leanname{S.reduction k}$ \emph{agrees} (\leanname{S.Agrees}: for all
+$u,u'\in K\cap\mathsf U$ with $\bar u\bar k=\bar k\bar u'$, $\psi_S(u)=\psi_S(u')$). Let $W$ be a
+finite type, $\varrho_W\colon W\simeq\{1,2\}$ a bijection, and $t$ a matrix over $\Af$ with rows
+the basis indices and columns $W$, with integral entries. Let
+$\Pi=[\,f\mid kf\,]^{\mathsf H}\,t$ (\leanname{framePair k}: the $2(\hyp+1)$ columns of the frame
+and of its image). Suppose that the rows of $\Pi$ at the indices $a<\hyp$ of both frames vanish,
+and that the determinant $D$ of the $2\times2$ matrix of the two remaining rows
+(\leanname{lastIndices}) is a unit of $\Af$. Then $\mathrm{meet}(\bar k)\le[D]$, where $[\cdot]$
+is the library's \leanname{genIndex} (for a unit, the inverse of the Haar modulus).
+\end{lemma}
+
+\begin{proof}
+$D=\bar\delta$ for $\delta$ a determinant over $\hat\cO$ whose reduction vanishes at every $p$
+where $\bar k$ meets (\leanname{reduceAboveM_det_eq_zero_of_meetsAt}, which uses the agreement);
+then \leanname{meetNorm_le_genIndex_star}.
+\end{proof}
+
+\begin{theorem}\lean{Filling.card_reducedImage_besselS}{New/Spanning/Unfolding/ReducedGroups}% alias labels for the short names used in OUTLINE.md
+\label{lean:card_reducedImage_besselS}
+\label{thm:p5-reduced}
+For a filling $S$: $\#\bar{\mathsf R}_0=\#\bar H\cdot M^{f\hyp(2k+2\hyp+1)}$
+(the second factor is \leanname{S.unipotentOrder}).
+\end{theorem}
+
+\begin{proof}
+$\bar{\mathsf U}$ consists of the $s$ with every $s_{i,w}$ unitriangular for the level
+(\leanname{mem_reducedImage_besselU}) and has $M^{f\hyp(2k+2\hyp+1)}$ elements
+(\leanname{card_reducedImage_besselU}); multiplication
+$\bar{\mathsf U}\times\bar H\to\bar{\mathsf R}_0$ is injective, the two groups meeting
+trivially, and surjective.
+\end{proof}
+
+\begin{definition}\lean{Filling.remainingTerms}{New/Spanning/Unfolding/TermStructure}
+\label{def:p5-remaining}
+For a filling $S$, the set of \emph{remaining terms} $\Gamma^*_S$ is the set of
+$\gamma\in S.G(E)$ such that $\mathrm{disc}(\gamma)\ne0$, or: the characters agree at $\gamma$,
+$\mathrm{disc}(\gamma)=0$, and the span of $e_1,\dots,e_\hyp$ differs from the span of
+$\gamma e_1,\dots,\gamma e_\hyp$.
+\end{definition}
+
+In the next three theorems $E$ contains a primitive $5040$th root of unity and $S$ is
+admissible.
+
+\begin{theorem}[Expansion of the squares]\lean{Filling.sqrt_secondMoment_compl_besselS_le}{New/Spanning/Unfolding/SquareExpansion}% alias labels for the short names used in OUTLINE.md
+\label{lean:sqrt_secondMoment_compl_besselS_le}
+\label{thm:p5-squares}
+Let $\Omega\subseteq\Gbar_S$ avoid the scalar cosets (\leanname{AvoidsScalarCosets Ω}: for every
+$\zeta\in E$ integral at all finite places with $\zeta\bar\zeta=1$, $\zeta\ne1$, there is no $s\in\Omega$
+and $t\in\bar{\mathsf R}_0$ such that every component $s_{i,w}$ is the reduction of $\zeta$ at
+$w$ times $t_{i,w}$). Let $C\ge0$ with
+$\mathsf E^{\mathrm{link}}\bigl(\{\gamma:\mathrm{disc}(\gamma)\ne0\},\Omega\bigr)\le C\nu_S^2$.
+Then
+\[
+ \sqrt{\mathsf E\bigl(A^{\mathrm{full}}_{S.G(E)\setminus\mathsf R_0},\Omega\bigr)}\ \le\
+ \sqrt C+(b^{15})^{-1}\sqrt{\mathcal D_{\mathrm{id}}} .
+\]
+\end{theorem}
+
+\begin{proof}
+Over $\Omega$ the blocks of the complement of $\mathsf R_0$ are those of $\Gamma^*_S$
+(\leanname{AvoidsScalarCosets.amplitudeSum_compl_besselS_eq}; the terms at which the characters
+do not agree are removed by Lemma~\ref{lem:p5-notagree}). Write
+full $=$ (full $-$ cut) $+$ cut and use the triangle inequality for $\sqrt{\mathsf E}$. The
+first part has $\mathsf E\le(b^{40})^{-1}\mathcal D_{\mathrm{id}}$ (\leanname{secondMoment_sub_cut_le}, \leanfile{New/Spanning/RemainingTerms/Size}, from
+Theorem~\ref{thm:p5-changecutoff}). For the
+second, Theorem~\leanref{secondMoment_remainingTerms_le} of Part~6 gives
+$\mathsf E(A^{\mathrm{cut}}_{\Gamma^*_S},\Omega)\le C+\mathcal D_{\mathrm{id}}/b^{kf}\le
+C+(b^{40})^{-1}\mathcal D_{\mathrm{id}}$. Finally $2b^{-20}\le b^{-15}$.
+\end{proof}
+
+\begin{theorem}\lean{Filling.secondMoment_compl_besselS_le}{New/Spanning/Unfolding/SquareExpansion}% alias labels for the short names used in OUTLINE.md
+\label{lean:secondMoment_compl_besselS_le}
+\label{thm:p5-nearbessel}
+For $i\in\{0,1\}$:
+$\ \mathsf E\bigl(A^{\mathrm{full}}_{S.G(E)\setminus\mathsf R_0},\{s:\exists\,t\in
+\bar{\mathsf R}_0,\ s_i=t_i\}\bigr)\le(b^{12})^{-1}\mathcal D_{\mathrm{id}}$, where $s_i$ is the
+component of $s$ in the factor of the places above $p_i$.
+\end{theorem}
+
+\begin{proof}
+Every $s$ of the set $\Omega_i$ has $z=p_i^{2f}\le\mathrm{meet}(s)$
+(\leanname{prod_levelPrime_le_meetNorm_of_eq}), so
+Theorem~\leanref{linkSecondMoment_le_of_le_meetNorm} of Part~6 bounds the link moment of the
+terms with nonzero discriminant by $(b^{2f}/z)^k\mathcal D_{\mathrm{main}}\nu_S^2$. As
+$z\ge(M/b)^f$ and $\mathcal D_{\mathrm{main}}\le(M/b^6)^{kf}\mathcal D_{\mathrm{id}}$
+(admissibility (8)), this is at most $b^{-3kf}\mathcal D_{\mathrm{id}}\nu_S^2\le
+b^{-30}\mathcal D_{\mathrm{id}}\nu_S^2$. The set $\Omega_i$ avoids the scalar cosets, and
+Theorem~\ref{thm:p5-squares} gives $\sqrt{\mathsf E}\le2b^{-15}\sqrt{\mathcal D_{\mathrm{id}}}$;
+finally $(2b^{-15})^2\le(b^{12})^{-1}$ since $4\le b^{18}$.
+\end{proof}
+
+\begin{theorem}\lean{Filling.sum_secondMoment_le}{New/Spanning/Unfolding/MomentBounds}% alias labels for the short names used in OUTLINE.md
+\label{lean:sum_secondMoment_le}
+\label{thm:p5-summoment}
+Let $S$ be an admissible filling and $E$ carry Weil data. Put
+$\beta(s)=\mathsf E(A_{\mathrm{univ}},\{s\})$. Let $V$ be a complex inner product space and
+$u\colon\Gbar_S\to V$ with $\inner{u(a)}{u(b)}=\beta(a^{-1}b)$ for all $a,b$, and suppose
+$\beta(1)\le2d_S$. Then
+\[\sum_{s\in\Gbar_S}\beta(s)\ \le\ (1+9/b^4)\cdot\mathcal D_{\mathrm{main}} .\]
+\end{theorem}
+
+\begin{proof}
+Put $\Sigma=b^{6k}$ and $\mathrm{mass}(\mathcal P,d)=\sum_{s\in\mathrm{fixer}(\mathcal P,d)}
+\beta(s)$. Choose $(\mathcal P,d)$ maximising $\Sigma^{\#\mathcal P}\mathrm{mass}(\mathcal P,d)$;
+comparing with $\mathcal P=\emptyset$ it suffices to show
+$\mathrm{mass}(\mathcal P,d)\le(1+9/b^4)\Sigma^{-\#\mathcal P}\mathcal D_{\mathrm{main}}$. If
+$\mathcal P=\mathcal C_0$: $\beta(s)\le\beta(1)\le2d_S$ by positive type, and
+\leanname{secondMoment_fixer_univ_le} gives the bound without the factor $1+9/b^4$. Otherwise
+take $w\in\mathcal C_0\setminus\mathcal P$. By maximality, for every frame vector $d'$ at $w$
+the elements of the fixer that fix $d'$ carry at most $\mathrm{mass}/\Sigma$; then for each
+$l<n$ the elements whose leading minor of order $l$ at $w$ vanishes carry at most
+$3\,\mathrm{mass}/b^{10}$ (\leanname{sum_leadingMinor_eq_zero_le}, by
+Lemma~\ref{lem:p5-postype} for the restriction of $\beta$ to the fixer), so the elements that
+are not open carry at most $b^{-4}\mathrm{mass}$. The open elements of the fixer carry at most
+$(1+4/b^4)\Sigma^{-\#\mathcal P}\mathcal D_{\mathrm{main}}$
+(\leanname{secondMoment_fixer_isOpenElement_le}, from
+Theorem~\leanref{linkSecondMoment_isOpenElement_le} of Part~6). With $x=b^{-4}\le1/10$ and
+$C=\Sigma^{-\#\mathcal P}\mathcal D_{\mathrm{main}}$, $\mathrm{mass}\le(1+4x)C+x\,\mathrm{mass}$
+gives $\mathrm{mass}\le(1+9x)C$.
+\end{proof}
+
+\begin{definition}\lean{Filling.HasAmplitudeBlocks}{New/Spanning/Unfolding/Moments}% alias labels for the short names used in OUTLINE.md
+\label{lean:HasAmplitudeBlocks}
+\label{def:p5-blocks}
+Let $S$ be a filling, $\rho$ a representation of $\Gbar_S$ on a complex inner product space $V$
+and $P\colon\C^{\mathrm{Cl}_S\times I_S}\to V$ linear. Then $P$ \emph{has amplitude blocks for
+$\rho$} if for all $s\in\Gbar_S$ and $(c,i),(c',i')$:
+$\inner{\rho(s)Pe_{(c',i')}}{Pe_{(c,i)}}=A_{\mathrm{univ}}(c,s,c')_{(i,i')}/\nu_S$.
+\end{definition}
+
+\begin{theorem}\lean{Filling.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}{New/Spanning/Unfolding/Moments}% alias labels for the short names used in OUTLINE.md
+\label{lean:HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}
+\leanalso{Filling.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}{New/Spanning/Unfolding/Moments}% alias labels for the short names used in OUTLINE.md
+\label{lean:HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}
+\label{thm:p5-blocks-sum}
+Let $S$ be an admissible filling, $V$ finite-dimensional, and let $P$ have amplitude blocks for
+$\rho$.
+\begin{enumerate}
+\item If $E$ contains a primitive $5040$th root of unity, then
+ $\norm{P\adj P-1}_{\mathrm{HS}}^2\le d_S/b^{12}$.
+\item If $E$ carries Weil data and $\rho$ preserves the inner product, then
+ $\sum_{s\in\Gbar_S}\norm{P\adj\rho(s)P}_{\mathrm{HS}}^2\le(1+9/b^4)\cdot
+ \mathcal D_{\mathrm{main}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $P_s=P\adj\rho(s)P$, so that $\norm{P_s}_{\mathrm{HS}}^2=\beta(s)$, and let $r_\psi(s)$
+(\leanname{besselTranslate s}) be the endomorphism of the source whose matrix is given by the
+conjugates of the blocks of $\mathsf R_0$ divided by $\nu_S$. For $t\in\bar{\mathsf R}_0$,
+composition with $r_\psi(t)$ preserves the Hilbert--Schmidt norm and $P_{st}=P_sr_\psi(t)$
+(\leanname{HasAmplitudeBlocks.adjoint_comp_rep_mul_right}); for every $s$,
+$\norm{P_s-r_\psi(s)}^2=\mathsf E(A_{S.G(E)\setminus\mathsf R_0},\{s\})$. (1) For
+$s\in\bar{\mathsf R}_0$, $P_s-r_\psi(s)=(P\adj P-1)r_\psi(s)$, so
+$\#\bar{\mathsf R}_0\cdot\norm{P\adj P-1}^2\le(b^{12})^{-1}\mathcal D_{\mathrm{id}}$ by
+Theorem~\ref{thm:p5-nearbessel}, and $\mathcal D_{\mathrm{id}}=\#\bar{\mathsf R}_0\,d_S$. (2) The
+vectors $u(s)$ of the operators $\rho(s)PP\adj\rho(s)^{-1}$ satisfy
+$\inner{u(s)}{u(t)}=\beta(s^{-1}t)$, and $\beta(1)=\norm{P\adj P}^2\le2d_S$ by (1); apply
+Theorem~\ref{thm:p5-summoment}.
+\end{proof}
+
+\begin{theorem}\sloppy\lean{Filling.sum_norm_reducedCharMean_sq_le}{New/Spanning/Unfolding/Moments}% alias labels for the short names used in OUTLINE.md
+\label{lean:sum_norm_reducedCharMean_sq_le}
+\leanalso{Filling.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}{New/Spanning/Unfolding/Moments}% alias labels for the short names used in OUTLINE.md
+\label{lean:HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}
+\label{thm:p5-blocks-iso}
+Let $S$ be an admissible filling and $E$ carry Weil data.
+\begin{enumerate}
+\item $\sum_{s\in\Gbar_S}\abs{\psi^\natural_S(s)}^2\le2$, where $\psi^\natural_S$
+ (\leanname{S.reducedCharMean}) is the function on $\Gbar_S$ defined in the file as the mean of
+ the character $\psi_S$ of $\bar{\mathsf U}$ over conjugates.
+\item Let $V$ be finite-dimensional, $\rho$ preserve the inner product, $P$ have amplitude blocks
+ for $\rho$, and let $g_0,g_1$ be central idempotents of the group algebras of the two factors of
+ $\Gbar_S$ with $\re\bigl((1-g_i)(1)\bigr)\le(b^8)^{-1}/2$ for $i=0,1$. Then
+ $\rho(g_0\otimes g_1)\circ P$ is a near isometry with defect $5\,(b^4)^{-1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The file takes place data at the chosen places and their conjugates from Part~6
+(\leanname{S.exists_isFillingData}), identifies a multiple of $\psi_S^\natural(s)$ with
+integrals of an extended Bessel character over conjugates of a level, and bounds the sum of
+their squares (\leanname{sum_sq_norm_integral_extendedBesselChar_conjugate_le}). (2) By
+Theorem~\ref{thm:p5-blocks-sum}\,(1) and \leanname{isNearIsometry_of_hilbertSchmidtNorm_le}, $P$
+is a near isometry with defect $(b^4)^{-1}$. For a central idempotent $x$ of one factor with
+$\re x(1)\le(b^8)^{-1}/2$, $\norm{\rho(x)P}_{\mathrm{HS}}^2\le2b^{-4}d_S$
+(\leanname{HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le}, which uses (1));
+applied to $1-g_0$ and $1-g_1$ this gives
+$\norm{(1-\rho(g_0\otimes g_1))P}^2\le4b^{-4}d_S$, and \leanname{IsNearIsometry.proj_comp}
+gives the defect $b^{-4}+4b^{-4}$.
+\end{proof}
+
+\subsubsection*{Poincar\'e series}
+The \emph{fit setting}: $S$ is a filling for $(E,\mathfrak s)$; $\varepsilon$ a sign vector on
+the basis indices with a unitary frame; $V$ a hermitian space over $E$ with signs $\varepsilon$
+(\leanname{Space E 𝔰.BesselIndex ε}), with adelic group $G=\Ginf^{V}\times\Gf$, rational points
+$\Gamma$ and quotient measure on $\Gamma\backslash G$; $l$ a family of parameters for
+$\varepsilon$ and $\varkappa$ a family of column counts, indexed by the infinite places; $Y$ a
+grading of $V$ (\leanname{Grading V S.N 𝔰.κ (2ϱ+1)}, an input); $\eta\in\Gf(\kappa)$.
+
+\begin{definition}\lean{Filling.Fits}{New/Spanning/Unfolding/PoincareSeries}\label{def:p5-fits}
+In the fit setting, $S$ \emph{fits} $(V,l,\varkappa,Y,\eta)$ if: at every infinite place $v$ the
+Bessel system of $S$ is of discrete series type $(l_v,\varkappa_v)$; the index bijection of the
+grading is the standard one of the shape; the type kernel \leanname{typeKernel l ε} is an
+idempotent kernel; there are an integral invertible matrix $k_1$ over $\hat\cO$ with reduction
+$1$ at every chosen place and a finite idele $u$ such that the point \leanname{V.xFin} of the
+space equals $u\cdot\leanname{toBesselH}(\eta)\cdot\leanname{S.latticeBasis}\cdot k_1$; and
+$\eta$ is central in $\Gf(\kappa)$.
+\end{definition}
+
+For a fit $X$ the file defines, for $a=(c,i)\in\mathrm{Cl}_S\times I_S$ and
+$g=(g_\infty,g_f)\in G$, the function \leanname{X.cutBessel a g}: it is
+$\beta_c(y)\cdot W^{\mathrm{full}}(y)_i$ with $y$ the image of $g_\infty$ in $\Ginf$
+(\leanname{X.realHomeomorph}), if $g_f$ lies in the coset of the principal level $J$ of $V$
+(\leanname{S.stdPrincipalLevel}) determined by $h_c^{-1}\,\leanname{inclHFin}(\eta)$, and $0$
+otherwise; the \emph{Poincar\'e series} of $\varphi\in\C^{\mathrm{Cl}_S\times I_S}$ is
+$\mathcal P_X(\varphi)(g)=\sum_a\varphi_a\sum_{\gamma\in\Gamma}\leanname{X.cutBessel a}(\gamma g)$
+(\leanname{X.poincareSeries}, with \leanname{tsum}).
+
+\begin{theorem}[Unfolding of the series]\lean{Filling.Fits.integrable_and_integral_mul_poincareSeries}{New/Spanning/Unfolding/PoincareSeries}% alias labels for the short names used in OUTLINE.md
+\label{lean:integrable_and_integral_mul_poincareSeries}
+\label{thm:p5-unfoldseries}
+In the fit setting let $X$ be a fit, $S$ admissible, $E$ contain a primitive $5040$th root of
+unity, and let $y\colon G\to\C$ be a form on $V$ for a function $e$ on $\Ginf^V$ (\leanname{V.IsForm e y}).
+Then for every $\varphi$ the function $g\mapsto y(g)\mathcal P_X(\varphi)(g)$ is integrable on
+$\Gamma\backslash G$, and
+\[\int_{\Gamma\backslash G}y(g)\,\mathcal P_X(\varphi)(g)\,dg
+ =\sum_{a}\varphi_a\int_{G}y(g)\,\leanname{X.cutBessel a}(g)\,dg .\]
+\end{theorem}
+
+\begin{proof}
+For every $a$ the function $g\mapsto y(g)\,\leanname{X.cutBessel a}(g)$ is integrable on $G$
+(\leanname{integrable_mul_cutBessel}), and $y$ is left invariant under $\Gamma$. The library
+statement \leanname{integral_quotMeasure_tsum_eq} (\leanfile{Lib/Adelic/QuotientMeasure}) then
+gives integrability on $\Gamma\backslash G$ of $y$ times the sum over $\Gamma$ and the equality
+of its integral with the integral over $G$; the series is a finite combination of these sums.
+\end{proof}
+
+For an admissible $S$ the sums $\sum_\gamma\leanname{X.cutBessel a}(\gamma g)$ are forms of
+type \leanname{typeKernel l ε} fixed by $J$
+(\leanname{exists_levelSpace_tsum_cutBessel_eq}); the linear map \leanname{X.poincareMap} from
+$\C^{\mathrm{Cl}_S\times I_S}$ to these forms sends $e_a$ to a form fixed with this property, and
+its underlying function is $\mathcal P_X(\varphi)$ (\leanname{coe_poincareMap}).
+
+\begin{theorem}[Petersson products]\lean{Filling.Fits.petersson_poincare}{New/Spanning/Unfolding/PoincareSeries}% alias labels for the short names used in OUTLINE.md
+\label{lean:petersson_poincare}
+\label{thm:p5-petersson}
+In the fit setting let $X$ be a fit, $S$ admissible and $E$ contain a primitive $5040$th root of
+unity. Let $c,c'\in\mathrm{Cl}_S$, $i,i'\in I_S$, $k$ in the standard level of $\Gf$ and
+$s\in\Gbar_S$ such that the reductions of $k$ at the chosen places are the components of $s$.
+Then, for the Petersson inner product of forms and right translation by $k$,
+with $\Pi_X$ the map \leanname{X.poincareMap},
+\[
+ \inner{k\cdot\Pi_X(e_{(c',i')})}{\Pi_X(e_{(c,i)})}
+ =\vol(J)\cdot A_{\mathrm{univ}}(c,s,c')_{(i,i')} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $z$ be the translate by $k$ of the series of $(c',i')$; $\bar z$ is a form of level $J$. By
+\leanname{integral_mul_poincareSeries_eq_sum_classes}, a consequence of
+Theorem~\ref{thm:p5-unfoldseries}, the inner product is
+$\vol(J)\int_{\Ginf}\beta_c(\bar x)W_i(\bar x)\overline{z(x,h_c)}\,dx$. In the series for
+$z(x,h_c)$ the term of $\gamma^{-1}$ is nonzero only for
+$\gamma\in\leanname{termsOver}(c,s,c')$ (by the fit condition on \leanname{V.xFin} and the
+hypothesis on $k$), where it is $\beta_{c'}(\gamma^{-1}\bar x)W_{i'}(\gamma^{-1}\bar x)$; an
+exchange of sum and integral gives the amplitude sum.
+\end{proof}
+
+\begin{theorem}\lean{Filling.Fits.exists_besselFn_eq_integral}{New/Spanning/Unfolding/BesselFormula}% alias labels for the short names used in OUTLINE.md
+\label{lean:exists_besselFn_eq_integral}
+\label{thm:p5-besselformula}
+In the fit setting let $X$ be a fit. There exist $g\in\Ginf^V$ and a linear form $t$ on
+$\C^{\leanname{WeylIndex}(\kappa,\varkappa)}$ such that for all $y\in\Ginf^V$ and all $\zeta$:
+\[
+ \omega_X(\zeta)\cdot W^{\mathrm{full}}(\bar y)=\int_{R_Y(\R)}
+ \overline{e_l(g^{-1}sy)}\cdot
+ \Bigl(\chi_X(s,1)^{-1}\cdot t\bigl(\varrho_\varkappa(\lambda_Y(s))\,\zeta\bigr)\Bigr)\,ds ,
+\]
+where $e_l$ is the type kernel \leanname{typeKernel l ε}, $\varrho_\varkappa$ is
+\leanname{conjWeylRep ϰ 0}, $\bar y$ is the image of $y$ in $\Ginf$, the left side is the bilinear dot product in
+$\C^{I_S}$, $\omega_X$ is the linear isomorphism \leanname{X.weylBesselEquiv} fixed in the file,
+$R_Y(\R)$ is the group of real points of the Bessel group of the grading
+(\leanname{Y.besselReal}) with its Haar measure, $\chi_X$ is \leanname{X.besselChar} and
+$\lambda_Y(s)$ the first component of the Levi part \leanname{Y.leviPart} of $(s,1)$.
+\end{theorem}
+
+\begin{proof}
+At each $v$, $W_v$ is a real multiple of a Bessel average $W_{x_v,u_v}$; take $g$ over
+$(x_v)$. The product of the local integrals is one integral over $R_Y(\R)$, and the
+coefficients $c_{l_v}$ are replaced by the conjugate type kernel divided by the formal degrees.
+\end{proof}
+
+\begin{lemma}\sloppy\lean{Data.filling_fits}{New/Spanning/Unfolding/FillingAdmissible}% alias labels for the short names used in OUTLINE.md
+\label{lean:filling_fits}
+\label{lem:p5-fits}
+For the data $\Dat$, the filling $\Dat.\mathrm{filling}$ fits $\Ysp0$, the parameters
+\leanname{D.paramW}, the column counts \leanname{D.columnCount}, the grading
+\leanname{D.gradingY 0} and $\eta=(\text{the scalar matrix of }\leanname{D.latticeScale 0})^{-1}$.
+\end{lemma}
+
+\begin{proof}
+The discrete series type is the property of the systems fixed in Choice~\ref{ch:p5-filling}; the
+point of $\Ysp0$ is the graded lattice basis times an integral matrix that reduces to $1$ at the
+chosen places (\leanname{D.exists_spaceY_xFin_eq 0} of Part~3), and a matrix computation
+identifies the graded lattice basis with $u\cdot\leanname{toBesselH}(\eta)$ times the lattice
+basis of the filling for $u=\leanname{D.latticeScale 0}$; the idempotent kernel is part of
+\leanname{D.isCuspKernel_typeKernel_paramW}.
+\end{proof}
+
+For a fit $X$ the file \leanfile{PoincareSeries} defines the isomorphism
+\leanname{X.sourceFormCoords} from the algebraic forms of weight $(\varkappa,0)$ on the standard
+space on $\kappa$ fixed by $K_X$ to $\C^{\mathrm{Cl}_S\times I_S}$: evaluation at the chosen
+representatives of the classes followed by $\omega_X$. For the data,
+$\kappa_{\Dat}$ (\leanname{D.sourceFormCoords}) is its composite with the central translation by
+\leanname{D.latticeScale 0} on the source forms.
+
+\begin{theorem}\lean{Filling.Fits.exists_integral_poincareSeries_eq_period}{New/Spanning/Unfolding/SeriesPeriod}% alias labels for the short names used in OUTLINE.md
+\label{lean:exists_integral_poincareSeries_eq_period}
+\label{thm:p5-period}
+In the fit setting let $X$ be a fit, $S$ admissible, $E$ carry Weil data with element $\jmath$
+(\leanname{WeilData.j}), and suppose $\jmath\cdot\leanname{Y.genericConst}=-(M\varpi)^{-1}$.
+Then there exist $g_0\in\Ginf^V$ and a linear form $t$ on
+$\C^{\leanname{WeylIndex}(\kappa,\varkappa)}$ such that for every algebraic form $\psi$ of weight
+$(\varkappa,0)$ fixed by $K_X$ and every $y\colon G\to\C$ that is a form for the conjugate type
+kernel and is right invariant under $J$:
+with $\kappa_X$ the map \leanname{X.sourceFormCoords} and $\mathcal W_{t,\eta\psi}$ the
+function \leanname{Y.sourceFn} of $t$ and $\eta\cdot\psi$,
+\[
+ \int_{\Gamma\backslash G}y(x)\,\mathcal P_X(\kappa_X\psi)(x)\,dx
+ =\int_{R_Y(\A)}\mathcal W_{t,\eta\psi}(r)\cdot y\bigl(r\cdot(g_0,1)\bigr)\,dr ,
+\]
+the right side being an integral over the adelic Bessel group of the grading with the measure
+\leanname{Y.besselMeasure} \notread{(the Bessel period of Part~3)}, and $\eta\cdot\psi$ the translate of $\psi$ by
+$\eta$.
+\end{theorem}
+
+\begin{proof}
+Take $g_0$ and a multiple of $t$ from Theorem~\ref{thm:p5-besselformula}. The function
+$\mathcal W=\mathcal W_{t,\eta\psi}$ is equivariant
+(\leanname{isEquivariant_sourceFn}), hence left invariant under the rational points, and
+integrable on the compact quotient. By \leanname{integral_mul_poincareSeries_eq_sum_classes} the
+left side is $\vol(J)\sum_c\int\beta_c(\bar x)\,(\omega_X(\cdot)\cdot W(\bar x))\,y(x,h_c)\,dx$;
+the Bessel formula and the reproducing property of the type kernel turn the inner factor into
+an integral of $\mathcal W$ over $R_Y(\R)$, and the sum over classes of the integrals against
+the cutoffs is the integral over $R_Y(\A)$.
+\end{proof}
+
+\begin{choice}\lean{Data.besselPoint}{New/Spanning/Unfolding/SeriesPeriod}
+\leanalso{Data.besselForm}{New/Spanning/Unfolding/SeriesPeriod}\label{ch:p5-besselpoint}
+For the data $\Dat$, fix a point $\Dat.\mathrm{besselPoint}$ of $\Ginf^{\Ysp0}$ and a linear form
+$\Dat.\mathrm{besselForm}$ on $\C^{\leanname{WeylIndex}(X_0,\leanname{D.columnCount})}$ such that
+the conclusion of Theorem~\ref{thm:p5-seriesperiod} holds; they exist by
+\leanname{D.exists_poincareAt_eq_poincareMap_comp}.
+\end{choice}
+
+\begin{definition}\lean{Data.poincare}{New/Spanning/Unfolding/SeriesPeriod}\label{def:p5-poincare}
+For the data $\Dat$, the \emph{Poincar\'e map} $\Poin$ is the linear map from the source forms to
+the forms of principal level on $\Ysp0$ equal to the map of
+Definition~\leanref{Data.poincareAt} at the point $\Dat.\mathrm{besselPoint}$ and the linear form
+$\Dat.\mathrm{besselForm}$.
+\end{definition}
+
+\begin{theorem}\sloppy\lean{Data.poincare_eq_poincareMap_comp}{New/Spanning/Unfolding/SeriesPeriod}% alias labels for the short names used in OUTLINE.md
+\label{lean:poincare_eq_poincareMap_comp}
+\label{thm:p5-seriesperiod}
+For the data $\Dat$: $\Poin=\leanname{D.filling_fits.poincareMap}\circ\kappa_{\Dat}$.
+\end{theorem}
+
+\begin{proof}
+This is the property of Choice~\ref{ch:p5-besselpoint}. For the existence: the hypothesis on
+$\jmath$ of Theorem~\ref{thm:p5-period} holds for \leanname{D.gradingY 0} and the filling of the
+data; that theorem for the fit of Lemma~\ref{lem:p5-fits} gives $g_0$, $t$. Two maps into the
+forms of principal level agree if their inner products with every such form $y$ agree. By
+Lemma~\leanref{inner_poincareAt}, $\inner{y}{\Poin_{g_0,t}\varphi}$ is the Bessel period of
+$\varphi$ against $\bar y$; Theorem~\ref{thm:p5-period}, applied to the central translate of
+$\varphi$ and to $\bar y$, identifies it with the integral of $\bar y$ against the Poincar\'e
+series, that is with $\inner{y}{\leanname{poincareMap}(\kappa_{\Dat}\varphi)}$.
+\end{proof}
+
+% =====================================================================
+\subsection{First tools for the remaining terms}\label{ssec:p5-tools}
+% =====================================================================
+
+Twelve files of \leanfile{New/Spanning/RemainingTerms} prepare the bound of Part~6 for the
+remaining terms: \leanfile{SiegelLemma} (685 lines; ``Discriminants of sublattices, Siegel's
+lemma and a height zeta function of subspaces''), \leanfile{Box} (341; ``The box''),
+\leanfile{BorderedDeterminant} (784; ``Links, lifts and gauges of a term''),
+\leanfile{FrameCount} (737; ``Frames of near terms: short shared vectors and moves between
+frames''), \leanfile{ColumnLattice} (275; ``The covolume of the lattice of columns''),
+\leanfile{OneRealPlace} (1030; ``The weight of Schur's test at one real place''),
+\leanfile{SchurTest} (326; ``Schur's test: Cauchy--Schwarz and integration in stages''),
+\leanfile{Discriminants} (734; ``Discriminants of lattices and sums over sublattices''),
+\leanfile{OrbitSize} (396; ``Near terms in the filling theorem: the bound for an orbit, the tail
+and the open-cell term''), \leanfile{Data} (153; ``The data of a term and of a pair of terms''),
+\leanfile{OrthogonalLifts} (505; ``Orthogonal lifts and the two isotropic lists of a link''),
+\leanfile{LinkLattice} (842; ``The lattice of a link''). One statement of each file that Part~6
+cites is given below (the files \leanfile{Box}, \leanfile{Data} and \leanfile{OrthogonalLifts}
+serve \S\ref{ssec:p5-unfolding} and Lemma~\ref{lem:p5-linklattice}); quantities that this part
+does not use are named by their Lean names. $S$ is a filling for $(E,\mathfrak s)$. In the
+statements of this subsection that involve $E$, with the exception of
+Lemma~\ref{lem:p5-orbit}, $E$ contains a primitive $5040$th root of unity;
+Lemma~\ref{lem:p5-onereal} concerns one real place and does not involve $E$.
+
+\begin{lemma}[Siegel's lemma]\lean{Filling.siegel_lemma}{New/Spanning/RemainingTerms/SiegelLemma}% alias labels for the short names used in OUTLINE.md
+\label{lean:siegel_lemma}
+\leanalso{Filling.tsum_sublatticeDiscriminant_inv_le}{New/Spanning/RemainingTerms/SiegelLemma}% alias labels for the short names used in OUTLINE.md
+\label{lean:tsum_sublatticeDiscriminant_inv_le}
+\label{lem:p5-siegel}
+Let $\kappa$ be a finite type and $u\in\Gf(\kappa)$. For a subspace $T$ of $E^\kappa$ let
+$\delta_u(T)$ be the real number \leanname{sublatticeDiscriminant} of $T$ for the lattice
+translated by $u$ (the square root of the index \leanname{genIndex} of a Gram determinant of
+$T$).
+\begin{enumerate}
+\item Let $T$ and a natural number $s$ satisfy $\dim_ET+s=\#\kappa$. Then there is an
+ $s\times\kappa$ matrix $X$ over $E$ such that: $T=\{v:\sum_j\overline{X_{ij}}v_j=0\text{ for
+ all }i\}$; every row $X_i$ is a nonzero vector of the base lattice of the standard space moved
+ by $(1,u)$; and
+ \[\Bigl(\prod_{i<s}\norm{\leanname{archCoords}(X_i)}\Bigr)^{2f}\le
+ \bigl(8\,(fs)\,\mathrm{rd}_E\bigr)^{fs}\cdot\delta_u(T).\]
+\item For every natural number $s$, in $[0,\infty]$:
+ $\displaystyle\sum_{T:\ \dim T+s=\#\kappa}\bigl(\delta_u(T)^{\#\kappa+1}\bigr)^{-1}\le
+ \bigl(200\,(f\cdot\#\kappa)\,\mathrm{rd}_E\bigr)^{f(\#\kappa+1)s}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{definition}\lean{Filling.IsNearTermAt}{New/Spanning/RemainingTerms/BorderedDeterminant}% alias labels for the short names used in OUTLINE.md
+\label{lean:IsNearTermAt}
+\label{def:p5-nearterm}
+For $c\in\mathrm{Cl}_S$, $t\in\bar{\mathsf R}_0$ and a pair $p=(c',\gamma)$,
+\leanname{S.IsNearTermAt c t p} is the conjunction of: $\gamma$ is near and is the chosen
+representative of its double coset for $\mathsf U_c^0(M)$ on the left and $\mathsf U_{c'}^0(M)$
+on the right (\leanname{IsNearRepresentative}); $\gamma$ has a cell rank; and there is
+$s\in\Gbar_S$ with $\gamma\in\leanname{termsOver}(c,s,c')$ whose component in
+$\bar{\mathsf R}_0$, for Mathlib's decomposition \leanname{Subgroup.groupEquivQuotientProdSubgroup}
+of $\Gbar_S$ by chosen coset representatives, is $t$.
+\end{definition}
+
+\begin{lemma}\lean{Filling.HasCellRank.maxGauge_eq}{New/Spanning/RemainingTerms/BorderedDeterminant}% alias labels for the short names used in OUTLINE.md
+\label{lean:HasCellRank.maxGauge_eq}
+\label{lem:p5-gauge}
+Let $\gamma\in S.G(E)$ have cell rank $j$ and $c,c'\in\mathrm{Cl}_S$. Then
+with $\mathsf k=h_c^{-1}\gamma h_{c'}$,
+\[\mathrm{maxGauge}_j(c,c',\gamma)=
+ \frac{\max\bigl(\mathrm{dn}(\gamma),\ N^{f}\cdot\mathrm{mn}_j(\gamma)\bigr)}
+ {\iota_j(\mathsf k)\cdot\iota_j(\mathsf k^{-1})},\]
+where $\mathrm{dn}(\gamma)=\prod_v\abs{\cmPhi v(\mathrm{disc}(\gamma))}$
+(\leanname{termDiscNorm}), $\mathrm{mn}_j(\gamma)$ (\leanname{minorNorm j γ}) is the absolute norm of the leading minor of order $j$ of $Z(\gamma)$
+divided by $N^{2(j-\hyp)f}$ (truncated subtraction), $\iota_j$ is the index
+\leanname{isotropicRowsIndex j}, and \leanname{maxGauge} is the maximum of
+\leanname{minorGauge j c c' γ} and $\mathrm{dn}(\gamma)$.
+\end{lemma}
+
+\begin{lemma}\lean{Filling.exists_mem_classUnipotent₀_frameImage_mul_eq}{New/Spanning/RemainingTerms/FrameCount}% alias labels for the short names used in OUTLINE.md
+\label{lean:exists_mem_classUnipotent₀_frameImage_mul_eq}
+\label{lem:p5-framecount}
+Let $S$ be admissible, $j\in\{0,\dots,\hyp+1\}$, $\gamma,\gamma'\in S.G(E)$ and
+$c\in\mathrm{Cl}_S$. Suppose: $Z(\gamma')=Z(\gamma)$; every entry of $Z(\gamma)$ is integral over
+$\Z$; the leading minor of order $j$ of $Z(\gamma)$ is not zero;
+\leanname{sharedVectors j γ'} $=$ \leanname{sharedVectors j γ}; the entries of $\gamma' f_a$ and
+$\gamma f_a$ in the rows of the $x_i$, $z$ and $e_b^*$ agree for every frame index $a$; and
+there is a $\hyp\times(\hyp+1)$ matrix $X$ over $E$, with entries integral at every finite
+place, such that the rows $e_b$ of
+$\gamma'f-\gamma f$ are \leanname{S.frameModulus j} $(Z(\gamma))\cdot X$. Then there is
+$r\in\mathsf U^0_c(M)$ with $r\gamma f=\gamma'f$.
+\end{lemma}
+
+\begin{lemma}\lean{Filling.exists_isAddFundamentalDomain_columnLattice}{New/Spanning/RemainingTerms/ColumnLattice}% alias labels for the short names used in OUTLINE.md
+\label{lean:exists_isAddFundamentalDomain_columnLattice}
+\label{lem:p5-columnlattice}
+Let $\iota$ be a finite type, $S$ admissible and $c\in\mathrm{Cl}_S$. There is a measurable set
+$D\subseteq\bigl(\C^{\iota\times\kappa}\bigr)^{\{v\}}$ that is a fundamental domain for the
+additive group \leanname{S.columnLattice ι c}, with $1\le\vol(D)<\infty$.
+\end{lemma}
+
+\begin{lemma}\lean{RealPlace.exists_majorant_volumeRatio_inv_pow}{New/Spanning/RemainingTerms/OneRealPlace}
+\label{lem:p5-onereal}
+Let $i,j$ be natural numbers, $y\in G_1$, $Z$ a complex $n\times n$ matrix and $\rho,\theta$
+real. Suppose $i\le\hyp$; $y\in\mathrm{Box}(\rho)$; $\len(y)\le\theta$; $j\le n$;
+$i=\min(\hyp,j)$; $7\le k$; $\gamma_0\in G_1$ with $Z(\gamma_0)=Z$ and
+\leanname{NormOnePairOccursFrom j γ₀}; and $\det Z_i\ne0$, $Z_i$ the block
+\leanname{subframeBlock} of $Z$ of order $i+1$ at the indices of the subframe
+$e_1,\dots,e_i,z$. Then there is a measurable
+$\varphi\colon\C^{i\times\kappa}\to[0,\infty]$ with
+\[\int^{-}\varphi(A)\,dA\ \le\
+ \frac{(2\rho^2)^{(i+1)i}\,\bigl(2^{i+1}\theta^{2(j-i)}\bigr)^{k}}{\abs{\det Z_i}^{k+i}}\]
+such that for every $\gamma\in G_1$ and $A$: if $Z(\gamma)=Z$,
+\leanname{NormOnePairOccursFrom j γ} and the columns of \leanname{frameX₀Part γ} at the indices
+of the subframe $e_1,\dots,e_i,z$ (\leanname{subframeIndex}: the first $i$ frame indices and the
+last one) are those of \leanname{frameX₀Part γ₀} at the same indices plus $A^{\mathsf H}$ times
+the first $i$ rows of $Z_i$, then
+$\bigl(\leanname{volumeRatio γ y}^{-1}\bigr)^{k+i}\le\varphi(A)$. Here
+\leanname{volumeRatio γ y} is the quotient of the frame volumes of $\gamma^{-1}y$ and of $y$.
+\end{lemma}
+
+\begin{lemma}[Schur's test]\lean{Filling.amplitudeMajorant_sq_le}{New/Spanning/RemainingTerms/SchurTest}% alias labels for the short names used in OUTLINE.md
+\label{lean:amplitudeMajorant_sq_le}
+\leanalso{Filling.lintegral_boxCutoff_le_of_average}{New/Spanning/RemainingTerms/SchurTest}% alias labels for the short names used in OUTLINE.md
+\label{lean:lintegral_boxCutoff_le_of_average}
+\label{lem:p5-schurtest}
+Let $S$ be admissible. Let $\beta^{\square}_c$ (\leanname{boxCutoff c}) be $\beta_c$ on the boxed
+points and $0$ elsewhere, and
+$\mathsf w(y)=\prod_v\norm{W_v^{\mathrm{cut}}(y_v)}_e^2$ (\leanname{besselCutNormSq}).
+\begin{enumerate}
+\item For $c,c'\in\mathrm{Cl}_S$, $\gamma\in S.G(E)$ and every natural number $q$:
+ the square of the amplitude majorant of $(\mathrm{cut},c,c',\gamma)$ is at most
+ $\leanname{schurIntegral}(c,c',\gamma,q)\cdot\leanname{schurIntegral}(c',c,\gamma^{-1},q)$,
+ where $\leanname{schurIntegral}(c,c',\gamma,q)=\int^{-}\beta^\square_c(y)\,\mathsf w(y)\,
+ \leanname{schurWeight}(c',\gamma,q)(y)\,dy$.
+\item Let $X$ be a measurable space with an s-finite measure $\mathsf m$,
+ $\tau\colon X\to\Ginf$ measurable with all $\tau(x)_v\in\mathsf U^0$, $F\colon\Ginf\to[0,\infty]$
+ measurable with $F(uy)=F(y)$ for $u\in\mathsf U_c^0(M)$, $B\subseteq X$ with
+ $0\ne\mathsf m(B)\ne\infty$, and $C\in[0,\infty]$. Suppose that for every $u\in\Ginf$ with all
+ $u_v\in\mathsf U^0$ and every boxed point $y$:
+ $\int^{-}_{B}F(u\,\tau(x)\,y)\,d\mathsf m(x)\le\mathsf m(B)\cdot C$. Then
+ $\int^{-}_{\Ginf}\beta^\square_c(y)\,\mathsf w(y)\,F(y)\,dy\le C\cdot(\nu_S\cdot\#I_S)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}\lean{Filling.IsLatticeOfRank.tsum_submoduleIndex_inv_pow_le}{New/Spanning/RemainingTerms/Discriminants}% alias labels for the short names used in OUTLINE.md
+\label{lean:IsLatticeOfRank.tsum_submoduleIndex_inv_pow_le}
+\label{lem:p5-sublattices}
+Let $\kappa$ be a finite type, $L$ an $\hat\cO$-submodule of $\Af^\kappa$ that is a lattice of
+rank $r_0$ (\leanname{IsLatticeOfRank r₀ L}: the column lattice of $xa$ for a $\kappa\times r_0$
+matrix $x$ over $E$ with a left inverse and $a\in\GL_{r_0}(\Af)$), and $\mu$ a natural number.
+Then, in $[0,\infty]$,
+\[\sum_{M'\le L,\ [L:M']\ne0}[L:M']^{-(r_0+\mu)}\ \le\ \leanname{idealZeta}(\hat\cO,\mu)^{r_0},\]
+with $[L:M']$ the index \leanname{submoduleIndex M' L} (zero if infinite).
+\end{lemma}
+
+\begin{lemma}\sloppy\lean{Filling.prod_pairingBoundSq_le}{New/Spanning/RemainingTerms/OrbitSize}% alias labels for the short names used in OUTLINE.md
+\label{lean:prod_pairingBoundSq_le}
+\label{lem:p5-orbit}
+(No root of unity is assumed.) Let $S$ be admissible and $\gamma\in S.G(E)$ with
+$1\le\mathrm{dn}(\gamma)$ (notation of
+Lemma~\ref{lem:p5-gauge}), and let $\gamma_v$ be the component at $v$ of
+\leanname{ratToInf γ}. Then
+\[\prod_v\mathrm{pairingBoundSq}\bigl(\gamma_v,\deg_v,b^{37n},\#I_v\bigr)\ \le\
+ \Bigl(\nu_S\cdot\mathrm{ob}\bigl(\mathrm{dn}(\gamma)\bigr)/2\Bigr)^{2},\]
+where $\mathrm{ob}(x)$ is the number \leanname{S.orbitBound ⊤ x} of the file (the orbit bound at
+the top cell rank).
+\end{lemma}
+
+\begin{lemma}\lean{Filling.exists_hasLevelLifts_linkDiscSq_le}{New/Spanning/RemainingTerms/LinkLattice}% alias labels for the short names used in OUTLINE.md
+\label{lean:exists_hasLevelLifts_linkDiscSq_le}
+\label{lem:p5-linklattice}
+Let $c,c'\in\mathrm{Cl}_S$, $j\in\{0,\dots,\hyp+1\}$, $\tau$ a finite type, $s\in\Gbar_S$,
+$\gamma\in\leanname{termsOver}(c,s,c')$ of cell rank $j$, and $v$ a matrix over $E$ with rows
+indexed by two copies of the middle indices and columns $\tau$, with a left inverse, whose column
+span is the link of $\gamma$. Then there is $e\in\GL_\tau(\Af)$ such that
+\leanname{HasLevelLifts c γ} holds for the adelic matrix $ve$ and
+with $\mathsf k=h_c^{-1}\gamma h_{c'}$, $\mathrm{ti}$ the index \leanname{S.torsionIndex},
+$\mathrm{ld}(v,e)$ the number \leanname{S.linkDiscSq v e} and $\mathrm{mg}$ the number
+\leanname{S.minorGauge j c c' γ},
+\[\mathrm{ti}(\mathsf k)^{2}\cdot\mathrm{ld}(v,e)\ \le\
+ \Bigl(\frac{M^{2\min(\hyp,j)f}\cdot\mathrm{mg}}{N^{f}}\Bigr)^{2}.\]
+\end{lemma}
+
+The proofs are in the files named; Lemma~\ref{lem:p5-schurtest}\,(2) uses
+Theorem~\ref{thm:p5-covolume}, and Lemma~\ref{lem:p5-linklattice} uses the lemma
+\leanname{exists_lifts_linkDiscSq_le} of the same file. They are not summarised here.
+
+\subsubsection*{What this part exports}
+To Part~1: $\Poin$ (Definition~\ref{def:p5-poincare}, Choice~\ref{ch:p5-besselpoint}),
+Definition~\ref{def:p5-goodpoincare}, Theorems~\ref{thm:p5-spreadgood}, \ref{thm:p5-few},
+Lemmas~\leanref{finrank_biSup_range_le} and \ref{lem:p5-targetne}. To Part~4:
+Choice~\ref{ch:p5-filling} and Theorem~\ref{thm:p5-admissibleD}. To Part~6:
+Definitions~\ref{def:p5-besselsystem}, \ref{def:p5-filling}, \ref{def:p5-admissible},
+\ref{def:p5-amplitude}, \ref{def:p5-climbing}, \ref{def:p5-remaining}, the cell rank,
+Theorems~\ref{thm:p5-pairing}, \ref{thm:p5-changecutoff},
+\leanref{Filling.mem_reducedImage_besselU_iff_exists_termsOver} and the statements of
+\S\ref{ssec:p5-tools}. To Parts~7--9: Definition~\ref{def:p5-hecke},
+Theorems~\ref{thm:p5-equalmult}, \leanref{Data.targetDim_eq_finrank_goodForms_spaceW},
+Lemma~\ref{lem:p5-targetne} and Definition~\ref{def:p5-goodpoincare}.

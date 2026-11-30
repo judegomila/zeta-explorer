@@ -1,0 +1,223 @@
+\subsection{Lifting crystalline extension classes in large weight}\label{ssec:p9-lifting}
+
+Files of \leanfile{New/Congruences/Lifting}: \leanfile{ExponentLattices} (1184 lines),
+\emph{Lattices with prescribed orders, depth steps and the depth lemma}; \leanfile{HodgeExpansion}
+(774), \emph{Exponents of lattice elements in a Hodge basis and the length of one step on a line};
+\leanfile{CupProductBound} (1248), \emph{Sides of a pairing, cokernel killers and the pairing lemma
+for cup products}; \leanfile{SidePoints} (845), \emph{Jump windows, the gap condition and points of
+the sides of a Kummer chart}; \leanfile{TameCharts} (638), \emph{Tame Kummer charts and the power of
+$p$ that kills cokernels of Kisin modules}; \leanfile{LongGap} (477), \emph{The long gap lemma for a
+side of a Kummer chart, by expansion in powers of $E$}; \leanfile{SafeMoves} (826), \emph{Safe moves
+and the walk for pairings of sides of a Kummer chart}; \leanfile{CutExponentBounds} (1052),
+\emph{Exponent bounds by cuts for paired sides of a Kummer chart: sparse thick letters, two sizes};
+\leanfile{DeepPoints} (411), \emph{Deep points and scaled cup coboundaries for a gap below zero or
+nonpositive jumps}; \leanfile{FewLowJumps} (1030), \emph{Few low jumps: length lost to depth and a
+submodule cupping to zero}; \leanfile{CupOrthogonalityBounds} (600), \emph{From sides to lattices:
+few low jumps, b-letters and tame types}. The folder is $p$-adic Hodge theory at one prime, written
+$p$ in these files ($p=\ell$ in the application); it rests on the Kisin modules over a Kummer
+chart of \leanfile{Lib/PadicHodge/Kisin}. Its results are used only through
+Theorem~\ref{thm:p9-cupbounds}.
+
+\subsubsection*{Setting and vocabulary} $\Gamma$ is a group with a homomorphism $j$ to
+$G_p=\Gal(\Qlbar[p]/\Q_p)$. A \emph{Kummer chart} $\mathfrak k$ of\/ $\Gamma$
+\textup{(}\leanname{KummerChart}, \leanfile{Lib/PadicHodge/Kisin/KummerChartExistence}\textup{)}
+consists of a positive integer $f$, an embedding of $\mathcal S=W(\F_{p^{f}})[[z]]$ into
+$A_{\inf}$, an element $E=z^{e}\cdot(\text{unit})+p$ of\/ $\mathcal S$ generating the kernel of
+$\theta$, and a subgroup $\Gamma'$ of\/ $\Gamma$ of index prime to $p$ compatible with the chart;
+it is \emph{unramified} if $E=z+p$ and $e=1$, and its \emph{different bound} $d_{\mathfrak k}$ is
+$0$ if $e=1$ and $v_p(e)+1$ otherwise. The \emph{letters} are the elements of\/
+$\F_{p^{f}}^{\times}$, permuted by Frobenius $i\mapsto i^{p}$. A \emph{letter root} is
+$\zeta\in\cO$ with $\zeta^{p^{f}-1}=1$; a coefficient embedding $g$ lies \emph{above} the letter
+$i$ if $g(\zeta)$ is $\theta$ of the Teichm\"uller lift of $i$. For a family $U$ of finite sets of
+integers on the coefficient embeddings, $U[i]=\{0\}\cup\bigcup_{g\text{ above }i}U(g)$
+\textup{(}\leanname{letterJumps}\textup{)}. For natural numbers $\eta,b,W$, a sign $\varepsilon$
+and a finite set $U$ of integers, $U$ \emph{fits the windows}, written
+$U\subseteq[-\eta,\eta]\cup\varepsilon[b,b+W]$ \textup{(}\leanname{FitsWindows}\textup{)}, if every
+$u\in U$ has $\abs u\le\eta$ or $b\le\varepsilon u\le b+W$. The \emph{gap condition}
+\leanname{NoMultipleNear}$(p,n,b)$ says that $p\nmid y$ for every integer $y\ne0$ with
+$\abs y\le n$ or $\abs{y-b}\le n$ or $\abs{y+b}\le n$. A \emph{side} $S$ over $(\cO,\zeta)$
+\textup{(}\leanname{KummerChart.PairingSide}\textup{)} is a lattice $Y$ in a class
+$\mathrm{InClass}(\Gamma',\bot,\cdot)$ with jump sets $U_S(i)\ni0$ at the letters, a lattice $C_S$
+of parameters and an $\cO$-linear map from $C_S$ to $Z_f(Y)$. For a pairing $P$ of two sides and
+$c\in C_S$, $c'\in C_{S'}$, \leanname{IsScaledCupCoboundary}$(e,c,c')$ says that for every
+topology on $\Gamma$ making $j$ an open embedding, the cup product under $P$ of the cocycle of $c$
+with $p^{e}$ times the cocycle of $c'$ is a coboundary. The \emph{universal side}
+\textup{(}\leanname{universalSide}\textup{)} of a lattice $L\in\mathrm{InClass}(F,\bot,U)$ has
+$Y=L$, jump sets $U[i]$, $C=Z_f(L)$ and the identity map.
+
+\subsubsection*{The idea} Let $Y$ and $L$ be crystalline lattices whose jumps lie, at each letter,
+in a low window $[-\eta,\eta]$ and a far window around $\pm b_i$, with opposite signs for the two
+lattices, so that the jumps of the Tate dual of $Y\otimes L$ again lie in such windows. The cup
+product of a crystalline class of $Y$ and one of $L$ is a class of an extension of the Tate dual
+of $Y\otimes L$; it is a coboundary if the two classes can be represented by \emph{points}:
+elements of the localised Kisin modules of the extensions that lift the classes and have
+prescribed orders of vanishing along the Hodge filtration at each letter, such that the pairing
+of the points lies in the Kisin module of the Tate dual. A point with larger orders is obtained
+from one with smaller orders by operators of a cost $c_a(n)=v_p(n)+d_{\mathfrak k}+3a$ in powers
+of $p$, one for each step of the filtration in each window (the depth lemma). The exponents of
+the statements below are sums of such costs over the windows: the factors $n$ are the integers
+near $0$ and near $\pm b_i$, which is why the crystalline loss is the $\ell$-adic valuation of a
+product of the integers in $(b-30h^{3},b+30h^{3}]$ and of $(2b)!$.
+
+\begin{lemma}\lean{Lift.KummerChart.pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:KummerChart.pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary}\label{lean:pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary}
+\label{lem:p9-sides-lattices}
+Let $\Gamma$ carry a topology for which $j$ is an open embedding, $\mathfrak k$ a Kummer chart
+of\/ $\Gamma$, $\zeta$ a letter root in $\cO$, $F$ a filter on $\Gamma$ every member of which
+contains $\Gamma'$, $\mathcal Q$ a class of lattices contained in $\mathrm{InClass}(F,\bot,U)$,
+$L\in\mathrm{InClass}(F,\bot,U')$, $e\in\N$ and $x\in Z_f(L)$. If for every $Y\in\mathcal Q$,
+every pairing $P$ of the universal sides of\/ $Y$ and $L$ and every $c\in Z_f(Y)$,
+\leanname{IsScaledCupCoboundary}$(e,c,x)$ holds, then
+$p^{e}\cdot x\in\mathrm{cupOrthogonal}(\mathcal Q,L)$.
+\end{lemma}
+\begin{proof}
+A pairing of $Y$ and $L$ is a pairing of the universal sides, whose cocycle maps are the
+identity; the claim is the definition of \leanname{cupOrthogonal}.
+\end{proof}
+
+\begin{theorem}[Cup exponents]\lean{Lift.KummerChart.dualDefect_eq_zero_and_dualDefect_le}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:KummerChart.dualDefect_eq_zero_and_dualDefect_le}\label{lean:dualDefect_eq_zero_and_dualDefect_le}
+\leanalso{Lift.KummerChart.hasCupExponent_any_pattern}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:KummerChart.hasCupExponent_any_pattern}\label{lean:hasCupExponent_any_pattern}
+\leanalso{Lift.KummerChart.hasCupExponent_sparse_thick}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:KummerChart.hasCupExponent_sparse_thick}\label{lean:hasCupExponent_sparse_thick}
+\leanalso{Lift.hasCupExponent_of_isTameType}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:hasCupExponent_of_isTameType}
+\label{thm:p9-cupbounds}
+Let $\Gamma$ carry a topology for which $j$ is an open embedding, $\cO$ a coefficient ring, $L$ a
+lattice, and $U,U'$ families of finite sets of integers on the coefficient embeddings. In
+\textup{(1)} and \textup{(2)}, $\mathfrak k$ is a Kummer chart of\/ $\Gamma$, $\zeta$ a letter
+root in $\cO$, and $L\in\mathrm{InClass}(\top,\bot,U')$.
+\begin{enumerate}
+\item \textup{(Few low jumps.)} Let $a,\eta,W\in\N$, $b_i\in\N$ and signs $\varepsilon_i$ for the
+letters $i$. Suppose $\mathfrak k$ is unramified, $5\le p$, $1\le\eta$, and for every letter $i$:
+$b_i+W+\eta\le(p-3)a$; $6(a+\eta+W)<b_i$; \leanname{NoMultipleNear}$(p,6(a+\eta+W),b_i)$;
+$U[i]\subseteq[-\eta,\eta]\cup-\varepsilon_i[b_i,b_i+W]$; and
+$U'[i]\subseteq[-\eta,\eta]\cup\varepsilon_i[b_i,b_i+W]$. Then:
+\textup{(a)} if no element of any $U(g)$ or $U'(g)$ lies in $[-a,0)$, or if\/
+$U'(g)\subseteq[-\eta,0]$ for every $g$, then
+$\mathrm{dualDefect}(\mathrm{InClass}(\top,\bot,U),L)=0$;
+\textup{(b)} for every $m\in\N$ such that the number of jumps of $L$ in $[-\eta,\eta]$ at every
+coefficient embedding is at most $m$,
+$\mathrm{dualDefect}(\mathrm{InClass}(\top,\bot,U),L)\le
+11\bigl(f\,(m(a+1)+\rk_\cO L\cdot(W+1))\bigr)\cdot\len_\cO(\cO/p\cO)$.
+\item \textup{(Two sizes.)} Let \leanname{IsBLetter} be a predicate on the letters,
+$\varepsilon_i$ signs, $G,b\in\N$ and $\beta_i=b$ if $i$ is a b-letter, $\beta_i=G$ otherwise;
+let $\eta,V\in\N$ with $1\le\eta$, and suppose
+$U[i]\subseteq[-\eta,\eta]\cup-\varepsilon_i[\beta_i,\beta_i+V]$ and
+$U'[i]\subseteq[-\eta,\eta]\cup\varepsilon_i[\beta_i,\beta_i+V]$ for every letter $i$.
+
+\textup{(a) Any pattern.} Let $M,K_0\in\N$. If\/ $\mathfrak k$ is unramified, $7\le p$,
+$V+4\eta\le M$, $0<G\le b$, $b<K_0p^{2}$, $2G<K_0p$ and $M\le K_0$, then $L$ has cup exponent
+$10^{4}\bigl(K_0+\floor{\log_p(2(b+M))}\bigr)$ for $\mathrm{InClass}(\top,\bot,U)$.
+
+\textup{(b) Sparse thick letters.} Let $J,M,\delta\in\N$. Suppose $G+V\le\eta$; $1\le J$; for
+every letter $i$ and all $s,t\in[1,J]$, if $i$ and $i^{p^{s}}$ are b-letters then $i^{p^{s+t}}$
+is not; at least one of\/ \textup{(}$\mathfrak k$ is unramified, $7\le p$ and
+$10p^{J}\eta\le b$\textup{)}, \textup{(}all $\varepsilon_i$ are equal and
+$8e\le p^{J+1}$\textup{)}; $e\cdot(2(b+5\eta))\le p^{J+1}\delta$; and
+$20(J+1+d_{\mathfrak k})\eta+\floor{\log_p(2(b+5\eta))}\le M$. Then $L$ has cup exponent
+$10^{3}\bigl(\delta+(J+1)M\bigr)$ for $\mathrm{InClass}(\top,\bot,U)$.
+\item \textup{(Tame type.)} For $r,N\in\N$ and a predicate $K$ on $\cO[X]$,
+\leanname{IsTameType}$(p,r,N,K)$ says that $K(X^{e_r}-1)$ holds for
+$e_r=\mathrm{lcm}\{p^{i}-1:1\le i\le r\}$ and that $K$ holds for the image of some monic
+$q\in\Z_p[X]$ of degree at most $N$. Let $F$ be a filter on $\Gamma$, $\mathcal K$ a relation
+between $\Gamma$ and $\cO[X]$, $\eta,W,b\in\N$ and $\varepsilon$ a sign. Suppose $j$ is
+surjective; $L\in\mathrm{InClass}(F,(\varsigma\mapsto\mathcal K(\varsigma^{-1})),U')$;
+$\mathcal K(\varsigma,\cdot)$ is of tame type $(p,r,N)$ for every inertial $\varsigma$;
+$U(g)\subseteq[-\eta,\eta]\cup-\varepsilon[b,b+W]$ and
+$U'(g)\subseteq[-\eta,\eta]\cup\varepsilon[b,b+W]$ for every $g$; and
+$b+6(W+\eta)+r^{2}(N+1)^{2}+2<p$. Then $L$ has cup exponent
+$3r^{2}(N+1)^{2}+150(\eta+W+1)$ for $\mathrm{InClass}(F,\mathcal K,U)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each part is Lemma~\ref{lem:p9-sides-lattices} applied to a statement on pairings of sides from
+Table~\ref{tab:p9-lifting}. (1)(a): \leanname{SidePairing.isScaledCupCoboundary_of_killsCokernel}
+gives the exponent $0$. (1)(b): \leanname{PairingSide.exists_relLength_le_and_isScaledCupCoboundary}
+gives a submodule $V\subseteq Z_f(L)$ of relative length at most
+$11\sum_i(n_i(a+1)+r_i(W+1))$ over $\Z_p$, all of whose elements have exponent $0$; the sums over
+the letters of the multiplicities are bounded by $f\cdot m$ and $f\cdot\rk L$, and lengths over
+$\Z_p$ are converted to lengths over $\cO$. (2)(a) and (2)(b) are
+\leanname{SidePairing.isScaledCupCoboundary_any_pattern} and
+\leanname{SidePairing.isScaledCupCoboundary_sparse_thick}. (3): a tame chart with
+$e=e_r$ exists (\leanname{exists_tameChart}; $e_r\le p^{r^{2}}$), on which the class is crystalline
+after restriction to $\Gamma'$; the monic polynomial killing the tame generator gives a power
+$p^{\kappa}$, $\kappa$ of the size $r^{2}(N+1)$, that kills the cokernels of the Kisin modules
+(\leanname{TameChart.killsCokernel_of_isKilledBy}); the gap condition follows from the bound on
+$p$, and the statement for a gap applies with the costs $150(\eta+W+1)$.
+\end{proof}
+
+\begin{longtable}{@{}p{0.37\textwidth}p{0.59\textwidth}@{}}
+\caption{The statements of \leanfile{New/Congruences/Lifting} on which
+Theorem~\ref{thm:p9-cupbounds} rests, in outline. Names are in the namespace \leanname{Lift}; the
+prefixes \leanname{KummerChart.JumpLattice.} (first five rows) and
+\leanname{KummerChart.PairingSide.} are omitted. The statements are summaries: their Lean forms
+use the systems of orders, the localised Kisin module $\mathcal N^{\mathrm{loc}}$ and the sets of
+points $\mathrm{Pts}_S(c,i,e;\cdot,\cdot)$ of the files.}\label{tab:p9-lifting}\\
+\toprule
+Lean name & statement in outline\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement in outline\\
+\midrule
+\endhead
+\leanname{valueAt_mem_of_hodgeFil_le} & gap rule: if $x$ has the orders $c$ at the letter $i$ and
+a form $\mu$ lies in the step $u$ of the filtration at the letter $i^{p^{-a}}$, then
+$\mu(\varphi^{-a}x)$ lies in every $B_{dR}^{+}$-module containing $\mathrm{Fil}^{c(a,v)}$ for the
+jumps $v\le u$\\
+\leanname{mem_withOrders_improvedOrders} & an element with orders $lo$ that is invariant modulo the
+elements of orders $hi$ has the improved orders $\mathrm{imp}(lo,hi)$\\
+\leanname{exists_valueAt_sub_mem_hodgeFil_succ} & depth lemma: for $a\in\N$, $n\in\Z$ there are
+finitely many elements $t_l$ of the Galois monoid of the chart and $\upsilon\in A_{\inf}$ such
+that the operator $p^{c_a(n)}+\upsilon\sum_l(t_l-1)/(z\tau)$ sends every $x$ whose value
+$\mu(\varphi^{-a}x)$ is a constant of the fixed field of\/ $\Gamma'$ modulo $\mathrm{Fil}^{n}$ to
+an element whose value is such a constant modulo $\mathrm{Fil}^{n+1}$\\
+\leanname{wittPairing_mem_withOrders} & orders add under an equivariant bilinear map: if
+$c''(a,v)\le c(a,u')+c'(a,u)$ whenever $u+u'\le v$, the pairing of elements of orders $c'$ and $c$
+has orders $c''$\\
+\leanname{exists_sum_smul_mem_locKisinPart_sup} & on an unramified chart, among $fn+1$ elements
+with orders $o$ at a letter where the jump $u$ has multiplicity at most $n$, a
+$\Z_p$-combination with one coefficient $1$ gains one step at $(b,u)$ or at $0$\\
+\leanname{Pairing.IsScaledCupCoboundary.of_isSafePath} & pairing lemma: if points $x,w$ over
+$p^{e_1}c$ and $x',w'$ over $p^{e_2}c'$ are joined by a safe path of exponent $e_3$ and the
+moves $h x'-x'$ are safe, then \leanname{IsScaledCupCoboundary}$(e,c,c')$ for
+$e\ge e_1+e_2+e_3$\\
+\leanname{killsCokernel_of_isUnramified} & unramified chart, $5\le p$, jumps at most
+$(p-3)(s+t)$: $p^{s}E^{t}$ kills the cokernel at every letter\\
+\leanname{killsCokernel_zero_of_jumps_le} & if the jumps are at most $\omega$, and at most
+$\omega'$ at the $J$ letters after $i$, $8e\le p^{J+1}$ and
+$2Jd_{\mathfrak k}\omega'+(2J+4)\omega'/(p-1)+8e\omega/p^{J+1}\le\kappa$, then $p^{\kappa}$ kills
+the cokernel at $i$\\
+\leanname{pointsOver_nonempty_of_costs} & a point of cost $e$ with depth $\mathrm{depth}$ gives a
+point of cost $e'$ with depth $\mathrm{depth}'$ if $e+\sum c_a(n)\le e'$, the sum over the steps
+$(a,n)$ between the two depths\\
+\leanname{TameChart.killsCokernel_of_isKilledBy} & tame chart: if a monic $q\in\Z_p[X]$ kills the
+tame generator, the jumps are at most $n$, $e\le p^{m}$, $n+\kappa+2<p$ and
+$m(\deg q+1)\le\kappa$, then $p^{\kappa}$ kills the cokernel\\
+\leanname{exists_tameChart} & if $j$ is surjective, $p\nmid f$ and $e\mid p^{f}-1$, there is a tame
+chart of exponent $e$\\
+\leanname{pointsOver_nonempty_of_long_gap} & long gap lemma (unramified chart): if $p^{\kappa}$
+and $E^{s}$ kill cokernels, the jumps at the $l$ letters before $i$ are at most $g$,
+$N=s+g\sum_{a<l}p^{a}<A\le p^{l}\delta$, then there is a point of cost $\kappa+4\delta$ with order
+$A$ on the jumps below $-N$\\
+\leanname{SidePairing.isScaledCupCoboundary_of_stops} & the walk: standard points at the letters
+and stops at a set of cut letters give \leanname{IsScaledCupCoboundary}\\
+\leanname{SidePairing.isScaledCupCoboundary_of_cut_windows} & the scheme of cuts for jumps in
+windows\\
+\leanname{SidePairing.isScaledCupCoboundary_sparse_thick} & the statement of
+Theorem~\ref{thm:p9-cupbounds}(2)(b) for a pairing of two sides, exponent
+$10^{3}(\delta+(J+1)M)$\\
+\leanname{SidePairing.isScaledCupCoboundary_any_pattern} & the statement of
+Theorem~\ref{thm:p9-cupbounds}(2)(a) for a pairing of two sides, exponent
+$10^{4}(K_0+\floor{\log_p(2(b+M))})$\\
+\leanname{SidePairing.isScaledCupCoboundary_of_killsCokernel} & gap below zero or non-positive
+jumps of the second side: exponent $0$\\
+\leanname{exists_relLength_le_and_isScaledCupCoboundary} & unramified chart, $5\le p$, $1\le\eta$,
+window hypotheses with multiplicities $n_i$ in the low window and $r_i$ in the far window: there
+is a $\Z_p$-submodule $V\subseteq C_S$ with
+$\mathrm{relLength}(C_S,V)\le11\sum_i(n_i(a+1)+r_i(W+1))$ such that
+\leanname{IsScaledCupCoboundary}$(0,c,d)$ for every $d\in V$, every side $T$ with jump sets in
+the opposite windows, every pairing of\/ $T$ and $S$ and every $c\in C_T$\\
+\bottomrule
+\end{longtable}
+
+The Kisin module of a lattice with jump sets and its properties are taken from the library:
+Input~\leanref{frame_theorem} gives the fields of \leanname{FrameProperties} for a
+\leanname{JumpLattice}, which the files of this subsection use at every step.

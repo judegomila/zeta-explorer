@@ -1,0 +1,2722 @@
+% p09.tex -- Part P9, Lower bound: congruences (reading units G046-G055).
+% Source: grh/src/New/Congruences (56 files, 34,811 lines).
+\begingroup\sloppy
+This part covers the folder \leanfile{New/Congruences} (56 files). Its last statement,
+Theorem~\leanref{exists_isRegularFamily}, says that all data have a regular family of $m$-fold
+twists: for every prime $\ell$ and isomorphism $\C\cong\Qlbar$ a twist whose first $m$ powers give
+ratios of $L$-values of bounded height and denominators of the projections to the lifts within the
+budget $\budget$. The route is: hypotheses on Galois representations and their verification for the
+forms of the data (\ref{ssec:p9-hyp}); an algebraic form of Ribet's method to first order with its
+auxiliary primes (\ref{ssec:p9-ribet}, \ref{ssec:p9-kummer}); the denominator bound
+(\ref{ssec:p9-denominator}); twists with small Selmer groups (\ref{ssec:p9-twisting}); the local
+loss above $\ell$ (\ref{ssec:p9-localloss}); and the lifting of crystalline extension classes
+(\ref{ssec:p9-lifting}). The part exports Theorem~\leanref{exists_isRegularFamily} and the
+predicates of Subsection~\ref{ssec:p9-hyp}.
+
+\medskip\noindent\textbf{Taken from other parts.}
+The data, twists and heights: Definitions~\leanref{Data}, \leanref{Data.Twist},
+\leanref{Data.MFoldTwist}, \leanref{HeightLe} with \leancite{HeightLe.of_le}, the field
+\leanname{sparse} of the parameters (\leanref{Parameters.IsSparse}), and the size mechanism \LOG.
+Pairs: \leanref{Data.CriticalPair}, \leanref{Data.CriticalPair.ratio},
+\leanref{Data.CriticalPair.IsRamified}, \leanref{Data.CriticalPair.IsMainPair}. Descent pairs and forms:
+\leanref{DescentPair}, \leanref{Data.descentPair}, \leanref{Data.levelPlaces},
+\leanref{Data.goodForms}, and the number \leanname{D.chosenGroupOrder}
+(\leanref{Data.chosenGroupOrder}). Regular families:
+\leanref{Data.IsRegularFamily}, \leanref{Data.HasSmallRatios},
+\leanref{Data.HasDenominatorsLe}, \leanref{Data.IsDenominatorBound},
+\leanref{Data.IsNegligible}, \leanref{Data.ClearsProjection}, \leanref{Data.denominatorBudget},
+\leanref{Data.goodLift}, \leancite{range_goodLift_le}. One lift: \leanref{Selmer.DenominatorLe},
+\leanref{DescentPair.falseLiftsAt}, \leancite{Selmer.DenominatorLe.norm_inner_starProjection_le},
+\leancite{Data.CriticalPair.ratio_eq_algPart_div}, \leancite{Data.CriticalPair.isIntegralMeasure_integralAlgebraicPart},
+\leanref{LValueData}. Inputs: \leancite{GaloisRep.sphericalCompat_std},
+\leanref{GaloisRep.Attached}, \leancite{Isotypic.attached_galRep},
+\leancite{exists_length_shaOdd_le}, \leancite{chebotarev}, \leancite{artinMap_surjective},
+\leancite{IsPotentiallyCrystalline.exists_hasJumps}, \leancite{crysCocycles.finrank_eq},
+\leancite{frame_theorem}.
+
+\subsection{The conclusion: regular families exist}\label{ssec:p9-conclusion}
+
+File \leanfile{New/Congruences/FitTwistsExist} (535 lines), \emph{All data have regular families of
+$m$-fold twists}.
+
+\begin{convention}\label{def:p9-conv}
+Throughout the part, $\ell$ is a prime number (the instance \leanname{ThePrime ℓ}) and
+$\iota_\ell:\C\cong\Qlbar$ a fixed ring isomorphism (the instance \leanname{PadicIso ℓ}); where a
+Lean statement takes the isomorphism as an argument, the statement says ``for $\iota$''. The
+following notions of \leanfile{Lib} are glossed once.
+\begin{enumerate}
+\item $\Gamma_\fE=\Gal(\OmAlg/\fE)$. A \emph{place $A$ of\/ $\OmAlg$} is a valuation subring; it
+lies over a finite place $v$ of\/ $\fE$ if, for $x\in\OEf$, $x$ has $A$-valuation $<1$ exactly
+when $x\in v$ (\leanfile{Lib/ClassField/Places/GaloisDefs}). $I_A$ is its inertia group,
+\leanname{inertiaAbove}$(S)$ the union of the $I_A$ over the places $A$ over members of a set
+$S$ of finite places, and \leanname{tameGenerator} an element of $I_A$ defined by choice
+(\leanfile{Lib/ClassField/Local/ArtinMap}). $g\mapsto g^{c}$ is conjugation by a chosen complex
+conjugation; $\bar S$ is the set of conjugates of the places in $S$, and $\{v\mid\ell\}$ the set
+of places containing $\ell$.
+\item $\mathrm{cyc}^{-1}$ is the inverse of the $\ell$-adic cyclotomic character, with values in
+any monoid receiving $\Z_\ell^{\times}$. $v_\ell:\Qlbar\to[0,\infty]$ is \leanname{ellVal}
+($\infty$ at $0$, else $\max(0,-\log_\ell\norm{x})$); on natural numbers $v_\ell$ is also
+\leanname{padicValNat}. $\Zlbar$ is the valuation ring of\/ $\Qlbar$.
+\item A \emph{coefficient ring} $\cO$ (\leanname{CoeffRing ℓ}) is the ring of integers of a
+finite Galois extension of\/ $\Q_\ell$ inside $\Qlbar$; ``for all large $\cO$'' is the filter
+\leanname{atTop}. The \emph{normalised length} multiplies a length over $\cO$ by
+$-\log_\ell\norm{\varpi}$, $\varpi$ the chosen uniformiser.
+\item An \emph{$\ell$-adic representation} of rank $\mathsf n$ is a homomorphism
+$R:\Gamma_\fE\to\GL_{\mathsf n}(\Qlbar)$, $\mathsf n$ a finite type with decidable equality
+(\leanname{GalRep}; continuity is not included). A monoid homomorphism $u:\Gamma_\fE\to M_{\mathsf n}(\cO)$ is a
+\emph{lattice in $R$} \textup{(}\leanname{IsLatticeIn}\textup{)} if one $g_0\in\GL_{\mathsf n}(\Qlbar)$ satisfies $g_0^{-1}R(g)g_0=u(g)$ for
+all $g$. The trace form of $R$ is non-degenerate (\leanname{IsTraceNondeg}) if every $x$ in the
+span of the $R(g)$ with $\tr(xR(g))=0$ for all $g$ is $0$.
+\item Local clauses at a place $A$ (\leanfile{Lib/GaloisRep/Main/LocalConditions}):
+\leanname{IsGoodAt} (trivial on $I_A$ if $\ell$ is a unit at $A$; crystalline above $\ell$),
+\leanname{IsFiniteTypeAt} (trivial near $1$ in $I_A$, respectively potentially crystalline),
+\leanname{PolyKillsAt}$(R,A,g,F)$ (``$F$ kills $g$ at $A$'': $F(R(g))=0$ off $\ell$, a condition
+\leanname{IsKilledBy} above $\ell$), and \leanname{HasJumpsAt}$(R,A,J)$ for a family $J$ of
+multisets of integers indexed by the embeddings $\fE\to\C$ (the jumps of the Hodge filtration at
+the embedding matched to $\sigma$ by $\iota_\ell$ are $J(\sigma)$). \notread{The parts above
+$\ell$ rest on the period rings of \leanfile{Lib/PadicHodge}, carried here by name.}
+\item For $\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$, a set $S$ of finite places, a set $L$ of linear
+relations (finitely supported functions on $\Gamma_\fE$) and an $\cO$-module $B$,
+\leanname{selmerModule}$(\rho,S,L,B)$ (\leanfile{Lib/GaloisRep/Main/SelmerModules}) is the module
+of locally constant $c:\Gamma_\fE\to B^{\mathsf n}$ with $c(gh)=c(g)+\rho(g)c(h)$ that vanish on
+\leanname{inertiaAbove}$(S^{c})$ and obey $L$. \leanname{divisibleSelmerLength}$(\rho,S,L)$ is its
+length for the coefficients \leanname{DivisibleQuot O}, \notread{which is
+$\mathrm{Frac}(\cO)/\cO$ by its docstring}.
+\item The natural number \leanname{D.chosenGroupOrder}, the order of\/ $\prod_w\GL_{rt}(\Fw)$
+over the chosen places, is written $\#\GL_{rt}$. $K^{\circ}$ is the level
+\leanname{D.chosenLevel} of the rank one group and $h^{\circ}$ its number of classes
+\leanname{StdClasses}.
+\end{enumerate}
+A pair of the data is written $\mathfrak p$; a descent pair is written $O$, with index types
+$\mathsf r\hookrightarrow\mathsf n$, character $\mu_O$ with tame part $\psi^{O}$, chosen places
+$w_i$, rank difference $t_O=\abs{\mathsf n}-\abs{\mathsf r}$ and space of forms
+\leanname{O.FormV}. Subtraction and division of natural numbers are truncated.
+\end{convention}
+
+The part ends with the following statement, which is the only one that Theorem~C uses.
+
+\begin{theorem}[Regular families exist]\lean{exists_isRegularFamily}{New/Congruences/FitTwistsExist}
+\label{thm:p9-regular}
+For all parameters $\Par$ and all data $\Dat$ over $\Par$ there exists a family
+$\theta=(\theta_\io)$ of $m$-fold twists, indexed by the pairs $\io=(\ell,\iota)$ of a prime and a
+ring isomorphism $\iota:\C\cong\Qlbar$ \textup{(}\leanname{PrimePadicIso}\textup{)}, such that
+\leanname{D.IsRegularFamily θ} holds \textup{(}Definition~\leanref{Data.IsRegularFamily}\textup{)}.
+Written out:
+\begin{enumerate}
+\item for every $\io=(\ell,\iota)$, $\ell$ is coprime to $\Nm Q_{\theta_\io}$;
+\item for every $1\le j\le m$, every pair $\mathfrak p$ that is ramified
+\textup{(}\leanname{IsRamified}\textup{)} and every sign $\epsilon\in\{\pm1\}$, the family
+$\io\mapsto\bigl(\mathfrak p.\mathrm{ratio}(\theta_\io^{\,j},\epsilon)\bigr)^{-1}$ has height at
+most $\xone$ \textup{(}\leanname{HeightLe}; the inverse of\/ $0$ is $0$\textup{)};
+\item for every $1\le j\le m$ there exists $\gamma:\N\to\R$ such that
+$\sum_{\ell\in T}\gamma_\ell\le\budget$ for every finite set $T$ of primes, and
+\leanname{D.HasDenominatorsLe}$(\iota,\theta_\io^{\,j},j,\gamma_\ell)$ holds for every
+$\io=(\ell,\iota)$.
+\end{enumerate}
+\end{theorem}
+
+The idea is the following. For one $\io=(\ell,\iota)$ the lifts of the data are spanned by lifts
+of finitely many Hecke eigensystems that do not depend on the twist
+(Theorem~\ref{thm:p9-span}). To each eigensystem and each $j$ a Galois representation $R$ is
+attached that is a \emph{main summand}: the representations attached to the lifted forms have, after
+normalisation, trace $\psi_\tw\tr R$ plus a string of powers of the cyclotomic character
+(Subsection~\ref{ssec:p9-hyp}). A denominator of the projection to the lifts produces, by Ribet's
+method, classes in a Selmer group of the twist of $R$ by $\psi_\tw$
+(Subsections~\ref{ssec:p9-ribet}--\ref{ssec:p9-denominator}), and a twist $\tw$ is found for which
+these Selmer groups are short for all the finitely many $R$ at once
+(Subsection~\ref{ssec:p9-twisting}). The bound for the exponent of $\ell$ in the denominator is the
+\emph{clearing bound} $\clr$ of Definition~\ref{def:p9-clearing}; the sum of $\clr\log\ell$ over
+the primes is within the budget.
+
+\begin{lemma}\lean{Selmer.DenominatorLe.clearsProjection}{New/Congruences/FitTwistsExist}\label{lean:DenominatorLe.clearsProjection}\label{lean:clearsProjection}
+Let $\ell$ be prime \textup{(}\leanname{Fact ℓ.Prime}\textup{)}, $\iota:\C\cong\Qlbar$ a ring
+isomorphism, $\tw$ a twist, $j$ a natural number and $\beta\le\beta'$ reals. Let $Z$ be the range
+of\/ \leanname{D.goodLift}$(\tw,j)$. If\/
+\leanname{Selmer.DenominatorLe}$(\iota,\Dat.\mathrm{descentPair}(\tw,j),\ez,Z,\beta)$ holds, then
+\leanname{D.ClearsProjection}$(\iota,\tw,j,\beta')$ holds.
+\end{lemma}
+\begin{proof}
+The operator $\Lambda$ of the hypothesis (Definition~\leanref{Selmer.DenominatorLe}) is kept. Its
+integrality clause is the one of \leanname{ClearsProjection}; for the determinant,
+$\exp(-\dim Z\cdot r\beta')\le\exp(-\dim Z\cdot r\beta)\le\norm{\iota\det\Lambda}$, since the row
+index type has $r$ elements.
+\end{proof}
+
+\begin{lemma}\lean{Selmer.sum_clearingBound_add_padicValNat_le}{New/Congruences/FitTwistsExist}\label{lean:sum_clearingBound_add_padicValNat_le}
+\label{lem:p9-budget}
+For data $\Dat$ and every finite set $T$ of natural numbers all of which are prime,
+\[
+\sum_{l\in T}\Bigl(\clr[l]\,\log l+v_l(h^{\circ})\,\log l\Bigr)\ \le\ \budget .
+\]
+\end{lemma}
+\begin{proof}
+By Definition~\ref{def:p9-clearing} the left side is the sum of five weighted sums: of the local
+defect bounds, of $(1+2t)$ times the twist errors, of the denominator errors, of
+$v_l(\#\GL_{rt})$ and of $v_l(h^{\circ})$. They are bounded by the lemmas of
+Table~\ref{tab:p9-negligible}, which rest on the elementary inequality
+$\sum_{l\in T}v_l(a)\log l\le\log b$ for $a\le b$ (\leanname{Selmer.sum_padicValNat_mul_log_le};
+with $\log 0=0$) and on $\sum_{l\in T}2^{-l}\log l\le2$
+(\leanname{Selmer.sum_half_pow_mul_log_le}). The result is
+\begin{multline*}
+4\cdot10^{6}e^{180}\Bigl(f\,\tfrac mk\,b\,\logb\Bigr)+(1+2t)\,x^{999}+x^{4000}
++\log(\#\GL_{rt})+x^{30}\\ \le\ \budget\qquad\LOG .
+\end{multline*}
+The first term is the one of the size of the budget $f\,a\,(\logb)^{3}/(mk)$; the others are
+powers of $x$.
+\end{proof}
+
+\begin{longtable}{@{}p{0.36\textwidth}p{0.60\textwidth}@{}}
+\caption{The six bounds for sums over primes in \leanfile{New/Congruences/FitTwistsExist}. $T$ is
+a finite set of primes; $h=\hgap$; $b_{\N}$ is \leanname{D.natB}; \leanname{IsNegligible}$(C)$ is
+Definition~\leanref{Data.IsNegligible}: the numbers are $\ge0$ and their sum over $T$ with weights
+$\log l$ is at most $x^{C}$. The numbers bounded are defined in
+Definitions~\ref{def:p9-twisterror}, \ref{def:p9-clearing} and~\ref{def:p9-defectbound}.}
+\label{tab:p9-negligible}\\
+\toprule
+Lean name (prefix \leanname{Selmer.}) & statement\\
+\midrule
+\endfirsthead
+\toprule
+Lean name (prefix \leanname{Selmer.}) & statement\\
+\midrule
+\endhead
+\leanname{sum_defectBound_mul_log_le} &
+$\sum_{l\in T}\mathrm{defectBound}(\Dat,l)\log l\le10^{6}\frac mk\bigl(b_{\N}\log\Mlev
++\log\bigl((2b_{\N})!\cdot((b_{\N}+30h^{3})^{60h^{3}})^{h^{3}}\bigr)\bigr)$\\
+\leanname{sum_localDefectBound_mul_log_le} &
+$\sum_{l\in T}\mathrm{localDefectBound}(\Dat,l)\log l\le4\cdot10^{6}\cdot e^{180}\cdot
+\bigl(f\cdot\frac mk\cdot b\cdot\logb\bigr)$\\
+\leanname{isNegligible_padicValNat_oddClassBound} &
+\leanname{IsNegligible}$(2000)$ for $l\mapsto v_l(\mathrm{oddClassBound}\,\Dat)$\\
+\leanname{isNegligible_twistError} &
+\leanname{IsNegligible}$(999)$ for $l\mapsto e^{\mathrm{tw}}_{l}$ (all natural numbers $l$)\\
+\leanname{isNegligible_denominatorError} &
+\leanname{IsNegligible}$(4000)$ for $l\mapsto\mathrm{denominatorError}(\Dat,l)$, read as a real
+number\\
+\leanname{isNegligible_padicValNat_card_stdClasses} &
+\leanname{IsNegligible}$(30)$ for $l\mapsto v_l(h^{\circ})$\\
+\bottomrule
+\end{longtable}
+
+\begin{lemma}\lean{Selmer.exists_isMainSummand_mainPair}{New/Congruences/FitTwistsExist}\label{lean:exists_isMainSummand_mainPair}
+\label{lem:p9-mainpair}
+Let $\iota$ be an isomorphism for $\ell$ \textup{(}an implicit argument\textup{)}, and let
+$(\mathfrak p,j)$ be a pair of the data and an index $1\le j\le m$ with
+\leanname{IsMainPair}$(\mathfrak p,j)$. Then there is an $\ell$-adic representation $R$ of rank one
+\textup{(}index type \leanname{Unit}\textup{)} such that \leanname{IsMainSummand} holds for the
+descent pair of\/ \leanname{𝔭.lValueData} at the trivial twist, the constant system
+$\mathbf z=1$, and $R$ \textup{(}Definition~\ref{def:p9-mainsummand}\textup{)}.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:p9-main-of-type} is applied to the lift setting of the main pair
+(\leanname{Selmer.isLiftSetting_mainPair}, Table~\ref{tab:p9-attached}), the jumps
+$J(\sigma)=\{0\}$ and the trivial representation, which is a representation of type $X-1$
+(\leanname{Selmer.isRepOfType_one}). The hypothesis on the lowered jumps is
+\leanname{Selmer.isMainSummandWeights_mainPair} of Table~\ref{tab:p9-attached} after the
+identities $\abs{\mathrm{RankOneIndex}(z)}=2z$ and $(1-(2z-1))/2=1-z$. The remaining
+hypothesis of Lemma~\ref{lem:p9-main-of-type}, that $\tr R(g)$ is the limit of
+$\iota(\mathbf z(w,1))$ along most Frobenii at $g$, holds for $\mathbf z=1$ and $R=1$ because both
+sides are the constant $1$.
+\end{proof}
+
+\begin{theorem}\lean{Selmer.range_goodLift_le_span_hasLiftHeckePolynomial}{New/Congruences/FitTwistsExist}\label{lean:range_goodLift_le_span_hasLiftHeckePolynomial}
+\label{thm:p9-span}
+Let $1\le j\le m$ and let $\tw$ be a twist; put $O=\Dat.\mathrm{descentPair}(\tw,j)$ and let $Z$ be
+the range of\/ \leanname{D.goodLift}$(\tw,j)$. Then $Z$ is contained in the $\C$-span of the set
+of those $y\in Z$ for which
+\begin{enumerate}
+\item there is a family $c$ of polynomials, $c_i$ over the residue field of $w_i$, such that $y$
+is in the range of the type projection $\Pi_c$, the pair $O$ with $c$ is a lift setting for $\tw$
+\textup{(}Definition~\ref{def:p9-liftsetting}\textup{)}, and the range of\/ $\Pi_c$ is contained
+in the range of the action of\/ $\ez$ on \leanname{O.FormV}; and
+\item there is $\mathbf z:\{\text{finite places of }\fE\}\times\N\to\C$ such that the good forms on
+$\Wsp{m}$ meet the eigenpart \leanname{D.eigenPart}$(\Wsp{m},\mathbf z)$ in a non-zero space and
+\leanname{O.HasLiftHeckePolynomial}$(y,\mathbf z)$ holds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Lemma~\leanref{range_goodLift_le} it suffices to show that the span contains
+\leanname{D.singleLift}$(\tw,j)(y)$ for every system $\mathbf z$, every good form $y$ on $\Wsp{j}$
+in the eigenpart of $\mathbf z$, and every good family $c$ with the lift in the range of $e_c$. If
+$y=0$ there is nothing to show. Otherwise the eigensystem $\mathbf z$ occurs in the good forms on
+$\Wsp{m}$ (\leanname{D.goodForms_inf_eigenPart_eq_bot_of_eq_bot},
+\leanfile{New/Spanning/Multiplicities/EqualMultiplicities}). The lift has the lift Hecke polynomial
+of $\mathbf z$ (\leanname{D.hasLiftHeckePolynomial_singleLift}), the pair is a lift setting by
+Lemma~\ref{lem:p9-liftsetting}, and the inclusion of ranges is \leanname{D.range_tupleIdem_le}.
+\end{proof}
+
+\begin{lemma}\lean{Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le}{New/Congruences/FitTwistsExist}\label{lean:exists_mFoldTwist_selmerLengthLe_inv_ratio_le}
+\label{lem:p9-twist-ratio}
+Let $\Dat$ be data, $\iota$ an isomorphism for $\ell$, $I$ and $I'$ finite types, $(R_i)_{i\in I}$
+$\ell$-adic representations of rank\/ \leanname{D.RowIndex} and $(R'_{i'})_{i'\in I'}$ of rank
+\leanname{Unit}. Suppose that for every $i$ there are a natural number $h$ and jumps $J$ with
+\leanname{IsMainSummandLike}$(\Dat,h,J,R_i)$, and likewise for every $R'_{i'}$. Then there exists
+an $m$-fold twist $\tau$ such that for every $1\le j\le m$, with $\tw=\tau^{j}$:
+\begin{enumerate}
+\item \leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),\,Q_\tw,\,\psi_\tw,\,
+e^{\mathrm{tw}}_\ell)$ \textup{(}Definition~\ref{def:p9-auxtwist}\textup{)};
+\item for every $i\in I$ there are $\gamma\in\Gamma_\fE$ and $\zeta$ in the valuation ring of\/
+$\Qlbar$ with
+\leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R_i,Q_\tw,\gamma,\zeta,e^{\mathrm{tw}}_\ell)$;
+\item the same for every $R'_{i'}$, $i'\in I'$;
+\item for every pair $\mathfrak p$ and sign $\epsilon$: if\/ $\mathfrak p$ is ramified, then
+$\norm{\iota\bigl(\mathfrak p.\mathrm{ratio}(\tw,\epsilon)^{-1}\bigr)}\le
+\exp(e^{\mathrm{tw}}_\ell\log\ell)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The two families are joined into one family over $I\sqcup I'$ and the twisting theorem
+(Theorem~\ref{thm:p9-twisting}) is applied; it gives (1)--(3) and
+$v_\ell(\iota(\mathfrak p.\mathrm{ratio}(\tw,\epsilon)))\le e^{\mathrm{tw}}_\ell$, which is
+converted into (4) by \leanname{norm_inv_le_exp_of_ellVal_le}.
+\end{proof}
+
+\begin{lemma}\lean{Selmer.denominatorLe_range_goodLift}{New/Congruences/FitTwistsExist}\label{lean:denominatorLe_range_goodLift}
+\leanalso{Selmer.denominatorLe_span_trivialLift}{New/Congruences/FitTwistsExist}\label{lean:denominatorLe_span_trivialLift}
+\label{lem:p9-denominators}
+Let $\iota$ be an isomorphism for $\ell$ and $\tw$ a twist with
+\leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q_\tw,\psi_\tw,e^{\mathrm{tw}}_\ell)$.
+\begin{enumerate}
+\item Let $1\le j\le m$. Suppose that for every system $\mathbf z$ for which the good forms on
+$\Wsp{m}$ meet \leanname{D.eigenPart}$(\Wsp{m},\mathbf z)$ in a non-zero space there is a
+representation $R$ of rank \leanname{D.RowIndex} with
+\leanname{IsMainSummand}$(\Dat.\mathrm{descentPair}(1,j),\mathbf z,R)$ and with $\gamma$, $\zeta$
+such that
+\leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R,Q_\tw,\gamma,\zeta,e^{\mathrm{tw}}_\ell)$. Then
+\leanname{Selmer.DenominatorLe}$(\iota,\Dat.\mathrm{descentPair}(\tw,j),\ez,Z,\clr\log\ell)$ holds
+for the range $Z$ of\/ \leanname{D.goodLift}$(\tw,j)$.
+\item Let $\mathfrak p$ be a pair and $j$ a natural number with
+\leanname{IsMainPair}$(\mathfrak p,j)$; let $Y_\tw$ and $Y_1$ be the data
+\leanname{𝔭.lValueData} at $\tw$ and at the trivial twist. Let $R$ be of rank one with
+\leanname{IsMainSummand}$(Y_1.\mathrm{descentPair},1,R)$ and suppose there are $\gamma$, $\zeta$
+with \leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R,Q_\tw,\gamma,\zeta,e^{\mathrm{tw}}_\ell)$.
+Then
+\leanname{Selmer.DenominatorLe}$(\iota,Y_\tw.\mathrm{descentPair},e,\C\cdot
+Y_\tw.\mathrm{trivialLift},\clr\log\ell)$ holds for the idempotent $e$ of the label $X-1$
+\textup{(}\leanname{tupleIdem Unit}\textup{)}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In both cases the character of the descent pair at $\tw$ is the one at the trivial twist times
+$\tw$, and Theorem~\ref{thm:p9-denominator} applies once the space is spanned by lift generators
+(Definition~\ref{def:p9-liftgenerator}). In (1) the generators are those of
+Theorem~\ref{thm:p9-span}; the main summand and its Selmer bound come from the hypothesis. In (2)
+the generator is the trivial lift, with the labels $X-1$, the lift setting
+\leanname{Selmer.isLiftSetting_mainPair}, the system $1$
+(\leanname{LValueData.hasLiftHeckePolynomial_trivialLift}) and $R$.
+\end{proof}
+
+\begin{proposition}\lean{Selmer.exists_mFoldTwist_hasDenominatorsLe}{New/Congruences/FitTwistsExist}\label{lean:exists_mFoldTwist_hasDenominatorsLe}
+\label{prop:p9-onetwist}
+Let $\Dat$ be data and $\iota$ an isomorphism for $\ell$. There exists an $m$-fold twist $\tau$
+such that
+\begin{enumerate}
+\item $\ell$ is coprime to $\Nm Q_\tau$;
+\item for every $1\le j\le m$, every pair $\mathfrak p$ and every sign $\epsilon$: if\/
+$\mathfrak p$ is ramified, then
+$\norm{\iota(\mathfrak p.\mathrm{ratio}(\tau^{j},\epsilon)^{-1})}\le
+\exp(e^{\mathrm{tw}}_\ell\log\ell)$;
+\item for every $1\le j\le m$:
+\leanname{D.HasDenominatorsLe}$\bigl(\iota,\tau^{j},j,\ \clr\log\ell+v_\ell(h^{\circ})\log\ell
+\bigr)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The set of systems $\mathbf z$ that occur in the good forms on $\Wsp{m}$ is finite
+(\leanname{D.finite_setOf_inf_eigenPart_ne_bot}). For each $(j,\mathbf z)$ choose a main summand
+$R_{j,\mathbf z}$ by Theorem~\ref{thm:p9-mainsummand-exists}, and for each main pair a main summand
+of rank one by Lemma~\ref{lem:p9-mainpair}. Lemma~\ref{lem:p9-twist-ratio} applied to these two
+finite families gives $\tau$ and (2). (1): the modulus of $\tau^{1}$ is auxiliary for
+$\mathrm{badPlaces}(\Dat,\ell)$, which contains the places above $\ell$
+(\leanname{coprime_prod_q_of_isAuxiliary}). (3): the field \leanname{clearsProjection} is
+Lemma~\leanref{Selmer.DenominatorLe.clearsProjection} applied to
+Lemma~\ref{lem:p9-denominators}(1). The field \leanname{mainPair} follows from
+Lemma~\ref{lem:p9-denominators}(2) and
+Lemma~\leanref{Selmer.DenominatorLe.norm_inner_starProjection_le}, which turns a denominator bound
+$\beta_0$ for the line of the trivial lift into the bound
+$\exp(\beta_0+v_\ell(h^{\circ})\log\ell)$ for inner products of projections of test forms when the
+stabilisers \leanname{classAut} at the level $K^{\circ}$ are trivial; they are, by
+\leanname{D.classAut_eq_bot_of_le_chosenLevel}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p9-regular}]
+For each $\io=(\ell,\iota)$ let $\theta_\io$ be a twist $\tau$ of
+Proposition~\ref{prop:p9-onetwist} (a choice). (1) is (1) there. (2): by (2) there and
+\leanname{HeightLe.of_le} it suffices that $\sum_{\ell\in T}e^{\mathrm{tw}}_\ell\log\ell\le\xone$
+for every finite set $T$ of primes; the sum is at most $x^{999}$ by
+\leanname{Selmer.isNegligible_twistError}, and $x^{999}\le\xone$ \LOG. (3): take
+$\gamma_\ell=\clr\log\ell+v_\ell(h^{\circ})\log\ell$; the sum bound is Lemma~\ref{lem:p9-budget}.
+\end{proof}
+\subsection{Hypotheses on Galois representations}\label{ssec:p9-hyp}
+
+Files \leanfile{New/Congruences/GaloisRepresentations/SelmerHypotheses} (739 lines), \emph{Bad
+places, $\ell$-adic avatars and hypotheses on conjugate self-dual representations};
+\leanfile{New/Congruences/GaloisRepresentations/AttachedRepresentations} (704 lines), \emph{Lift
+settings and conjugate self-duality of attached Galois representations};
+\leanfile{New/Congruences/GaloisRepresentations/RowsAndColumnsFromLabels} (762 lines), \emph{Main
+summands and conjugate self-dual representations from type polynomials};
+\leanfile{New/Congruences/GaloisRepresentations/BaseLevelOfLabel} (663 lines), \emph{Base data whose
+forms contain those with given labels in a lift setting};
+\leanfile{New/Congruences/GaloisRepresentations/RowsFromEigensystems} (564 lines), \emph{Main summand
+conditions on Hodge--Tate jumps and existence of main summands for Hecke eigensystems}. The first
+file defines the predicates under which all Selmer bounds of the part are stated; the other four
+show that the representations attached to the forms of the data satisfy them.
+
+\begin{definition}\lean{Selmer.twistError}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:twistError}
+\leanalso{Selmer.badPlaces}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:badPlaces}
+\leanalso{Data.TameChar.invAvatar}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:TameChar.invAvatar}\label{lean:invAvatar}
+\label{def:p9-twisterror}
+Let $\Dat$ be data and $\ell$ a natural number.
+\begin{enumerate}
+\item The \emph{twist error} is the non-negative real
+$e^{\mathrm{tw}}_\ell=(4f+3)\cdot r\cdot v_\ell(\#\GL_{rt})+(1/2)^{\ell}$.
+\item \leanname{placesAboveM}$(\Dat)$ is the set of finite places $v$ of $\fE$ with $\pz\in v$ or
+$\po\in v$. \leanname{badPlaces}$(\Dat,\ell)$ is the finite set of finite places $w$ with
+$\ell\,\Mlev\Nlev\in w$.
+\item For $\ell$ the prime in scope and a tame character $\tw$ of\/ $\Dat$, $\psi_\tw$
+\textup{(}\leanname{ϑ.invAvatar}\textup{)} is the homomorphism $\Gamma_\fE\to\Qlbar$ given by the
+$\ell$-adic avatar of the algebraic Hecke character of infinity type $0$ built from $\tw^{-1}$
+\textup{(}\leanname{toAlgebraic} with parameters $0,0$\textup{)}. The avatar is defined by choice
+\textup{(}\leanname{AlgHeckeChar.avatar}, \leanfile{Lib/PadicHodge/Characters}\textup{)};
+\notread{by its docstring it is the character $\mu$ with
+$\mu(\mathrm{Art}\,x)=\iota_\ell(\theta(x))\prod_\sigma(\iota_\ell\sigma)(x)^{n_\sigma}$}.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.IsConjSelfDual}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsConjSelfDual}
+\leanalso{Selmer.IsConjSelfDualOfLevel}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsConjSelfDualOfLevel}
+\label{def:p9-csd}
+Let $R$ be an $\ell$-adic representation of rank $\mathsf n$, $h$ a natural number, $J$ a family
+of multisets of integers indexed by the embeddings $\fE\to\C$ \textup{(}``jumps''\textup{)} and $S$
+a set of finite places.
+\begin{enumerate}
+\item \leanname{IsConjSelfDual}$(h,R)$: $R$ is continuous; its trace form is non-degenerate; and
+$\tr R(g^{c})=\mathrm{cyc}^{-1}(g)^{h-1}\cdot\tr R(g^{-1})$ for every $g\in\Gamma_\fE$
+\textup{(}truncated subtraction: $h=0$ gives the exponent $0$\textup{)}.
+\item \leanname{IsConjSelfDualOfLevel}$(\Dat,h,J,S,R)$: \leanname{IsConjSelfDual}$(h,R)$, and for
+every finite place $v$ that is not in
+$S\setminus(\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat))$ and every place $A$ of\/ $\OmAlg$ over
+$v$: \leanname{IsFiniteTypeAt}$(R,A)$, \leanname{HasJumpsAt}$(R,A,J)$, and, if
+$v\notin\mathrm{placesAboveM}(\Dat)$, \leanname{IsGoodAt}$(R,A)$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.HasDivisibleSelmerLengthLe}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:HasDivisibleSelmerLengthLe}
+\label{def:p9-selmerlength}
+Let $\psi:\Gamma_\fE\to\Qlbar$ be a monoid homomorphism, $R$ an $\ell$-adic representation of rank
+$\mathsf n$, $Q$ a finite set of finite places, $\gamma\in\Gamma_\fE$, $\zeta$ in the valuation
+ring of\/ $\Qlbar$ and $\mathrm{sel}\in[0,\infty]$.
+\begin{enumerate}
+\item For a coefficient ring $\cO$, monoid homomorphisms $u:\Gamma_\fE\to M_{\mathsf n}(\cO)$,
+$\psi':\Gamma_\fE\to\cO$ and an element $\zeta'\in\cO$, the predicate
+\leanname{IsTwistedLattice}$(\psi,R,\gamma,\zeta,u,\psi',\zeta')$ says: $\zeta'=\zeta$ and
+$\psi'=\psi$ in $\Qlbar$; $u$ is a lattice in $R$; $\psi'(\gamma)u(\gamma)=\zeta'\cdot1$;
+$\zeta'-1$ is a unit of\/ $\cO$; and $\gamma\in\mathrm{inertiaAbove}(\{v:\ell\notin v\})$.
+\item For $\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$,
+\leanname{crystallineSelmerLength}$(\rho,Q,\gamma)$ is
+\leanname{divisibleSelmerLength}$(\rho,S,L)$ with
+$S=\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat)\cup Q\cup\bar Q$ and
+$L=\mathrm{crysRelations}(\rho)\cup\{\text{evaluation at }\gamma\}$, where
+\leanname{crysRelations}$(\rho)$ is the set of linear relations that hold on the crystalline
+cocycles at the places above $\ell$ \textup{(}Definition~\ref{def:p9-crysrel}\textup{)}.
+\item \leanname{HasDivisibleSelmerLengthLe}$(\psi,R,Q,\gamma,\zeta,\mathrm{sel})$: for all large
+$\cO$ there are $u,\psi',\zeta'$ over $\cO$ with
+\leanname{IsTwistedLattice}$(\psi,R,\gamma,\zeta,u,\psi',\zeta')$ such that the normalised length
+of\/ \leanname{crystallineSelmerLength}$(\mathrm{twistRep}(\mathrm{id},\psi',u),Q,\gamma)$ is at
+most $\mathrm{sel}$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.IsMainSummandLike}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsMainSummandLike}
+\label{def:p9-msl}
+Let $h$, $J$, $R$ be as in Definition~\ref{def:p9-csd}, $R$ of rank $\mathsf n$. For natural
+numbers $\rho_0,t_0$ the predicate \leanname{IsMainSummandWeights}$(\Dat,\rho_0,t_0,J)$
+\textup{(}\leanfile{New/Congruences/LocalLoss/Basic}\textup{)} has the fields: $1\le\rho_0\le r$;
+$t_0\le t$; there is $j\le m$ such that for every $\sigma$ and every $u\in J(\sigma)$ at least one
+of\/ \textup{(}$\gap\le4\abs u$ and $\abs u\le2m\gap$\textup{)},
+$\abs{\varepsilon_\sigma u+\wtj{j}(\abs\sigma)}\le t$ holds, where $\varepsilon_\sigma=1$ if
+$\sigma$ is the embedding of the CM type at its place $\abs\sigma$ and $-1$ otherwise
+\textup{(}\leanname{cmSign}\textup{)};
+$\#\{u\in J(\sigma):\abs u\le2(\hgap)^{2}\}\cdot k\le\rho_0m$; and
+$\#\{u\in J(\sigma):u<0\}+\#\{u\in J(\bar\sigma):u<0\}\le\rho_0$.
+
+\leanname{IsMainSummandLike}$(\Dat,h,J,R)$ \textup{(}``$R$ is a main summand''\textup{)} consists
+of\/ \leanname{IsConjSelfDualOfLevel}$(\Dat,h,J,\emptyset,R)$, of\/
+\leanname{IsMainSummandWeights}$(\Dat,\abs{\mathsf n},h,J)$, and of:
+\begin{enumerate}
+\item for every $v\in\mathrm{placesAboveM}(\Dat)$ with $\ell\notin v$ and every $A$ over $v$ there
+exist $\gamma\in I_A$ and a natural number $N'$ such that: if $v$ is a chosen place then $\gamma$
+is the tame generator at $A$; the $A$-valuation of $N'$ is $1$; $R(g^{N'})=1$ for all $g\in I_A$;
+$v_\ell(\det(R(\gamma)-1))\le\abs{\mathsf n}\,v_\ell(\#\GL_{rt})$; and
+$v_\ell(\det(R((\gamma^{c})^{-1})-1))\le\abs{\mathsf n}\,v_\ell(\#\GL_{rt})$;
+\item for all large $\cO$ and every lattice $u$ in $R$ over $\cO$, the $\cO$-span of the image of
+$u$ is $M_{\mathsf n}(\cO)$;
+\item for all large $\cO$ and every lattice $u$ in $R$ over $\cO$ there exist $g\in\Gamma_\fE$,
+$i\in\{0,1\}$ and $\alpha\in\cO$ such that the cyclotomic character of $g$ is
+$p_i^{\abs{\mathsf n}}$ and $u(g)=\alpha\cdot1$;
+\item there exist
+$\gamma\in\mathrm{inertiaAbove}(\mathrm{placesAboveM}(\Dat)\setminus\{v\mid\ell\})$ and
+$y\in\Qlbar$ with $R(\gamma)=y\cdot1$ and $\norm{y^{\ell^{a}j}-1}=1$ for all natural numbers $a$
+and all $1\le j\le4\abs{\mathsf n}+2$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.IsLiftSetting}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsLiftSetting}
+\label{def:p9-liftsetting}
+Let $O$ be a descent pair over $\fE$, $c=(c_i)$ a family of polynomials, $c_i$ over the residue
+field of the chosen place $w_i$, and $\tw$ a twist. The \emph{scaled polynomial} $\tilde c_i$
+\textup{(}\leanname{scaledTypePoly}\textup{)} is $c_i$ with its roots multiplied by the element of\/
+$\F_{w_i}^{\times}$ that names the character $(\psi^{O}_{w_i})^{-1}$ under the isomorphism
+\leanname{charName} of the chosen faithful character. The \emph{type projection} $\Pi_c$
+\textup{(}\leanname{typeProjection}\textup{)} is the action on \leanname{O.FormV} of the idempotent
+$e_c$ \textup{(}\leanname{tupleIdem}\textup{)}. The pair $O$ with the labels $c$ is a \emph{lift
+setting for $\tw$} if:
+\begin{enumerate}
+\item the level places of\/ $O$ are \leanname{D.levelPlaces}$(\tw)$;
+\item there is $1\le j\le m$ with $\psi^{O}=\chiMloc^{\,j}\cdot\psi^{\tw}$;
+\item $\abs{\mathsf r}$ and $t_O$ are odd, $\abs{\mathsf r}\le r$ and $t_O\le t$;
+\item every $c_i$ is a label of degree $\abs{\mathsf r}$;
+\item for each $k\in\{0,1\}$ there is $i$ with $p_k\in w_i$ and at least one of\/
+\textup{(}$\abs{\mathsf r}=r$ and $c_i$ is a primitive polynomial of degree
+$\abs{\mathsf r}$\textup{)}, \textup{(}$\abs{\mathsf r}=1$ and $c_i=X-1$\textup{)};
+\item for every $i$, $1$ is not a root of\/ $\tilde c_i$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.HasLiftTrace}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:HasLiftTrace}
+\leanalso{Selmer.IsMainSummand}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsMainSummand}
+\leanalso{Selmer.IsRepOfType}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsRepOfType}
+\label{def:p9-mainsummand}
+\begin{enumerate}
+\item For a monoid homomorphism $\psi:\Gamma_\fE\to\Qlbar$, representations $R$ of rank
+$\mathsf m$ and $u$ of rank $\mathsf n$ and a natural number $t_0$,
+\leanname{HasLiftTrace}$(\psi,R,t_0,u)$ says: for every $g\in\Gamma_\fE$,
+$\tr u(g)=\psi(g)\tr R(g)+\sum_{e<t_0}\mathrm{cyc}^{-1}(g)^{e}$.
+\item For a descent pair $O$, a system
+$\mathbf z:\{\text{finite places}\}\to\N\to\C$ and $R$ of rank $\mathsf r$,
+\leanname{IsMainSummand}$(O,\mathbf z,R)$ is the conjunction of:
+\textup{(a)} there are jumps $J$ with \leanname{IsMainSummandLike}$(\Dat,t_O,J,R)$;
+\textup{(b)} for every tame character $\tw$, every descent pair $V$ with the same index types,
+every $y$ in \leanname{V.FormV}, every system $H$ of complex polynomials and every representation
+$S$ of rank $\mathsf n$: if $\mu_V=\mu_O\cdot\tw$, \leanname{V.HasLiftHeckePolynomial}$(y,\mathbf z)$,
+$y$ is an eigenform for $H$ \textup{(}\leanname{IsEigenform}\textup{)} and $S$ is attached to $H$
+\textup{(}Definition~\leanref{GaloisRep.Attached}\textup{)}, then
+\leanname{HasLiftTrace}$(\psi_\tw,R,t_V,\eta_V\cdot S)$, where $\eta_V$
+\textup{(}\leanname{normalizingAvatar}\textup{)} is the avatar of the algebraic character built from
+\leanname{V.charW}$^{-1}$ with parameters $-\abs{\mathsf r},0$ and $\eta_V\cdot S$ is
+\leanname{normalisedRep}.
+\item For a descent pair $O$, a natural number $h$, jumps $J$, a family $c$ as in
+Definition~\ref{def:p9-liftsetting}, a set $S$ of finite places and $R$ of rank $\mathsf m$,
+\leanname{IsRepOfType}$(O,h,J,c,S,R)$ consists of\/
+\leanname{IsConjSelfDualOfLevel}$(\Dat,h,J,S,R)$ and: for every $i$ and every place $A$ of\/
+$\OmAlg$, whenever $g$ has tame exponent $a$ of level $\abs{\mathsf r}!$ at $A$ over $w_i$
+\textup{(}\leanname{IsTameExponent}\textup{)}, the polynomial
+$\prod_x(X-\iota_\ell(\mathsf T_{w_i}^{a}(x)))$, the product over the roots $x$ of $c_i$ in
+$\overline{\F}_{w_i}$ with multiplicity and $\mathsf T_{w_i}$ the chosen faithful character, kills
+$g$ at $A$ for $R$ \textup{(}\leanname{IsLabelledAt},
+\leanfile{Lib/GaloisRep/LocalGlobal/LabelCompatibility}\textup{)}.
+\end{enumerate}
+\end{definition}
+
+In (2)(b) the representation $R$ does not depend on $\tw$: one main summand serves all twists of
+the pair. The two cases used are $O=\Dat.\mathrm{descentPair}(1,j)$ with
+$\mathsf r={}$\leanname{D.RowIndex}, and the rank one pair of a main pair.
+
+\begin{lemma}\lean{Selmer.isLiftSetting_descentPair}{New/Congruences/GaloisRepresentations/AttachedRepresentations}\label{lean:isLiftSetting_descentPair}
+\label{lem:p9-liftsetting}
+Let $\tw$ be a twist, $1\le j\le m$, and $c$ a family of polynomials over the residue fields of the
+chosen places of the data. If $c\in{}$\leanname{D.goodTupleFamilies}, then
+$\Dat.\mathrm{descentPair}(\tw,j)$ with $c$ is a lift setting for $\tw$.
+\end{lemma}
+\begin{proof}
+Fields (1) and (2) hold by definition, with the same $j$; (3) is $r$ odd, $t$ odd; (4) and (5)
+come from the definition of a good family (every member allowed, one member primitive at each of
+$\pz,\po$). For (6): $\psi^{\tw}$ is trivial at the chosen places, so the element $x$ naming
+$\psi^{O}_{w}$ satisfies $x^{\qt}=1$, and an allowed polynomial has no such root; the scaling by
+$x^{-1}$ translates this into (6) (\leanname{not_isRoot_one_scaleRoots_inv}).
+\end{proof}
+
+\begin{proposition}\lean{Selmer.isConjSelfDual_of_attached}{New/Congruences/GaloisRepresentations/AttachedRepresentations}\label{lean:isConjSelfDual_of_attached}
+\label{prop:p9-csd-attached}
+Let $\mathsf n$ be a finite type with decidable equality, $f$ a function on $\Gf(\fE,\mathsf n)$
+with values in the complex functions on a type, $H$ a system of complex polynomials and $\rho$ an
+$\ell$-adic representation of rank $\mathsf n$. If $f$ is an eigenform for $H$ and $\rho$ is
+attached to $H$, then \leanname{IsConjSelfDual}$(\abs{\mathsf n},\rho)$.
+\end{proposition}
+\begin{proof}
+Continuity and non-degeneracy are fields of \leanname{Attached}. Let $\abs{\mathsf n}=k_0+1$ (for
+$\abs{\mathsf n}=0$ both traces vanish). Read through $g\mapsto g^{c}$, $\rho$ is attached to the
+system $w\mapsto H_{\bar w}$. For almost all $w$ the Hecke polynomials of $f$ at $w$ and $\bar w$
+are related (\leanname{Selmer.coeff_zero_mul_coeff_star}), which gives for most Frobenii
+$\iota_\ell(\mathrm{coeff}_0H_w)\,\iota_\ell(\mathrm{coeff}_{k_0}H_{\bar w})
+=\mathrm{cyc}^{-1}(g)^{k_0}\,\iota_\ell(\mathrm{coeff}_1H_w)$. Passing to the limit along the
+filter of most Frobenii at $g$ (\leanname{Attached.tendsto_charpoly_coeff}) gives the same relation
+for the characteristic polynomials of $\rho(g)$ and $\rho(g^{c})$; the three coefficients are
+$\pm\det\rho(g)$, $-\tr\rho(g^{c})$ and $\mp\det\rho(g)\tr\rho(g^{-1})$, and $\det\rho(g)$ cancels.
+\end{proof}
+
+\begin{proposition}\lean{Selmer.isRepOfType_of_hasProductLabel}{New/Congruences/GaloisRepresentations/AttachedRepresentations}\label{lean:isRepOfType_of_hasProductLabel}
+Let $O$ be a descent pair with index types $\mathsf r,\mathsf n$, $\tw$ a twist, $c,c'$ families of
+polynomials over the residue fields of the chosen places, $R$ an $\ell$-adic representation of
+non-empty rank $\mathsf m$, $S$ a set of finite places, $\varkappa$ a weight of\/ $\fE$, $f$ a
+function on $\Gf(\fE,\mathsf m)$ with values in $\C^{\mathrm{WeylIndex}(\mathsf m,\varkappa_1)}$,
+$H$ a system of complex polynomials, $s'$ a natural number and $(t_l)_{l<s'}$ natural numbers.
+Suppose:
+\begin{enumerate}
+\item $O$ with $c'$ is a lift setting for $\tw$;
+\item $f$ is a form of weight $\varkappa$ on the standard space of rank $\mathsf m$, $f$ is an
+eigenform for $H$, and $R$ is attached to $H$;
+\item for every finite place $v\notin S\setminus(\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat))$
+that is neither a chosen place of\/ $O$ nor conjugate to one, $f$ is spherical at $v$;
+\item for every $i$, \leanname{HasProductLabel} holds for $f$ at $w_i$ with the label $c_i$ of
+degree $\abs{\mathsf r}$, further blocks of sizes $t_l$ and the trivial character on each.
+\end{enumerate}
+Then \leanname{IsRepOfType}$\bigl(O,\abs{\mathsf m},\mathrm{jumps}(\varkappa,\abs{\mathsf m}),
+c^{+},S,R\bigr)$ with $c^{+}_i=c_i\cdot(X-1)^{\abs{\mathsf m}-\abs{\mathsf r}}$.
+\end{proposition}
+\begin{proof}
+Conjugate self-duality is Proposition~\ref{prop:p9-csd-attached}. At a place $A$ over a chosen place
+$w_i$, \leanname{Attached.isLabelledAt}
+(\leanfile{Lib/GaloisRep/LocalGlobal/LabelCompatibility}) gives finite type, the jumps of
+$\varkappa$ and the label $c_i\prod_l(X-1)^{t_l}$; $\sum_lt_l=\abs{\mathsf m}-\abs{\mathsf r}$. At
+a place over the conjugate of a chosen place the clauses are transported by
+\leanname{Selmer.isFiniteTypeAt_and_hasJumpsAt_of_conjPlace} (Table~\ref{tab:p9-attached}). At the
+remaining places $f$ is spherical and Input~\leanref{GaloisRep.sphericalCompat_std} gives
+\leanname{IsGoodAt} and the jumps.
+\end{proof}
+
+\begin{proposition}\lean{Selmer.IsRepOfType.isMainSummandLike}{New/Congruences/GaloisRepresentations/RowsAndColumnsFromLabels}\label{lean:IsRepOfType.isMainSummandLike}\label{lean:isMainSummandLike}
+\label{prop:p9-type-msl}
+Let $O$ with $c$ be a lift setting for $\tw$, $R$ a representation of rank $\mathsf r$, $h$ a
+natural number and $J$ jumps. If\/
+\leanname{IsRepOfType}$(O,h,J,\tilde c,\emptyset,R)$ and
+\leanname{IsMainSummandWeights}$(\Dat,\abs{\mathsf r},h,J)$ hold, then
+\leanname{IsMainSummandLike}$(\Dat,h,J,R)$.
+\end{proposition}
+\begin{proof}
+The conjugate self-duality of level $\emptyset$ and the conditions on the jumps are hypotheses. The
+four fields of Definition~\ref{def:p9-msl} come from the label at one chosen place. Take
+$l\in\{0,1\}$ with $p_l\ne\ell$ and a chosen place $w$ above $p_l$ whose label is primitive or
+$X-1$ (field (5) of the lift setting). The label determines the eigenvalues of $R$ on a tame
+generator $\gamma$ at $w$: they are the values $\tau(\xi)^{q_w^{a}}$, $a<\abs{\mathsf r}$, of an
+injective character at the conjugates of one root $\xi$
+(\leanname{IsRepOfType.exists_inertia_isRoot_charpoly}), pairwise at distance $1$ in $\Qlbar$.
+Field (1) is \leanname{IsRepOfType.exists_map_pow_eq_one_and_ellVal_det_le}; with $N'=p_l^{\abs{\mathsf r}!}-1$; the determinant bound
+uses \leanname{levelPrime_pow_sub_one_dvd_chosenGroupOrder}. Fields (2) and (3): a
+representation with $\abs{\mathsf r}$ distinct eigenvalues modulo the maximal ideal on $\gamma$,
+permuted cyclically by a Frobenius element, has lattices spanning the full matrix algebra, and the
+power $q_w^{\abs{\mathsf r}}$ of Frobenius acts as a scalar
+(\leanname{eventually_span_eq_top_and_exists_scalar_of_tame_pair}). Field (4): a power
+$\gamma^{e_1}$ acts as the scalar $\tau(y)$ for a common root power $(e_1,y)$
+(\leanname{IsLiftSetting.exists_isCommonRootPower}), and $\norm{\tau(y)^{\ell^{a}j}-1}=1$ for
+$1\le j\le4\abs{\mathsf r}+2$ because the order of $y$ does not divide $\ell^{a}j$
+(\leanname{not_q₂_dvd_mul_pow_mul}).
+\end{proof}
+
+\begin{proposition}\lean{Selmer.exists_baseLevel}{New/Congruences/GaloisRepresentations/BaseLevelOfLabel}\label{lean:exists_baseLevel}
+\label{prop:p9-baselevel}
+Let $O$ be a descent pair with $\mathsf n$ non-empty, $\tw$ a twist and $c$ labels such that $O$
+with $c$ is a lift setting for $\tw$ and $Q_\tw$ is auxiliary for $\mathrm{badPlaces}(\Dat,\ell)$
+\textup{(}Definition~\ref{def:p9-auxtwist}\textup{)}. Then there exist jumps $J$ and base data $B$
+\textup{(}\leanname{BaseLevel}, \leanfile{Lib/GaloisRep/TaylorWiles}\textup{)} on the standard space
+of rank $\mathsf n$, of the weight of\/ $O$ and with the bound $\#\GL_{rt}$ for the orders of the
+stabilisers, such that:
+\begin{enumerate}
+\item every $y$ in the range of\/ $\Pi_c$ is, as a smooth form, in the forms of\/ $B$ of level the
+empty family of places;
+\item for every $y$ in \leanname{O.FormV} that is $\ell$-integral
+\textup{(}\leanname{BaseLevel.ellIntegralForms}\textup{)}, $\#\GL_{rt}\cdot\Pi_cy$ is
+$\ell$-integral;
+\item for every finite type $\mathcal K$, every family $(U_k)_{k\in\mathcal K}$ of finite places
+outside $\mathrm{badPlaces}(\Dat,\ell)$ and every eigensystem $x$ of\/ $B$ of level $U$, with
+$R=\eta_O\cdot x.\mathrm{galRep}$:
+\leanname{IsRepOfType}$\bigl(O,t_O,J,(\tilde c_i(X-1)^{t_O})_i,\,
+Q_\tw\cup\bar Q_\tw\cup U\cup\bar U,\,R\bigr)$ holds, and
+$(R(g)-\psi_\tw(g))(R(g)-1)=0$ for every
+$g\in\mathrm{inertiaAbove}(Q_\tw\cup\bar Q_\tw)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$B$ has the places of $O$, and its forms are the image of the part of the level space of $O$ fixed
+by the action of $e_c$ through the chosen places; an operator commuting with the translations by
+$K_0$ at these places preserves it. The bound for the stabilisers is
+\leanname{D.card_classAut_dvd_chosenGroupOrder}. (1) and (2) follow from the compatibility of
+$\Pi_c$ with the inclusion into smooth forms; the factor $\#\GL_{rt}$ in (2) clears the
+denominator of $e_c$. For (3), a non-zero form of the eigensystem is an eigenform to which
+$x.\mathrm{galRep}$ is attached (Input~\leanref{Isotypic.attached_galRep}); at the chosen places it
+has the product label of $c$ with one further block of size $t_O$
+(\leanname{hasProductLabel_of_tupleIdem_apply_ne_zero}), so
+Proposition~\leanref{Selmer.isRepOfType_of_hasProductLabel} and the twist by $\eta_O$
+(\leanname{IsRepOfType.twist_avatar}) give the type; the quadratic relation above $Q_\tw$ is
+\leanname{normalisedRep_quadratic_on_inertia}, from the parahoric type of the form at the twist
+places.
+\end{proof}
+
+\begin{lemma}\lean{Selmer.exists_isMainSummand_of_isRepOfType}{New/Congruences/GaloisRepresentations/RowsFromEigensystems}\label{lean:exists_isMainSummand_of_isRepOfType}
+\label{lem:p9-main-of-type}
+Let $\iota$ be an isomorphism for $\ell$, $O$ a descent pair, $c$ labels such that $O$ with $c$ is a
+lift setting for the trivial twist, $\mathbf z$ a system, $J$ jumps and $R$ a representation of
+rank $\mathsf r$. Suppose: \leanname{IsRepOfType}$(O,\abs{\mathsf r},J,c,\emptyset,R)$; for every
+$g\in\Gamma_\fE$, $\iota(\mathbf z(w,1))$ tends to $\tr R(g)$ along the filter of most Frobenii at
+$g$ \textup{(}$w$ the place of the Frobenius datum\textup{)}; and
+\leanname{IsMainSummandWeights}$(\Dat,\abs{\mathsf r},t_O,J^{-})$, where $J^{-}(\sigma)$ is the
+image of $J(\sigma)$ under
+$u\mapsto u-\bigl((\abs{\mathsf r}-t_O)/2-\varepsilon_\sigma\cdot O.\mathrm{weight}(\abs\sigma)\bigr)$
+\textup{(}division of integers\textup{)}. Then there exists $R'$ of rank $\mathsf r$ with
+\leanname{IsMainSummand}$(O,\mathbf z,R')$.
+\end{lemma}
+\begin{proof}
+$\abs{\mathsf r}-t_O=2a_0$ since both are odd. $R'$ is the twist of $R$ by the avatar of the
+algebraic character built from $\mu_O^{-1}$ with parameters $0,a_0$. Part (a) is
+\leanname{IsRepOfType.isMainSummandLike_twistByChar}, which combines
+\leanname{IsRepOfType.twist_avatar} with Proposition~\ref{prop:p9-type-msl}. Part (b): for $V$, $y$,
+$H$, $S$ as in the definition, the lift Hecke polynomial of $y$ expresses the trace coefficient of
+$H_w$ through $\mathbf z(w,1)$ and a geometric sum of powers of $q_w$
+(\leanname{eventually_trace_frob_eq_of_hasLiftHeckePolynomial}); along most Frobenii at $g$ the two
+sides tend to $\tr(\eta_V S)(g)$ and to
+$\psi_\tw(g)\tr R'(g)+\sum_{e<t_V}\mathrm{cyc}^{-1}(g)^{e}$, and limits are unique.
+\end{proof}
+
+\begin{theorem}\lean{Selmer.exists_isMainSummand_descentPair}{New/Congruences/GaloisRepresentations/RowsFromEigensystems}\label{lean:exists_isMainSummand_descentPair}
+\label{thm:p9-mainsummand-exists}
+Let $\iota$ be an isomorphism for $\ell$, $\mathbf z$ a system on
+$\{\text{finite places}\}\times\N$ such that the good forms on $\Wsp{m}$ meet
+\leanname{D.eigenPart}$(\Wsp{m},\mathbf z)$ in a non-zero space, and $1\le j\le m$. Then there
+exists an $\ell$-adic representation $R'$ of rank \leanname{D.RowIndex} with
+\leanname{IsMainSummand}$(\Dat.\mathrm{descentPair}(1,j),\mathbf z,R')$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item Take a non-zero good form $z_0$ on $\Wsp{m}$ in the eigenpart, and read it as an algebraic
+form $Lz_0$ on the finite adelic group, of a weight $(d,\varkappa_2)$ matching the parameter of
+$\Wsp{m}$ (\leanname{Exchange.exists_isHCParam_of_hasGap}).
+\item $\ez$ fixes $z_0$ and is the sum of the $e_c$ over the good families, so $e_cz_0\ne0$ for
+some good family $c$; by Lemma~\ref{lem:p9-liftsetting}, $O=\Dat.\mathrm{descentPair}(1,j)$ with
+$c$ is a lift setting for the trivial twist.
+\item $Lz_0$ is an eigenform for the Hecke polynomials formed from $\mathbf z$
+(\leanname{Data.isEigenform_of_hasHeckePolyAt}), and
+Input~\leanref{GaloisRep.sphericalCompat_std} gives a representation $R$ attached to it.
+\item At each chosen place $Lz_0$ has a parahoric type with one block, hence the product label
+$c_i$ scaled, with no further block; Proposition~\leanref{Selmer.isRepOfType_of_hasProductLabel}
+gives \leanname{IsRepOfType} of level $\emptyset$.
+\item Lemma~\ref{lem:p9-main-of-type} applies: the limit of the traces is the limit of the
+coefficients of the characteristic polynomials; the lowered jumps are the multiset
+$\{\floor{t/2}-\varepsilon_\sigma(\tpar_{\abs\sigma}(i)+\wtj{j}(\abs\sigma)):i<r\}$
+(\leanname{map_jumps_sub_eq_map_targetParameter}), which satisfies
+\leanname{IsMainSummandWeights}$(\Dat,r,t,\cdot)$ by
+\leanname{Selmer.isMainSummandWeights_descentPair}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{longtable}{@{}p{0.40\textwidth}p{0.56\textwidth}@{}}
+\caption{Supporting statements of the files of
+\leanfile{New/Congruences/GaloisRepresentations} (names in the namespace
+\leanname{Selmer}).}\label{tab:p9-attached}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement\\
+\midrule
+\endhead
+\leanname{isLiftSetting_mainPair} & if \leanname{IsMainPair}$(\mathfrak p,j)$, the descent pair
+of \leanname{𝔭.lValueData} at $\tw$ with the labels $c_i=X-1$ is a lift setting for $\tw$\\
+\leanname{isRepOfType_one} & the trivial representation of rank one is of type
+$(O,1,\{0\},X-1,\emptyset)$ for every descent pair $O$ with $\mathsf r={}$\leanname{Unit}\\
+\leanname{isFiniteTypeAt_and_hasJumpsAt_of_conjPlace} & if \leanname{IsConjSelfDual}$(h,R)$ and
+$R$ is of finite type at $\bar A$, then $R$ is of finite type at $A$; jumps
+$\mathrm{jumps}(\varkappa,h)$ at $\bar A$ give the same at $A$; if $F$ kills $g\in I_{\bar A}$ at
+$\bar A$ then $F$ kills $(g^{-1})^{c}$ at $A$\\
+\leanname{IsRepOfType.twist_avatar} & twisting a representation of a type by the avatar of an
+algebraic character with tame part trivial off the chosen places keeps the type, with the jumps
+shifted by the infinity type, the labels scaled, and $h$ changed by $(h'-1)+(2j'-k')=h-1$\\
+\leanname{isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure} & under the hypotheses of
+Proposition~\ref{prop:p9-baselevel}, for an eigenform $f$ of the weight of $O$ with
+\leanname{HasTwistParahoricType} at every twist place and $R$ attached: at $A$ over
+$w\in Q_\tw\cup\bar Q_\tw$, $R$ is of finite type and $(X-\psi_\tw(g))(X-1)$ kills every
+$g\in I_A$\\
+\leanname{isMainSummandWeights_descentPair} & \leanname{IsMainSummandWeights}$(\Dat,r,t,J)$ for
+$J(\sigma)=\{\floor{t/2}-\varepsilon_\sigma(\tpar_{\abs\sigma}(i)+\wtj{j}(\abs\sigma)):i<r\}$,
+$1\le j\le m$\\
+\leanname{isMainSummandWeights_mainPair} & if \leanname{IsMainPair}$(\mathfrak p,j)$, with
+$\mathfrak p=(\nu,z)$, $\nu$ of weight $-c$: \leanname{IsMainSummandWeights}$(\Dat,1,2z-1,J)$ for
+$J(\sigma)=\{z-1-\varepsilon_\sigma c(\abs\sigma)\}$\\
+\leanname{IsMainSummandLike.eventually_lattice_unique} & if $R$ is a main summand, then for
+all large $\cO$: two matrices $g_0,g_0'\in\GL_{\mathsf n}(\Qlbar)$ that conjugate $R$ into lattices
+over $\cO$ satisfy $g_0'=\alpha\,g_0k_0$ with $\alpha\in\Qlbar^{\times}$ and
+$k_0\in\GL_{\mathsf n}(\cO)$\\
+\bottomrule
+\end{longtable}
+\subsection{Ribet's method to first order in algebraic form}\label{ssec:p9-ribet}
+
+Files \leanfile{New/Congruences/FirstOrder/RibetMethod} (563 lines), \emph{Amitsur's formula and
+Ribet's method for matrices over an algebra}; \leanfile{New/Congruences/FirstOrder/FittingBlock}
+(763 lines), \emph{Modules of functions, Fitting ideals and trace ideals for Ribet's method};
+\leanfile{New/Congruences/FirstOrder/RibetMatrices} (1017 lines), \emph{Tied rows and the matrices of
+Ribet's method to first order}; \leanfile{New/Congruences/FirstOrder/RibetLemma} (685 lines),
+\emph{Ribet's method to first order over a discrete valuation ring};
+\leanfile{New/Congruences/FirstOrder/OnePrime} (865 lines), \emph{Norms, logarithms and first-order
+deformations of the norm}; \leanfile{New/Congruences/FirstOrder/EvenClasses} (264 lines), \emph{Even
+classes and auxiliary places for Selmer cocycles}. No declaration of these files mentions the
+parameters or the data; the first four are algebra over a ring, \notread{described by the head
+note of the fourth as an algebraic form of Ribet's method to first order that does not involve
+Galois groups}.
+
+\subsubsection*{The idea} A family $u_x$, $x\in Y$, of representations of a group $G$ on a free
+module of rank $\abs\sigma$ over a discrete valuation ring $\cO$ is given (in the application: the
+representations attached to the eigensystems of a space of forms). At the points $x$ of a subset
+$\mathcal X$ the representation is a direct sum of a block $\rho_x$ of rank $\abs{\mathsf r}$ and
+characters $\xi_e$, $e<t_\xi$ (the points of\/ $\mathcal X$ are the lifts; $\rho_x$ is the twisted
+main summand and $\xi_e=\mathrm{cyc}^{-e}$). Traces of the $u_x$ satisfy relations collected in a
+module $\mathcal J$ (the image of a Hecke algebra together with first-order relations at auxiliary
+primes, with one polynomial variable $X_j$ for each auxiliary prime). The conclusion is an element
+$f$ that multiplies the determinants of all elements of the augmentation-type ideal into
+$\mathcal J$ and whose value on $\mathcal X$ is controlled by the lengths of modules of cocycles:
+cocycles for $\rho_\pi$ (a Selmer group) and cocycles for the characters $\xi_e$. In the
+application $f$ yields a Hecke operator that annihilates the non-lifts and is nearly a unit on the
+lifts, which bounds the denominator of the projection to the lifts.
+
+\subsubsection*{Notation} $\cO$ is a commutative ring, a discrete valuation ring with additive
+valuation $v$ where this is said; $L$ is a commutative $\cO$-algebra; $J$ is the index type of
+variables, $P_J=\cO[X_j:j\in J]$, $L_J=L[X_j:j\in J]$; $\mathbf 1_J$ is the exponent vector of\/
+$\prod_jX_j$. $S$ is an $\cO$-subalgebra of the functions $Y\to L_J$ and $\mathcal J$ an
+$S$-submodule of the same space. $[g]$ is the basis element of $g$ in a group algebra. For
+$M\in M_\iota(A)$ and $f:A\to M_\sigma(B)$, $f[M]$ is the block matrix in
+$M_{\iota\times\sigma}(B)$. For a bijection $\beta:\mathsf r\sqcup\{0,\dots,t_\xi-1\}\simeq\sigma$,
+$A\oplus_\beta(d_e)$ is the block diagonal matrix with blocks $A$ and $\mathrm{diag}(d_e)$ indexed
+through $\beta$. The \emph{Ribet cocycles} \leanname{ribetCocyclesIn}$(u,\rho,B)$
+\textup{(}\leanfile{New/Congruences/LocalLoss/Basic}\textup{)} of a homomorphism
+$\rho:G\to M_{\mathsf r}(\cO)$ with values in an $\cO$-module $B$ are the functions
+$c:G\to B^{\mathsf r}$ with $c(gh)=c(g)+\rho(g)c(h)$ such that
+$\sum_g\theta_gc(g)=0$ for every finitely supported $\theta:G\to\cO$ with
+$\sum_g\theta_g(u_x(g)-1)=0$ for all $x$; \leanname{ribetCocyclesVanishingOn}$(u,\rho,B,T,\gamma)$
+are those that vanish on a set $T$ and at $\gamma$. \leanname{relLength}$(S_1,T_1)$ is the length
+of $S_1/(S_1\cap T_1)$. The Fitting ideal of a submodule $\mathcal N\subseteq A^{\iota}$ is the
+ideal generated by the determinants of the square matrices with rows in $\mathcal N$
+\textup{(}\leanname{fittingIdeal}, \leanfile{Lib/General/Algebra/FittingIdealsAndLengths}\textup{)}.
+
+\begin{lemma}[Ribet polynomial]\lean{Selmer.exists_ribet_polynomial}{New/Congruences/FirstOrder/RibetMethod}\label{lean:exists_ribet_polynomial}
+Let $R$ be a commutative ring, $L$ a commutative $R$-algebra, $\Lambda$ an $R$-algebra, $\sigma$ a
+non-empty finite type and $\rho:\Lambda\to M_\sigma(L)$ an $R$-algebra homomorphism such that
+$\Lambda$ is the $R$-span of the $w$ for which all coefficients of the characteristic polynomial
+of $\rho(w)$ lie in the image of $R$. Let $\mathfrak a$ be a two-sided ideal of\/ $\Lambda$
+containing the kernel of $\rho$, $y:\iota\to\Lambda$ a finite family with left ideal $I$ spanned by
+the $y_i$, $\rho_0\in\Lambda$ and $B\in M_\iota(\Lambda)$ such that for every $i$ there are
+$a\in\mathfrak a$ and $z\in I$ with $(By)_i=a+z\rho_0$. Then there exists $P\in R[X]$ such that
+\begin{enumerate}
+\item the image of $P(0)$ in $L$ is $\det\rho[B]$;
+\item $z\cdot P(\rho_0)\in\mathfrak a$ for all $z\in I$;
+\item $\tr\rho(\rho_1P(\rho_0))$ lies in the image of $R$ for all $\rho_1\in\Lambda$;
+\item for all $\rho_1\in\Lambda$ and $\delta\in R$: if some $z\in I$ has $\rho(z)=\delta\cdot1$,
+then there is $a\in\mathfrak a$ with $\delta\cdot\tr\rho(\rho_1P(\rho_0))=\tr\rho(a)$ in $L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All $w\in\Lambda$ have characteristic polynomials with coefficients from $R$, by Amitsur's formula
+for the coefficients of the characteristic polynomial of a sum
+(\leanname{amitsur_charpoly_mem_of_span}). Write $(By)_i=a_i+(c_i\cdot y)\rho_0$ and let $B_1$ be
+the matrix of the $c_i$. $P$ is the characteristic-type polynomial $\det\rho[B-XB_1]$, taken with
+its adjugate (\leanname{Selmer.exists_adjugate_polynomial}): modulo $\mathfrak a$ the row relations
+say $(B-B_1\rho_0)y\equiv0$, and multiplication by the adjugate gives $y_iP(\rho_0)\in\mathfrak a$
+(\leanname{Selmer.mul_aeval_eq_zero_of_adjugate}), which is (2). (1) is the value at $X=0$; (3)
+holds since a trace is a coefficient of a characteristic polynomial; (4) is (2) applied to $z$
+after multiplying by $\rho_1$.
+\end{proof}
+
+\begin{lemma}[Ribet element from tied rows]\lean{Selmer.exists_ribet_element_of_tied_rows}{New/Congruences/FirstOrder/RibetMethod}\label{lean:exists_ribet_element_of_tied_rows}
+\label{lem:p9-ribet-tied}
+Let $\mathsf r$ be a finite type with decidable equality, $t_\xi\ne0$,
+$\beta:\mathsf r\sqcup\{0,\dots,t_\xi-1\}\simeq\sigma$, and $u_x:\cO[G]\to M_\sigma(\cO)$,
+$x\in Y$, $\cO$-algebra homomorphisms; let $S$ be a subalgebra of the functions $Y\to L$ and
+$\kappa:\cO\to S$ a ring homomorphism compatible with the structure maps, such that $S$ contains,
+for all $g$ and $n$, the function $x\mapsto$ \textup{(}image of the $n$-th coefficient of the
+characteristic polynomial of $u_x([g])$\textup{)}; let $\mathcal J$ be an $S$-submodule of\/
+$Y\to L$. Let $y:\iota\to\cO[G]$ with left ideal $I$, $\rho_0,\rho_1\in\cO[G]$,
+$B\in M_\iota(\cO[G])$, $\mathcal X\subseteq Y$, $\cO$-algebra homomorphisms
+$\psi_x:\cO[G]\to M_{\mathsf r}(\cO)$ \textup{(}$x\in\mathcal X$\textup{)} and
+$\eta_e:\cO[G]\to\cO$, and $\mu_0\in\cO$. Suppose:
+\begin{enumerate}
+\item for every $i$ there are $a\in\mathcal T$ and $z\in I$ with $(By)_i=a+z\rho_0$, where
+$\mathcal T$ is the left ideal spanned by the $w$ such that for all $g$ the function
+$x\mapsto\tr(u_x(w)u_x([g]))$ \textup{(}read in $L$\textup{)} lies in $\mathcal J$;
+\item $u_x(w)=\psi_x(w)\oplus_\beta(\eta_e(w))_e$ for all $x\in\mathcal X$ and $w$;
+\item $\psi_x(\rho_1)=0$ for all $x\in\mathcal X$; $\eta_e(\rho_1)=\mu_0$ for $e=0$ and $0$
+otherwise; $\eta_0(\rho_0)=0$.
+\end{enumerate}
+Then there exists $f\in S$ such that for every $w\in I$ the product of $f$ with
+$x\mapsto\det u_x(w)$ lies in $\mathcal J$, and for every $x\in\mathcal X$, $f(x)$ is the image in
+$L$ of $\mu_0\cdot\det\psi_x[B]\cdot\prod_e\det\eta_e(B)$.
+\end{lemma}
+\begin{proof}
+The $u_x$ are assembled into one representation $\rho$ of $S[G]$ over the ring of functions
+(\leanname{exists_family_algHom_charpoly_mem}), and the preceding lemma is applied with
+$\mathfrak a$ the \emph{trace ideal} of $\mathcal J$ (\leanname{Selmer.traceIdeal}: the $w$ with
+$\tr\rho(w\,w')\in\mathcal J$ for all $w'$). The element is
+$f=\tr\rho(\rho_1P(\rho_0))$. The first property: for $w\in I$, Cramer's rule gives $D=\det\rho(w)$
+as $\rho(vw)$ for a suitable $v$ (\leanname{Selmer.exists_mul_eq_algebraMap_det}), so (4) of the
+preceding lemma gives $D\cdot f\in\mathcal J$. The value on $\mathcal X$: by (2) and (3) only the
+entry of the character $\eta_0$ contributes to the trace, with the factor $\mu_0P(\eta_0(\rho_0))
+=\mu_0P(0)$, and $P(0)=\det u_x[B]$ factors along the blocks
+(\leanname{Selmer.det_comp_map_eq_mul_prod}).
+\end{proof}
+
+\begin{definition}\lean{Selmer.IsCommonRibetElement}{New/Congruences/FirstOrder/FittingBlock}\label{lean:IsCommonRibetElement}
+\label{def:p9-common}
+Let $J$ be finite.
+\begin{enumerate}
+\item \textup{(}\leanname{HasTriangleCost}\textup{)} Let $\cO$ be a discrete valuation ring, $J$
+linearly ordered, $B$ an $\cO$-module, $Z$ a submodule of the functions $G\to B$,
+$\tau,\tau',\varphi,\varphi':J\to G$, $I\subseteq J$ finite, $C\in\cO$ and
+$b\in\N\cup\{\infty\}$. $Z$ \emph{has triangle cost $b$} if there is a subset
+$\mathcal A\subseteq G$ such that, with $Z_0=\{c\in Z:c|_{\mathcal A}=0\}$:
+\textup{(a)} for $j\in I$ and $c\in Z_0$, if $c(\tau_i)=c(\tau'_i)$ for all $i<j$ and
+$c(\varphi_i)=c(\varphi'_i)$ for all $i<j$ in $I$, then $C\,c(\tau_j)=C\,c(\tau'_j)$;
+\textup{(b)} for every submodule $Z_1\le Z_0$ whose members vanish at all $\tau_j,\tau'_j$
+\textup{(}$j\in J$\textup{)} and satisfy $c(\varphi_j)=c(\varphi'_j)$ for $j\in I$:
+$\mathrm{relLength}(Z,\{c:c|_{\mathcal A}=0\})+\mathrm{relLength}(Z_1,\{c:Cc=0\})\le b$.
+\item \textup{(}\leanname{IsTraceIdeal}\textup{)} For a family of functions
+$u_x:G\to M_\sigma(A)$ over a commutative $\cO$-algebra $A$ mapping to $L$, $p\in\cO$, an index
+type $K$ with $\tau,\varphi:K\to G$, $k:K\to J$ and $\varepsilon_j\in\cO[X]$: $\mathcal J$ \emph{is
+a trace ideal} if\/ $S$ contains the constant functions $X_j$ and the functions
+$x\mapsto\mathrm{coeff}_n\chi_{u_x(g)}$; $\mathcal J$ contains $x\mapsto p\tr u_x(g)$; and
+$\mathcal J$ contains, for all $g\in G$ and $i\in K$,
+\[
+x\ \longmapsto\ \tr\bigl((u_x(\tau_i)-1)u_x(g)\bigr)-X_{k(i)}\cdot
+\tr\bigl(((X-1)\varepsilon_{k(i)})(u_x(\varphi_i))\cdot u_x(g)\bigr).
+\]
+\item \textup{(}\leanname{IsCharacterCocycle}, \leanname{IsDetectedBy}\textup{)} For a
+homomorphism $\chi:G\to\cO$, $\delta:W\to G$, $\gamma,a\in G$ and $p\in\cO$, a function
+$c:G\to\cO/p$ is a \emph{character cocycle} if it is a Ribet cocycle for $\chi$ modulo $p$,
+vanishes at all $\delta_v$, and, if $c(\gamma)=0$, satisfies $(\chi(g)-1)c(a)=0$ for all $g$. A
+submodule $Z$ of functions on $G$ is \emph{detected by} a finite $s\subseteq G$ if $c|_s=0$
+implies $c=0$ for $c\in Z$.
+\item \textup{(}\leanname{IsCommonRibetElement}\textup{)} For functions $\beta_i:Y\to L$
+\textup{(}$i$ in a type\textup{)}, $\pi\in\mathcal X\subseteq Y$ and $c\in L$: $c$ \emph{is a common
+Ribet element} for $(\mathcal J,\beta,\pi)$ if every $\beta_i$ \textup{(}as a function with
+constant polynomial values\textup{)} lies in $S$ and vanishes on $\mathcal X$, and there is
+$f\in S$ with: $f\beta_i\in\mathcal J$ for every $i$; for all $x\in\mathcal X$ and all exponent
+vectors $d<\mathbf 1_J$, $\mathrm{coeff}_df(x)=0$; and $\mathrm{coeff}_{\mathbf 1_J}f(\pi)=c$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Fitting ideals and triangle costs]\lean{Selmer.exists_mul_prod_X_mem_fittingIdeal}{New/Congruences/FirstOrder/FittingBlock}\label{lean:exists_mul_prod_X_mem_fittingIdeal}
+Let $\cO$ be a discrete valuation ring, $J$ finite and linearly ordered, $n$ a natural number,
+$s\subseteq G$ finite, $\Phi:\cO^{n}\to P_J^{\,s}$ an $\cO$-linear map, $z:G\to\cO^{n}$,
+$\mathcal N$ a $P_J$-submodule of\/ $P_J^{\,s}$, $p,C\in\cO$,
+$\tau,\tau',\varphi,\varphi':J\to G$, $I\subseteq J$ finite and $b\in\N\cup\{\infty\}$. Suppose
+$p\ne0$ and $\Phi(pv)\in\mathcal N$ for all $v$; the module of forms
+\leanname{formsMod}$(\Phi,z,\mathcal N,p)$ \textup{(}the functions $\Psi\circ z$ with
+$\Psi:\cO^{n}\to\cO/p$ linear and vanishing on $\Phi^{-1}\mathcal N$\textup{)} has triangle cost
+$b$ for $(\tau,\tau',\varphi,\varphi',I,C)$; $\Phi(z_g)-e_g\in\mathcal N$ for $g\in s$;
+$\Phi(z_{\tau_j})-X_j\Phi(z_{\varphi_j})\in\mathcal N$ and
+$\Phi(z_{\tau'_j})-X_j\Phi(z_{\varphi'_j})\in\mathcal N$ for all $j$; and for all $j\in I$ and
+$i<j$, $i\in I$ or $X_i\cdot P_J^{\,s}\subseteq\mathcal N$. Then there exists $F\in P_J$ with
+$v(F(0))\le b+(\#I+\#s)\,v(C)$ and $F\cdot\prod_{j\in I}X_j$ in the Fitting ideal of\/
+$\mathcal N$.
+\end{lemma}
+\begin{proof}
+A bound for a relative length of the module of forms gives an element of small valuation that
+moves the Fitting ideal of a larger module $K\supseteq\mathcal N$ into that of $\mathcal N$
+(\leanname{fittingIdeal.exists_addVal_le_relLength}). The vectors
+$v_j=\Phi(z_{\varphi_j}-z_{\varphi'_j})$ are adjoined one by one in the order of $J$; by part (a)
+of the cost each step costs the factor $CX_j$
+(\leanname{smul_X_smul_mem_of_forall_form}, \leanname{fittingIdeal.exists_ge_mul_prod_mem}). In the
+module so obtained the relations of the hypothesis make the $\tau$-rows equal, and part (b) of the
+cost bounds what remains (\leanname{exists_mem_fittingIdeal_addVal_constantCoeff_le}).
+\end{proof}
+
+\begin{definition}[Tie ideal, tied rows]\lean{Selmer.tieIdeal}{New/Congruences/FirstOrder/RibetMatrices}\label{lean:tieIdeal}
+\leanalso{Selmer.tiedRows}{New/Congruences/FirstOrder/RibetMatrices}\label{lean:tiedRows}\label{def:p9-tie}
+Let $u_x:G\to M_\sigma(\cO)$ be monoid homomorphisms, $p\in\cO$,
+$\tau,\varphi:J\times\{\pm\}\to G$, $\varepsilon:J\to\cO[X]$ and $\rho_0\in P_J[G]$. Let
+$\mathrm{Aug}$ be the augmentation ideal of\/ $P_J[G]$ and, for $k=(j,\pm)$,
+\[
+\mathrm{tie}_k=[\tau_k]-1-X_j\cdot\varepsilon_j([\varphi_k])\,([\varphi_k]-1)\ \in P_J[G].
+\]
+The \emph{tie ideal} is the left ideal of\/ $P_J[G]$ that is the sum of: the intersection over
+$x\in Y$ of the kernels of the maps $P_J[G]\to M_\sigma(P_J)$ induced by $u_x$;
+$\mathrm{Aug}\cdot p$; the span of the $\mathrm{tie}_k$; and $\mathrm{Aug}\cdot\rho_0$. For a finite
+family $\mathrm{gen}:\iota\to G$, the \emph{tied rows} are the rows $r\in P_J[G]^{\iota}$ with
+$\sum_ir_i([\mathrm{gen}_i]-1)$ in the tie ideal \textup{(}the map \leanname{rowValue}\textup{)}.
+\end{definition}
+
+\begin{theorem}[Ribet's method to first order]\lean{Selmer.exists_isCommonRibetElement_addVal_le}{New/Congruences/FirstOrder/RibetLemma}\label{lean:exists_isCommonRibetElement_addVal_le}
+\label{thm:p9-ribetlemma}
+Let $\cO$ be a discrete valuation ring, $Y$ a finite type, $J$ finite and linearly ordered,
+$u_x:G\to M_\sigma(\cO)$ \textup{(}$x\in Y$\textup{)} monoid homomorphisms, $S$ an
+$\cO$-subalgebra of\/ $Y\to L_J$, $\mathcal J$ an $S$-submodule of\/ $Y\to L_J$, $\mathsf r$ a
+finite type with decidable equality, $t_\xi\ne0$ and
+$\beta:\mathsf r\sqcup\{0,\dots,t_\xi-1\}\simeq\sigma$. Suppose given:
+\begin{enumerate}
+\item $\pi\in\mathcal X\subseteq Y$, homomorphisms $\rho_x:G\to M_{\mathsf r}(\cO)$
+\textup{(}$x\in\mathcal X$\textup{)} and $\xi_e:G\to\cO$ \textup{(}$e<t_\xi$\textup{)} with
+$\xi_0=1$, such that $u_x(g)=\rho_x(g)\oplus_\beta(\xi_e(g))_e$ for $x\in\mathcal X$, and the
+values of $\rho_\pi$ span $M_{\mathsf r}(\cO)$ over $\cO$;
+\item $\gamma_x\in G$ and $y_x\in\cO$ \textup{(}$x\in\mathcal X$\textup{)} with
+$\rho_x(\gamma_x)=y_x\cdot1$, $y_x-1$ a unit, and $\xi_e(\gamma_x)=1$ for all $x,e$;
+\item $p\in\cO$, $p\ne0$; $\tau,\varphi:J\times\{\pm\}\to G$; $\varepsilon_j\in\cO[X]$; $\mathcal J$
+is a trace ideal for $(u,p,\tau,\varphi,\varepsilon)$ with $k$ the first projection; and $p$
+divides $\varepsilon_j(\xi_e(\varphi_k))-1$ for all $e$ and all $k=(j,\pm)$;
+\item $a\in G$ and $C\in\cO$ such that $\prod_{k\ne e}(\xi_e(a)-\xi_k(a))$ divides $C$ for every
+$e$; a monotone map $\mathrm{ty}:J\to\{0,\dots,t_\xi-1\}$;
+\item $\mathsf b_0\in\N$ such that the module of Ribet cocycles of $(u,\rho_\pi)$ with values in
+$\mathrm{Frac}(\cO)/\cO$ that vanish on $\range\tau$ and at $\gamma_\pi$
+\textup{(}\leanname{ribetCocyclesVanishingOn}\textup{)} has length at most $\mathsf b_0$ over
+$\cO$;
+\item a finite type $W$, $\delta:W\to G$ and $o:W\to\cO[X]$ with $\xi_e(\delta_v)=1$ for all
+$v,e$ and $(o_v\cdot(X-1))(u_x(\delta_v))=0$ for all $v\in W$, $x\in Y$;
+\item a finite $s\subseteq G$ and $\mathsf b_e\in\N\cup\{\infty\}$ \textup{(}$e<t_\xi$\textup{)}
+such that for every $e$, every submodule $Z$ of\/ $G\to\cO/p$ consisting of character cocycles for
+$(u,\xi_e,\delta,\gamma_\pi,a)$ has triangle cost $\mathsf b_e$ for
+$(\tau_{(\cdot,+)},\tau_{(\cdot,-)},\varphi_{(\cdot,+)},\varphi_{(\cdot,-)},
+\{j:\mathrm{ty}(j)=e\},C)$ and is detected by $s$.
+\end{enumerate}
+Then there exists $c\in\cO$ such that the image of $c$ in $L$ is a common Ribet element for
+$\mathcal J$, $\pi$ and the family $\beta_\omega(x)=\det\sum_g\omega_g(u_x(g)-1)$ indexed by the
+finitely supported $\omega:G\to\cO$, and
+\[
+v(c)\ \le\ \mathsf b_0+\Bigl(\sum_e\mathsf b_e+t_\xi\cdot\Bigl(\sum_{w\in W}v(o_w(1))
++2\cdot\#s\cdot v(C)\Bigr)+(\#J+1)\cdot v(C)\Bigr).
+\]
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item By (2) and (4) there are elements of the group algebra that project to the block
+($k$ with $\rho_x(k)=0$ and $\xi_e(k)=1$; \leanname{exists_character_projector}) and elements
+$q_e$ that are $C$ on $\xi_e$ and $0$ on the other characters
+(\leanname{exists_apply_eq_ite_of_prod_dvd}).
+\item A finite set of generators with coordinates is chosen
+(\leanname{exists_areCoordinates_ribetGenerators}). From (1), (2), (5) a square matrix $B_0$ of
+tied rows is built with $v(\det\rho_\pi[B_0]|_{X=0})\le\mathsf b_0$
+(\leanname{exists_tiedRows_addVal_det_le}): the length of the cocycle module bounds a determinant
+of relations, and the normaliser $\rho_0$ built from $\gamma_\pi$ and $c_1=(y_\pi-1)^{-1}$ is what
+allows cocycles to be normalised to vanish at $\gamma_\pi$.
+\item For each character $\xi_e$, hypotheses (3), (6), (7) and the preceding lemma give matrices of
+tied rows whose determinants under $\xi_e$ lie in a Fitting ideal and have the form
+(element of valuation at most $\mathsf b_e+\dots$) times $\prod_{\mathrm{ty}(j)=e}X_j$
+(\leanname{nonempty_characterRows}).
+\item The matrices are glued along $\beta$, and Lemma~\ref{lem:p9-ribet-tied} with $\mu_0=C$ gives
+$f\in S$ with $f\beta_\omega\in\mathcal J$ and with value on $\mathcal X$ a product
+$F_x\prod_ed_e$ (\leanname{exists_traceIdeal_multiplier_eq_sum_det},
+\leanname{CharacterRows.sum_prod_coeff_mul_prod_det_tiedMatrix}).
+\item Since $\mathrm{ty}$ partitions $J$, the product over $e$ has no coefficient below
+$\mathbf 1_J$ and its coefficient at $\mathbf 1_J$ is the product of the constant terms
+(\leanname{coeff_mul_prod_of_mem_colon}); $c$ is this coefficient at $\pi$, and the valuations
+add up to the bound (\leanname{CharacterRows.addVal_constantCoeff_prod_le}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsubsection*{One prime} The file \leanfile{New/Congruences/FirstOrder/OnePrime} supplies the
+algebra used in Subsection~\ref{ssec:p9-kummer} to verify the trace relations (3) at an auxiliary
+place.
+
+\begin{lemma}\lean{Patching.exists_map_pow_mul_family_eq_mul_norm}{New/Congruences/FirstOrder/OnePrime}\label{lean:exists_map_pow_mul_family_eq_mul_norm}
+\leanalso{Patching.transfer_firstEntry}{New/Congruences/FirstOrder/OnePrime}\label{lean:transfer_firstEntry}\label{lem:p9-oneprime}
+\begin{enumerate}
+\item Let $J$ be a finite type, $\Gamma_j$ finite groups, $\Gamma=\prod_j\Gamma_j$,
+$\mathrm{red}:R\to R'$ a ring homomorphism, $\rho:\Gamma\to R$ a monoid homomorphism,
+$\mathrm{Nm}=\sum_{g\in\Gamma}\rho(g)$, $\mathrm{Nm}_j$ the sum over the factor $\Gamma_j$,
+$\mathfrak n$ a function from the finite subsets of\/ $J$ to $R$, $\mathrm{der}:J\to R$,
+$\Psi,\delta'\in R$ and $n\in\N$. Suppose $\sum_{g}\rho(g^{-1})\Psi\rho(g)=n$; $\delta'$ commutes
+with every $\rho(g)$ and every $\mathfrak n_U$; $\mathfrak n_\emptyset=\mathrm{Nm}$, and for
+$j\notin U$ there is $N'$ with $\mathfrak n_U=N'\mathrm{Nm}_j$ and
+$\mathfrak n_{U\cup\{j\}}=N'\mathrm{der}_j$; and for all $j$ and $g\in\Gamma_j$ there is $Z\in R$
+with $\mathrm{red}\bigl(n\cdot\mathrm{der}_j(\rho(g^{(j)})-1)\bigr)=\mathrm{red}(\mathrm{Nm}_jZ)$
+and $\delta'\,\mathrm{Nm}\,Z=0$. Then for every finite $U\subseteq J$ and every $i\ge\#U$ there is
+$Y\in R$ with $\mathrm{red}\bigl((n^{2}\delta')^{i}\mathfrak n_U\bigr)=\mathrm{red}(Y\,\mathrm{Nm})$,
+and $Y=(n^{2}\delta')^{i}$ if\/ $U=\emptyset$.
+\item Let $F$ be a finite field, $N\ne0$, and $P_1(F)\le\GL_N(F)$ the stabiliser of the first
+coordinate line in the sense of \leanname{residueLineStabilizer} \textup{(}block upper triangular
+for the levels $\min(1,i)$\textup{)}, with the homomorphism $g\mapsto g_{00}$ to $F^{\times}$. Its
+transfer to $\GL_N(F)$ is the determinant.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Strong induction on $U$: with $A=n\,\delta'(n^{2}\delta')^{i-1}\mathfrak n_U$ one shows
+$\mathrm{red}(A(\rho(g)-1))=0$ for all $g$ (for $g$ in a factor $j\in U$ by the induction
+hypothesis for $U\setminus\{j\}$ and the fourth hypothesis, for $j\notin U$ since
+$\mathrm{Nm}_j\rho(g^{(j)})=\mathrm{Nm}_j$), and then averages: $\mathrm{red}(nA)=
+\mathrm{red}(A\Psi\,\mathrm{Nm})$. (2) Both sides are homomorphisms that agree on diagonal matrices
+and on transvections.
+\end{proof}
+
+\subsubsection*{Even classes and triangles of primes} The characters $\xi_e=\mathrm{cyc}^{-e}$
+need hypothesis (7) of Theorem~\ref{thm:p9-ribetlemma}. It is supplied by a set of auxiliary
+places with the following properties. Here $\fE$ may be any CM field with an embedding into
+$\OmAlg$ containing a primitive $5040$-th root of unity
+\textup{(}\leanname{CMFieldWithRoot5040}\textup{)}; \leanname{tateTwist}$(e)$ is the $1\times1$
+representation $(\mathrm{cyc}^{-1})^{e}$.
+
+\begin{definition}\lean{Selmer.evenClasses}{New/Congruences/FirstOrder/EvenClasses}\label{lean:evenClasses}
+\leanalso{Selmer.IsPrimeTriangle}{New/Congruences/FirstOrder/EvenClasses}\label{lean:IsPrimeTriangle}
+\leanalso{Selmer.IsAuxTwist}{New/Congruences/FirstOrder/EvenClasses}\label{lean:IsAuxTwist}
+\label{def:p9-auxtwist}
+\begin{enumerate}
+\item For a coefficient ring $\cO$, a set $\Sigma$ of finite places and natural numbers $\nu,e$,
+the \emph{even classes of exponent $e$ for $\Sigma$} are the functions
+$c:\Gamma_\fE\to\cO/\ell^{\nu}$ in
+\leanname{selmerModule}$(\mathrm{tateTwist}(e),\{v\mid\ell\}\cup\Sigma\cup\bar\Sigma,\emptyset,
+\cO/\ell^{\nu})$ with $c(g^{c})=c(g)$ for all $g$ and $c(g)=0$ for every $g$ in a decomposition
+group above $\ell$ with $\mathrm{cyc}(g)=1$ \textup{(}\leanname{shaLocalSet} with exponent
+$1$\textup{)}.
+\item \textup{(}\leanname{IsTameGeneratorFamily}$(\nu,w,\tau,\varphi)$\textup{)} For families of
+finite places $w_j$ and of elements $\tau_j,\varphi_j\in\Gamma_\fE$: for every $j$,
+$\ell\notin w_j$, $\varphi_j$ acts trivially on the $\ell^{\nu}$-th roots of unity, and $\tau_j$ is
+the tame generator at some place of\/ $\OmAlg$ over $w_j$.
+\item \textup{(}\leanname{IsAuxiliary}$(S,I)$, \leanfile{New/Congruences/Selmer/AuxiliaryPrimes}\textup{)}
+For finite sets $S,I$ of finite places: every $v\in I$ has $v\notin S$, $q_v$ prime,
+$\bar v\notin I$ and $\bar v\notin S$.
+\item A \emph{triangle of primes}
+\leanname{IsPrimeTriangle}$(\nu,w,\tau,\varphi,a,t_\xi,\mathrm{ty},h,c)$, for $J$ finite and
+linearly ordered, $a\in\Gamma_\fE$, a monotone map $\mathrm{ty}:J\to\{e<t_\xi:0<e\}$ and
+$h,c\in\N$, consists of:
+\textup{(a)} \leanname{IsTameGeneratorFamily}$(\nu,w,\tau,\varphi)$;
+\textup{(b)} a finite $s\subseteq\Gamma_\fE$ with $\mathrm{cyc}(g)=1$ for $g\in s$;
+$(\#J+(\#s+1))\cdot h\le c$; for every $\cO$ and $e\in\N$ every
+$z\in\mathrm{selmerModule}(\mathrm{tateTwist}(e),\{v\mid\ell\},\emptyset,\cO/\ell^{\nu})$ with
+$z(a)=0$ and $z|_s=0$ is $0$; and for every $0<e<t_\xi$ and $g\in s$ there is $j$ with
+$\mathrm{ty}(j)=e$ such that $z(\varphi_j)=2z(g)$ for every $\cO$ and every even class $z$ of
+exponent $e$ for $\emptyset$;
+\textup{(c)} for every $e<t_\xi$, with $u=\mathrm{cyc}(a^{-1})\in\Z_\ell^{\times}$:
+$\prod_{k<t_\xi,\,k\ne e}(u^{e}-u^{k})$ divides $\ell^{h}$ in $\Z_\ell$;
+\textup{(d)} for every $\cO$, every $j$ and every even class $z$ of exponent $\mathrm{ty}(j)$ for
+$\{w_i\}$: if $z(\tau_i)=0$ for all $i<j$ and $z(\varphi_i)=0$ for all $i<j$ with
+$\mathrm{ty}(i)=\mathrm{ty}(j)$, then $\ell^{h}z(\tau_j)=0$;
+\textup{(e)} for every coefficient ring $\cO$ and every $e<t_\xi$ with $0<e$:
+$4\cdot(\mathrm{cyc}^{-1}(a)^{e}-1)^{2}$ divides $\ell^{h}$ in $\cO$.
+\item \leanname{IsAuxTwist}$(S_0,Q,\psi,c)$, for finite sets $S_0,Q$ of finite places, a monoid
+homomorphism $\psi:\Gamma_\fE\to\Qlbar$ and $c\in[0,\infty]$: $Q$ is auxiliary for $S_0$; $\psi$
+comes from $\Un(1)$ in the sense of\/ \leanname{IsFromU1}$(\{v\mid\ell\},Q,\psi)$
+\textup{(}\leanfile{Lib/GaloisRep/Main/SelmerModules}; for sets $\Sigma,I$ of finite places,
+\leanname{IsFromU1}$(\Sigma,I,\psi)$ says: $\psi$ is locally constant, and there is a character
+$\eta$ of the finite ideles of\/ $\fE$ with $\psi(\mathrm{Art}\,x)=\eta(x/\bar x)$ for every finite
+idele $x$, such that $\eta$ is trivial on the principal ideles and on every idele that is a unit
+at all places outside $\Sigma\cup\bar\Sigma$ and is congruent to $1$ modulo the maximal ideal at
+every place of\/ $I$ outside $\Sigma\cup\bar\Sigma$. For $\Sigma=\{v\mid\ell\}$ this puts no
+condition on $\eta$ above $\ell$, allows conductor exponent at most $1$ at the places of\/ $Q$ not
+above $\ell$, and makes $\eta$ unramified at every other place, the conjugates of the places of\/
+$Q$ included\textup{)}; and there are tame generators $\sigma_w$ at places over the $w\in Q$
+\textup{(}none above $\ell$\textup{)} with $\sum_{w\in Q}v_\ell(\psi(\sigma_w)-1)\le c$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\lean{Selmer.IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero}{New/Congruences/FirstOrder/EvenClasses}\label{lean:IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero}\label{lean:mem_selmerModule_of_tame_eq_zero}
+\leanalso{Selmer.eq_zero_of_forall_mem_Z1_of_mem_evenClasses}{New/Congruences/FirstOrder/EvenClasses}\label{lean:eq_zero_of_forall_mem_Z1_of_mem_evenClasses}
+\begin{enumerate}
+\item Let $A$ be a commutative ring, $e,\nu\in\N$ and
+\leanname{IsTameGeneratorFamily}$(\nu,w,\tau,\varphi)$ over an index type $J$. Let
+$\rho:\Gamma_\fE\to M_n(A)$ be a monoid homomorphism, $\Sigma,T$ sets of finite places, $\mathcal L$
+a set of relations and $c\in\mathrm{selmerModule}(\rho,T,\mathcal L,A/\ell^{e})$. If $c$ vanishes
+at $\tau_j$ and at $(\tau_j^{c})^{-1}$ for all $j$,
+$T\subseteq\Sigma\cup\{w_j\}\cup\{\bar w_j\}$, and $\rho(g)=1$ for every
+$g\in\mathrm{inertiaAbove}(\Sigma^{c})$ with $\mathrm{cyc}(g)=1$, then
+$c\in\mathrm{selmerModule}(\rho,\Sigma,\mathcal L,A/\ell^{e})$.
+\item Let $c$ be an even class of exponent $e$ for $\Sigma$ with values in $\cO/\ell^{\nu}$ and
+$b\in\cO/\ell^{\nu}$. If $u(b)=0$ for every additive map $u:\cO/\ell^{\nu}\to\Z/\ell^{\nu}$ for
+which $u\circ c$ is a continuous cocycle of\/ $\Gamma_\fE$ with values in $\Z/\ell^{\nu}$ on which
+$g$ acts by $\mathrm{cyc}(g)^{-e}$, then $b=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) A place $v\in T\setminus\Sigma$ is some $w_j$ or $\bar w_j$ and is not above $\ell$, so
+$\mathrm{cyc}$ and hence $\rho$ are trivial on its inertia; a cocycle that vanishes at the tame
+generator or at the conjugate inverse of the tame generator of the conjugate place then vanishes
+on inertia above $v$ (\leanname{exists_conj_side_detects},
+\leanfile{Lib/ClassField/GaloisCohomology/TameSelmerCocycles}). (2) The module is killed by
+$\ell^{\nu}$, additive maps to $\Q/\Z$ separate its points and factor through $\Z/\ell^{\nu}$, and
+$u\circ c$ is a continuous cocycle for every additive $u$; only the cocycle rule and local
+constancy of $c$ are used.
+\end{proof}
+\subsection{Kummer maps, triangles of primes, tied traces, Hecke strings}\label{ssec:p9-kummer}
+
+Files \leanfile{New/Congruences/FirstOrder/KummerMaps} (866 lines), \emph{Kummer maps};
+\leanfile{New/Congruences/FirstOrder/TateTwistCocycles} (299 lines), \emph{Cocycles of Tate twists:
+the even part and the triangle cost}; \leanfile{New/Congruences/FirstOrder/TiedTraces} (816 lines),
+\emph{Tied traces and the dictionary at one auxiliary place};
+\leanfile{New/Congruences/FirstOrder/TrianglePrimes} (706 lines), \emph{Taylor--Wiles places in a
+triangle for the even classes, with prescribed Frobenii};
+\leanfile{New/Congruences/FirstOrder/AuxiliaryPrimeTie} (714 lines), \emph{The family of operators
+at the auxiliary places}; \leanfile{New/Congruences/FirstOrder/HeckeStrings} (496 lines),
+\emph{Chains of roots for weak lifts, and Hecke-stable subspaces of forms}. The subsection supplies
+the inputs of Theorem~\ref{thm:p9-ribetlemma}: the auxiliary places and hypothesis (7) for the
+characters (Galois cohomology over $\fE$), and the trace relations (3) (operators on forms at the
+auxiliary places).
+
+\subsubsection*{Kummer maps} In this paragraph and the next, $\fE$ is a CM field with an embedding
+into $\OmAlg$ containing a primitive $5040$-th root of unity, $F$ its maximal real subfield,
+$G=\Gamma_\fE$, $\mathrm{cyc}_\nu$ the cyclotomic character modulo $\ell^{\nu}$ and
+$G_\nu=\ker\mathrm{cyc}_\nu$. A \emph{Frobenius datum} $x$ of\/ $\fE$
+\textup{(}\leanname{FrobeniusDatum}, \leanfile{Lib/GaloisRep/Main/Defs}\textup{)} is a finite place
+$w_x$ of prime norm, a place $A_x$ of\/ $\OmAlg$ over it and $\varphi_x\in G$ whose inverse is an
+arithmetic Frobenius element at $A_x$; $\gamma_x$ is the tame generator at $A_x$. The datum is
+\emph{$\nu$-split} if $\ell\notin w_x$ and $\mathrm{cyc}_\nu(\varphi_x)=1$
+\textup{(}\leanname{IsNuSplitPlace}\textup{)}; $w_x^{+}$ is the place of $F$ below $w_x$.
+
+\begin{definition}\lean{Selmer.IsKummerMap}{New/Congruences/FirstOrder/KummerMaps}\label{lean:IsKummerMap}\label{def:p9-kummer}
+Let $\nu,e$ be natural numbers and $x=(x_i)_{i\in I}$ a finite family of $\nu$-split Frobenius
+data. The \emph{Kummer setting} \leanname{kummerSetting} is the relation setting over $F$
+\textup{(}\leanname{RelationSetting}, \leanfile{Lib/ClassField/GreenbergWiles/Relations}\textup{)}
+for the module $\Z/\ell^{\nu}$ on which $\Gal(\OmAlg/F)$ acts through the inverse of the $e$-th
+power of a character $\mathrm{cyc}^{+}_\nu$ that restricts to $\mathrm{cyc}_\nu$ on $G$
+\textup{(}\leanname{tateTwistPlus}\textup{)}, with the open subgroup
+\leanname{cyclotomicKerPlus}, local primes the places below $\ell$ and below
+the $w_{x_i}$, and local conditions: at a place above $\ell$ the functions on the decomposition
+group that vanish on the elements with $\mathrm{cyc}^{+}=1$; at the other local primes the
+functions that vanish identically. For a finite set $T$ of finite places of $F$, a map
+$\psi:G\to\Z/\ell^{\nu}$ is a \emph{Kummer map of exponent $e$ for $x$ off\/ $T$} if there is a
+relation $y$ of the Kummer setting off\/ $T$ \textup{(}\leanname{IsRelation}\textup{)} with
+$y(g)(a)=a\psi(g)/\ell^{\nu}\in\Q/\Z$ for all $g\in G$, $a\in\Z/\ell^{\nu}$.
+\end{definition}
+
+A relation in the sense of \leanname{IsRelation} is a locally constant map $y$ from
+$\Gal(\OmAlg/F)$ to the character module that vanishes off the open subgroup, is additive on it,
+transforms under conjugation by the cyclotomic character times the dual action, is unramified off
+$T$, and satisfies the reciprocity law $\sum_jy(\mathrm{frob}_j)(z(\mathrm{tameGenerator}_j))=0$
+for every finite family of split primes outside $T$ and every cocycle $z$ of the setting that is
+allowed to ramify at these primes.
+
+\begin{theorem}\lean{Selmer.IsKummerMap.hasKummerType}{New/Congruences/FirstOrder/KummerMaps}\label{lean:IsKummerMap.hasKummerType}\label{lean:hasKummerType}
+\leanalso{Selmer.IsKummerMap.nsmul_apply_tameGenerator_eq_zero}{New/Congruences/FirstOrder/KummerMaps}\label{lean:IsKummerMap.nsmul_apply_tameGenerator_eq_zero}\label{lean:nsmul_apply_tameGenerator_eq_zero}
+\leanalso{Selmer.exists_card_lt_finrank_kummerReductions}{New/Congruences/FirstOrder/KummerMaps}\label{lean:exists_card_lt_finrank_kummerReductions}
+\label{thm:p9-kummer}
+Let $\nu,e,I,x,T$ be as in Definition~\ref{def:p9-kummer}.
+\begin{enumerate}
+\item If $\psi$ is a Kummer map of exponent $e$ for $x$ off\/ $T$, then $\psi$ has Kummer type
+\textup{(}\leanname{HasKummerType}$(\nu,e,\psi)$\textup{)}: $\psi$ is locally constant;
+$\psi(ab)=\psi(a)+\psi(b)$ for $a,b\in G_\nu$; $\psi(a^{c})=-\psi(a)$ for $a\in G_\nu$; and
+$\psi(gag^{-1})=\mathrm{cyc}_\nu(g)^{e+1}\psi(a)$ for $g\in G$, $a\in G_\nu$.
+\item Let $\psi$ be such a Kummer map and suppose the places below the $w_{x_i}$ and below $\ell$
+lie in $T$. Let $(w_j)_{j\in J}$ be a finite family of $\nu$-split Frobenius data with
+$j\mapsto w_{w_j}^{+}$ injective and with values outside $T$, $\cO$ a coefficient ring, and $z$ an
+even class of exponent $e$ for $\{w_{w_j}\}$ with values in $\cO/\ell^{\nu}$ such that
+$z(\varphi_{x_i})=0$ for all $i$. If $j\in J$ and $n\in\N$ are such that
+$\psi(\varphi_{w_i})=0$ for all $i\ne j$ and $2\psi(\varphi_{w_j})$ divides $n$ in
+$\Z/\ell^{\nu}$, then $n\cdot z(\gamma_{w_j})=0$.
+\item Suppose $\nu>0$, $\fE$ has at least $4$ infinite places and $i\mapsto w_{x_i}^{+}$ is
+injective. Then there is a finite set $T$ of finite places of\/ $F$ containing the local primes of
+the Kummer setting such that the space of reductions modulo $\ell$ of the Kummer maps off\/ $T$
+\textup{(}\leanname{kummerReductions}\textup{)} has dimension $>\#I$ over $\Z/\ell$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The four properties are the fields \leanname{isLocallyConstant}, \leanname{map_mul} and
+\leanname{map_conj} of the relation, read on $G$; the sign under $a\mapsto a^{c}$ is the
+conjugation rule at a complex conjugation, where $\mathrm{cyc}_\nu=-1$ and $\mathrm{cyc}^{+}_\nu=1$.
+(2) By Lemma~\leanref{Selmer.IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero}(2) it suffices
+to treat $u\circ z$ for additive maps $u$ to $\Z/\ell^{\nu}$. Twice such a cocycle, extended to
+$\Gal(\OmAlg/F)$, is a cocycle of the Kummer setting ramified only at the $w_{w_j}^{+}$
+(\leanname{two_nsmul_comp_ofGalPlus_mem_cocycles}), and the reciprocity law of the relation gives
+$\sum_j\psi(\varphi_{w_j})\cdot2\cdot z(\gamma'_j)=0$ for tame generators $\gamma'_j$ of order
+$\ell^{\nu}$ (\leanname{IsKummerMap.sum_eq_zero}). Under the hypotheses a single term remains, and
+$z(\gamma_{w_j})$ is a multiple of $z(\gamma'_j)$
+(\leanname{exists_apply_eq_nsmul_of_mem_evenClasses}). (3) This is the count
+\leanname{RelationSetting.exists_pow_le_card_reductions} of
+\leanfile{Lib/ClassField/GreenbergWiles/RelationsModL} applied to the Kummer setting: it gives $T$
+with at least $\ell^{k+1}$ reductions, $k$ the number of local primes not above $\ell$, and
+$\#I\le k$.
+\end{proof}
+
+\begin{proposition}[Triangle cost for Tate twists]\lean{Selmer.hasTriangleCost_tateTwist}{New/Congruences/FirstOrder/TateTwistCocycles}\label{lean:hasTriangleCost_tateTwist}
+\label{prop:p9-trianglecost}
+Let $\cO$ be a coefficient ring, $J$ a finite linearly ordered type, and suppose
+\leanname{IsPrimeTriangle}$(\nu,w,\tau,\varphi,g_0,t_\xi,\mathrm{ty},h,c)$. Let $e<t_\xi$, $Z$ an
+$\cO$-submodule of the functions $G\to\cO/\ell^{\nu}$ and $b\in\N\cup\{\infty\}$ such that
+\begin{enumerate}
+\item $Z\subseteq\mathrm{selmerModule}(\mathrm{tateTwist}(e),
+\{v\mid\ell\}\cup\{w_j\}\cup\{\bar w_j\},\emptyset,\cO/\ell^{\nu})$;
+\item every $z\in Z$ that is unramified off\/ $\ell$ satisfies
+$(\mathrm{cyc}^{-1}(g_0)^{e}-1)\cdot z(g_0)=0$;
+\item $\mathrm{relLength}\bigl(Z,\{\text{functions obeying }\mathrm{crysRelations}
+(\mathrm{tateTwist}(e))\}\bigr)+\len_\cO\mathrm{shaOdd}(\cO,e,\nu)\le b$.
+\end{enumerate}
+Then $Z$ has triangle cost $b$ for
+$(\tau,\tau',\varphi,\varphi',\{j:\mathrm{ty}(j)=e\},\ell^{h})$ with
+$\tau'_j=(\tau_j^{c})^{-1}$ and $\varphi'_j=(\varphi_j^{c})^{-1}$.
+\end{proposition}
+\begin{proof}
+The set $\mathcal A$ of Definition~\ref{def:p9-common}(1) is \leanname{shaLocalSet} for the
+exponent $e$. For a cocycle $z$ of a Tate twist, $z(\tau'_j)=-z(\tau_j^{c})$, so the agreement
+conditions of part (a) say that the even part $z+z\circ(\cdot)^{c}$ vanishes at the earlier
+$\tau_i$ and $\varphi_i$; the even part is an even class
+(\leanname{add_conjGal_mem_evenClasses}), and field (d) of the triangle gives (a). For part (b):
+the first relative length is bounded by the first term of (3), since cocycles obeying the
+crystalline relations vanish on $\mathcal A$. A member of $Z_1$ vanishes at all tame generators
+and their conjugate inverses, hence is unramified off $\ell$
+(Lemma~\leanref{Selmer.IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero}(1)), and it
+vanishes on $\mathcal A$. The second relative length is treated in two cases. For $e=0$ the module
+\leanname{shaOdd} carries no sign condition, so $Z_1$ is contained in it; the relative length is
+at most $\len_\cO Z_1$ (\leanname{relLength_bot} and monotonicity), hence at most the length of\/
+\leanname{shaOdd}. For $e>0$, where fields (b) and (e) of the triangle are available: the even
+part of a member of $Z_1$ vanishes at the $\varphi_j$ with $\mathrm{ty}(j)=e$, hence at the test
+points by field (b), hence, using (2) and field (e), is killed by $\ell^{h}$; what remains is odd
+and is bounded by the length of \leanname{shaOdd}
+(\leanname{relLength_torsionBy_le_length_shaOdd}).
+\end{proof}
+
+\begin{theorem}[Triangles of primes exist]\lean{Selmer.exists_isPrimeTriangle}{New/Congruences/FirstOrder/TrianglePrimes}\label{lean:exists_isPrimeTriangle}
+\label{thm:p9-triangle}
+Let $t_\xi$, $N\ne0$, $y$, $h$ be natural numbers, $\gamma\in G$ and $W$ a set of Frobenius data
+of\/ $\fE$. Suppose:
+\begin{enumerate}
+\item the image of\/ $\fE$ in $\OmAlg$ lies in the cyclotomic field
+\textup{\leanname{cycloField}}$(N)$, and $N+t_\xi<y$;
+\item every closed subgroup of\/ $G$ containing $\gamma$ and the kernel of the cyclotomic
+character is $G$; and $\mathrm{cyc}(\gamma)^{a}-1$ divides $\ell^{h}$ in $\Z_\ell$ for all
+$0<a<t_\xi$;
+\item $\ell\le y^{2}$ or $h=0$; $\fE$ has at least $4$ infinite places;
+\item for every $\nu$ and $g\in G$ there is $\delta\in G$ with $\mathrm{cyc}(\delta)=1$ such that
+$W$ belongs to the filter of most Frobenii at $\delta^{\ell^{\nu}}g$.
+\end{enumerate}
+Then there exist a finite linearly ordered type $J$ and a monotone map
+$\mathrm{ty}:J\to\{e<t_\xi:0<e\}$ such that for every $\nu>0$ there exist Taylor--Wiles places
+$Q$ of modulus $\ell^{\nu}$ indexed by $J$ \textup{(}\leanname{TaylorWilesPlaces}: Frobenius data
+at pairwise non-conjugate distinct places with $\ell^{\nu}\mid q-1$\textup{)} whose Frobenius data
+lie in $W$ and such that
+\leanname{IsPrimeTriangle}$(\nu,Q.\mathrm{place},(\gamma_j),(\varphi_j),\gamma^{-1},t_\xi,
+\mathrm{ty},y\cdot h,y^{22}\cdot h)$ holds for the tame generators $\gamma_j$ and Frobenius
+elements $\varphi_j$ of\/ $Q$.
+\end{theorem}
+\begin{proof}
+A finite set $s$ of test points with trivial cyclotomic character detects together with
+$\gamma^{-1}$ the cocycles of all Tate twists unramified off $\ell$, and $\#s\le y^{20}$ if\/
+$\ell\le y^{2}$ \textup{(}the bound is given for every $y'$ with $N\le y'$ and $\ell\le y'^{2}$;
+no bound is given otherwise\textup{)}
+(\leanname{OddPart.exists_detecting_points_mem_ker}, \leanfile{Lib/Cyclotomic/OddSha}). $J$ is the
+set of pairs (exponent $0<e<t_\xi$, test point) in lexicographic order and $\mathrm{ty}$ the first
+projection. For $\nu>0$ the Frobenius data are chosen one after another along $J$
+(\leanname{Selmer.TriangleEntry.exists_forall_mayFollow}): an entry at $j=(e,g)$ consists of a
+Frobenius datum in $W$ and a Kummer map of exponent $e$ for the earlier data, not in the span
+modulo $\ell$ of the earlier maps of the same exponent; such a map exists by
+Theorem~\ref{thm:p9-kummer}(3), and the next datum is found by (4)
+(\leanname{Selmer.TriangleEntry.exists_mayFollow}). The places lie over distinct primes of $F$,
+which gives Taylor--Wiles places $Q$. Field (a) is \leanname{Selmer.TriangleEntry.isTameGeneratorFamily};
+field (d) is \leanname{Selmer.TriangleEntry.nsmul_tameGenerator_eq_zero_of_mayFollow}, which rests
+on Theorem~\ref{thm:p9-kummer}(2); the last clause of field (b) is the property that even classes
+take the value $2z(g)$ at the Frobenius element chosen for the test point $g$
+(\leanname{Selmer.evenClasses_eventually_eq_two_nsmul}, from the Kummer type). Fields (c) and (e)
+follow from (2) by \leanname{Selmer.mul_prod_pow_sub_pow_dvd}, using
+$4(\mathrm{cyc}(\gamma)^{e}-1)^{2}\mid\ell^{3h}$. The count in field (b): if $\ell\le y^{2}$ then
+$\#J\le t_\xi y^{20}$ and $\#s+1\le2y^{20}$, so $(\#J+\#s+1)\cdot yh\le y^{22}h$; if $h=0$ it is
+trivial.
+\end{proof}
+
+\subsubsection*{Tied traces at auxiliary places} Now $\fE$ is a CM field with a CM type, Weil data
+and an embedding into $\OmAlg$; $\mathsf n$ is a non-empty finite type; $B$ is base data of weight
+$\varkappa$ on the standard space of rank $\mathsf n$ with stabiliser bound $c$; $Q$ is a family
+of Taylor--Wiles places of modulus $\ell^{\nu}$ indexed by a finite type $J$, with places $w_j$,
+Frobenius elements $\varphi_j$ and tame generators $\gamma_j$. $\mathcal F_Q$ and
+$\mathcal F_\emptyset$ are the forms of\/ $B$ of level $Q$ and of the empty level;
+$\mathcal A$ is the algebra over the valuation ring $\Zlbar$ of\/ $\Qlbar$ of the endomorphisms of\/
+$\mathcal F_Q$ preserving the $\ell$-integral forms; $\mathbb T$ is the Hecke algebra
+\leanname{B.heckeAlgebra}: the functions $s$ on the eigensystems of level $Q$ with values in
+$\Qlbar$ whose diagonal operator $T(s)$ lies in $\mathcal A$. $\Gamma=\prod_j\GL_{\mathsf n}(\F_{w_j})$
+acts on $\mathcal F_Q$ through $\rho_Q$, with norms $\mathrm{Nm}$ and $\mathrm{Nm}_j$. The standing
+hypotheses are:
+\begin{itemize}
+\item[(OL)] every $w_j$ is off the empty level of\/ $B$ \textup{(}\leanname{IsOffLevel} of\/
+\leanfile{Lib/GaloisRep/TaylorWiles}, taken with the empty family as level: $w_j$ and
+$\bar w_j$ are not places of\/ $B$, $\ell\notin w_j$, and for every eigensystem $x$ of the empty
+level, the forms of $x$ that lie in $\mathcal F_\emptyset$ are Hecke eigenforms at $w_j$ with the
+eigenvalues of $x$ at $w_j$, that is, with the values at $w_j$ of the chosen system of
+eigenvalues \leanname{heckeEigenvalues} that defines $x$\textup{)};
+\item[(TW)] $N_x(g)=a(g)\cdot x.\mathrm{galRep}(g)$ for every isotypic space $x$, for a fixed
+homomorphism $a:G\to\Zlbar$ \textup{(}\leanname{IsGalRepTwist}\textup{)};
+\item[(TA)] $a(\gamma_j)=1$ for all $j$.
+\end{itemize}
+For $P\in\Zlbar[X]$ and $h,g\in G$ the function $x\mapsto\tr(P(N_x(h))N_x(g))$ is an element
+$\tr[P(h)g]$ of\/ $\mathbb T$ \textup{(}\leanname{traceElement}\textup{)}, and
+$\mathrm{tt}_j[P;g]=\tr[P(\varphi_j)\gamma_jg]-\tr[P(\varphi_j)g]$
+\textup{(}\leanname{tameTrace}\textup{)}. For $H:J\to\Zlbar[X]$ the \emph{tied ideal}
+\textup{(}\leanname{tiedIdeal}\textup{)} is the ideal of\/ $\mathbb T[\alpha_j:j\in J]$ generated
+by the elements $\ell^{\nu}\tr[g]$ and
+$\tr[(X-1)(\gamma_j)\,g]-\alpha_j\tr[((X-1)H_j)(\varphi_j)\,g]$, $g\in G$, $j\in J$. A \emph{local
+choice} at $j$ \textup{(}\leanname{LocalChoice}\textup{)} consists of a uniformiser $\varpi$ and a
+unit of the completion at $w_j$ that the local Artin map sends to $\varphi_j$ and $\gamma_j$, and a
+homomorphism $\mathrm{ind}:\F_{w_j}^{\times}\to\Z/\ell^{\nu}$ with value $1$ at the residue of the
+unit; the \emph{diamond} element is defined from it.
+
+\begin{proposition}[Dictionary at one place]\lean{Patching.BaseLevel.tameTrace_smul_eq_diamond_sub_one}{New/Congruences/FirstOrder/TiedTraces}\label{lean:BaseLevel.tameTrace_smul_eq_diamond_sub_one}\label{lean:tameTrace_smul_eq_diamond_sub_one}
+\leanalso{Patching.BaseLevel.tameTrace_smul_eq_aevalHecke}{New/Congruences/FirstOrder/TiedTraces}\label{lean:BaseLevel.tameTrace_smul_eq_aevalHecke}\label{lean:tameTrace_smul_eq_aevalHecke}
+\label{prop:p9-dictionary}
+Assume \textup{(OL)}, \textup{(TW)}, \textup{(TA)}. Let $j\in J$, $P$ a local choice at $j$,
+$p\in\Zlbar[X]$, $g\in G$, $x$ an eigensystem of level $Q$, $\psi$ an additive character of\/
+$\Z/\ell^{\nu}$ and $y\in\mathcal F_Q$ with $y\in x$.
+\begin{enumerate}
+\item If\/ $\GL_{\mathsf n}(\F_{w_j})$ acts on $y$ through $\psi\circ\mathrm{ind}\circ\det$
+\textup{(}\leanname{indDet}\textup{)}, then
+$\iota_\ell^{-1}\bigl(\mathrm{tt}_j[p;g](x)\bigr)\,y
+=\iota_\ell^{-1}\bigl(\tr[p(\varphi_j)g](x)\bigr)\cdot(\langle P\rangle-1)y$, where
+$\langle P\rangle$ is the action of the diamond element.
+\item If\/ $\psi(\abs{\mathsf n}!)\ne1$ and the stabiliser of the first coordinate line acts on
+$y$ through $\psi\circ\mathrm{ind}$ of the first entry \textup{(}\leanname{indLine}\textup{)}, then
+$\iota_\ell^{-1}\bigl(\mathrm{tt}_j[p;g](x)\bigr)\,y
+=\iota_\ell^{-1}\bigl(\mathrm{tt}_j[1;g](x)\bigr)\cdot p(\tilde U)\,y$, where $p(\tilde U)$
+\textup{(}\leanname{aevalHecke}\textup{)} is the polynomial $p(a(\varphi_j)X)$ evaluated at the
+Hecke operator of the double coset of\/ $\mathrm{diag}(\varpi,1,\dots,1)$ for the pro-Iwahori
+subgroup at $w_j$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In (1), $y$ lies in a parahoric eigenspace, and the compatibility of $x.\mathrm{galRep}$ with
+Iwahori types (\leanname{isParahoricCompatible_galRep},
+\leanfile{Lib/GaloisRep/LocalGlobal/IwahoriCompatibility}) shows that $\gamma_j$ acts as the scalar
+$\iota_\ell\psi(1)$; this is also the eigenvalue of the diamond element. In (2) the inertia
+operator $x.\mathrm{galRep}(\gamma_j)-1$ has rank one on the relevant line and the Frobenius
+element acts on it as $\tilde U$ (\leanname{hecke_eq_frob_on_parahoricEigenspace}, same file); the
+hypothesis $\psi(\abs{\mathsf n}!)\ne1$ separates the eigenvalue.
+\end{proof}
+
+\begin{theorem}[The family of operators]\lean{Patching.BaseLevel.exists_deformed_norm_family}{New/Congruences/FirstOrder/AuxiliaryPrimeTie}\label{lean:BaseLevel.exists_deformed_norm_family}\label{lean:exists_deformed_norm_family}
+\label{thm:p9-family}
+Assume \textup{(OL)}, \textup{(TW)}, \textup{(TA)}. Let $H:J\to\Zlbar[X]$, $t_0\ne0$ and
+$\delta'\in\mathbb T$ be such that for every $j$ and every eigensystem $x$ of level $Q$ that is an
+eigensystem of the empty level with $\delta'(x)\ne0$, the Hecke polynomial $P_x$ of $x$ at $w_j$
+has a root chain: there is $S\in\C[X]$ with
+$P_x(a(\varphi_j)^{-1}X)=\prod_{i<t_0}(X-q_{w_j}^{i})\cdot S$ and $S\mid H_j$
+\textup{(}\leanname{HasRootChain}\textup{)}. Let $\mathrm{red}:\mathcal A\to R$ be a ring
+homomorphism that vanishes on every $x$ with $2\abs{\mathsf n}!\cdot x=\ell^{\nu}y$ for some $y$
+\textup{(}\leanname{IsReductionMod}\textup{)}. Put $\delta=c^{2}T(\delta')$. Then there exist
+families $\mathcal N,Y$ of elements of\/ $\mathcal A$ indexed by the subsets of\/ $J$ such that:
+every $T(s)$, $s\in\mathbb T$, commutes with every $\mathcal N_U$;
+$\mathcal N_\emptyset=\mathrm{Nm}$; for every $G'$ in the tied ideal,
+$\mathrm{red}\bigl(\sum_{U\subseteq J}\mathcal N_{U^{c}}\cdot T(\mathrm{coeff}_{\mathbf 1_U}G')
+\bigr)=0$; for every $U$,
+$\mathrm{red}(\delta^{\#J}\mathcal N_U)=\mathrm{red}(Y_U\,\mathrm{Nm})$; and
+$Y_\emptyset=\delta^{\#J}$.
+\end{theorem}
+\begin{proof}
+At each $j$ an operator $\partial_j\in\mathcal A$ made of translates at $w_j$ is constructed
+(\leanname{exists_mul_traceElement_tameGenerator_eq_frob}) with
+$\mathrm{Nm}_j\,T(\tr[(X-1)(\gamma_j)g])=0$,
+$\mathrm{red}(\partial_j\,T(\tr[(X-1)(\gamma_j)g]))
+=\mathrm{red}(\mathrm{Nm}_j\,T(\tr[((X-1)H_j)(\varphi_j)g]))$, and
+$\mathrm{red}(c\,\partial_j(\rho_Q(g)-1))=\mathrm{red}(\mathrm{Nm}_jZ)$ with
+$T(\delta')\mathrm{Nm}\,Z=0$ for $g$ in the factor at $j$. It is a weighted norm (``logarithm'')
+over the cosets of the stabiliser of a line, the weights being the values of $\mathrm{ind}$; the
+two identities come from Proposition~\ref{prop:p9-dictionary}, the transfer computation of
+Lemma~\ref{lem:p9-oneprime}(2) and the root chain, which makes the polynomial
+$(X-q^{t_0-1})H_j$ of $\tilde U$ act as required. $\mathcal N_U$ is the product over $j$ of
+$\partial_j$ for $j\in U$ and of\/ $\mathrm{Nm}_j$ for $j\notin U$; the operators at different
+places commute. The third property is checked on the generators of the tied ideal: a
+generator $\ell^{\nu}\tr[g]$ gives a multiple of $\ell^{\nu}$, and a generator of the second kind
+is handled by the first two identities (\leanname{map_top_coeff_mul_C_sub_X_mul_C_eq_zero}). The
+fourth property is Lemma~\ref{lem:p9-oneprime}(1), with the averaging operator $\Psi$ of
+\leanname{exists_higman_operator} and the third identity.
+\end{proof}
+
+\begin{theorem}[The top coefficient clears denominators]\lean{Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForms}{New/Congruences/FirstOrder/AuxiliaryPrimeTie}\label{lean:BaseLevel.smul_top_coeff_mem_ellIntegralForms}\label{lean:smul_top_coeff_mem_ellIntegralForms}
+\leanalso{Patching.BaseLevel.exists_diagOp_mem_ellIntegralForms}{New/Congruences/FirstOrder/AuxiliaryPrimeTie}\label{lean:BaseLevel.exists_diagOp_mem_ellIntegralForms}\label{lean:exists_diagOp_mem_ellIntegralForms}
+\label{thm:p9-topcoeff}
+Assume \textup{(OL)}, \textup{(TW)}, \textup{(TA)}, and let $H:J\to\Zlbar[X]$ and $t_0\ne0$.
+\begin{enumerate}
+\item Let $A,\delta_0\in\mathbb T$, $n_0\in\Zlbar$, $\mathcal D\in\mathbb T[\alpha_j]$,
+$l,y\in\mathcal F_Q$ and $d\in\N$. Suppose: the root chain hypothesis of
+Theorem~\ref{thm:p9-family} holds for $\delta'=A\delta_0$;
+$(2\abs{\mathsf n}!)\cdot(n_0c^{2})^{\#J+1}$ divides $\ell^{\nu}$ in $\Zlbar$;
+$(\delta_0-n_0)\mathcal D$ lies in the tied ideal; $l\in\mathcal F_\emptyset$ and $d\cdot l$ is
+$\ell$-integral; $T(A\delta_0)l=n_0T(A)y$; $T(\delta_0)y=n_0y$; and
+$T(\mathrm{coeff}_{\mathbf 1_U}\mathcal D)y=0$ for every $U\ne J$. Then
+$d\cdot c\cdot T\bigl(A^{\#J+1}\mathrm{coeff}_{\mathbf 1_J}\mathcal D\bigr)y$ is $\ell$-integral.
+\item Let $(\delta_i)_{i\in\iota}$ be functions on the eigensystems of level $Q$ with values in
+$\Qlbar$, $K$ a finite type, $\mathrm{sel}:K\to\iota$, $\lambda:K\to\Zlbar$, $\mathcal X$ a set of
+eigensystems of level $Q$, $\pi\in\mathcal X$, $m\in\Qlbar$ and
+$\mathrm{bound}\in[0,\infty]$; put $\Delta_0(x)=\prod_{k\in K}(\lambda_k-\delta_{\mathrm{sel}(k)}(x))$.
+Suppose: the coefficients of the characteristic polynomials of all $N_x(\sigma)$ have norm
+$\le1$; for every $j$ and every eigensystem $x$ of level $Q$ that is of the empty level, has
+$\Delta_0(x)\ne0$ and is congruent to $\pi$ \textup{(}\leanname{IsCongruent}\textup{)}, the Hecke
+polynomial of $x$ at $w_j$ has a root chain for $(H_j,q_{w_j},a(\varphi_j)^{-1},t_0)$;
+$(2\abs{\mathsf n}!)\cdot((\prod_k\lambda_k)c^{2})^{\#J+1}$ divides $\ell^{\nu}$; and for every
+$\Zlbar$-subalgebra $S$ of the families of polynomials indexed by the eigensystems and every
+$S$-submodule $\mathcal J$ that is a trace ideal for
+$((N_x),\ell^{\nu},(\gamma_j),(\varphi_j),H)$ there is $r\in\Qlbar$ that is a common Ribet element
+for $(\mathcal J,\delta,\pi)$ with $v_\ell(m\,r)\le\mathrm{bound}$. Then there exists a function
+$s$ on the eigensystems of level $Q$ with $v_\ell(m\,s(\pi))\le\mathrm{bound}$ such that for every
+$l\in\mathcal F_\emptyset$, every $d\in\N$ with $d\cdot l$ $\ell$-integral, and every
+$y\in\mathcal F_\emptyset$ such that \textup{(a)} every diagonal operator of a function vanishing
+on $\mathcal X$ kills $y$ and \textup{(b)} the diagonal operator of every function vanishing where
+$\Delta_0$ vanishes takes the same value on $l$ and on $y$: the form
+$d\cdot c\cdot\mathrm{diagOp}(s)\,y$ is $\ell$-integral.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Put $i=\#J$, $\delta=c^{2}A\delta_0$, $n_1=n_0c^{2}$ and write
+$\ell^{\nu}=2\abs{\mathsf n}!\,n_1^{i+1}\mu'$. A reduction $\mathrm{red}$ is chosen such that
+$\mathrm{red}(a)=\mathrm{red}(b)$ implies $a-b\in n_1^{i+1}\mu'\mathcal A$
+(\leanname{exists_isReductionMod}, \leanname{isSMulRegular_integralEnd}). Let $\mathcal N,Y$ be the
+families of Theorem~\ref{thm:p9-family} for $\delta'=A\delta_0$ and
+$G''=\sum_U\mathcal N_{U^{c}}T(\mathrm{coeff}_{\mathbf 1_U}\mathcal D)$. Since
+$\delta^{i+1}-n_1^{i+1}A^{i+1}$ is a multiple of $\delta_0-n_0$, its product with $\mathcal D$ is
+in the tied ideal, and the third property gives
+$\mathrm{red}(n_1^{i+1}T(A^{i+1})G'')=\mathrm{red}(T(\delta)^{i+1}G'')$; by the first and fourth
+properties this equals $\mathrm{red}(G')$ with
+$G'=\sum_UY_{U^{c}}\mathrm{Nm}\,T(\delta\,\mathrm{coeff}_{\mathbf 1_U}\mathcal D)$. Hence
+$n_1^{i+1}T(A^{i+1})G''-G'=n_1^{i+1}\mu'W$ with $W\in\mathcal A$. An integral operator $\Psi$ gives
+$u=\Psi(d\cdot l)$ with $\mathrm{Nm}(u)=dc\,l$ (\leanname{exists_norm_apply_eq_smul}), and the
+hypotheses on $l$ and $y$ give $G'u=n_1^{i+1}dc\,T(A^{i+1}\mathrm{coeff}_{\mathbf 1_J}\mathcal D)y$
+(\leanname{sum_mul_residueRep_apply_eq_smul}). Dividing by $n_1^{i+1}\ne0$:
+$dc\,T(A^{i+1}\mathrm{coeff}_{\mathbf 1_J}\mathcal D)y=(T(A^{i+1})G''-\mu'W)(u)$, and $u$ is
+$\ell$-integral.
+(2) The image of the tied ideal under evaluation at the eigensystems is a trace ideal, so the
+hypothesis gives a common Ribet element, which is lifted to $f\in\mathbb T[\alpha_j]$ and
+$\beta_i\in\mathbb T$ with $\beta_if$ in the tied ideal
+(\leanname{exists_heckeAlgebra_ribetElement}). Part (1) is applied with $A$ the indicator of the
+systems congruent to $\pi$ (\leanname{exists_indicator_isCongruent}),
+$\delta_0=\prod_k(\lambda_k-\beta_{\mathrm{sel}(k)})$, $n_0=\prod_k\lambda_k$ and
+$\mathcal D=f$; $s$ is the function of $A^{\#J+1}\mathrm{coeff}_{\mathbf 1_J}f$.
+\end{proof}
+
+\subsubsection*{Hecke strings} The root chains needed above come from the string of characters in
+the trace of a lift.
+
+\begin{proposition}\lean{Selmer.eventually_exists_hasRootChain}{New/Congruences/FirstOrder/HeckeStrings}\label{lean:eventually_exists_hasRootChain}
+\label{prop:p9-rootchain}
+Let $\Dat$ be data, $O$ a descent pair over $\fE$ with $\mathsf n$ non-empty, $x$ an isotypic
+space of forms of the weight of\/ $O$ on the standard space containing a non-zero form, and
+$u=\eta_O\cdot x.\mathrm{galRep}$. Suppose that $1$ is a root of the characteristic polynomial of
+$u(g)$ for every $g$, and that all coefficients of these characteristic polynomials have norm
+$\le1$. Then for most Frobenius data $y$ of\/ $\fE$: for every $S\in\Qlbar[X]$ with
+$1\le\norm{S(1)}$ such that the characteristic polynomial of $u(\varphi_y)$ and
+$S\cdot\prod_{j<t_O}(X-\mathrm{cyc}^{-1}(\varphi_y)^{j})$ differ coefficientwise by elements of
+norm $<1$, there exists $e\in\Zlbar[X]$ with $e(1)=1$ such that the Hecke polynomial of $x$ at
+$w_y$ has a root chain for
+$\bigl(e,\,q_{w_y},\,\iota_\ell^{-1}(\eta_O(\varphi_y))^{-1},\,t_O\bigr)$.
+\end{proposition}
+\begin{proof}
+For most Frobenius data the characteristic polynomial of $x.\mathrm{galRep}(\varphi_y)$ is
+coefficientwise close to the Hecke polynomial (the definition of \leanname{Attached} with
+Input~\leanref{Isotypic.attached_galRep}), and the non-zero form has this Hecke polynomial at a
+split place off $\ell$. Local--global compatibility at such a place
+(Input~\leanref{GaloisRep.sphericalCompat_std}) and the root $1$ of the characteristic polynomials
+give the exact roots $X_0(w)q_w^{i}$, $i<t_O$, of the Hecke polynomial
+(\leanname{isRoot_hecke_chain}), so the scaled Hecke polynomial is divisible by
+$\prod_{i<t_O}(X-q^{i})$ (\leanname{prod_X_sub_C_dvd_comp_of_hasHeckePolyAt}). The cofactor is
+congruent to $S$, and $\norm{S(1)}\ge1$ allows a multiple of it to be normalised to an integral
+polynomial $e$ with $e(1)=1$ (\leanname{exists_integral_multiple_eval_one}).
+\end{proof}
+\subsection{Trace relations, Ribet's element, the denominator bound}\label{ssec:p9-denominator}
+
+Files \leanfile{New/Congruences/FirstOrder/TraceRelations} (982 lines), \emph{Constants, trace
+relations, lattices and local defects for Ribet's method};
+\leanfile{New/Congruences/FirstOrder/RibetElement} (420 lines), \emph{Ribet's element for conjugate
+self-dual representations}; \leanfile{New/Congruences/FirstOrder/DenominatorBound} (1333 lines),
+\emph{The bound for denominators}. Theorem~\ref{thm:p9-ribetlemma} is applied to the Galois
+representations of the eigensystems of base data, and the resulting Hecke operator is turned into
+the operator $\Lambda$ of \leanname{Selmer.DenominatorLe}.
+
+\begin{definition}[Clearing bound]\lean{Selmer.clearingBound}{New/Congruences/FirstOrder/TraceRelations}\label{lean:clearingBound}
+\leanalso{Selmer.oddClassBound}{New/Congruences/FirstOrder/TraceRelations}\label{lean:oddClassBound}
+\leanalso{Selmer.localDefectBound}{New/Congruences/FirstOrder/TraceRelations}\label{lean:localDefectBound}
+\leanalso{Selmer.denominatorError}{New/Congruences/FirstOrder/TraceRelations}\label{lean:denominatorError}
+\label{def:p9-clearing}
+Let $\Dat$ be data and $\ell$ a natural number.
+\begin{enumerate}
+\item \leanname{oddClassBound}$(\Dat)$ is a natural number $X_{\mathrm{odd}}$ defined by choice
+with the properties of Input~\leanref{exists_length_shaOdd_le} for $N=\qo d$
+\textup{(}\leanname{D.cyclotomicConductor}\textup{)}, the number $t$ and the field $\fE$:
+$X_{\mathrm{odd}}\ne0$, $X_{\mathrm{odd}}\le2^{4(\qo d+t+3)^{27}}h_\fE$, and the lengths of the
+odd classes \leanname{shaOdd} of exponents $e<t$ are at most the valuation of\/ $X_{\mathrm{odd}}$.
+\item $\mathrm{localDefectBound}(\Dat,\ell)=4f\cdot\mathrm{defectBound}(\Dat,\ell)$, with the
+defect bound of Definition~\ref{def:p9-defectbound}.
+\item $\mathrm{denominatorError}(\Dat,\ell)=t\,v_\ell(X_{\mathrm{odd}})+8ft\,v_\ell(\#\GL_{rt})
++2\,v_\ell(\#\GL_{rt})+\bigl((4t+1)(\hgap)^{22}+\hgap\bigr)v_\ell(\#\GL_{rt})$, an element of
+$[0,\infty]$.
+\item The \emph{clearing bound} is the non-negative real
+\begin{multline*}
+\clr=\mathrm{localDefectBound}(\Dat,\ell)+(1+2t)\,e^{\mathrm{tw}}_\ell\\
++\mathrm{denominatorError}(\Dat,\ell)+v_\ell(\#\GL_{rt}),
+\end{multline*}
+the third term read as a real number \textup{(}it is finite\textup{)}.
+\item For a descent pair $O$ and $\mathrm{ram},\mathrm{sel}\in[0,\infty]$,
+$\mathrm{liftValuationBound}(O,\mathrm{ram},\mathrm{sel})=\mathrm{sel}+2t_O\cdot\mathrm{ram}
++\abs{\mathsf r}\cdot\mathrm{localDefectBound}(\Dat,\ell)+\mathrm{denominatorError}(\Dat,\ell)$.
+\end{enumerate}
+\end{definition}
+
+The four terms of $\clr$ have the following origins in Theorem~\ref{thm:p9-ribetlemma}: the local
+defect bound pays for the difference between Ribet cocycles and cocycles that are crystalline
+above $\ell$ (Subsection~\ref{ssec:p9-localloss}); the twist error bounds the Selmer length
+$\mathsf b_0$ and the ramification of $\psi_\tw$ at $Q_\tw$; the denominator error collects the
+odd classes ($\mathsf b_e$), the triangle of primes and the tame relations; the last term is the
+factor $\#\GL_{rt}$ of Proposition~\ref{prop:p9-baselevel}(2). The inequality used is
+\leanname{add_denominatorError_le_mul_clearingBound}: for $1\le\abs{\mathsf r}\le r$ and
+$t_O\le t$, $\mathrm{liftValuationBound}(O,e^{\mathrm{tw}}_\ell,e^{\mathrm{tw}}_\ell)
++v_\ell(\#\GL_{rt})\le\abs{\mathsf r}\,\clr$.
+
+\begin{lemma}[Ribet cocycles are Selmer cocycles]\lean{Selmer.ribetCocycles.mem_selmerModule}{New/Congruences/FirstOrder/TraceRelations}\label{lean:ribetCocycles.mem_selmerModule}\label{lean:mem_selmerModule}
+\leanalso{Selmer.length_ribetCocyclesVanishingOn_le}{New/Congruences/FirstOrder/TraceRelations}\label{lean:length_ribetCocyclesVanishingOn_le}
+\label{lem:p9-ribet-selmer}
+Let $\cO$ be a coefficient ring, $Y$ a finite type, and
+$u_x:\Gamma_\fE\to M_{\mathsf n}(\cO)$, $x\in Y$, continuous homomorphisms.
+\begin{enumerate}
+\item Let $S$ be a set of finite places with $u_x=1$ on $\mathrm{inertiaAbove}(S^{c})$ for all
+$x$, $\rho:\Gamma_\fE\to M_{\mathsf r}(\cO)$ a homomorphism, $b\in\cO$ non-zero, $z$ a Ribet
+cocycle for $(u,\rho)$ modulo $b$, and $L$ a set of relations that $z$ obeys. Then
+$z\in\mathrm{selmerModule}(\rho,S,L,\cO/b)$.
+\item Let $J$ be a type, \leanname{IsTameGeneratorFamily}$(\nu,w,\tau,\varphi)$ over $J$, $Q$ a
+finite set of finite places and $S_Q=\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat)\cup Q\cup\bar Q$.
+Suppose $u_x=1$ on $\mathrm{inertiaAbove}((S_Q\cup\{w_j\}\cup\{\bar w_j\})^{c})$ for all $x$, and
+let $T:\Gamma_\fE\to M_{\mathsf r}(\cO)$ be a homomorphism with $T=1$ on
+$\mathrm{inertiaAbove}(S_Q^{c})$. Then for every $m\in\N$ and $\gamma\in\Gamma_\fE$,
+\begin{multline*}
+\len_\cO\,\mathrm{ribetCocyclesVanishingOn}\bigl(u,T,\cO/\ell^{m},
+\{\tau_j,(\tau_j^{c})^{-1}\},\gamma\bigr)\\ \le\ \mathrm{crystallineColength}(T,u,m)
++\len_\cO\,\mathrm{selmerCocycles}(T,Q,m,\gamma),
+\end{multline*}
+where \leanname{selmerCocycles} is the Selmer module of\/ $T$ for $S_Q$ with the crystalline
+relations, modulo $\ell^{m}$, intersected with the functions vanishing at $\gamma$, and the
+crystalline colength is Definition~\ref{def:p9-crysrel}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The value $z(g)$ depends only on the family $(u_x(g)-1)_x$ modulo a power $b^{k}$
+(\leanname{ribetCocycles.exists_graph_subrepresentation}, which uses that $Y$ is finite). This
+gives the vanishing on inertia outside $S$ and, since $g\mapsto u_x(g)\bmod b^{k}$ is locally
+constant, local constancy. (2) The module on the left splits into its part obeying the
+crystalline relations of $T$ and a quotient of relative length at most the colength. The first
+part consists of Selmer cocycles for the larger set of places by (1), which are unramified at the
+$w_j$ by Lemma~\leanref{Selmer.IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero}(1).
+\end{proof}
+
+\begin{lemma}[Local defects]\lean{Selmer.crystallineColength_le_sum_dualDefect}{New/Congruences/FirstOrder/TraceRelations}\label{lean:crystallineColength_le_sum_dualDefect}
+\leanalso{Selmer.eventually_exists_inClass_sum_dualDefect_le}{New/Congruences/FirstOrder/TraceRelations}\label{lean:eventually_exists_inClass_sum_dualDefect_le}
+\label{lem:p9-defects}
+\begin{enumerate}
+\item Let $\cO$, $Y$ finite, $u_x:\Gamma_\fE\to M_{\mathsf n}(\cO)$ and
+$\rho:\Gamma_\fE\to M_{\mathsf r}(\cO)$ be homomorphisms. For each $v\mid\ell$ let
+$\mathcal C_v=\mathrm{InClass}(F_v,C_v,U_v)$ be a class of lattices of the decomposition group at
+the chosen place of\/ $\OmAlg$ over $v$ \textup{(}Definition~\ref{def:p9-inclass}\textup{)} that contains the local lattices of all
+$u_x$ and of $\rho$ at $v$. Then for every $M$,
+$\mathrm{crystallineColength}(\rho,u,M)\le\sum_{v\mid\ell}
+\mathrm{dualDefect}(\mathcal C_v)\bigl((\rho|_v)^{\vee}(1)\bigr)$, the defect of the Tate dual of
+the local lattice of $\rho$.
+\item Let $O$ with labels $c$ be a lift setting for a twist $\tw$, $t'\in\N$, $R$ a
+representation of rank $\mathsf r$ with \leanname{IsMainSummandLike}$(\Dat,t',J,R)$,
+$(\rho_x)_{x\in Y}$ representations of rank $\mathsf n$ with
+\leanname{IsRepOfType}$(O,t',J',(\tilde c_i(X-1)^{t'})_i,S,\rho_x)$, $\pi\in Y$, and a bijection
+between $\mathsf n$ and the disjoint union of\/ $\mathsf r$ and $t'$ points. Then for all large
+$\cO$, for all homomorphisms $T,T_0:\Gamma_\fE\to M_{\mathsf r}(\cO)$ and lattices $u_x$ in
+$\rho_x$ over $\cO$ such that $u_\pi$ is block diagonal with blocks $T$ and the powers
+$\mathrm{cyc}^{-e}$, $e<t'$ \textup{(}\leanname{summandRep}\textup{)}, $T_0$ is a lattice in $R$,
+and $T=T_0$ on the decomposition group of the chosen place of\/ $\OmAlg$ over $v$, for every
+$v\mid\ell$: there exist classes $\mathcal C_v$,
+$v\mid\ell$, containing the local lattices of all $u_x$ and of all blocks of $u_\pi$, such that
+the sum over the blocks and over $v\mid\ell$ of the normalised lengths of the defects of the Tate
+duals of the blocks is at most $\abs{\mathsf r}\cdot\mathrm{localDefectBound}(\Dat,\ell)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The crystalline relations are a union over $v\mid\ell$, so the colength is at most a sum of
+local relative lengths, each bounded by Theorem~\ref{thm:p9-localloss}(2). (2) At each $v\mid\ell$
+the class $\mathcal C_v$ is the one of Theorem~\ref{thm:p9-localloss}(1), with the filter and the
+tame condition depending on whether $v$ lies above $\Mlev$; the jumps of the local lattices are
+those of the type (Theorem~\ref{thm:p9-localloss}(3)), and the defect of each block is bounded by
+Theorem~\ref{thm:p9-localloss}(1), with the weights \leanname{IsMainSummandWeights} of $R$. The sum
+over $v\mid\ell$ of the indices of the local Galois groups is at most $2f$, and the blocks
+contribute $\abs{\mathsf r}+t'/t\le2\abs{\mathsf r}$ defect bounds
+(\leanname{sum_index_mul_defectBound_le}), which gives
+$2f\cdot2\abs{\mathsf r}\cdot\mathrm{defectBound}=\abs{\mathsf r}\cdot\mathrm{localDefectBound}$.
+\end{proof}
+
+\begin{theorem}[Ribet's element]\lean{Selmer.ribet_columns}{New/Congruences/FirstOrder/RibetElement}\label{lean:ribet_columns}
+\label{thm:p9-ribetcolumns}
+Let $\Dat$ be data, $Y$ a finite type, $J$ a finite linearly ordered type, $\nu\in\N$,
+$w:J\to\{\text{finite places}\}$, $\tau,\varphi:J\to\Gamma_\fE$. Suppose:
+\begin{enumerate}
+\item $O$ with labels $c$ is a lift setting for a twist $\tw$; write $t'=t_O$;
+\item $\psi:\Gamma_\fE\to\Qlbar$ is a homomorphism, $Q$ a finite set of finite places and
+$\mathrm{ram}\in[0,\infty]$ with
+\leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q,\psi,\mathrm{ram})$;
+\item $\mathrm{ty}:J\to\{e<t':0<e\}$ is monotone, $g_0\in\Gamma_\fE$, $h\le v_\ell(\#\GL_{rt})$,
+and \leanname{IsPrimeTriangle}$(\nu,w,\tau,\varphi,g_0,t',\mathrm{ty},\hgap\cdot h,
+(\hgap)^{22}\cdot h)$;
+\item $u_x$, $x\in Y$, are representations of rank $\mathsf n$ with
+\leanname{IsRepOfType}$\bigl(O,t',J',(\tilde c_i(X-1)^{t'})_i,
+Q\cup\bar Q\cup\{w_j\}\cup\{\bar w_j\},u_x\bigr)$, and
+$(u_x(g)-\psi(g))(u_x(g)-1)=0$ for all $x$ and $g\in\mathrm{inertiaAbove}(Q\cup\bar Q)$;
+\item $\mathcal X\subseteq Y$, and for $x\in\mathcal X$: a representation $R_x$ of rank
+$\mathsf r$ with \leanname{IsMainSummandLike}$(\Dat,t',J_x,R_x)$ and
+$\tr u_x(g)=\psi(g)\tr R_x(g)+\sum_{e<t'}\mathrm{cyc}^{-1}(g)^{e}$ for all $g$; and
+$\gamma_x\in\Gamma_\fE$, $\zeta_x\in\Zlbar$ such that for all large $\cO$ a twisted lattice
+\textup{(}Definition~\ref{def:p9-selmerlength}(1)\textup{)} for
+$(\psi,R_x,\gamma_x,\zeta_x)$ exists \textup{(}\leanname{HasTwistedLattice}\textup{)};
+\item $S$ is a $\Zlbar$-subalgebra of the functions $Y\to\Qlbar[X_j:j\in J]$, $\mathcal J$ an
+$S$-submodule and $H:J\to\Zlbar[X]$ with $H_j(1)=1$ such that $\mathcal J$ is a trace ideal for
+$(u,\ell^{\nu},\tau,\varphi,H)$;
+\item $\pi\in\mathcal X$ and $\mathrm{sel}\ne\infty$ such that
+\leanname{HasDivisibleSelmerLengthLe} holds for
+$(\psi,R_\pi,Q,\gamma_\pi,\zeta_\pi,\mathrm{sel})$.
+\end{enumerate}
+Then there exists $d\in\Qlbar$ that is a common Ribet element for $\mathcal J$, $\pi$ and the
+family $\beta_g(x)=\det(1-u_x(g))$, $g\in\Gamma_\fE$, with
+\begin{multline*}
+v_\ell(d)+2\,v_\ell(\#\GL_{rt})\\ \le\ \mathrm{sel}+2t'\cdot\mathrm{ram}
++\abs{\mathsf r}\cdot\mathrm{localDefectBound}(\Dat,\ell)+\mathrm{denominatorError}(\Dat,\ell).
+\end{multline*}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item One coefficient ring $\cO$ is chosen at which the finitely many conditions that hold for
+all large $\cO$ hold together: lattices $u'_x$ in the $u_x$ which for $x\in\mathcal X$ are block
+diagonal with blocks $T_x=\psi'R_{0,x}$ and $\mathrm{cyc}^{-e}$
+(\leanname{exists_blockDiagonal_lattices}, from the trace identity (5) and the uniqueness of
+lattices of a main summand); a twisted lattice at $\pi$ with normalised Selmer length at most
+$\mathrm{sel}$; the bound for the odd classes; polynomials $H'$ over $\cO$; the classes of
+Lemma~\ref{lem:p9-defects}(2).
+\item Theorem~\ref{thm:p9-ribetlemma} is applied over $\cO$ with $G=\Gamma_\fE$, the family $u'$,
+the characters $\xi_e=\mathrm{cyc}^{-e}$, $p=\ell^{\nu}$, the doubled families
+$\tau_{(j,\pm)}$, $\varphi_{(j,\pm)}$ (the elements and their conjugate inverses;
+\leanname{isTraceIdeal_withConjInv}, \leanname{IsTraceIdeal.of_isLatticeIn}), $a=g_0$ and
+$C=\ell^{\hgap\cdot h}$. Hypothesis (1) there, that the values of $T_x$ span the matrix algebra, comes from field (2) of
+Definition~\ref{def:p9-msl} for $R_x$. The divisibility in hypothesis (3) there,
+$\ell^{\nu}\mid H'_j(\xi_e(\varphi_{(j,\pm)}))-1$, follows from $H'_j(1)=1$ and
+$\xi_e(\varphi_{(j,\pm)})\equiv1\bmod\ell^{\nu}$
+(\leanname{IsTameGeneratorFamily.dvd_eval_cyclotomicInv_sub_one}). Hypothesis (2) there is the
+twisted lattice: $\gamma_x$ acts on $T_x$ by
+the scalar $\zeta'$ with $\zeta'-1$ a unit and is in inertia off $\ell$, where the cyclotomic
+character is trivial. Hypothesis (4) is field (c) of the triangle.
+\item Hypothesis (5): by Lemma~\ref{lem:p9-ribet-selmer}(2) and Lemma~\ref{lem:p9-defects}(1),
+$\mathsf b_0=\mathrm{loss}_T+\mathrm{crystallineSelmerLength}$
+(\leanname{exists_length_le_loss_add_crystallineSelmerLength}).
+\item Hypothesis (6): tame relations at the places of\/ $Q$, where $(X-\psi)(X-1)$ kills inertia by
+(4), and above $\Mlev$, where a power dividing $\#\GL_{rt}$ does
+(\leanname{exists_tame_relations}); this is where $2t'\cdot\mathrm{ram}$ enters, through
+$v(o_w(1))$.
+\item Hypothesis (7): by Proposition~\ref{prop:p9-trianglecost}, with cost
+$\mathsf b_e=\mathrm{crystallineColength}(\cO(-e),u',\nu)+\len\,\mathrm{shaOdd}$
+(\leanname{hasTriangleCost_of_isCharacterCocycle}); the detecting set is $g_0$, the test points of
+the triangle and the $\tau_{(j,\pm)}$, of cardinality at most $2(\#J+\#s+1)$.
+\item The bound of Theorem~\ref{thm:p9-ribetlemma} is converted to normalised lengths: $\mathsf
+b_0$ and the colengths of the $\cO(-e)$ sum to at most
+$\mathrm{sel}+\abs{\mathsf r}\,\mathrm{localDefectBound}$ by step 3 and
+Lemma~\ref{lem:p9-defects}(2); the odd classes give $t\,v_\ell(X_{\mathrm{odd}})$; the terms with
+$v(C)$ are bounded through $(\#J+\#s+1)\hgap\, h\le(\hgap)^{22}h$ and $h\le v_\ell(\#\GL_{rt})$
+(\leanname{mul_padicValNat_add_le_add_denominatorError}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{definition}\lean{Selmer.IsLiftGenerator}{New/Congruences/FirstOrder/DenominatorBound}\label{lean:IsLiftGenerator}
+\label{def:p9-liftgenerator}
+Let $\tw$ be a twist, $O$ a descent pair, $e$ an element of the group algebra of\/
+\leanname{O.ChosenGL}, $Z$ a subspace of\/ \leanname{O.FormV}, $\mathrm{sel}\in[0,\infty]$ and
+$y$ in \leanname{O.FormV}. Then $y$ is a \emph{lift generator} if: $y\in Z$; there are labels $c$
+such that $y$ is in the range of\/ $\Pi_c$, $O$ with $c$ is a lift setting for $\tw$, and the
+range of\/ $\Pi_c$ is contained in the range of the action of $e$; and there is a system
+$\mathbf z$ with \leanname{O.HasLiftHeckePolynomial}$(y,\mathbf z)$ for which there exist a
+representation $R$ of rank $\mathsf r$ and a descent pair $V$ with the same index types such that
+\leanname{IsMainSummand}$(V,\mathbf z,R)$, $\mu_O=\mu_V\cdot\tw$, and there are $\gamma$, $\zeta$
+with \leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R,Q_\tw,\gamma,\zeta,\mathrm{sel})$.
+\end{definition}
+
+\begin{theorem}\lean{Selmer.exists_operator_ellVal_le_liftValuationBound}{New/Congruences/FirstOrder/DenominatorBound}\label{lean:exists_operator_ellVal_le_liftValuationBound}
+\label{thm:p9-operator}
+Let $\tw$ be a twist and $\mathrm{ram},\mathrm{sel}\in[0,\infty]$ with
+\leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q_\tw,\psi_\tw,\mathrm{ram})$ and
+$\mathrm{sel}\ne\infty$. Let $O$ be a descent pair, $e$ an element of the group algebra of\/
+\leanname{O.ChosenGL} and $Z$ a subspace of\/ \leanname{O.FormV} contained in the span of the lift
+generators for $(\tw,O,e,Z,\mathrm{sel})$. Then there exists $\Lambda\in\End_\C(Z)$ such that:
+$\Lambda$ preserves the Hecke eigenspaces \textup{(}\leanname{PreservesHeckeEigenspaces}\textup{)};
+every eigenvalue $\mu$ of\/ $\Lambda$ satisfies
+$v_\ell(\iota_\ell\mu)\le\mathrm{liftValuationBound}(O,\mathrm{ram},\mathrm{sel})$; and for every
+form $y$ that is integral at $\iota_\ell$ and orthogonal to the false lifts for $(e,Z^{\perp})$
+\textup{(}\leanname{O.IsOrthogonalToFalseLifts}\textup{)}, $\Lambda(\mathrm{pr}_Zy)$ is integral at
+$\iota_\ell$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item Choose a basis $(\omega_k)$ of $Z$ consisting of lift generators. For each $k$ an operator
+$G_k$ on forms is constructed that acts by a scalar on every lift generator, with scalar of
+valuation at most the bound on $\omega_k$, and that maps the projections $\mathrm{pr}_Zy$ of the
+forms $y$ of the statement to integral forms
+(\leanname{exists_linearMap_eq_smul_mem_integralForms}).
+\item Construction of $G_k$. Let $c$ be labels of $\omega_k$ and $x_0$ its eigensystem.
+Proposition~\ref{prop:p9-baselevel} gives base data $B$ containing the range of $\Pi_c$, with all
+representations $\eta_O\cdot x.\mathrm{galRep}$ of a type and quadratic on inertia above $Q_\tw$.
+An element $g_1$ generating the image of the cyclotomic character with
+$\mathrm{cyc}(g_1)^{a}-1\mid\ell^{h}$, $h\le v_\ell(\#\GL_{rt})$, is taken
+(\leanname{exists_cyclotomicChar_pow_sub_one_dvd}); Theorem~\ref{thm:p9-triangle} with
+$y=\hgap$ and $N=\qo d$, applied to the set $W$ of Frobenius data at which the root chains of
+Proposition~\ref{prop:p9-rootchain} exist, gives for each $\nu$ Taylor--Wiles places in a triangle,
+off the level, with root chains for the eigensystems that are congruent to $x_0$ and are
+\emph{weak lifts} ($1$ is a root of every characteristic polynomial)
+(\leanname{exists_taylorWilesPlaces_hasRootChain}). For the eigensystems of the empty level that
+are not weak lifts, finitely many elements $g_k$ and values $\lambda_k$ separate them:
+$\prod_k(\lambda_k-\det(1-N_x(g_k)))=0$
+(\leanname{exists_prod_sub_det_one_sub_eq_zero}). With $\nu$ large,
+Theorem~\ref{thm:p9-topcoeff}(2) applies, its Ribet hypothesis being
+Theorem~\ref{thm:p9-ribetcolumns} (through \leanname{exists_isCommonRibetElement_ellVal_le}, with
+$m=(\#\GL_{rt})^{2}$), and gives a function $s$ on eigensystems
+(\leanname{exists_ellVal_le_and_diagOp_mem_ellIntegralForms}). $G_k$ is $(\#\GL_{rt})^{2}$ times the diagonal operator
+of $s$ composed with $\Pi_c$. The forms $l=\Pi_cy$ and $y'=\mathrm{pr}_Zy$ satisfy conditions (a) and
+(b) of Theorem~\ref{thm:p9-topcoeff}(2): their difference is a combination of forms that are not
+lifts, because $y$ is orthogonal to the false lifts
+(\leanname{typeProjection_sub_starProjection_mem_of_isOrthogonalToFalseLifts}), and the forms in
+the span of the generators belong to the systems of $\mathcal X$.
+\item The set of operators on $Z$ with the integrality property is a module over the valuation
+ring. An integral combination of the diagonal operators of the $G_k$ in the basis $(\omega_k)$ is
+found whose $k$-th diagonal entry has norm at least that of the entry of $G_k$
+(\leanname{Selmer.exists_diagonal_mem_norm_ge}); this is $\Lambda$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Denominator bound]\lean{Selmer.exists_operator_det_clearingBound}{New/Congruences/FirstOrder/DenominatorBound}\label{lean:exists_operator_det_clearingBound}
+\leanalso{Selmer.denominatorLe_clearingBound}{New/Congruences/FirstOrder/DenominatorBound}\label{lean:denominatorLe_clearingBound}
+\label{thm:p9-denominator}
+Let $\tw$ be a twist with
+\leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q_\tw,\psi_\tw,e^{\mathrm{tw}}_\ell)$, $O$ a
+descent pair, $e$ an element of the group algebra of\/ \leanname{O.ChosenGL}, and $Z$ a subspace
+of\/ \leanname{O.FormV} contained in the span of the lift generators for
+$(\tw,O,e,Z,e^{\mathrm{tw}}_\ell)$.
+\begin{enumerate}
+\item There exists $\Lambda\in\End_\C(Z)$ such that
+$\exp\bigl(-\dim_\C Z\cdot(\abs{\mathsf r}\cdot(\clr\log\ell))\bigr)\le
+\norm{\iota_\ell\det\Lambda}$; for every $y'$ integral at $\iota_\ell$ and orthogonal to the false
+lifts for $(e,Z^{\perp})$, $\Lambda(\mathrm{pr}_Zy')$ is integral at $\iota_\ell$; and for such
+$y'$ and every $y$ that is integral at every homomorphism $\C\to\C_\ell$
+\textup{(}every \leanname{PadicPlace ℓ}\textup{)},
+$\norm{\iota_\ell\inner{y}{\Lambda(\mathrm{pr}_Zy')}}\le1$.
+\item For $\iota$ an isomorphism for $\ell$ given as an explicit argument:
+\leanname{Selmer.DenominatorLe}$(\iota,O,e,Z,\clr\log\ell)$ holds. \notread{By the docstring,
+$\psi_\tw$ in the hypotheses is the avatar formed with this $\iota$.}
+% G049.80 is marked INFERRED: the binder (ι : PadicIso ℓ) is explicit and the instance used by
+% ϑ.invAvatar and IsLiftGenerator is found by elaboration; the Lean text was reopened
+% (DenominatorBound.lean:1321) and shows only the explicit binder.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) If all generators vanish, $Z=0$ and $\Lambda=1$. Otherwise a generator gives a lift setting, so
+$1\le\abs{\mathsf r}\le r$ and $t_O\le t$. Let $\Lambda_0$ be the operator of
+Theorem~\ref{thm:p9-operator} for $\mathrm{ram}=\mathrm{sel}=e^{\mathrm{tw}}_\ell$ and
+$\Lambda=\#\GL_{rt}\cdot\Lambda_0$. Each eigenvalue of $\Lambda$ has valuation at most
+$v_\ell(\#\GL_{rt})+\mathrm{liftValuationBound}\le\abs{\mathsf r}\clr$; the determinant is the
+product of the eigenvalues with their algebraic multiplicities, $\dim_\C Z$ in number, which gives
+the bound for the determinant (\leanname{exp_le_norm_det_smul_of_ellVal_le}; only the bound for
+every eigenvalue is used). The pairing: the Petersson product of two forms
+integral at all places above $\ell$ becomes integral after multiplication by the orders of the
+stabilisers, which divide $\#\GL_{rt}$ (\leanname{D.card_classAut_dvd_chosenGroupOrder}); this is
+the reason for the factor. (2) The three conclusions of (1) are the three parts of
+Definition~\leanref{Selmer.DenominatorLe}.
+\end{proof}
+\subsection{Anticyclotomic twists with small Selmer groups}\label{ssec:p9-twisting}
+
+Files of \leanfile{New/Congruences/Selmer}: \leanfile{AuxiliaryPrimes} (496 lines), \emph{Auxiliary
+primes, anticyclotomic characters, slopes and ties}; \leanfile{SelmerData} (721), \emph{Selmer data,
+tied Selmer groups and classes as functions}; \leanfile{Count} (559), \emph{The dual of a tied
+Selmer group and the count}; \leanfile{Mirror} (707), \emph{Reciprocity at conjugate primes};
+\leanfile{OneSystem} (473), \emph{The universal twist and one system of equations for all twists};
+\leanfile{Descent} (704), \emph{The descent}; \leanfile{Untied} (578), \emph{The failure to be
+tied}; \leanfile{StickelbergerSystems} (324), \emph{Stickelberger systems};
+\leanfile{StickelbergerLine} (539), \emph{Stickelberger systems on a line}; \leanfile{Line} (686),
+\emph{Restriction to a line}; \leanfile{RootsOfUnity} (513), \emph{Roots of unity $\zeta$ with
+polynomials hardly more divisible at $\zeta-1$ than at given points}; \leanfile{GeneralTheorem}
+(456), \emph{Twisting, general form}; \leanfile{MainSummands} (354), \emph{Main summands are Selmer
+data}; \leanfile{ClassSums} (477), \emph{$L$-values of a pair as integral measures, and avatars of
+tame characters}; \leanfile{LValueSystems} (408), \emph{The Stickelberger systems of the
+$L$-values}; \leanfile{TwistingTheorem} (451), \emph{The twisting theorem}.
+
+\subsubsection*{The idea} The subsection ends with Theorem~\ref{thm:p9-twisting}: for finitely
+many main summands $R_i$ there is one $m$-fold twist $\tau$ such that for every power
+$\tw=\tau^{j}$, $1\le j\le m$, the Selmer groups of the twists $\psi_\tw R_i$ have normalised
+length at most the twist error, and the ratios of $L$-values of all ramified pairs have valuation
+at most the twist error. The twist is a character of $\ell$-power order ramified at a set $Q$ of
+auxiliary primes. The auxiliary primes are chosen by a descent: with each new prime the Selmer
+group that is \emph{tied} at the earlier primes (the value at the tame generator is a prescribed
+multiple, the slope, of the value at Frobenius) loses length, until its length is at most a
+\emph{global term} plus local terms; the count is a Greenberg--Wiles formula, and a reciprocity
+law at conjugate primes bounds the dual. The ties are then removed at a controlled cost, and the
+Selmer groups of all twists unramified outside $Q$ of order dividing $\ell^{N}$ are seen as
+kernels of one matrix over a polynomial ring in variables $X_v$, $v\in Q$, the twist at
+$(\zeta_v)$ being the point $X_v=\zeta_v-1$. A polynomial $P$ bounds all these lengths and has
+small valuation at one point of small norm; the same holds for the polynomials that interpolate
+the $L$-values (a Stickelberger system). An elementary statement on polynomials over $\Zlbar$ then
+gives roots of unity $\zeta_v$ at which all these polynomials, for all $m$ powers at once, have
+valuation hardly larger.
+
+\subsubsection*{Selmer data and tied primes} In the first seven files $\fE$ is any CM field with
+an embedding into $\OmAlg$, $\cO$ is the ring of integers of a finite extension of\/ $\Q_\ell$
+\textup{(}\leanname{PadicIntegerRing}\textup{)} with valuation $v_\cO$, and $g_b$ for a sign $b$
+denotes $g$ or $(g^{c})^{-1}$.
+
+\begin{definition}[Selmer datum]\lean{Selmer.SelmerDatum}{New/Congruences/Selmer/SelmerData}\label{lean:SelmerDatum}
+\label{def:p9-selmerdatum}
+Let $S_0$ be a finite set of finite places, $g_0\in\Gamma_\fE$ and $\mathsf n$ a finite type. A
+\emph{Selmer datum} $T$ for $(S_0,g_0)$ over $\cO$ of rank $\mathsf n$ consists of:
+\begin{enumerate}
+\item $\mathsf n\ne\emptyset$ and a homomorphism $\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$ whose
+reductions modulo $\ell^{M}$ are locally constant for every $M$ and whose values span
+$M_{\mathsf n}(\cO)$ over $\cO$;
+\item a finite set $S$ of finite places with $\{v\mid\ell\}\subseteq S\subseteq S_0$ such that
+$\rho=1$ on $\mathrm{inertiaAbove}(S^{c})$;
+\item for each $w\mid\ell$ a finitely generated $\cO$-module $Z_w$ of functions from the
+decomposition group at the chosen place over $w$ to $\cO^{\mathsf n}$, consisting of cocycles and
+containing the coboundaries, with
+$\sum_{w\mid\ell}\rk_\cO Z_w\le(\#\{w\mid\ell\}+f_\fE)\cdot\abs{\mathsf n}$, $f_\fE$ the number of
+infinite places of\/ $\fE$;
+\item $\gamma_*\in\mathrm{inertiaAbove}(S\setminus\{v\mid\ell\})$ and $\zeta_*\in\cO$ with
+$\rho((\gamma_*)_b)=\zeta_*\cdot1$ for both signs and $\zeta_*^{2}-1$ a unit;
+\item the finiteness of the following terms. The \emph{global term} is
+$\sup_{a\ne0}\len_\cO\mathrm{conjDualHom}(\rho,a)$, where \leanname{conjDualHom}$(\rho,a)$ is the
+module of $\cO$-linear maps $\eta$ from $(\cO/a)^{\mathsf n}$ to its character module with
+$\eta(\rho(g)u)(m)=\eta(u)\bigl(\mathrm{cyc}(g^{c})\rho((g^{c})^{-1})m\bigr)$. The \emph{places
+term} is the sum over $v\in S$, $v\nmid\ell$, of
+$\sup_{a\ne0}\bigl(\len_\cO(\text{local cocycles at }v\text{ modulo }a)
+-\len_\cO(\cO/a)^{\mathsf n}\bigr)$ \textup{(}truncated subtraction\textup{)}. The \emph{first prime
+term} is $\sum_bv_\cO(\det(\rho((g_0)_b)-1))$.
+\end{enumerate}
+$\beta_T\in\N\cup\{\infty\}$ is the sum of the three terms \textup{(}it is finite\textup{)}. The
+\emph{class relations} of\/ $T$ are the relations that hold on the $Z_w$, pushed forward to
+$\Gamma_\fE$, together with evaluation at $\gamma_*$.
+\end{definition}
+
+\begin{definition}[Tied primes and ties]\lean{Selmer.tieRelations}{New/Congruences/Selmer/AuxiliaryPrimes}\label{lean:tieRelations}
+\leanalso{Selmer.SelmerDatum.tiedSelmer}{New/Congruences/Selmer/SelmerData}\label{lean:SelmerDatum.tiedSelmer}\label{lean:tiedSelmer}
+\label{def:p9-tied}
+\begin{enumerate}
+\item Auxiliary prime data of modulus $q$ \textup{(}\leanname{AuxPrimeData}\textup{)} are a place
+of\/ $\OmAlg$, elements $\gamma,\varphi\in\Gamma_\fE$ and a homomorphism
+$\lambda:\Gamma_\fE\to\Z/q$. They are data \emph{at} a finite place $P$ for a set $\Sigma$ of
+places \textup{(}\leanname{IsAuxPrimeDataAt}\textup{)} if\/ $\lambda$ comes from $\Un(1)$ for
+$(\Sigma,\{P\})$, $q_P\equiv1\bmod q$, the place lies over $P$, $\varphi$ is a Frobenius element
+there, $P\notin\Sigma$, $\bar P\ne P$, and $\gamma$ is the tame generator there, with
+$\lambda(\gamma)=1$.
+\item Let $x$ assign to each finite place auxiliary prime data
+$(\gamma_v,\varphi_v,\lambda_v)$ of modulus $\ell^{N}$ and a family of \emph{slopes}
+$s_v(i)\in\cO$, $i\in\iota$. For predicates $V_i$ on $\Gamma_\fE$, a set $W\subseteq\Gamma_\fE$, a
+place $P_0$ and a finite set $J$ of places,
+\leanname{IsTiedPrimes}$(\ell,S_0,V,W,N,P_0,J,x)$ says: $J$ is auxiliary for $S_0$; $P_0\in J$;
+the data at each $v\in J$ are auxiliary prime data at $v$ for $\{w\mid\ell\}$; for $v\in J$,
+$v\ne P_0$, and $w\in J$, $\lambda_w(\varphi_v)$ is $1$ if $w=P_0$ and $0$ otherwise;
+$\varphi_{P_0}\in W$; the slopes at $P_0$ are $0$; the places of\/ $S_0$ and of\/
+$J\setminus\{P_0\}$ do not divide $q_{P_0}$; and if $s_v(i)\ne0$ then $V_i$ holds at
+$\varphi_v$ and at $(\varphi_v^{c})^{-1}$.
+\item The \emph{tie relations} of $(J,x,i)$ are the relations
+$c((\gamma_v)_b)=s_v(i)\,c((\varphi_v)_b)$, $v\in J$, $b=\pm$.
+\item For a Selmer datum $T$, finite sets $R,J$ of places and $a\in\cO$, the \emph{tied Selmer
+module} $\mathrm{Sel}_R(J;i,a)$ is
+$\mathrm{selmerModule}\bigl(\rho,\,S\cup R\cup\bar R,\,
+\text{class relations}\cup\text{tie relations of }(J,x,i),\,\cO/a\bigr)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\lean{Selmer.exists_isAuxPrimeDataAt}{New/Congruences/Selmer/AuxiliaryPrimes}\label{lean:exists_isAuxPrimeDataAt}
+\leanalso{Selmer.SelmerDatum.span_image_sahGroup_eq_top}{New/Congruences/Selmer/SelmerData}\label{lean:SelmerDatum.span_image_sahGroup_eq_top}\label{lean:span_image_sahGroup_eq_top}
+\label{prop:p9-auxprime}
+\begin{enumerate}
+\item Let $N\in\N$, $S$ and $R$ finite sets of finite places, $z\in\Gamma_\fE$ in the normal
+closure of\/ $\mathrm{inertiaAbove}(R\setminus(S\cup\bar S\cup\{v\mid\ell\}))$, and $W$ a
+neighbourhood of $z$. Then there exist a finite place $P\notin R\cup\bar R$ with $q_P$ prime and
+auxiliary prime data of modulus $\ell^{N}$ with $\varphi\in W$, $\lambda(\varphi)=0$, which are
+data at $P$ for every $\Sigma\subseteq S\cup\{v\mid\ell\}$.
+\item Let $T$ be a Selmer datum, $H$ the subgroup of\/ $\Gamma_\fE$ generated by the commutators
+$[g,\gamma_*]$ and $[g,\gamma_*^{c}]$ \textup{(}\leanname{sahGroup}\textup{)}, $a\in\cO$, and
+$z:\Gamma_\fE\to(\cO/a)^{\mathsf n}$ a cocycle for $\rho$ with $z(\gamma_*)=0$ and some coordinate
+of some value a unit. Then the $\cO$-span of $z(H)$ is $(\cO/a)^{\mathsf n}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) A finite set of places is found off which the ideles are generated by principal ideles and
+units; a character of the idele class group of order $\ell^{N}$ ramified only at one new place
+$P$ exists when the Frobenius element at $P$ fixes the $\ell^{N}$-th roots of the units of that
+set (\leanname{Selmer.exists_anticyclotomicChar_of_frob_fixes_roots}), and Chebotarev's theorem
+(Input~\leanref{chebotarev}) supplies $P$ with Frobenius element in $W$; the hypothesis on $z$
+ensures that the open set meets the required Frobenius classes. The Frobenius element is then
+multiplied by a power of the tame generator at $P$, so that $\lambda(\varphi)=0$. (2) Since $\rho(\gamma_*)$ is a
+scalar $\zeta_*\ne1$ with $\zeta_*-1$ a unit and $z(\gamma_*)=0$, the cocycle satisfies
+$\rho(g)z(h)=z(ghg^{-1})$ on $H$ and $z([g,\gamma_*])=(1-\zeta_*)z(g)$, so the span of $z(H)$ is
+stable under $\rho$ and contains a vector with a unit coordinate; the values of $\rho$ span the
+matrix ring. \notread{The head note calls the identity Sah's lemma.}
+\end{proof}
+
+\begin{theorem}[Count and mirror]\lean{Selmer.SelmerDatum.exists_length_tiedSelmer_le}{New/Congruences/Selmer/Count}\label{lean:SelmerDatum.exists_length_tiedSelmer_le}\label{lean:exists_length_tiedSelmer_le}
+\leanalso{Selmer.SelmerDatum.length_dualSelmer_le}{New/Congruences/Selmer/Mirror}\label{lean:SelmerDatum.length_dualSelmer_le}\label{lean:length_dualSelmer_le}
+\label{thm:p9-count}
+Let $T$ be a Selmer datum and suppose \leanname{IsTiedPrimes}$(\ell,S_0,V,W,N,P_0,J,x)$, where
+$V_i(g)$ holds exactly when $\rho(g)\equiv1\bmod\ell^{M}$; let $M<N$ and $a\mid\ell^{M}$.
+\begin{enumerate}
+\item There exist a choice $A$ of a place of\/ $\OmAlg$ over each finite place and a finite set
+$R$ of finite places such that
+$\len_\cO\mathrm{Sel}_J(J;i,a)\le\len_\cO\mathrm{Sel}^{*}+\text{places term of }T$, where
+$\mathrm{Sel}^{*}$ \textup{(}\leanname{dualSelmer}\textup{)} is the module of relations off\/
+$R\setminus\{P_0,\bar P_0\}$ of the relation setting \leanname{tiedSetting} built from $T$, $J$,
+$x$, $i$, $a$ and $A$.
+\item For every such $A$ and $R$: if $z\in\mathrm{Sel}_J(J;i,a)$ has a value with a unit
+coordinate, and for every place $P$ and data $l$ that form a new auxiliary prime
+\textup{(}\leanname{IsNewAuxiliaryPrime}\textup{)} the pair of values of $z$ at $\varphi_l$ and
+its conjugate inverse is the pair of values at the tame generator of a class of\/
+$\mathrm{Sel}_{J\cup\{P\}}(J;i,a)$, then $\len_\cO\mathrm{Sel}^{*}\le\text{global term of }T$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The tied Selmer module is the module of cocycles of the setting, and the inequality between
+the lengths of cocycles and relations is the Greenberg--Wiles count of
+\leanfile{Lib/ClassField/GreenbergWiles} with estimated local terms: above $\ell$ the modules
+$Z_w$ and the rank bound (3) of the datum, at the places of $S$ the places term, at the tied
+primes the tie, which makes the local condition a line; the terms
+$\len(\cO/a)^{\mathsf n}\cdot(1+\#S'+f_\fE)$ cancel. (2) Under the hypothesis on new primes, the
+pairing $(y,z)\mapsto y(h^{c})$ against $z(h)$, $h\in H$, is well defined: a bilinear form on $H$
+built from $y\in\mathrm{Sel}^{*}$ and $z$ vanishes (\leanname{mirrorForm_eq_zero}), by the
+reciprocity law of the relation at a new auxiliary prime with Frobenius element near $h$ and near
+$h^{c}$ (Proposition~\ref{prop:p9-auxprime}(1) supplies it). Since $z(H)$ spans
+(Proposition~\ref{prop:p9-auxprime}(2)), each $y$ gives $\eta_y$ in
+\leanname{conjDualHom}$(\rho,a)$ with $\eta_y(z(h))=y(h^{c})$, and $y\mapsto\eta_y$ is injective.
+\end{proof}
+
+\begin{theorem}[One system; descent]\lean{Selmer.exists_sharp_polynomial}{New/Congruences/Selmer/OneSystem}\label{lean:exists_sharp_polynomial}
+\leanalso{Selmer.exists_isTiedPrimes_card_le_and_length_le}{New/Congruences/Selmer/Descent}\label{lean:exists_isTiedPrimes_card_le_and_length_le}
+\label{thm:p9-descent}
+\begin{enumerate}
+\item Let $\ell\ne0$, $M$, $q$ be natural numbers, $(h_j)_{j\in\sigma}$ a finite family of locally
+constant homomorphisms $\Gamma_\fE\to\Z/q$, $\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$ a homomorphism
+with locally constant reduction modulo $\ell^{M}$, $S$ a finite set of places and $L$ a set of
+relations. For a ring homomorphism $e:\cO\to\cO'$ and a point $x:\sigma\to\cO'$ let
+$\mathrm{Sel}(x)$ \textup{(}\leanname{selmerAtPoint}\textup{)} be the Selmer module modulo
+$\ell^{M}$ of the twist of $e\circ\rho$ by the value at $x$ of the universal character
+$g\mapsto\prod_j(1+X_j)^{h_j(g)}$, with the relations $e(L)$. Let $\cO_0$ be a discrete valuation
+ring of characteristic zero, $e_0:\cO\to\cO_0$ and $x_0:\sigma\to\cO_0$. Then there exists
+$P\in\cO[X_j:j\in\sigma]$ with $v_{\cO_0}(P(x_0))=\len_{\cO_0}\mathrm{Sel}(x_0)$ such that
+$\len_{\cO'}\mathrm{Sel}(x)\le v_{\cO'}(P(x))$ for every discrete valuation ring $\cO'$ of
+characteristic zero, every $e$ and every $x$.
+\item Let $\iota$ be a finite type and $T_i$, $i\in\iota$, Selmer data for $(S_0,g_0)$ over
+$\cO$ of ranks $\mathsf n_i$. Suppose $g_0\in\mathrm{inertiaAbove}(S_0\setminus\{v\mid\ell\})$;
+let $M$ be such that $2\abs{\mathsf n_i}v_\cO(\ell^{M})+1$ is less than the order of the residue
+field of\/ $\cO$ for all $i$; and let $W$ be a neighbourhood of $g_0$. Then there exists
+$s\in\N$ such that for every $N>M$ there exist $P_0$, $J$ and $x$ with
+\leanname{IsTiedPrimes}$(\ell,S_0,V,W,N,P_0,J,x)$ for
+$V_i(g)\Leftrightarrow\rho_i(g)\equiv1\bmod\ell^{M}$, with $\#J\le s$, and with
+$\len_\cO\mathrm{Sel}^{T_i}_J(J;i,\ell^{M})\le\text{global term}+\text{places term of }T_i$ for
+all $i$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The Selmer modules at all points are the kernels of one matrix $A$ over $\cO[X_j]$ evaluated
+at the point (\leanname{Selmer.exists_matrix_selmerAtPoint_equiv}): cocycles modulo $\ell^{M}$
+factor through a finite quotient, and the cocycle relations, the vanishing on inertia and the
+relations $L$ are linear with coefficients polynomial in the $X_j$. The length of the kernel of a
+matrix over $\cO'/\ell^{M}$ is at most the valuation of every maximal minor, with equality for a
+suitable one (\leanname{Selmer.exists_isLeast_length_selmerAtPoint}); $P$ is the minor that
+attains the least valuation at $(e_0,x_0)$. (2) Start with one tied prime $P_0$ with slopes $0$
+and Frobenius element in $W$ (\leanname{exists_isTiedPrimes_singleton}). As long as some
+$\mathrm{Sel}_J(J;i,\varpi^{e})$ is longer than the bound, Theorem~\ref{thm:p9-count} shows that
+its hypothesis (2) fails for a suitable class $z$: there is a new auxiliary prime $P$ with data
+$l$ such that the values of $z$ at Frobenius are not values at the tame generator of a class
+ramified at $P$. Adjoining $P$ with a suitable slope, a unit chosen outside finitely many residue
+classes, which is possible by the bound on the residue field
+(\leanname{exists_unit_residue_notMem}), makes the total length of the tied Selmer modules
+strictly smaller (\leanname{exists_slope_totalTiedLength_lt}). The total length at the start is
+bounded independently of $N$ (\leanname{exists_totalTiedLength_le}), which bounds the number of
+steps.
+\end{proof}
+
+\begin{lemma}[Removing the ties]\lean{Selmer.IsTiedPrimes.relLength_tied_le}{New/Congruences/Selmer/Untied}\label{lean:IsTiedPrimes.relLength_tied_le}\label{lean:relLength_tied_le}
+\leanalso{Selmer.IsTiedPrimes.relLength_tieRelations_le_sum_addVal_det}{New/Congruences/Selmer/Untied}\label{lean:IsTiedPrimes.relLength_tieRelations_le_sum_addVal_det}\label{lean:relLength_tieRelations_le_sum_addVal_det}
+\label{lem:p9-untied}
+Suppose \leanname{IsTiedPrimes}$(\ell,S_0,V,W,N,P_0,J,x)$ with $N\ne0$, let $i\in\iota$, and let
+$\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$ be a homomorphism with $\rho\equiv1\bmod\ell^{M}$ on
+$\mathrm{inertiaAbove}(S_0^{c})$ and at every $g$ with $V_i(g)$. Let $S$ be a set of finite
+places and $L$ a set of relations.
+\begin{enumerate}
+\item Let $\cO'$ be a discrete valuation ring, $e:\cO\to\cO'$ and $y\in\cO'$ such that for all
+$\alpha\in\cO'$, $y\mid\alpha-1$ implies $\ell^{M}\mid\sum_{j<\ell^{N}}\alpha^{j}$. For a set $L'$
+of relations let $\mathrm{Sel}_{\mathrm{line}}(L')$ \textup{(}\leanname{selmerOnLine}\textup{)} be
+the module $\mathrm{Sel}(x)$ of Theorem~\ref{thm:p9-descent}(1) for the characters
+$(\lambda_v)_{v\in J}$, the relations $L'$ and the point $x_{P_0}=y$, $x_v=e(s_v(i))y$ for
+$v\ne P_0$. Then
+\begin{multline*}
+\mathrm{relLength}\bigl(\mathrm{Sel}_{\mathrm{line}}(L),\,
+\mathrm{Sel}_{\mathrm{line}}(L\cup\text{ties of }(J\setminus\{P_0\},x,i))\bigr)\\
+\le v_{\cO'}\Bigl(\prod_{v\in J\setminus\{P_0\}}\prod_{b}
+\det\bigl((1+y)\,e\rho((\varphi_v)_b)-1\bigr)\Bigr).
+\end{multline*}
+\item Let $\cO$ be a discrete valuation ring, $M\le N$, and $g_0\in\Gamma_\fE$ such that
+$\rho((\varphi_{P_0})_b)\equiv\rho((g_0)_b)\bmod\ell^{M}$ for both signs. Then, with
+$\mathrm{Sel}(L')=\mathrm{selmerModule}(\rho,S,L',\cO/\ell^{M})$ \textup{(}no twist\textup{)},
+\[
+\mathrm{relLength}\bigl(\mathrm{Sel}(L),\,\mathrm{Sel}(L\cup\text{ties of }(\{P_0\},x,i))\bigr)
+\le\sum_bv_\cO\bigl(\det(\rho((g_0)_b)-1)\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A Frobenius element $\varphi_v$ and the tame generator $\gamma_v$ satisfy the tame relation, and
+on the line the twist is $1+y$ to the power $\lambda_v$ at $\gamma_v$; a cocycle on the line
+therefore satisfies $((1+y)\rho(\varphi_v)-1)\cdot(\text{tie at }v)=0$
+(\leanname{Selmer.IsTiedPrimes.frob_sub_one_smul_tie_eq_zero_of_selmerOnLine}), so the failure of
+the tie at $v$ lies in the kernel of $(1+y)e\rho((\varphi_v)_b)-1$ on
+$(\cO'/\ell^{M})^{\mathsf n}$, whose length is at most the valuation of the determinant. (2) is
+the case $y=0$, $I=\{P_0\}$.
+\end{proof}
+
+The term in (2) is the first prime term of Definition~\ref{def:p9-selmerdatum}; it is the reason
+why $g_0$ and a neighbourhood $W$ of it occur in the tied primes.
+
+\subsubsection*{Stickelberger systems}
+
+\begin{definition}\lean{Selmer.StickelbergerSystem}{New/Congruences/Selmer/StickelbergerSystems}\label{lean:StickelbergerSystem}
+\label{def:p9-stickelberger}
+For a finite set $Q$ of finite places, $\mathrm{Cl}_Q$ \textup{(}\leanname{U1ClassGroup}\textup{)}
+is the group of finite adeles $u$ with $u\bar u=1$ modulo the subgroup generated by the principal
+ones and by those that are units everywhere and congruent to $1$ at the places of\/ $Q$. For a
+function $f$ on $\Gamma_\fE$ and $a\in\Zlbar[\mathrm{Cl}_Q]$,
+$\mathrm{ev}(f,a)=\sum_ca_cf(\mathrm{galoisLift}(c))$ \textup{(}\leanname{groupRingEval};
+\leanname{galoisLift} is a chosen lift through the Artin map\textup{)}. A \emph{Stickelberger
+system} $Y$ for $(\ell,S_0,g_0)$ consists of a continuous homomorphism
+$\theta_Y:\Gamma_\fE\to\Qlbar^{\times}$, trivial on $\mathrm{inertiaAbove}(S_0^{c})$, with
+$\theta_Y(g_0)\ne1$; a list of integers \textup{(}the exponents\textup{)}; and for every finite
+set $Q$ an element $\Theta_Q\in\Zlbar[\mathrm{Cl}_Q]$, such that
+$\mathrm{ev}(1,\Theta_\emptyset)\ne0$ and
+\[
+\mathrm{ev}(\psi,\Theta_{Q\cup\{P\}})=\mathrm{ev}(\psi,\Theta_Q)\cdot
+\prod_{e\in\text{exponents}}\ \prod_{\varepsilon=\pm1}
+\bigl(1-(\theta_Y(\varphi)\psi(\varphi))^{\varepsilon}q_P^{-e}\bigr)
+\]
+for every $Q$, every $P\notin Q$ with $Q\cup\{P\}$ auxiliary for $S_0$, every homomorphism
+$\psi:\Gamma_\fE\to\Qlbar$ from $\Un(1)$ for $(\{v\mid\ell\},Q)$ and every Frobenius element
+$\varphi$ for $q_P$ at a place over $P$. Its number is
+$\beta_Y=v_\ell(\mathrm{ev}(1,\Theta_\emptyset))+\#\text{exponents}\cdot2\,v_\ell(\theta_Y(g_0)-1)$.
+\end{definition}
+
+\begin{proposition}\lean{Selmer.StickelbergerSystem.exists_point_ellVal_universalChar_le}{New/Congruences/Selmer/StickelbergerLine}\label{lean:StickelbergerSystem.exists_point_ellVal_universalChar_le}\label{lean:exists_point_ellVal_universalChar_le}
+\label{prop:p9-stickline}
+Let $Y$ be a Stickelberger system for $(\ell,S_0,g_0)$ and suppose
+\leanname{IsTiedPrimes}$(\ell,S_0,U,W,N,P_0,J,x)$. Let $M,s_0\in\N$ and $\varrho\ge0$ rational with
+$\beta_Y+1<M$, $M\le v_\ell(\theta_Y(\varphi_{P_0})-\theta_Y(g_0))$, $1\le s_0$,
+$2\cdot\#\text{exponents}\cdot\#J\le s_0$, $s_0\varrho<1$ and $M\le N\varrho$. Then there exists
+$y:J\to\Zlbar$ with $\varrho\le v_\ell(y_j)$ for all $j$ such that the polynomial
+$\mathrm{ev}\bigl(g\mapsto\prod_{j\in J}(1+X_j)^{\lambda_j(g)},\Theta_J\bigr)$ has valuation at
+most $\beta_Y+s_0\varrho$ at $y$.
+\end{proposition}
+\begin{proof}
+On the line through $P_0$ the polynomial for $J$ is the polynomial $R_0$ for $\{P_0\}$ times a
+product $R_1$ of Euler factors at the other primes, by the norm relation and the field
+\leanname{char_frob_eq_ite} of the tied primes. In the Gauss valuation of radius $\varrho$,
+$R_0$ has valuation at most $v(R_0(0))\le\beta_Y$: the Euler factor at $P_0$ at the trivial
+character is close to the one at $g_0$ by the hypothesis on $\theta_Y(\varphi_{P_0})$, and
+$q_{P_0}\equiv1$. $R_1$ has Gauss valuation at most $s_0\varrho$ by the count of factors. A
+polynomial of Gauss valuation less than $N\varrho$ takes a value of at most that valuation at some
+point of valuation $\ge\varrho$.
+\end{proof}
+
+\begin{definition}\lean{Selmer.TwistPolynomials}{New/Congruences/Selmer/Line}\label{lean:TwistPolynomials}
+\leanalso{Selmer.IsSmallTwist}{New/Congruences/Selmer/GeneralTheorem}\label{lean:IsSmallTwist}
+\label{def:p9-twistpoly}
+Let $\cO$ be a coefficient ring, $T_i$ \textup{(}$i\in I$\textup{)} Selmer data for $(S_0,g_0)$
+over $\cO$ and $Y_k$ \textup{(}$k\in\mathcal K$\textup{)} Stickelberger systems for
+$(\ell,S_0,g_0)$. For a finite set $Q$ of places, a homomorphism $\psi:\Gamma_\fE\to\Qlbar$ and
+$b\in[0,\infty]$, \leanname{T.TwistedLengthLe}$(Q,\psi,b)$ says: for all large $\cO'\supseteq\cO$
+there is $\psi':\Gamma_\fE\to\cO'$ equal to $\psi$ such that the divisible Selmer length of the
+twist of\/ $T$ by $\psi'$, with ramification allowed at $Q\cup\bar Q$, has normalised length
+$\le b$.
+\begin{enumerate}
+\item \leanname{TwistPolynomials}$(T,Y,s_0,\varrho,N)$, for $s_0,N\in\N$ and a rational
+$\varrho\ge0$, is the type of the following data: a finite set $Q$ auxiliary for $S_0$ with
+$2\#Q\le s_0$; homomorphisms $\lambda_v:\Gamma_\fE\to\Z/\ell^{N}$, $v\in Q$, from $\Un(1)$ for
+$(\{w\mid\ell\},\{v\})$, each taking the value $1$ at some element of inertia above $v$;
+polynomials $P_i,P_k\in\Zlbar[X_v:v\in Q]$ and points $x_i,x_k:Q\to\Zlbar$ with all coordinates
+of valuation $\ge\varrho$, such that $v_\ell(P_i(x_i))\le\beta_{T_i}+s_0\varrho$
+\textup{(}$\beta_{T_i}$ as a normalised length\textup{)} and
+$v_\ell(P_k(x_k))\le\beta_{Y_k}+s_0\varrho$; and for all $\zeta:Q\to\Zlbar$ with
+$\zeta_v^{\ell^{N}}=1$, writing $\psi_\zeta=\prod_v\zeta_v^{\lambda_v}$
+\textup{(}\leanname{pointChar}\textup{)}:
+$\mathrm{ev}(\psi_\zeta,\Theta^{Y_k}_Q)=P_k((\zeta_v-1)_v)$ for all $k$, and for all $i$, if
+$v_\ell(P_i((\zeta_v-1)_v))<\beta_{T_i}+1$ then
+\leanname{TwistedLengthLe}$(Q,\psi_\zeta,v_\ell(P_i((\zeta_v-1)_v)))$ holds for $T_i$.
+\item \leanname{IsSmallTwist}$(T,Y,\varepsilon,Q,\psi)$, for a real $\varepsilon\ge0$: $\psi$ is
+from $\Un(1)$ for $(\{v\mid\ell\},Q)$; $\psi^{\ell^{h}}=1$ for some $h$; for every $v\in Q$ there
+is $g\in\mathrm{inertiaAbove}(\{v\})$ with $\psi(g)\ne1$;
+\leanname{TwistedLengthLe}$(Q,\psi,\beta_{T_i}+\varepsilon)$ for all $i$;
+$v_\ell(\mathrm{ev}(\psi,\Theta^{Y_k}_Q))\le\beta_{Y_k}+\varepsilon$ for all $k$; and
+$\sum_{w\in Q\cup\bar Q}v_\ell(\psi(\gamma_w)-1)\le\varepsilon$ for every choice of tame
+generators $\gamma_w$ at places over the $w$.
+\item \leanname{IsTorsionLevel}$(T,M)$: for all $i$, $\beta_{T_i}+1<M$ \textup{(}normalised\textup{)}
+and $2\abs{\mathsf n_i}v_\cO(\ell^{M})+1$ is less than the order of the residue field of\/ $\cO$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{Selmer.exists_twistPolynomials}{New/Congruences/Selmer/Line}\label{lean:exists_twistPolynomials}
+\leanalso{Selmer.exists_rootsOfUnity_ellVal_eval_le_add}{New/Congruences/Selmer/RootsOfUnity}\label{lean:exists_rootsOfUnity_ellVal_eval_le_add}
+\leanalso{Selmer.exists_anticyclotomic_twist}{New/Congruences/Selmer/GeneralTheorem}\label{lean:exists_anticyclotomic_twist}
+\label{thm:p9-general}
+Let $I$, $\mathcal K$ be finite types and $T$, $Y$ as in Definition~\ref{def:p9-twistpoly}.
+\begin{enumerate}
+\item Suppose $g_0\in\mathrm{inertiaAbove}(S_0\setminus\{v\mid\ell\})$ and
+\leanname{IsTorsionLevel}$(T,M)$. Then there exists $s_0\ge1$ such that for every rational
+$\varrho$ with $0<\varrho$ and $s_0\varrho<1$, for all sufficiently large $N$,
+\leanname{TwistPolynomials}$(T,Y,s_0,\varrho,N)$ is non-empty.
+\item Let $s_0\in\N$, $\varrho>0$ rational, $\beta\ge0$ and $\varepsilon>0$ real. Then there
+exists $h_0\in\N$ such that for all finite types $\sigma$, $\iota$, all polynomials
+$P_i\in\Zlbar[X_j:j\in\sigma]$ and points $x_i:\sigma\to\Zlbar$ \textup{(}$i\in\iota$\textup{)}
+with $\#\sigma\le s_0$, $\varrho\le v_\ell(x_i(j))$ for all $i,j$ and
+$\sum_iv_\ell(P_i(x_i))\le\beta$, there exists $\zeta:\sigma\to\Zlbar$ with
+$\zeta_j^{\ell^{h_0}}=1$, $v_\ell(\zeta_j-1)\le\varrho$ and
+$v_\ell(P_i((\zeta_j-1)_j))\le v_\ell(P_i(x_i))+\varepsilon$ for all $i$.
+\item Suppose $\{v\mid\ell\}\subseteq S_0$,
+$g_0\in\mathrm{inertiaAbove}(S_0\setminus\{v\mid\ell\})$, \leanname{IsTorsionLevel}$(T,M)$,
+$m\ge1$ and $\varepsilon>0$. Then there exist a finite set $Q$ auxiliary for $S_0$ and a
+homomorphism $\psi:\Gamma_\fE\to\Qlbar$ such that
+\leanname{IsSmallTwist}$(T,Y,\varepsilon,Q,\psi^{j})$ holds for every $1\le j\le m$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Theorem~\ref{thm:p9-descent}(2), with a neighbourhood $W$ of $g_0$ on which the conditions
+of Lemma~\ref{lem:p9-untied}(2) and Proposition~\ref{prop:p9-stickline} on the Frobenius element
+at $P_0$ hold, gives tied primes $J$ with $\#J\le s$ for every $N>M$; $Q=J$ and the $\lambda_v$
+are the characters of the tied primes. The polynomial $P_i$ is the sharp polynomial of
+Theorem~\ref{thm:p9-descent}(1) for the datum $T_i$ at the point $x_i$ on the line of slopes,
+where the Selmer module is the tied one up to the cost of removing the ties
+(Lemma~\ref{lem:p9-untied}): its valuation at $x_i$ is at most the global term plus the places
+term plus the first prime term plus the valuation of the tie polynomial, which is at most
+$s_0\varrho$ on a point of valuation $\varrho$. The implication on
+\leanname{TwistedLengthLe} passes from lengths modulo $\ell^{M}$ to divisible coefficients; this
+uses $v(P_i)<\beta_{T_i}+1<M$. The polynomials $P_k$ and points $x_k$ are those of
+Proposition~\ref{prop:p9-stickline}.
+(2) Put $\delta=\min(\varepsilon,1)/(s_0+2)$. The variables are replaced one at a time
+(\leanname{exists_ellVal_eval_update_le_add}): for one variable $j$ there is a root of unity
+$\zeta$ of order dividing $\ell^{h_0}$ with $v_\ell(\zeta-1)\le\varrho$ such that replacing the
+$j$-th coordinate of every point by $\zeta-1$ raises each valuation, and their sum, by at most
+$\delta$, provided the sum $B$ of the valuations satisfies
+$B<\delta\sum_h(h+1)^{-1}$, the sum over the $h<h_0$ for which the roots of unity of order
+$\ell^{h}$ have $v_\ell(\zeta-1)\le\varrho$. Such an $h_0$ exists for $B=\beta+1$ because the
+harmonic series diverges.
+(3) Take $s_0$ from (1), $\varrho$ with $s_0\varrho\le\varepsilon/2$, apply (2) in a form for all
+exponents $j\le m$ (the polynomials $P((1+X)^{j}-1)$) with $\varepsilon/2$, choose $N\ge h_0$ and
+twist polynomials, and let $\psi=\psi_\zeta$. The ramification sum is
+$\sum_vv_\ell(\zeta_v^{j}-1)\le2\#Q\,\varrho\le s_0\varrho$.
+\end{proof}
+
+\subsubsection*{The data of the main summands and of the $L$-values}
+
+\begin{proposition}\lean{Selmer.IsMainSummandLike.eventually_exists_selmerDatum}{New/Congruences/Selmer/MainSummands}\label{lean:IsMainSummandLike.eventually_exists_selmerDatum}\label{lean:eventually_exists_selmerDatum}
+\label{prop:p9-ms-datum}
+Let $\Dat$ be data, $R$ of rank $\mathsf n$ with \leanname{IsMainSummandLike}$(\Dat,h,J,R)$, and
+$w$ a chosen place with $\ell\notin w$, with tame generator $\gamma_w$. Then for all large
+coefficient rings $\cO$ there exists a Selmer datum $T$ for
+$(\mathrm{badPlaces}(\Dat,\ell),\gamma_w)$ over $\cO$ of rank $\mathsf n$ such that $\rho_T$ is a
+lattice in $R$, the places of\/ $T$ are $\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat)$, the local
+relations of\/ $T$ are $\mathrm{crysRelations}(\rho_T)$, and the normalised length of $\beta_T$ is
+at most $(4f+3)\cdot\abs{\mathsf n}\cdot v_\ell(\#\GL_{rt})$.
+\end{proposition}
+\begin{proof}
+For all large $\cO$ there is a lattice $u$ in $R$ whose values span the matrix ring and an
+element $g$ with cyclotomic character $p_l^{\abs{\mathsf n}}$ on which $u$ is a scalar (fields
+(2), (3) of Definition~\ref{def:p9-msl} with \leanname{eventually_exists_isLatticeIn}); field (4)
+gives $\gamma_*$, $\zeta_*$ with $\zeta_*^{2}-1$ a unit
+(\leanname{IsMainSummandLike.exists_mem_inertiaAbove_eq_smul_one_isUnit}). The datum has
+$\rho=u$, the stated places, and $Z_v$ the crystalline cocycles at $v$, whose ranks satisfy the
+bound (3) of Definition~\ref{def:p9-selmerdatum} by
+\leanname{IsMainSummandLike.sum_finrank_crysCocyclesAt_le} (from
+Proposition~\ref{prop:p9-cryscount} and the condition on negative jumps). The global term has
+normalised length at most $\abs{\mathsf n}v_\ell(\#\GL_{rt})$
+(\leanname{IsMainSummandLike.normLength_congruenceTerm_le}, from the scalar element $g$), and the
+places term plus the first prime term at $\gamma_w$ at most
+$(4f+2)\abs{\mathsf n}v_\ell(\#\GL_{rt})$
+(\leanname{IsMainSummandLike.normLength_placeTerms_add_firstPrimeTerms_le}, from field (1)).
+\end{proof}
+
+\begin{proposition}\lean{Data.CriticalPair.exists_isTwistMeasure}{New/Congruences/Selmer/ClassSums}\label{lean:CriticalPair.exists_isTwistMeasure}\label{lean:exists_isTwistMeasure}
+\leanalso{Selmer.exists_tameChar_invAvatar_eq}{New/Congruences/Selmer/ClassSums}\label{lean:exists_tameChar_invAvatar_eq}
+\leanalso{Selmer.exists_stickelbergerSystem_β_le_and_norm_eq}{New/Congruences/Selmer/LValueSystems}\label{lean:exists_stickelbergerSystem_β_le_and_norm_eq}
+\label{prop:p9-lvalues}
+\begin{enumerate}
+\item Let $\mathfrak p=(\nu,z)$ be a ramified pair. There exists
+$F:\{\text{tame characters}\}\to\C$ such that $F$ is the integral algebraic part of
+Lemma~\leanref{Data.CriticalPair.isIntegralMeasure_integralAlgebraicPart} whenever
+\leanname{HasLiftRank} holds for $\mathfrak p$, and such that $F$ is a twist measure
+\textup{(}\leanname{IsTwistMeasure}$(I,m',F)$\textup{)} with $I=\{0,1\}$, $m'=1$ if $z=1$ and
+$I=\{z\}$, $m'=0$ otherwise: $F(1)\ne0$; $F$ is an integral measure at every tame character; if
+$\tw'$ differs from $\tw$ only by one more place $v$ in its modulus, then
+$F(\tw')=F(\tw)\prod_{l\in I}\prod_{\varepsilon=\pm1}(1-a_v(\nu\tw)^{\varepsilon}q_v^{-l})$; and
+for every twist $\tw$,
+$F(\tw)=F(1)\cdot(\Nm Q_\tw)^{m'}\cdot\mathfrak p.\mathrm{ratio}(\tw)^{m'+1}$.
+\item Let $I$ be auxiliary for $\mathrm{badPlaces}(\Dat,\ell)$ and $\psi:\Gamma_\fE\to\Qlbar$ a
+homomorphism from $\Un(1)$ for $(\{v\mid\ell\},I)$. Then there is a tame character $\tw$ with
+$Q_\tw=I$ and $\psi=\psi_\tw$.
+\item Let $w$ be a chosen place with $\ell\notin w$, $\mathfrak p$ a ramified pair and
+$\delta$ a sign. Then there is a Stickelberger system $Y$ for
+$(\ell,\mathrm{badPlaces}(\Dat,\ell),\gamma_w)$ with
+$\beta_Y\le v_\ell(\mathrm{ev}(1,\Theta_\emptyset))+4v_\ell(q_w-1)$ such that for every twist
+$\tw$ with $Q_\tw$ auxiliary and $\psi_\tw$ from $\Un(1)$ for $(\{v\mid\ell\},Q_\tw)$:
+$\norm{\mathrm{ev}(\psi_\tw,\Theta_{Q_\tw})}=\norm{\mathrm{ev}(1,\Theta_\emptyset)}\cdot
+\norm{\iota_\ell(\mathfrak p.\mathrm{ratio}(\tw,\delta))}^{e}$, with $e=2$ if $z=1$ and $e=1$
+otherwise.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) For $z>1$ the function is the integral algebraic part, whose value at a twist is the central
+$L$-value divided by a period by Lemma~\leanref{Data.CriticalPair.ratio_eq_algPart_div}; the Euler factor at a new
+place is the factor removed from the partial $L$-function. For $z=1$ the file gives a separate
+construction (\leanname{exists_isTwistMeasure_of_z_eq_one}). (2) The idele character $\eta$ of
+$\psi$ is trivial on rational points and on the integral points congruent to $1$ at $I$, hence
+is a character with tame part at $I$; the Artin map is surjective
+(Input~\leanref{artinMap_surjective}). (3) $\theta_Y$ is the avatar of the character of the pair
+(with the sign), unramified outside the bad places and non-trivial at $\gamma_w$ since
+$\mathfrak p$ is ramified; the elements $\Theta_Q$ are obtained from $F$ as measures on
+$\mathrm{Cl}_Q$; the norm relation is the third property of $F$ read through (2), and the norm
+identity is the fourth; $2\cdot\#I\cdot v_\ell(\theta_Y(\gamma_w)-1)\le4v_\ell(q_w-1)$.
+\end{proof}
+
+\begin{theorem}[Twisting theorem]\lean{Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe}{New/Congruences/Selmer/TwistingTheorem}\label{lean:exists_mFoldTwist_hasDivisibleSelmerLengthLe}
+\label{thm:p9-twisting}
+Let $\Dat$ be data, $\iota$ an isomorphism for $\ell$, $I$ a finite type and $R_i$, $i\in I$,
+$\ell$-adic representations of ranks $\mathsf r_i$ such that for each $i$ there are $h$ and $J$
+with \leanname{IsMainSummandLike}$(\Dat,h,J,R_i)$. Then there exists an $m$-fold twist $\tau$
+such that for every $1\le j\le m$, with $\tw=\tau^{j}$:
+\begin{enumerate}
+\item \leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q_\tw,\psi_\tw,e^{\mathrm{tw}}_\ell)$;
+\item for every $i$ there are $\gamma\in\Gamma_\fE$ and $\zeta\in\Zlbar$ with
+\leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R_i,Q_\tw,\gamma,\zeta,e^{\mathrm{tw}}_\ell)$;
+\item for every ramified pair $\mathfrak p$ and every sign $\epsilon$,
+$v_\ell\bigl(\iota(\mathfrak p.\mathrm{ratio}(\tw,\epsilon))\bigr)\le e^{\mathrm{tw}}_\ell$.
+\end{enumerate}
+Here $e^{\mathrm{tw}}_\ell=(4f+3)\cdot r\cdot v_\ell(\#\GL_{rt})+(1/2)^{\ell}$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item Take a chosen place $w_0$ above $\pz\po$ prime to $\ell$, with $q_{w_0}=p_{i_0}$
+(\leanname{exists_chosen_notMem_placesDividing}), and $g_0$ its tame generator. Write
+$c=(4f+3)\,r\,v_\ell(\#\GL_{rt})$ and $\varepsilon=(1/2)^{\ell}$.
+\item Proposition~\ref{prop:p9-ms-datum}, at one coefficient ring $\cO$ good for all $i$, gives
+Selmer data $T_i$ with $\beta_{T_i}\le c$ and \leanname{IsTorsionLevel}$(T,c+2)$; the ranks are at
+most $r$.
+\item For each ramified pair and sign, Proposition~\ref{prop:p9-lvalues}(3) gives a Stickelberger
+system; there are finitely many.
+\item Theorem~\ref{thm:p9-general}(3) gives $Q$ and $\psi$ with
+\leanname{IsSmallTwist}$(T,Y,\varepsilon,Q,\psi^{j})$ for $1\le j\le m$. By
+Proposition~\ref{prop:p9-lvalues}(2), $\psi=\psi_\tau$ for a tame character $\tau$ with modulus
+$Q$, and the powers of $\psi$ are the avatars of the powers of $\tau$. Since $\psi^{j}$ is
+ramified at every $v\in Q$, the tame part of $\tau$ has $j$-th power $\ne1$ at $v$: $\tau$ is an
+$m$-fold twist.
+\item (1) follows from the ramification sum and $\varepsilon\le e^{\mathrm{tw}}_\ell$. (2): with
+$\gamma=\gamma_*$ and $\zeta=\zeta_*$ of\/ $T_i$, the twisted length bound
+$\beta_{T_i}+\varepsilon\le c+\varepsilon$ is the bound of
+Definition~\ref{def:p9-selmerlength}, the local relations being the crystalline relations.
+(3): by the norm identity of the system and its bound, the valuation is at most
+$4v_\ell(q_{w_0}-1)+\varepsilon$, and $v_\ell(p_{i_0}-1)\le v_\ell(\#\GL_{rt})$
+(\leanname{ellVal_levelPrime_pow_sub_one_le}). \qedhere
+\end{enumerate}
+\end{proof}
+\subsection{The local loss above $\ell$}\label{ssec:p9-localloss}
+
+Files of \leanfile{New/Congruences/LocalLoss}: \leanfile{Basic} (661 lines), \emph{Local loss above
+$\ell$: main summand weights, b-places, crystalline relations and crystalline colength};
+\leanfile{CrystallineCocycles} (649), \emph{Crystalline cocycles and the defect of a crystalline
+lattice at a place above $\ell$}; \leanfile{CrystallineDefect} (669), \emph{The defect of the dual of
+a summand at a place above $\ell$}; \leanfile{TateDualBound} (272), \emph{A bound for
+non-crystalline cocycles modulo $\ell^{m}$ by the Tate dual lattice}; \leanfile{LocalLattices}
+(273), \emph{Tame classes from roots of unity and lattices read at a place above $\ell$}. The
+subsection works at one place $v\mid\ell$ of\/ $\fE$: $\Gamma$ is a topological group with a map
+$j$ to $G_\ell=\Gal(\Qlbar/\Q_\ell)$ of open image \textup{(}\leanname{OverGp}\textup{)}, in the
+application the decomposition group at the chosen place over $v$; a \emph{lattice} $L$ is a free
+module of finite rank over a coefficient ring $\cO$ with an action of\/ $\Gamma$
+\textup{(}\leanname{GalLattice}\textup{)}; a \emph{coefficient embedding} $\gamma$ is a
+$\Z_\ell$-algebra map $\cO\to\C_\ell$; $Z_f(L)$ is the module of crystalline cocycles
+\textup{(}\leanname{Period.crysCocycles}, \leanfile{Lib/PadicHodge/BlochKato}\textup{)}.
+
+\begin{definition}\lean{Selmer.defectBound}{New/Congruences/LocalLoss/Basic}\label{lean:defectBound}
+\label{def:p9-defectbound}\label{def:p9-crysrel}\label{def:p9-inclass}
+\begin{enumerate}
+\item For natural numbers $h,b_1,l$,
+$\mathrm{crystallineLoss}(h,b_1,l)=v_l\bigl((2b_1)!\cdot(\prod_{b_1-30h^{3}<k'\le b_1+30h^{3}}k')^{h^{3}}
+\bigr)$ \textup{(}truncated subtraction\textup{)}. For data $\Dat$ and a natural number $l$,
+\[
+\mathrm{defectBound}(\Dat,l)=10^{6}\cdot\Bigl(\frac mk\cdot\bigl(b_{\N}\cdot v_l(\Mlev)
++\mathrm{crystallineLoss}(\hgap,b_{\N},l)\bigr)\Bigr),
+\]
+a non-negative real.
+\item For $u:\Gamma_\fE\to M_{\mathsf n}(\cO)$, \leanname{crysRelations}$(u)$ is the union over
+$v\mid\ell$ of the linear relations that hold on the crystalline cocycles of the restriction of
+$u$ to the decomposition group at the chosen place over $v$ \textup{(}\leanname{crysCocyclesAt};
+the \emph{local lattice} \leanname{localLattice}$(u,v)$ is $\cO^{\mathsf n}$ with this
+action\textup{)}, extended by zero. For a family $w_x:\Gamma_\fE\to M_{\mathsf c}(\cO)$,
+$\mathrm{crystallineColength}(u,w,\mu)$ is the relative length of the Ribet cocycles of $(w,u)$
+modulo $\ell^{\mu}$ with respect to the functions obeying $\mathrm{crysRelations}(u)$.
+\item \textup{(}\leanfile{Lib/ClassField/LocalDuality/CrystallineDuality}\textup{)} For a filter
+$F$ on $\Gamma$, a relation $\mathcal K$ between $\Gamma$ and $\cO[X]$ and a family $U$ of finite
+sets of integers indexed by the coefficient embeddings, a lattice $Y$ is in the class
+\leanname{InClass}$(F,\mathcal K,U)$ if it is admissible for the filter generated by $F$ and the
+neighbourhoods of\/ $1$, all its jumps at $\gamma$ lie in $U_\gamma$, and $Q$ kills
+$\varsigma$ on $Y$ whenever $\mathcal K(\varsigma,Q)$ and $\varsigma$ is inertial; for $F=\top$,
+$\mathcal K=\bot$ this says that $Y$ is crystalline with jumps in $U$. For a class $\mathcal Q$ of
+lattices, \leanname{cupOrthogonal}$(\mathcal Q,L)$ is the module of functions
+$c:\Gamma\to L$ whose cup product with every crystalline cocycle of every $Y\in\mathcal Q$, under
+every pairing of\/ $Y$ and $L$ into a Tate twist, is a coboundary modulo the exponent of the
+pairing; $\mathrm{dualDefect}(\mathcal Q,L)=\mathrm{relLength}(Z_f(L),\mathrm{cupOrthogonal}
+(\mathcal Q,L))$; and $L$ \emph{has cup exponent} $e$ for $\mathcal Q$
+\textup{(}\leanname{HasCupExponent}\textup{)} if\/ $\ell^{e}Z_f(L)\subseteq
+\mathrm{cupOrthogonal}(\mathcal Q,L)$.
+\end{enumerate}
+\end{definition}
+
+The idea: a Ribet cocycle of a lattice $\rho$ restricted to a decomposition group above $\ell$
+pairs trivially, under local Tate duality, with the crystalline classes of the Tate dual only up
+to an error, because it is known to be orthogonal only to the cocycles that come from the
+lattices $u_x$ of the class. The colength of the crystalline cocycles in the Ribet cocycles is
+therefore at most the defect of the Tate dual, and the defect is bounded by an exponent $e$ such
+that $\ell^{e}$ times every crystalline class of the dual lifts to a crystalline extension by
+every lattice of the class; this lifting problem is the subject of
+Subsection~\ref{ssec:p9-lifting}.
+
+\begin{proposition}\lean{Selmer.finrank_crysCocycles_eq_add_neg_jumps}{New/Congruences/LocalLoss/CrystallineCocycles}\label{lean:finrank_crysCocycles_eq_add_neg_jumps}
+\label{prop:p9-cryscount}
+Let $L$ be a lattice over $\cO$ for $\Gamma$, $e:\fE\to\Qlbar$ a ring homomorphism such that
+$j$ is an open embedding with image the stabiliser of $e(\fE)$
+\textup{(}\leanname{IsCompletionGroup}\textup{)}, and $J$ a family of multisets of integers
+indexed by the embeddings $\fE\to\C$. Suppose $L$ is potentially crystalline and has the jumps
+$J(\iota_\ell^{-1}g^{-1}e)$ at the coefficient embedding of $g$, for every $g\in G_\ell$. Then
+\[
+\rk_\cO Z_f(L)=\rk_\cO L+\sum_{\sigma}\#\{u\in J_\sigma:u<0\},
+\]
+the sum over the distinct embeddings $\sigma:\fE\to\C$ of the form $\iota_\ell^{-1}g^{-1}e$,
+$g\in G_\ell$, each taken once; the elements of the multiset $J_\sigma$ are counted with
+multiplicity.
+\end{proposition}
+\begin{proof}
+By Input~\leanref{crysCocycles.finrank_eq} the rank over $\Z_\ell$ of $Z_f(L)$ is the rank of $L$
+plus the number of negative jumps of $L$ as a $\Z_\ell$-lattice; these are the union of the jumps
+at the coefficient embeddings (Input~\leanref{IsPotentiallyCrystalline.exists_hasJumps} and
+\leanname{sum_jump_eq_jump_overZp}), and the coefficient embeddings over one complex embedding of
+$\fE$ are counted by $[\cO:\Z_\ell]$ divided by the local degree.
+\end{proof}
+
+\begin{theorem}\lean{Selmer.normLength_dualDefect_le_of_crystallineSizes}{New/Congruences/LocalLoss/CrystallineCocycles}\label{lean:normLength_dualDefect_le_of_crystallineSizes}
+\leanalso{Selmer.crystallineSizes_data}{New/Congruences/LocalLoss/CrystallineDefect}\label{lean:crystallineSizes_data}
+\label{thm:p9-sizes}
+\begin{enumerate}
+\item Let \leanname{CrystallineSizes}$(Q,m_1,h,G_1,b_1,\delta,\eta,W)$ hold: $0<Q$;
+$99(Q^{2}+(W+1)Q+Q+W+m_1)\le h$; $99h^{3}\le G_1$; $99(G_1h^{3}+G_1)\le b_1$;
+$2\log(4b_1)<m_1$; $\delta<\eta$; $99((\eta+W)Q+\eta+h)\le h^{3}$. Let $L$ be a lattice, $\mu\in\N$,
+$\mathrm{th}$ a predicate and $\varepsilon$ a sign on the coefficient embeddings, $U,U'$ families
+of finite sets of integers, $y\ge0$ real, $\mathfrak k$ a Kummer chart of\/ $\Gamma$ and $\zeta$ a
+letter root of it. Write $\lambda=\mathrm{crystallineLoss}(h,b_1,\ell)$ and
+$a_\gamma=\delta+b_1$ if\/ $\mathrm{th}(\gamma)$, $a_\gamma=\delta+G_1$ otherwise. Suppose:
+$U_\gamma\subseteq[-\eta,\eta]\cup-\varepsilon(\gamma)[a_\gamma,a_\gamma+W]$ and
+$U'_\gamma\subseteq[-\eta,\eta]\cup\varepsilon(\gamma)[a_\gamma,a_\gamma+W]$ for every $\gamma$;
+$L\in\mathrm{InClass}(\top,\bot,U')$; \leanname{HasFewLowJumps}$(L,h,\mu,\eta,U,U')$ holds or
+$U'_\gamma\subseteq[-\eta,0]$ for every $\gamma$;
+$10^{5}\bigl(\rk_\cO L\cdot(\floor{2\lambda/Q}\cdot m_1)+\mu\lambda\bigr)\le y$; $j$ is an open
+embedding; and the chart reads the letters $\gamma(\zeta)$ thickly
+\textup{(}\leanname{LettersReadThick}\textup{)}. Then the normalised length of\/
+$\mathrm{dualDefect}(\mathrm{InClass}(\top,\bot,U),L)$ is at most $[G_\ell:j(\Gamma)]\cdot y$.
+\item For data $\Dat$ and $i\le m$, \leanname{CrystallineSizes} holds for $Q=k\,t$, $m_1=m$,
+$h=\hgap$, $G_1=a/\xone$, $b_1=b_{\N}$, $\delta=i\gap+\hgap-2t$, $\eta=(\hgap)^{2}+1$, $W=4t$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) A cup exponent $\kappa$ gives the defect bound
+$[G_\ell:j(\Gamma)]\cdot\rk L\cdot2\kappa$, since $\rk Z_f(L)\le2[G_\ell:j\Gamma]\rk L$
+(\leanname{normLength_dualDefect_le_of_hasCupExponent}). With $K_1=\floor{2\lambda/Q}$ the file
+uses $2b_1<\ell(\lambda+1)$, that a multiple of $\ell$ in $(b_1-30h^{3},b_1+30h^{3}]$ forces
+$h^{3}\le\lambda$, and $2\lambda<K_1Q+Q$, and distinguishes three cases. If $\ell\le Q$: the
+statement for any pattern (Theorem~\ref{thm:p9-cupbounds}(2), through
+\leanname{Selmer.LettersReadThick.hasCupExponent_of_le}) gives the exponent
+$10^{4}K_1(\floor{\log_\ell h^{3}}+1)$, and $\floor{\log_\ell h^{3}}<m_1$. If $\ell>Q$ the chart is
+unramified; if moreover $h^{3}\le\lambda$, the sparse thick statement
+(Theorem~\ref{thm:p9-cupbounds}(2), through
+\leanname{Selmer.CrystallineSizes.hasCupExponent_of_cube_le}) gives the exponent $10^{4}K_1m_1$.
+If $\ell>Q$ and $\lambda<h^{3}$, no multiple of $\ell$ lies near $b_1$, the gap condition holds at
+every letter, and the defect is bounded directly
+(\leanname{Selmer.normLength_dualDefect_le_of_noMultipleNear}, from
+Theorem~\ref{thm:p9-cupbounds}(1)); the few low jumps contribute $\mu\lambda$. (2) Seven comparisons \LOG.
+\end{proof}
+
+\begin{theorem}[Local loss]\lean{Selmer.summand_defect_le_at_place}{New/Congruences/LocalLoss/CrystallineDefect}\label{lean:summand_defect_le_at_place}
+\leanalso{Selmer.relLength_ribetCocycles_le}{New/Congruences/LocalLoss/TateDualBound}\label{lean:relLength_ribetCocycles_le}
+\leanalso{Selmer.hasJumps_and_inClass_localLattice}{New/Congruences/LocalLoss/LocalLattices}\label{lean:hasJumps_and_inClass_localLattice}
+\label{thm:p9-localloss}
+\begin{enumerate}
+\item Let $\Dat$ be data, $e:\fE\to\Qlbar$ with \leanname{IsCompletionGroup}$(e,j)$, $r_0,t'\in\N$
+and $J$ jumps with \leanname{IsMainSummandWeights}$(\Dat,r_0,t',J)$. Then for all large $\cO$: for
+all lattices $L_c$ indexed by $c\in\{\mathrm{none}\}\cup\{0,\dots,t'-1\}$, and all $F$,
+$\mathcal K$, $U$ such that
+\textup{(a)} either $\ell\in\{\pz,\po\}$ and for every inertial $\varsigma\in\Gamma$ the relation
+$\mathcal K(\varsigma,\cdot)$ is of tame type
+\textup{(}\leanname{IsTameType}$(\ell,r,(r+t)r,\cdot)$, Theorem~\ref{thm:p9-cupbounds}(3)\textup{)},
+or $F=\top$ and $\mathcal K=\bot$;
+\textup{(b)} every $u\in U_\gamma$ is a jump at $\gamma$ of some $L_i$;
+\textup{(c)} $L_{\mathrm{none}}$ has the jumps $J(\iota_\ell^{-1}g^{-1}e)$ and $L_{c'}$ the single
+jump $c'$, at the coefficient embedding of every $g\in G_\ell$;
+\textup{(d)} $\rk_\cO L_{\mathrm{none}}=r_0$:
+for every $c$ with $L_c\in\mathrm{InClass}(F,\mathcal K,U)$, the normalised length of\/
+$\mathrm{dualDefect}(\mathrm{InClass}(F,\mathcal K,U),L_c^{\vee}(1))$ is at most
+$[G_\ell:j(\Gamma)]\cdot\rk_\cO L_c\cdot\mathrm{defectBound}(\Dat,\ell)/x'_c$, with
+$x'_{\mathrm{none}}=1$ and $x'_{c'}=t$.
+\item Let $X$ be a finite type, $R$ the ring of integers of a finite extension of\/ $\Q_\ell$,
+$j$ an open embedding, $\eta_0:\Gamma\to\mathsf G$ a homomorphism to a group, and
+$u_x:\mathsf G\to M_{\mathsf n}(R)$, $\rho:\mathsf G\to M_{\mathsf d}(R)$ homomorphisms such that
+the lattices of the $u_x\circ\eta_0$ and of $\rho\circ\eta_0$ are in a class
+$\mathcal C=\mathrm{InClass}(F,\mathcal K,U)$. Then for every $\nu$, the relative length of the
+Ribet cocycles of $(u,\rho)$ modulo $\ell^{\nu}$ with respect to the functions whose restriction
+along $\eta_0$ obeys the relations of\/ $Z_f$ of the lattice $L$ of $\rho\circ\eta_0$ is at most
+$\mathrm{dualDefect}(\mathcal C,L^{\vee}(1))$.
+\item Let $R$ be an $\ell$-adic representation with
+\leanname{IsConjSelfDualOfLevel}$(\Dat,h,J,S,R)$, in a class of representations that contains the
+representations concerned \textup{(}a hypothesis $\mathfrak R(R)$\textup{)}, $u$ a lattice in $R$
+over $\cO$ and $w\mid\ell$. Then the local lattice of $u$ at $w$ has the jumps
+$J(\iota_\ell^{-1}g^{-1}e_w)$ at the coefficient embedding of every $g\in G_\ell$, and lies in
+$\mathrm{InClass}(\mathrm{crystallinityFilter}(w),\mathrm{KillsAboveM}(\mathfrak R,w),
+\mathrm{jumpSetAt}(J,w))$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The file assembles the hypotheses into the structure \leanname{Selmer.IsSummandClass} and
+distinguishes two cases. If $\ell\in\{\pz,\po\}$ the class is tame and
+Theorem~\ref{thm:p9-cupbounds}(3) gives a cup exponent bounded through
+$b_{\N}v_\ell(\Mlev)$ (\leanname{Selmer.normLength_dualDefect_le_defectBound_of_isTameType}).
+Otherwise Theorem~\ref{thm:p9-sizes} applies to the Tate dual: the jumps of a main summand and of
+the characters lie in the windows of the statement by the field \leanname{low_or_high} of
+\leanname{IsMainSummandWeights}, with $\mathrm{th}$ the b-places; the signs are read by a Kummer
+chart that separates the b-places (\leanname{Selmer.eventually_exists_lettersReadThick}, which
+uses the sparseness of the b-places, the field \leanname{sparse} of the parameters); the few low
+jumps are the fields \leanname{card_small_le} and \leanname{card_neg_le}
+(\leanname{Selmer.hasFewLowJumps_tateDual_of_isMainSummandWeights}); the resulting $y$ is at most
+the defect bound (\leanname{Selmer.crystalline_bound_le_defectBound}). (2) A Ribet cocycle
+restricted to $\Gamma$ comes from a class in the sense of \leanname{Selmer.ComesFromClass}: it is
+obtained from an extension of lattices inside a sum of the $u_x$, hence is cup-orthogonal to the
+crystalline cocycles of the Tate dual up to the defect; local duality
+(\leanname{Selmer.exists_perfect_pairing}, \leanfile{Lib/ClassField/LocalDuality/CrystallineDuality})
+turns this into the length bound (\leanname{Selmer.relLength_le_of_comesFromClass}). (3) The jumps
+are those of the level condition (\leanname{HasJumpsAt}), read at the chosen place; admissibility
+and the killing polynomials above $\Mlev$ come from \leanname{IsFiniteTypeAt} and
+\leanname{IsGoodAt}.
+\end{proof}
+\subsection{Lifting crystalline extension classes in large weight}\label{ssec:p9-lifting}
+
+Files of \leanfile{New/Congruences/Lifting}: \leanfile{ExponentLattices} (1184 lines),
+\emph{Lattices with prescribed orders, depth steps and the depth lemma}; \leanfile{HodgeExpansion}
+(774), \emph{Exponents of lattice elements in a Hodge basis and the length of one step on a line};
+\leanfile{CupProductBound} (1248), \emph{Sides of a pairing, cokernel killers and the pairing lemma
+for cup products}; \leanfile{SidePoints} (845), \emph{Jump windows, the gap condition and points of
+the sides of a Kummer chart}; \leanfile{TameCharts} (638), \emph{Tame Kummer charts and the power of
+$p$ that kills cokernels of Kisin modules}; \leanfile{LongGap} (477), \emph{The long gap lemma for a
+side of a Kummer chart, by expansion in powers of $E$}; \leanfile{SafeMoves} (826), \emph{Safe moves
+and the walk for pairings of sides of a Kummer chart}; \leanfile{CutExponentBounds} (1052),
+\emph{Exponent bounds by cuts for paired sides of a Kummer chart: sparse thick letters, two sizes};
+\leanfile{DeepPoints} (411), \emph{Deep points and scaled cup coboundaries for a gap below zero or
+nonpositive jumps}; \leanfile{FewLowJumps} (1030), \emph{Few low jumps: length lost to depth and a
+submodule cupping to zero}; \leanfile{CupOrthogonalityBounds} (600), \emph{From sides to lattices:
+few low jumps, b-letters and tame types}. The folder is $p$-adic Hodge theory at one prime, written
+$p$ in these files ($p=\ell$ in the application); it rests on the Kisin modules over a Kummer
+chart of \leanfile{Lib/PadicHodge/Kisin}. Its results are used only through
+Theorem~\ref{thm:p9-cupbounds}.
+
+\subsubsection*{Setting and vocabulary} $\Gamma$ is a group with a homomorphism $j$ to
+$G_p=\Gal(\Qlbar[p]/\Q_p)$. A \emph{Kummer chart} $\mathfrak k$ of\/ $\Gamma$
+\textup{(}\leanname{KummerChart}, \leanfile{Lib/PadicHodge/Kisin/KummerChartExistence}\textup{)}
+consists of a positive integer $f$, an embedding of $\mathcal S=W(\F_{p^{f}})[[z]]$ into
+$A_{\inf}$, an element $E=z^{e}\cdot(\text{unit})+p$ of\/ $\mathcal S$ generating the kernel of
+$\theta$, and a subgroup $\Gamma'$ of\/ $\Gamma$ of index prime to $p$ compatible with the chart;
+it is \emph{unramified} if $E=z+p$ and $e=1$, and its \emph{different bound} $d_{\mathfrak k}$ is
+$0$ if $e=1$ and $v_p(e)+1$ otherwise. The \emph{letters} are the elements of\/
+$\F_{p^{f}}^{\times}$, permuted by Frobenius $i\mapsto i^{p}$. A \emph{letter root} is
+$\zeta\in\cO$ with $\zeta^{p^{f}-1}=1$; a coefficient embedding $g$ lies \emph{above} the letter
+$i$ if $g(\zeta)$ is $\theta$ of the Teichm\"uller lift of $i$. For a family $U$ of finite sets of
+integers on the coefficient embeddings, $U[i]=\{0\}\cup\bigcup_{g\text{ above }i}U(g)$
+\textup{(}\leanname{letterJumps}\textup{)}. For natural numbers $\eta,b,W$, a sign $\varepsilon$
+and a finite set $U$ of integers, $U$ \emph{fits the windows}, written
+$U\subseteq[-\eta,\eta]\cup\varepsilon[b,b+W]$ \textup{(}\leanname{FitsWindows}\textup{)}, if every
+$u\in U$ has $\abs u\le\eta$ or $b\le\varepsilon u\le b+W$. The \emph{gap condition}
+\leanname{NoMultipleNear}$(p,n,b)$ says that $p\nmid y$ for every integer $y\ne0$ with
+$\abs y\le n$ or $\abs{y-b}\le n$ or $\abs{y+b}\le n$. A \emph{side} $S$ over $(\cO,\zeta)$
+\textup{(}\leanname{KummerChart.PairingSide}\textup{)} is a lattice $Y$ in a class
+$\mathrm{InClass}(\Gamma',\bot,\cdot)$ with jump sets $U_S(i)\ni0$ at the letters, a lattice $C_S$
+of parameters and an $\cO$-linear map from $C_S$ to $Z_f(Y)$. For a pairing $P$ of two sides and
+$c\in C_S$, $c'\in C_{S'}$, \leanname{IsScaledCupCoboundary}$(e,c,c')$ says that for every
+topology on $\Gamma$ making $j$ an open embedding, the cup product under $P$ of the cocycle of $c$
+with $p^{e}$ times the cocycle of $c'$ is a coboundary. The \emph{universal side}
+\textup{(}\leanname{universalSide}\textup{)} of a lattice $L\in\mathrm{InClass}(F,\bot,U)$ has
+$Y=L$, jump sets $U[i]$, $C=Z_f(L)$ and the identity map.
+
+\subsubsection*{The idea} Let $Y$ and $L$ be crystalline lattices whose jumps lie, at each letter,
+in a low window $[-\eta,\eta]$ and a far window around $\pm b_i$, with opposite signs for the two
+lattices, so that the jumps of the Tate dual of $Y\otimes L$ again lie in such windows. The cup
+product of a crystalline class of $Y$ and one of $L$ is a class of an extension of the Tate dual
+of $Y\otimes L$; it is a coboundary if the two classes can be represented by \emph{points}:
+elements of the localised Kisin modules of the extensions that lift the classes and have
+prescribed orders of vanishing along the Hodge filtration at each letter, such that the pairing
+of the points lies in the Kisin module of the Tate dual. A point with larger orders is obtained
+from one with smaller orders by operators of a cost $c_a(n)=v_p(n)+d_{\mathfrak k}+3a$ in powers
+of $p$, one for each step of the filtration in each window (the depth lemma). The exponents of
+the statements below are sums of such costs over the windows: the factors $n$ are the integers
+near $0$ and near $\pm b_i$, which is why the crystalline loss is the $\ell$-adic valuation of a
+product of the integers in $(b-30h^{3},b+30h^{3}]$ and of $(2b)!$.
+
+\begin{lemma}\lean{Lift.KummerChart.pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:KummerChart.pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary}\label{lean:pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary}
+\label{lem:p9-sides-lattices}
+Let $\Gamma$ carry a topology for which $j$ is an open embedding, $\mathfrak k$ a Kummer chart
+of\/ $\Gamma$, $\zeta$ a letter root in $\cO$, $F$ a filter on $\Gamma$ every member of which
+contains $\Gamma'$, $\mathcal Q$ a class of lattices contained in $\mathrm{InClass}(F,\bot,U)$,
+$L\in\mathrm{InClass}(F,\bot,U')$, $e\in\N$ and $x\in Z_f(L)$. If for every $Y\in\mathcal Q$,
+every pairing $P$ of the universal sides of\/ $Y$ and $L$ and every $c\in Z_f(Y)$,
+\leanname{IsScaledCupCoboundary}$(e,c,x)$ holds, then
+$p^{e}\cdot x\in\mathrm{cupOrthogonal}(\mathcal Q,L)$.
+\end{lemma}
+\begin{proof}
+A pairing of $Y$ and $L$ is a pairing of the universal sides, whose cocycle maps are the
+identity; the claim is the definition of \leanname{cupOrthogonal}.
+\end{proof}
+
+\begin{theorem}[Cup exponents]\lean{Lift.KummerChart.dualDefect_eq_zero_and_dualDefect_le}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:KummerChart.dualDefect_eq_zero_and_dualDefect_le}\label{lean:dualDefect_eq_zero_and_dualDefect_le}
+\leanalso{Lift.KummerChart.hasCupExponent_any_pattern}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:KummerChart.hasCupExponent_any_pattern}\label{lean:hasCupExponent_any_pattern}
+\leanalso{Lift.KummerChart.hasCupExponent_sparse_thick}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:KummerChart.hasCupExponent_sparse_thick}\label{lean:hasCupExponent_sparse_thick}
+\leanalso{Lift.hasCupExponent_of_isTameType}{New/Congruences/Lifting/CupOrthogonalityBounds}\label{lean:hasCupExponent_of_isTameType}
+\label{thm:p9-cupbounds}
+Let $\Gamma$ carry a topology for which $j$ is an open embedding, $\cO$ a coefficient ring, $L$ a
+lattice, and $U,U'$ families of finite sets of integers on the coefficient embeddings. In
+\textup{(1)} and \textup{(2)}, $\mathfrak k$ is a Kummer chart of\/ $\Gamma$, $\zeta$ a letter
+root in $\cO$, and $L\in\mathrm{InClass}(\top,\bot,U')$.
+\begin{enumerate}
+\item \textup{(Few low jumps.)} Let $a,\eta,W\in\N$, $b_i\in\N$ and signs $\varepsilon_i$ for the
+letters $i$. Suppose $\mathfrak k$ is unramified, $5\le p$, $1\le\eta$, and for every letter $i$:
+$b_i+W+\eta\le(p-3)a$; $6(a+\eta+W)<b_i$; \leanname{NoMultipleNear}$(p,6(a+\eta+W),b_i)$;
+$U[i]\subseteq[-\eta,\eta]\cup-\varepsilon_i[b_i,b_i+W]$; and
+$U'[i]\subseteq[-\eta,\eta]\cup\varepsilon_i[b_i,b_i+W]$. Then:
+\textup{(a)} if no element of any $U(g)$ or $U'(g)$ lies in $[-a,0)$, or if\/
+$U'(g)\subseteq[-\eta,0]$ for every $g$, then
+$\mathrm{dualDefect}(\mathrm{InClass}(\top,\bot,U),L)=0$;
+\textup{(b)} for every $m\in\N$ such that the number of jumps of $L$ in $[-\eta,\eta]$ at every
+coefficient embedding is at most $m$,
+$\mathrm{dualDefect}(\mathrm{InClass}(\top,\bot,U),L)\le
+11\bigl(f\,(m(a+1)+\rk_\cO L\cdot(W+1))\bigr)\cdot\len_\cO(\cO/p\cO)$.
+\item \textup{(Two sizes.)} Let \leanname{IsBLetter} be a predicate on the letters,
+$\varepsilon_i$ signs, $G,b\in\N$ and $\beta_i=b$ if $i$ is a b-letter, $\beta_i=G$ otherwise;
+let $\eta,V\in\N$ with $1\le\eta$, and suppose
+$U[i]\subseteq[-\eta,\eta]\cup-\varepsilon_i[\beta_i,\beta_i+V]$ and
+$U'[i]\subseteq[-\eta,\eta]\cup\varepsilon_i[\beta_i,\beta_i+V]$ for every letter $i$.
+
+\textup{(a) Any pattern.} Let $M,K_0\in\N$. If\/ $\mathfrak k$ is unramified, $7\le p$,
+$V+4\eta\le M$, $0<G\le b$, $b<K_0p^{2}$, $2G<K_0p$ and $M\le K_0$, then $L$ has cup exponent
+$10^{4}\bigl(K_0+\floor{\log_p(2(b+M))}\bigr)$ for $\mathrm{InClass}(\top,\bot,U)$.
+
+\textup{(b) Sparse thick letters.} Let $J,M,\delta\in\N$. Suppose $G+V\le\eta$; $1\le J$; for
+every letter $i$ and all $s,t\in[1,J]$, if $i$ and $i^{p^{s}}$ are b-letters then $i^{p^{s+t}}$
+is not; at least one of\/ \textup{(}$\mathfrak k$ is unramified, $7\le p$ and
+$10p^{J}\eta\le b$\textup{)}, \textup{(}all $\varepsilon_i$ are equal and
+$8e\le p^{J+1}$\textup{)}; $e\cdot(2(b+5\eta))\le p^{J+1}\delta$; and
+$20(J+1+d_{\mathfrak k})\eta+\floor{\log_p(2(b+5\eta))}\le M$. Then $L$ has cup exponent
+$10^{3}\bigl(\delta+(J+1)M\bigr)$ for $\mathrm{InClass}(\top,\bot,U)$.
+\item \textup{(Tame type.)} For $r,N\in\N$ and a predicate $K$ on $\cO[X]$,
+\leanname{IsTameType}$(p,r,N,K)$ says that $K(X^{e_r}-1)$ holds for
+$e_r=\mathrm{lcm}\{p^{i}-1:1\le i\le r\}$ and that $K$ holds for the image of some monic
+$q\in\Z_p[X]$ of degree at most $N$. Let $F$ be a filter on $\Gamma$, $\mathcal K$ a relation
+between $\Gamma$ and $\cO[X]$, $\eta,W,b\in\N$ and $\varepsilon$ a sign. Suppose $j$ is
+surjective; $L\in\mathrm{InClass}(F,(\varsigma\mapsto\mathcal K(\varsigma^{-1})),U')$;
+$\mathcal K(\varsigma,\cdot)$ is of tame type $(p,r,N)$ for every inertial $\varsigma$;
+$U(g)\subseteq[-\eta,\eta]\cup-\varepsilon[b,b+W]$ and
+$U'(g)\subseteq[-\eta,\eta]\cup\varepsilon[b,b+W]$ for every $g$; and
+$b+6(W+\eta)+r^{2}(N+1)^{2}+2<p$. Then $L$ has cup exponent
+$3r^{2}(N+1)^{2}+150(\eta+W+1)$ for $\mathrm{InClass}(F,\mathcal K,U)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Each part is Lemma~\ref{lem:p9-sides-lattices} applied to a statement on pairings of sides from
+Table~\ref{tab:p9-lifting}. (1)(a): \leanname{SidePairing.isScaledCupCoboundary_of_killsCokernel}
+gives the exponent $0$. (1)(b): \leanname{PairingSide.exists_relLength_le_and_isScaledCupCoboundary}
+gives a submodule $V\subseteq Z_f(L)$ of relative length at most
+$11\sum_i(n_i(a+1)+r_i(W+1))$ over $\Z_p$, all of whose elements have exponent $0$; the sums over
+the letters of the multiplicities are bounded by $f\cdot m$ and $f\cdot\rk L$, and lengths over
+$\Z_p$ are converted to lengths over $\cO$. (2)(a) and (2)(b) are
+\leanname{SidePairing.isScaledCupCoboundary_any_pattern} and
+\leanname{SidePairing.isScaledCupCoboundary_sparse_thick}. (3): a tame chart with
+$e=e_r$ exists (\leanname{exists_tameChart}; $e_r\le p^{r^{2}}$), on which the class is crystalline
+after restriction to $\Gamma'$; the monic polynomial killing the tame generator gives a power
+$p^{\kappa}$, $\kappa$ of the size $r^{2}(N+1)$, that kills the cokernels of the Kisin modules
+(\leanname{TameChart.killsCokernel_of_isKilledBy}); the gap condition follows from the bound on
+$p$, and the statement for a gap applies with the costs $150(\eta+W+1)$.
+\end{proof}
+
+\begin{longtable}{@{}p{0.37\textwidth}p{0.59\textwidth}@{}}
+\caption{The statements of \leanfile{New/Congruences/Lifting} on which
+Theorem~\ref{thm:p9-cupbounds} rests, in outline. Names are in the namespace \leanname{Lift}; the
+prefixes \leanname{KummerChart.JumpLattice.} (first five rows) and
+\leanname{KummerChart.PairingSide.} are omitted. The statements are summaries: their Lean forms
+use the systems of orders, the localised Kisin module $\mathcal N^{\mathrm{loc}}$ and the sets of
+points $\mathrm{Pts}_S(c,i,e;\cdot,\cdot)$ of the files.}\label{tab:p9-lifting}\\
+\toprule
+Lean name & statement in outline\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement in outline\\
+\midrule
+\endhead
+\leanname{valueAt_mem_of_hodgeFil_le} & gap rule: if $x$ has the orders $c$ at the letter $i$ and
+a form $\mu$ lies in the step $u$ of the filtration at the letter $i^{p^{-a}}$, then
+$\mu(\varphi^{-a}x)$ lies in every $B_{dR}^{+}$-module containing $\mathrm{Fil}^{c(a,v)}$ for the
+jumps $v\le u$\\
+\leanname{mem_withOrders_improvedOrders} & an element with orders $lo$ that is invariant modulo the
+elements of orders $hi$ has the improved orders $\mathrm{imp}(lo,hi)$\\
+\leanname{exists_valueAt_sub_mem_hodgeFil_succ} & depth lemma: for $a\in\N$, $n\in\Z$ there are
+finitely many elements $t_l$ of the Galois monoid of the chart and $\upsilon\in A_{\inf}$ such
+that the operator $p^{c_a(n)}+\upsilon\sum_l(t_l-1)/(z\tau)$ sends every $x$ whose value
+$\mu(\varphi^{-a}x)$ is a constant of the fixed field of\/ $\Gamma'$ modulo $\mathrm{Fil}^{n}$ to
+an element whose value is such a constant modulo $\mathrm{Fil}^{n+1}$\\
+\leanname{wittPairing_mem_withOrders} & orders add under an equivariant bilinear map: if
+$c''(a,v)\le c(a,u')+c'(a,u)$ whenever $u+u'\le v$, the pairing of elements of orders $c'$ and $c$
+has orders $c''$\\
+\leanname{exists_sum_smul_mem_locKisinPart_sup} & on an unramified chart, among $fn+1$ elements
+with orders $o$ at a letter where the jump $u$ has multiplicity at most $n$, a
+$\Z_p$-combination with one coefficient $1$ gains one step at $(b,u)$ or at $0$\\
+\leanname{Pairing.IsScaledCupCoboundary.of_isSafePath} & pairing lemma: if points $x,w$ over
+$p^{e_1}c$ and $x',w'$ over $p^{e_2}c'$ are joined by a safe path of exponent $e_3$ and the
+moves $h x'-x'$ are safe, then \leanname{IsScaledCupCoboundary}$(e,c,c')$ for
+$e\ge e_1+e_2+e_3$\\
+\leanname{killsCokernel_of_isUnramified} & unramified chart, $5\le p$, jumps at most
+$(p-3)(s+t)$: $p^{s}E^{t}$ kills the cokernel at every letter\\
+\leanname{killsCokernel_zero_of_jumps_le} & if the jumps are at most $\omega$, and at most
+$\omega'$ at the $J$ letters after $i$, $8e\le p^{J+1}$ and
+$2Jd_{\mathfrak k}\omega'+(2J+4)\omega'/(p-1)+8e\omega/p^{J+1}\le\kappa$, then $p^{\kappa}$ kills
+the cokernel at $i$\\
+\leanname{pointsOver_nonempty_of_costs} & a point of cost $e$ with depth $\mathrm{depth}$ gives a
+point of cost $e'$ with depth $\mathrm{depth}'$ if $e+\sum c_a(n)\le e'$, the sum over the steps
+$(a,n)$ between the two depths\\
+\leanname{TameChart.killsCokernel_of_isKilledBy} & tame chart: if a monic $q\in\Z_p[X]$ kills the
+tame generator, the jumps are at most $n$, $e\le p^{m}$, $n+\kappa+2<p$ and
+$m(\deg q+1)\le\kappa$, then $p^{\kappa}$ kills the cokernel\\
+\leanname{exists_tameChart} & if $j$ is surjective, $p\nmid f$ and $e\mid p^{f}-1$, there is a tame
+chart of exponent $e$\\
+\leanname{pointsOver_nonempty_of_long_gap} & long gap lemma (unramified chart): if $p^{\kappa}$
+and $E^{s}$ kill cokernels, the jumps at the $l$ letters before $i$ are at most $g$,
+$N=s+g\sum_{a<l}p^{a}<A\le p^{l}\delta$, then there is a point of cost $\kappa+4\delta$ with order
+$A$ on the jumps below $-N$\\
+\leanname{SidePairing.isScaledCupCoboundary_of_stops} & the walk: standard points at the letters
+and stops at a set of cut letters give \leanname{IsScaledCupCoboundary}\\
+\leanname{SidePairing.isScaledCupCoboundary_of_cut_windows} & the scheme of cuts for jumps in
+windows\\
+\leanname{SidePairing.isScaledCupCoboundary_sparse_thick} & the statement of
+Theorem~\ref{thm:p9-cupbounds}(2)(b) for a pairing of two sides, exponent
+$10^{3}(\delta+(J+1)M)$\\
+\leanname{SidePairing.isScaledCupCoboundary_any_pattern} & the statement of
+Theorem~\ref{thm:p9-cupbounds}(2)(a) for a pairing of two sides, exponent
+$10^{4}(K_0+\floor{\log_p(2(b+M))})$\\
+\leanname{SidePairing.isScaledCupCoboundary_of_killsCokernel} & gap below zero or non-positive
+jumps of the second side: exponent $0$\\
+\leanname{exists_relLength_le_and_isScaledCupCoboundary} & unramified chart, $5\le p$, $1\le\eta$,
+window hypotheses with multiplicities $n_i$ in the low window and $r_i$ in the far window: there
+is a $\Z_p$-submodule $V\subseteq C_S$ with
+$\mathrm{relLength}(C_S,V)\le11\sum_i(n_i(a+1)+r_i(W+1))$ such that
+\leanname{IsScaledCupCoboundary}$(0,c,d)$ for every $d\in V$, every side $T$ with jump sets in
+the opposite windows, every pairing of\/ $T$ and $S$ and every $c\in C_T$\\
+\bottomrule
+\end{longtable}
+
+The Kisin module of a lattice with jump sets and its properties are taken from the library:
+Input~\leanref{frame_theorem} gives the fields of \leanname{FrameProperties} for a
+\leanname{JumpLattice}, which the files of this subsection use at every step.
+\subsection*{What the part exports}
+To the determinant (Theorem~C): Theorem~\leanref{exists_isRegularFamily}, and nothing else. To the
+heights of twisted values in the part on one lift: the predicates of
+Definitions~\ref{def:p9-twisterror}--\ref{def:p9-mainsummand}
+(\leanname{Selmer.IsConjSelfDual}, \leanname{Selmer.IsMainSummandLike},
+\leanname{Selmer.IsMainSummand}, \leanname{Selmer.IsLiftSetting}, \leanname{Selmer.HasLiftTrace},
+\leanname{Selmer.IsRepOfType}, \leanname{Selmer.HasDivisibleSelmerLengthLe}) and the numbers
+$e^{\mathrm{tw}}_\ell$ and $\clr$. Inside the part, Subsections
+\ref{ssec:p9-conclusion}--\ref{ssec:p9-denominator} use from
+Subsections~\ref{ssec:p9-twisting}--\ref{ssec:p9-lifting} the twisting theorem
+(Theorem~\ref{thm:p9-twisting}), the local loss (Theorem~\ref{thm:p9-localloss},
+Proposition~\ref{prop:p9-cryscount}) and, through these, the descent
+(Theorem~\ref{thm:p9-descent}) and the cup exponents (Theorem~\ref{thm:p9-cupbounds}). The inputs
+from the library on which the part rests are the Galois representations attached to eigenforms
+with their local compatibility in the form of Input~\leanref{GaloisRep.sphericalCompat_std}, the
+bound for the odd classes of Input~\leanref{exists_length_shaOdd_le}, Chebotarev's theorem and the
+Artin map, the relation settings of \leanfile{Lib/ClassField/GreenbergWiles}, crystalline local
+duality, and the Kisin modules over a Kummer chart.
+\par\endgroup

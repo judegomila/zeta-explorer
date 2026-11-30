@@ -1,6 +1,6 @@
 # A heavy nucleus, a horizon, and the twin ladder
 
-> **Status (30 November 2026).** Draft. A physical analogy model with exact dictionaries and numerical
+> **Status (1 December 2026, version 2).** Draft. A physical analogy model with exact dictionaries and numerical
 > comparisons. It is not a proof of the Riemann Hypothesis, not evidence for it and not a physical derivation
 > of it; the equivalences with the Riemann Hypothesis that it uses are classical. Prepared by an AI system
 > (Claude) under the author's direction. No person has checked it. Not refereed.
@@ -11,9 +11,9 @@ Author: Jude Gomila.
 
 | path | what |
 |---|---|
-| `nucleus-horizon-twin-ladder.pdf` | the paper, 106 pages, dated 29 November 2026 |
+| `nucleus-horizon-twin-ladder.pdf` | the paper, 108 pages, version 2 of 1 December 2026 (text of 29 November 2026) |
 | `From_Nucleus_To_Horizon.pdf` | standalone copy of Section 14 ("From one nucleus to a horizon"), 24 pages |
-| `main.tex`, `sec_*.tex`, `refs.tex`, `From_Nucleus_To_Horizon.tex`, `figs/` | LaTeX sources and figures |
+| `main.tex`, `sec_*.tex`, `v2_*.tex`, `refs.tex`, `From_Nucleus_To_Horizon.tex`, `figs/` | LaTeX sources and figures |
 | `scripts/` | 175 scripts, one subdirectory per section of the paper; `scripts/README.md` maps each script to its output and to the figure, table or number it produces |
 | `data/` | 291 small result files written by the scripts (JSON, CSV, text, a few arrays below 2 MB) |
 | `REVISION_NOTES.md` | what was changed in each revision and what was not done |
@@ -29,10 +29,22 @@ EQUIVALENT TO RH (a classical equivalence), NUMERICAL OBSERVATION, ANALOGY (with
 SPECULATION. All zeta computations are inside the range of zeros that is already verified; nothing here tests
 the Riemann Hypothesis.
 
-Section 1.5 of the paper reports the status of the Lean proof as of 24 November 2026 from the sources it cites.
-The status sentence used on the site is: a Lean 4 proof (L. Alpöge, with Claude) was certified as a formal
-statement and proof by the Lean FRO and the Mathlib Initiative on 21 November 2026; no human referee report on
-the mathematics has been published.
+Section 1.5 of the paper reports the status of the Lean proof as of 24 November 2026 from the sources it cites;
+Section 1.6, added in version 2, gives the record as of 1 December 2026:
+
+**Verification record (version 2, 1 December 2026).** Two Lean artefacts are to be kept apart. *(i) Alpöge's release* (L. Alpöge, with Claude; 20 November 2026; 175,187 files). The joint statement of the Lean FRO and the Mathlib Initiative of 21 November 2026 says of this release: "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct"; the statement meant is Mathlib's `RiemannHypothesis`, and the criteria named are reproduced compilation, comparison of the statement by Comparator and by `con-leche --compare`, and acceptance of the exported proof by Lean's kernel, `con-leche`, `con-ron` and third-party checkers. The joint statement names the Riemann Hypothesis only; it was issued before `grh-lean` existed and says nothing about it. The checks of all five final theorems of that release, the three on Dirichlet L-functions included, are recorded by A. V. Sutherland (MIT; page last updated 27 November 2026) and, for compilation, axioms, kernel replay and `nanoda`, by M. O. Rubinstein (Waterloo; 21 November 2026). *(ii) `grh-lean`* (L. Sernau and colleagues at Anthropic, with Claude; after Alpöge; one commit, `72fead10`, 25 November 2026; a readable and a compact edition), the development that the present documents follow in its readable edition. Its README says: "The proof has passed machine checks only ... No mathematician has read it through, and no paper comes with it"; no maintainer has replied to any of the eight issues opened on the repository up to 30 November 2026. Independent checks of `grh-lean`: Sutherland's second page reports, for both editions and the same five theorems, compilation, the axioms `propext`, `Classical.choice`, `Quot.sound` only, kernel replay of every module, and `lake comparator --paranoid` (Lean v4.35.0) ending with "Your solution is okay!"; for the readable edition that run finished on 26 November 2026 on one machine and includes `lean4lean`, which accepted the readable export on the same day with 332 GB of memory (on a second machine with 128 GB it was stopped without a verdict). Rubinstein's second page (26 November 2026) reports `lake comparator --paranoid` on the compact edition, run without the sandbox. *Our own runs*, beside these: an offline build of commit `72fead10` (readable edition) on 26 November 2026, with the three axioms only; on 30 November 2026 (UTC) the official replay tool `leanchecker` (also in its paranoid, fresh and from-export modes), `nanoda`, `con-leche` and `con-ron` accepted both `grh-lean` (readable edition) and the package `TwinLadder`; our `lean4lean` run gave no verdict (stopped at 60 GiB of memory), and we did not run Comparator, so for `TwinLadder` neither of these two checks has been done. No human referee report on the mathematics has been published, for either artefact. Each sentence above reports what named programs accepted or what named persons state; the present document does not state in its own voice that the Riemann Hypothesis is proved. Sources (read on 30 November 2026): <https://leanprover-community.github.io/blog/posts/riemann-hypothesis/>; <https://math.mit.edu/~drew/grh/> and <https://math.mit.edu/~drew/shortgrh/>; <https://mrubinst.github.io/grh-lean-verification/> and <https://mrubinst.github.io/grh-lean-compact-check/>; <https://github.com/lsernau/grh-lean> (README and issues); our record: `papers/geometric-v2/lean/CHECKERS.md`.
+
+## Version 2 (1 December 2026): changes since version 1
+
+Version 1 (released 30 November 2026) remains available, unchanged, at the tag `papers-2026-11-30`.
+
+- New Section 1.6 (`v2_record.tex`): the changes, the verification record above, a sentence on the two editions
+  of `grh-lean` (the paper quotes neither), and a list of related expositions of the Lean proofs in two groups
+  (available before the first release of 30 November 2026, with the date each first appeared; came to our
+  attention after), without evaluation or claim of priority. The paper is not an exposition of those proofs.
+- Title page: version line. PDF metadata of both PDFs: title and Author "Jude Gomila" (empty in version 1).
+- No other sentence, formula, number, table or figure was changed; 108 pages (106 in version 1).
+  `From_Nucleus_To_Horizon.pdf` (Section 14): 24 pages, text unchanged.
 
 ## How it was produced and checked
 

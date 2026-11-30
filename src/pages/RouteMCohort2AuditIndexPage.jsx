@@ -11,6 +11,7 @@ import { IMP96709_VERDICT, IMP96709_HONEST_BANNER } from '../data/imp-96709-rout
 import { IMP96751_VERDICT, IMP96751_HONEST_BANNER } from '../data/imp-96751-route-m-frobenius-ladder-above-12000.js';
 import { IMP96770_VERDICT, IMP96770_HONEST_BANNER } from '../data/imp-96770-route-m-weighted-cotangent-homogeneous-envelope.js';
 import { IMP96687_RESIDUAL_SUMMARY, IMP96687_HONEST_BANNER } from '../data/imp-96687-lammax-normalized-ratios-above-6000.js';
+import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
 
 /* Editorial index for the imp-96707 cohort2 orphan audit: ten Route M finding
    modules that carried real numeric/proof verdicts but had no import statement
@@ -62,7 +63,7 @@ export default function RouteMCohort2AuditIndexPage() {
         <div className="tlab">Index only — wires existing modules, establishes nothing new</div>
         <p style={{ margin: 0 }}>
           Every entry below is imported verbatim from its own data module. This page performs
-          no re-derivation, moves no bound, and asserts no QED; RH is open.
+          no re-derivation, moves no bound, and asserts no QED. {RH_FORMAL_PROOF_STATUS}
         </p>
       </div>
 

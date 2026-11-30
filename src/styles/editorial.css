@@ -212,6 +212,7 @@
   .ed-stand{ font-size:16px; }
   .ed-track{ margin-left:4px; margin-right:4px; }
   .ed-mktop, .ed-mkcap{ font-size:9px; }
+  .ed-mkcap.ed-mkcap-low{ top:29px; }
   .ed-root.ed-viz-legacy > div{ padding-left:18px !important; padding-right:18px !important; }
 }
 

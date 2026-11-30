@@ -12,7 +12,18 @@
 // No imports: this module must stay light and must never pull in the zeros
 // bundle through a page import.
 
-export const PROGRAM_STATUS_AS_OF = '2026-11-20';
+export const PROGRAM_STATUS_AS_OF = '2026-11-21';
+
+// Status of the Riemann Hypothesis, as an attributed statement. Every page that
+// states the current status of RH uses one of these two constants; the site
+// does not state in its own voice that RH is proved.
+export const RH_FORMAL_PROOF_STATUS =
+  'A Lean 4 proof of the Riemann Hypothesis (L. Alpöge, with Claude) was certified as a formal statement and ' +
+  'proof by the Lean FRO and the Mathlib Initiative on 21 November 2026; no human referee report on the ' +
+  'mathematics has been published.';
+// Short form for header tickers and one-line labels.
+export const RH_FORMAL_PROOF_STATUS_SHORT =
+  'RH: Lean 4 proof certified 21 November 2026 · no human referee report published';
 
 const REPO_BLOB = 'https://github.com/judegomila/zeta-explorer/blob/main/';
 export const sourceUrl = (path) => REPO_BLOB + path;
@@ -25,10 +36,10 @@ export const PROGRAM_STATUS = [
     id: 'rh-open',
     group: 'rh',
     label: 'Riemann Hypothesis',
-    value: 'open',
+    value: 'formal proof certified 21 November 2026; no human referee report published',
     statement:
-      'The Riemann Hypothesis is open. Nothing in this repository proves it, and no work recorded here gives new ' +
-      'information about the location of any zero of ζ.',
+      RH_FORMAL_PROOF_STATUS + ' The proof is not a result of this project: nothing in this repository proves ' +
+      'the Riemann Hypothesis, and no work recorded here gives new information about the location of any zero of ζ.',
     sources: [MAP],
   },
   {
@@ -247,7 +258,8 @@ export const PROGRAM_STATUS_BY_ID = Object.fromEntries(PROGRAM_STATUS.map((s) =>
 
 // One-paragraph summary used in page leads. Every clause repeats an entry above.
 export const PROGRAM_STATUS_SUMMARY =
-  'RH is open. The smallest value recorded in this project is Λ ≤ 0.116091488672439, which holds only if three ' +
+  RH_FORMAL_PROOF_STATUS + ' The values of Λ recorded in this project were obtained without assuming RH. ' +
+  'The smallest value recorded in this project is Λ ≤ 0.116091488672439, which holds only if three ' +
   'inputs that are not established hold (the zero-free half-plane Re s > 7/8 and D. J. Raymond’s decreasing-barrier ' +
   'chain, both unrefereed, and this project’s internal, partly uncertified floor and kernel tables) together with the ' +
   'Platt–Trudgian verified height; with the two external results alone the value is 0.118505710922701. It is not an ' +

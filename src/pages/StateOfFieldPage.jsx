@@ -3,6 +3,7 @@ import { SnapshotBanner, CurrentStatusList } from '../components/ProgramStatus.j
 import { Link } from 'react-router-dom';
 import { EditorialHeader } from '../components/editorial/PostLayout.jsx';
 import { ED } from '../styles/tokens.js';
+import { RH_FORMAL_PROOF_STATUS_SHORT } from '../data/program-status-current.js';
 
 /* State of the Field — a cited map of how RH is actually being approached in the
    wider mathematical community (2023–2026), and where this program engages each
@@ -141,7 +142,7 @@ function StatusChip({ status, color }) {
 export default function StateOfFieldPage() {
   return (
     <div className="ed-root">
-      <EditorialHeader ticker={<span>the wider field · RH is unproven · new arithmetic input needed</span>} />
+      <EditorialHeader ticker={<span>the wider field · {RH_FORMAL_PROOF_STATUS_SHORT}</span>} />
       <div className="ed-full" style={{ maxWidth: '60rem', padding: '28px 34px 70px' }}>
         <div className="ed-lbl">the wider field</div>
         <h1 style={{ fontFamily: 'var(--ed-display)', fontWeight: 560, fontSize: 38, lineHeight: 1.1, margin: '6px 0 12px', color: 'var(--ink)' }}>

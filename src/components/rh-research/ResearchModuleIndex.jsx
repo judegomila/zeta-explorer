@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import PostLayout from '../editorial/PostLayout.jsx';
 import ClaimBoundary, { researchStatusLabel } from './ClaimBoundary.jsx';
 import { reproducibilityLabel } from './VerificationPanel.jsx';
+import { RH_FORMAL_PROOF_STATUS, RH_FORMAL_PROOF_STATUS_SHORT } from '../../data/program-status-current.js';
 
 const INDEX_BOUNDARY = Object.freeze({
   title: 'A research ledger, not a proof announcement',
-  statement: 'Each entry states its exact scope, assumptions, evidence, and unresolved blocker. RH remains open.',
+  statement: 'Each entry states its exact scope, assumptions, evidence, and unresolved blocker. No entry proves RH. ' + RH_FORMAL_PROOF_STATUS,
   doesNotClaim: [
     'that a finite certificate proves an all-scale statement',
     'that a failed lower-bound surrogate makes the underlying operator negative',
@@ -23,7 +24,7 @@ export default function ResearchModuleIndex({ modules = [] }) {
       title="RH research modules"
       dek="Exact mathematics, explicit evidence status, open blockers, and routes that failed."
       byline={['exploreriemann', 'research ledger']}
-      ticker={<span>RH open · evidence graded</span>}
+      ticker={<span>{RH_FORMAL_PROOF_STATUS_SHORT} · evidence graded</span>}
       footer={<>← <Link to="/">the atlas</Link></>}
     >
       <ClaimBoundary claimBoundary={INDEX_BOUNDARY} status="open" rhStatus="open" />

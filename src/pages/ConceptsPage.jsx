@@ -13,6 +13,7 @@ import AnimationEmbed from '../components/AnimationEmbed.jsx';
 import { CONCEPTS_REGISTRY, CONCEPT_CLASSES } from '../data/concepts-registry.js';
 import { ConceptCard } from './ConceptClassPage.jsx';
 import '../styles/concepts.css';
+import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
 
 const BY_SLUG = new Map(CONCEPTS_REGISTRY.map((c) => [c.slug, c]));
 const norm = (s) => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -114,7 +115,7 @@ export default function ConceptsPage() {
 
         <p style={{ marginTop: 30, fontSize: 13.5, color: 'var(--ink-faint)' }}>
           Status: project values below 0.2
-          are computer-assisted and not refereed, or conditional. The Riemann Hypothesis is open.
+          are computer-assisted and not refereed, or conditional. {RH_FORMAL_PROOF_STATUS}
           Engine notes (imp-NNNN entries) are in the <Link to="/wiki">glossary</Link>, not here.
         </p>
         <p style={{ marginTop: 14 }}>

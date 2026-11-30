@@ -6,7 +6,7 @@ import { useConceptLinker } from '../components/ConceptText.jsx';
 import { ZETAEXPLORER_NO_GOS } from '../data/rh-no-go-theorems.js';
 import { FULL_ROUTE_MAP } from '../data/full-route-map-2026-06-19.js';
 import { RESULTS_COUNT } from '../data/graded-results.js';
-import { PROGRAM_STATUS_AS_OF, LAMBDA_BOUNDS_LABEL } from '../data/program-status-current.js';
+import { PROGRAM_STATUS_AS_OF, LAMBDA_BOUNDS_LABEL, RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
 import { LambdaAfterProofNote } from '../components/ProgramStatus.jsx';
 
 // The real interactive explorers, lazy-loaded so the landing stays light.
@@ -131,13 +131,13 @@ export default function HomePageEditorial() {
               <div className="ed-mktop ed-mkedge-l" style={{ color: 'var(--green)' }}>0 · Λ ≥ 0 proved</div>
               <div className="ed-mkcap ed-mkedge-l">0</div>
               <div className="ed-mk" style={{ left: '58%', background: 'var(--brass-dk)' }} />
-              <div className="ed-mkcap" style={{ left: '58%', color: 'var(--brass-dk)' }}>0.116091 conditional</div>
+              <div className="ed-mkcap ed-mkcap-low" style={{ left: '58%', color: 'var(--brass-dk)' }}>0.116091 conditional</div>
               <div className="ed-mk" style={{ left: '88%', background: 'var(--brass-dk)' }} />
               <div className="ed-mktop" style={{ left: '86%', color: 'var(--brass)' }}>0.1758354 candidate</div>
               <div className="ed-mk" style={{ left: '100%', background: 'var(--terra)' }} />
               <div className="ed-mkcap ed-mkedge-r" style={{ color: 'var(--terra-dk)' }}>0.20 · Platt–Trudgian</div>
             </div>
-            <LambdaAfterProofNote style={{ margin: '44px 0 0' }} />
+            <LambdaAfterProofNote style={{ margin: '50px 0 0' }} />
           </div>
         </div>
         <div className="ed-viz">
@@ -268,7 +268,8 @@ export default function HomePageEditorial() {
       <div className="ed-full"><section className="ed-sec">
         <div className="ed-lbl" style={{ marginBottom: 12 }}>status · as of {PROGRAM_STATUS_AS_OF}</div>
         <LambdaAfterProofNote />
-        <div className="ed-verdict">RH is open: it requires Λ ≤ 0. The smallest value recorded here is
+        <div className="ed-verdict">{RH_FORMAL_PROOF_STATUS} RH is equivalent to Λ ≤ 0. The smallest value recorded here
+          without assuming RH is
           Λ ≤ 0.116091488672439, conditional on three inputs that are not established (the zero-free half-plane
           Re s &gt; 7/8 and D. J. Raymond’s decreasing-barrier chain, both unrefereed, and this project’s own partly
           uncertified floor and kernel tables) and on the Platt–Trudgian verified height; it is not an established bound. The 0.1758354 and 0.1787854 candidates for an unconditional

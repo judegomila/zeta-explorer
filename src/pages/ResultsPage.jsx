@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EditorialHeader } from '../components/editorial/PostLayout.jsx';
 import { RESULTS, GRADE_META, GRADE_ORDER } from '../data/graded-results.js';
+import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
 
 /* /results — the graded results browser. One row per principal result,
    grade badges verbatim (nothing promotes a bound), verification artifacts
@@ -70,8 +71,8 @@ export default function ResultsPage() {
         <p style={{ fontSize: 16, color: 'var(--ink-soft)', lineHeight: 1.6, maxWidth: '54rem' }}>
           The principal results of this program, one row per result, each with its verbatim grade and the
           verification artifacts behind it. Grades never promote: a kernel-verified lemma is a lemma, a candidate
-          is not a bound, a contract is not a bound. Λ ≤ 0.2 (Platt–Trudgian 2021) is the peer-reviewed benchmark;
-          RH remains open.
+          is not a bound, a contract is not a bound. Λ ≤ 0.2 (Platt–Trudgian 2021) is the peer-reviewed benchmark.
+          {' '}{RH_FORMAL_PROOF_STATUS}
         </p>
 
         {/* grade facet filter */}

@@ -54,6 +54,20 @@ def classify_lines(text):
     if out and out[-1] == "blank" and text.endswith("\n"): out.pop()
     return out
 
+def written_name(kind, name, rest):
+    """Name rule (changed for version 2 of the long edition, 1 December 2026; the first rule gave
+    `name.` for `name.{u}`, `abbrev`/`inductive` for `class abbrev X`/`class inductive X`, and
+    `<a,` for an alias with an anonymous-constructor pattern). `rest` is the line after the match."""
+    if kind == "class" and name in ("abbrev", "inductive"):           # class abbrev X, class inductive X
+        m = re.match(r"\s+([^\s:({\[]+)", rest)
+        name = m.group(1) if m else name
+    if kind == "alias" and name.startswith("\u27e8"):                  # alias <a, b> := c: the first name that is not `_`
+        inner = (name + rest).split("\u27e9")[0][1:]
+        names = [x.strip() for x in inner.split(",") if x.strip() and x.strip() != "_"]
+        name = names[0] if names else name
+    if name.endswith(".") and rest.startswith("{"): name = name[:-1]  # name.{u}: universe list
+    return name
+
 def measure_file(path):
     text = open(path, encoding="utf-8", errors="replace").read()
     kinds = classify_lines(text)
@@ -73,7 +87,7 @@ def measure_file(path):
         m = IMPORT.match(ln)
         if m and not decls: imports.append(m.group(1)); continue
         m = DECL.match(ln)
-        if m: decls.append([idx, m.group(1), m.group(2) or ""])
+        if m: decls.append([idx, m.group(1), written_name(m.group(1), m.group(2) or "", ln[m.end():])])
     # attribute on previous line(s): fine, we count from keyword line.
     # spans: from decl line to line before next decl's leading doc/attr block
     spans = []

@@ -8,9 +8,9 @@ Columns. *decl (meta / Lean / listed)*: declarations in `meta.json`, a fresh cou
 
 | part | units | Lean files | Lean lines | decl (meta) | decl (Lean files) | entries | READ | INFERRED | theorems and lemmas | unit lines | prose lines | words | DD | OP | sampled | faithful | imprecise | false | uncertain | gate fails |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| New | 57 | 308 | 192036 | 9190 | 9190 | 9190 | 9028 | 162 | 7154 | 134926 | 67031 | 1599062 | 288 | 191 | 1487 | 1473 | 13 | 0 | 1 | 0 |
-| Lib | 86 | 495 | 285088 | 14651 | 14651 | 14651 | 14397 | 254 | 11073 | 204796 | 105478 | 2413595 | 390 | 344 | 2424 | 2393 | 25 | 0 | 6 | 0 |
-| All | 143 | 803 | 477124 | 23841 | 23841 | 23841 | 23425 | 416 | 18227 | 339722 | 172509 | 4012657 | 678 | 535 | 3911 | 3866 | 38 | 0 | 7 | 0 |
+| New | 57 | 308 | 192036 | 9190 | 9190 | 9190 | 9028 | 162 | 7154 | 134932 | 67031 | 1599204 | 288 | 191 | 1487 | 1473 | 13 | 0 | 1 | 0 |
+| Lib | 86 | 495 | 285088 | 14651 | 14651 | 14651 | 14397 | 254 | 11073 | 204813 | 105478 | 2413757 | 390 | 344 | 2424 | 2393 | 25 | 0 | 6 | 0 |
+| All | 143 | 803 | 477124 | 23841 | 23841 | 23841 | 23425 | 416 | 18227 | 339745 | 172509 | 4012961 | 678 | 535 | 3911 | 3866 | 38 | 0 | 7 | 0 |
 
 Units in `units/` that do not occur exactly once in `order_new.json` + `order_lib.json`: none.
 
@@ -83,8 +83,8 @@ Status: *corrected* = the correction asked for by the checker was applied in the
 | G007 | 3. Derivatives of theta functions | 8 | 4388 | 237 / 237 / 237 | PASS | 3142 | 1557 | 235 | 2 | 2 | 4 | 26 / 26 / 0 / 0 / 0 | G007.check.md |
 | G008 | 3. Derivatives of theta functions | 1 | 447 | 15 / 15 / 15 | PASS | 385 | 232 | 14 | 1 | 0 | 2 | 15 / 15 / 0 / 0 / 0 | G008.check.md |
 | G009 | 4. Upper bound: a composite lift | 6 | 4245 | 244 / 244 / 244 | PASS | 3441 | 1648 | 235 | 9 | 0 | 4 | 31 / 31 / 0 / 0 / 0 | G009.check.md |
-| G010 | 4. Upper bound: a composite lift | 4 | 2705 | 209 / 209 / 209 | PASS | 2648 | 1416 | 208 | 1 | 6 | 4 | 28 / 27 / 1 / 0 / 0 | G010.check.md |
-| G011 | 4. Upper bound: a composite lift | 5 | 2802 | 189 / 189 / 189 | PASS | 2527 | 1296 | 183 | 6 | 0 | 6 | 32 / 32 / 0 / 0 / 0 | G011.check.md |
+| G010 | 4. Upper bound: a composite lift | 4 | 2705 | 209 / 209 / 209 | PASS | 2649 | 1416 | 208 | 1 | 6 | 4 | 28 / 27 / 1 / 0 / 0 | G010.check.md |
+| G011 | 4. Upper bound: a composite lift | 5 | 2802 | 189 / 189 / 189 | PASS | 2532 | 1296 | 183 | 6 | 0 | 6 | 32 / 32 / 0 / 0 / 0 | G011.check.md |
 | G012 | 4. Upper bound: a composite lift | 8 | 4033 | 178 / 178 / 178 | PASS | 2721 | 1415 | 175 | 3 | 2 | 0 | 29 / 29 / 0 / 0 / 0 | G012.check.md |
 | G013 | 4. Upper bound: a composite lift | 6 | 4350 | 210 / 210 / 210 | PASS | 3112 | 1460 | 175 | 35 | 12 | 8 | 26 / 26 / 0 / 0 / 0 | G013.check.md |
 | G014 | 4. Upper bound: a composite lift | 6 | 4139 | 179 / 179 / 179 | PASS | 2704 | 1345 | 178 | 1 | 3 | 3 | 25 / 25 / 0 / 0 / 0 | G014.check.md |
@@ -139,7 +139,7 @@ Status: *corrected* = the correction asked for by the checker was applied in the
 | G086 | 1. Cyclotomic: Cyclotomic fields | 5 | 3760 | 136 / 136 / 136 | PASS | 2227 | 1102 | 133 | 3 | 2 | 3 | 27 / 27 / 0 / 0 / 0 | G086.check.md |
 | G068 | 2. Analytic: Analytic number theory | 7 | 2574 | 113 / 113 / 113 | PASS | 1562 | 854 | 112 | 1 | 5 | 3 | 26 / 26 / 0 / 0 / 0 | G068.check.md |
 | G069 | 2. Analytic: Analytic number theory | 3 | 971 | 36 / 36 / 36 | PASS | 585 | 335 | 36 | 0 | 2 | 0 | 26 / 26 / 0 / 0 / 0 | G069.check.md |
-| G096 | 3. GaloisRep: Galois representations | 6 | 3829 | 139 / 139 / 139 | PASS | 2166 | 1119 | 134 | 5 | 5 | 5 | 29 / 27 / 2 / 0 / 0 | G096.check.md |
+| G096 | 3. GaloisRep: Galois representations | 6 | 3829 | 139 / 139 / 139 | PASS | 2169 | 1119 | 134 | 5 | 5 | 5 | 29 / 27 / 2 / 0 / 0 | G096.check.md |
 | G097 | 3. GaloisRep: Galois representations | 6 | 4230 | 173 / 173 / 173 | PASS | 2586 | 1244 | 171 | 2 | 2 | 2 | 26 / 26 / 0 / 0 / 0 | G097.check.md |
 | G098 | 3. GaloisRep: Galois representations | 4 | 3185 | 87 / 87 / 87 | PASS | 1860 | 862 | 85 | 2 | 7 | 3 | 27 / 27 / 0 / 0 / 0 | G098.check.md |
 | G099 | 3. GaloisRep: Galois representations | 9 | 4098 | 163 / 163 / 163 | PASS | 2598 | 1244 | 161 | 2 | 3 | 5 | 27 / 27 / 0 / 0 / 0 | G099.check.md |
@@ -162,7 +162,7 @@ Status: *corrected* = the correction asked for by the checker was applied in the
 | G122 | 7. Shimura: Moduli of abelian varieties | 5 | 3452 | 157 / 157 / 157 | PASS | 2372 | 1235 | 153 | 4 | 7 | 5 | 28 / 28 / 0 / 0 / 0 | G122.check.md |
 | G123 | 7. Shimura: Moduli of abelian varieties | 7 | 3927 | 163 / 163 / 163 | PASS | 2589 | 1195 | 162 | 1 | 12 | 3 | 27 / 26 / 1 / 0 / 0 | G123.check.md |
 | G124 | 7. Shimura: Moduli of abelian varieties | 5 | 3318 | 116 / 116 / 116 | PASS | 1938 | 1023 | 113 | 3 | 6 | 5 | 27 / 26 / 1 / 0 / 0 | G124.check.md |
-| G125 | 7. Shimura: Moduli of abelian varieties | 6 | 4424 | 197 / 197 / 197 | PASS | 2920 | 1394 | 195 | 2 | 21 | 9 | 27 / 27 / 0 / 0 / 0 | G125.check.md |
+| G125 | 7. Shimura: Moduli of abelian varieties | 6 | 4424 | 197 / 197 / 197 | PASS | 2922 | 1394 | 195 | 2 | 21 | 9 | 27 / 27 / 0 / 0 / 0 | G125.check.md |
 | G126 | 7. Shimura: Moduli of abelian varieties | 5 | 4359 | 196 / 196 / 196 | PASS | 3041 | 1452 | 195 | 1 | 5 | 1 | 27 / 27 / 0 / 0 / 0 | G126.check.md |
 | G127 | 7. Shimura: Moduli of abelian varieties | 5 | 3279 | 140 / 140 / 140 | PASS | 2068 | 1053 | 136 | 4 | 7 | 5 | 26 / 25 / 1 / 0 / 0 | G127.check.md |
 | G128 | 7. Shimura: Moduli of abelian varieties | 7 | 4403 | 202 / 202 / 202 | PASS | 2933 | 1446 | 200 | 2 | 6 | 6 | 27 / 26 / 1 / 0 / 0 | G128.check.md |
@@ -191,7 +191,7 @@ Status: *corrected* = the correction asked for by the checker was applied in the
 | G059 | 11. Adelic: Adeles, unitary groups and automorphic forms | 3 | 2310 | 227 / 227 / 227 | PASS | 2691 | 1510 | 226 | 1 | 2 | 1 | 29 / 27 / 1 / 0 / 1 | G059.check.md |
 | G060 | 11. Adelic: Adeles, unitary groups and automorphic forms | 7 | 3828 | 248 / 248 / 248 | PASS | 3179 | 1672 | 244 | 4 | 4 | 4 | 30 / 30 / 0 / 0 / 0 | G060.check.md |
 | G061 | 11. Adelic: Adeles, unitary groups and automorphic forms | 6 | 3530 | 201 / 201 / 201 | PASS | 2553 | 1372 | 199 | 2 | 6 | 2 | 30 / 29 / 1 / 0 / 0 | G061.check.md |
-| G062 | 11. Adelic: Adeles, unitary groups and automorphic forms | 6 | 3269 | 191 / 191 / 191 | PASS | 2628 | 1331 | 181 | 10 | 2 | 4 | 33 / 33 / 0 / 0 / 0 | G062.check.md |
+| G062 | 11. Adelic: Adeles, unitary groups and automorphic forms | 6 | 3269 | 191 / 191 / 191 | PASS | 2630 | 1331 | 181 | 10 | 2 | 4 | 33 / 33 / 0 / 0 / 0 | G062.check.md |
 | G063 | 11. Adelic: Adeles, unitary groups and automorphic forms | 4 | 2861 | 129 / 129 / 129 | PASS | 1774 | 938 | 129 | 0 | 4 | 5 | 30 / 30 / 0 / 0 / 0 | G063.check.md |
 | G064 | 11. Adelic: Adeles, unitary groups and automorphic forms | 10 | 3260 | 238 / 238 / 238 | PASS | 3098 | 1641 | 231 | 7 | 3 | 4 | 26 / 26 / 0 / 0 / 0 | G064.check.md |
 | G065 | 11. Adelic: Adeles, unitary groups and automorphic forms | 9 | 4178 | 208 / 208 / 208 | PASS | 3095 | 1519 | 208 | 0 | 13 | 0 | 35 / 34 / 1 / 0 / 0 | G065.check2.md |
@@ -205,9 +205,9 @@ Status: *corrected* = the correction asked for by the checker was applied in the
 | G092 | 12. DiscreteSeries: Discrete series of U(p,q) | 7 | 4430 | 182 / 182 / 182 | PASS | 2660 | 1382 | 176 | 6 | 17 | 7 | 28 / 27 / 0 / 0 / 1 | G092.check.md |
 | G093 | 12. DiscreteSeries: Discrete series of U(p,q) | 5 | 3098 | 168 / 168 / 168 | PASS | 2306 | 1200 | 168 | 0 | 6 | 7 | 29 / 29 / 0 / 0 / 0 | G093.check.md |
 | G070 | 13. CM: Complex multiplication | 5 | 2926 | 131 / 131 / 131 | PASS | 1860 | 959 | 128 | 3 | 6 | 1 | 28 / 28 / 0 / 0 / 0 | G070.check.md |
-| G071 | 13. CM: Complex multiplication | 7 | 3112 | 246 / 246 / 246 | PASS | 2703 | 1596 | 243 | 3 | 3 | 5 | 29 / 29 / 0 / 0 / 0 | G071.check.md |
+| G071 | 13. CM: Complex multiplication | 7 | 3112 | 246 / 246 / 246 | PASS | 2702 | 1596 | 243 | 3 | 3 | 5 | 29 / 29 / 0 / 0 / 0 | G071.check.md |
 | G072 | 13. CM: Complex multiplication | 4 | 2780 | 204 / 204 / 204 | PASS | 2524 | 1394 | 203 | 1 | 6 | 6 | 28 / 28 / 0 / 0 / 0 | G072.check.md |
-| G094 | 14. GLn: Polynomial representations of GL(n) | 5 | 4042 | 208 / 208 / 208 | PASS | 2746 | 1497 | 205 | 3 | 6 | 6 | 28 / 28 / 0 / 0 / 0 | G094.check.md |
+| G094 | 14. GLn: Polynomial representations of GL(n) | 5 | 4042 | 208 / 208 / 208 | PASS | 2757 | 1497 | 205 | 3 | 6 | 6 | 28 / 28 / 0 / 0 / 0 | G094.check.md |
 | G095 | 14. GLn: Polynomial representations of GL(n) | 8 | 4311 | 210 / 210 / 210 | PASS | 2879 | 1478 | 204 | 6 | 2 | 3 | 36 / 36 / 0 / 0 / 0 | G095.check.md |
 | G110 | 15. LocalGL: GL(n) over finite and local fields | 5 | 3949 | 181 / 181 / 181 | PASS | 2449 | 1331 | 180 | 1 | 7 | 2 | 32 / 32 / 0 / 0 / 0 | G110.check.md |
 | G111 | 15. LocalGL: GL(n) over finite and local fields | 5 | 3504 | 153 / 153 / 153 | PASS | 2316 | 1181 | 150 | 3 | 0 | 4 | 28 / 27 / 0 / 0 / 1 | G111.check.md |

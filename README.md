@@ -1,12 +1,24 @@
-# zetaexplorer — the Twin-Ladder Λ Program
+# zetaexplorer — exploring the map of the Riemann zeta function
 
-*An open research program approaching the Riemann Hypothesis on every axis — reducing the upper bound on the de Bruijn–Newman constant Λ, working the direct-RH routes and reformulations, proving no-go theorems that map where a proof cannot come from, machine-verifying the results, and tracking every other axis of the problem (the critical-line proportion, the spectral/geometric programs, the state of the wider field) — run by a human-directed autonomous AI fleet.*
+*This project began as an open research program to reach the Riemann Hypothesis. A Lean 4 proof of the Riemann Hypothesis (L. Alpöge, with Claude) was certified as a formal statement and proof by the Lean FRO and the Mathlib Initiative on 21 November 2026; no human referee report on the mathematics has been published. The project now works on what comes after: other routes to the same theorem, shorter and more readable forms of the proof, the structure of the zeta function itself, and its applications.*
 
 [![status](https://img.shields.io/badge/status-active-brightgreen)]() [![commits](https://img.shields.io/badge/commits-10%2C700%2B-blue)]() [![routes](https://img.shields.io/badge/app-570%20routes-blue)]() [![tickets](https://img.shields.io/badge/queue-5%2C737%20tickets-blue)]() [![lean](https://img.shields.io/badge/Lean%204-20%20kernel--verified%20projects-6d55b8)]() [![License](https://img.shields.io/badge/license-MIT-green)]()
 
-The goal is RH itself. The sharpest measurable axis is the de Bruijn–Newman constant Λ (RH ⇔ Λ ≤ 0; with Rodgers–Tao Λ ≥ 0, RH ⇔ Λ = 0), so the Λ upper bound is the program's main quantitative frontier — but the approach is wider: 44 mapped routes across six areas (direct-RH reformulations, spectral and geometric programs, literature ports), a two-tier no-go landscape establishing which methods provably cannot work (knowing where the walls are is progress toward RH, not away from it), a Lean formalization pipeline, and the interactive web explorer documenting every calculation, route, and candidate as it evolves — with candidate, establishment, and peer-review status explicit everywhere.
+**Site:** [exploreriemann.com](https://exploreriemann.com) · **Observatory:** [exploreriemann.com/observatory](https://exploreriemann.com/observatory/) · **Papers:** [`papers/`](papers/)
 
-> **Status as of 2026-11-20.** This project does not prove RH, and none of its bounds is refereed. Each line names the file that supports it.
+## What the project does now
+
+- **Alternative routes.** The program mapped 190+ routes toward RH before the formal proof, each with the exact point where it stops and why. With the theorem formally certified, those routes become questions of their own: which of them can now be completed, which obstructions were real, and whether a route through the de Bruijn–Newman constant, Weil positivity or the twin-ladder model gives an independent proof. The [obstruction map](research-checkpoints/rh-push-2026-11-16/fleet-lanes/OBSTRUCTION_MAP.md) and the route pages on the site are the starting record.
+- **Compressed routes.** Shorter and more readable forms of the existing proof. Under [`papers/`](papers/): a reader's edition of the short Lean development `grh-lean` in a 381-page form and a twelve-volume form covering every declaration (sample-checked), and a geometric reduction in the twin-ladder language whose own steps are formalised in Lean 4 and accepted by the kernel and three independent checkers. Measured result: the twin-ladder geometry carries the final step of the argument (about 0.4 percent of it by lines); the rest is imported.
+- **Understanding the zeta function.** The [Observatory](https://exploreriemann.com/observatory/) draws ζ on the plane, sphere, torus and Klein surface, with twistor, spinor and dual views, the twin-ladder workbench (finite ladders, rails and bridge, limiting temperature, vacuum energy), and a ground-up guide to RH.
+- **Applying it.** Physical models built on the same functions: a heavy nucleus (uranium-238 and heavier nuclides) as a resonance system, the path in mass from one nucleus to a horizon, a prime gas with its limiting temperature, and a black-hole horizon workbench. Each states what is theorem, identity, numerical observation or analogy, and where an analogy breaks. Paper: [`papers/nucleus-horizon/`](papers/nucleus-horizon/README.md).
+- **Interesting results.** Results obtained along the way that stand independently of RH: no-go theorems, exact identities, Lean-verified lemmas, certified computations. The ranked list is at [exploreriemann.com/#/key-results](https://exploreriemann.com/#/key-results).
+
+## Before the formal proof: the Λ program
+
+Until 20 November 2026 the goal was RH itself, and the sharpest measurable axis was the de Bruijn–Newman constant Λ (RH ⇔ Λ ≤ 0; with Rodgers–Tao Λ ≥ 0, RH ⇔ Λ = 0). The Λ upper bound was the program's main quantitative frontier, alongside 44 mapped routes across six areas, a two-tier no-go landscape, a Lean formalization pipeline, and the web explorer documenting every calculation. Λ = 0 follows from the formal proof; the values below are bounds obtained without assuming RH and are kept as the record of that program.
+
+> **Record as of 2026-11-20, before the formal proof was announced.** This project did not prove RH, and none of its bounds is refereed. Each line names the file that supports it.
 > - `Λ ≤ 0.116091488672439`: conditional. It holds if three inputs that are not established hold: the zero-free half-plane `Re s > 7/8` (openai/math family 003; Lean proof rebuilt locally, standard axioms only; unrefereed), D. J. Raymond's decreasing-barrier chain (Zenodo 10.5281/zenodo.22867547; unrefereed), and this project's own floor and kernel tables, which are internal and partly uncertified. It also uses the Platt–Trudgian verified height. With the two external results and Platt–Trudgian only, the value is `0.118505710922701`. Draft of 9 October 2026; not submitted. Not an established bound. [`papers/lambda-qrh-0.116091/`](papers/lambda-qrh-0.116091/README.md)
 > - `Λ ≤ 0.1758354`: computer-assisted candidate for an unconditional bound (revised mollifier + extended finite lane; four gates Arb-checked; the y-transfer reduction and Lemma B3 Lean-checked). **Unrefereed; not established.**
 > - `Λ ≤ 0.1787854`: earlier computer-assisted candidate for an unconditional bound (compact slab + final-time half-strip + 3,149,013-row interval replay + exact Polymath weld), superseded as the smaller candidate by 0.1758354. Reviewed by Dan Romik; publicly posted (judegomila.com/posts/riemann-lambda-0.1787854); **unrefereed; not established.** Package: [`dbn-lambda-01787854-candidate-audit`](https://github.com/judegomila/dbn-lambda-01787854-candidate-audit), tag `review-01787854-v3`.
@@ -78,7 +90,7 @@ python scripts/audit-all-plus-recovery.py
 
 ---
 
-## What the program has established
+## What the program established before the formal proof
 
 | Result | Grade |
 |---|---|
@@ -147,6 +159,6 @@ Build-time discipline: `npm run build` runs a nav-link audit, bundle-size tripwi
 
 ## Honest framing rules (enforced app-wide)
 
-Functional language only; candidates are candidates until refereed; contracts are not bounds; internal drafts that didn't survive are "corrected/superseded," never implied publications; every numeric claim carries a grade and a tripwire; RH remains open.
+Functional language only; candidates are candidates until refereed; contracts are not bounds; internal drafts that didn't survive are "corrected/superseded," never implied publications; every numeric claim carries a grade and a tripwire; the status of RH is stated as an attributed fact (formally certified on 21 November 2026; no human referee report published), never in the project's own voice.
 
 **License:** MIT

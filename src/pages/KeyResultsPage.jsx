@@ -12,6 +12,7 @@ import {
   hasRanking,
   rankedSections,
 } from '../data/key-results.js';
+import { LambdaAfterProofNote } from '../components/ProgramStatus.jsx';
 
 /* /key-results — the project's listed findings as checked by the two-stage
    review of 2026-11-21, and links to the pages and repository
@@ -188,6 +189,7 @@ export default function KeyResultsPage() {
           None of the results is externally refereed. A Lean note covers only the part it names. Nothing
           here proves the Riemann Hypothesis.
         </div>
+        <LambdaAfterProofNote style={{ margin: '14px 0 0', maxWidth: '54rem' }} />
 
         <h2 style={H2}>Status labels</h2>
         <div style={{ display: 'grid', gap: 7, marginTop: 8, maxWidth: '54rem' }}>

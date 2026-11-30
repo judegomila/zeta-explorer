@@ -8,7 +8,7 @@ import { ZETAEXPLORER_NO_GOS, FIELD_NO_GOS } from '../data/rh-no-go-theorems.js'
 import { STATUS } from '../styles/tokens.js';
 import { RH_DIRECTION_AUDIT as AUDIT } from '../data/rh-direction-audit-2026-09-30.js';
 import { PROGRAM_STATUS_AS_OF, PROGRAM_STATUS_SUMMARY } from '../data/program-status-current.js';
-import { AsOfLine, CurrentStatusList } from '../components/ProgramStatus.jsx';
+import { AsOfLine, CurrentStatusList, LambdaAfterProofNote } from '../components/ProgramStatus.jsx';
 
 const KIND_COLOR = { theorem: STATUS.proved.fg, barrier: STATUS.nogo.fg, equivalence: STATUS.rhequiv.fg };
 
@@ -83,6 +83,7 @@ export default function WhatWeKnowPage() {
         Newman bound to RH is still open, RH-equivalent, or dead.
       </p>
       <AsOfLine />
+      <LambdaAfterProofNote />
 
       <h2>Status as of {PROGRAM_STATUS_AS_OF}</h2>
       <p>

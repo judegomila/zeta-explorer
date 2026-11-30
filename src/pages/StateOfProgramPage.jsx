@@ -10,7 +10,7 @@ import {
 import { CAUGHT_OVERCLAIMS, OVERCLAIM_COUNT } from '../data/overclaim-ledger.js';
 import { ED } from '../styles/tokens.js';
 import { PROGRAM_STATUS_SUMMARY, SUPERSEDED_HEADLINES } from '../data/program-status-current.js';
-import { AsOfLine, CurrentStatusList } from '../components/ProgramStatus.jsx';
+import { AsOfLine, CurrentStatusList, LambdaAfterProofNote } from '../components/ProgramStatus.jsx';
 
 // The, single canonical top-of-funnel summary. Facts are sourced from
 // the shared STATE_OF_PROGRAM_TRUTHS data module, reconciled against the route
@@ -45,6 +45,7 @@ export default function StateOfProgramPage() {
         </div>
 
         <h2 className="ed-h2" style={{ marginBottom: 12 }}>Current status</h2>
+        <LambdaAfterProofNote />
         <CurrentStatusList />
 
         <section className="card" aria-labelledby="arithmetic-theta-update" style={{ marginTop: 20 }}>

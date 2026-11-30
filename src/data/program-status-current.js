@@ -233,6 +233,16 @@ export const PROGRAM_STATUS = [
   },
 ];
 
+// One sentence shown wherever a page presents bounds on Λ as the current state.
+// It is an attributed consequence of the formal proof certified on 21 November
+// 2026, not a statement in the site's own voice. The wording lives only here;
+// pages render it through LambdaAfterProofNote (components/ProgramStatus.jsx).
+export const LAMBDA_BOUNDS_LABEL = 'bounds obtained without assuming RH';
+export const LAMBDA_AFTER_FORMAL_PROOF =
+  'Λ = 0 follows from the formal proof of the Riemann Hypothesis certified on 21 November 2026 (RH is equivalent ' +
+  'to Λ ≤ 0; Λ ≥ 0 is Rodgers–Tao 2020). No human referee report has been published. The values of Λ on this ' +
+  'page are bounds obtained without assuming RH.';
+
 export const PROGRAM_STATUS_BY_ID = Object.fromEntries(PROGRAM_STATUS.map((s) => [s.id, s]));
 
 // One-paragraph summary used in page leads. Every clause repeats an entry above.

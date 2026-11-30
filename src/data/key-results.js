@@ -95,7 +95,7 @@ export const KEY_RESULT_GROUPS = Object.freeze([
   { id: 'geometric', heading: 'Geometric program', blurb: 'The bridge kernel, its shear and energy, and the surfaces on which zeta is drawn.' },
   { id: 'structural', heading: 'Structural results on why routes stop', blurb: 'Statements that a class of arguments cannot reach the Riemann Hypothesis, and where each one stops.' },
   { id: 'theorems', heading: 'Theorems and certificates', blurb: 'Identities, finite certificates and formalised statements.' },
-  { id: 'lambda', heading: 'De Bruijn-Newman constant', blurb: 'Upper bounds on Λ obtained in the project, each with its status and conditions.' },
+  { id: 'lambda', heading: 'De Bruijn-Newman constant', blurb: 'Upper bounds on Λ obtained in the project without assuming RH, each with its status and conditions.' },
   { id: 'reductions', heading: 'Program-level reductions', blurb: 'Programs that restate a family of questions as one statement, with the outcome of each.' },
 ]);
 

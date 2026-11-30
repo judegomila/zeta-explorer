@@ -6,7 +6,8 @@ import { useConceptLinker } from '../components/ConceptText.jsx';
 import { ZETAEXPLORER_NO_GOS } from '../data/rh-no-go-theorems.js';
 import { FULL_ROUTE_MAP } from '../data/full-route-map-2026-06-19.js';
 import { RESULTS_COUNT } from '../data/graded-results.js';
-import { PROGRAM_STATUS_AS_OF } from '../data/program-status-current.js';
+import { PROGRAM_STATUS_AS_OF, LAMBDA_BOUNDS_LABEL } from '../data/program-status-current.js';
+import { LambdaAfterProofNote } from '../components/ProgramStatus.jsx';
 
 // The real interactive explorers, lazy-loaded so the landing stays light.
 const TwinLadderViz = lazy(() => import('../components/TwinLadderViz.jsx'));
@@ -124,7 +125,7 @@ export default function HomePageEditorial() {
             <Link className="ed-btn" to="/key-results" style={{ color: 'var(--paper)', display: 'inline-block' }}>Key results →</Link>
           </div>
           <div style={{ marginTop: 22 }}>
-            <div className="ed-lbl">the interval · Rodgers–Tao ≤ Λ ≤ Platt–Trudgian</div>
+            <div className="ed-lbl">the interval · {LAMBDA_BOUNDS_LABEL} · Rodgers–Tao ≤ Λ ≤ Platt–Trudgian</div>
             <div className="ed-track">
               <div className="ed-mk" style={{ left: '0%', background: 'var(--green)' }} />
               <div className="ed-mktop ed-mkedge-l" style={{ color: 'var(--green)' }}>0 · Λ ≥ 0 proved</div>
@@ -136,6 +137,7 @@ export default function HomePageEditorial() {
               <div className="ed-mk" style={{ left: '100%', background: 'var(--terra)' }} />
               <div className="ed-mkcap ed-mkedge-r" style={{ color: 'var(--terra-dk)' }}>0.20 · Platt–Trudgian</div>
             </div>
+            <LambdaAfterProofNote style={{ margin: '44px 0 0' }} />
           </div>
         </div>
         <div className="ed-viz">
@@ -265,6 +267,7 @@ export default function HomePageEditorial() {
       {/* verdict */}
       <div className="ed-full"><section className="ed-sec">
         <div className="ed-lbl" style={{ marginBottom: 12 }}>status · as of {PROGRAM_STATUS_AS_OF}</div>
+        <LambdaAfterProofNote />
         <div className="ed-verdict">RH is open: it requires Λ ≤ 0. The smallest value recorded here is
           Λ ≤ 0.116091488672439, conditional on three inputs that are not established (the zero-free half-plane
           Re s &gt; 7/8 and D. J. Raymond’s decreasing-barrier chain, both unrefereed, and this project’s own partly

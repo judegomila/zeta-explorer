@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { AsOfLine, CurrentStatusList } from '../components/ProgramStatus.jsx';
+import { AsOfLine, CurrentStatusList, LambdaAfterProofNote } from '../components/ProgramStatus.jsx';
 import { EditorialHeader } from '../components/editorial/PostLayout.jsx';
 import WireframeAnim from '../components/editorial/WireframeAnim.jsx';
 import AnimationEmbed from '../components/AnimationEmbed.jsx';
@@ -205,6 +205,7 @@ export default function LambdaBoundsPage() {
             RH ⟺ Λ = 0 (de Bruijn 1950 + Rodgers-Tao 2020). This page is the
             plan, the status, and the verification efforts of our approach.
           </p>
+          <LambdaAfterProofNote style={{ maxWidth: 760, margin: '0 0 14px' }} />
           <div style={{ maxWidth: 460, border: '1px solid var(--hairline)', borderRadius: 8, overflow: 'hidden', margin: '14px 0 4px', background: 'var(--paper)' }}>
             <WireframeAnim kind="de-bruijn-track" />
           </div>

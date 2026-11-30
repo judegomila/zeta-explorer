@@ -1,17 +1,27 @@
 # Short proof, reader's edition
 
-> **Status (30 November 2026).** An exposition. It restates in prose the statements and the proof structure of
+> **Status (1 December 2026, version 2).** An exposition. It restates in prose the statements and the proof structure of
 > part of the Lean 4 development `grh-lean`; it adds no verification beyond the comparison of its statements
 > with the Lean text, and it does not state in its own voice that the Riemann Hypothesis, or any statement on
 > zeros of L-functions, is proved. Produced by machine reading under written instructions, with independent
 > checking passes described below. Not prepared, reviewed or endorsed by the authors of `grh-lean`. Not refereed.
 
-Status sentence used on the site: a Lean 4 proof (L. Alpöge, with Claude) was certified as a formal statement
-and proof by the Lean FRO and the Mathlib Initiative on 21 November 2026; no human referee report on the
-mathematics has been published. `grh-lean` is a later, shorter rewriting of that proof; its authors state that
-it has passed machine checks only.
+Author: Jude Gomila. A reader's edition prepared by the author, by machine reading with Claude (Anthropic), from the Lean development `grh-lean` (L. Sernau and colleagues, Anthropic, with Claude; after L. Alpöge). The author of this edition is not an author of the Lean development.
 
-`Short_Proof_Readers_Edition.pdf` (381 pages): "A reader's edition of grh-lean, the short Lean 4 formalisation of the Riemann Hypothesis for Dirichlet L-functions, after Alpöge", dated 26 November 2026. The earlier title, "The short Lean proof of the Riemann Hypothesis for Dirichlet L-functions", was changed after the second check because it named the object as a proof in the document's own voice.
+**Verification record (version 2, 1 December 2026).** Two Lean artefacts are to be kept apart. *(i) Alpöge's release* (L. Alpöge, with Claude; 20 November 2026; 175,187 files). The joint statement of the Lean FRO and the Mathlib Initiative of 21 November 2026 says of this release: "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct"; the statement meant is Mathlib's `RiemannHypothesis`, and the criteria named are reproduced compilation, comparison of the statement by Comparator and by `con-leche --compare`, and acceptance of the exported proof by Lean's kernel, `con-leche`, `con-ron` and third-party checkers. The joint statement names the Riemann Hypothesis only; it was issued before `grh-lean` existed and says nothing about it. The checks of all five final theorems of that release, the three on Dirichlet L-functions included, are recorded by A. V. Sutherland (MIT; page last updated 27 November 2026) and, for compilation, axioms, kernel replay and `nanoda`, by M. O. Rubinstein (Waterloo; 21 November 2026). *(ii) `grh-lean`* (L. Sernau and colleagues at Anthropic, with Claude; after Alpöge; one commit, `72fead10`, 25 November 2026; a readable and a compact edition), the development that the present documents follow in its readable edition. Its README says: "The proof has passed machine checks only ... No mathematician has read it through, and no paper comes with it"; no maintainer has replied to any of the eight issues opened on the repository up to 30 November 2026. Independent checks of `grh-lean`: Sutherland's second page reports, for both editions and the same five theorems, compilation, the axioms `propext`, `Classical.choice`, `Quot.sound` only, kernel replay of every module, and `lake comparator --paranoid` (Lean v4.35.0) ending with "Your solution is okay!"; for the readable edition that run finished on 26 November 2026 on one machine and includes `lean4lean`, which accepted the readable export on the same day with 332 GB of memory (on a second machine with 128 GB it was stopped without a verdict). Rubinstein's second page (26 November 2026) reports `lake comparator --paranoid` on the compact edition, run without the sandbox. *Our own runs*, beside these: an offline build of commit `72fead10` (readable edition) on 26 November 2026, with the three axioms only; on 30 November 2026 (UTC) the official replay tool `leanchecker` (also in its paranoid, fresh and from-export modes), `nanoda`, `con-leche` and `con-ron` accepted both `grh-lean` (readable edition) and the package `TwinLadder`; our `lean4lean` run gave no verdict (stopped at 60 GiB of memory), and we did not run Comparator, so for `TwinLadder` neither of these two checks has been done. No human referee report on the mathematics has been published, for either artefact. Each sentence above reports what named programs accepted or what named persons state; the present document does not state in its own voice that the Riemann Hypothesis is proved. Sources (read on 30 November 2026): <https://leanprover-community.github.io/blog/posts/riemann-hypothesis/>; <https://math.mit.edu/~drew/grh/> and <https://math.mit.edu/~drew/shortgrh/>; <https://mrubinst.github.io/grh-lean-verification/> and <https://mrubinst.github.io/grh-lean-compact-check/>; <https://github.com/lsernau/grh-lean> (README and issues); our record: `papers/geometric-v2/lean/CHECKERS.md`.
+
+`Short_Proof_Readers_Edition.pdf` (386 pages; 381 in version 1): "A reader's edition of grh-lean, the short Lean 4 formalisation of the Riemann Hypothesis for Dirichlet L-functions (after Alpöge): the argument, following the readable edition", version 2, 1 December 2026 (version 1: 26 November 2026, with the title "A reader's edition of grh-lean, the short Lean 4 formalisation of the Riemann Hypothesis for Dirichlet L-functions, after Alpöge"). "Short" in the name of this edition describes `grh-lean`, the shorter Lean development written after Alpöge's release; it does not describe the length of this text, and it does not mean the compact edition of `grh-lean`: the text follows the readable edition (folder `grh/`). The earlier title, "The short Lean proof of the Riemann Hypothesis for Dirichlet L-functions", was changed after the second check because it named the object as a proof in the document's own voice.
+
+## Version 2 (1 December 2026): changes since version 1
+
+Version 1 (released 30 November 2026) remains available, unchanged, at the tag `papers-2026-11-30`.
+
+- Title page: the author is named, with the line on how the text was prepared; the title says that the text follows the readable edition; a note says what "short" refers to. PDF metadata: Author "Jude Gomila".
+- New unnumbered sections in the front matter (`tex/v2-record.tex`): "Version 2: changes since version 1", "Verification record" (the paragraph above), "Edition note" (the constants and names of the readable and compact editions of `grh-lean` differ; examples read in both editions; this text follows the readable edition), "Related expositions" (two groups: available before the first release of 30 November 2026, with the date each first appeared; came to our attention after; no evaluation, no claim of priority).
+- Program check of the Lean names (30 November 2026, `../long-edition/quotecheck/quotecheck.py`): of the 798 tags `\lean`/`\leanalso`, 797 name a declaration of the cited file; one, `Data.filling.IsAdmissible` in part 5, names an unnamed instance, as the text there says. The program checks names and files, not the prose statements.
+- No numbered statement, proof outline, table or formula of Sections 0 to 10 was changed.
+
+Relative to the other expositions: this is a statement-level text on the readable edition, produced by machine reading with the checks stated below, without motivation, examples or figures, and with no human check.
 
 ## What the document is
 
@@ -28,7 +38,7 @@ The document does not state in its own voice that the Riemann Hypothesis, or any
 
 | part | file | pages |
 |---|---|---:|
-| title, abstract, contents, introduction, leitfaden, status, licence notice | `tex/front.tex` | 14 |
+| title, abstract, contents, introduction, leitfaden, status, version 2 sections, licence notice | `tex/front.tex`, `tex/v2-*.tex` | 19 |
 | 0. Inputs from the library | `tex/inputs.tex` | 15 |
 | 1. Statements, the criterion and the reduction | `tex/p01.tex` | 34 |
 | 2. Derivatives of theta functions | `tex/p02.tex` | 28 |
@@ -41,7 +51,7 @@ The document does not state in its own voice that the Riemann Hypothesis, or any
 | 9. Lower bound: congruences | `tex/p09.tex` | 51 |
 | 10. Supplement: discrete series with a large gap | `tex/p10.tex` | 13 |
 | Index of Lean names (798 entries) | generated | 13 |
-| total | | 381 |
+| total | | 386 |
 
 The outline (`OUTLINE.md`) budgeted about 250 pages; the parts exceed their budgets because no hypothesis or required statement was dropped to save space. The notes of each part report its excess.
 
@@ -98,7 +108,7 @@ The outline (`OUTLINE.md`) budgeted about 250 pages; the parts exceed their budg
 
 ## Build
 
-From `tex/`: `latexmk -pdf main.tex` (pdfLaTeX, `makeindex`). Files: `main.tex`, `preamble.tex` (shared macros, the only place where packages are loaded), `front.tex`, `inputs.tex`, `p01.tex` ... `p10.tex`. The folders `tex/build-pNN/` hold the wrapper files with which single parts were compiled.
+From `tex/`: `latexmk -pdf main.tex` (pdfLaTeX, `makeindex`). Files: `main.tex`, `preamble.tex` (shared macros, the only place where packages are loaded), `front.tex`, `v2-record.tex` with `v2-verification.tex`, `v2-edition.tex`, `v2-related.tex`, `v2-related-ours.tex` (version 2), `inputs.tex`, `p01.tex` ... `p10.tex`. The folders `tex/build-pNN/` hold the wrapper files with which single parts were compiled.
 
 ## Source and licence
 
@@ -108,6 +118,6 @@ This document is a derived work of that development: it restates its statements 
 
 Licence. The new prose of this document is released under CC BY 4.0, by this repository's policy for `papers/` (`LICENSES.md` at the root). The Lean names and sentences quoted in it are from `grh-lean`, Copyright 2026 Anthropic, PBC, licensed under the Apache License, Version 2.0, and are reproduced with its `NOTICE` and a statement of changes (printed in the section "Licence notice" of the document; copies of `LICENSE`, `NOTICE` and `ATTRIBUTION.md` are in `third-party/grh-lean/`).
 
-Changes made for the release of 30 November 2026 are listed in `../RELEASE_NOTES.md` (in the document itself: the sentence on the licence of the new prose in the licence notice; 381 pages before and after).
+Changes made for the release of 30 November 2026 are listed in `../RELEASE_NOTES.md` (in the document itself: the sentence on the licence of the new prose in the licence notice; 381 pages before and after); those of version 2 in `../RELEASE_NOTES_V2.md`.
 
 The companion edition that reads every declaration, including the library, is in `../long-edition/`.

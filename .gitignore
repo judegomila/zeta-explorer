@@ -106,3 +106,9 @@ __pycache__/
 *.bundle.mjs
 # renderer field packs are generated at build time
 observatory/dist/precache/projective-*.bin.gz
+
+# Papers released 2026-11-30: result folders named logs/ and out/ inside the
+# released papers are part of the record (the rules logs/ and out/ above are
+# meant for machine state at the top of the repository).
+!papers/geometric-v2/lean/checker-logs/logs/
+!papers/nucleus-horizon/data/**/out/

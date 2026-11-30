@@ -1,6 +1,6 @@
 # The twin ladder: a geometric reduction to stated theorems of grh-lean
 
-> **Status (30 November 2026).** Draft, not refereed. A reduction: it imports eight named, Lean-checked
+> **Status (1 December 2026, release version 2).** Draft, not refereed. A reduction: it imports eight named, Lean-checked
 > statements of the Lean 4 development `grh-lean` and proves the passage from them to the statement that no
 > Dirichlet L-function vanishes in Re s > 1/2. That passage is formalised in Lean 4 (package `TwinLadder`) and
 > compiled against `grh-lean`. The manuscript is not a proof independent of `grh-lean`, examines none of the
@@ -8,19 +8,49 @@
 > system under the author's direction. No human referee has read `grh-lean`, the package or the manuscript.
 
 Author: Jude Gomila. Title of the paper: "The twin ladder: a geometric reduction of the Riemann Hypothesis for
-Dirichlet L-functions to stated theorems of grh-lean (after Alpöge)", version 2, 26 November 2026, revised
-30 November 2026.
+Dirichlet L-functions to stated theorems of grh-lean (after Alpöge)", version 2 of the reduction (26 November
+2026, revised 30 November 2026); release version 2, 1 December 2026. The Lean development `grh-lean` is the
+work of L. Sernau and colleagues at Anthropic, with Claude, after L. Alpöge; the author of this paper is not an
+author of it.
 
-Status sentence used on the site: a Lean 4 proof (L. Alpöge, with Claude) was certified as a formal statement
-and proof by the Lean FRO and the Mathlib Initiative on 21 November 2026; no human referee report on the
-mathematics has been published. That certification concerns Alpöge's release; `grh-lean` is a later, shorter
-development after it, and its authors state that it has passed machine checks only.
+**Verification record (version 2, 1 December 2026).** Two Lean artefacts are to be kept apart. *(i) Alpöge's release* (L. Alpöge, with Claude; 20 November 2026; 175,187 files). The joint statement of the Lean FRO and the Mathlib Initiative of 21 November 2026 says of this release: "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct"; the statement meant is Mathlib's `RiemannHypothesis`, and the criteria named are reproduced compilation, comparison of the statement by Comparator and by `con-leche --compare`, and acceptance of the exported proof by Lean's kernel, `con-leche`, `con-ron` and third-party checkers. The joint statement names the Riemann Hypothesis only; it was issued before `grh-lean` existed and says nothing about it. The checks of all five final theorems of that release, the three on Dirichlet L-functions included, are recorded by A. V. Sutherland (MIT; page last updated 27 November 2026) and, for compilation, axioms, kernel replay and `nanoda`, by M. O. Rubinstein (Waterloo; 21 November 2026). *(ii) `grh-lean`* (L. Sernau and colleagues at Anthropic, with Claude; after Alpöge; one commit, `72fead10`, 25 November 2026; a readable and a compact edition), the development that the present documents follow in its readable edition. Its README says: "The proof has passed machine checks only ... No mathematician has read it through, and no paper comes with it"; no maintainer has replied to any of the eight issues opened on the repository up to 30 November 2026. Independent checks of `grh-lean`: Sutherland's second page reports, for both editions and the same five theorems, compilation, the axioms `propext`, `Classical.choice`, `Quot.sound` only, kernel replay of every module, and `lake comparator --paranoid` (Lean v4.35.0) ending with "Your solution is okay!"; for the readable edition that run finished on 26 November 2026 on one machine and includes `lean4lean`, which accepted the readable export on the same day with 332 GB of memory (on a second machine with 128 GB it was stopped without a verdict). Rubinstein's second page (26 November 2026) reports `lake comparator --paranoid` on the compact edition, run without the sandbox. *Our own runs*, beside these: an offline build of commit `72fead10` (readable edition) on 26 November 2026, with the three axioms only; on 30 November 2026 (UTC) the official replay tool `leanchecker` (also in its paranoid, fresh and from-export modes), `nanoda`, `con-leche` and `con-ron` accepted both `grh-lean` (readable edition) and the package `TwinLadder`; our `lean4lean` run gave no verdict (stopped at 60 GiB of memory), and we did not run Comparator, so for `TwinLadder` neither of these two checks has been done. No human referee report on the mathematics has been published, for either artefact. Each sentence above reports what named programs accepted or what named persons state; the present document does not state in its own voice that the Riemann Hypothesis is proved. Sources (read on 30 November 2026): <https://leanprover-community.github.io/blog/posts/riemann-hypothesis/>; <https://math.mit.edu/~drew/grh/> and <https://math.mit.edu/~drew/shortgrh/>; <https://mrubinst.github.io/grh-lean-verification/> and <https://mrubinst.github.io/grh-lean-compact-check/>; <https://github.com/lsernau/grh-lean> (README and issues); our record: `papers/geometric-v2/lean/CHECKERS.md`.
+
+## Release version 2 (1 December 2026): changes since the first release
+
+The first release (30 November 2026) remains available, unchanged, at the tag `papers-2026-11-30`. "Version 2"
+in the title of the paper counts versions of the reduction; "release version 2" counts public releases.
+
+- Paper (43 pages; 39 in the first release): new Appendix C with the changes, the verification record above
+  (it replaces the incomplete status wording of the first release and cites the third-party Comparator and
+  lean4lean runs on `grh-lean`), an edition note (the constants of the readable and compact editions of
+  `grh-lean` differ; the paper follows the readable edition) and a list of related expositions with the date
+  each first appeared; pointers to the record in the abstract, Sections 1, 7 and 11; the attribution of
+  `grh-lean` in the abstract now includes "with Claude"; two references added. No statement, proof, formula or
+  number of Sections 2 to 11 was changed, and no file of the Lean package was changed.
+- New companion note `Deduction_From_ABC_Standard_Notation.pdf` (11 pages; source `deduction/main.tex`): the
+  same deduction in standard notation, without the twin-ladder vocabulary. Its 14 numbered statements with
+  proofs each name their `TwinLadder` declaration; 12 are machine-checked as printed and 2 in a narrower form
+  (stated there).
+- `lean/CHECKERS.md`: the verification record added at the head; the record of our own runs is unchanged.
+
+## Related expositions
+
+M. O. Rubinstein's outline (An outline of the shortened proof of the Riemann hypothesis, version 1.5.7,
+29 November 2026, <https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf>) proves the same
+deduction from Theorems A, B, C by hand in a few pages, in standard notation (its Sections 9, 10 and 3); so do
+D. Wei's exposition (for the compact edition) and J. Adriazola's "canonical" manuscript. This paper does not
+differ from them in the mathematics of the deduction; it differs in being written in Lean and compiled against
+the readable edition of `grh-lean`, and in its vocabulary. Appendix C of the paper lists the related
+expositions known to us in two groups, those available before the first release of 30 November 2026 (with the
+date each first appeared) and those that came to our attention after, without evaluation and without any claim
+of priority.
 
 ## What is here
 
 | path | what |
 |---|---|
-| `Twin_Ladder_Geometric_Reduction_v2.pdf` | the paper, 39 pages |
+| `Twin_Ladder_Geometric_Reduction_v2.pdf` | the paper, 43 pages |
+| `Deduction_From_ABC_Standard_Notation.pdf`, `deduction/` | companion note in standard notation, 11 pages, and its LaTeX source |
 | `main.tex`, `preamble.tex`, `sections/`, `figures/` | LaTeX sources |
 | `checks/` | numerical consistency checks of formulas and constants (`check_v2.py`, its log, the ledger scripts) |
 | `notes/` | scoping study of the single-prime sub-ladders (Section 8 of the paper), a two-page standalone note, its check scripts |
@@ -39,7 +69,8 @@ Size: 2.1 MB.
   a negative test shows that the check detects such a reference.
 - Independent checkers run offline on 30 November 2026 on `grh-lean` and on `TwinLadder`: the official replay
   tool (also in its paranoid, fresh and from-export modes), `nanoda`, `con-leche` and `con-ron` accepted both;
-  `lean4lean` gave no verdict; Comparator was not run (`lean/CHECKERS.md`, `lean/checker-logs/`).
+  `lean4lean` gave no verdict; Comparator was not run (`lean/CHECKERS.md`, `lean/checker-logs/`). Third-party
+  Comparator and `lean4lean` runs exist for `grh-lean` (verification record above), not for `TwinLadder`.
 - Section 8 (sub-ladders) is proved in the text and checked numerically only; it is not formalised.
 
 ## Limits
@@ -57,7 +88,8 @@ Size: 2.1 MB.
 
 ## Build of the paper
 
-`latexmk -pdf -outdir=build -jobname=Twin_Ladder_Geometric_Reduction_v2 main.tex` (pdfLaTeX).
+`latexmk -pdf -outdir=build -jobname=Twin_Ladder_Geometric_Reduction_v2 main.tex` (pdfLaTeX). The note: from
+`deduction/`, `latexmk -pdf -outdir=build -jobname=Deduction_From_ABC_Standard_Notation main.tex`.
 
 ## Licence
 

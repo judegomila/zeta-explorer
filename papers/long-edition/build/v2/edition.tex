@@ -1,0 +1,33 @@
+% Edition note, version 2 (1 December 2026). Verified in both editions of grh-lean at commit 72fead10.
+The repository \texttt{grh-lean} holds two editions at the same commit \texttt{72fead10}: the \emph{readable
+edition} (folder \texttt{grh/}; 803 files, about 300,000 lines of code) and the \emph{compact edition} (folder
+\texttt{grh-compact/}; 794 files, about 76,000 lines of code). The file \texttt{src/Statements.lean} and the
+types of the five final theorems are the same in both. The intermediate statements are not: their names, their
+grouping and their constants differ. \textbf{The present document follows the readable edition throughout.}
+Examples, each read in both editions:
+\begin{itemize}
+\item \emph{Main inequality.} Readable (\texttt{New/Reduction/MainInequality.lean},
+\texttt{star\_inequality}): $m\cdot\mathrm{totalRemainder}\le f\,a\,(\log b)^{5}$. Compact
+(\texttt{New/Main.lean}, \texttt{star\_inequality}): $m\cdot\mathrm{remainder}\le(\log b)^{2}\cdot\mathrm{budget}$.
+\item \emph{Theorem A.} Readable: two theorems (\texttt{span\_short\_integralRamified\_eq\_top},
+\texttt{indexLe\_normalizedPoincare}), with exponent $\mathrm{mainAmount}-m\cdot\mathrm{totalRemainder}+f\,a\,(\log b)^{4}$
+and index bound $\#t\cdot\dim\cdot2\cdot\mathrm{errorUnit}$. Compact: one lemma (\texttt{Data.short\_forms}), with
+a rational factor $q$, exponent $\mathrm{mainHeight}-m\cdot\mathrm{remainder}+\log b\cdot\mathrm{budget}$ and index bound
+$\#t\cdot\dim\cdot\mathrm{budget}$.
+\item \emph{Theorem B} (\texttt{enough\_forms}). Readable: $\#t\cdot\dim\le5\,D\log(1+2b^{2})$. Compact:
+$\#t\cdot\dim\le5\,D\log(1+b^{2})$.
+\item \emph{Theorem C} (\texttt{integral\_forms\_long}). Readable:
+$D\,(\mathrm{mainAmount}-3f\,a\,(\log b)^{4})\le c+2\delta$. Compact:
+$D\,(\mathrm{mainHeight}-3\log b\cdot\mathrm{budget})\le V+2\delta$.
+\item \emph{One-sided bound.} Readable (\texttt{eventually\_primeRemainder\_le\_rpow}): for $18480\mid q_0$ and
+every $\varepsilon>0$, eventually $\mathrm{primeRemainder}(d,q_0,y)\le y^{-1/2+\varepsilon}$. Compact
+(\texttt{eventually\_primeError\_le\_rpow}): for $0<\varepsilon<1/100$, eventually
+$\mathrm{primeError}(d,N_0,x)\le x^{8\varepsilon+1/2-1}$.
+\item \emph{Criterion.} Readable: \texttt{LFunction\_ne\_zero\_of\_primeRemainder\_le} ($8\mid q_0$,
+$d_0\equiv7\bmod 8$, $d_0$ coprime to $q_0$, conclusion for $L(\rho,\psi)$, $\rho\ne1$). Compact:
+\texttt{entireL\_ne\_zero\_of\_primeError\_le} (a unit $a$ modulo $M$, conclusion for the entire function
+\texttt{entireL}).
+\end{itemize}
+A reader who comes from an exposition of the compact edition will therefore find statements of a different
+shape and with different constants than those printed here; this is a difference between the two editions of
+the Lean source, not a disagreement between the expositions.

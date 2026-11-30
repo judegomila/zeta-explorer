@@ -1,0 +1,32 @@
+% v2-record.tex -- sections added in version 2 (1 December 2026): changes, verification record, edition
+% note, related expositions. Unnumbered, like the other sections of the front matter.
+\section*{Version 2: changes since version 1}\label{sec:fr-v2}
+Version~1 of this document is dated 26~November 2026 and was released on 30~November 2026 (release tag
+\texttt{papers-2026-11-30} of the repository of this document, where it remains available, unchanged).
+Changes in version~2, 1~December 2026:
+\begin{enumerate}
+\item Title page: the author is named, with the line that says how the text was prepared and that the author
+ of this edition is not an author of the Lean development; the title says that the text follows the readable
+ edition, and a note says what ``short'' refers to.
+\item New section ``Verification record'': what was certified, for which artefact, by whom and when,
+ including the third-party checks of \texttt{grh-lean} that version~1 did not cite.
+\item New section ``Edition note'': the statements printed here are those of the readable edition; the
+ compact edition has other names and constants.
+\item New section ``Related expositions'', with the date on which each first appeared.
+\item The Lean names of the 798 tags of this document were compared by program with the cited Lean files
+ (30~November 2026): 797 name a declaration of the cited file; one, \texttt{Data.filling.IsAdmissible} in
+ Section~\ref{sec:p5}, names an unnamed instance, as the text there says. The program checks names and files,
+ not the prose statements.
+\end{enumerate}
+No numbered statement, proof outline, table or formula of Sections~\ref{sec:inputs}--\ref{sec:p10} was
+changed.
+
+\section*{Verification record}\label{sec:fr-verification}
+\input{v2-verification}
+
+\section*{Edition note}\label{sec:fr-edition}
+\input{v2-edition}
+
+\section*{Related expositions}\label{sec:fr-related}
+\input{v2-related}
+\input{v2-related-ours}

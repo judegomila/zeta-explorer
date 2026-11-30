@@ -1,4 +1,5 @@
 % Twin-ladder reduction, version 2 (26 November 2026): built against grh-lean.
+% Second public release (release version 2), 1 December 2026: Appendix C added; see sections/C-version2.tex.
 % Build (from geometric-v2/):
 %   latexmk -pdf -outdir=build -jobname=Twin_Ladder_Geometric_Reduction_v2 main.tex
 % then copy build/Twin_Ladder_Geometric_Reduction_v2.pdf to geometric-v2/ and remove build/.
@@ -9,12 +10,15 @@
 Riemann Hypothesis for Dirichlet $L$-functions to stated theorems of \texttt{grh-lean}
 (after Alp\"oge)}
 \author[J.~Gomila]{Jude Gomila}
-\thanks{Version 2, 26 November 2026, revised on the same day after the formalisation in Lean
-and on 30 November 2026 (\cref{sec:subladder}, \cref{ssec:checkers}); not refereed. Use of AI: the reading of the sources, the text, the Lean formalisation, the
+\thanks{Release version~2, 1~December 2026 (\cref{app:v2} lists the changes since the first public release of
+30~November 2026). The text is version~2 of the reduction, 26 November 2026, revised on the same day after the
+formalisation in Lean and on 30 November 2026 (\cref{sec:subladder}, \cref{ssec:checkers}); not refereed. The
+Lean development \texttt{grh-lean} is the work of L.~Sernau and colleagues at Anthropic, with Claude, after
+L.~Alp\"oge; the author of this manuscript is not an author of it. Use of AI: the reading of the sources, the text, the Lean formalisation, the
 numerical checks and the typesetting of this version were produced by an AI system under the
 author's direction. What was read, what was compiled and what was not checked is recorded in
 \cref{sec:status,sec:formal,sec:notchecked,app:ledger}}
-\date{26 November 2026 (version 2; revised 30 November 2026)}
+\date{1 December 2026 (release version 2; text of 26 November 2026, revised 30 November and 1 December 2026)}
 \subjclass[2020]{Primary 11M26; Secondary 11M06, 11M20, 11H06, 30D15}
 \keywords{Dirichlet $L$-functions, Landau's theorem, Gram matrix, Hadamard's inequality,
 prime sums, formal verification}
@@ -24,7 +28,7 @@ Dirichlet L-functions to stated theorems of grh-lean (after Alpöge), version 2}
 \begin{document}
 
 \begin{abstract}
-The Lean~4 development \texttt{grh-lean} (L.~Sernau and colleagues, after L.~Alp\"oge) contains a
+The Lean~4 development \texttt{grh-lean} (L.~Sernau and colleagues at Anthropic, with Claude; after L.~Alp\"oge) contains a
 declaration whose type is the statement that no Dirichlet $L$-function vanishes in the half-plane
 $\Re s>1/2$. Its authors state that it has passed machine checks only. This manuscript is a
 reduction of that statement to a list of named declarations of \texttt{grh-lean}: eight Imports,
@@ -53,7 +57,11 @@ that are proved in the text only. The Imports are theorems of \texttt{grh-lean} 
 their proofs were not examined, and no human referee has read \texttt{grh-lean} or this
 manuscript. On 30~November 2026 independent checkers were run on \texttt{grh-lean} and on the
 package: the official replay tool, \texttt{nanoda}, \texttt{con-leche} and \texttt{con-ron}
-accepted both, \texttt{lean4lean} gave no verdict, and Comparator was not run. The steps proved
+accepted both, \texttt{lean4lean} gave no verdict, and Comparator was not run; Comparator and
+\texttt{lean4lean} runs on \texttt{grh-lean} itself, by A.~V.~Sutherland, are reported in the verification
+record of \cref{app:v2}. The same deduction from Theorems~A, B, C is proved by hand, in a few pages and in
+standard notation, in M.~O.~Rubinstein's outline \cite{RubinsteinOutline}; the present text differs from it in
+being compiled against \texttt{grh-lean} (\cref{ssec:v2-related}). The steps proved
 here and checked in Lean replace $26$ of the $9{,}190$ declarations and $816$ of the
 $191{,}998$ lines of the folder \texttt{src/New} ($0.28\%$ and $0.42\%$), and the file of
 Landau's lemma in the library ($7$ declarations, $261$ lines). A further section, proved in
@@ -92,6 +100,8 @@ which are declarations with proofs.
 \input{sections/A-ledger}
 \section{Numerical checks}\label{app:checks}
 \input{sections/B-checks}
+\section{Release version 2: changes, verification record, edition note, related expositions}\label{app:v2}
+\input{sections/C-version2}
 
 \input{sections/refs}
 

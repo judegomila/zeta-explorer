@@ -1,5 +1,34 @@
 # Changes to geometric-v2 (Twin_Ladder_Geometric_Reduction_v2)
 
+## 2026-12-01: release version 2 (verification record, edition note, related expositions, companion note)
+
+The first public release (30 November 2026) is unchanged at the tag `papers-2026-11-30`. Nothing under
+`lean/TwinLadder/` was edited.
+
+Added:
+
+- Appendix C (`sections/C-version2.tex`, with `v2-verification.tex`, `v2-edition.tex`, `v2-related.tex`,
+  `v2-related-ours.tex`): changes since the first release; the verification record (what was certified,
+  for which artefact, by whom, when, from the joint statement of the Lean FRO and the Mathlib Initiative,
+  A. V. Sutherland's and M. O. Rubinstein's pages and the README and issues of `grh-lean`, beside our own
+  runs); the edition note (readable against compact edition, six examples read in both); the list of
+  related expositions in two groups with dates of first appearance, and the statement that
+  M. O. Rubinstein's outline proves the same deduction by hand (its Sections 9, 10, 3).
+- Companion note `Deduction_From_ABC_Standard_Notation.pdf` (11 pages, `deduction/main.tex`): the
+  deduction in standard notation; 14 numbered statements with proofs, each with its `TwinLadder`
+  declaration (12 as printed, 2 in a narrower form: Lemma 4.1(i) and Lemma 7.1).
+- `lean/CHECKERS.md`, section 0: the verification record.
+
+Changed:
+
+- Title footnote, date line, abstract (attribution of `grh-lean` with "with Claude"; pointer to the
+  third-party Comparator and lean4lean runs; sentence on Rubinstein's outline), Section 1 (status of
+  the sources), Section 7.7 (L2), Section 11.3 (N1): pointers to the verification record. References:
+  Rubinstein's outline and Sutherland's page added; the entry of the reader's edition updated.
+- No statement, proof, formula or number of Sections 2 to 11 was changed.
+
+The PDF was rebuilt: 43 pages (39 before), no undefined reference, no overfull box.
+
 ## 2026-11-30: the sub-ladder note folded in; independent checkers recorded
 
 Sources: `notes/sub_ladder.tex`, `notes/SUB_LADDER_SCOPE.md`, `notes/scripts/` (study of

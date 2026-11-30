@@ -1,0 +1,1051 @@
+{
+ "format": "each patch replaces lines start_line..end_line (1-based, inclusive) of `target` (path from the folder `papers/` of this repository, with `long-edition-units.tar.gz` of version 1 unpacked in `long-edition/`); `old` must equal those lines; apply the patches of one file from the last to the first. A quotation patch replaces the lines between the ```lean fence and the closing fence.",
+ "source": "lsernau/grh-lean, folder grh, commit 72fead10",
+ "patches": [
+  {
+   "unit": "G010",
+   "entry": 136,
+   "name": "classAut_eq_bot_of_le_levelOf_chosenPlace",
+   "lean": "src/New/UpperBound/Objects/LiftChains.lean:518",
+   "target": "long-edition/units/G010.md",
+   "volume": "1",
+   "part": "New",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 1707,
+   "end_line": 1708,
+   "old": [
+    "theorem classAut_eq_bot_of_le_levelOf_chosenPlace (i : Fin 2)",
+    "    (hK : K ≤ levelOf (n"
+   ],
+   "new": [
+    "theorem classAut_eq_bot_of_le_levelOf_chosenPlace (i : Fin 2)",
+    "    (hK : K ≤ levelOf (n := n) (fun w : D.ChosenPlace i ↦ w.1) ⊥)",
+    "    (hn : Fintype.card n ≤ 4 * D.n D.m) (g : Gf D.E n) : classAut stdRatPoints K g = ⊥"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/New/UpperBound/Objects/LiftChains.lean lines 518-531",
+   "verified": "new block against the source: exact (signature)",
+   "id": 1
+  },
+  {
+   "unit": "G011",
+   "entry": 2,
+   "name": "Seesaw.pairWeilFinite_scalarFin",
+   "lean": "src/New/UpperBound/Objects/Columns.lean:77",
+   "target": "long-edition/units/G011.md",
+   "volume": "1",
+   "part": "New",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 110,
+   "end_line": 112,
+   "old": [
+    "lemma Seesaw.pairWeilFinite_scalarFin (a b : AutChar E) (ν ν' : unitary (𝔸f E)) :",
+    "    pairWeilFinite (stdSpace E n) (stdSpace E n') a b (scalarFin n ν, scalarFin n' ν') =",
+    "      pairChar (s := 1) (s'"
+   ],
+   "new": [
+    "lemma Seesaw.pairWeilFinite_scalarFin (a b : AutChar E) (ν ν' : unitary (𝔸f E)) :",
+    "    pairWeilFinite (stdSpace E n) (stdSpace E n') a b (scalarFin n ν, scalarFin n' ν') =",
+    "      pairChar (s := 1) (s' := 1) a b ((1, scalarFin n ν), 1, scalarFin n' ν') •",
+    "        pairWeilFinite (stdSpace E n) (stdSpace E n') 1 1 (1, scalarFin n' (ν' / ν))"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/New/UpperBound/Objects/Columns.lean lines 77-86",
+   "verified": "new block against the source: exact (signature)",
+   "id": 2
+  },
+  {
+   "unit": "G011",
+   "entry": 17,
+   "name": "mem_integralAbove_of_inclGL_eq",
+   "lean": "src/New/UpperBound/Objects/Columns.lean:188",
+   "target": "long-edition/units/G011.md",
+   "volume": "1",
+   "part": "New",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 284,
+   "end_line": 284,
+   "old": [
+    "lemma mem_integralAbove_of_inclGL_eq {g : Gf E n} {a : GL n (O (F"
+   ],
+   "new": [
+    "lemma mem_integralAbove_of_inclGL_eq {g : Gf E n} {a : GL n (O (F := LocProd P))}",
+    "    (ha : inclGL a = atPlaces P g) : g ∈ integralAbove n N"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/New/UpperBound/Objects/Columns.lean lines 188-195",
+   "verified": "new block against the source: exact (signature)",
+   "id": 3
+  },
+  {
+   "unit": "G011",
+   "entry": 18,
+   "name": "reduction_eq_iff_idem_mul_mem",
+   "lean": "src/New/UpperBound/Objects/Columns.lean:205",
+   "target": "long-edition/units/G011.md",
+   "volume": "1",
+   "part": "New",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 294,
+   "end_line": 294,
+   "old": [
+    "lemma reduction_eq_iff_idem_mul_mem {x : O (F"
+   ],
+   "new": [
+    "lemma reduction_eq_iff_idem_mul_mem {x : O (F := LocProd P)} {c : P → ZMod N} {u : 𝔸f E}",
+    "    (hx : x.1 = evalPlaces P (N * u)) :",
+    "    h.reduction x = c ↔ idem P * (u - residueOverN c) ∈ Ô E"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/New/UpperBound/Objects/Columns.lean lines 205-208",
+   "verified": "new block against the source: exact (signature)",
+   "id": 4
+  },
+  {
+   "unit": "G011",
+   "entry": 19,
+   "name": "exists_embedGL_scalar_eq_scalarFin",
+   "lean": "src/New/UpperBound/Objects/Columns.lean:216",
+   "target": "long-edition/units/G011.md",
+   "volume": "1",
+   "part": "New",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 304,
+   "end_line": 306,
+   "old": [
+    "lemma exists_embedGL_scalar_eq_scalarFin [h : IsSplitLevel P N] {ν : unitary (𝔸f E)} (w : P)",
+    "    (h_int : ν.1 ∈ Ô E) (h_supp : ∀ v : FinPlace E, v ≠ w.1 → star v ≠ w.1 → ν.1 v = 1) :",
+    "    ∃ x : (O (F"
+   ],
+   "new": [
+    "lemma exists_embedGL_scalar_eq_scalarFin [h : IsSplitLevel P N] {ν : unitary (𝔸f E)} (w : P)",
+    "    (h_int : ν.1 ∈ Ô E) (h_supp : ∀ v : FinPlace E, v ≠ w.1 → star v ≠ w.1 → ν.1 v = 1) :",
+    "    ∃ x : (O (F := LocProd P))ˣ, (∀ v : P, v ≠ w → h.reduction x v = 1) ∧",
+    "      h.embedGL (inclGL (scalar n x)) = scalarFin n ν"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/New/UpperBound/Objects/Columns.lean lines 216-233",
+   "verified": "new block against the source: exact (signature)",
+   "id": 5
+  },
+  {
+   "unit": "G028",
+   "entry": 35,
+   "name": "LinkSplitting",
+   "lean": "src/New/Spanning/RemainingTerms/Cut.lean:452",
+   "target": "long-edition/units/G028.md",
+   "volume": "2",
+   "part": "New",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 653,
+   "end_line": 672,
+   "old": [
+    "structure LinkSplitting (c c' : S.Classes) (j : Fin (𝔰.ϱ + 2)) (x : ℕ) (γ γ' : S.G E) (i : ℕ)",
+    "  CommonIndex : Type",
+    "  [fintypeCommonIndex : Fintype CommonIndex]",
+    "  commonCols : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) CommonIndex E",
+    "  complCols : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin i) E",
+    "  complLattice : GL (Fin i) (𝔸f E)",
+    "  complShear : Matrix CommonIndex (Fin i) (𝔸f E)",
+    "  colSpan_common : colSpan commonCols = link γ ⊓ link γ'",
+    "  colSpan_compl_le : colSpan complCols ≤ link γ",
+    "  eq_zero_of_mulVec_mem : ∀ t : Fin i → E, complCols *ᵥ t ∈ link γ ⊓ link γ' → t = 0",
+    "  colSpan_fromCols : colSpan (fromCols commonCols complCols) = link γ",
+    "  hasIntegralLifts :",
+    "    HasIntegralLifts c γ",
+    "      (finAdeleMatrix commonCols * complShear + finAdeleMatrix complCols * complLattice.val)",
+    "  isLatticeOfRank_commonPart :",
+    "    IsLatticeOfRank (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ')",
+    "  discriminant_sq_mul_le :",
+    "    (S.torsionIndex (S.translateByClassReps c c' γ) *",
+    "        discriminant (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ') * x) ^ 2 *",
+    "      S.linkDiscSq complCols complLattice ≤ S.levelGauge j c c' γ ^ 2"
+   ],
+   "new": [
+    "structure LinkSplitting (c c' : S.Classes) (j : Fin (𝔰.ϱ + 2)) (x : ℕ) (γ γ' : S.G E) (i : ℕ) where",
+    "  CommonIndex : Type",
+    "  [fintypeCommonIndex : Fintype CommonIndex]",
+    "  commonCols : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) CommonIndex E",
+    "  complCols : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin i) E",
+    "  complLattice : GL (Fin i) (𝔸f E)",
+    "  complShear : Matrix CommonIndex (Fin i) (𝔸f E)",
+    "  colSpan_common : colSpan commonCols = link γ ⊓ link γ'",
+    "  colSpan_compl_le : colSpan complCols ≤ link γ",
+    "  eq_zero_of_mulVec_mem : ∀ t : Fin i → E, complCols *ᵥ t ∈ link γ ⊓ link γ' → t = 0",
+    "  colSpan_fromCols : colSpan (fromCols commonCols complCols) = link γ",
+    "  hasIntegralLifts :",
+    "    HasIntegralLifts c γ",
+    "      (finAdeleMatrix commonCols * complShear + finAdeleMatrix complCols * complLattice.val)",
+    "  isLatticeOfRank_commonPart :",
+    "    IsLatticeOfRank (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ')",
+    "  discriminant_sq_mul_le :",
+    "    (S.torsionIndex (S.translateByClassReps c c' γ) *",
+    "        discriminant (finrank E (commonLink γ γ')) (S.commonPart c c' γ γ') * x) ^ 2 *",
+    "      S.linkDiscSq complCols complLattice ≤ S.levelGauge j c c' γ ^ 2"
+   ],
+   "reason": "quotation error: the token `where` that ends the signature is missing from the quote",
+   "source_lines": "src/New/Spanning/RemainingTerms/Cut.lean lines 452-483",
+   "verified": "new block against the source: exact after normalisation (full declaration)",
+   "id": 6
+  },
+  {
+   "unit": "G028",
+   "entry": 76,
+   "name": "IsLabelledPair",
+   "lean": "src/New/Spanning/RemainingTerms/Count.lean:63",
+   "target": "long-edition/units/G028.md",
+   "volume": "2",
+   "part": "New",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 1267,
+   "end_line": 1273,
+   "old": [
+    "structure IsLabelledPair (c c' : S.Classes) (t : S.reducedImage besselS) (γ γ' : S.G E) : Prop",
+    "  isNearTermAt_left : S.IsNearTermAt c t (c', γ)",
+    "  isNearTermAt_right : S.IsNearTermAt c t (c', γ')",
+    "  le_termLattice_left : S.pairLattice c c' γ γ' ≤ S.termLattice c c' γ",
+    "  le_termLattice_right : S.pairLattice c c' γ γ' ≤ S.termLattice c c' γ'",
+    "  le_classLatticeX₀ : S.pairLattice c c' γ γ' ≤ S.classLatticeX₀ c",
+    "  isLatticeOfRank : IsLatticeOfRank (finrank E (commonLink γ γ')) (S.pairLattice c c' γ γ')"
+   ],
+   "new": [
+    "structure IsLabelledPair (c c' : S.Classes) (t : S.reducedImage besselS) (γ γ' : S.G E) : Prop where",
+    "  isNearTermAt_left : S.IsNearTermAt c t (c', γ)",
+    "  isNearTermAt_right : S.IsNearTermAt c t (c', γ')",
+    "  le_termLattice_left : S.pairLattice c c' γ γ' ≤ S.termLattice c c' γ",
+    "  le_termLattice_right : S.pairLattice c c' γ γ' ≤ S.termLattice c c' γ'",
+    "  le_classLatticeX₀ : S.pairLattice c c' γ γ' ≤ S.classLatticeX₀ c",
+    "  isLatticeOfRank : IsLatticeOfRank (finrank E (commonLink γ γ')) (S.pairLattice c c' γ γ')"
+   ],
+   "reason": "quotation error: the token `where` that ends the signature is missing from the quote",
+   "source_lines": "src/New/Spanning/RemainingTerms/Count.lean lines 63-75",
+   "verified": "new block against the source: exact after normalisation (full declaration)",
+   "id": 7
+  },
+  {
+   "unit": "G037",
+   "entry": 93,
+   "name": "exists_card_parabolic_blockNumber_eq.",
+   "lean": "src/New/Determinant/Chain/TriangleNorms.lean:101",
+   "target": "long-edition/units/G037.md",
+   "volume": "3",
+   "part": "New",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 1586,
+   "end_line": 1586,
+   "old": [
+    "#### 93. `exists_card_parabolic_blockNumber_eq.` (lemma) src/New/Determinant/Chain/TriangleNorms.lean:101 [READ]"
+   ],
+   "new": [
+    "#### 93. `exists_card_parabolic_blockNumber_eq` (lemma) src/New/Determinant/Chain/TriangleNorms.lean:101 [READ]"
+   ],
+   "reason": "the heading name `exists_card_parabolic_blockNumber_eq.` is not a declared name; lemma declared at the cited line is `exists_card_parabolic_blockNumber_eq`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/New/Determinant/Chain/TriangleNorms.lean:101 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 8
+  },
+  {
+   "unit": "G096",
+   "entry": 133,
+   "name": "InducesPlacePair.atPlace_eq_one",
+   "lean": "src/Lib/GaloisRep/WeightCongruence.lean:469",
+   "target": "long-edition/units/G096.md",
+   "volume": "5",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 1968,
+   "end_line": 1969,
+   "old": [
+    "lemma InducesPlacePair.atPlace_eq_one {v : InfinitePlace E} {g : Gf E (Fin N)}",
+    "    (h : InducesPlacePair w v) (hg : padicComponents (n"
+   ],
+   "new": [
+    "lemma InducesPlacePair.atPlace_eq_one {v : InfinitePlace E} {g : Gf E (Fin N)}",
+    "    (h : InducesPlacePair w v) (hg : padicComponents (n := Fin N) g v = 1) :",
+    "    g.atPlace w = 1"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/Lib/GaloisRep/WeightCongruence.lean lines 469-478",
+   "verified": "new block against the source: exact (signature)",
+   "id": 9
+  },
+  {
+   "unit": "G096",
+   "entry": 138,
+   "name": "padicComponents_apply_mem_iSup_adjoin",
+   "lean": "src/Lib/GaloisRep/WeightCongruence.lean:607",
+   "target": "long-edition/units/G096.md",
+   "volume": "5",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 2073,
+   "end_line": 2075,
+   "old": [
+    "private lemma padicComponents_apply_mem_iSup_adjoin (T : Set (InfinitePlace E)) (x : Gf E (Fin N))",
+    "    (τ : T) (i j : Fin N) :",
+    "    padicComponents (l"
+   ],
+   "new": [
+    "private lemma padicComponents_apply_mem_iSup_adjoin (T : Set (InfinitePlace E)) (x : Gf E (Fin N))",
+    "    (τ : T) (i j : Fin N) :",
+    "    padicComponents (l := l) x τ i j ∈",
+    "      (⨆ τ : T, .adjoin ℚ_[l] (.range (weightEmbedding ιℓ.toRingHom τ.1)) :",
+    "        IntermediateField ℚ_[l] (PadicAlgCl l))"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/Lib/GaloisRep/WeightCongruence.lean lines 607-614",
+   "verified": "new block against the source: exact (signature)",
+   "id": 10
+  },
+  {
+   "unit": "G113",
+   "entry": 49,
+   "name": "underlyingSet.",
+   "lean": "src/Lib/PadicComparison/ToricTower.lean:341",
+   "target": "long-edition/units/G113.md",
+   "volume": "5",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 727,
+   "end_line": 727,
+   "old": [
+    "#### 49. `underlyingSet.` (abbrev) src/Lib/PadicComparison/ToricTower.lean:341 [READ]"
+   ],
+   "new": [
+    "#### 49. `underlyingSet` (abbrev) src/Lib/PadicComparison/ToricTower.lean:341 [READ]"
+   ],
+   "reason": "the heading name `underlyingSet.` is not a declared name; abbrev declared at the cited line is `underlyingSet`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/PadicComparison/ToricTower.lean:341 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 11
+  },
+  {
+   "unit": "G080",
+   "entry": 36,
+   "name": "⟨_,",
+   "lean": "src/Lib/Cohomology/TorsionTheories.lean:442",
+   "target": "long-edition/units/G080.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 592,
+   "end_line": 592,
+   "old": [
+    "#### 36. `⟨_,` (alias) src/Lib/Cohomology/TorsionTheories.lean:442 [READ]"
+   ],
+   "new": [
+    "#### 36. `Comparison.IsBijective.bijective_totalH` (alias) src/Lib/Cohomology/TorsionTheories.lean:442 [READ]"
+   ],
+   "reason": "the heading name `⟨_,` is not a declared name; alias declared at the cited line is `Comparison.IsBijective.bijective_totalH`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/Cohomology/TorsionTheories.lean:442 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 12
+  },
+  {
+   "unit": "G080",
+   "entry": 161,
+   "name": "abbrev",
+   "lean": "src/Lib/Cohomology/Etale/Basic.lean:692",
+   "target": "long-edition/units/G080.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 2136,
+   "end_line": 2136,
+   "old": [
+    "#### 161. `abbrev` (class) src/Lib/Cohomology/Etale/Basic.lean:692 [READ]"
+   ],
+   "new": [
+    "#### 161. `IsExactFunctor` (class) src/Lib/Cohomology/Etale/Basic.lean:692 [READ]"
+   ],
+   "reason": "the heading name `abbrev` is not a declared name; class declared at the cited line is `IsExactFunctor`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/Cohomology/Etale/Basic.lean:692 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 13
+  },
+  {
+   "unit": "G081",
+   "entry": 38,
+   "name": "⟨IsCohomEquiv.bij,",
+   "lean": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean:596",
+   "target": "long-edition/units/G081.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 578,
+   "end_line": 578,
+   "old": [
+    "#### 38. `⟨IsCohomEquiv.bij,` (alias) src/Lib/Cohomology/Etale/BijectiveComparisons.lean:596 [READ]"
+   ],
+   "new": [
+    "#### 38. `IsCohomEquiv.bij` (alias) src/Lib/Cohomology/Etale/BijectiveComparisons.lean:596 [READ]"
+   ],
+   "reason": "the heading name `⟨IsCohomEquiv.bij,` is not a declared name; alias declared at the cited line is `IsCohomEquiv.bij` (the alias declares `IsCohomEquiv.bij` and `Comparison.IsBijective.eqv`)",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/Cohomology/Etale/BijectiveComparisons.lean:596 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 14
+  },
+  {
+   "unit": "G122",
+   "entry": 9,
+   "name": "abbrev",
+   "lean": "src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean:77",
+   "target": "long-edition/units/G122.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 213,
+   "end_line": 213,
+   "old": [
+    "#### 9. `abbrev` (class) src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean:77 [READ]"
+   ],
+   "new": [
+    "#### 9. `IsFullRankLattice` (class) src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean:77 [READ]"
+   ],
+   "reason": "the heading name `abbrev` is not a declared name; class declared at the cited line is `IsFullRankLattice`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean:77 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 15
+  },
+  {
+   "unit": "G123",
+   "entry": 1,
+   "name": "abbrev",
+   "lean": "src/Lib/Shimura/AbelianScheme/Basic.lean:51",
+   "target": "long-edition/units/G123.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 120,
+   "end_line": 120,
+   "old": [
+    "#### 1. `abbrev` (class) src/Lib/Shimura/AbelianScheme/Basic.lean:51 [READ]"
+   ],
+   "new": [
+    "#### 1. `AddObj` (class) src/Lib/Shimura/AbelianScheme/Basic.lean:51 [READ]"
+   ],
+   "reason": "the heading name `abbrev` is not a declared name; class declared at the cited line is `AddObj`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/Shimura/AbelianScheme/Basic.lean:51 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 16
+  },
+  {
+   "unit": "G123",
+   "entry": 6,
+   "name": "abbrev",
+   "lean": "src/Lib/Shimura/AbelianScheme/Basic.lean:95",
+   "target": "long-edition/units/G123.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 177,
+   "end_line": 177,
+   "old": [
+    "#### 6. `abbrev` (class) src/Lib/Shimura/AbelianScheme/Basic.lean:95 [READ]"
+   ],
+   "new": [
+    "#### 6. `IsIsogeny` (class) src/Lib/Shimura/AbelianScheme/Basic.lean:95 [READ]"
+   ],
+   "reason": "the heading name `abbrev` is not a declared name; class declared at the cited line is `IsIsogeny`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/Shimura/AbelianScheme/Basic.lean:95 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 17
+  },
+  {
+   "unit": "G125",
+   "entry": 179,
+   "name": "AnalyticFamily.isHolomorphicImmersionAt_of_holomorphicAt",
+   "lean": "src/Lib/Shimura/IntegralModel/BallImmersion.lean:107",
+   "target": "long-edition/units/G125.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 2513,
+   "end_line": 2518,
+   "old": [
+    "lemma AnalyticFamily.isHolomorphicImmersionAt_of_holomorphicAt {f : AnalyticFamily D} {Z : Scheme}",
+    "    {τ : Z ⟶ Spec (CommRingCat.of (𝓞 E))}",
+    "    {X : ThetaFamily D Z τ} {x : BallBase D.Index → ThetaObject X (Spec (CommRingCat.of ℂ))}",
+    "    (m : ∀ b : BallBase D.Index, (x b).TorusModel (f.torus b).toPeriodMap) {b : BallBase D.Index}",
+    "    (hb : b ∈ f.domain) :",
+    "    let ψ (q : BallBase D.Index × BallFibre E D.Index)"
+   ],
+   "new": [
+    "lemma AnalyticFamily.isHolomorphicImmersionAt_of_holomorphicAt {f : AnalyticFamily D} {Z : Scheme}",
+    "    {τ : Z ⟶ Spec (CommRingCat.of (𝓞 E))}",
+    "    {X : ThetaFamily D Z τ} {x : BallBase D.Index → ThetaObject X (Spec (CommRingCat.of ℂ))}",
+    "    (m : ∀ b : BallBase D.Index, (x b).TorusModel (f.torus b).toPeriodMap) {b : BallBase D.Index}",
+    "    (hb : b ∈ f.domain) :",
+    "    let ψ (q : BallBase D.Index × BallFibre E D.Index) :=",
+    "      atGeneric (m q.1).uniformisation.expMap q.2 ≫ (x q.1).toFamily.left",
+    "    (∀ z : BallFibre E D.Index, HolomorphicAt ψ (b, z)) → IsHolomorphicImmersionAt x b"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/Lib/Shimura/IntegralModel/BallImmersion.lean lines 107-192",
+   "verified": "new block against the source: exact (signature)",
+   "id": 18
+  },
+  {
+   "unit": "G128",
+   "entry": 18,
+   "name": "Model.point_comp_deck_injective",
+   "lean": "src/Lib/Shimura/Transfer/Lefschetz.lean:147",
+   "target": "long-edition/units/G128.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 366,
+   "end_line": 371,
+   "old": [
+    "lemma Model.point_comp_deck_injective [Nonempty n] (h_neat : IsNeat n 𝔑)",
+    "    (i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E n)) (p : ModuliPoint E n ν)",
+    "    (L : Fin ν → AddSubgroup (RealVectors E n)) :",
+    "    Function.Injective fun u : (∀ j : Fin ν, L j ⧸ (frameLattice p.frame).addSubgroupOf (L j)) ×",
+    "      X.deckGroup i ↦",
+    "      X.point i {p with markedPoint j"
+   ],
+   "new": [
+    "lemma Model.point_comp_deck_injective [Nonempty n] (h_neat : IsNeat n 𝔑)",
+    "    (i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E n)) (p : ModuliPoint E n ν)",
+    "    (L : Fin ν → AddSubgroup (RealVectors E n)) :",
+    "    Function.Injective fun u : (∀ j : Fin ν, L j ⧸ (frameLattice p.frame).addSubgroupOf (L j)) ×",
+    "      X.deckGroup i ↦",
+    "      X.point i {p with markedPoint j := (u.fst j).out} ≫ (X.deck i u.snd).asHom"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/Lib/Shimura/Transfer/Lefschetz.lean lines 147-172",
+   "verified": "new block against the source: exact (signature)",
+   "id": 19
+  },
+  {
+   "unit": "G128",
+   "entry": 31,
+   "name": "Model.point_mem_range_of_class_eq",
+   "lean": "src/Lib/Shimura/Transfer/Lefschetz.lean:337",
+   "target": "long-edition/units/G128.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 544,
+   "end_line": 550,
+   "old": [
+    "private lemma Model.point_mem_range_of_class_eq (i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E n))",
+    "    {b : heckeAlgebra n ℂ 𝔑} {α : Fin ν → 𝓞 E} {p p' : ModuliPoint E n ν} {t t' : GL n E × n}",
+    "    (ht : IsFixedPair b α p t) (ht' : IsFixedPair b α p' t')",
+    "    (h_cl : tripleClass 𝔑 p'.frame t' = tripleClass 𝔑 p.frame t) :",
+    "    X.point i p' ∈ Set.range fun u : (∀ j : Fin ν, SolutionQuotient p.frame t.fst (α j)) ×",
+    "      X.deckGroup i ↦",
+    "      X.point i {p with markedPoint j"
+   ],
+   "new": [
+    "private lemma Model.point_mem_range_of_class_eq (i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E n))",
+    "    {b : heckeAlgebra n ℂ 𝔑} {α : Fin ν → 𝓞 E} {p p' : ModuliPoint E n ν} {t t' : GL n E × n}",
+    "    (ht : IsFixedPair b α p t) (ht' : IsFixedPair b α p' t')",
+    "    (h_cl : tripleClass 𝔑 p'.frame t' = tripleClass 𝔑 p.frame t) :",
+    "    X.point i p' ∈ Set.range fun u : (∀ j : Fin ν, SolutionQuotient p.frame t.fst (α j)) ×",
+    "      X.deckGroup i ↦",
+    "      X.point i {p with markedPoint j := (u.fst j).out} ≫ (X.deck i u.snd).asHom"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/Lib/Shimura/Transfer/Lefschetz.lean lines 337-357",
+   "verified": "new block against the source: exact (signature)",
+   "id": 20
+  },
+  {
+   "unit": "G076",
+   "entry": 12,
+   "name": "AutChar.HasWeight",
+   "lean": "src/Lib/ClassField/HeckeCharacter/Basic.lean:126",
+   "target": "long-edition/units/G076.md",
+   "volume": "7",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 233,
+   "end_line": 238,
+   "old": [
+    "class AutChar.HasWeight (μ : AutChar E) (e : outParam (NumberField.InfinitePlace E → ℤ))",
+    "    (ψ : outParam (∀ w : FinPlace E, MulChar (ResField w) ℂ))",
+    "  finite_ramification : {w : FinPlace E | ψ w ≠ 1}.Finite",
+    "  apply_eq (u : unitary (𝔸 E)) (h : (u : 𝔸 E).snd ∈ Ô E) :",
+    "      μ.val u = (∏ v : NumberField.InfinitePlace E, (u : 𝔸 E).fst v ^ e v) *",
+    "          ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, h⟩)"
+   ],
+   "new": [
+    "class AutChar.HasWeight (μ : AutChar E) (e : outParam (NumberField.InfinitePlace E → ℤ))",
+    "    (ψ : outParam (∀ w : FinPlace E, MulChar (ResField w) ℂ)) where",
+    "  finite_ramification : {w : FinPlace E | ψ w ≠ 1}.Finite",
+    "  apply_eq (u : unitary (𝔸 E)) (h : (u : 𝔸 E).snd ∈ Ô E) :",
+    "      μ.val u = (∏ v : NumberField.InfinitePlace E, (u : 𝔸 E).fst v ^ e v) *",
+    "          ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, h⟩)"
+   ],
+   "reason": "quotation error: the token `where` that ends the signature is missing from the quote",
+   "source_lines": "src/Lib/ClassField/HeckeCharacter/Basic.lean lines 126-135",
+   "verified": "new block against the source: exact after normalisation (full declaration)",
+   "id": 21
+  },
+  {
+   "unit": "G076",
+   "entry": 89,
+   "name": "SplitTameChar",
+   "lean": "src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:211",
+   "target": "long-edition/units/G076.md",
+   "volume": "7",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 1199,
+   "end_line": 1207,
+   "old": [
+    "structure SplitTameChar (e : InfinitePlace E → ℤ)",
+    "  character : AutChar E",
+    "  tamePart (w : FinPlace E) : MulChar (ResField w) ℂ",
+    "  hasWeight : character.HasWeight e tamePart",
+    "  ramifiedPlaces : Finset (FinPlace E)",
+    "  nonempty : ramifiedPlaces.Nonempty",
+    "  star_notMem : ∀ w ∈ ramifiedPlaces, star w ∉ ramifiedPlaces",
+    "  ne_one_iff (w : FinPlace E) : tamePart w ≠ 1 ↔ w ∈ ramifiedPlaces",
+    "  weight_pos (v : InfinitePlace E) : 0 < e v"
+   ],
+   "new": [
+    "structure SplitTameChar (e : InfinitePlace E → ℤ) where",
+    "  character : AutChar E",
+    "  tamePart (w : FinPlace E) : MulChar (ResField w) ℂ",
+    "  hasWeight : character.HasWeight e tamePart",
+    "  ramifiedPlaces : Finset (FinPlace E)",
+    "  nonempty : ramifiedPlaces.Nonempty",
+    "  star_notMem : ∀ w ∈ ramifiedPlaces, star w ∉ ramifiedPlaces",
+    "  ne_one_iff (w : FinPlace E) : tamePart w ≠ 1 ↔ w ∈ ramifiedPlaces",
+    "  weight_pos (v : InfinitePlace E) : 0 < e v"
+   ],
+   "reason": "quotation error: the token `where` that ends the signature is missing from the quote",
+   "source_lines": "src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean lines 211-228",
+   "verified": "new block against the source: exact after normalisation (full declaration)",
+   "id": 22
+  },
+  {
+   "unit": "G076",
+   "entry": 90,
+   "name": "ReadsAt",
+   "lean": "src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean:239",
+   "target": "long-edition/units/G076.md",
+   "volume": "7",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 1220,
+   "end_line": 1226,
+   "old": [
+    "structure ReadsAt {E : Type} [Field E] [NumberField E] [IsCMField E] (A : Set (FinPlace E))",
+    "    (π : 𝔸f E →+* F)",
+    "  disjoint_star : A.IsConjDisjoint",
+    "  mem_iff (x : 𝔸f E) : π x ∈ O ↔ idem A * x ∈ Ô E",
+    "  exists_section :",
+    "      Continuous π ∧",
+    "      ∃ σ : F →+ 𝔸f E, Continuous σ ∧ (∀ y : F, π (σ y) = y) ∧ ∀ x : 𝔸f E, σ (π x) = idem A * x"
+   ],
+   "new": [
+    "structure ReadsAt {E : Type} [Field E] [NumberField E] [IsCMField E] (A : Set (FinPlace E))",
+    "    (π : 𝔸f E →+* F) where",
+    "  disjoint_star : A.IsConjDisjoint",
+    "  mem_iff (x : 𝔸f E) : π x ∈ O ↔ idem A * x ∈ Ô E",
+    "  exists_section :",
+    "      Continuous π ∧",
+    "      ∃ σ : F →+ 𝔸f E, Continuous σ ∧ (∀ y : F, π (σ y) = y) ∧ ∀ x : 𝔸f E, σ (π x) = idem A * x"
+   ],
+   "reason": "quotation error: the token `where` that ends the signature is missing from the quote",
+   "source_lines": "src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean lines 239-250",
+   "verified": "new block against the source: exact after normalisation (full declaration)",
+   "id": 23
+  },
+  {
+   "unit": "G062",
+   "entry": 124,
+   "name": "locallyCompactSpace_of_isClosed",
+   "lean": "src/Lib/Adelic/QuotientMeasure/Basic.lean:441",
+   "target": "long-edition/units/G062.md",
+   "volume": "9",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 1614,
+   "end_line": 1614,
+   "old": [
+    "instance locallyCompactSpace_of_isClosed [hN : IsClosed (X"
+   ],
+   "new": [
+    "instance locallyCompactSpace_of_isClosed [hN : IsClosed (X := X) N] : LocallyCompactSpace N :=",
+    "  hN.locallyCompactSpace"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/Lib/Adelic/QuotientMeasure/Basic.lean lines 441-442",
+   "verified": "new block against the source: exact (full declaration)",
+   "id": 24
+  },
+  {
+   "unit": "G062",
+   "entry": 125,
+   "name": "hasCutoff_count",
+   "lean": "src/Lib/Adelic/QuotientMeasure/Basic.lean:448",
+   "target": "long-edition/units/G062.md",
+   "volume": "9",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 1625,
+   "end_line": 1626,
+   "old": [
+    "@[to_additive addCutoff]",
+    "instance hasCutoff_count : HasCutoff (count (α"
+   ],
+   "new": [
+    "@[to_additive addCutoff]",
+    "instance hasCutoff_count : HasCutoff (count (α := Γ)) G := inferInstance"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/Lib/Adelic/QuotientMeasure/Basic.lean lines 447-448",
+   "verified": "new block against the source: exact (full declaration)",
+   "id": 25
+  },
+  {
+   "unit": "G062",
+   "entry": 141,
+   "name": "instance",
+   "lean": "src/Lib/Adelic/QuotientMeasure/Basic.lean:697",
+   "target": "long-edition/units/G062.md",
+   "volume": "9",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 1807,
+   "end_line": 1807,
+   "old": [
+    "instance : IsProbabilityMeasure (α"
+   ],
+   "new": [
+    "instance : IsProbabilityMeasure (α := B ⧸ B₀) (Measure.addHaarMeasure ⊤) :=",
+    "  ⟨Measure.addHaarMeasure_self⟩"
+   ],
+   "reason": "quotation error: the quote stops inside the signature (at an inner `:=`); the rest of the statement is missing",
+   "source_lines": "src/Lib/Adelic/QuotientMeasure/Basic.lean lines 697-698",
+   "verified": "new block against the source: exact (full declaration)",
+   "id": 26
+  },
+  {
+   "unit": "G088",
+   "entry": 92,
+   "name": "_root_.New.Floors.TraceOne.heisenbergElem",
+   "lean": "src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean:70",
+   "target": "long-edition/units/G088.md",
+   "volume": "9",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 1173,
+   "end_line": 1174,
+   "old": [
+    "def _root_.New.Floors.TraceOne.heisenbergElem : U T.splitGram",
+    "-- body: lines 71–85"
+   ],
+   "new": [
+    "def _root_.New.Floors.TraceOne.heisenbergElem : U T.splitGram",
+    "-- body: lines 71–86"
+   ],
+   "reason": "quotation error: the mark says body lines 71–85; the body ends at line 86",
+   "source_lines": "src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean lines 70-86",
+   "verified": "new block against the source: truncated, marked (signature)",
+   "id": 27
+  },
+  {
+   "unit": "G071",
+   "entry": 24,
+   "name": "isSeriesGenerator_translatedY",
+   "lean": "src/Lib/CM/FormalGroup/IntegralParameter.lean:263",
+   "target": "long-edition/units/G071.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 332,
+   "end_line": 334,
+   "old": [
+    "lemma isSeriesGenerator_translatedY :",
+    "    IsSeriesGenerator C.integralSeriesRing (taylorVia ιₚ C.translatedY) where",
+    "  constantCoeff_eq_zero"
+   ],
+   "new": [
+    "lemma isSeriesGenerator_translatedY :",
+    "    IsSeriesGenerator C.integralSeriesRing (taylorVia ιₚ C.translatedY)"
+   ],
+   "reason": "quotation error: the quote runs past the end of the signature and stops inside the body (at an inner `:=`)",
+   "source_lines": "src/Lib/CM/FormalGroup/IntegralParameter.lean lines 263-267",
+   "verified": "new block against the source: exact (signature)",
+   "id": 28
+  },
+  {
+   "unit": "G094",
+   "entry": 154,
+   "name": "symPowMatrix",
+   "lean": "src/Lib/GLn/SchurModule/Basic.lean:510",
+   "target": "long-edition/units/G094.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 2062,
+   "end_line": 2063,
+   "old": [
+    "def symPowMatrix (a : ℕ) : Matrix σ σ R →* Matrix (Monomials σ a) (Monomials σ a) R where",
+    "  toFun A := of fun β α ↦ (linSubst A (monomial α.1 1)).coeff β.1"
+   ],
+   "new": [
+    "def symPowMatrix (a : ℕ) : Matrix σ σ R →* Matrix (Monomials σ a) (Monomials σ a) R where",
+    "  toFun A := of fun β α ↦ (linSubst A (monomial α.1 1)).coeff β.1",
+    "  map_one' := by simp [eq_comm, one_apply, ← ext_iff]",
+    "  map_mul' A B := by",
+    "    ext β α",
+    "    -- Expand `linSubst B (monomial α 1)` in the monomials of degree `a`, then apply `linSubst A`.",
+    "    show (linSubst (A * B) (monomial α.1 1)).coeff β.1 = _",
+    "    rw [linSubst_mul, ← sum_monomials_eq_of_isHomogeneous (α.isHomogeneous_linSubst B)]",
+    "    simp [mul_comm, Matrix.mul_apply]"
+   ],
+   "reason": "quotation error: part of the body is quoted and the rest is left out with no mark",
+   "source_lines": "src/Lib/GLn/SchurModule/Basic.lean lines 510-518",
+   "verified": "new block against the source: exact (full declaration)",
+   "id": 29
+  },
+  {
+   "unit": "G094",
+   "entry": 155,
+   "name": "exponentOf",
+   "lean": "src/Lib/GLn/SchurModule/Basic.lean:522",
+   "target": "long-edition/units/G094.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "quotation",
+   "class": "quotation error in our text",
+   "start_line": 2072,
+   "end_line": 2073,
+   "old": [
+    "def exponentOf : (S → Monomials σ a) ↪ σ × S →₀ ℕ where",
+    "  toFun β := equivFunOnFinite.symm fun x ↦ (β x.2).1 x.1"
+   ],
+   "new": [
+    "def exponentOf : (S → Monomials σ a) ↪ σ × S →₀ ℕ where",
+    "  toFun β := equivFunOnFinite.symm fun x ↦ (β x.2).1 x.1",
+    "  inj' :=",
+    "    id fun β β' h ↦ by",
+    "      ext s t",
+    "      exact DFunLike.congr_fun h (t, s)"
+   ],
+   "reason": "quotation error: part of the body is quoted and the rest is left out with no mark",
+   "source_lines": "src/Lib/GLn/SchurModule/Basic.lean lines 522-527",
+   "verified": "new block against the source: exact (full declaration)",
+   "id": 30
+  },
+  {
+   "unit": "G101",
+   "entry": 79,
+   "name": "PrincipalCompletion.",
+   "lean": "src/Lib/General/Algebra/AdicCompletion.lean:335",
+   "target": "long-edition/units/G101.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 1032,
+   "end_line": 1032,
+   "old": [
+    "#### 79. `PrincipalCompletion.` (abbrev) src/Lib/General/Algebra/AdicCompletion.lean:335 [READ]"
+   ],
+   "new": [
+    "#### 79. `PrincipalCompletion` (abbrev) src/Lib/General/Algebra/AdicCompletion.lean:335 [READ]"
+   ],
+   "reason": "the heading name `PrincipalCompletion.` is not a declared name; abbrev declared at the cited line is `PrincipalCompletion`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/General/Algebra/AdicCompletion.lean:335 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 31
+  },
+  {
+   "unit": "G101",
+   "entry": 93,
+   "name": "Lift.AdicBasis.",
+   "lean": "src/Lib/General/Algebra/AdicCompletion.lean:509",
+   "target": "long-edition/units/G101.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 1191,
+   "end_line": 1191,
+   "old": [
+    "#### 93. `Lift.AdicBasis.` (structure) src/Lib/General/Algebra/AdicCompletion.lean:509 [READ]"
+   ],
+   "new": [
+    "#### 93. `Lift.AdicBasis` (structure) src/Lib/General/Algebra/AdicCompletion.lean:509 [READ]"
+   ],
+   "reason": "the heading name `Lift.AdicBasis.` is not a declared name; structure declared at the cited line is `Lift.AdicBasis`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/General/Algebra/AdicCompletion.lean:509 has this name (quotecheck parser); quotation class against it: exact after normalisation",
+   "id": 32
+  },
+  {
+   "unit": "G101",
+   "entry": 151,
+   "name": "eq_one_of_prod_quotient.",
+   "lean": "src/Lib/General/Algebra/CartanMap.lean:334",
+   "target": "long-edition/units/G101.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 1934,
+   "end_line": 1934,
+   "old": [
+    "#### 151. `eq_one_of_prod_quotient.` (lemma) src/Lib/General/Algebra/CartanMap.lean:334 [READ]"
+   ],
+   "new": [
+    "#### 151. `eq_one_of_prod_quotient` (lemma) src/Lib/General/Algebra/CartanMap.lean:334 [READ]"
+   ],
+   "reason": "the heading name `eq_one_of_prod_quotient.` is not a declared name; lemma declared at the cited line is `eq_one_of_prod_quotient`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/General/Algebra/CartanMap.lean:334 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 33
+  },
+  {
+   "unit": "G101",
+   "entry": 164,
+   "name": "LongExactSeq.",
+   "lean": "src/Lib/General/Algebra/LongExactSequences.lean:50",
+   "target": "long-edition/units/G101.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 2150,
+   "end_line": 2150,
+   "old": [
+    "#### 164. `LongExactSeq.` (structure) src/Lib/General/Algebra/LongExactSequences.lean:50 [READ]"
+   ],
+   "new": [
+    "#### 164. `LongExactSeq` (structure) src/Lib/General/Algebra/LongExactSequences.lean:50 [READ]"
+   ],
+   "reason": "the heading name `LongExactSeq.` is not a declared name; structure declared at the cited line is `LongExactSeq`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/General/Algebra/LongExactSequences.lean:50 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 34
+  },
+  {
+   "unit": "G104",
+   "entry": 44,
+   "name": "inductive",
+   "lean": "src/Lib/General/Geometry/ProjectiveSpace.lean:606",
+   "target": "long-edition/units/G104.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 634,
+   "end_line": 634,
+   "old": [
+    "#### 44. `inductive` (class) src/Lib/General/Geometry/ProjectiveSpace.lean:606 [READ]"
+   ],
+   "new": [
+    "#### 44. `_root_.New.Variety.HasProjEmbedding` (class) src/Lib/General/Geometry/ProjectiveSpace.lean:606 [READ]"
+   ],
+   "reason": "the heading name `inductive` is not a declared name; class declared at the cited line is `_root_.New.Variety.HasProjEmbedding`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/General/Geometry/ProjectiveSpace.lean:606 has this name (quotecheck parser); quotation class against it: exact after normalisation",
+   "id": 35
+  },
+  {
+   "unit": "G105",
+   "entry": 19,
+   "name": "IsGaloisCovering.exists_apply_eq_of_apply_eq.",
+   "lean": "src/Lib/General/Geometry/GaloisCovers.lean:519",
+   "target": "long-edition/units/G105.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 368,
+   "end_line": 368,
+   "old": [
+    "#### 19. `IsGaloisCovering.exists_apply_eq_of_apply_eq.` (lemma) src/Lib/General/Geometry/GaloisCovers.lean:519 [READ]"
+   ],
+   "new": [
+    "#### 19. `IsGaloisCovering.exists_apply_eq_of_apply_eq` (lemma) src/Lib/General/Geometry/GaloisCovers.lean:519 [READ]"
+   ],
+   "reason": "the heading name `IsGaloisCovering.exists_apply_eq_of_apply_eq.` is not a declared name; lemma declared at the cited line is `IsGaloisCovering.exists_apply_eq_of_apply_eq`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/General/Geometry/GaloisCovers.lean:519 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 36
+  },
+  {
+   "unit": "G105",
+   "entry": 20,
+   "name": "IsGaloisCovering.finite_preimage_singleton.",
+   "lean": "src/Lib/General/Geometry/GaloisCovers.lean:539",
+   "target": "long-edition/units/G105.md",
+   "volume": "10",
+   "part": "Lib",
+   "kind": "heading name",
+   "class": "wrong reference (name)",
+   "start_line": 383,
+   "end_line": 383,
+   "old": [
+    "#### 20. `IsGaloisCovering.finite_preimage_singleton.` (lemma) src/Lib/General/Geometry/GaloisCovers.lean:539 [READ]"
+   ],
+   "new": [
+    "#### 20. `IsGaloisCovering.finite_preimage_singleton` (lemma) src/Lib/General/Geometry/GaloisCovers.lean:539 [READ]"
+   ],
+   "reason": "the heading name `IsGaloisCovering.finite_preimage_singleton.` is not a declared name; lemma declared at the cited line is `IsGaloisCovering.finite_preimage_singleton`",
+   "requires": "applied together with the change of the name rule in tools/measure.py (function written_name); INDEX.tsv and the index of volume 11 are regenerated by the build",
+   "verified": "the declaration at src/Lib/General/Geometry/GaloisCovers.lean:539 has this name (quotecheck parser); quotation class against it: exact",
+   "id": 37
+  }
+ ],
+ "human_look": [
+  {
+   "unit": "G081",
+   "entry": 38,
+   "name": "⟨IsCohomEquiv.bij,",
+   "lean": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean:596",
+   "target": "long-edition/units/G081.md",
+   "volume": "6",
+   "part": "Lib",
+   "kind": "alias with two names",
+   "note": "the alias at the cited line declares two names (IsCohomEquiv.bij, Comparison.IsBijective.eqv); one heading carries both"
+  },
+  {
+   "kind": "short edition tag",
+   "target": "short-proof/tex/p05.tex",
+   "line": 1104,
+   "name": "Data.filling.IsAdmissible",
+   "file": "New/Spanning/Unfolding/FillingAdmissible",
+   "class": "not found",
+   "note": ""
+  }
+ ],
+ "applied": "all 37 patches were applied to the unit files for version 2 (1 December 2026)"
+}

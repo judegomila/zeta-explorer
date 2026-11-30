@@ -1,0 +1,227 @@
+{
+ "entries": 23841,
+ "by_class": {
+  "exact": 23124,
+  "exact after normalisation": 553,
+  "truncated, marked": 164,
+  "truncated, unmarked": 0,
+  "differs": 0,
+  "name not found": 0,
+  "file not found": 0
+ },
+ "by_part": {
+  "New": {
+   "exact": 8943,
+   "exact after normalisation": 214,
+   "truncated, marked": 33,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "Lib": {
+   "exact": 14181,
+   "exact after normalisation": 339,
+   "truncated, marked": 131,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  }
+ },
+ "by_volume": {
+  "1": {
+   "exact": 2937,
+   "exact after normalisation": 71,
+   "truncated, marked": 17,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "2": {
+   "exact": 2730,
+   "exact after normalisation": 62,
+   "truncated, marked": 8,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "3": {
+   "exact": 1629,
+   "exact after normalisation": 32,
+   "truncated, marked": 5,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "4": {
+   "exact": 1647,
+   "exact after normalisation": 49,
+   "truncated, marked": 3,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "5": {
+   "exact": 2385,
+   "exact after normalisation": 57,
+   "truncated, marked": 22,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "6": {
+   "exact": 2139,
+   "exact after normalisation": 76,
+   "truncated, marked": 20,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "7": {
+   "exact": 1697,
+   "exact after normalisation": 62,
+   "truncated, marked": 10,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "8": {
+   "exact": 1845,
+   "exact after normalisation": 43,
+   "truncated, marked": 28,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "9": {
+   "exact": 2988,
+   "exact after normalisation": 48,
+   "truncated, marked": 22,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  },
+  "10": {
+   "exact": 3127,
+   "exact after normalisation": 53,
+   "truncated, marked": 29,
+   "truncated, unmarked": 0,
+   "differs": 0,
+   "name not found": 0,
+   "file not found": 0
+  }
+ },
+ "by_extent": {
+  "exact | full declaration": 4713,
+  "exact | signature": 18276,
+  "exact | signature and its end token": 135,
+  "exact after normalisation | full declaration": 483,
+  "exact after normalisation | signature": 70,
+  "truncated, marked | in body": 14,
+  "truncated, marked | signature": 125,
+  "truncated, marked | signature and its end token": 25
+ },
+ "offsets": {
+  "0": 23841
+ },
+ "line_status": {
+  "keyword line": 23841
+ },
+ "kind_mismatch": 0,
+ "full_status": {
+  "agrees": 23243,
+  "unnamed instance": 598
+ },
+ "norm_notes": {
+  "comments or docstrings of the source not quoted": 554,
+  "quote has comment lines that are not source lines": 160
+ },
+ "mark_lines": {
+  "True": 152
+ },
+ "short": {
+  "tags": 798,
+  "lean": 564,
+  "leanalso": 234,
+  "by_class": {
+   "found": 797,
+   "not found": 1
+  },
+  "by_file": {
+   "inputs.tex": {
+    "found": 39
+   },
+   "p01.tex": {
+    "found": 121
+   },
+   "p02.tex": {
+    "found": 70
+   },
+   "p03.tex": {
+    "found": 66
+   },
+   "p04.tex": {
+    "found": 68
+   },
+   "p05.tex": {
+    "found": 87,
+    "not found": 1
+   },
+   "p06.tex": {
+    "found": 62
+   },
+   "p07.tex": {
+    "found": 94
+   },
+   "p08.tex": {
+    "found": 65
+   },
+   "p09.tex": {
+    "found": 101
+   },
+   "p10.tex": {
+    "found": 24
+   }
+  },
+  "by_macro": {
+   "lean | found": 563,
+   "lean | not found": 1,
+   "leanalso | found": 234
+  },
+  "not_found": [
+   {
+    "tex": "p05.tex",
+    "tex_line": 1104,
+    "macro": "lean",
+    "name": "Data.filling.IsAdmissible",
+    "file": "New/Spanning/Unfolding/FillingAdmissible",
+    "ibid": false,
+    "cls": "not found",
+    "file_exists": true
+   }
+  ],
+  "ambiguous_in_file": 1
+ },
+ "blocks_not_one": [
+  [
+   "G004",
+   9
+  ]
+ ],
+ "source_declarations": 23841,
+ "source_files": 803,
+ "source_declarations_not_cited": [],
+ "source_declarations_with_in_prefix": 2518,
+ "quotes_starting_at_in_prefix": 113,
+ "declarations_cited_more_than_once": 0
+}

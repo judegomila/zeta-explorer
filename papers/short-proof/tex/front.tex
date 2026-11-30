@@ -4,12 +4,21 @@
 \thispagestyle{plain}
 \begin{center}
 {\Large\bfseries A reader's edition of \texttt{grh-lean}, the short Lean 4 formalisation\\[0.3ex]
-of the Riemann Hypothesis for Dirichlet $L$-functions, after Alp\"oge\par}
+of the Riemann Hypothesis for Dirichlet $L$-functions (after Alp\"oge):\\[0.3ex]
+the argument, following the readable edition\par}
 \bigskip
-{\small Prepared from the Lean development \texttt{grh-lean}\\
-(L.~Sernau and colleagues, Anthropic, with Claude; after L.~Alp\"oge)\par}
+{\large Jude Gomila\par}
 \medskip
-{\small 26 November 2026\par}
+{\small Reader's edition prepared by the author, by machine reading with Claude (Anthropic), from the Lean
+development \texttt{grh-lean} (L.~Sernau and colleagues, Anthropic, with Claude; after L.~Alp\"oge). The
+author of this edition is not an author of the Lean development.\par}
+\medskip
+{\small Version 2, 1 December 2026\\ (version 1: 26 November 2026, released 30 November 2026)\par}
+\medskip
+{\footnotesize ``Short'' in the title describes \texttt{grh-lean}, the shorter Lean development written after
+Alp\"oge's release; it does not describe this text (381 pages in version~1), and it does not mean the compact
+edition of \texttt{grh-lean}: the text follows the readable edition (folder \texttt{grh/}, about 300,000 lines
+of code).\par}
 \end{center}
 \bigskip
 
@@ -493,7 +502,9 @@ its README, every file compiles with the pinned versions of Lean and Mathlib wit
 or \texttt{sorry}, the five final declarations depend only on the axioms \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}, and an export of the five declarations was
 accepted by independent checkers. None of this was repeated for the present document:
-nothing of the development was compiled or run in its preparation.
+nothing of the development was compiled or run in its preparation. Checks of the development
+by third parties, reported since 26~November 2026, and our own checker runs of 30~November
+2026 are set out in the section ``Verification record'' below.
 
 \emph{Meaning of a numbered statement.} A statement headed ``Theorem (\textsc{Lean}:
 \emph{name}; \emph{file})'' reports that the Lean file contains a declaration of that name
@@ -583,6 +594,8 @@ of auxiliary lemmas are summarised in tables rather than omitted; about nine ten
 the file \texttt{README.md} that accompanies this document.
 
 % =====================================================================
+\input{v2-record}
+
 \section*{Licence notice}\label{sec:fr-licence}
 
 This document is a derived work of the Lean development \texttt{grh-lean}, readable edition

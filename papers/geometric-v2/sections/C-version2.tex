@@ -1,0 +1,31 @@
+% Appendix C (release version 2, 1 December 2026).
+\subsection{Changes since the first public release}\label{ssec:v2-changes}
+The first public release of this paper is dated 30~November 2026 (release tag \texttt{papers-2026-11-30} of
+the repository of this document; it remains available there, unchanged). ``Version~2'' in the title of the
+paper counts versions of the reduction (version~1 is the earlier draft \cite{earlierdraft}); ``release
+version~2'' counts public releases. Changes in release version~2, 1~December 2026:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item This appendix: the verification record (\cref{ssec:v2-verification}), which replaces the incomplete
+status wording of the first release by a statement of what was certified, for which artefact, by whom and
+when, and cites the third-party Comparator and \texttt{lean4lean} runs on \texttt{grh-lean}; the edition
+note (\cref{ssec:v2-edition}); the list of related expositions (\cref{ssec:v2-related}).
+\item Pointers to the verification record in the abstract, in \cref{sec:status}, in
+\cref{ssec:limits}~(L2) and in \cref{ssec:notchecked}~(N1); a sentence in the abstract on
+M.~O.~Rubinstein's outline; two entries in the list of references.
+\item Title footnote and abstract: the attribution of \texttt{grh-lean} now reads ``L.~Sernau and colleagues
+at Anthropic, with Claude; after L.~Alp\"oge'' (the first release omitted ``with Claude'' in the abstract).
+\item A companion note in standard notation, \texttt{Deduction\_From\_ABC\_Standard\_Notation.pdf}, is
+released beside this paper.
+\end{enumerate}
+No statement, proof, formula or number of \cref{sec:intro,sec:framework,sec:imports,sec:onesided,sec:zeros,sec:formal,sec:subladder,sec:geometry,sec:comparison,sec:notchecked} was changed, and no file of the Lean
+package was changed.
+
+\subsection{Verification record}\label{ssec:v2-verification}
+\input{sections/v2-verification}
+
+\subsection{Edition note}\label{ssec:v2-edition}
+\input{sections/v2-edition}
+
+\subsection{Related expositions}\label{ssec:v2-related}
+\input{sections/v2-related}
+\input{sections/v2-related-ours}

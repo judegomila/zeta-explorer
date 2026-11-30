@@ -15,6 +15,7 @@ import { CONCEPT_CLASSES, findConcept } from '../data/concepts-registry.js';
 import { loadClassExposition, hasExposition, getLoadedClassExposition } from '../data/concept-expositions/index.js';
 import { ConceptChips, PhysicsAnalogy } from './ConceptDetailPage.jsx';
 import '../styles/concepts.css';
+import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
 
 const CLASS_BY = new Map(CONCEPT_CLASSES.map((k) => [k.slug, k]));
 
@@ -127,7 +128,7 @@ export default function ConceptClassPage() {
 
       <p className="cx-status">
         Status: project values below 0.2
-        are computer-assisted and not refereed, or conditional. The Riemann Hypothesis is open.{' '}
+        are computer-assisted and not refereed, or conditional. {RH_FORMAL_PROOF_STATUS}{' '}
         <Link to="/concepts">All concepts →</Link>
       </p>
     </PostLayout>

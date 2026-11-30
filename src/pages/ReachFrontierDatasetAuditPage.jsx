@@ -7,6 +7,7 @@ import {
   IMP96753_HONEST_BANNER,
 } from '../data/imp-96753-basis-c-reach-dataset-requirement.js';
 import { GMIN_LADDER_REACH_FRONTIER } from '../data/imp-96754-gmin-ladder-reach-frontier.js';
+import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
 
 /* Audit index for the imp-96802 ticket: the imp-96753/imp-96754 reach-frontier
    verdict -- the ordinate heights those two measurements need EXIST far below
@@ -45,8 +46,8 @@ export default function ReachFrontierDatasetAuditPage() {
         <div className="tlab">Index only — wires existing modules, establishes nothing new</div>
         <p style={{ margin: 0 }}>
           Every claim below is imported verbatim from its own data module. This page performs no
-          re-derivation, moves no bound, and asserts no QED and
-          RH is open.
+          re-derivation, moves no bound, and asserts no QED.
+          {' '}{RH_FORMAL_PROOF_STATUS}
         </p>
       </div>
 

@@ -4,6 +4,7 @@ import PostLayout, { TheoremBox, Pull, InlineMath, GradeChip } from '../componen
 import { RESULTS_COUNT, GRADE_META } from '../data/graded-results.js';
 import { ZETAEXPLORER_NO_GOS, FIELD_NO_GOS } from '../data/rh-no-go-theorems.js';
 import { FULL_ROUTE_MAP } from '../data/full-route-map-2026-06-19.js';
+import { RH_FORMAL_PROOF_STATUS, RH_FORMAL_PROOF_STATUS_SHORT } from '../data/program-status-current.js';
 
 /* /guide — a progressive on-ramp to the Riemann Hypothesis and this project's
    attack on it. Assembled, not re-authored: every number is imported live from
@@ -64,9 +65,9 @@ export default function GuidePage() {
       grade="GUIDE"
       meta={['start here', 'no prior background assumed']}
       title="A guide to the Riemann Hypothesis"
-      dek="What it says, why it is hard, every major line of attack — the field's and this project's — and exactly where each one stops. Nothing here is claimed beyond what is established: this project's values below 0.2 are unrefereed candidates or conditional on named inputs, and RH is open."
+      dek={`What it says, why it is hard, every major line of attack — the field's and this project's — and exactly where each one stops. Nothing here is claimed beyond what is established: this project's values below 0.2 are unrefereed candidates or conditional on named inputs. ${RH_FORMAL_PROOF_STATUS}`}
       byline={['exploreriemann', 'assembled from the graded results, route map, and no-go ledger']}
-      ticker={<span>{RESULTS_COUNT} graded results · {FULL_ROUTE_MAP.totalRoutes} closure routes · {noGoCount} no-go findings · RH open</span>}
+      ticker={<span>{RESULTS_COUNT} graded results · {FULL_ROUTE_MAP.totalRoutes} closure routes · {noGoCount} no-go findings · {RH_FORMAL_PROOF_STATUS_SHORT}</span>}
       footer={<>
         Go deeper: <Link to="/atlas">the atlas</Link>{' · '}
         <Link to="/state-of-field">state of the field</Link>{' · '}
@@ -193,7 +194,7 @@ export default function GuidePage() {
       <p style={{ fontSize: 13.5, color: 'var(--faint)' }}>
         A grade never promotes: a candidate stays a candidate until refereed, a contract
         establishes no bound, a no-go closes a route family. The full graded ledger is at{' '}
-        <Link to="/results">results</Link>. RH is open.
+        <Link to="/results">results</Link>. {RH_FORMAL_PROOF_STATUS}
       </p>
     </PostLayout>
   );

@@ -32,6 +32,8 @@ const scholar = (q) => `https://scholar.google.com/scholar?q=${encodeURIComponen
 // Concept expositions
 // ════════════════════════════════════════════════════════════════════════════════════════════════
 
+import { RH_FORMAL_PROOF_STATUS } from '../program-status-current.js';
+
 export const conceptExpositions = {
   // ──────────────────────────────────────────────────────────────────────────────────────────────
   'twin-ladder': {
@@ -111,7 +113,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Same bridge, off-line zero', body: `The Davenport–Heilbronn function shares the conductor-5 bridge of L(s, χ) but has a zero at 0.8085 + 85.699i (repo: tlb-dh-blind-2026-09-28.js).` },
     ],
     whyItMatters:
-      `The twin ladder is the organising frame of the project's twin-ladder paper and of the pages on closure routes, shift-bridge positivity and the no-go theorems. Its main use so far has been diagnostic: it made it possible to identify which ladder statements are RH-equivalent restatements (T3, closure routes A–D) and which hypotheses are "soft" and therefore cannot prove RH (flow-blindness, NS-RIGID). No bound on the de Bruijn–Newman constant Λ follows from the ladder alone; Platt–Trudgian Λ ≤ 0.2 remains the accepted benchmark and RH is open.`,
+      `The twin ladder is the organising frame of the project's twin-ladder paper and of the pages on closure routes, shift-bridge positivity and the no-go theorems. Its main use so far has been diagnostic: it made it possible to identify which ladder statements are RH-equivalent restatements (T3, closure routes A–D) and which hypotheses are "soft" and therefore cannot prove RH (flow-blindness, NS-RIGID). No bound on the de Bruijn–Newman constant Λ follows from the ladder alone; Platt–Trudgian Λ ≤ 0.2 remains the accepted benchmark. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: the dictionary identity E_a(z) = Ξ(z + ia) behind T3 was machine-checked to 1.0e-30 on its trigonometric core over 2000 random complex (a, z, u), and to 1.1e-15 for the full identity with the test profile e^(−u²) (flow-blindness-no-go.js).`,
     pitfalls: [
@@ -203,7 +205,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Conductor-5 bridge', body: `(5/π)^(s/2)Γ((s+1)/2), archimedean symbol Ω(t) = log(5/π) + Re ψ(3/4 + it/2), Ω(0) = −0.62115 (tlb-dh-blind-2026-09-28.js).` },
     ],
     whyItMatters:
-      `The bridge is the shared archimedean ingredient of every route in this area: the twin ladder, the shift-bridge threshold, the closure routes and Route I's Weil form all contain it. Knowing exactly what it contributes — and that it is shared by functions with off-line zeros — tells the project where arithmetic (prime) input has to enter. It moves no bound: Platt–Trudgian Λ ≤ 0.2 stands and RH is open.`,
+      `The bridge is the shared archimedean ingredient of every route in this area: the twin ladder, the shift-bridge threshold, the closure routes and Route I's Weil form all contain it. Knowing exactly what it contributes — and that it is shared by functions with off-line zeros — tells the project where arithmetic (prime) input has to enter. It moves no bound: Platt–Trudgian Λ ≤ 0.2 stands. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: the conductor-5 archimedean symbol Ω(t) = log(5/π) + Re ψ(3/4 + it/2) takes the value Ω(0) = −0.621152853202 (tlb-dh-blind-2026-09-28.js); it is identical for the Euler product L(s, χ) and for the Davenport–Heilbronn twin.`,
     pitfalls: [
@@ -292,7 +294,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Machine-checked dictionary', body: `Trig core to 1.0e-30, full identity to 1.1e-15 (flow-blindness-no-go.js).` },
     ],
     whyItMatters:
-      `T3 is the sole global frontier of the twin-ladder positivity program. Identifying it as the classical zero-free strip statement told the project that the ladder had not produced a new intermediate target: proving T3(a) for any fixed a < 1/2 would go beyond every known zero-free region, and proving it for every a is RH. Together with flow-blindness, it redirected the project away from soft positivity estimates and towards arithmetic input. RH is open; no bound on Λ moves.`,
+      `T3 is the sole global frontier of the twin-ladder positivity program. Identifying it as the classical zero-free strip statement told the project that the ladder had not produced a new intermediate target: proving T3(a) for any fixed a < 1/2 would go beyond every known zero-free region, and proving it for every a is RH. Together with flow-blindness, it redirected the project away from soft positivity estimates and towards arithmetic input. No bound on Λ moves. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: flow-blindness-no-go.js records the T3 dictionary as machine-checked (1.0e-30 on the trigonometric core; 1.1e-15 on the full identity with Φ = e^(−u²)).`,
     pitfalls: [
@@ -381,7 +383,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Witness point', body: `A hypothetical zero 1/2 + 0.1 + 100i and dial a = 0.05 give z_ρ = −100 + 0.05i, where E_a = 0.` },
     ],
     whyItMatters:
-      `The a-dial converts "how far are the zeros from the line" into a one-parameter family of positivity statements. It is the entry point to the four closure routes (§16) and to the Blaschke-ghost picture of off-line zeros as negative squares. It is a reformulation, not a bound: it gives no estimate of Δ, RH is open, and no Λ bound moves.`,
+      `The a-dial converts "how far are the zeros from the line" into a one-parameter family of positivity statements. It is the entry point to the four closure routes (§16) and to the Blaschke-ghost picture of off-line zeros as negative squares. It is a reformulation, not a bound: it gives no estimate of Δ and no Λ bound moves. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: the twin-ladder audit corrected the endpoint — the strict threshold includes a = Δ — and separated strict diagonal positivity from fixed-a PSD (shift-bridge-positivity-section.js, endpointAndCoprimalityCaveat).`,
     pitfalls: [
@@ -468,7 +470,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'K_a ≥ 0 magnitude residual', body: `Shear operator norm ≈ 0.876 (lag ≤ 0.2); a 1D Toeplitz surrogate captures ≈ 3% (imp-3197-mupass-bridge-sign-phi-only.js).` },
     ],
     whyItMatters:
-      `The closure routes are where the twin-ladder paper's chain of reductions ends. Knowing that all four are RH-equivalent, and that three of them use only flow-invariant ("soft") properties, told the project that the paper's program cannot be finished by estimates on the ladder and that any progress must come through Route D's prime input — which is where Route I picks up. RH is open; no Λ bound moves.`,
+      `The closure routes are where the twin-ladder paper's chain of reductions ends. Knowing that all four are RH-equivalent, and that three of them use only flow-invariant ("soft") properties, told the project that the paper's program cannot be finished by estimates on the ladder and that any progress must come through Route D's prime input — which is where Route I picks up. No Λ bound moves. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: in the K_a ≥ 0 residual (imp-3197), the binding magnitude obstruction is the shear operator norm ≈ 0.876 at lag ≤ 0.2, of which a lag-stationary 1D Toeplitz surrogate captures only ≈ 3% (a ≈ 33× under-report); the sign half is fixed by Φ alone.`,
     pitfalls: [
@@ -491,7 +493,7 @@ export const conceptExpositions = {
     slug: 'de-branges-spaces',
     term: 'de Branges spaces',
     intro:
-      `A de Branges space is a space of smooth complex functions built from a single generating function E whose zeros all lie on one side of the real axis. Whether a shifted version of the completed zeta function can serve as such a generator is equivalent to a statement about where its zeros are. Louis de Branges proposed positivity conditions in this setting that would imply RH; one of them was shown to fail (Conrey–Li, 2000), and RH remains open.`,
+      `A de Branges space is a space of smooth complex functions built from a single generating function E whose zeros all lie on one side of the real axis. Whether a shifted version of the completed zeta function can serve as such a generator is equivalent to a statement about where its zeros are. Louis de Branges proposed positivity conditions in this setting that would imply RH; one of them was shown to fail (Conrey–Li, 2000). ${RH_FORMAL_PROOF_STATUS}`,
     levels: [
       {
         level: 'beginner',
@@ -556,7 +558,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Shift threshold', body: `E_a = Ξ(· + ia) ∈ HB for a > 1/2 (unconditional); RH ⟺ for all a > 0 (flow-blindness-no-go.js dictionary).` },
     ],
     whyItMatters:
-      `de Branges spaces are the language in which the twin-ladder paper states its strip (T3) and its closure routes B and C. Knowing that membership of the shifted ξ in this class is exactly a zero-free strip statement, and that de Branges' own sufficient condition fails (Conrey–Li), sets realistic expectations: the framework reformulates RH precisely but has not supplied the missing arithmetic input. RH is open.`,
+      `de Branges spaces are the language in which the twin-ladder paper states its strip (T3) and its closure routes B and C. Knowing that membership of the shifted ξ in this class is exactly a zero-free strip statement, and that de Branges' own sufficient condition fails (Conrey–Li), sets realistic expectations: the framework reformulates RH precisely but has not supplied the missing arithmetic input. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: the dictionary E_a(z) = A_a(z) − iB_a(z) = Ξ(z + ia) was checked to 1.1e-15 for the profile e^(−u²) (flow-blindness-no-go.js), confirming that the twin ladder's A_a, B_a are the de Branges pair of the a-shifted ξ.`,
     pitfalls: [
@@ -643,7 +645,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Certified negative witness', body: `W_DH(g₀)/‖g₀‖² = −8.0474645199628e-30 at a = 1.72 (Arb), reproduced independently twice.` },
     ],
     whyItMatters:
-      `Any proposed proof of RH must use something that the Davenport–Heilbronn function lacks; otherwise it would also "prove" that F_DH has all zeros on the line, which is false. Since the twin-ladder bridge, the functional equation and the Dirichlet-series form are all shared, the missing ingredient must be the Euler product (arithmetic input). The project uses this twin to test whether a given positivity check can detect the Euler product at all (Euler-blindness). PT Λ ≤ 0.2 stands; RH is open.`,
+      `Any proposed proof of RH must use something that the Davenport–Heilbronn function lacks; otherwise it would also "prove" that F_DH has all zeros on the line, which is false. Since the twin-ladder bridge, the functional equation and the Dirichlet-series form are all shared, the missing ingredient must be the Euler product (arithmetic input). The project uses this twin to test whether a given positivity check can detect the Euler product at all (Euler-blindness). PT Λ ≤ 0.2 stands. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: the first off-line zero of F_DH is 0.808517182456637 + 85.6993484853776i, and it carries the certified negative Weil-form witness at half-width a = 1.72 (tlb-dh-blind-2026-09-28.js).`,
     pitfalls: [
@@ -726,7 +728,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'First failure', body: `Certified negative at a = 1.72 via the off-line zero 0.8085 + 85.699i; measured onset in (1.70, 1.72].` },
     ],
     whyItMatters:
-      `Route I certifies Weil positivity for ζ on growing supports. Euler-blindness says that, at least at conductor 5 and supports up to ln 11, such a certificate would also hold for a function violating RH, so the certificate by itself carries no Euler-product information. The arithmetic input that a proof of RH needs must enter through wider supports or another mechanism. No Λ bound moves; PT Λ ≤ 0.2 stands; the project candidate Λ ≤ 0.1758354 remains computer-assisted and unreviewed; RH is open.`,
+      `Route I certifies Weil positivity for ζ on growing supports. Euler-blindness says that, at least at conductor 5 and supports up to ln 11, such a certificate would also hold for a function violating RH, so the certificate by itself carries no Euler-product information. The arithmetic input that a proof of RH needs must enter through wider supports or another mechanism. No Λ bound moves; PT Λ ≤ 0.2 stands; the project candidate Λ ≤ 0.1758354 remains computer-assisted and unreviewed. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: at 2a ≤ ln 11 the Arb certificate gives W_DH ≥ 6.9271e-9 ‖h‖² and W_χ ≥ 9.8742e-4 ‖h‖² (dag3-dhblindln3-2026-09-28.js).`,
     pitfalls: [
@@ -812,7 +814,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'NS-RIGID witness', body: `Finite Pick tests stay PSD at ε = 1, 10, 100 — ten orders past ε = 1.15e-11 — while Ξ_ε has non-real zeros (imp-95530).` },
     ],
     whyItMatters:
-      `Flow-blindness retired the project's sub-threshold "residual-grinding" program on the twin ladder: estimates on soft properties cannot close the T3 strip or the closure routes. It points the project at arithmetic mechanisms (Weil positivity with prime terms, Route I) and at verified height, which is the only lever that has moved the Λ bound. It does not move Λ itself: PT Λ ≤ 0.2 stands and RH is open.`,
+      `Flow-blindness retired the project's sub-threshold "residual-grinding" program on the twin ladder: estimates on soft properties cannot close the T3 strip or the closure routes. It points the project at arithmetic mechanisms (Weil positivity with prime terms, Route I) and at verified height, which is the only lever that has moved the Λ bound. It does not move Λ itself: PT Λ ≤ 0.2 stands. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: flow-blindness-no-go.js records the dictionary behind T3 as machine-checked (1.0e-30 / 1.1e-15) and rests the theorem on Rodgers–Tao Λ ≥ 0; the NS-RIGID module measures flowed Pick matrices staying positive at ε = 1, 10 and 100, i.e. at least ten orders of magnitude past ε = 1.15e-11.`,
     pitfalls: [
@@ -896,7 +898,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'RES-T threshold', body: `At H = 6.0e5, δ = 0.25: predicted T* = 5.18; measured blind at T = 4, detected at T = 5.` },
     ],
     whyItMatters:
-      `NS-RIGID closes the question "is there a finite arithmetic positivity test, other than RH itself, that the twin-ladder machinery could prove?" within the machinery's native span: there is none. Together with the A_{k,h} prime-side no-go and Theorem U, it forms the sub-0.14 last-lever closure. It also contains Theorem RES-T, which fixes the T_X = 3.88 ceiling below which fixed-support Weil positivity adds nothing beyond verified height. No bound moves; RH is open.`,
+      `NS-RIGID closes the question "is there a finite arithmetic positivity test, other than RH itself, that the twin-ladder machinery could prove?" within the machinery's native span: there is none. Together with the A_{k,h} prime-side no-go and Theorem U, it forms the sub-0.14 last-lever closure. It also contains Theorem RES-T, which fixes the T_X = 3.88 ceiling below which fixed-support Weil positivity adds nothing beyond verified height. No bound moves. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: φ₀(2) = 0.06906623 and φ₀(3) = 0.11439070 (baked imp-95520 values), and T_X = 3.88 at X = 3·10^12 (imp-95530-native-span-arithmetic-input-rigidity.js).`,
     pitfalls: [
@@ -980,7 +982,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Over budget before arithmetic', body: `√(S̄₂ + S̄₃ + S̄₅) = √1.240 = 1.114 > R_ex = 0.2797; full aggregate 1.867 → Q_target = 0.150.` },
     ],
     whyItMatters:
-      `Theorem U closed the permutation architecture as a lever for a Λ bound below 0.2: no reordering of the twin-ladder operations can lower the number to be certified. It moved the project's attention to the genuinely arithmetic inputs (prime sums localised at one height), where the remaining obstruction is a pointwise wall. It derives no bound; the Λ ≤ 0.14 contract is conditional; PT Λ ≤ 0.2 is the accepted benchmark; RH is open.`,
+      `Theorem U closed the permutation architecture as a lever for a Λ bound below 0.2: no reordering of the twin-ladder operations can lower the number to be certified. It moved the project's attention to the genuinely arithmetic inputs (prime sums localised at one height), where the remaining obstruction is a pointwise wall. It derives no bound; the Λ ≤ 0.14 contract is conditional; PT Λ ≤ 0.2 is the accepted benchmark. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: the contract surface is |C_{E,17}| < 0.27968819555261474 pointwise on 690,988 ≤ N ≤ 54,799,999; the ℓ²-collapse aggregate √(Σ_{p≤97} S̄_p) = 1.867 over-shoots it by ≈ 6.7× (perm-arch-sieve-universality-no-go-2026-09-22.js).`,
     pitfalls: [
@@ -1067,7 +1069,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Palm surplus', body: `Neutral Palm count 2.530 (0.376 of mean) at the seam ⇒ required surplus ≈ 1.73×.` },
     ],
     whyItMatters:
-      `Mirror descent tested whether the hypothesis that would let the barrier method go below the Route VII floor could be weakened to a natural statement about zero counts. The lemmas are proved, but the hypothesis did not become easier: it is a pointwise surplus of zeros of the flowed function, which no known arithmetic input supplies. It records the model value 0.145 as a conditional target, not a bound. PT Λ ≤ 0.2 stands; RH is open.`,
+      `Mirror descent tested whether the hypothesis that would let the barrier method go below the Route VII floor could be weakened to a natural statement about zero counts. The lemmas are proved, but the hypothesis did not become easier: it is a pointwise surplus of zeros of the flowed function, which no known arithmetic input supplies. It records the model value 0.145 as a conditional target, not a bound. PT Λ ≤ 0.2 stands. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: for the U = 0.145 row, t₀ = 0.1314, y₀ = 0.165, p_req = 4.3743, θ_req = 0.650 of the mirror mean at the seam and 0.473 at N1*, Palm surplus factor 1.73 (rh-bridge-mirror-descent-2026-09-25.js).`,
     pitfalls: [
@@ -1154,7 +1156,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Calibration constancy', body: `(t/2) ln N1 + y/2 = 1.31599 at point A and 1.29558 at point B: constant to 1.6% across 57× in N1*.` },
     ],
     whyItMatters:
-      `Route VII is the most direct way to lower the project's barrier bounds: keep the Polymath15 architecture and push t down. Its cost law explains why this cannot go far below 0.150 and why the project's sub-0.2 candidates are not routes to Λ → 0. It is the reason the project looked for arithmetic inputs (lane audit, mirror descent, decreasing barriers). PT Λ ≤ 0.2 is the accepted benchmark; RH is open.`,
+      `Route VII is the most direct way to lower the project's barrier bounds: keep the Polymath15 architecture and push t down. Its cost law explains why this cannot go far below 0.150 and why the project's sub-0.2 candidates are not routes to Λ → 0. It is the reason the project looked for arithmetic inputs (lane audit, mirror descent, decreasing barriers). PT Λ ≤ 0.2 is the accepted benchmark. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo number: ln N1* = (2c₀ − y)/t + L₀ with c₀ = 1.221852, L₀ = 1.167600, calibrated on N1 = 3,840,000 at t = 0.16125 and N1* = 220,495,706 at t = 0.1262875 (imp-95218-route7-cost-curve.js).`,
     pitfalls: [
@@ -1227,7 +1229,7 @@ export const conceptExpositions = {
         details: [
           `Rung ledger: 2a ≤ ln 2 proved (Yoshida 1992; Connes–Consani 2021). 2a ≤ 0.96: Toeplitz–Krein, interval arithmetic (mpmath.iv). 0.96 < 2a ≤ ln 3: ARB-LEGE (python-flint Arb). Both computer-assisted, internally refereed, not externally reviewed; pole-free test functions only.`,
           `T_X = 3.17 at X = 10^6, 3.88 at 3·10^12, 4.36 at 10^20 (imp-95530).`,
-          `Route I moves no Λ bound. PT Λ ≤ 0.2 is the accepted benchmark; RH is open.`,
+          `Route I moves no Λ bound. PT Λ ≤ 0.2 is the accepted benchmark.`,
           `Unverified third-party claims (Sept. 2026 preprints asserting support 2a = 1.6) are not used.`,
         ],
       },
@@ -1251,7 +1253,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Distance to the ceiling', body: `Support 2a = ln 3 = 1.099 vs T_X = 3.88: Route I is at ≈ 28% of the support where Weil positivity starts to see beyond verified height.` },
     ],
     whyItMatters:
-      `Weil positivity is the classical device that converts prime information into zero-location information, and flow-blindness shows that some such arithmetic input is unavoidable for a proof of RH. Route I is the project's direct attack on it. Its results extend the interval-rigorous range of pole-free one-prime positivity from ln 2 to ln 3 and identify exactly why the next prime is harder (dense S-unit resonances). Its limits are equally clear: Euler-blindness at these supports, and the RES-T ceiling T_X = 3.88 below which the positivity adds nothing to verified height. It moves no Λ bound; PT Λ ≤ 0.2 stands; RH is open.`,
+      `Weil positivity is the classical device that converts prime information into zero-location information, and flow-blindness shows that some such arithmetic input is unavoidable for a proof of RH. Route I is the project's direct attack on it. Its results extend the interval-rigorous range of pole-free one-prime positivity from ln 2 to ln 3 and identify exactly why the next prime is harder (dense S-unit resonances). Its limits are equally clear: Euler-blindness at these supports, and the RES-T ceiling T_X = 3.88 below which the positivity adds nothing to verified height. It moves no Λ bound; PT Λ ≤ 0.2 stands. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo numbers: ARB-LEGE certifies W(h) ≥ 8.2045368e-4 ‖h‖² for every real pole-free h with 2a ≤ ln 3 (tlb-arb-lege-2026-09-28.js); the Toeplitz–Krein certificate covers 2a ≤ 0.96 (rh-route-i-toeplitz-krein-certificate-2026-09-24.js); T_X = 3.88 at X = 3·10^12 (imp-95530).`,
     pitfalls: [
@@ -1318,7 +1320,7 @@ export const conceptExpositions = {
         details: [
           `Published proved range: 2a ≤ ln 2 (Yoshida 1992; Connes–Consani 2021). Project range: 2a ≤ 0.96 (this certificate, interval-verified) and 0.96 < 2a ≤ ln 3 (ARB-LEGE). Computer-assisted, internally refereed, not externally reviewed.`,
           `Same-day siblings (direct Sonine dual LP; primal Galerkin with margin 9.04e-4) are IEEE-double arguments (ordinary floating point without rigorous error enclosure), not interval-verified.`,
-          `No positivity for 2a > X₀ is claimed by this certificate. No bound on the de Bruijn–Newman constant Λ moves; RH is open.`,
+          `No positivity for 2a > X₀ is claimed by this certificate. No bound on the de Bruijn–Newman constant Λ moves. ${RH_FORMAL_PROOF_STATUS}`,
         ],
       },
     ],
@@ -1340,7 +1342,7 @@ export const conceptExpositions = {
       { level: 'advanced', title: 'Certificate sizes', body: `154 atoms at X₀ = 0.96; 150 atoms (ℓ¹ = 53.8) at X₀ = 0.90; verified worst midpoint values F ≈ 20.0 / 8.3 / > 0 at X₀ = 0.90 / 0.94 / 0.96.` },
     ],
     whyItMatters:
-      `This was the project's first interval-rigorous statement of Weil positivity past the published ln 2: one pointwise inequality, checked with outward rounding, proves positivity for every support up to 0.96. It also settled the right target (σ₂, not the half-pole-free σ₁) and showed why naive "positive part minus dip" bounds fail. Together with ARB-LEGE it covers Route I's rung to ln 3. It moves no Λ bound; PT Λ ≤ 0.2 stands; RH is open.`,
+      `This was the project's first interval-rigorous statement of Weil positivity past the published ln 2: one pointwise inequality, checked with outward rounding, proves positivity for every support up to 0.96. It also settled the right target (σ₂, not the half-pole-free σ₁) and showed why naive "positive part minus dip" bounds fail. Together with ARB-LEGE it covers Route I's rung to ln 3. It moves no Λ bound; PT Λ ≤ 0.2 stands. ${RH_FORMAL_PROOF_STATUS}`,
     example:
       `Repo numbers: X₀ = 0.96 > ln 2 = 0.6931 by 0.267; λ_min(T_a[σ₂]) = 56.1 / 7.74 / 0.552 at a = 0.45 / 0.50 / (ln 3)/2, crossing near 2a = 1.13 (rh-route-i-toeplitz-krein-certificate-2026-09-24.js).`,
     pitfalls: [
@@ -1420,7 +1422,7 @@ export const classExpositions = {
     membersOverview: [
       `Λ-bound routes: route-vii-lane (fixed-t₀ Polymath15 barrier; cost exp(Θ(1/t)) floors it near 0.150), project-lambda-candidate (the Λ ≤ 0.1758354 computer-assisted, unreviewed, unpublished candidate), decreasing-zero-height-barrier (Raymond's unrefereed preprint, 0.149396), route-p (structured floors on the decreasing barrier; conditional values), mirror-descent (proved pair lemma; conditional Λ bound needing a local zero surplus).`,
       `Positivity routes: route-i-weil-ladder (pole-free Weil positivity certified to 2a ≤ ln 3), connes-consani-scaling-site (the Connes–Consani program; archimedean positivity proved), reflection-positivity (Route A of the novel routes; indefinite at every N), route-m-nyman-beurling (Vasyunin Gram matrices; no tightening with N), closure-routes (four RH-equivalent finishing statements of the twin-ladder paper), novel-routes-a-m (the 2026 sweep; routes A–G converge on Weil positivity).`,
-      `Accepted benchmark throughout: Platt–Trudgian Λ ≤ 0.2. RH is open.`,
+      `Accepted benchmark throughout: Platt–Trudgian Λ ≤ 0.2. ${RH_FORMAL_PROOF_STATUS}`,
     ],
     physicsAnalogy: {
       system: 'Expeditions up a mountain by different faces, each with a logbook of the highest camp reached and the obstacle that stopped it.',

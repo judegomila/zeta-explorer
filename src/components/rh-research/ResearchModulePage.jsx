@@ -6,6 +6,7 @@ import ClaimBoundary, { researchStatusLabel } from './ClaimBoundary.jsx';
 import CanonicalResearchBody from './CanonicalResearchBody.jsx';
 import FailureCard from './FailureCard.jsx';
 import VerificationPanel, { reproducibilityLabel } from './VerificationPanel.jsx';
+import { RH_FORMAL_PROOF_STATUS_SHORT } from '../../data/program-status-current.js';
 
 const GRADE_BY_STATUS = Object.freeze({
   'proved-identity': 'THEOREM',
@@ -131,7 +132,7 @@ export default function ResearchModulePage({ module, indexRoute }) {
       title={module.title}
       dek={module.summary}
       byline={['RH research record', 'scope-graded evidence']}
-      ticker={<span>RH open · {researchStatusLabel(module.status)}</span>}
+      ticker={<span>{RH_FORMAL_PROOF_STATUS_SHORT} · {researchStatusLabel(module.status)}</span>}
       footer={indexRoute
         ? <>← <Link to={indexRoute}>all RH research modules</Link></>
         : <>← <Link to="/">the atlas</Link></>}

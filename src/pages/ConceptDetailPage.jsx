@@ -23,6 +23,7 @@ import { useConceptIndex } from '../components/conceptRegistryClient.js';
 import { CONCEPT_CLASSES, findConcept } from '../data/concepts-registry.js';
 import { loadExposition, hasExposition, getLoadedExposition } from '../data/concept-expositions/index.js';
 import '../styles/concepts.css';
+import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
 
 export const LEVELS = [
   { level: 'beginner', id: 'start-here', label: 'Start here', audience: 'no background assumed' },
@@ -348,7 +349,7 @@ export default function ConceptDetailPage() {
 
       <p className="cx-status">
         Status: project values below 0.2
-        are computer-assisted and not refereed, or conditional. The Riemann Hypothesis is open.{' '}
+        are computer-assisted and not refereed, or conditional. {RH_FORMAL_PROOF_STATUS}{' '}
         <Link to="/concepts">All concepts →</Link>
       </p>
     </PostLayout>

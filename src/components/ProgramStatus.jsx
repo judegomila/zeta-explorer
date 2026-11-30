@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   PROGRAM_STATUS,
   PROGRAM_STATUS_AS_OF,
+  LAMBDA_AFTER_FORMAL_PROOF,
   sourceUrl,
 } from '../data/program-status-current.js';
 
@@ -31,6 +32,16 @@ export function SnapshotBanner({ date, children }) {
       {children || 'This page is kept as it was written and does not include later results.'}{' '}
       Current status (as of {PROGRAM_STATUS_AS_OF}): <Link to="/state-of-program">/state-of-program</Link>
       {' · '}<Link to="/key-results">/key-results</Link>.
+    </div>
+  );
+}
+
+/* The one-line note for pages that show bounds on Λ: Λ = 0 as an attributed
+   consequence of the certified formal proof. Text: LAMBDA_AFTER_FORMAL_PROOF. */
+export function LambdaAfterProofNote({ style }) {
+  return (
+    <div style={{ ...box, color: 'var(--ink, inherit)', ...style }} role="note" data-status-banner="lambda-after-proof">
+      {LAMBDA_AFTER_FORMAL_PROOF}
     </div>
   );
 }

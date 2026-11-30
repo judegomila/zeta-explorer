@@ -5,6 +5,7 @@ import { EditorialHeader } from '../components/editorial/PostLayout.jsx';
 import { LAMBDA_INTERCEPT_UNCONDITIONAL } from '../data/lambda-intercept-unconditional.js';
 import { RANKED_OPPORTUNITIES } from '../data/full-route-map-2026-06-19.js';
 import { ED, alpha } from '../styles/tokens.js';
+import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
 // imp-1013: improvement-queue.js (~1.8 MB) and improvements.js (~3.3 MB) are
 // dynamic-imported below so opening this page does not block on a 5 MB chunk
 // download. Both files are also dynamic-imported by their primary pages
@@ -339,7 +340,7 @@ export default function MetaAccelerationPage() {
             gated on the undischarged C_H shock modulus, and the C_H wall was
             subsequently closed as a no-go — so this chain does not establish
             any Λ bound. It is kept here as a phase record only. Rodgers–Tao
-            proved Λ ≥ 0; Λ = 0 ⟺ RH remains open.
+            proved Λ ≥ 0, and Λ = 0 ⟺ RH. {RH_FORMAL_PROOF_STATUS}
           </div>
         </div>
 

@@ -48,7 +48,7 @@ export default function ClaimBoundary({ claimBoundary, status, rhStatus }) {
           textTransform: 'uppercase',
         }}
       >
-        RH remains {rhStatus || 'open'} · {researchStatusLabel(status)}
+        {(rhStatus || 'open') === 'open' ? 'Not a proof of RH' : `RH ${rhStatus} in this module`} · {researchStatusLabel(status)}
       </div>
       <h2 style={{ fontSize: 20, margin: '8px 0 6px' }}>
         {claimBoundary?.title || 'What this module establishes'}

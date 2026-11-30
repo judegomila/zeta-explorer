@@ -22,6 +22,8 @@
 
 const tex = String.raw;
 
+import { RH_FORMAL_PROOF_STATUS } from '../program-status-current.js';
+
 export const expositions = {
   // ─────────────────────────────────────────────────────────────────────────────────────────────
   'de-bruijn-newman-constant': {
@@ -89,7 +91,7 @@ export const expositions = {
       { level: 'intermediate', title: 'From a strip to a bound', text: `(t₀, y₀) = (0.2, 0.2) gives 0.2 + 0.2²/2 = 0.22 (Polymath15). The project candidate uses t₀ = 0.1583, y₀² = 0.0350708, giving 0.1583 + 0.0175354 = 0.1758354.` },
       { level: 'advanced', title: 'Height lever', text: `With c = 4.292 and T = 3.0001753·10¹² (ln T = 28.73), c/ln T = 0.1494, matching Raymond's 0.149395 at PT height. Raymond's chain re-run at twice the height gives 0.146118, a gain of 0.0033, close to the c/ln T prediction 0.0035.` },
     ],
-    whyItMatters: `Λ turns RH into a question about one real number, which makes partial progress measurable: each upper bound on Λ is a rigorous statement of how far zeros can be from the line after a small deformation. The upper-bound side is where this project works. Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark. The project's Λ ≤ 0.1758354 is a computer-assisted candidate (four gates certified in Arb), unreviewed and unpublished, and the decreasing-barrier values near 0.145–0.147 are conditional. RH is open, and no upper bound on Λ obtained this way can reach 0.`,
+    whyItMatters: `Λ turns RH into a question about one real number, which makes partial progress measurable: each upper bound on Λ is a rigorous statement of how far zeros can be from the line after a small deformation. The upper-bound side is where this project works. Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark. The project's Λ ≤ 0.1758354 is a computer-assisted candidate (four gates certified in Arb), unreviewed and unpublished, and the decreasing-barrier values near 0.145–0.147 are conditional. ${RH_FORMAL_PROOF_STATUS} No upper bound on Λ obtained this way can reach 0.`,
     example: { title: 'The accepted ladder', text: `1/2 (de Bruijn 1950) → < 1/2 (Ki–Kim–Lee 2009) → 0.22 (Polymath15 2019) → 0.2 (Platt–Trudgian 2021). Lower side: Λ ≥ 0 (Rodgers–Tao 2018/2020).`, source: 'src/data/rh-landscape-dag.js' },
     pitfalls: [
       'Λ ≤ 0.2 does not mean that any zeros are off the line, or that a fraction of them is; it means that after deforming by t = 0.2 none can be.',
@@ -175,7 +177,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Cubic', text: `z³ + (1 − 6t)z: all zeros real from t = 1/6 ≈ 0.1667. The pair ±i started at distance y₀ = 1 and the strip theorem bound 0 + 1²/2 = 0.5 is valid but not sharp here, because the third zero at 0 pushes the pair down faster.` },
       { level: 'advanced', title: 'Truncation length at PT height', text: `At X = 6000000185827 the main sum has N₀ = 690988 terms; the project candidate's finite lane covers N = 690988 … 6000000 (5,309,013 rows).` },
     ],
-    whyItMatters: `Every statement about Λ is a statement about the zeros of H_t. The barrier method, Raymond's decreasing barrier and the Lemma B bands all certify zero-free regions of H_t for t between 0 and about 0.164 and then use the strip theorem to conclude that all zeros are real by some time U, giving Λ ≤ U. In this project H_t is evaluated through the Polymath15 effective approximation in Arb ball arithmetic. The accepted bound remains Platt–Trudgian Λ ≤ 0.2; RH is open.`,
+    whyItMatters: `Every statement about Λ is a statement about the zeros of H_t. The barrier method, Raymond's decreasing barrier and the Lemma B bands all certify zero-free regions of H_t for t between 0 and about 0.164 and then use the strip theorem to conclude that all zeros are real by some time U, giving Λ ≤ U. In this project H_t is evaluated through the Polymath15 effective approximation in Arb ball arithmetic. The accepted bound remains Platt–Trudgian Λ ≤ 0.2. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Toy flow with exact numbers', text: `z³ + z → z³ + (1 − 6t)z: zeros 0, ±i at t = 0; 0, ±0.577i at t = 1/9 (1 − 6/9 = 1/3); all real from t = 1/6.` },
     pitfalls: [
       'The equation ∂_t H = −∂²_z H is a backward heat equation in x; describing the flow simply as "smoothing" is correct only in the y direction.',
@@ -256,7 +258,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Isolated collision time', text: `Gap g = 2 between real zeros, no neighbours: g² = 4 shrinks at rate 8 under the backward flow, so they collide after 4/8 = 0.5, matching the quadratic toy.` },
       { level: 'advanced', title: 'Close pairs and the old lower bounds', text: `Close pairs of consecutive zeta zeros (Lehmer pairs) collide quickly under the backward flow; that is how numerical lower bounds such as Λ > −1.14541·10⁻¹¹ were obtained before Rodgers–Tao.` },
     ],
-    whyItMatters: `Upper bounds on Λ need to show that zeros cannot stay above some height; lower bounds and the meaning of Λ ≥ 0 come from collisions in the backward flow. The velocity law is the common tool. The project's barrier certificates (candidate Λ ≤ 0.1758354, unreviewed; route P and Lemma B values, conditional) and its collision-time theorems all start from P15 Prop. 3.1. None of these moves the accepted Platt–Trudgian bound Λ ≤ 0.2; RH is open.`,
+    whyItMatters: `Upper bounds on Λ need to show that zeros cannot stay above some height; lower bounds and the meaning of Λ ≥ 0 come from collisions in the backward flow. The velocity law is the common tool. The project's barrier certificates (candidate Λ ≤ 0.1758354, unreviewed; route P and Lemma B values, conditional) and its collision-time theorems all start from P15 Prop. 3.1. None of these moves the accepted Platt–Trudgian bound Λ ≤ 0.2. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Mirror-pair descent', text: `A lone conjugate pair at height y₀ = 0.2 reaches the axis by t = 0.2²/2 = 0.02 after the time its strip is certified; other zeros can only help (de Bruijn).` },
     pitfalls: [
       'The sum over other zeros converges only when grouped symmetrically; truncating it naively gives wrong velocities.',
@@ -340,7 +342,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Collision ceiling at N = 10⁴', text: `Measured minimal pair Θ(0) = 0.0017, so Corollary A1 applies: t_c ≤ g_min²/6 = 2.369·10⁻⁴.` },
       { level: 'advanced', title: 'Theorem B constant', text: `√73 = 8.5440, so Θ_b = (8.5440 − 5)/8 = 0.4430; plugging Θ_b into the A1 argument gives the weaker ceiling g²/(13 − √73) = g²/4.456.` },
     ],
-    whyItMatters: `The Θ-trap closes the static part of a question the project had left open: does the closest pair of zeros keep collapsing under the backward flow, or can neighbours rescue it? The answer is rigorous on the isolated-pair basin. For Λ it is a negative result: the collision bound points in the direction that cannot lower an upper bound, which redirected work to the bridge error and, later, to barrier methods. Platt–Trudgian Λ ≤ 0.2 remains the accepted bound; RH is open.`,
+    whyItMatters: `The Θ-trap closes the static part of a question the project had left open: does the closest pair of zeros keep collapsing under the backward flow, or can neighbours rescue it? The answer is rigorous on the isolated-pair basin. For Λ it is a negative result: the collision bound points in the direction that cannot lower an upper bound, which redirected work to the bridge error and, later, to barrier methods. Platt–Trudgian Λ ≤ 0.2 remains the accepted bound. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Threshold ladder', text: `1/4 (any pair, sharp) < 0.4430 (minimal pair, sharp) < refuted band (0.443, 0.5073) < Θ ≤ 1 with isolation ratio ≤ 0.72 (Theorem C).`, source: 'src/data/sg1c-theta-trap-theorems.js' },
     pitfalls: [
       'The trap does not say the pair "cannot close"; it says Θ cannot rise, which forces the pair to close within g²/6.',
@@ -424,7 +426,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Height check for the candidate', text: `X/2 = 3000000092913.5 ≤ 3000175332800 = T_PT, margin 350479773/2.` },
       { level: 'advanced', title: 'Lane length versus t', text: `The Route VII law makes N₁* grow like exp((2c₀ − y)/t); halving t roughly squares the factor exp((2c₀ − y)/t), which is why fixed-t₀ certificates stall near 0.145–0.150 at PT height.` },
     ],
-    whyItMatters: `The barrier method produced every accepted upper bound since 2019 (Polymath15 0.22; Platt–Trudgian 0.2, the accepted benchmark) and the project's Λ ≤ 0.1758354, a computer-assisted candidate with all four gates certified in Arb, unreviewed and unpublished. Its structure explains where improvements can come from: more verified height, cheaper lane certification, or a different architecture such as Raymond's decreasing barrier. RH is open; the method cannot reach Λ = 0.`,
+    whyItMatters: `The barrier method produced every accepted upper bound since 2019 (Polymath15 0.22; Platt–Trudgian 0.2, the accepted benchmark) and the project's Λ ≤ 0.1758354, a computer-assisted candidate with all four gates certified in Arb, unreviewed and unpublished. Its structure explains where improvements can come from: more verified height, cheaper lane certification, or a different architecture such as Raymond's decreasing barrier. The method cannot reach Λ = 0. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Candidate row', text: `t₀ = 1583/10000, y₀² = 87677/2500000, t₀ + y₀²/2 = 879177/5000000 = 0.1758354; y₀² < 1 − 2t₀ = 3417/5000.`, source: 'src/data/dag3-audit01758-2026-09-28.js' },
     pitfalls: [
       'The barrier is not a wall in the zeta plane at a fixed height; it is a strip in the H_t plane at x ≈ X, certified for a whole time interval.',
@@ -510,7 +512,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Height contract', text: `Floors at X′ = 15600000009475 (2.6X) give U = 0.144960216 with T* = (x_w + 1)/2 = 7.80000000474·10¹², which is 2.6 times the Platt–Trudgian height; conditional on RH to T* (not verified).` },
       { level: 'advanced', title: 'Log-height law check', text: `0.149395·ln(3.0001753·10¹²) = 0.149395·28.730 = 4.292. At 10X (T = 3·10¹³) the chain gives 0.139614 and 0.139614·31.03 ≈ 4.33.` },
     ],
-    whyItMatters: `The decreasing barrier is the architecture behind every sub-0.15 value the project has studied: Raymond's preprint, Track A, the height contract, Lemma B bands and route P. It avoids the lane whose cost floors the fixed-t₀ barrier method near 0.145–0.150, and it reduces the problem to certifying source floors cell by cell. All values from it are conditional (Raymond's chain is not externally refereed; some floors need the weak outer lemma). Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; RH is open.`,
+    whyItMatters: `The decreasing barrier is the architecture behind every sub-0.15 value the project has studied: Raymond's preprint, Track A, the height contract, Lemma B bands and route P. It avoids the lane whose cost floors the fixed-t₀ barrier method near 0.145–0.150, and it reduces the problem to certifying source floors cell by cell. All values from it are conditional (Raymond's chain is not externally refereed; some floors need the weak outer lemma). Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Value ladder at PT height', text: `Raymond 0.149395 → Track A 0.148963 → b145 stack 0.147274 → route P certified 0.146661 → route P with WOL-C 0.144798 (all conditional).`, source: 'src/data/r6-synthesis-2026-10-06.js' },
     pitfalls: [
       'Raymond 0.149396 is an unrefereed preprint, not an accepted bound; the project reproduced its numerics, it did not referee it externally.',
@@ -594,7 +596,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Track A ablation', text: `Raymond 0.149395 → +head 0.149193 → +tail 0.149131 → +reflected 0.148963.` },
       { level: 'advanced', title: 'Required uniform gain', text: `On Raymond's fixed schedule the output crosses 0.145 at a uniform shift of ≈ +0.265 (0.145003 at 0.265, 0.144931 at 0.27).` },
     ],
-    whyItMatters: `Source floors are the quantities that a decreasing-barrier bound actually consumes; every improvement from 0.149395 (Raymond) toward 0.145 at PT height came from higher certified floors or from using them at larger heights. All resulting Λ values are conditional (Raymond's chain, internal lemmas, the weak outer lemma for structured floors). Platt–Trudgian Λ ≤ 0.2 stands; RH is open.`,
+    whyItMatters: `Source floors are the quantities that a decreasing-barrier bound actually consumes; every improvement from 0.149395 (Raymond) toward 0.145 at PT height came from higher certified floors or from using them at larger heights. All resulting Λ values are conditional (Raymond's chain, internal lemmas, the weak outer lemma for structured floors). Platt–Trudgian Λ ≤ 0.2 stands. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Cost gap at t = 0.075', text: `Certified 0.8008 (Raymond), 0.7495 (Track A); free-label relaxation ≥ 0.636 (ascent); Kronecker 0.5335; zero-conditioned model 0.4516.`, source: 'src/data/b145-floor-2026-10-01.js' },
     pitfalls: [
       '"Floor" and "cost" move in opposite directions: a higher floor is a lower cost.',
@@ -677,7 +679,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Cost comparison', text: `t = 0.075: Kronecker 0.5335 < Track A 0.7495 < Raymond 0.8008 (cost; lower is better).` },
       { level: 'advanced', title: 'Structured-floor gap', text: `At cell 350 the structured cost falls from 0.6539 (P = 5) to 0.5921 (P = 47), still 0.0308 above Kronecker 0.5613.` },
     ],
-    whyItMatters: `The Kronecker floor tells the project how much a better certificate can possibly buy before new arithmetic information is needed. It showed that 0.145 at Platt–Trudgian height cannot be reached by floors alone on Raymond's schedule (Kronecker replay ≈ 0.14615), which is why the work moved to the two-band Lemma B and to height. All values are conditional or measured; Platt–Trudgian Λ ≤ 0.2 stands; RH is open.`,
+    whyItMatters: `The Kronecker floor tells the project how much a better certificate can possibly buy before new arithmetic information is needed. It showed that 0.145 at Platt–Trudgian height cannot be reached by floors alone on Raymond's schedule (Kronecker replay ≈ 0.14615), which is why the work moved to the two-band Lemma B and to height. All values are conditional or measured; Platt–Trudgian Λ ≤ 0.2 stands. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Kronecker replay', text: `Raymond's fixed schedule with Kronecker floors: ≈ 0.14615 at PT height (model).`, source: 'src/data/b145-floor-2026-10-01.js' },
     pitfalls: [
       'Kronecker values are floating-point ascents; they bound the true worst case from below and are not certified.',
@@ -758,7 +760,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Adaptive prefix at cell 0', text: `a = 1.0355: p = 11 gives cos = 0.323 ≥ 0.3; p = 13 gives 0.240 < 0.3, so P = 11.` },
       { level: 'advanced', title: 'Robustness', text: `A uniform loss δ in the structured floors raises the band value by 0.0166–0.0171 per unit; 0.145 is crossed at δ ≈ 0.0292.` },
     ],
-    whyItMatters: `Structured floors are the floors route P uses at Platt–Trudgian height. They are what brings the conditional two-band value below 0.145 without new verified height. Their validity depends on the weak outer lemma, which is certified only for part of the entries (see that page). Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; every structured-floor value is conditional; RH is open.`,
+    whyItMatters: `Structured floors are the floors route P uses at Platt–Trudgian height. They are what brings the conditional two-band value below 0.145 without new verified height. Their validity depends on the weak outer lemma, which is certified only for part of the entries (see that page). Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; every structured-floor value is conditional. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Headline value', text: `Λ ≤ 0.144505784802732 at PT floor height with the two-band stack, conditional on the outer lemma and band inputs.`, source: 'src/data/r2-structured-floor-2026-10-02.js' },
     pitfalls: [
       'A structured floor computed at θ_S = 0 is not valid until the outer lemma is established for that entry.',
@@ -837,7 +839,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Prefix at cell 0', text: `P = 11 because cos(1.0355·ln 13/2) = 0.240 < 0.3.` },
       { level: 'advanced', title: 'Uncertified block', text: `369 P47 floors in cells 234–579 separate the certified 0.146660920737233 from the conditional 0.144797588795775.` },
     ],
-    whyItMatters: `Prefix and cell are the coordinates in which the project's open problem for route P is stated: which cells, at which prefix, still lack a certified weak-outer-lemma margin. All Λ values involved are conditional; Platt–Trudgian Λ ≤ 0.2 stands; RH is open.`,
+    whyItMatters: `Prefix and cell are the coordinates in which the project's open problem for route P is stated: which cells, at which prefix, still lack a certified weak-outer-lemma margin. All Λ values involved are conditional; Platt–Trudgian Λ ≤ 0.2 stands. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Where route P is blocked', text: `All 369 uncertified floors are P47 entries in cells 234–579.`, source: 'src/data/r6-synthesis-2026-10-06.js' },
     pitfalls: [
       '"P47" is a prefix label (primes ≤ 47), not 47 primes; there are 15 primes ≤ 47.',
@@ -917,7 +919,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Certified margins', text: `0.0137–0.0190 (P7/P11 early cells) and 0.0220–0.0223 (S = {2,3,5}), all within 0.0223.` },
       { level: 'advanced', title: 'Scenario threshold', text: `Late-cell margin 0.050 with early 0.0223 → 0.144993 (below 0.145); late 0.0533 → 0.145017 (above).` },
     ],
-    whyItMatters: `WOL-C is the single open input that separates route P's certified-conditional value 0.146660920737233 from its sub-0.145 conditional value 0.144797588795775 at Platt–Trudgian height. Settling it would not need new verified height, only tighter computer-assisted majorants on about 300 late cells and an independent referee. Both values remain conditional on Raymond's chain and the other ledger inputs; Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; RH is open.`,
+    whyItMatters: `WOL-C is the single open input that separates route P's certified-conditional value 0.146660920737233 from its sub-0.145 conditional value 0.144797588795775 at Platt–Trudgian height. Settling it would not need new verified height, only tighter computer-assisted majorants on about 300 late cells and an independent referee. Both values remain conditional on Raymond's chain and the other ledger inputs; Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'What WOL-C is worth', text: `0.146660920737233 (337 certified floors) → 0.144797588795775 (plus WOL-C on 369 P47 floors).`, source: 'src/data/r6-synthesis-2026-10-06.js' },
     pitfalls: [
       '"Measured true with headroom 0.00156" is evidence, not a proof; the grade stays open.',
@@ -999,7 +1001,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Zeros in the window', text: `3626.10 × 4.432 ≈ 16,071 zeros between x_L/2 and x_R/2.` },
       { level: 'advanced', title: 'Wall spacing', text: `x_R − x_L = 7252.2056 > 7252, the distance from which Lemma H2 is proved.` },
     ],
-    whyItMatters: `Lemma B is how the project gets conditional values below 0.145 at Platt–Trudgian floor height: the band lets band 1 start from a zero-free region and band 2 use better floors at larger height. It also turns the open problem into explicit hypotheses with grades. Every value it produces is conditional; Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; RH is open.`,
+    whyItMatters: `Lemma B is how the project gets conditional values below 0.145 at Platt–Trudgian floor height: the band lets band 1 start from a zero-free region and band 2 use better floors at larger height. It also turns the open problem into explicit hypotheses with grades. Every value it produces is conditional; Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'With and without the band', text: `Structured floors at PT floor height: 0.146147388063520 without the band, 0.144505784802732 with it (both conditional).`, source: 'src/data/r2-structured-floor-2026-10-02.js' },
     pitfalls: [
       'The window is not "RH up to 7.8·10¹²"; it verifies only zeros between x_L/2 and x_R/2. Zeros between 3·10¹² and the window are handled by the band-1 barrier, not by verification.',
@@ -1082,7 +1084,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Window count', text: `21,665 consecutive zeros isolated; about 16,071 of them lie inside the window proper.` },
       { level: 'advanced', title: 'Audit factor', text: `Corrected Lemma A.3 bound = π((1 + σ²/t₀²)/2)^{(σ−1)/4} × FLINT's value; at σ = 25 this factor is about 0.049, so FLINT's printed bound still covers the true constant there.` },
     ],
-    whyItMatters: `A local window lets the project use verified RH far above the Platt–Trudgian height without verifying everything below it. That is what makes the two-band Lemma B possible and gives conditional values below 0.145 at PT floor height. The window is a computer-assisted certificate resting on audited (single-reader) FLINT code. Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; RH is open.`,
+    whyItMatters: `A local window lets the project use verified RH far above the Platt–Trudgian height without verifying everything below it. That is what makes the two-band Lemma B possible and gives conditional values below 0.145 at PT floor height. The window is a computer-assisted certificate resting on audited (single-reader) FLINT code. Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Window at 7.8·10¹²', text: `Indices 33328427938874…33328427960538 (21,665 zeros), margins 111.70 and 1150.20 beyond the window ends.`, source: 'formalization/paper/lemma-B-two-band.md' },
     pitfalls: [
       'A window above the verified height does not extend the verified height; zeros between 3·10¹² and the window remain unverified.',
@@ -1165,7 +1167,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Height margin in the candidate', text: `T_PT − X/2 = 175,239,886.5 for X = 6,000,000,185,827.` },
       { level: 'advanced', title: 'Height lever arithmetic', text: `4.292/ln(3.0·10¹²) = 0.1494; 4.292/ln(6.0·10¹²) = 0.1459 (prediction); measured 0.146118 at 2X.` },
     ],
-    whyItMatters: `Every Λ upper bound in use, accepted or candidate, is built on this height. It is why Platt–Trudgian could improve Polymath15's 0.22 to 0.2, and why the project prices further progress in core-hours. Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; the project's 0.1758354 is an unreviewed computer-assisted candidate; RH is open.`,
+    whyItMatters: `Every Λ upper bound in use, accepted or candidate, is built on this height. It is why Platt–Trudgian could improve Polymath15's 0.22 to 0.2, and why the project prices further progress in core-hours. Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; the project's 0.1758354 is an unreviewed computer-assisted candidate. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Height and bound', text: `T_PT = 3000175332800 → Platt–Trudgian Λ ≤ 0.2 (accepted); same height → project candidate Λ ≤ 0.1758354 (unreviewed).`, source: 'src/data/rh-landscape-dag.js' },
     pitfalls: [
       'Verification to a height says nothing about zeros above it.',
@@ -1249,7 +1251,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Lane size', text: `6000000 − 690988 + 1 = 5,309,013 rows, all decided.` },
       { level: 'advanced', title: 'Safety factor', text: `1.622504·10⁻³ / 2.668232·10⁻⁷ ≈ 6081: the final margin is about 6000 times the approximation error cap.` },
     ],
-    whyItMatters: `This is the project's main fixed-t₀ result and the one with every numerical gate certified in ball arithmetic. It would improve the accepted bound from 0.2 to 0.1758354 if it survives external review. Until then: Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; Λ ≤ 0.1758354 is a computer-assisted candidate, unreviewed and unpublished; RH is open.`,
+    whyItMatters: `This is the project's main fixed-t₀ result and the one with every numerical gate certified in ball arithmetic. It would improve the accepted bound from 0.2 to 0.1758354 if it survives external review. Until then: Platt–Trudgian Λ ≤ 0.2 is the accepted benchmark; Λ ≤ 0.1758354 is a computer-assisted candidate, unreviewed and unpublished. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Exact row', text: `t₀ + y₀²/2 = 879177/5000000 = 0.1758354; tightened gate margin 1.622504·10⁻³.`, source: 'src/data/dag3-audit01758-2026-09-28.js' },
     pitfalls: [
       'Do not quote 0.1758354 as the current bound on Λ; the accepted bound is 0.2.',
@@ -1330,7 +1332,7 @@ export const expositions = {
       { level: 'intermediate', title: 'Candidate gate', text: `1.872347·10⁻³ − 2.4958·10⁻⁴ − 2.7·10⁻⁷ ≈ 1.6225·10⁻³ > 0.` },
       { level: 'advanced', title: 'Positivity floor', text: `ARB-LEGE: W(h) ≥ 8.2045·10⁻⁴‖h‖² gives λ₁(T_a[σ₂]) ≥ 8.2045·10⁻⁴ × 71.01967 = 0.058268 > 0 for every 2a ≤ ln 3.` },
     ],
-    whyItMatters: `Every certified number in the project's Λ work (candidate gates, source floors, walls, WOL-C margins) and in the Route I Weil-positivity certificates is an Arb or outward-rounded ball computation. The grade "certified" means exactly this. It makes results replayable and checkable, but it is not peer review: Platt–Trudgian Λ ≤ 0.2 remains the accepted bound, the 0.1758354 candidate is unreviewed, and RH is open.`,
+    whyItMatters: `Every certified number in the project's Λ work (candidate gates, source floors, walls, WOL-C margins) and in the Route I Weil-positivity certificates is an Arb or outward-rounded ball computation. The grade "certified" means exactly this. It makes results replayable and checkable, but it is not peer review: Platt–Trudgian Λ ≤ 0.2 remains the accepted bound, the 0.1758354 candidate is unreviewed. ${RH_FORMAL_PROOF_STATUS}`,
     example: { title: 'Lane certificate', text: `5,309,013 rows, 0 undecided, minimum 1.872347259·10⁻³ (Arb, triangle-weight build reproduced bit-identically on binding rows).`, source: 'src/data/dag3-audit01758-2026-09-28.js' },
     pitfalls: [
       'Floating-point agreement to many digits is evidence, not a certificate.',

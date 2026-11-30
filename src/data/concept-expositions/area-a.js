@@ -368,7 +368,7 @@ export const AREA_A_EXPOSITIONS = {
         result: 'Positivity has the same sign for both functions on all supports 2a ≤ ln 11 = 2.398. For F_DH it fails by support parameter a = 1.72 (2a = 3.44; certified negative witness); the measured onset is a ∈ (1.70, 1.72], not certified, since a positive finite-basis λ_min is only an upper bound.',
       },
     ],
-    whyItMatters: 'The DH function is the test any RH strategy must pass: if the argument would apply verbatim to F_DH, it cannot be right. The project uses it this way in the Euler-blindness results, which show that small-support Weil positivity certificates (including the Route I range 2a ≤ ln 3) do not distinguish an Euler product from an RH-false function at conductor 5. RH is open; these are project-internal computer-assisted results.',
+    whyItMatters: 'The DH function is the test any RH strategy must pass: if the argument would apply verbatim to F_DH, it cannot be right. The project uses it this way in the Euler-blindness results, which show that small-support Weil positivity certificates (including the Route I range 2a ≤ ln 3) do not distinguish an Euler product from an RH-false function at conductor 5. These are project-internal computer-assisted results. ' + RH_FORMAL_PROOF_STATUS + '',
     example: 'First off-line zero 0.8085171825 + 85.6993484854i; certified negative Weil form at a = 1.72.',
     pitfalls: [
       'F_DH is not a counterexample to RH for ζ; it is a counterexample to "functional equation ⇒ RH".',
@@ -557,7 +557,7 @@ export const AREA_A_EXPOSITIONS = {
         result: 'T_X = 3.882: Weil positivity only carries information beyond the verified height for probes of support width 2a > 7.764, whose prime sum involves every prime power up to about 2354.',
       },
     ],
-    whyItMatters: 'Weil positivity is the common endpoint of most positivity approaches to RH: Li’s criterion, Connes’ trace formula, and all seven of this project’s novel routes A–G reduce to it. The project’s Route I gives interval-certified pole-free positivity for supports 2a ≤ ln 3, past the published Connes–Consani range ln 2 (computer-assisted, internally refereed, not externally reviewed). Euler-blindness and the RES-T ceiling T_X = 3.88 quantify what such small-support certificates cannot do: they do not use the Euler product and carry no information beyond the verified zero height. RH is open.',
+    whyItMatters: 'Weil positivity is the common endpoint of most positivity approaches to RH: Li’s criterion, Connes’ trace formula, and all seven of this project’s novel routes A–G reduce to it. The project’s Route I gives interval-certified pole-free positivity for supports 2a ≤ ln 3, past the published Connes–Consani range ln 2 (computer-assisted, internally refereed, not externally reviewed). Euler-blindness and the RES-T ceiling T_X = 3.88 quantify what such small-support certificates cannot do: they do not use the Euler product and carry no information beyond the verified zero height. ' + RH_FORMAL_PROOF_STATUS + '',
     example: 'ARB-LEGE: W(h) ≥ 8.2045368·10^{−4} ‖h‖² for every pole-free h of support 2a ≤ ln 3; RES-T ceiling T_X = 3.882 at X = 3·10^12.',
     pitfalls: [
       'Positivity at small support is proved; the full statement (all supports) is equivalent to RH and open.',
@@ -760,7 +760,7 @@ export const AREA_A_EXPOSITIONS = {
         result: 'd_N² log N settles on the Burnol constant 0.046191 = Σ 1/|ρ|²: the decrease of d_N is exactly the rate the on-line zeros allow, no faster.',
       },
     ],
-    whyItMatters: 'The criterion converts RH into a concrete, zero-free linear-algebra problem, which is why the project tested it as Route M. The result was a precise measurement (d_N² log N → Burnol constant) and a structural verdict: the extra arithmetic it seemed to offer reduces to the functional equation and to the mollifier lineage. RH is open; Route M changes no bound.',
+    whyItMatters: 'The criterion converts RH into a concrete, zero-free linear-algebra problem, which is why the project tested it as Route M. The result was a precise measurement (d_N² log N → Burnol constant) and a structural verdict: the extra arithmetic it seemed to offer reduces to the functional equation and to the mollifier lineage. Route M changes no bound. ' + RH_FORMAL_PROOF_STATUS + '',
     example: 'd_500² = 0.0074199 and d_500² log 500 = 0.04611, 99.8% of Σ 1/|ρ|² = 0.046191.',
     pitfalls: [
       'Slow decrease of d_N is expected under RH; it is not evidence against RH.',
@@ -842,7 +842,7 @@ export const AREA_A_EXPOSITIONS = {
         result: 'The smooth count 29.00 matches the 29 zeros below height 100.',
       },
     ],
-    whyItMatters: 'Hilbert–Pólya is the main spectral heuristic for why RH should be true, and it organises the physics analogies used across this project (twin-ladder scattering, Connes’ spectral approach, GUE comparisons). The project’s Euler-blindness and NS-RIGID results add a constraint: a spectral realisation must use the Euler product. RH is open; no operator is established.',
+    whyItMatters: 'Hilbert–Pólya is the main spectral heuristic for why RH should be true, and it organises the physics analogies used across this project (twin-ladder scattering, Connes’ spectral approach, GUE comparisons). The project’s Euler-blindness and NS-RIGID results add a constraint: a spectral realisation must use the Euler product. No operator is established. ' + RH_FORMAL_PROOF_STATUS + '',
     example: 'Smooth count 29.00 vs 29 zeros below height 100; first zero 14.134725.',
     pitfalls: [
       'Matching statistics (GUE) is evidence of a similarity, not a construction.',
@@ -1314,7 +1314,7 @@ export const AREA_A_EXPOSITIONS = {
         result: 'Pairs closer than 0.1 mean spacings are about 30 times rarer than for independent points.',
       },
     ],
-    whyItMatters: 'Pair correlation links ζ zeros to random-matrix eigenvalues and supports the Hilbert–Pólya spectral picture (hilbert-polya: zeros as eigenvalues of a self-adjoint operator). It also marks a wall: Montgomery’s theorem stops at α = 1, and the project’s route map requires PCC-free arguments because several levers (e.g. the localized barrier sum) need α > 1. RH is open; PCC is open.',
+    whyItMatters: 'Pair correlation links ζ zeros to random-matrix eigenvalues and supports the Hilbert–Pólya spectral picture (hilbert-polya: zeros as eigenvalues of a self-adjoint operator). It also marks a wall: Montgomery’s theorem stops at α = 1, and the project’s route map requires PCC-free arguments because several levers (e.g. the localized barrier sum) need α > 1. PCC is open. ' + RH_FORMAL_PROOF_STATUS + '',
     example: 'R_2(0.1) = 0.0325, R_2(0.5) = 0.5947; first rescaled gap 1.128; 59.26% of the p = 97 majorant mass at α > 1.',
     pitfalls: [
       'Montgomery’s theorem assumes RH and covers only |α| < 1; the full sine-kernel law is a conjecture.',
@@ -1458,6 +1458,8 @@ export const AREA_A_CLASS_EXPOSITIONS = {
     readingOrder: ['gue', 'eigenvalue-repulsion', 'wigner-surmise', 'pair-correlation', 'cue', 'hilbert-polya', 'berry-keating', 'quantum-chaos', 'bohr-sommerfeld', 'path-integral', 'spectral-determinant', 'scattering-resonance', 'selberg-trace-formula', 'connes-spectral-approach', 'adele-class-space'],
   },
 };
+
+import { RH_FORMAL_PROOF_STATUS } from '../program-status-current.js';
 
 export const expositions = AREA_A_EXPOSITIONS;
 export const classExpositions = AREA_A_CLASS_EXPOSITIONS;

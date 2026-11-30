@@ -1,0 +1,664 @@
+The open points that the readers recorded in the \code{meta.\ab{}json} file of each unit, in the order of the volumes: 535 points in 127 units. They name what a reader could not decide from the files (most often the content of a Mathlib declaration, which is not in the clone, or an instance found by elaboration).
+
+\uhead{G001: The four statements, the five final theorems, and the passage to the critical line (vol. 1, p. 4)}
+\li{0}{--}entry 5: the content of Mathlib's RiemannHypothesis was not opened (Mathlib source not in the clone); the text shows only that it is interchangeable with RiemannZetaZerosOnLine for the type checker\eli
+\uhead{G002: The one-sided criterion, the remainder R\_\ab{}q, heights, twisted lattices, the parameters and the data (vol. 1, p. 12)}
+\li{0}{--}entry 94: LinearMap.\ab{}normDet has no defining declaration in the clone; meaning taken from a head note of Lib/\ab{}General/\ab{}LinearAlgebra/\ab{}GramDeterminant.\ab{}lean; whether the definition uses [Module.\ab{}Finite C V] is not shown\eli
+\li{0}{--}entry 132: the equivalence in Equiv.\ab{}mulEquiv \_\ab{} is a placeholder filled by unification with the CommGroup instance of entry 131\eli
+\li{0}{--}entries 145, 160: which Star instance is used on E, O\_\ab{}K, O\_\ab{}E is decided by instance search and not shown in the unit's text\eli
+\li{0}{--}entry 158: that .val is Units.\ab{}val and that the right sides are read in ZMod (ordCompl) is an elaboration fact; reading agrees with the docstring\eli
+\uhead{G003: Sizes and existence of the data, twists, prime sums, Theorems A and B, main inequality (vol. 1, p. 59)}
+\li{0}{--}entry 34: for the instance HasLogBound D u (F / G) (l + l') at Magnitudes.\ab{}lean:310 the text does not decide whether the section variable [HasLogBound D u G l'] (L257) is an argument besides the written hypothesis on G\fbs{⁻}¹; marked INFERRED\eli
+\uhead{G005: Divisibility of jets under a normal form; primes, different and Weil data of E (vol. 1, p. 122)}
+\li{0}{--}entry 5, entry 76: columns of height 0 count among the columns of height other than one (the docstring of entry 76 says so)\eli
+\li{0}{--}entry 79: the definition uses tsum (0 for a non-summable family); summability is shown only inside the proof of entry 87, for p and d prime\eli
+\li{0}{--}entry 101: INFERRED, the map from the integers of K to the integers of E is a coercion not written in the text; read as algebraMap from the proofs of entries 109 and 152\eli
+\li{0}{--}entry 207: vacuumRoot is a principal complex power (cpow) and depends on the splitting character chosen by .some in entry 202\eli
+\li{0}{--}entries 109, 188: natural-number quotient (d+1)/4, exact because d is 7 mod 8\eli
+\li{0}{--}entries 113, 114, 137, 156, 224: the Mathlib statements cited in the proofs are not in the clone and were not opened\eli
+\li{0}{--}Lean blocks and entry headings were inserted by an inline python command reading source lines by parser line numbers; statements, proofs and docstring comparisons were written by the reader\eli
+\uhead{G006: Frobenius congruence and exponential factor of CM theta series; tight frames and the integral vacuum (vol. 1, p. 185)}
+\li{0}{--}all entries READ: the Weil-representation objects (S(V), rho, omega, vacElem, dataInner, integrated) were opened one level only; Model, adelicHeisenberg, IsVacuum.*, weilRep, modelInner, chiAdelic, psi\_\ab{}f, diagonalAtPlaces, betaK not opened; statements are given in terms of the named Lean objects (entries 119-127, 136-144, 149-153, 155-170, 174, 176-178, 190-196, 198)\eli
+\li{0}{--}logOf (in negLogTheta) not found by grep in SRC/\ab{}src; treated as standard library\eli
+\li{0}{--}38 citations of lemmas of other units in proof sketches are marked 'not opened' (section 3.5 not met for these)\eli
+\li{0}{--}entry 178: docstring 'span the finite part' against the Lean inclusion finitePart \textless{}= span (DD1)\eli
+\li{0}{--}entry 195: the list counts 2 statement lines; the statement runs to line 299 (a let with := inside the statement)\eli
+\li{0}{--}entries 130-132, 147, 148, 161 (defs): instance arguments on n read off the body; unused instance arguments of the elaborated signatures are not visible in the text\eli
+\li{0}{--}external\_\ab{}opened and files\_\ab{}outside\_\ab{}unit\_\ab{}read are counts from the reader's lists, not from a tool\eli
+\uhead{G007: Tight frames, theta products of standard data, and sharpness of the valuation bound (vol. 1, p. 242)}
+\li{0}{--}entries 73, 74: INFERRED; predictedDivisibility, schurJet, WeylIndex, FitsRanks and Space.\ab{}hom were read in part only\eli
+\li{0}{--}external statements cited in proofs were mostly located by grep and read at their first line only (listed in the Reader's log)\eli
+\li{0}{--}section-variable rule 6.5 applied as written for [CMType E] in entry 48, [PadicPlace p] in entries 214-215, [PrimeSevenModEight d] in entries 125-130 and 155-157; elaborated signatures not inspected\eli
+\li{0}{--}entry 232: the docstring adds 'S\_\ab{}p is zero', which is not part of the Lean conclusion (DD2)\eli
+\uhead{G008: Sharpness of the valuation bound for Taylor coefficients of indicator data (vol. 1, p. 297)}
+\li{0}{--}entry 10: the description of the parts of indicatorDatum (Gaussian at infinity, indicator at the places dividing the modulus, vacuum elsewhere) rests on the docstrings of indicatorDatum and modDatum; integrated, schrodingerOp, Modulus.\ab{}liftFn not opened\eli
+\li{0}{--}entries 5, 6, 11: MvPowerSeries.\ab{}rename is standard library and its definition was not opened; meaning taken as renaming of variables, as rename\_\ab{}eq\_\ab{}subst in the proof of entry 6 displays\eli
+\uhead{G009: Bounds for definite theta kernels; block insertion, lift laws modulo N, descent pairs (vol. 1, p. 311)}
+\li{0}{--}entry 121: \code{upOperator} is defined inside a section with \code{omit \ab{}[WeilData E]} and its body uses \code{psiN}, which needs the Weil data; the binder is taken as included because the body mentions it\eli
+\li{0}{--}entries 157-160, 168: \code{LiftLaw} is used as a hypothesis under \code{omit \ab{}[WeilData E]}; read as not depending on the Weil data since none of its fields mentions it\eli
+\li{0}{--}proof sketches: external lemmas are cited from the call site; all but a few were not opened (departure from section 3.5, recorded in the Reader's log)\eli
+\li{0}{--}external notions: about 140 declarations were opened to their first printed lines only; bodies longer than the print are glossed partially (list in the Reader's log)\eli
+\uhead{G010: Good labels, index types, weights of the definite spaces, chains of lifts, grid parameters (vol. 1, p. 378)}
+\li{0}{--}entry 118: the statement writes n • A for a natural number n and a set A under open Pointwise; that it means the set of sums of n elements of A is taken from the head note (line 50) and the proof, not from the statement text\eli
+\li{0}{--}entries 1, 7, 109, 110, 112: for these definitions the text does not show whether the instance binders in scope ([Finite k], [Module \fbm{ℚ} M], [\fbm{∀} j, IsLevel (K j)]) become arguments; the defining expressions do not use them\eli
+\li{0}{--}entries 119 to 143: D is an implicit section variable while the file writes D.name; elaboration of the dot notation not resolved by the reader\eli
+\li{0}{--}docstrings of entries 103, 104, 105, 115, 118 do not name the instance hypothesis [WeilData E]\eli
+\uhead{G011: Source forms, chain data and composite lift; spaces Y\_\ab{}j, W\_\ab{}j; chain along Y\_\ab{}j; Poincaré map (vol. 1, p. 430)}
+\li{0}{--}entry 10: the vector underlying the value of schrodingerOpAt is an anonymous term fixed by Space.\ab{}schrodingerOp\_\ab{}mem\_\ab{}finitePart, not read\eli
+\li{0}{--}entry 58: the index type of the second rank twist in liftKernel is found by unification, taken to be D.X (j+1)\eli
+\li{0}{--}entry 111: effect of the delta\% marker in pointDatumY not visible in the text\eli
+\li{0}{--}entries 143, 145: ThetaKernel.\ab{}swap not located\eli
+\li{0}{--}entry 146: formLift known from its docstring only\eli
+\li{0}{--}entry 180: the type star (typeKernel (D.paramY 0) (D.signsY 0)) is identified with the conjugate type of principalForms only by unfolding\eli
+\uhead{G013: Neighbour lattices, admissible evaluation of edge pairs, unfolding stages and cuts for the seesaw (vol. 1, p. 540)}
+\li{0}{--}entries 42, 47, 52, 79, 80, 94, 95, 98, 101, 120, 121, 123, 124, 146-158, 160, 171-176, 180, 182: INFERRED, a notion of another unit in the Statement was not opened in Lean text\eli
+\li{0}{--}external lemmas cited in proof sketches were not opened (section 3.5 not met), except coverMultiplicity\_\ab{}smul; sketches name the lemma the Lean text invokes without confirming its hypotheses\eli
+\li{0}{--}GLOSSARY.\ab{}md was consulted by grep and single lines only, not read in full\eli
+\li{0}{--}entry 158: the constant z is not asserted to be nonzero in the Lean statement\eli
+\li{0}{--}entry 204: the coefficient is the inverse in C of a natural-number multiplicity; a multiplicity 0 gives coefficient 0 by the convention 1/\ab{}0 = 0\eli
+\li{0}{--}entries 83-85, 109-111, 115-118: [Fact N.Prime] taken as a hypothesis from a section variable by the rule of section 6.5\eli
+\li{0}{--}statement lengths in COV --list are short where a statement contains := (entries 36, 149, 157, 158 and others); quoted blocks run to the true end\eli
+\li{0}{--}three scratch files were used outside the repository and the clone and deleted (departure from section 1)\eli
+\uhead{G014: The seesaw identity; divisibility of chains of theta lifts at non-split primes (vol. 1, p. 600)}
+\li{0}{--}entry 3: INFERRED; the reading of G.blockEmb (k, 1) as diag(k, 1) and of the inner product as the Petersson product rests on docstrings\eli
+\li{0}{--}entry 43: the hypothesis j \textless{} m (\_\ab{}hj) is not used in the proof\eli
+\li{0}{--}ten external lemmas cited in proofs were read only in the first 8 to 20 lines of their statements (listed in the Reader's log)\eli
+\uhead{G016: Size of the composite lift, short source forms, class counts; Frobenius cycles, the root lemma (vol. 1, p. 691)}
+\li{0}{--}entries 111-123: these definitions stand under \code{variable \ab{}[NeZero N]} (TwistingData.\ab{}lean:103); the text does not show whether the elaborated definitions take the instance binder; the defining expressions do not need it, and RootLemma.\ab{}lean:249 uses \code{T.\ab{}q} with no \code{NeZero N} in scope\eli
+\li{0}{--}entry 51: the lemma \code{exists\_\ab{}pow\_\ab{}mem\_\ab{}of\_\ab{}relIndex\_\ab{}ne\_\ab{}zero} cited in the proof was not located in SRC/\ab{}src (taken as standard library); its statement is known only from the pattern at ShortColumns.\ab{}lean:825\eli
+\li{0}{--}entry 95: the body of \code{D.\ab{}liftKernel} (Columns.\ab{}lean:849) and the constituents of \code{D.\ab{}translateDatum} were not opened; marked INFERRED\eli
+\li{0}{--}entry 201: the meaning of Mathlib's \code{GeneralLinearGroup.\ab{}swap} is taken from its name and its use in entry 203; marked INFERRED\eli
+\li{0}{--}entry 97: \code{(D.\ab{}k {-} 1)} inside a real expression is read as real subtraction; both readings give the same value since 1 \textless{} k\eli
+\li{0}{--}exports (c): grep hits were counted per file and not classified into code and comment\eli
+\uhead{G017: Invariant averages, edges and halfway lattices, deep forms, Frobenius substitution, averaging map (vol. 1, p. 751)}
+\li{0}{--}entries 92, 97, 114, 118, 145-147, 149, 151, 153, 154: for a definition the text does not show whether an unused instance binder of the section ([NeZero N], [Fintype X]) is an argument; the Statements do not assert it (evidence: entry 126 uses entry 114 in a section without [NeZero N])\eli
+\li{0}{--}entries 205, 206, 209, 210, 211: the hypothesis 'a + 1 = r.val' with a : Fin k is read in the natural numbers, as its use against entry 184 ('(a : N) + 1 = (a' : N)') shows\eli
+\li{0}{--}the import Lib/\ab{}LocalGL/\ab{}Green/\ab{}HallAlgebra of Edges.\ab{}lean: what is taken from it was not identified\eli
+\uhead{G019: Second moment and spanning by translates; equal Hecke multiplicities; Bessel systems (vol. 2, p. 4)}
+\li{0}{--}entry 52: the predicate HasAmplitudeBlocks is stated through Filling.\ab{}amplitudeSum (New/\ab{}Spanning/\ab{}Unfolding/\ab{}Setup.\ab{}lean:680), which was not opened; the docstring's description of the amplitudes was not compared with Lean text\eli
+\li{0}{--}entries 201, 202, 211, 216, 219, 220: the statements contain Mathlib's Complex.\ab{}sqrt, not in the clone; meaning (complex power 1/\ab{}2) taken from the unfolding in the proofs of entries 211 and 216\eli
+\li{0}{--}entries 2, 5, 6, 8: the action g • x of GL\_\ab{}n on vectors is an instance that was not located; read as the matrix-vector product, as the proofs unfold it\eli
+\li{0}{--}entry 85: D.eigenPart V \fbm{λ} is zero unless \fbm{λ} vanishes at every pair (w, i) with w not split off the level, because D.heckeOperator is 0 there; a convention of the definition\eli
+\li{0}{--}exports: grep hits for heckeAlgebra outside New/\ab{}Spanning and for link were not sorted into uses and homonyms\eli
+\li{0}{--}imports: what FewTranslates.\ab{}lean takes from Lib.\ab{}Shimura.\ab{}Uniformisation.\ab{}HolomorphicFamilies could not be told\eli
+\li{0}{--}external\_\ab{}opened and files\_\ab{}outside\_\ab{}unit\_\ab{}read are tallies of the tool calls of the reading, not exact counts\eli
+\uhead{G020: Bessel functions at a real place: open-cell mean value bound, decay, cut, Schur bound (vol. 2, p. 66)}
+\li{0}{--}entry 121: WeylIndex and schur (Lib/\ab{}GLn/\ab{}SchurModule/\ab{}Basic.\ab{}lean) were opened only at signatures and docstrings\eli
+\li{0}{--}entries 181, 184: the norm of l.DsModule is an instance taking an instance argument l.HasLargeGap A; that it is filled with the hypothesis h\_\ab{}gap is not shown by the statement text\eli
+\li{0}{--}entries 156, 180: norm\_\ab{}mul\_\ab{}mem\_\ab{}unitary and norm\_\ab{}mem\_\ab{}unitary\_\ab{}mul are not defined in the development and were not opened; read as invariance of the operator norm under unitary factors\eli
+\li{0}{--}entry 164: besselCutoff is defined for every real R; the docstring describes it for R \textgreater{} 0, and for R = 0 the convention 2t/\ab{}0 = 0 gives the value 1\eli
+\li{0}{--}section variables: the instance UnitarySignFrame is in no include line; it was counted as a hypothesis exactly where the statement contains a term that takes it\eli
+\li{0}{--}the unit was read in two sittings; entries 1 to 155 are of the first, whose proofs were not reread in the second; items DD1 to DD12 were written in the second sitting from the docstrings and Lean statements of the entries the first had marked\eli
+\li{0}{--}imports: what OpenCellBound.\ab{}lean takes from New.\ab{}Spanning.\ab{}Unfolding.\ab{}Link beyond one lemma was not determined\eli
+\li{0}{--}external\_\ab{}opened and files\_\ab{}outside\_\ab{}unit\_\ab{}read are tallies of the names and files cited in the unit file, not exact counts of what was opened\eli
+\uhead{G021: Filling data, Bessel systems at real places, unipotent strong approximation, near terms (vol. 2, p. 130)}
+\li{0}{--}entries 2, 3, 9, 16, 19, 20 (INFERRED): implicit signs and instances found by instance search; schur, dsCoeff, lowestKType, gridSigns, diagramWeight, besselAverage named and not unfolded\eli
+\li{0}{--}entry 73 and boxedPoints: the set of representatives is Classical.\ab{}epsilon S.IsResidueDomain; no lemma of this unit states that such a set exists\eli
+\li{0}{--}49 size inequalities by D.le\_\ab{}of\_\ab{}hasLogBound / D.nat\_\ab{}le\_\ab{}of\_\ab{}hasLogBound / D.nat\_\ab{}lt\_\ab{}of\_\ab{}hasLogBound in FillingData.\ab{}lean not reproduced\eli
+\li{0}{--}rootDiscr: Mathlib meaning taken from a comment (INFERRED in Notation)\eli
+\li{0}{--}the second sitting (self-check, log) did not reread the proofs\eli
+\uhead{G022: Links of isometries, reduced points, packing of frames, cutoff integrals and amplitude sums (vol. 2, p. 184)}
+\li{0}{--}entry 138: the explicit description of the elements of freeLattice rests on ContinuousLinearEquiv.\ab{}smulLeft, RealVectors and toRealVectors, not opened (marked INFERRED)\eli
+\li{0}{--}entry 147: the MeasureSpace instance behind @volume \fbm{𝔰}.G\fbs{₁} \_\ab{} is not visible in the text (marked INFERRED); the same measure volume occurs in entries 148, 153, 178, 182, stated as 'the measure volume'\eli
+\li{0}{--}entries 18, 22, 23, 119 to 121: rule 6.5 does not decide whether [CMType E] is an argument of these defs; lemmas under omit [CMType E] use them, which indicates it is not\eli
+\li{0}{--}docstrings that name no hypothesis on S or E are marked agrees although Lean has [S.IsAdmissible] or [HasPrimitiveRoot5040 E] (entries 96, 105, 106, 153 and short lemmas); those that name some and omit one are DD3 to DD14\eli
+\li{0}{--}section 3.5: 11 external lemmas cited in proof sketches were not opened at their Lean statement (listed in the Reader's log); exists\_\ab{}fundamental\_\ab{}domain\_\ab{}classLattice opened only to the volume formula\eli
+\li{0}{--}the unit file and the meta file were written in two sessions; the self-check table is the first session's, the second session rechecked the Lean quotes and 6 statements\eli
+\uhead{G023: Unfolded second moment of the filling: agreeing terms, reduced Bessel groups, moment bounds (vol. 2, p. 235)}
+\li{0}{--}entry 37: the measure of the integral over InfinitePlace E → \fbm{𝔰}.G\fbs{₁} is an instance not named in the text (marked INFERRED)\eli
+\li{0}{--}entries 60-64, 66-68: the section variable [HasPrimitiveRoot5040 E] (Climbing.\ab{}lean L913) is stated as a hypothesis by rule 6.5; the docstrings omit it (DD1)\eli
+\li{0}{--}entries 115, 159: rule 6.5 does not decide whether [CMType E] is an argument of the defs inclPositive and flagSpan; lemmas under omit [CMType E] (entries 122, 160) use them, which indicates it is not\eli
+\li{0}{--}section 3.5: about 45 small external lemmas cited in proof sketches were not opened at their Lean statement (listed in the Reader's log)\eli
+\uhead{G024: Second moments of P*sP, Poincaré series, Bessel integral, frame masses, admissibility of filling data (vol. 2, p. 292)}
+\li{0}{--}entry 41: whether [HasPrimitiveRoot5040 E] and the frame instance are binders of the structure Fits is an elaboration fact; later uses without the first in scope indicate it is not\eli
+\li{0}{--}entries 31-33: PlaceData, IntegralPlace, IsLargeLatticeData and groupMeasure opened only in their first fields\eli
+\li{0}{--}entry 87: the identity is read in the integers (expected type), not visible in the text of the statement\eli
+\li{0}{--}25 external lemma statements named in proofs were located but not opened (list in the Reader's log)\eli
+\uhead{G025: Poincaré map as a Poincaré series; Siegel's lemma; boxes, gauges and frames of near terms (vol. 2, p. 342)}
+\li{0}{--}external lemmas cited in proofs were located but mostly not opened (instructions 3.5)\eli
+\li{0}{--}Y.genericConst not found by search; entries 7-9, 18, 19, 23 INFERRED\eli
+\li{0}{--}S.classCoordX\fbs{₀}, S.classBasis, latticeMiddleGram not opened; entries 89, 91, 92, 99-101, 108, 133, 167-173, 175 INFERRED\eli
+\li{0}{--}S.IsNear and S.IsAdmissible read from docstrings and uses only\eli
+\li{0}{--}entries 99, 100: inclusion of the section binders [Fintype \fbm{τ}] [DecidableEq \fbm{τ}] [Fintype \fbm{σ}] not decided from the text\eli
+\uhead{G026: Schur weight at a real place, lattice discriminants, orbit bound, orthogonal lifts, link lattice (vol. 2, p. 391)}
+\li{0}{--}entries 1 to 121 were written in an earlier pass; the second pass reopened the Lean text of 7 of them (self-check) and the docstrings of 13\eli
+\li{0}{--}section binders of entries 137-149, 176, 178, 183, 185, 186, 193, 195, 204, 205 are stated from the inclusion rule of the instructions, not from the compiler\eli
+\li{0}{--}docstring differences DD3-DD26 are instance hypotheses on which the docstring is silent\eli
+\uhead{G027: Frames over a lattice, lattices of given corank, Schur's test for an orbit, link vectors (vol. 2, p. 453)}
+\li{0}{--}entries 1-85 were written by an earlier run of the reader that stopped; this run reopened the Lean statements of 27 of them (all found faithful) and did not reread the other 58\eli
+\li{0}{--}entry 51: marked as a docstring difference by the earlier run with no item; this run found none and set it to agrees\eli
+\li{0}{--}docstring differences DD1-DD33 are all standing instance hypotheses ([HasPrimitiveRoot5040 E], [S.IsAdmissible], [Fintype S.LatticeStabilizerCoset]) that the docstring does not state\eli
+\li{0}{--}entries 25, 75 INFERRED: whether (R) is a parameter of a definition whose body does not name it\eli
+\li{0}{--}entries 129, 130: the binder [HasPrimitiveRoot5040 E] is in the statement; where the proof uses it is not visible in the text read\eli
+\li{0}{--}Mathlib lemmas cited in proofs (9 names in the Reader log) and mem\_\ab{}besselFixer\_\ab{}of\_\ab{}mem\_\ab{}besselU0 not opened\eli
+\uhead{G029: Sieve over all places, frequency sums, Kloosterman sums and unfolding at a set of primes (vol. 2, p. 554)}
+\li{0}{--}entries 1 to 112 were written in an earlier pass of this reader task; in the final pass their statements were reopened only for entries 4, 12, 16, 19, 20, 23, 31, 48, 73, 88 to 92, 106, 109, 110, 112, and their proofs were not reread\eli
+\li{0}{--}docstring differences: the earlier pass marked a number DD2 with no entry; the six marked entries were reopened and renumbered DD1 to DD6; the docstrings of the other entries 1 to 112 were not compared again\eli
+\li{0}{--}entries 128, 129, 133: \code{[WeilData E]} is a hypothesis by the variable rule (FillingLevel.\ab{}lean:140) and the proof text does not use it\eli
+\uhead{G030: Siegel upper bound, finite sieve system, main-term bound, bad types, frames at one place (vol. 2, p. 612)}
+\li{0}{--}entries 1 to 56 were written by an earlier pass; the second pass spot-checked them (statements of 15 entries, all Lean quotes) and did not reread files 1 to 4 in full\eli
+\li{0}{--}docstring differences DD1 to DD9 were re-derived in the second pass; the first pass left marks but no list\eli
+\uhead{G031: Two frames at one place: correlations, quadric Plancherel, depth, densities, one-frame bound (vol. 2, p. 676)}
+\li{0}{--}entry 107: hypothesis \_\ab{}hx is not used in the proof\eli
+\li{0}{--}entries 1-141 were written by an earlier interrupted pass; the finishing pass verified all Lean quotes against the files and the statements of the self-check entries, and did not reread the proofs of the first five files\eli
+\li{0}{--}body of heisenbergElem (eichlerMap) not opened; Notation uses the opened lemma heisenbergElem\_\ab{}mulVec\eli
+\uhead{G032: Two frames at one place: gains, shells, place datum at \fbm{ℂ}, local bounds (vol. 2, p. 727)}
+\li{0}{--}entries 42, 49, 137, 139, 143, 147: the matrix norm is the one opened by 'open … Norms.\ab{}L2Operator' (operator norm); shown by the open line and by the lemmas used, not by the statement itself\eli
+\li{0}{--}imports Lib.\ab{}CM.\ab{}Sigma.\ab{}Basic, Lib.\ab{}Weil.\ab{}Construction.\ab{}HeisenbergModel, Lib.\ab{}Cohomology.\ab{}Etale.\ab{}Basic: what the unit takes from them could not be told\eli
+\li{0}{--}21 docstrings omit a hypothesis of the Lean statement (15 of them the instance [Nonempty I])\eli
+\uhead{G033: Lattice place data, finite Bessel vector, shells and top-floor correlations at finite places (vol. 2, p. 782)}
+\li{0}{--}entries 103, 106: INFERRED, the integrand weightedSquareSum inside Gauge.\ab{}weightedSquareProduct was not opened\eli
+\li{0}{--}entries 1-116 come from an earlier interrupted pass; in the final pass the first four files were not reread in full and only entries 7, 8, 18, 32, 71, 94, 103, 109, 116 were compared again with the Lean text\eli
+\uhead{G034: Fiber pairing and last-entry density at a finite place; mass integrals of vector-fixing groups (vol. 2, p. 833)}
+\li{0}{--}entry 44: whether the section instance [CMType E] (FixedLines.\ab{}lean:444) is an argument of the definition evalFiber is not shown by the text; marked INFERRED\eli
+\li{0}{--}entries 18, 19, 22, 23, 24, 26, 27: the docstrings (and the head note of TopFloor.\ab{}lean, lines 10-15) omit the instance hypothesis [IsOpenUnits A] of the Lean statements (DD1-DD8)\eli
+\li{0}{--}entries 22-24: isLocallyConstant\_\ab{}of\_\ab{}eventually\_\ab{}add, cited in the proofs, was not located in SRC/\ab{}src (taken as standard library)\eli
+\li{0}{--}entry 9: the proof does not use the hypothesis IsLargeLatticeData; entry 32: the proof does not use a field of S.IsAdmissible; the Statements keep both\eli
+\uhead{G035: Regular twists, Theorem C, the lift of a descent pair and its norm, exchange lemmas (vol. 3, p. 4)}
+\li{0}{--}entry 63: the predicate IsSharp is stated through its field names; dataInner, weilMatrixCoeff, IsClean were not opened\eli
+\li{0}{--}entry 137: the type of the argument v of thetaSmall (a vacuum model) is identified with PairFock by elaboration, not by the text\eli
+\li{0}{--}entry 87: the edge of the trivial tame character is used for every tame character; accepted by the elaborator, reason not visible in the text\eli
+\li{0}{--}entries 86, 87, 40: the HasWeight instances of O.charW and O.charV required by the cited library lemmas are found by instance search\eli
+\li{0}{--}about 40 library lemmas cited in proofs were located by file and line only, their statements not opened\eli
+\uhead{G036: Exchange identity for theta integrals of complementary rank: cone image, large triple, descent (vol. 3, p. 61)}
+\li{0}{--}entry 51: the measure volume on G E t' in the two outer integrals is an instance found by instance search (INFERRED)\eli
+\li{0}{--}entries 52, 53, 74: COV --list reports statement lengths shorter than the statements in the files (parser stops at the first := at a line end); Lean blocks follow the files\eli
+\uhead{G037: One-square identity, explicit exchange for definite spaces, finite square law, triangles of theta lifts (vol. 3, p. 118)}
+\li{0}{--}entry 59: the docstring says the denominator lValueProd is non-zero; the Lean statement does not state it (DD1)\eli
+\li{0}{--}entry 175: the term descentPair .. in the proof is completed by unification; which descent pair is meant was not determined\eli
+\li{0}{--}entries 56, 57, 59: the weight card l - card (\fbm{ι} \fbm{τ}) is read as an integer subtraction (expected type \fbm{ℤ}; line 746 agrees)\eli
+\li{0}{--}entries 149-152, 159, 163: Space.\ab{}neg asks a primitive root of unity of order 5040 by its docstring; the instance is not shown in the unit\eli
+\uhead{G038: Norm of the chain of theta lifts; grid paths, path data, deep-level vanishing (vol. 3, p. 183)}
+\li{0}{--}entries 25, 26, 27, 30, 32: LinearMap.\ab{}normDet is a standard-library notion that was not opened; its square is read as det(u*u) from normDet\_\ab{}sq and the docstrings\eli
+\li{0}{--}entry 204: the rule for section variables does not decide which of the instance binders [Fintype n] [DecidableEq n] [Nonempty n] the definition typeKernelMajorant takes\eli
+\li{0}{--}entries 113-197: D is an implicit section variable in PathData.\ab{}lean while the file writes D.gridSpace, D.NodeIndex; how D is passed is not visible in the text\eli
+\li{0}{--}entries 23, 34, 35: forms on D.spaceY 0 are identified with D.TriangleForm false 0 0 by unfolding only\eli
+\li{0}{--}coverage.\ab{}py --list prints statement lengths that stop at the first line containing := ; twelve Lean quotations were extended by hand\eli
+\uhead{G039: Path data on two grids of theta lifts: first path, turns, transfer of periods, last path (vol. 3, p. 249)}
+\li{0}{--}entry 156: preceded by omit [CMType E] in; the statement uses InfinitePlace E and the text does not show which binder supplies the number field structure; marked INFERRED\eli
+\li{0}{--}entry 89: the constant kappa of the square law is not stated to be nonzero (the docstring says it may be 0)\eli
+\li{0}{--}entry 147: the conclusion gives a surjective map r and the period identity but does not record IsFlatRestriction g r\eli
+\uhead{G041: One lift: false lifts, comparison operator, gluing lattices, exchange data, and the determinant-ratio height bound (vol. 3, p. 339)}
+\li{0}{--}entries 35, 59, 63: INFERRED, the standard-library LinearMap.\ab{}normDet (not in the clone) was not opened; D.liftDeterminant is normDet squared\eli
+\li{0}{--}entry 164: INFERRED, implicit arguments of pairedDetProd and the reading of Phi w not visible in the definition text\eli
+\li{0}{--}external lemmas cited in proofs: 24 opened at their statements, the others located by FIND and not opened (instructions 3.5)\eli
+\li{0}{--}gluing objects of G043 (glue, twistFactor, periodLift, heckeValueProd) opened at their definitions only\eli
+\li{0}{--}DD1: head note of GluedForms.\ab{}lean lines 34-37 says 'their gauges'; Lean has the gauge of star eta at the conjugate place\eli
+\uhead{G042: Theta-kernel estimates, the polynomial map \fbm{ζ}, first factors, and the three exchanges (vol. 3, p. 400)}
+\li{0}{--}entry 49: the residue rings in the type of forgetTwist are identified with those of reduceToChosenModulusSq by elaboration, not by the text\eli
+\li{0}{--}entry 117: the weight card (Fin D.m) - card (DetIndex j \fbm{τ}) is read as an integer subtraction (shown by the cast at ThreeExchanges.\ab{}lean:667)\eli
+\li{0}{--}external lemmas cited in proof sketches: about 20 statements opened, more than 60 read at the call site only\eli
+\uhead{G043: Products span, gluing maps and the period lift; vanishing of descents of false lifts (vol. 3, p. 451)}
+\li{0}{--}entry 29: the inner product core of SecondFactorFormValues is an underscore in the text; the formula of the inner product is inferred from its uses\eli
+\li{0}{--}entry 44: a divided lattice chosen for the trivial twist is re-read for the twist by a structure update; the identification of the two pairs' places and moduli is by unfolding, not visible in the text\eli
+\li{0}{--}entries 42 to 51, 65: matrices over (D.untwistedModulus 2).ResidueRing are used as matrices over chosenModulusSq.\ab{}ResidueRing of the twisted pair, and entry 65 mixes objects of two twists; accepted by Lean by unfolding\eli
+\li{0}{--}entries 54, 56: norm squared of the twist factor equals C / heckeValueProd with complex division (0 for a zero denominator); C nonzero is not stated in this unit\eli
+\li{0}{--}proof sketches: for the external lemmas not listed in the Reader's log the statement was not opened, only file and line\eli
+\uhead{G044: Periods of false lifts; lifts of characters from U(1) and Hecke L-values as squared norms (vol. 3, p. 514)}
+\li{0}{--}entry 21 (also 23, 24, 25): the declarations use the Weil data in their bodies although they stand after 'omit [WeilData E]' (CharacterLift.\ab{}lean:152); read as a hypothesis\eli
+\li{0}{--}entry 103: INFERRED, the casts of lValueProd (real) and normQ (natural) to the complex numbers are not written in the Lean text\eli
+\li{0}{--}entry 66: the list prints 'docstring NO', the file has a doc comment at CharacterLiftNorm.\ab{}lean:301-302 separated from the lemma by a blank line\eli
+\uhead{G045: Heights of inverse ratios of twisted Hecke values; period of a determinant theta kernel (vol. 3, p. 565)}
+\li{0}{--}entry 4: the place of the gauge hypothesis is the explicit binder j, found by instance search (INFERRED)\eli
+\li{0}{--}first file: what is taken from the import New/\ab{}Congruences/\ab{}GaloisRepresentations/\ab{}SelmerHypotheses (G046) was not determined\eli
+\uhead{G046: Regular families of twists exist; main summands, lift settings and representations of a type (vol. 4, p. 4)}
+\li{0}{--}entry 20: the conductor of the cyclotomic field in the instance CMFieldWithRoot5040 D.E is a placeholder in the text; remaining fields from instance search\eli
+\li{0}{--}proofs: of the lemmas of other units cited in Proof fields, 16 statements were opened; the others were located by file and line only (marked 'not opened' in the entries)\eli
+\uhead{G047: Ribet's method to first order over a discrete valuation ring; norms, logarithms; even classes (vol. 4, p. 61)}
+\li{0}{--}entry 90: the instance by which a matrix of M\_\ab{}n(O) acts on a vector of B\textasciicircum{}n (also used by the external notions obeying, cocycleRelations, ribetCocyclesIn, selmerModule) was not found in the development; read as matrix times vector\eli
+\li{0}{--}entry 34: Mathlib MvPolynomial.\ab{}restrictSupportIdeal not opened; membership read from entry 35 (Iff.\ab{}rfl)\eli
+\li{0}{--}entry 145: Mathlib TransvectionStruct.\ab{}toSpecialLinearGroup and toGL not opened\eli
+\uhead{G048: Kummer maps, triangle of Taylor–Wiles places, tied traces, deformed norm, Hecke root chains (vol. 4, p. 121)}
+\li{0}{--}the line declaring the notation Gal(Ω/\ab{}E) was not located; read as the group of algebra automorphisms of Ω over the base field, from entries 5 and 6\eli
+\li{0}{--}definitions 89, 92, 94, 95, 97, 100: whether unused instance binders ([Nonempty n], [V.IsStd], [WeilData E]) are arguments of the definition is decided by the rule of section 6.5, not by elaboration\eli
+\li{0}{--}external notions named but not opened: Period.\ab{}crysCocycles, cycloGalGroup, avatar/\ab{}toAlgebraic, twistByChar, HasPrimitiveRoot5040 (class body), the tail of selmerZ1 and of residueRep\eli
+\uhead{G049: Ribet's method to first order: constants, Ribet's element and the clearing bound for denominators (vol. 4, p. 176)}
+\li{0}{--}entry 15: INFERRED, the algebra instances over the integers of Q\_\ab{}l-bar and over the coefficient ring are found by instance search and not shown\eli
+\li{0}{--}entry 80: INFERRED, that the explicit binder (\fbm{ι} : PadicIso \fbm{ℓ}) is the instance used by \fbm{ϑ}.invAvatar and IsLiftGenerator is an elaboration fact not shown in the text\eli
+\li{0}{--}READ convention: every notion written in a Lean statement was opened at its own definition; leaf notions inside those definitions (Period.\ab{}IsAdmissible, Period.\ab{}crysCocycles, IsCrystalline, JumpsRelAt, HasHeckePolynomial, weylGauge, Attached, crystallineLoss and others listed in the Reader's log) were named and not opened\eli
+\li{0}{--}the scoping parser's column 'statement N lines' is too small for 13 lemmas whose statements contain named arguments such as (t := t); declarations, kinds and lines agree with the files\eli
+\li{0}{--}PadicAlgCl was not found in SRC/\ab{}src and is taken as standard library (meaning INFERRED in Notation)\eli
+\uhead{G051: Stickelberger systems, restriction to a line, roots of unity, and the twisting theorem (vol. 4, p. 272)}
+\li{0}{--}entries 138, 139, 145: integralAlgebraicPart is stated by name; its definition was opened to the defining line (trivialLift not opened); marked INFERRED\eli
+\li{0}{--}entries 141, 142, 143: detPeriod is stated by name; opened to the defining line only (stdClassSum, modKernelStdSpace, charOfTamePart, levelModulus not opened); marked INFERRED\eli
+\li{0}{--}entries 128, 135, 166, 170, 174, 175: crysCocyclesAt and crysRelations rest on Period.\ab{}crysCocycles, whose period ring Bmax and tensorAction were not opened; the entries are READ with the notions carried by name\eli
+\li{0}{--}entry 175: the finiteness of the index type of the systems (\{p // p.IsRamified\} x signs), needed by entry 120, is found by instance search and is not shown in the text\eli
+\li{0}{--}artinMap (external) is a Classical.\ab{}epsilon choice; its docstring says that its file does not prove that a homomorphism with the defining property exists\eli
+\li{0}{--}entries 49 and 138: docstrings omit a hypothesis of the Lean statement (DD1, DD2)\eli
+\uhead{G053: Orders of lattice elements over a Kummer chart, the depth lemma, and the pairing lemma (vol. 4, p. 369)}
+\li{0}{--}entry 65: the instance found by inferInstance is not visible in the text\eli
+\li{0}{--}entry 85: DiagTensor.\ab{}pair / baseChangePairing not opened\eli
+\li{0}{--}entry 130: B2 and unitsRep not opened\eli
+\li{0}{--}entry 181: field embJumps := \_\ab{} filled by unification\eli
+\li{0}{--}entries 227, 228: the list cuts the statements at a named argument (C := ...); full statements quoted\eli
+\li{0}{--}about 40 Lib lemmas cited in proof sketches were not opened (listed in the Reader's log)\eli
+\uhead{G056: Discrete series coefficients with a large gap: stationary positions, Gaussian shape, Laplace's method (vol. 4, p. 498)}
+\li{0}{--}entries 174, 176, 183: a doc comment separated from the lemma by a blank line; the list prints 'docstring NO'; compared and found in agreement, attachment in Lean not decided\eli
+\li{0}{--}StationaryPosition.\ab{}lean imports Lib.\ab{}Shimura.\ab{}Uniformisation.\ab{}HolomorphicFamilies; what is taken from it could not be told\eli
+\li{0}{--}entries 221, 232: the topology on USign comes from instance search; isClosedEmbedding\_\ab{}U was opened, the instance was not\eli
+\li{0}{--}entries 77, 153: the Mathlib lemmas dist\_\ab{}le\_\ab{}mul\_\ab{}div\_\ab{}pow\_\ab{}of\_\ab{}mapsTo\_\ab{}ball\_\ab{}of\_\ab{}isLittleO and eq\_\ab{}zero\_\ab{}of\_\ab{}forall\_\ab{}index\_\ab{}sum\_\ab{}mul\_\ab{}pow\_\ab{}eq\_\ab{}zero were not opened\eli
+\uhead{G086: Voronoi congruence, Gauss-sum Stickelberger, Kolyvagin cocycles, and a bound for odd cocycle modules (vol. 5, p. 4)}
+\li{0}{--}entry 11: meaning of Mathlib's HasUniqueDiv not confirmed (docstring: commutative ring without additive torsion)\eli
+\li{0}{--}entry 36: the matrix-on-vector action comes from Mathlib's scoped Matrix.\ab{}Module, not opened\eli
+\li{0}{--}entry 60: whether the section binder [Algebra \fbm{ℤ}\_\ab{}[l] O] is an argument of derivativeSum is not decided by the text (rule of 6.5 includes it; the omit lines of entries 61 and 62 indicate it is not)\eli
+\uhead{G068: Dirichlet L-functions: zero symmetry, Pólya–Vinogradov, theta series, Landau's lemma, quadratic twists, primes in windows (vol. 5, p. 54)}
+\li{0}{--}entry 95: whether the section instance [NeZero N] is a parameter of the structure IsPrimeWithTwistZero is not shown by the text; marked INFERRED\eli
+\li{0}{--}Mathlib notions (gammaFactor, LFunctionTrivChar\fbs{₁}, invDFT, integrableExpSet, complexMGF, Meromorphic, jacobiSym at lower argument 0) are stated from the reader's knowledge of Mathlib, not from Lean text in SRC\eli
+\li{0}{--}Lib.\ab{}Base: what ZeroSymmetry.\ab{}lean takes from it could not be told\eli
+\uhead{G096: Hilbert 90 at tame level, semisimple representations and pseudocharacters, killing polynomials, \fbm{ℓ}-adic weight congruences (vol. 5, p. 102)}
+\li{0}{--}entries 64, 66, 125, 129: instance hypotheses ([Module.\ab{}Finite k B], [IsAlgClosed k], [Nonempty X]) assigned by the section-variable inclusion rule, not visible in the declaration text; the compiler was not consulted\eli
+\li{0}{--}entry 65: where characteristic zero is used in the proof was not identified\eli
+\li{0}{--}entries 123, 124, 134, 137, 139 (INFERRED): Space.\ab{}weightRep, Space.\ab{}forms and HasHeckePolyAt were opened at their defining lines, but conjWeylRep, Mathlib's coindV, heckeFun and localIntGL inside them were not\eli
+\li{0}{--}22 external lemmas cited in proof sketches were not opened in statement (13 marked 'statement not opened', 9 marked 'not located'); the proofs of entries 129 and 139 are sketched from the source's comments for the SchurModule and HeckeEigenforms objects\eli
+\li{0}{--}imports: what SemisimpleRepresentations takes from DecompositionCompletion, Eigenvalues and TestCategory, Pseudorepresentations from PadicLimitsValuation, and WeightCongruence from PAdicGauge was not identified\eli
+\uhead{G097: Taylor–Wiles operators at auxiliary places; matching pairs for cyclic base change of unitary groups (vol. 5, p. 150)}
+\li{0}{--}entry 11: which EllAdicIntegers-algebra structure the deriving clause of FormEnd produces is not shown by the text\eli
+\li{0}{--}entry 19: LinearMap.\ab{}leftInverse is not defined in the development; its meaning is taken from the use in entry 20\eli
+\uhead{G098: Cyclic base change of prime degree for definite unitary groups: twisted trace identity, local matching (vol. 5, p. 205)}
+\li{0}{--}entry 8: whether the unused section binder [IsGalois E E'] is a parameter of the definition New.\ab{}Weight.\ab{}baseChange is not decided by the text\eli
+\li{0}{--}entry 67: whether the unused section binder [CompactSpace \fbm{𝒪}[F']] is a parameter of the structure IsIwahoriMatchingPolynomial is not decided by the text\eli
+\li{0}{--}24 lemmas of other units are cited in proof sketches as 'not opened' (list in the Reader's log); adeleNorm, compactMean, conjWeylRep, virtualChars, leftTranslation were not opened in full\eli
+\uhead{G099: Local-global compatibility at split places, Selmer modules, local conditions, quadratic steps, cuspidal types (vol. 5, p. 254)}
+\li{0}{--}entry 51: which of the section's instances on E the Fintype instance takes is not visible in the text\eli
+\li{0}{--}entry 54: the hypothesis IsCMField E of conjGal is used by the simp proof of commutes', not named in the body\eli
+\li{0}{--}entry 55: the structure IsFromU1 has no ': Prop'; whether it is elaborated as a proposition is not visible\eli
+\li{0}{--}entry 113: the coercion arrow in the membership statement of inertiaGroup (decompGroup ...) A\eli
+\li{0}{--}entry 2: the binder (\fbm{κ}) of localFormRep has no written type\eli
+\uhead{G100: Galois representations attached to eigenforms on definite unitary groups, in every rank (vol. 5, p. 312)}
+\li{0}{--}entry 41: the proof uses a second CM structure (CMBase) from exists\_\ab{}pel beside the CMType of the statement; how they are reconciled is not visible in the text\eli
+\li{0}{--}entries 27-42, 46, 51, 57, 58, 71-73, 95, 96: both [CMType E] and [EmbeddedNumberField E] carry a NumberField structure; the text does not show they agree\eli
+\li{0}{--}entry 107: Isotypic.\ab{}galRep is an unspecified homomorphism when no attached representation exists\eli
+\li{0}{--}READ marks follow depth-one opening of notions (see Reader's log)\eli
+\uhead{G116: Tate vanishing, B\_\ab{}dR filtration, Artin–Schreier sequence, Bloch–Kato cocycles, radius lemma, avatars of Hecke characters (vol. 5, p. 367)}
+\li{0}{--}entry 71: the text does not show whether the abbreviation keeps the unused section binders [Free \fbm{ℤ}\_\ab{}[p] T] [Module.\ab{}Finite \fbm{ℤ}\_\ab{}[p] T]\eli
+\li{0}{--}entry 137: the additive action underlying the MulSemiringAction instance is found by instance search\eli
+\li{0}{--}entries 149, 154: with [Algebra \fbm{ℤ}\_\ab{}[p] T] omitted, the \fbm{ℤ}\_\ab{}p-module structure on T used by jump is found by instance search\eli
+\li{0}{--}entries 117-121, 165-169: artinMap and localArtin are Classical.\ab{}epsilon choices; their defining properties are not established in this unit\eli
+\li{0}{--}ArtinSchreierSequence.\ab{}lean line 224: a deriving instance line creates an instance that the list does not contain\eli
+\uhead{G117: Crystalline and potentially crystalline representations over B\_\ab{}max, Hodge–Tate jumps, linear Frobenius (vol. 5, p. 419)}
+\li{0}{--}entries 18, 19, 20 and other definitions: for a def the reader lists only the section binders that the text of the statement or body uses; that Lean drops the unused instance binders [Module \fbm{ℤ}\_\ab{}[p] T] [IsScalarTower \fbm{ℤ}\_\ab{}[p] R T] is inferred from the use of hodgeTateMaps on weak pairs in HodgeTateForms.\ab{}lean, not shown by the text\eli
+\li{0}{--}entry 17: the action of matrices on vectors used by actionRep is found by instance search (INFERRED)\eli
+\li{0}{--}entry 100: which section binders the unnamed Fintype instance takes is not shown by the text (INFERRED)\eli
+\li{0}{--}entries 96, 97, 109, 136: lemma names not found in the clone (faithfulSMul\_\ab{}tower\_\ab{}top, exists\_\ab{}eq\_\ab{}pow\_\ab{}p\_\ab{}mul', BilinMap.\ab{}apply\_\ab{}apply\_\ab{}mem\_\ab{}of\_\ab{}mem\_\ab{}span) are cited as standard library without their statements\eli
+\li{0}{--}exports (c): grep hits are reported per file with counts; code and comment lines were not separated, and the homonyms IsAdmissible, jump, of\_\ab{}jointly\_\ab{}injective, exists\_\ab{}basis were not sorted\eli
+\li{0}{--}DD3: the docstring and section note describe IsChartOf by 'fixes \fbm{θ}(S) pointwise', the Lean definition by 'fixes Λ in A\_\ab{}inf pointwise and fixes \fbm{θ}(z)'; equivalence not examined\eli
+\li{0}{--}Lean blocks were inserted by an inline python command reading source lines by line number; bodies of at most 12 lines are quoted whole, including proof terms in entries 18, 62, 64, 68, 70, 86\eli
+\uhead{G118: Charts Λ⟦z⟧ in A\_\ab{}inf, the ring S\_\ab{}B, Kummer charts, period matrices and their frames (vol. 5, p. 462)}
+\li{0}{--}entry 6: the algebra structure Λ\_\ab{}f → A\_\ab{}inf is \code{inferInstance}; line 101 (\code{deriving instance .\ab{}.\ab{}. for @WittCFlat}) is folded into this entry by the list\eli
+\li{0}{--}entries 115, 116, 117, 124, 177, 185, 188, 189, 191, 192, 198, 211: the action of \fbm{ℤ}×Γ (and of its submonoid galMonoid) on A\_\ab{}inf and W(C\textasciicircum{}\fbm{♭}) is found by instance search; only the action on O\textasciicircum{}\fbm{♭} (entry 113) is declared in the unit\eli
+\li{0}{--}entry 197: meaning of the Mathlib class SMulDistribClass read from its field name, not opened\eli
+\li{0}{--}entry 134: \code{ZMod.\ab{}exists\_\ab{}one\_\ab{}add\_\ab{}mul\_\ab{}pow\_\ab{}prime\_\ab{}pow\_\ab{}eq} not found in SRC/\ab{}src; cited as standard library from its use\eli
+\uhead{G119: Kisin modules of Kummer charts, the frame theorem, and crystalline limits of traces (vol. 5, p. 520)}
+\li{0}{--}entry 154: the map (toAlgHom Z\_\ab{}p R BdRPlus).liftEquiv Z\_\ab{}p Amax R BdRPlus is a Mathlib term not opened; its description rests on the docstring and on line 318\eli
+\li{0}{--}entries 8, 12, 36: the equality of card Letter with p\textasciicircum{}f - 1 is stated in comments and used inside the proof of entry 8; no lemma of the unit states it\eli
+\li{0}{--}file 3: what is taken from the import Lib.\ab{}General.\ab{}NumberTheory.\ab{}PadicLimitsValuation was not identified\eli
+\li{0}{--}entries 170-175, 178, 179: the section hypothesis [NeBot F] was taken as included because F occurs in the statements\eli
+\uhead{G120: Tilting, Ax's theorem, the ring A\_\ab{}inf and the period rings A, B\fbs{⁺}, B, B\_\ab{}dR\fbs{⁺} (vol. 5, p. 576)}
+\li{0}{--}entry 24: the underlying action of G\_\ab{}p on C\_\ab{}p in completionAction is the parent structure found by instance search\eli
+\li{0}{--}entry 92: the algebra structure and G-actions on A\_\ab{}inf and W(C\textasciicircum{}flat) come from a deriving line and instance search\eli
+\li{0}{--}entry 113: whether [PerfectRing k p] is a hypothesis of the instance FaithfulSMul Z\_\ab{}p W(k) is not decided by the text\eli
+\li{0}{--}entry 210: thetaEquiv has no written type; type taken from docstring and body\eli
+\li{0}{--}the action of FrobGal on A\_\ab{}inf is not declared in the unit; wittAction (AdicCompletion.\ab{}lean:310) by instance search\eli
+\li{0}{--}COV --list prints namespace (none) for entries 14-34; the file places them in namespace New\eli
+\li{0}{--}Mathlib is not in the clone: glosses of PreTilt, untilt, fontaineTheta, WittVector lemmas, SMulDistribClass, IsMonicOfDegree are from memory\eli
+\uhead{G121: The cyclotomic action on \fbm{μ}, the period t, and the de Rham field B\_\ab{}dR (vol. 5, p. 624)}
+\li{0}{--}entries 18, 20, 23: INFERRED, each rests on a Mathlib declaration not opened or on an argument found by unification (IsFractionRing.\ab{}mulSemiringAction; the map given to Away.\ab{}lift; exists\_\ab{}adicCompletionEvalOne\fbj{ₐ}\_\ab{}comp\_\ab{}eq)\eli
+\li{0}{--}line 278 (deriving instance Algebra R, IsScalarTower R S, IsFractionRing BdRPlus, FaithfulSMul R for BdR) declares four instances that the coverage list does not contain\eli
+\li{0}{--}the list prints the variable line 276 as in scope for entries 17 to 34; in the file it ends with 'in' and applies to line 278 only\eli
+\li{0}{--}tPeriodAmax (entry 7) and the algebra structure of entry 23 are choices; the properties of entry 6 do not fix tPeriodAmax up to more than a unit of Z\_\ab{}p (docstring of entry 7)\eli
+\uhead{G113: Derived completeness, Wang sequences, divided power envelopes, crystalline comparison and Frobenius congruence relation (vol. 5, p. 639)}
+\li{0}{--}entries 77, 81, 85, 86, 110, 111, 113, 114, 115, 116, 119, 123, 132: with CrysPeriodAlgebra in scope two Algebra Ainf Amax instances exist (the one derived for Amax and the parent of the class); the text does not show which one instance search takes; the docstrings and the proof of entry 113 say the one of the class\eli
+\li{0}{--}entry 112: the right side h.algebraMap (teichmuller p t) is compared with an element of Amax / pdIdeal Amax; the map into the quotient is not written in the text\eli
+\li{0}{--}entry 92: meaning of PerfectRing M p for a commutative monoid M (standard library) taken from the docstring\eli
+\li{0}{--}entry 96: the class HasUniqueDiv is not defined in the clone (standard library); stated from the one field supplied\eli
+\li{0}{--}entry 88: the field bijective of IsPadicPeriodMap, KummerChart.\ab{}IsChartFor and the finiteness instance used for h\_\ab{}fin were not opened; they enter the proof sketch only\eli
+\li{0}{--}Mathlib is not in the clone: glosses of standard-library notions are from memory\eli
+\uhead{G114: p-adic tests, tilting, almost v-descent for perfect algebras, and good pairs in products of lines (vol. 5, p. 696)}
+\li{0}{--}entry 47: which declaration the term 'algebra ..' denotes is read from the open line (INFERRED)\eli
+\li{0}{--}entries 22, 23, 86, 87: stated without primality of p, as the text has no ThePrime binder in scope or in use there\eli
+\li{0}{--}entries 117, 125: coefficients 'tensorWith V V' against 'tensorWith S M' in tensorPush rely on definitional unfolding not visible in the statement\eli
+\li{0}{--}about 60 lemmas of other units cited in proof sketches were located by grep (name, file, line) and their statements not opened\eli
+\uhead{G115: Hodge–Tate maps on p-adic tests, period coefficients, and the primitive comparison (vol. 5, p. 752)}
+\li{0}{--}entry 66: whether the structure HodgeTatePair depends on k (and not only on p) is an elaboration fact not shown by the text; the instance ThePrime p needed by PadicTest is available only through EmbeddedInQpBar p k\eli
+\li{0}{--}proof sketches: about sixty external lemmas are cited with file and line from grep without their statements having been opened (the main ones were opened; see Reader's log)\eli
+\li{0}{--}GUIDE.\ab{}md sections 2-3 were searched, not read in full; none of their letters occurs in this unit\eli
+\uhead{G080: Cohomology of functors of points as Ext: Leray–Hirsch dévissage, torsion theories, base change, Woods Hole (vol. 6, p. 4)}
+\li{0}{--}entry 6: the arguments and the type of degreeTrunc are not written in the text (no type ascription)\eli
+\li{0}{--}entry 37: the class composed with in sliceEquiv is left to elaboration (TotalH.\ab{}comp \_\ab{}); taken from the comment at lines 449-450\eli
+\li{0}{--}entry 198: which Surjective the field surjective elaborates to is not shown by the text; read as surjectivity of a morphism of schemes\eli
+\uhead{G081: Ext cohomology of functors of points on test rings: descent, density, continuity, \fbm{ℓ}-adic cohomology (vol. 6, p. 60)}
+\li{0}{--}entries 202, 203, 204: Ω is read as the constant New.\ab{}Ω (algebraic closure of Q) through the namespaces opened by the declaration's name prefix; not shown by the file text\eli
+\li{0}{--}entry 161: the Z\_\ab{}l-algebra structure on W(Z/\ab{}l) used by wittFunctor is found by instance search and was not located\eli
+\li{0}{--}entry 166: the direction of the action of a group element (pull-back along g or its inverse) was not analysed\eli
+\li{0}{--}entry 114: Mathlib's Functor.\ab{}relativelyRepresentable is glossed without opening Mathlib; the gloss agrees with its uses in the unit\eli
+\li{0}{--}binders (F) and \{F\} without written type at BijectiveComparisons.\ab{}lean:352 and DenseSubfunctors.\ab{}lean:50, 241: the type is fixed by each use\eli
+\uhead{G082: Hodge cohomology as Ext of functors: cup products, Grothendieck symbols, Künneth, fixed point formula (vol. 6, p. 117)}
+\li{0}{--}entry 75: the members of Mathlib's Basis.\ab{}ExteriorAlgebra are described from the docstring and lemma names, the Mathlib definition was not opened\eli
+\li{0}{--}entry 156: the type of the existentially bound proof h and the intermediate subfunctor are not written in the Lean text and are deduced from the typing of the composite\eli
+\li{0}{--}entry 161: the type of the existentially bound proof h in IsLocalSymbol is not written and is deduced from the typing of the equation\eli
+\li{0}{--}entry 88: Submonoid.\ab{}IsLocalizationMap is read as 'localization map at the powers of g' from its use in the proof (IsLocalization.\ab{}Away g B := \fbm{⟨}h\_\ab{}loc\fbm{⟩}); the Mathlib definition was not opened\eli
+\uhead{G083: Projective Noether normalisation and Hodge–Tate images of point classes of projective varieties (vol. 6, p. 183)}
+\li{0}{--}entry 22: INFERRED, whether the section binders [CharZero k] [Finite \fbm{ι}] (line 423) are parameters of the structure GaloisClosure\eli
+\li{0}{--}entry 54: INFERRED, the first component of the image of a point of galoisCover is written \_\ab{} in the Lean text\eli
+\li{0}{--}entries 69, 77, 78: INFERRED, the first argument of relFreeAb.\ab{}map \_\ab{} ... is left to unification (read off CutsOutLocus.\ab{}preimage\_\ab{}fieldLocus\_\ab{}not)\eli
+\li{0}{--}pointClass is defined with Classical.\ab{}epsilon (an arbitrary class if no class with IsPointSum \{z\} 1 exists); entries 69, 81-84, 92, 93, 96-100, 102, 103 are statements about this chosen class\eli
+\li{0}{--}second-level ingredients of the external notions were not opened: PadicTest.\ab{}Thickening, ProdRing, IsCell, Cocycle.\ab{}cohomClass, contraction, cocycleClass, detCocycle, HodgeH.\ab{}scale, HodgeTatePair.\ab{}cross\eli
+\li{0}{--}definitions 1, 2, 12, 25: only the section variables mentioned are stated; for entry 25 the text shows the Fact binder is not a parameter\eli
+\li{0}{--}Lean blocks and headings were inserted by an inline python command reading source lines by line number; the block of entry 50 was cut by hand before where\eli
+\li{0}{--}11 docstring differences, all omitted hypotheses (10 of them instance hypotheses such as CharZero k or HasAtlas d X)\eli
+\uhead{G084: Tate module, Chern class of O(1), perfect projective line, projective line formula mod \fbm{ℓ} (vol. 6, p. 226)}
+\li{0}{--}entry 95: the instance Mono gluing is stated for the identity functor \fbm{ψ} only\eli
+\li{0}{--}entry 134: INFERRED, etaOneClass has no type ascription; its type is read from entry 135 and the docstring\eli
+\li{0}{--}entry 137: INFERRED, Functor.\ab{}Elements.\ab{}precomp was not found in SRC/\ab{}src\eli
+\li{0}{--}entries 6, 14, 27, 30, 47 are choices; entries 9, 42, 46, 49, 59, 66, 68 depend on them\eli
+\li{0}{--}IsComparableRing (field of IsTest) and the bodies of TotalH.\ab{}comp, sliceEquiv, Theory.\ab{}locallyConstant, tiltTheory were not opened in full\eli
+\li{0}{--}entry 139: IsAlgClosed k is a hypothesis of the definition by the rule of section 6.5, not used by the body\eli
+\li{0}{--}DD1, DD2: two docstrings omit a hypothesis (the point z of HasCoveringPoints; InvertsPrime A \fbm{ℓ} in hasLineFormula\_\ab{}tiltTheory)\eli
+\uhead{G085: Proper base change for \fbm{ℤ}/\ab{}\fbm{ℓ}-cohomology on test rings via spaces of places (vol. 6, p. 274)}
+\li{0}{--}entry 66: the local instance is read as carrying [IsAlgClosed K] by the variable rule (variable [IsAlgClosed K] in); its body does not use it\eli
+\li{0}{--}entry 30: Mathlib's Subalgebra.\ab{}saturation was not opened; the membership condition is taken from the docstring and entry 32\eli
+\li{0}{--}entries 25, 31, 118: algebra maps written algebraMap .. are left to the elaborator\eli
+\li{0}{--}entry 18: IsProperOver is a structure without : Prop\eli
+\uhead{G122: Theta functions on complex tori, theta structures, extension over an arc, eigenquotients (vol. 6, p. 318)}
+\li{0}{--}entry 12: Submodule.\ab{}ofLinearComb is not found in SRC/\ab{}src; its meaning is taken from its use and from entry 35 (Iff.\ab{}rfl)\eli
+\li{0}{--}entries 71, 73, 75: whether the section variables forced by include hB / include hp are arguments of private defs that do not use them; stated without them\eli
+\li{0}{--}entry 9: the coverage list records the class abbrev New.\ab{}IsFullRankLattice under the written name 'abbrev'\eli
+\li{0}{--}entries 150, 153-157: Bmax, GaloisRep.\ab{}InducesPlace, GU, the factors of invHeckeIsogeny, the functor H behind ellAdicCohom, IsNullHecke (countTerm, localTerm), the second clause of IsNeat, IsSplitPrimeToDisc and CongruenceRelation were read in their first lines or docstrings only; the statements name them without unfolding\eli
+\li{0}{--}entries 154, 157: JumpsRelAt holds vacuously at a place of Omega that has no PadicPlaceEmbedding\eli
+\uhead{G123: Abelian schemes, isogenies, tangent coordinates, and the congruence relation at split places (vol. 6, p. 373)}
+\li{0}{--}entry 62: the meaning of Mathlib's DescendsAlong was not opened (INFERRED)\eli
+\li{0}{--}entries 1 and 6: the list's written name is the keyword abbrev; the declarations are class abbrev AddObj and class abbrev IsIsogeny\eli
+\li{0}{--}entries 20 and 47: the text does not show whether an unused instance binder in scope is an argument of a def or instance; no Statement depends on it\eli
+\uhead{G124: First-order deformation bound for PEL theta families; multiplicative theta sup norms and good reduction (vol. 6, p. 432)}
+\li{0}{--}entry 12: that hq and hq' are arguments of AgreeModEps, and their order, is taken from the use sites and the docstring; the body does not name them\eli
+\li{0}{--}entry 60: which section instance binders are arguments of the instance NeZero (star a) is not shown by the text\eli
+\li{0}{--}entry 87: that h is an argument of torsionAction is taken from the use sites; it enters only through the tactic grind [IsHermitianAction]\eli
+\li{0}{--}entries 6, 17, 59: for definitions, structures and instances the reader took as arguments only the section binders mentioned or needed (evidence: lemmas 70-76 under omit [IsDomain R] [Module.\ab{}Finite Z R])\eli
+\li{0}{--}entry 39: the docstring states the shift bound with (sup phi)\textasciicircum{}2 on the left, Lean has it pointwise (DD3)\eli
+\uhead{G125: Hecke elements, neat levels, PEL data, universal family and the Kuga–Sato tower model (vol. 6, p. 478)}
+\li{0}{--}entry 31: which section binders are arguments of the definition IsSafe (CMBase E or only Field E and HasQuadSubfield d0 E) is not shown by its text; read off from entries 32-35\eli
+\li{0}{--}entry 24: the three component actions of the MulAction instance on MarkedTriple rest on Mathlib names not opened (Prod.\ab{}mulAction, MulAction.\ab{}compHom, MulAction.\ab{}ofEndHom)\eli
+\li{0}{--}entries 4, 39: fixedToEigen and heckeAlgebra quantify over representations on modules in Type (universe level 0) only\eli
+\li{0}{--}entry 39 (DD1): the docstring describes heckeAlgebra by left K-invariance of the coset function; Lean defines it by the action on fixed vectors in all representations; the equivalence is not stated in this unit\eli
+\li{0}{--}entry 44: countTerm is defined through chosen representatives (Quotient.\ab{}out); independence of the choices is a lemma outside the unit (New.\ab{}Variety.\ab{}countTerm\_\ab{}mk, named in the docstring, not opened)\eli
+\li{0}{--}entries 74, 144, 152, 153, 185: the algebra map R -\textgreater{} C in specOver R C is the one induced by the instance Algebra E C := (Phi v0).toAlgebra (AdelicFrames.\ab{}lean:150); the statements do not show which instance is taken; BallImmersion.\ab{}lean:433 uses it by rfl\eli
+\li{0}{--}entries 56-61, 67 ([Nonempty n]) and 181-185 ([NeZero nu]): these hypotheses enter by the section-variable rule and are absent from the docstrings (DD2-DD8, DD13-DD17)\eli
+\li{0}{--}entry 105: that heckeSplit for the representation rho of G\_\ab{}f is the operator heckeGL (pi.\ab{}comp (conjAtSplit w)) is used by definitional unfolding; not reproduced\eli
+\li{0}{--}entry 134: under the binder (exists Psi : CMBase E) the types PEL E and IsSafeGoodPEL use Psi as instance; no other CMBase E is in scope\eli
+\uhead{G126: Theta-null moduli: flat closures, PEL theta tori, rigidity, and the universal theta family (vol. 6, p. 542)}
+\li{0}{--}entry 41: IsGoodAt clause (e) compares v : FinPlace E with w : Ideal (O\_\ab{}E) by v \fbm{≠} w; the coercion is not visible in the text, the Statement reads it as 'the ideal of v differs from w' (INFERRED)\eli
+\uhead{G127: Integral theta functions, Riemann's theta relation, and the definite side of a trace formula (vol. 6, p. 609)}
+\li{0}{--}entries 13, 28, 42: INFERRED; the rule for section variables does not decide whether an instance in scope ([IsFullRankLattice L], [Fintype K]) is an argument of the definition\eli
+\li{0}{--}entry 57: INFERRED; the star on GL\_\ab{}n of the adeles was not opened\eli
+\li{0}{--}entry 62: DefiniteClass is defined through a property of the chosen representative (Quotient.\ab{}out) of a double coset\eli
+\li{0}{--}entry 32 (DD1): the factor is Nat.\ab{}sqrt of a relative index, the docstring writes a square root\eli
+\li{0}{--}what DefiniteTrace takes from its import Lib.\ab{}Shimura.\ab{}AbelianScheme.\ab{}Basic could not be told\eli
+\uhead{G128: Lefschetz count over marked pairs, weights where eigensystems occur, adelic frames, complex uniformisation, Appell–Humbert (vol. 6, p. 654)}
+\li{0}{--}entry 59 (IsCoefficientSystem): INFERRED, the field occursInWeight binds a second structure [Ψ : CMBase E] beside [CMType E]; which structure IsNeat, IsTestEigenform, OccursInWeight and v\fbs{₀} use is an elaboration fact not shown by the text\eli
+\li{0}{--}entry 191: INFERRED, the topology on ComplexPoint A is induced from a product of copies of Prop whose topology is found by instance search (read as Mathlib's Sierpinski topology, not opened)\eli
+\li{0}{--}entry 198: the declaration behind hd.\ab{}exists\_\ab{}isStandardSmoothOfRelativeDimension was not located (the homonym at Lib/\ab{}General/\ab{}Geometry/\ab{}GeometricPoints.\ab{}lean:142 concerns ring maps)\eli
+\li{0}{--}entries 64, 68, 69: whether [Fintype n] and [DecidableEq n] are both arguments of IsFrameFor, GU, GUPlus was not decided beyond what the bodies mention\eli
+\li{0}{--}entry 12: IsNullHecke holds for every non-regular Hecke element (as its docstring says); entries 24 and 115 carry a hypothesis their proofs do not use\eli
+\li{0}{--}not opened: IsCMField, GaloisRep.\ab{}IsSplitPrimeToDisc, uniformizerNorm, basicCosetRep, body of conjAtSplit, Representation.\ab{}coindV, schur, conjWeylRep, and the statements of about fifteen cited lemmas listed in the Reader's log\eli
+\uhead{G129: Ball chart of moduli points and complex torus models of PEL abelian schemes (vol. 6, p. 718)}
+\li{0}{--}entries 5, 6: the text does not show whether the section variable [DecidableEq n] (BallModel.\ab{}lean:305) is an argument of ballPeriod and positiveBall; no mathematical content, Statements do not depend on it\eli
+\li{0}{--}exports: the uses of multiplier\_\ab{}eq\_\ab{}canonicalMultiplier in Lib/\ab{}CM/\ab{}Sigma/\ab{}ThetaSections.\ab{}lean:525 and New/\ab{}Derivatives/\ab{}Vacuum/\ab{}TightFrames.\ab{}lean:836 may refer to a homonym declared at Lib/\ab{}CM/\ab{}Sigma/\ab{}ThetaSections.\ab{}lean:488\eli
+\uhead{G073: Grunwald steps for CM fields, \fbm{ℓ}-adic avatars of Hecke characters, continuous Galois cohomology (vol. 7, p. 4)}
+\li{0}{--}entry 37: INFERRED, which section binders the definition toAlgebraic takes (include h\fbm{ψ}\_\ab{}w h\fbm{ψ}\_\ab{}star at line 187 against the use h.toAlgebraic k j at line 213)\eli
+\li{0}{--}entries 45, 46, 47, 49, 52, 53: INFERRED, the p-adic Hodge notions under IsGoodAt, HasJumpsAt, PolyKillsAt (IsAdmissible, Bmax, linearFrob, hodgeTateMaps) were not opened\eli
+\li{0}{--}entry 51: INFERRED, SmoothForm, levelSpace, heckeSplit, maxCompactAt were not opened\eli
+\li{0}{--}entries 90, 93, 96, 98 and the external artinMap are chosen by Classical.\ab{}epsilon; entries 91, 94, 97, 99 give the property only under the hypothesis that some object has it, and no existence is proved in this unit\eli
+\li{0}{--}entries 30, 33, 36: eulerProd at s = 1 is an extendFrom value (limit from the right if it exists)\eli
+\li{0}{--}entries 146 to 157: cokerKerIndex is 0 when the kernel or the cokernel is infinite, so the hypotheses that it is nonzero are finiteness hypotheses\eli
+\li{0}{--}definitions (def, abbrev, instance): section instance binders that the text does not visibly use are not listed; whether Lean keeps them is not visible in the text\eli
+\li{0}{--}proof sketches cite a number of development lemmas by name from the tactic text without opening them (listed in the Reader's log); Mathlib lemmas were not opened\eli
+\li{0}{--}Lean blocks and entry headings were inserted by an inline python command reading source lines by line number; statements, proofs and docstring comparisons were written by the reader\eli
+\uhead{G074: Global class field theory on finite ideles: Artin map, reciprocity, norm, existence, Chebotarev (vol. 7, p. 60)}
+\li{0}{--}entry 46: K and IsProGalois Γ K Ω enter the statement only through elaboration of abelianLift\eli
+\li{0}{--}entry 63: which section instances (IsScalarTower K L Ω, IsGalois K L) remain after the omit lines\eli
+\li{0}{--}entry 145: K and IsProGalois Γ K Ω are not in the statement text\eli
+\li{0}{--}entry 149: which section variables are parameters of the structure\eli
+\uhead{G075: Selmer cocycle counts from power residue reciprocity at split primes (Greenberg–Wiles substitute) (vol. 7, p. 109)}
+\li{0}{--}entries 19, 44: the base field of the lifted family of split places is an implicit argument found by instance search (INFERRED)\eli
+\li{0}{--}entry 72: the action of the open subgroup on PlaceAboveLevel N is found by instance search (INFERRED)\eli
+\li{0}{--}entries 55, 123: whether the instance section variable ([NeZero N], [Fact l.Prime]) is a parameter of the structure/\ab{}definition is not shown by the text (INFERRED)\eli
+\li{0}{--}artinMap (Lib/\ab{}ClassField/\ab{}Local/\ab{}ArtinMap.\ab{}lean:129) is a Classical.\ab{}epsilon choice; existence of a map with the defining property is not proved in that file; entries 51, 54 rely on lemmas of G074/\ab{}G077 for it (not traced)\eli
+\li{0}{--}entries 125-129: the hypothesis 4 \textbar{} kappa(g) - 1 in Z\_\ab{}l holds for every kappa when l is odd\eli
+\li{0}{--}docstrings omit instance hypotheses (level nonzero, M finite, X nonempty, l prime): DD1-DD15\eli
+\uhead{G076: Characters of U(1) of a CM field, algebraic Hecke values, Euler products, analyticity at 1 (vol. 7, p. 165)}
+\li{0}{--}entries 95-97: theta objects (Space.\ab{}hom, schrodingerOp, vacElem, integrated, delta\%, pairTheta, Space.\ab{}quotMeasure) opened at their definition lines only; marked INFERRED\eli
+\li{0}{--}entries 89, 91: the section instance [WeilData E] is read as not a parameter (no field or body mentions it; entry 93 uses the structure with the variable omitted); the text does not show the elaborated binders\eli
+\li{0}{--}entry 150: the value of eulerProd at s \textless{}= 1 rests on the Mathlib meaning of extendFrom (a limit if one exists, a chosen value otherwise)\eli
+\li{0}{--}Mathlib notions (mixedSpace, Measure.\ab{}haar, extendFrom, finprod, MulChar, torsionOrder, IsAddFundamentalDomain) are stated from the reader's knowledge of Mathlib, not from Lean text in SRC\eli
+\li{0}{--}Lib.\ab{}ClassField.\ab{}GaloisCohomology.\ab{}KummerCyclicClasses and Lib.\ab{}Cohomology.\ab{}Etale.\ab{}Basic: what the unit takes from them could not be told\eli
+\uhead{G077: Local invariant map, local Artin map, tame inertia, and a duality inequality for cocycles (vol. 7, p. 224)}
+\li{0}{--}entries 2, 3, 64, 65, 67, 70: whether the section instance IsLocalGalois Γ k A is a hypothesis is not decided by the text of the statement (k or A does not occur in it); stated as a hypothesis because the proof uses it\eli
+\li{0}{--}entry 113: if H \fbm{∩} Z\_\ab{}f(L') has infinite index in Z\_\ab{}f(L') the right side of the divisibility is 0 and the conclusion holds trivially\eli
+\li{0}{--}entry 18: artinMap is chosen by Classical.\ab{}epsilon; this file does not prove that a homomorphism with the defining property exists\eli
+\li{0}{--}entries 94, 96: the head note says twisted duals assume O a domain; the Lean statements have no IsDomain binder (DD1)\eli
+\uhead{G078: Places as valuation subrings: profinite Galois groups, decomposition, Frobenius, local fields, finite ideles (vol. 7, p. 266)}
+\li{0}{--}entries 133, 147: INFERRED, which section instance binders the instance and the abbreviation take is not visible in the text; the mathematical content does not depend on it\eli
+\li{0}{--}entry 241: IsTotallyPositive x holds for every x (including 0) when K has no real embedding; entry 249 uses it for x in K\textasciicircum{}x only\eli
+\li{0}{--}entry 15: IsFrob A q sigma puts no condition on q (q = 0 allowed)\eli
+\li{0}{--}ordRat K A and placeOver v are chosen by Classical.\ab{}epsilon and are unspecified when no object has the defining property; entries 162 and 110 prove existence for local data and for number fields; the structure IsRamificationData (entry 168) compares ordRat values without asking local data\eli
+\li{0}{--}entries 52, 56, 58, 149, 160, 169, 215: index, relIndex, finrank, Nat.\ab{}card, Set.\ab{}ncard are 0 in the infinite case\eli
+\li{0}{--}the list prints the namespace of entries 98 to 124 as none or IsPlaceOver; in the file the namespace New is open there (ValuationSubrings.\ab{}lean lines 63 to 369); full names are given with New.\eli
+\li{0}{--}docstring differences DD1, DD2 (entries 160, 164): the docstrings omit the hypothesis IsLocalGalois\eli
+\li{0}{--}Mathlib lemmas cited in proofs were not opened (list in the Reader's log)\eli
+\uhead{G079: Tame inertia over henselian local fields, Frobenius on roots of unity, cyclotomic character, Weil pairs (vol. 7, p. 324)}
+\li{0}{--}entry 11: the section instance IsLocalGalois Γ k A is counted as a hypothesis by the rule of section 6.5 (Γ, k, A occur in the statement); the proof text does not name it\eli
+\li{0}{--}entry 12: IsPGroup.\ab{}exists\_\ab{}card\_\ab{}dvd\_\ab{}pow (not found in the clone, taken as Mathlib) is used with n not assumed prime; its statement was not seen\eli
+\li{0}{--}entries 9, 12, 20: six lemma names not found in the clone are cited as Mathlib without their statements\eli
+\li{0}{--}Lean blocks were inserted by an inline python command reading source lines by line number\eli
+\uhead{G130: Kneser neighbours, vacuum-coefficient series, doubling and Rallis inner product formula for unitary groups (vol. 7, p. 338)}
+\li{0}{--}entries 56, 57: the measure on n → \fbm{𝔸}f E of the inner integral is found by instance search and was not opened\eli
+\li{0}{--}entries 111, 155, 157, 169, 170: the volume instances of GInf E s and G E s were not opened\eli
+\li{0}{--}entry 135: the inner product of S.Form e is taken to be the Petersson product from the instance line; peterssonCore not opened\eli
+\li{0}{--}files 5 and 6: the glosses of \fbm{𝒮}, \fbm{θ}, \fbm{ω}, quotMeasure, schrodingerOp, projOn rest on the top-level definition line and the docstring; many cited lemmas of Lib/\ab{}Weil were located but their statements not read (Reader's log)\eli
+\li{0}{--}the list prints only the first line of multi-line variable commands and undercounts the statement lines of entries 132, 157, 171, 172\eli
+\uhead{G131: Siegel–Weil formula in Weil's range, a reproducing formula, and local density bounds at finite places (vol. 7, p. 395)}
+\li{0}{--}entry 6: INFERRED; letterPoly, highestVector, staircaseWeight stated by name, inner definitions opened at first line only\eli
+\li{0}{--}entry 72: vol\_\ab{}T = T.quotMeasure.\ab{}real univ; the statement does not assert that it is finite or nonzero, and the docstring speaks of a mean (DD2)\eli
+\li{0}{--}reader's log: statements of most cited external lemmas were located but not opened, so the hypothesis check of section 3.5 is incomplete\eli
+\uhead{G132: Siegel's formula for one vector, mass ratio, centre Fourier coefficients, singular forms and unimodular coefficients (vol. 7, p. 445)}
+\li{0}{--}entries 21, 80, 101, 115: whether the section instance [WeilData E] is an argument of these definitions is not shown by the text; read as not an argument (bodies do not use it; entries 102-104, 117, 118 confirm it for 101 and 115)\eli
+\li{0}{--}entries 3, 4, 10, 11, 15, 17-19: the MeasureSpace instances behind volume on the adeles, the finite adeles and the self-adjoint finite adeles were not opened; normalisations are stated only in docstrings\eli
+\li{0}{--}entry 7: IsDualFamily.\ab{}eq\_\ab{}zero\_\ab{}of\_\ab{}forall\_\ab{}eq\_\ab{}one cited in the proof was not located by grep\eli
+\uhead{G133: Constant terms of theta integrals along an isotropic line and Tate's integral (vol. 7, p. 490)}
+\li{0}{--}entry 195: the docstring says 'at u = 1' where Lean has 'u = 1 or card r = card n'; the two agree under the hypothesis on z\eli
+\li{0}{--}entries 6, 33, 92, 155, 169, 172: whether a definition takes an unused section instance ([WeilData E], [IsBaseAdapted A]) is read off a later lemma stated with that instance omitted\eli
+\li{0}{--}notions opened only at the top level: Subgroup.\ab{}quotMeasure, Space.\ab{}height, the data space, omega, theta, scaleIdele, vacuumFactor, intGL, the measure on G E s\eli
+\li{0}{--}entry 65: the lemma Space.\ab{}witt used in the proof was opened only in its general form witt (WittTheorem.\ab{}lean:281)\eli
+\uhead{G134: Theta lifts between unitary groups: edges, arrows, seesaw of periods, definite pairs (vol. 8, p. 4)}
+\li{0}{--}entry 43: formLift is built from LinearMap.\ab{}leftInverse (standard library, recalled, not opened); marked INFERRED; modLift, modTransposedLift, pairLift, pairTransposedLift (57, 58, 64, 65) are defined through it\eli
+\li{0}{--}entries 34-40, 63, 67 (and 41, 42): nonemptiness of the index types is a hypothesis in Lean (section binder or own binder) that the docstrings omit (DD1-DD11)\eli
+\li{0}{--}entries 22-24, 101 and the other definitions: which unused instance binders (CMType, WeilData, DecidableEq) Lean keeps is not shown by the text; stated from the uses in entries 25-27, 117 and from L148\eli
+\li{0}{--}entry 119 (and 121): the constant beta is not stated to be nonzero; the factor is beta divided by stdLevelIndex K read in C\eli
+\li{0}{--}external notions are stated to the depth of their direct definitions only (U J, orbitMeasure, firstMinimum, Fock and adelic models, realWeil, flenstedJensen, schur, weylRep, schrodingerOp); 20 cited external lemmas were not opened, and of integral\_\ab{}mul\_\ab{}eq\_\ab{}classIntegral only the hypotheses\eli
+\li{0}{--}self-check corrected one gloss (classIntegral normalising index)\eli
+\li{0}{--}entry headings and Lean blocks were inserted by an inline python command from parser line numbers and reader-fixed line ranges\eli
+\uhead{G135: Heisenberg cocycles, the reproducing model, Weil operators, and the trivial finite cocycle (vol. 8, p. 53)}
+\li{0}{--}definitions, structures and instances (entries 2, 35, 66, 90, 107, 115, 212 and others): which instance binders of the section become arguments is not shown by the text; see Reader's log item 6\eli
+\li{0}{--}entry 104, 105: ringHom\_\ab{}eq\_\ab{}id\_\ab{}or\_\ab{}conj\_\ab{}of\_\ab{}continuous not found in the development, taken as standard library\eli
+\li{0}{--}entry 142: the additive name AddSubgroup.\ab{}IsOpen was not found; read as openness of the underlying set\eli
+\uhead{G136: Adelic Weil representation on a Heisenberg model, theta functional, vacuum projections, products, jets (vol. 8, p. 106)}
+\li{0}{--}entry 189: the entrywise reading of LinearMap.\ab{}mapMatrixLinear (standard library) was not opened, and schur is defined through invFun\eli
+\li{0}{--}entry 190: MvPowerSeries.\ab{}map and MvPowerSeries.\ab{}rename (standard library) were read from their names and the docstring\eli
+\li{0}{--}entry 67: rawTheta is defined for E in Type*, while the statement that its first case occurs (entry 201) is stated for E in Type\eli
+\uhead{G137: Theta-function dictionary, Fourier inversion, and the Weil representation of a unitary dual pair (vol. 8, p. 158)}
+\li{0}{--}entry 145: whether the instance isSchwartzBruhat\_\ab{}liftFn takes the section binder [WeilData E] is not decided by the text\eli
+\li{0}{--}entry 203: Gf.\ab{}atPlace not opened\eli
+\li{0}{--}entry 241: SmoothForm, weightRep, conjWeylRep, WeylIndexFamily, Subgroup.\ab{}quotMeasure behind AlgForm, algFormCoeff, WeylIndex, quotMeasure not opened\eli
+\uhead{G138: Weil representation of unitary dual pairs: finite action, mixed model, growth, decay, kernel laws (vol. 8, p. 221)}
+\li{0}{--}entry 46: the measure on adelic vectors used by the integral is fixed by an instance not shown in the file\eli
+\li{0}{--}definitions (entries 32, 34, 35 and the other defs): whether unused instance binders of the section, such as [WeilData E], are attached is not visible in the text; the text uses entries 32, 34, 35 below an omit of [WeilData E]\eli
+\uhead{G139: Fock model of the real Weil representation, oscillator pairs, holomorphic data, joined edge data (vol. 8, p. 279)}
+\li{0}{--}entry 159: the signs eta of the Fock space are a free parameter of OscillatorRep, not tied to T.indexSign\eli
+\li{0}{--}entry 7: INFERRED, Weyl module notions (WeylIndex, conjWeylRep, highestVector) opened only at their defining lines\eli
+\li{0}{--}entries 9, 57, 117, 119, 153, 155, 156: the matrix norm is fixed by the scope opened in the file (Norms.\ab{}L2Operator or Norms.\ab{}Operator), meaning taken from the standard library\eli
+\li{0}{--}entry 16: the proof names IsAutomorphic.\ab{}map2, statement not opened\eli
+\uhead{G140: Mixed Schrödinger–Fock models, isotropic splittings, named Schwartz–Bruhat data and zero terms of the Weil representation (vol. 8, p. 325)}
+\li{0}{--}entry 220: the universe of the additive group is written Type \_\ab{} and is fixed by elaboration\eli
+\li{0}{--}entries 192-200, 220-226: the splitting D is an implicit section variable passed by dot notation; an elaboration matter that does not change the statements\eli
+\li{0}{--}entry 41: unnamed instance with the explicit hypothesis hS, which instance search cannot supply\eli
+\li{0}{--}entries 6, 7, 9: the Fourier transform on EuclideanSpace \fbm{ℂ} p and the instance giving its real inner product are standard library, stated from the reader's knowledge of Mathlib\eli
+\uhead{G141: Mixed-model slices of the Weil representation, theta invariance, graded hermitian spaces and point lattices (vol. 8, p. 382)}
+\li{0}{--}entries 227, 230: the place of the casts to Z in the exponent (i - (s - 1) / 2 : Z) of powerCoeff is not shown in the text; the two readings differ only for s = 0\eli
+\li{0}{--}entry 235: Y.stringPower (i + 1) with i : Fin s is read with the natural successor, from the proof and the docstring; the elaboration is not shown in the text\eli
+\li{0}{--}entries 2, 56: the cited lemmas lintegral\_\ab{}addOrbitMeasure\_\ab{}lintegral and the multiplicative original of measure\_\ab{}smul\_\ab{}map\_\ab{}restrict\_\ab{}eq\_\ab{}smul\_\ab{}neg were not located as declarations by grep in SRC/\ab{}src\eli
+\li{0}{--}entries 137-142: COV --list prints the scope 'namespace Grading'; the namespace in the file is New.\ab{}Grading\eli
+\uhead{G142: Bessel-group integrals, constant terms of theta kernels, one unfolding step, vanishing descents (vol. 8, p. 442)}
+\li{0}{--}entry 115: which action on p -\textgreater{} m -\textgreater{} R instance search uses (INFERRED, from the docstring and entry 116)\eli
+\li{0}{--}Notation: the archimedean factor of the measure volume on G(V) and on adelic vectors was not opened; statements with quotient measures are given in terms of volume\eli
+\li{0}{--}entries 58, 72, 73, 164: that these definitions do not take the unused instance WeilData E is seen in the text only for entry 58\eli
+\li{0}{--}Exports: the grep hits for unipotentChar in New/\ab{}Spanning/\ab{}MainTerm/\ab{}GlobalToLocal.\ab{}lean were not resolved\eli
+\li{0}{--}Imports: nothing identified as taken from Lib/\ab{}Adelic/\ab{}AutomorphicForms/\ab{}BlockPeriods.\ab{}lean\eli
+\li{0}{--}coverage list: statement lengths stop at the first line containing := (entries 4, 14, 51, 53, 92, 156, 157, 158); the quoted Lean blocks were extended by hand\eli
+\uhead{G143: Hecke operators of GL\_\ab{}n at split places, Hecke polynomials, and their transfer through theta lifts (vol. 8, p. 496)}
+\li{0}{--}entry 98: INFERRED; IsAutomorphic, IsRapid and quotMeasure not opened\eli
+\li{0}{--}entries 86-100: the data space, the Weil representation, projOn and schrodingerOp were opened at their first definition line only\eli
+\li{0}{--}reader's log: grep hits of section 4(c) are reported per file without line numbers and without separating code from comments\eli
+\li{0}{--}entry 23 (proof only): exists\_\ab{}linearEquiv\_\ab{}restrict\_\ab{}eq is not in src and was taken as Mathlib\eli
+\uhead{G059: Finite adeles of number fields, the additive character, covolume one, and Landherr's theorem (vol. 9, p. 4)}
+\li{0}{--}entry 227: which section instance hypotheses on B are binders of the unnamed instance is not shown by the text (INFERRED)\eli
+\uhead{G060: Adeles: self-duality, strong approximation, idele module; automorphic forms, real convolution, cusp kernels, unipotent radicals (vol. 9, p. 54)}
+\li{0}{--}entries 102, 167, 186: the carrier of Submodule.\ab{}ofLinearComb is inferred (name not found in SRC/\ab{}src)\eli
+\li{0}{--}entry 190: smoothness of the elements of DiscreteSeries.\ab{}Bumps rests on its docstring (SmoothU not opened)\eli
+\li{0}{--}entry 8: the instance giving the discrete topology on ratMatrices E n n was not located\eli
+\li{0}{--}entry 232: hypotheses of DiscreteSeries.\ab{}integral\_\ab{}idempotentKernel\_\ab{}mul\_\ab{}eq\_\ab{}zero taken from the call, its statement opened only in part\eli
+\uhead{G061: Cuspidal and algebraic forms on adelic unitary groups: decay, finiteness, pairings, p-adic gauge (vol. 9, p. 112)}
+\li{0}{--}entry 112: whether the hypothesis that chi is 1 near 1 is an argument of deltaFun is not shown by the text (taken not to be, from the omit lines of entries 113-115)\eli
+\li{0}{--}entry 123: which of the instance hypotheses in scope are arguments of the instance finite\_\ab{}levelSpace\_\ab{}smoothFormRep is not shown by the text\eli
+\uhead{G062: Abstract Hecke operators and class sums; quotient measures by cutoffs, unfolding, Iwasawa integration (vol. 9, p. 166)}
+\li{0}{--}entry 48: which pointwise instance elaboration picks for the natural-number multiple of a set (sum set assumed)\eli
+\li{0}{--}entries 114, 115, 122, 125, 132, 134, 135: the section binders kept by these instances are not shown by the text\eli
+\li{0}{--}entries 152, 153: stated with the to\_\ab{}additive twin AddSubgroup.\ab{}quotMeasure, not written in the file\eli
+\li{0}{--}entry 174: the hypotheses 'N closed' and 'w continuous' are not named in the proof text\eli
+\uhead{G063: Adelic reduction theory for unitary groups: transference, Minkowski, Mahler, finite volume, class sums (vol. 9, p. 223)}
+\li{0}{--}entries 97, 125, 128, 129: the measure on the group at the infinite places (USign s), its compactness for the signs 1 and its total volume 1 were not opened; they enter through instance search and simp\eli
+\li{0}{--}entry 99 and all statements with V.quotMeasure: the quotient measure is volume with a density chosen by Classical.\ab{}epsilon; its properties hold under the class HasCutoff, whose instances were not opened\eli
+\li{0}{--}entries 97-99, 109-113, 125-129 take E and n in Type (universe 0)\eli
+\li{0}{--}FiniteVolume.\ab{}lean:363 (deriving instance MeasurableMul\fbs{₂}, MeasurableInv for G) is not in the coverage list\eli
+\li{0}{--}entry 40: no hypothesis d \fbm{≠} 0; for d = 0 both sides are 0 by the convention z/\ab{}0 = 0\eli
+\uhead{G064: Trace formula ingredients: line-stabiliser Hecke relation, cuspidal test functions, descent to slices, isotropic stabilisers (vol. 9, p. 262)}
+\li{0}{--}entries 66, 71, 100: whether the definition retains a section instance binder is not visible in the text (section 6.5); the defined object does not depend on it\eli
+\li{0}{--}entries 85, 86, 90, 91: the statements depend on labelChar, whose factor greenTau (Lib/\ab{}LocalGL/\ab{}Green/\ab{}TauFunctions.\ab{}lean:133) was opened only to its defining line\eli
+\li{0}{--}Submodule.\ab{}ofLinearComb (in schwartzBruhat) not found as a definition in SRC/\ab{}src; taken as standard library; the carrier is confirmed by entries 97, 98\eli
+\li{0}{--}DD3 is a head-note difference (FibreIntegral.\ab{}lean lines 15-17); the docstring of entry 132 itself agrees\eli
+\uhead{G066: Adelic unitary groups over a CM field: levels, hermitian spaces, weak approximation (vol. 9, p. 385)}
+\li{0}{--}entry 25: whether the definition GInf carries the unused instance argument [IsCMField E] of the variable line 181 is not shown by the text\eli
+\li{0}{--}entry 30: same question for heckeGL and the variable line 252\eli
+\li{0}{--}entry 50: same question for mkAdelicGL and the variable line 366\eli
+\uhead{G087: Bessel subgroups of the real unitary group: coordinates, Haar measures, Schur bounds, cusp kernels (vol. 9, p. 467)}
+\li{0}{--}entries 64, 152, 153, 162, 164: the measure \code{volume} on U(J) is \code{haarU J}; its chart and density (\code{cayleyChart}, \code{cayleyDensity}) were not opened\eli
+\li{0}{--}entries 31-41: the coverage list prints the scopes \code{(none)} and \code{RealPlace}; the file gives the namespaces \code{New} and \code{New.\ab{}RealPlace}\eli
+\li{0}{--}entries 71-96 (SchurBound.\ab{}lean): instance hypotheses were determined from the \code{variable} and \code{omit .\ab{}.\ab{}. in} lines by the rule of the instructions, not from the compiler\eli
+\uhead{G089: Fibre measures of floors at \fbm{ℂ}; Weyl characters; Harish-Chandra formal degree and orbital integrals (vol. 9, p. 573)}
+\li{0}{--}entries 63, 66, 75: the Schur matrix (schur) is defined by invFun; its ingredients were not opened\eli
+\li{0}{--}entries 78-80: l.DsModule and l.dsAction are named from Lean objects built on rightDeriv, not opened\eli
+\li{0}{--}volume on USign \fbm{ε} is haarU; its Haar property was not opened\eli
+\uhead{G090: Flensted-Jensen's function c\_\ab{}\fbm{λ} on U(p,q): Casimir eigenvalue, K-types, decay, L² model (vol. 9, p. 622)}
+\li{0}{--}entry 27: meaning of Mathlib's notation \fbm{⊕}\fbj{ᵥ} not opened (read as Sum.\ab{}elim)\eli
+\li{0}{--}entries 229-232: the norm and inner product on l.DsModule are taken to be the instances of entries 227-228, found from the explicit hypothesis hg (elaboration fact)\eli
+\li{0}{--}import of Lib/\ab{}General/\ab{}NumberTheory/\ab{}FrobeniusOrbits by PsiKTypes.\ab{}lean: what is taken from it was not identified\eli
+\uhead{G091: Haar measure on U(J) by the Cayley chart; polar formula and Gram-map fibres (vol. 9, p. 681)}
+\li{0}{--}entries 25, 36: the Mathlib meaning of Set.\ab{}domRestrict (restriction of a function to the subtype of a set) was not opened; read from the proof term of entry 36\eli
+\uhead{G092: Holomorphic model function, peaks away from cusps, and rigidity of highest vectors for U(p,q) (vol. 9, p. 723)}
+\li{0}{--}entries 97, 100, 101, 102: the adelic notions rapidOfLevel, V.Γ, G.ofMatrix, G.toUnitary, ratEmbed were opened only in part; statements quote them by name\eli
+\li{0}{--}entry 162: the binder H : type\_\ab{}of\% X is read from the docstring as a type in the universe of X\eli
+\li{0}{--}entry 174: dsAction rests on mulRightDeriv, not opened\eli
+\li{0}{--}entries 45, 46 and the theorems of KernelFixes.\ab{}lean after lines 75 and 128: the instance variables [CompleteSpace X], [Nonempty n] are counted as hypotheses by the rule of section 6.5; 17 docstrings do not state them\eli
+\li{0}{--}entries 103, 104: whether the structures declared without : Prop are propositions is not stated\eli
+\li{0}{--}entries 30, 91, 141, 151, 160 and others: eleven lemma names not found in the clone are cited as Mathlib without their statements\eli
+\li{0}{--}Lean blocks were inserted by an inline python command reading source lines by line number; blocks of entries 29, 56, 78, 103, 172 were set by explicit line ranges\eli
+\uhead{G093: Fock-model theta correspondence for unitary dual pairs: block rule, joint harmonics, Casimir comparison (vol. 9, p. 779)}
+\li{0}{--}entries 163-168: integratedRep is defined outside the unit through strongIntegral (Function.\ab{}invFun); it is an unspecified operator when no bounded operator represents the integral\eli
+\li{0}{--}entries 30, 31, 35: IsKHighest allows the zero vector; nonvanishing is a separate field\eli
+\li{0}{--}entry 34: the second alternative of \code{left} is empty when \textbar{}R\textbar{} \textless{}= \textbar{}C\textbar{}, that of \code{right} when \textbar{}C\textbar{} \textless{}= \textbar{}R\textbar{}; the differences of cardinalities are integer differences (cast written in entries 70, 158)\eli
+\li{0}{--}entries 57, 80, 81, 82: truncated natural-number difference of cardinalities inside the block, exact under the stated inequality; entries 81, 82 use integer division by 2\eli
+\li{0}{--}entries 160, 163-167: docstrings omit hypotheses (DD1-DD6)\eli
+\li{0}{--}Mathlib statements cited in proofs are not in the clone and were not opened; two instance-search steps (entries 159, 161) were not located\eli
+\li{0}{--}entry headings, Full name lines and Lean blocks were inserted by an inline python command reading source lines by parser line numbers; statements, proofs and docstring comparisons were written by the reader\eli
+\uhead{G070: Kronecker limit formula, CM lattices of Q(sqrt(-d)), conjugate curves, and Chowla–Selberg (vol. 10, p. 4)}
+\li{0}{--}entries 1, 20, 127: riemannZeta\fbs{₀} and riemannZeta\fbs{₁} are Mathlib names whose definitions were not opened; statements given with the Lean names\eli
+\uhead{G071: Formal group of a CM curve: integral parameter, inseparable degree, integrality of theta expansions (vol. 10, p. 42)}
+\li{0}{--}entry 104: reducedOrder is defined through Function.\ab{}invFun; for f outside integralSeriesRing its value is that of a default element (the docstring says it has no meaning)\eli
+\li{0}{--}entry 114: insepDegree follows variable [PrimeSevenModEight d] and does not use it; whether the instance is an argument is not visible in the text (INFERRED)\eli
+\li{0}{--}entry 243: IsIntegralEvenExpansion follows variable [PrimeSevenModEight d] and does not use it; same question (INFERRED)\eli
+\li{0}{--}entry 132: logOf (in negLogTheta) is not defined in the source tree; its Mathlib definition was not opened (INFERRED)\eli
+\li{0}{--}DD1, DD2: docstrings and head notes of IntegralParameter.\ab{}lean and InseparableDegree.\ab{}lean omit the hypothesis that d is a prime congruent to 7 mod 8, which the Lean lemmas have through a variable line\eli
+\uhead{G072: Sigma and theta functions of CM lattices: sections, Weierstrass equation, integral expansions and group law (vol. 10, p. 95)}
+\li{0}{--}entry 16: logOf (in negLogTheta) has no definition in SRC/\ab{}src; meaning taken from the head note of Lib/\ab{}General/\ab{}Algebra/\ab{}SeriesBounds.\ab{}lean and two lemma statements (INFERRED)\eli
+\li{0}{--}entry 1: the list counts 3 statement lines; the statement runs to line 49 (named argument (p := p) in line 47)\eli
+\li{0}{--}entry 157: the identity deriv x = 2y + a1 x is stated for all z, including points with z + t in the lattice, where both sides are conventional values; the Mathlib lemma used by simp was not opened\eli
+\li{0}{--}entry 61: the isogeny predicate admits a = 0, N = 0; entry 117: the two conditions involving quadInt d and quadGen d are empty for d = 0\eli
+\li{0}{--}DD1-DD6: docstrings of entries 1, 2, 3, 6, 29, 33 do not state the hypothesis PrimeSevenModEight d\eli
+\li{0}{--}Mathlib notions (PeriodPair, modular forms, power-series substitution) were not opened: no Mathlib source in the clone; hypotheses of four AppellHumbert lemmas carried by variable/\ab{}include lines were read from docstrings and include lines only\eli
+\uhead{G094: Schur modules for products of GL(n): minor bases, duality, Cartan product, integral branching (vol. 10, p. 143)}
+\li{0}{--}entries 90, 91, 92: INFERRED; AlgForm (SmoothForm, weightRep, stdSpace), USign and the parent classes of CMType were not opened to the bottom\eli
+\li{0}{--}entries 108, 134, 138: objects defined by Classical.\ab{}epsilon / Function.\ab{}invFun; the existence lemmas that give them their meaning are outside the unit (G095)\eli
+\li{0}{--}definitions under section variables (entries 1, 2, 9, 10, 12, 18, 20, 34, 35, 54, 64-68, 93-146): instance hypotheses listed by the rule of section 6.5; Lean may keep fewer as arguments, not visible in the text\eli
+\li{0}{--}entry 43 (and 32): the statement does not say that the branching matrix is nonzero\eli
+\li{0}{--}DD6: docstring and head note of Dual.\ab{}lean say 'invertible up to the hook number'; the Lean field gives a left inverse only\eli
+\li{0}{--}import paths for SmoothAlgebraicForms, Unitary/\ab{}Defs, Adeles/\ab{}Basic, WittTheorem, CongruenceSubgroups, HolomorphicIntegrals into this unit's files were not traced\eli
+\uhead{G095: Schur matrices, Weyl kernel, Gram matrix and Schur orthogonality for products of GL(n) (vol. 10, p. 203)}
+\li{0}{--}entries 186, 194: the measure volume on (Φ → USign 1) is fixed by instance search, not visible in the statement\eli
+\li{0}{--}entries 206, 207, 209, 210: Space.\ab{}ratEmbed opened only in part\eli
+\li{0}{--}entries 89-106: the list prints namespace (none); the file has namespace New\eli
+\uhead{G110: Hecke-root chains for spherical vectors; Hall algebra and Green's label characters of GL\_\ab{}n(F\_\ab{}q) (vol. 10, p. 261)}
+\li{0}{--}entry 65: the notation \fbs{⁻}¹\fbs{ʳ} in the definition of moebius is read as Mathlib's Ring.\ab{}inverse; the text of the source does not define it (INFERRED)\eli
+\li{0}{--}entries 24, 70, 114, 124, 125, 151, 152, 178: the section has [Finite k] or finite-dimensionality that the defining expression does not use; whether the compiled definition takes the unused instance argument is not visible in the text\eli
+\uhead{G111: Pro-p Iwahori subgroups of GL\_\ab{}n over a valued field, U\_\ab{}t operators, exponents (vol. 10, p. 311)}
+\li{0}{--}entry 1: the convention of Mathlib's permMatrixHom (permGL sigma sends e\_\ab{}i to e\_\ab{}sigma(i)) is taken from the docstring, not from Lean text\eli
+\li{0}{--}entries 19, 20: that normAbsChar and torusChar keep the hypothesis 'valuation ring compact' is an elaboration fact not shown by the text\eli
+\li{0}{--}entry 121 (proof only): the hypotheses of lift\_\ab{}detChar at its call were not checked\eli
+\li{0}{--}the list's statement length stops at the first ':=' for entries 51, 53, 81, 110, 116, 130, 136, 137, 139, 140, 143, 144, 145, 149; the list prints 29 proof lines for the one-line instance of entry 42\eli
+\uhead{G112: Shintani descent along a coset and lifting of Green's characters over finite fields (vol. 10, p. 359)}
+\li{0}{--}entry 68: the argument T and the hypothesis [IsFaithfulMulChar K T] are not in the declaration text; they are read from the call at LiftingGreenCharacters.\ab{}lean:467 and the section-variable rule; why T is included is not visible\eli
+\li{0}{--}entry 20: the standard-library MonoidHom.\ab{}restrict with a proof argument was not opened; its meaning is read from the required type and the proof term\eli
+\li{0}{--}entries 24-29: the finiteness binders in scope are not counted as hypotheses of the definitions, on the evidence of entries 43 and 45; the compiler was not consulted\eli
+\li{0}{--}entries 68-70: that the notions in the statements use the instance binder [Algebra k' k'] and not the identity structure is read from the docstrings and from line 511\eli
+\li{0}{--}entry 78: where the hypothesis [NeZero m] is used in the proof was not identified\eli
+\li{0}{--}entry 63: [IsScalarTower k k' K] is omitted, so the two evaluations use the two algebra structures of K with no compatibility hypothesis\eli
+\li{0}{--}entries 11, 49, 61: one automation step each not reproduced\eli
+\uhead{G101: General lemmas: q-binomial sums, procyclic characters, adic completeness, long exact sequences, base change (vol. 10, p. 393)}
+\li{0}{--}entry 176: terms and connecting map of LongExactSeq.\ab{}contravariant are written \_\ab{} in Lean and found by unification; their description rests on the comment and the docstring\eli
+\li{0}{--}entry 177: all terms and maps of LongExactSeq.\ab{}covariant are written \_\ab{} in Lean; description from the comment and the docstring\eli
+\li{0}{--}Mathlib is not in the clone: glosses of Mathlib notions (IsPrecomplete, IsHausdorff, IsAdicComplete, freeMonic, vanishingIdeal, Finsupp.\ab{}weight, Ideal.\ab{}colon, LinearIndepOn) are from memory\eli
+\uhead{G102: Commutative algebra: integral power series over C\_\ab{}p, perfect algebras, lengths, Fitting ideals, level moduli (vol. 10, p. 456)}
+\li{0}{--}entries 18, 111, 112, 113, 123: the standard-library notions MvPowerSeries.\ab{}rename, PowerSeries.\ab{}logOf and PowerSeries.\ab{}log are not defined in the development and were not opened; meanings from docstring and head note\eli
+\li{0}{--}entries 20-48: the meaning of the standard-library class PerfectRing (x -\textgreater{} x\textasciicircum{}p bijective, no characteristic hypothesis) is read from lines 101-107 and 228 of PerfectAlgebras.\ab{}lean, not from its definition\eli
+\li{0}{--}entries 53-98, 106: the action of n x n matrices on vectors n -\textgreater{} B is a standard-library instance not found in the development; its formula is read from docstrings and from lines 326-329 of FittingIdealsAndLengths.\ab{}lean\eli
+\uhead{G103: Finite Fourier analysis, Gaussian and holomorphic integrals, Sobolev bounds, line bundles via points (vol. 10, p. 499)}
+\li{0}{--}entry 47: INFERRED, the real inner product on EuclideanSpace C n used by the Fourier transform notation is supplied by instance search\eli
+\li{0}{--}entry 63: INFERRED, resolution of the dot notation P.eval\eli
+\li{0}{--}entries 4, 5, 19, 55: which instance binders in scope a definition keeps is not shown by the text; the entries state the ones the body uses\eli
+\li{0}{--}LineBundles from line 228: universe level of Scheme not shown where PointFn/\ab{}LandsIn do not occur (entries 135-137)\eli
+\li{0}{--}entries 158, 169, 171, 172: docstrings leave implicit the restriction of the fibre condition to points over the relevant opens; marked agrees\eli
+\uhead{G104: Schemes through ring-valued points: projective embeddings, dense complex points, étale charts, Serre's theorem (vol. 10, p. 551)}
+\li{0}{--}entry 155: whether the section instance [IsNoetherianRing k] (EtaleCharts.\ab{}lean:505) is an argument of the instance HasAtlas.\ab{}isChartCovered, whose body does not use it; stated without it\eli
+\li{0}{--}entry 161: the same question for the def EtaleChart.\ab{}comap; stated without it\eli
+\li{0}{--}entry 44: the coverage list records the class inductive New.\ab{}Variety.\ab{}HasProjEmbedding under the written name 'inductive'\eli
+\li{0}{--}entries 167, 168: Comparison.\ab{}pull (Etale/\ab{}Basic.\ab{}lean:179) read in its first lines only\eli
+\uhead{G105: Galois coverings, a smoothness criterion, matrix and unitary groups, Bessel groups, characters of profinite groups (vol. 10, p. 609)}
+\li{0}{--}entries 64, 66, 114: the text does not show which section instance binders in scope the elaborated instance keeps\eli
+\li{0}{--}entries 65, 113: the sigma-algebra in the statement is found by instance search and is not shown\eli
+\li{0}{--}entries 174, 175: the list prints namespace (none); the file places them in namespace New\eli
+\li{0}{--}CongruenceSubgroups.\ab{}lean lines 128 and 145: deriving instance lines create instances that the list does not contain\eli
+\uhead{G106: Finite group characters, tensor chains, eigenvalues, hermitian matrices and integral lattices: background linear algebra (vol. 10, p. 662)}
+\li{0}{--}entries 130, 145, 155, 156: the matrix norm is taken to be the L2 operator norm from the open line and the head note, not from the statement text\eli
+\li{0}{--}entries 49, 56: whether the section variable [Finite G] is an argument of the definition or structure is not shown by the text\eli
+\uhead{G107: Matrix analysis: minors, Gram determinants, Hermite forms, partner blocks, polar decomposition, block embeddings (vol. 10, p. 713)}
+\li{0}{--}entry 67: the meaning of LinearMap.\ab{}normDet rests on the docstring and head note; no definition found in the clone\eli
+\li{0}{--}entry 85: \code{g.\ab{}map σ} for g in GL n S is read as GeneralLinearGroup.\ab{}map \fbm{σ} g; the elaboration of the dot notation is not visible in the text\eli
+\li{0}{--}entry 1: stands before the line \code{open Norms.\ab{}Frobenius}; the normed structure on matrices used by HasDerivAt there is not shown in the file\eli
+\uhead{G108: Fibre and Haar measures, quadric disintegrations, and arithmetic of CM and imaginary quadratic fields (vol. 10, p. 761)}
+\li{0}{--}entry 37: whether the sigma-finiteness binder of line 152 is an argument of the class HasGaussianIntegral is not shown by the text\eli
+\li{0}{--}entry 65: content of Mathlib's IsOpenUnits not opened\eli
+\li{0}{--}entry 117: the topology and measurable structure on U T come from instance search\eli
+\li{0}{--}entry 201: the element y with y\textasciicircum{}2 = -d in embOfPrimitiveRoot is an implicit argument (a Gauss sum by the docstring and the rewriting lemma)\eli
+\li{0}{--}definitions: whether unused instance binders of variable lines are arguments is not shown by the text\eli
+\uhead{G109: CM criteria, coefficient rings, lattice indices and covolumes, \fbm{ℓ}-adic and Gauss valuations (vol. 10, p. 822)}
+\li{0}{--}entry 106: the meaning of Polynomial.\ab{}Splits over a ring is Mathlib's and was not opened\eli
+\li{0}{--}entries 29, 40, 89, 139: the names compactSpace, genIndex.\ab{}apply\_\ab{}ne\_\ab{}zero\_\ab{}iff, isOpen\_\ab{}iff, sub\_\ab{}one\_\ab{}dvd\_\ab{}natCast\_\ab{}of\_\ab{}pow\_\ab{}eq\_\ab{}one were not found in the clone and are taken as standard library\eli
+\li{0}{--}Mathlib is not in the clone: glosses of Mathlib notions are from memory\eli

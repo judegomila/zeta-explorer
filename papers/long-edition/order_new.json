@@ -1,0 +1,2710 @@
+{
+ "source": "lsernau/grh-lean @72fead10, grh/ (readable edition)",
+ "order": "The order of the argument: the topic table of GUIDE.md section 1, which is the order of CONTENTS.md part New; inside a topic, the subfolders in the order of that table. G001 (Statements, Main, New/Main) is read first, as GUIDE.md section 1 says. The statement grh is the last declaration of G004; G002 to G004 hold the criterion, the data, Theorems A and B and the main inequality, and the later topics prove what these use.",
+ "stages": "stage 1 = G001 to G004 (every statement checked independently); stage 2 = the rest (SCOPE.md 5.4)",
+ "units": 57,
+ "lines": 192036,
+ "declarations": 9190,
+ "topics": [
+  {
+   "topic": "Statements and final theorems",
+   "stage": 1,
+   "units": [
+    {
+     "position": 1,
+     "id": "G001",
+     "folder": "src",
+     "role": "top: Statements and final theorems",
+     "titles": [
+      "The four statements in Mathlib's terms",
+      "The five theorems",
+      "From non-vanishing in Re s > 1/2 to zeros on the critical line"
+     ],
+     "files": [
+      {
+       "path": "src/Statements.lean",
+       "lines": 16,
+       "declarations": 4
+      },
+      {
+       "path": "src/Main.lean",
+       "lines": 22,
+       "declarations": 5
+      },
+      {
+       "path": "src/New/Main.lean",
+       "lines": 65,
+       "declarations": 2
+      }
+     ],
+     "lines": 103,
+     "declarations": 11,
+     "theorems": 5,
+     "spine_files": 1
+    }
+   ]
+  },
+  {
+   "topic": "The theorem and its reduction",
+   "stage": 1,
+   "units": [
+    {
+     "position": 2,
+     "id": "G002",
+     "folder": "src/New/Reduction",
+     "role": "New (the argument): The theorem and its reduction / From a one-sided bound to the zeros; Lattices, colength and heights; The data",
+     "titles": [
+      "A weighted prime-counting error term and its poles at zeros of L-functions",
+      "The one-sided criterion for a zero-free half-plane",
+      "The prime number theorem for the remainders `R_q`",
+      "Colength of modules, and endomorphisms surjective up to a bounded colength",
+      "The height of a family over all places: products, monotonicity and the product formula",
+      "Twisted lattices",
+      "The parameters q₀ and d, the field E = K(ζ), its infinite places and its roots of unity",
+      "Admissible data"
+     ],
+     "files": [
+      {
+       "path": "src/New/Reduction/Zeros/PrimeError.lean",
+       "lines": 445,
+       "declarations": 24
+      },
+      {
+       "path": "src/New/Reduction/Zeros/Criterion.lean",
+       "lines": 91,
+       "declarations": 1
+      },
+      {
+       "path": "src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
+       "lines": 239,
+       "declarations": 12
+      },
+      {
+       "path": "src/New/Reduction/Lattices/Colength.lean",
+       "lines": 264,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/Reduction/Lattices/Heights.lean",
+       "lines": 234,
+       "declarations": 14
+      },
+      {
+       "path": "src/New/Reduction/Lattices/TwistedLattice.lean",
+       "lines": 516,
+       "declarations": 35
+      },
+      {
+       "path": "src/New/Reduction/Data/FieldsAndPlaces.lean",
+       "lines": 526,
+       "declarations": 55
+      },
+      {
+       "path": "src/New/Reduction/Data/AdmissibleData.lean",
+       "lines": 362,
+       "declarations": 37
+      }
+     ],
+     "lines": 2677,
+     "declarations": 193,
+     "theorems": 4,
+     "spine_files": 7
+    },
+    {
+     "position": 3,
+     "id": "G003",
+     "folder": "src/New/Reduction",
+     "role": "New (the argument): The theorem and its reduction / The data; Three theorems and the main inequality",
+     "titles": [
+      "Logarithmic bounds for the sizes of the data",
+      "Admissible data exist at every large x",
+      "Weight bounds, the level N, and twists and m-fold twists for chains of lifts",
+      "Sizes of the data",
+      "Prime sums: main amount, expected value and total remainder",
+      "The target forms as a twisted lattice",
+      "Theorem A (short forms) and Theorem B (enough forms)",
+      "The main inequality"
+     ],
+     "files": [
+      {
+       "path": "src/New/Reduction/Data/Magnitudes.lean",
+       "lines": 612,
+       "declarations": 85
+      },
+      {
+       "path": "src/New/Reduction/Data/Existence.lean",
+       "lines": 925,
+       "declarations": 40
+      },
+      {
+       "path": "src/New/Reduction/Data/LevelAndTwists.lean",
+       "lines": 395,
+       "declarations": 42
+      },
+      {
+       "path": "src/New/Reduction/Data/Sizes.lean",
+       "lines": 239,
+       "declarations": 20
+      },
+      {
+       "path": "src/New/Reduction/PrimeSums.lean",
+       "lines": 301,
+       "declarations": 22
+      },
+      {
+       "path": "src/New/Reduction/IntegralTargetForms.lean",
+       "lines": 120,
+       "declarations": 7
+      },
+      {
+       "path": "src/New/Reduction/ShortAndEnough.lean",
+       "lines": 457,
+       "declarations": 30
+      },
+      {
+       "path": "src/New/Reduction/MainInequality.lean",
+       "lines": 158,
+       "declarations": 1
+      }
+     ],
+     "lines": 3207,
+     "declarations": 247,
+     "theorems": 7,
+     "spine_files": 6
+    },
+    {
+     "position": 4,
+     "id": "G004",
+     "folder": "src/New/Reduction",
+     "role": "New (the argument): The theorem and its reduction / Three theorems and the main inequality",
+     "titles": [
+      "The one-sided bound, and the theorem in half-plane form"
+     ],
+     "files": [
+      {
+       "path": "src/New/Reduction/OneSidedBound.lean",
+       "lines": 269,
+       "declarations": 9
+      }
+     ],
+     "lines": 269,
+     "declarations": 9,
+     "theorems": 2,
+     "spine_files": 1
+    }
+   ]
+  },
+  {
+   "topic": "Derivatives of theta functions",
+   "stage": 2,
+   "units": [
+    {
+     "position": 5,
+     "id": "G005",
+     "folder": "src/New/Derivatives",
+     "role": "New (the argument): Derivatives of theta functions / Derivatives that count primes; The field and its characters",
+     "titles": [
+      "The change of directions",
+      "Couplings and the normal form",
+      "Divisibility of the jets of a series with the normal form along products of minors",
+      "Different and prime decomposition of the CM field E = K(ζ)",
+      "Weil data of the CM field E = K(ζ) and the number s₀",
+      "Chosen places, characters of given weight, finiteness of pairs and sizes of the different"
+     ],
+     "files": [
+      {
+       "path": "src/New/Derivatives/Divisibility/NullFrames.lean",
+       "lines": 447,
+       "declarations": 24
+      },
+      {
+       "path": "src/New/Derivatives/Divisibility/NormalForm.lean",
+       "lines": 419,
+       "declarations": 30
+      },
+      {
+       "path": "src/New/Derivatives/Divisibility/Count.lean",
+       "lines": 829,
+       "declarations": 40
+      },
+      {
+       "path": "src/New/Derivatives/Field/PrimeDecomposition.lean",
+       "lines": 878,
+       "declarations": 82
+      },
+      {
+       "path": "src/New/Derivatives/Field/WeilData.lean",
+       "lines": 545,
+       "declarations": 36
+      },
+      {
+       "path": "src/New/Derivatives/Field/ChosenPlaces.lean",
+       "lines": 455,
+       "declarations": 34
+      }
+     ],
+     "lines": 3573,
+     "declarations": 246,
+     "theorems": 5,
+     "spine_files": 1
+    },
+    {
+     "position": 6,
+     "id": "G006",
+     "folder": "src/New/Derivatives",
+     "role": "New (the argument): Derivatives of theta functions / The formal group and the exponential factor; The integral vacuum",
+     "titles": [
+      "Frobenius congruence for `θ` and the coefficient of `z ^ (p - 1)` in `x`",
+      "The exponent on one curve",
+      "Resolutions of the identity and power series in the compositions `y(μ_i z)`",
+      "The normal form of theta products at non-split primes",
+      "Scale of theta Taylor series, tight frames, jet series along lines",
+      "The integral vacuum θ°: integrality and bounds of its values, standard data at p",
+      "Integrality of jets of theta products and stability of standard data",
+      "The scale of the Taylor series of a vector"
+     ],
+     "files": [
+      {
+       "path": "src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean",
+       "lines": 431,
+       "declarations": 20
+      },
+      {
+       "path": "src/New/Derivatives/FormalGroup/Exponent.lean",
+       "lines": 749,
+       "declarations": 40
+      },
+      {
+       "path": "src/New/Derivatives/FormalGroup/Resolution.lean",
+       "lines": 255,
+       "declarations": 16
+      },
+      {
+       "path": "src/New/Derivatives/FormalGroup/ThetaProducts.lean",
+       "lines": 479,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Derivatives/Vacuum/TightFrames.lean",
+       "lines": 933,
+       "declarations": 49
+      },
+      {
+       "path": "src/New/Derivatives/Vacuum/IntegralVacuum.lean",
+       "lines": 656,
+       "declarations": 36
+      },
+      {
+       "path": "src/New/Derivatives/Vacuum/JetIntegrality.lean",
+       "lines": 326,
+       "declarations": 18
+      },
+      {
+       "path": "src/New/Derivatives/Vacuum/Scale.lean",
+       "lines": 154,
+       "declarations": 6
+      }
+     ],
+     "lines": 3983,
+     "declarations": 202,
+     "theorems": 2,
+     "spine_files": 1
+    },
+    {
+     "position": 7,
+     "id": "G007",
+     "folder": "src/New/Derivatives",
+     "role": "New (the argument): Derivatives of theta functions / The integral vacuum; The bound is attained",
+     "titles": [
+      "Tight frames in `𝔞₀`",
+      "Standard data as products of theta functions of the curve",
+      "Integrality and divisibility of the derivatives of standard data",
+      "Derivatives of integral expansions",
+      "Least valuations of coefficients of theta products",
+      "Least valuations along couplings",
+      "Near pairs of `b`-places and the losses in the sharpness bound",
+      "The valuation bound `v(l!) + val₁₂(l) ≤ S_p + 2 ∑ v(B_τ)` for every prime"
+     ],
+     "files": [
+      {
+       "path": "src/New/Derivatives/Vacuum/ShortVectors.lean",
+       "lines": 809,
+       "declarations": 47
+      },
+      {
+       "path": "src/New/Derivatives/Vacuum/StandardDataProducts.lean",
+       "lines": 552,
+       "declarations": 21
+      },
+      {
+       "path": "src/New/Derivatives/Vacuum/Divisibility.lean",
+       "lines": 275,
+       "declarations": 6
+      },
+      {
+       "path": "src/New/Derivatives/Sharpness/OneCurve.lean",
+       "lines": 354,
+       "declarations": 20
+      },
+      {
+       "path": "src/New/Derivatives/Sharpness/LeastValuation.lean",
+       "lines": 613,
+       "declarations": 36
+      },
+      {
+       "path": "src/New/Derivatives/Sharpness/Couplings.lean",
+       "lines": 623,
+       "declarations": 31
+      },
+      {
+       "path": "src/New/Derivatives/Sharpness/NearPairs.lean",
+       "lines": 472,
+       "declarations": 41
+      },
+      {
+       "path": "src/New/Derivatives/Sharpness/Cases.lean",
+       "lines": 690,
+       "declarations": 35
+      }
+     ],
+     "lines": 4388,
+     "declarations": 237,
+     "theorems": 6,
+     "spine_files": 0
+    },
+    {
+     "position": 8,
+     "id": "G008",
+     "folder": "src/New/Derivatives/Sharpness",
+     "role": "New (the argument): Derivatives of theta functions / The bound is attained",
+     "titles": [
+      "Sharpness of the valuation bound"
+     ],
+     "files": [
+      {
+       "path": "src/New/Derivatives/Sharpness/BoundAttained.lean",
+       "lines": 447,
+       "declarations": 15
+      }
+     ],
+     "lines": 447,
+     "declarations": 15,
+     "theorems": 1,
+     "spine_files": 1
+    }
+   ]
+  },
+  {
+   "topic": "Upper bound: a composite lift",
+   "stage": 2,
+   "units": [
+    {
+     "position": 9,
+     "id": "G009",
+     "folder": "src/New/UpperBound",
+     "role": "New (the argument): Upper bound: a composite lift / Theta kernels between definite spaces; Source forms, target forms and chains of lifts",
+     "titles": [
+      "Galois conjugates of jets of theta functions and archimedean bounds for jets",
+      "p-adic gauge bounds for one theta lift and data from functions modulo an ideal",
+      "Rational equivariance, integrality and size of definite theta kernels",
+      "Inserting a block into a parameter",
+      "Direct and mirror data modulo `N`, and the operator `Up`",
+      "Descent pairs: descent data for theta lifts to definite unitary groups"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean",
+       "lines": 896,
+       "declarations": 33
+      },
+      {
+       "path": "src/New/UpperBound/Kernels/ThetaLiftGauge.lean",
+       "lines": 562,
+       "declarations": 22
+      },
+      {
+       "path": "src/New/UpperBound/Kernels/DefiniteKernelSize.lean",
+       "lines": 374,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/UpperBound/Objects/InsertBlock.lean",
+       "lines": 336,
+       "declarations": 28
+      },
+      {
+       "path": "src/New/UpperBound/Objects/LiftLawsModuloN.lean",
+       "lines": 936,
+       "declarations": 73
+      },
+      {
+       "path": "src/New/UpperBound/Objects/AuxiliaryPair.lean",
+       "lines": 1141,
+       "declarations": 73
+      }
+     ],
+     "lines": 4245,
+     "declarations": 244,
+     "theorems": 6,
+     "spine_files": 1
+    },
+    {
+     "position": 10,
+     "id": "G010",
+     "folder": "src/New/UpperBound/Objects",
+     "role": "New (the argument): Upper bound: a composite lift / Source forms, target forms and chains of lifts",
+     "titles": [
+      "Good labels, index types of hermitian spaces, the group 𝖦 and idempotent e₀",
+      "Harish-Chandra parameters, weights and lift diagrams of the definite spaces",
+      "Chains of theta lifts, jointly invariant combinations, and free levels",
+      "Index sets, signs and parameters of the grids; the parameters of every step correspond"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/Objects/LabelsAndIndexTypes.lean",
+       "lines": 427,
+       "declarations": 40
+      },
+      {
+       "path": "src/New/UpperBound/Objects/Weights.lean",
+       "lines": 659,
+       "declarations": 61
+      },
+      {
+       "path": "src/New/UpperBound/Objects/LiftChains.lean",
+       "lines": 628,
+       "declarations": 42
+      },
+      {
+       "path": "src/New/UpperBound/Objects/Parameters.lean",
+       "lines": 991,
+       "declarations": 66
+      }
+     ],
+     "lines": 2705,
+     "declarations": 209,
+     "theorems": 4,
+     "spine_files": 1
+    },
+    {
+     "position": 11,
+     "id": "G011",
+     "folder": "src/New/UpperBound/Objects",
+     "role": "New (the argument): Upper bound: a composite lift / Source forms, target forms and chains of lifts",
+     "titles": [
+      "Levels of the chain, chain data, and the composite lift",
+      "Spaces Y_j and W_j, the forms on them, and the target parameter",
+      "The chain of theta lifts ι_μ along the spaces Y_j: level, character and 𝖦-equivariance",
+      "The Poincaré map",
+      "Characters of the lifts of the chain above the level N"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/Objects/Columns.lean",
+       "lines": 1012,
+       "declarations": 78
+      },
+      {
+       "path": "src/New/UpperBound/Objects/Rows.lean",
+       "lines": 874,
+       "declarations": 57
+      },
+      {
+       "path": "src/New/UpperBound/Objects/RowChain.lean",
+       "lines": 457,
+       "declarations": 28
+      },
+      {
+       "path": "src/New/UpperBound/Objects/PoincareMap.lean",
+       "lines": 259,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/UpperBound/Objects/CharactersAtLevel.lean",
+       "lines": 200,
+       "declarations": 9
+      }
+     ],
+     "lines": 2802,
+     "declarations": 189,
+     "theorems": 10,
+     "spine_files": 4
+    },
+    {
+     "position": 12,
+     "id": "G012",
+     "folder": "src/New/UpperBound/Seesaw",
+     "role": "New (the argument): Upper bound: a composite lift / The seesaw identity",
+     "titles": [
+      "Integrals over a quotient as finite sums over cosets with controlled multiplicity",
+      "Graded lattices, integrality away from q and admissible combinations of translates",
+      "The standard lattice of a graded space, line by line",
+      "Congruence levels inside the stabilizer of a glued lattice",
+      "Bounds for the lattices of points on graded spaces",
+      "Finite zero terms and the evaluation of pairs of edges in the tower of spaces `Y_k`",
+      "The shift at a nonzero constant term maps lattices into lattices",
+      "Valuations of the chosen ideles, and lattices and levels at the chosen places"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/Seesaw/IntegralAsCosetSum.lean",
+       "lines": 426,
+       "declarations": 13
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/AdmissibleCombinations.lean",
+       "lines": 907,
+       "declarations": 44
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/StandardLines.lean",
+       "lines": 569,
+       "declarations": 27
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/GluedLevel.lean",
+       "lines": 165,
+       "declarations": 4
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/Sandwich.lean",
+       "lines": 267,
+       "declarations": 11
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/EdgePairEvaluation.lean",
+       "lines": 1199,
+       "declarations": 62
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/Frequency.lean",
+       "lines": 346,
+       "declarations": 11
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/LevelIdeles.lean",
+       "lines": 154,
+       "declarations": 6
+      }
+     ],
+     "lines": 4033,
+     "declarations": 178,
+     "theorems": 0,
+     "spine_files": 1
+    },
+    {
+     "position": 13,
+     "id": "G013",
+     "folder": "src/New/UpperBound/Seesaw",
+     "role": "New (the argument): Upper bound: a composite lift / The seesaw identity",
+     "titles": [
+      "The neighbour lattice of a pair of edges",
+      "The vacuum of the neighbour lattice",
+      "Finite evaluation of edge pairs takes translates of the vacuum to admissible combinations",
+      "Evaluated data as admissible combinations of glued translates of the vacuum",
+      "Unfolding the chain of lifts: double lifts and the functions of the unfolding",
+      "The outer variables: finitely many classes, with weights"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/Seesaw/NeighbourLattice.lean",
+       "lines": 1041,
+       "declarations": 78
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/NeighbourVacuum.lean",
+       "lines": 379,
+       "declarations": 14
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/AdmissibleEvaluation.lean",
+       "lines": 812,
+       "declarations": 32
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/GoodDatum.lean",
+       "lines": 575,
+       "declarations": 22
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/UnfoldingStages.lean",
+       "lines": 1170,
+       "declarations": 43
+      },
+      {
+       "path": "src/New/UpperBound/Seesaw/Cut.lean",
+       "lines": 373,
+       "declarations": 21
+      }
+     ],
+     "lines": 4350,
+     "declarations": 210,
+     "theorems": 2,
+     "spine_files": 0
+    },
+    {
+     "position": 14,
+     "id": "G014",
+     "folder": "src/New/UpperBound",
+     "role": "New (the argument): Upper bound: a composite lift / The seesaw identity; Divisibility of the composite lift",
+     "titles": [
+      "The seesaw identity and the top of the chain",
+      "A lower bound for the divisibility bound by the gain",
+      "Marked primes above `p`, full marks and the scaled Hecke operator",
+      "p-adic gauge bounds for chains of theta lifts and restrictions to `Y_m`",
+      "Valuations of lifts at non-split primes",
+      "Elementary divisor bound for the scaled Hecke operator via edges"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/Seesaw/SeesawIdentity.lean",
+       "lines": 666,
+       "declarations": 23
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/JetExponent.lean",
+       "lines": 560,
+       "declarations": 29
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/MarkedPrimes.lean",
+       "lines": 560,
+       "declarations": 42
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/ChainValuation.lean",
+       "lines": 456,
+       "declarations": 13
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean",
+       "lines": 1029,
+       "declarations": 33
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/HeckeEdges.lean",
+       "lines": 868,
+       "declarations": 39
+      }
+     ],
+     "lines": 4139,
+     "declarations": 179,
+     "theorems": 4,
+     "spine_files": 1
+    },
+    {
+     "position": 15,
+     "id": "G015",
+     "folder": "src/New/UpperBound/Divisibility",
+     "role": "New (the argument): Upper bound: a composite lift / Divisibility of the composite lift",
+     "titles": [
+      "Elementary divisors of one scaled Hecke operator on the integral source forms",
+      "The places `Σ_N` above N and the set-up at p = N",
+      "Two invariant sums of translates attached to a chain datum",
+      "N-adic valuation of the lifts between the X_j at the level prime N",
+      "The colength of source forms at p = N",
+      "The divisibility of the composite lift at each prime"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/Divisibility/MarkOperator.lean",
+       "lines": 416,
+       "declarations": 13
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/SetupAtLevel.lean",
+       "lines": 333,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/ChainDatumExpansion.lean",
+       "lines": 435,
+       "declarations": 23
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/ValuationAtLevel.lean",
+       "lines": 561,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/ColengthAtLevel.lean",
+       "lines": 292,
+       "declarations": 11
+      },
+      {
+       "path": "src/New/UpperBound/Divisibility/LocalDivisibility.lean",
+       "lines": 528,
+       "declarations": 16
+      }
+     ],
+     "lines": 2565,
+     "declarations": 101,
+     "theorems": 9,
+     "spine_files": 3
+    },
+    {
+     "position": 16,
+     "id": "G016",
+     "folder": "src/New/UpperBound",
+     "role": "New (the argument): Upper bound: a composite lift / Size of the composite lift; short source forms; Elementary divisors of a Hecke operator",
+     "titles": [
+      "Prime-by-prime divisibility measures; short forms span the ramified source forms",
+      "Explicit bound for the number of classes in the genus",
+      "Numerical inequalities between the parameters of the data",
+      "Archimedean size of the composite lift, and passage to target forms by the good projection",
+      "Frobenius cycles, the twisted action of GL_k(W), depth and defect",
+      "Gauss filtrations, Stepanov's count and the root lemma"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/Size/ShortColumns.lean",
+       "lines": 1017,
+       "declarations": 62
+      },
+      {
+       "path": "src/New/UpperBound/Size/ClassCount.lean",
+       "lines": 190,
+       "declarations": 5
+      },
+      {
+       "path": "src/New/UpperBound/Size/Estimates.lean",
+       "lines": 399,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/UpperBound/Size/ArchimedeanSize.lean",
+       "lines": 565,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/TwistingData.lean",
+       "lines": 445,
+       "declarations": 37
+      },
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/RootLemma.lean",
+       "lines": 1069,
+       "declarations": 94
+      }
+     ],
+     "lines": 3685,
+     "declarations": 236,
+     "theorems": 4,
+     "spine_files": 3
+    },
+    {
+     "position": 17,
+     "id": "G017",
+     "folder": "src/New/UpperBound/ElementaryDivisors",
+     "role": "New (the argument): Upper bound: a composite lift / Elementary divisors of a Hecke operator",
+     "titles": [
+      "An average on polynomials in the entries of a matrix",
+      "Edges, halfway lattices and duality",
+      "Few forms have only deep translates",
+      "The substitution by Frobenius powers of generic matrices; weight and defect",
+      "Averaging: removing the terms of large defect in all Levi translates at once"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean",
+       "lines": 971,
+       "declarations": 67
+      },
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/Edges.lean",
+       "lines": 813,
+       "declarations": 42
+      },
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/Depth.lean",
+       "lines": 799,
+       "declarations": 35
+      },
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean",
+       "lines": 821,
+       "declarations": 41
+      },
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/AveragingMap.lean",
+       "lines": 622,
+       "declarations": 26
+      }
+     ],
+     "lines": 4026,
+     "declarations": 211,
+     "theorems": 16,
+     "spine_files": 1
+    },
+    {
+     "position": 18,
+     "id": "G018",
+     "folder": "src/New/UpperBound/ElementaryDivisors",
+     "role": "New (the argument): Upper bound: a composite lift / Elementary divisors of a Hecke operator",
+     "titles": [
+      "The Pieri cone, the step map and the slab: interlacing and volume of the cone",
+      "The dimension of the forms of bounded defect",
+      "Elementary divisors of the edge Hecke operator"
+     ],
+     "files": [
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/PieriCone.lean",
+       "lines": 531,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/DefectCount.lean",
+       "lines": 987,
+       "declarations": 34
+      },
+      {
+       "path": "src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean",
+       "lines": 1250,
+       "declarations": 55
+      }
+     ],
+     "lines": 2768,
+     "declarations": 108,
+     "theorems": 4,
+     "spine_files": 1
+    }
+   ]
+  },
+  {
+   "topic": "Spanning: a second moment",
+   "stage": 2,
+   "units": [
+    {
+     "position": 19,
+     "id": "G019",
+     "folder": "src/New/Spanning",
+     "role": "New (the argument): Spanning: a second moment / The second moment and the spanning theorem; Equality of multiplicities; Measures and Bessel functions",
+     "titles": [
+      "Functions of positive type and singular minors",
+      "Few translates fill",
+      "The dimension of the target and one good translate of the Poincaré map",
+      "Spherical Hecke operators away from the level, and eigensystems",
+      "Equality of multiplicities",
+      "Bessel systems at a real place: length and norm bounds, lattice basis, discriminant",
+      "The Gram section γ_Z of the frame Gram matrix map on the unitary group G₁"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/SecondMoment/PositiveType.lean",
+       "lines": 211,
+       "declarations": 8
+      },
+      {
+       "path": "src/New/Spanning/SecondMoment/FewTranslates.lean",
+       "lines": 551,
+       "declarations": 33
+      },
+      {
+       "path": "src/New/Spanning/SecondMoment/SpanningTheorem.lean",
+       "lines": 368,
+       "declarations": 22
+      },
+      {
+       "path": "src/New/Spanning/Multiplicities/HeckeEigensystems.lean",
+       "lines": 490,
+       "declarations": 40
+      },
+      {
+       "path": "src/New/Spanning/Multiplicities/EqualMultiplicities.lean",
+       "lines": 412,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Spanning/Bessel/Basic.lean",
+       "lines": 1057,
+       "declarations": 74
+      },
+      {
+       "path": "src/New/Spanning/Bessel/GramSection.lean",
+       "lines": 692,
+       "declarations": 51
+      }
+     ],
+     "lines": 3781,
+     "declarations": 245,
+     "theorems": 33,
+     "spine_files": 2
+    },
+    {
+     "position": 20,
+     "id": "G020",
+     "folder": "src/New/Spanning/Bessel",
+     "role": "New (the argument): Spanning: a second moment / Measures and Bessel functions",
+     "titles": [
+      "Normalisation of a Bessel function and of its cut",
+      "The mean value inequality over the Gram matrix of two frames",
+      "Unfolding bounds over G₁ and the L² bound at the section γ_Z via Sobolev",
+      "The group of the Bessel period at a real place",
+      "Bounds near a point of Ω and the open cell bound for a Bessel system",
+      "One pairing on the open cell, at all places together",
+      "Bessel systems of discrete series type and a Bessel function large at a point",
+      "The Bessel function at a real place: decay and cut",
+      "Schur's bound for a Bessel function and its derivatives"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Bessel/Orthonormality.lean",
+       "lines": 217,
+       "declarations": 6
+      },
+      {
+       "path": "src/New/Spanning/Bessel/MeanValue.lean",
+       "lines": 621,
+       "declarations": 35
+      },
+      {
+       "path": "src/New/Spanning/Bessel/SobolevBound.lean",
+       "lines": 655,
+       "declarations": 26
+      },
+      {
+       "path": "src/New/Spanning/Bessel/Average.lean",
+       "lines": 161,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Spanning/Bessel/OpenCellBound.lean",
+       "lines": 725,
+       "declarations": 25
+      },
+      {
+       "path": "src/New/Spanning/Bessel/OpenCellPairing.lean",
+       "lines": 274,
+       "declarations": 10
+      },
+      {
+       "path": "src/New/Spanning/Bessel/LargeFunction.lean",
+       "lines": 771,
+       "declarations": 36
+      },
+      {
+       "path": "src/New/Spanning/Bessel/CutTailBound.lean",
+       "lines": 465,
+       "declarations": 23
+      },
+      {
+       "path": "src/New/Spanning/Bessel/SchurBound.lean",
+       "lines": 323,
+       "declarations": 10
+      }
+     ],
+     "lines": 4212,
+     "declarations": 188,
+     "theorems": 40,
+     "spine_files": 1
+    },
+    {
+     "position": 21,
+     "id": "G021",
+     "folder": "src/New/Spanning",
+     "role": "New (the argument): Spanning: a second moment / Measures and Bessel functions; Unfolding, and the proof of the moments",
+     "titles": [
+      "Filling data from admissible data, with Bessel systems at the real places",
+      "The data, standing hypotheses and amplitudes of the filling theorem",
+      "Bessel data: level subgroup, Eichler maps and strong approximation for the unipotent group",
+      "Near terms in the filling theorem: frames, cell ranks, nearness and integrality"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Bessel/FillingData.lean",
+       "lines": 552,
+       "declarations": 21
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/Setup.lean",
+       "lines": 761,
+       "declarations": 85
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/BesselLevelStructure.lean",
+       "lines": 949,
+       "declarations": 65
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/Terms.lean",
+       "lines": 628,
+       "declarations": 55
+      }
+     ],
+     "lines": 2890,
+     "declarations": 226,
+     "theorems": 3,
+     "spine_files": 1
+    },
+    {
+     "position": 22,
+     "id": "G022",
+     "folder": "src/New/Spanning/Unfolding",
+     "role": "New (the argument): Spanning: a second moment / Unfolding, and the proof of the moments",
+     "titles": [
+      "Links of isometries, the link isometry Υ_γ, and invariance under `besselU`",
+      "Eichler-type unipotent elements, colouring bounds and reduced points",
+      "Class cutoffs and counting frames in boxes",
+      "The Bessel kernel and the integral of a class cutoff over the real unipotent group",
+      "Sums of amplitudes over blocks"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Unfolding/Link.lean",
+       "lines": 944,
+       "declarations": 73
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/ReducedPoints.lean",
+       "lines": 670,
+       "declarations": 16
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/Packing.lean",
+       "lines": 538,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/CutoffIntegral.lean",
+       "lines": 749,
+       "declarations": 39
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/AmplitudeSums.lean",
+       "lines": 953,
+       "declarations": 37
+      }
+     ],
+     "lines": 3854,
+     "declarations": 182,
+     "theorems": 15,
+     "spine_files": 0
+    },
+    {
+     "position": 23,
+     "id": "G023",
+     "folder": "src/New/Spanning/Unfolding",
+     "role": "New (the argument): Spanning: a second moment / Unfolding, and the proof of the moments",
+     "titles": [
+      "Residue lifts, lattice charts and common flag vectors: which filling terms contribute",
+      "The finite groups `Ū`, `H̄` and `R̄`",
+      "The structure of a term",
+      "The expansion of the squares and the second moment near the Bessel subgroup",
+      "The second moment over the whole group"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Unfolding/Climbing.lean",
+       "lines": 1286,
+       "declarations": 71
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/ReducedGroups.lean",
+       "lines": 631,
+       "declarations": 40
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/TermStructure.lean",
+       "lines": 897,
+       "declarations": 79
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/SquareExpansion.lean",
+       "lines": 698,
+       "declarations": 38
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/MomentBounds.lean",
+       "lines": 517,
+       "declarations": 16
+      }
+     ],
+     "lines": 4029,
+     "declarations": 244,
+     "theorems": 30,
+     "spine_files": 1
+    },
+    {
+     "position": 24,
+     "id": "G024",
+     "folder": "src/New/Spanning/Unfolding",
+     "role": "New (the argument): Spanning: a second moment / Unfolding, and the proof of the moments",
+     "titles": [
+      "The second moments of the operators `P* s P`, and good forms",
+      "Poincaré series of fitting spaces, unfolding, Petersson products and source form coordinates",
+      "The Bessel function as an integral over `R(F_∞)`",
+      "Masses of spheres and of frames",
+      "Filling data for admissible data: fit to Y₀, Bessel bounds, standing hypotheses"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Unfolding/Moments.lean",
+       "lines": 1253,
+       "declarations": 40
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/PoincareSeries.lean",
+       "lines": 1027,
+       "declarations": 62
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/BesselFormula.lean",
+       "lines": 429,
+       "declarations": 25
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/FrameMass.lean",
+       "lines": 354,
+       "declarations": 24
+      },
+      {
+       "path": "src/New/Spanning/Unfolding/FillingAdmissible.lean",
+       "lines": 785,
+       "declarations": 29
+      }
+     ],
+     "lines": 3848,
+     "declarations": 180,
+     "theorems": 47,
+     "spine_files": 1
+    },
+    {
+     "position": 25,
+     "id": "G025",
+     "folder": "src/New/Spanning",
+     "role": "New (the argument): Spanning: a second moment / Unfolding, and the proof of the moments; The remaining terms",
+     "titles": [
+      "The Poincaré map as a Poincaré series of the Bessel function",
+      "Discriminants of sublattices, Siegel's lemma and a height zeta function of subspaces",
+      "The box",
+      "Links, lifts and gauges of a term",
+      "Frames of near terms: short shared vectors and moves between frames",
+      "The covolume of the lattice of columns"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Unfolding/SeriesPeriod.lean",
+       "lines": 755,
+       "declarations": 36
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/SiegelLemma.lean",
+       "lines": 685,
+       "declarations": 29
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/Box.lean",
+       "lines": 341,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/BorderedDeterminant.lean",
+       "lines": 784,
+       "declarations": 49
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/FrameCount.lean",
+       "lines": 737,
+       "declarations": 31
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/ColumnLattice.lean",
+       "lines": 275,
+       "declarations": 13
+      }
+     ],
+     "lines": 3577,
+     "declarations": 175,
+     "theorems": 8,
+     "spine_files": 0
+    },
+    {
+     "position": 26,
+     "id": "G026",
+     "folder": "src/New/Spanning/RemainingTerms",
+     "role": "New (the argument): Spanning: a second moment / The remaining terms",
+     "titles": [
+      "The weight of Schur's test at one real place",
+      "Schur's test: Cauchy–Schwarz and integration in stages",
+      "Discriminants of lattices and sums over sublattices",
+      "Near terms in the filling theorem: the bound for an orbit, the tail and the open-cell term",
+      "The data of a term and of a pair of terms",
+      "Orthogonal lifts and the two isotropic lists of a link",
+      "The lattice of a link"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/RemainingTerms/OneRealPlace.lean",
+       "lines": 1030,
+       "declarations": 61
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/SchurTest.lean",
+       "lines": 326,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/Discriminants.lean",
+       "lines": 734,
+       "declarations": 45
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/OrbitSize.lean",
+       "lines": 396,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/Data.lean",
+       "lines": 153,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/OrthogonalLifts.lean",
+       "lines": 505,
+       "declarations": 21
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/LinkLattice.lean",
+       "lines": 842,
+       "declarations": 31
+      }
+     ],
+     "lines": 3986,
+     "declarations": 205,
+     "theorems": 4,
+     "spine_files": 0
+    },
+    {
+     "position": 27,
+     "id": "G027",
+     "folder": "src/New/Spanning/RemainingTerms",
+     "role": "New (the argument): Spanning: a second moment / The remaining terms",
+     "titles": [
+      "The part in `X₀` of a frame, moves, and lifts of a lattice",
+      "Counting frames over a lattice of small discriminant",
+      "Sums over lattices of given corank and small discriminant",
+      "Schur's test for one orbit",
+      "Denominators: bases of `A⁺ / I_γ` and `γ A⁺ / I_γ`",
+      "The vectors `z⁺` and `Υ_γ⁻¹ z⁺`"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/RemainingTerms/FrameParts.lean",
+       "lines": 691,
+       "declarations": 34
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/FramesOverLattice.lean",
+       "lines": 608,
+       "declarations": 21
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/LatticesOfCorank.lean",
+       "lines": 828,
+       "declarations": 30
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/SchurOrbit.lean",
+       "lines": 1003,
+       "declarations": 35
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/Denominators.lean",
+       "lines": 246,
+       "declarations": 10
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/LinkVectors.lean",
+       "lines": 466,
+       "declarations": 28
+      }
+     ],
+     "lines": 3842,
+     "declarations": 158,
+     "theorems": 14,
+     "spine_files": 0
+    },
+    {
+     "position": 28,
+     "id": "G028",
+     "folder": "src/New/Spanning/RemainingTerms",
+     "role": "New (the argument): Spanning: a second moment / The remaining terms",
+     "titles": [
+      "The orbit bound: a bound for a block of amplitudes; the second moment of a set of terms",
+      "The cut: from the lattice of a link to the vectors common to two links",
+      "The gain: a discriminant bound for the common lattice of two terms over one block",
+      "The sum over pairs of near terms",
+      "The remaining terms: a bound for their sum"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/RemainingTerms/Size.lean",
+       "lines": 789,
+       "declarations": 23
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/Cut.lean",
+       "lines": 707,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/Gain.lean",
+       "lines": 921,
+       "declarations": 33
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/Count.lean",
+       "lines": 214,
+       "declarations": 8
+      },
+      {
+       "path": "src/New/Spanning/RemainingTerms/Sum.lean",
+       "lines": 836,
+       "declarations": 26
+      }
+     ],
+     "lines": 3467,
+     "declarations": 107,
+     "theorems": 9,
+     "spine_files": 1
+    },
+    {
+     "position": 29,
+     "id": "G029",
+     "folder": "src/New/Spanning/MainTerm",
+     "role": "New (the argument): Spanning: a second moment / The main term",
+     "titles": [
+      "Sieve systems over places: products, positivity and lower semicontinuity",
+      "The orbital integral at the finite places is a Kloosterman sum",
+      "Sums over frequencies",
+      "One-sided Poisson summation, sums over frequencies, and the sieve over all places",
+      "The place and level of a set of primes, orbit sums and the set of entries",
+      "Class sums as orbit sums, and unfolding at a set of primes"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/MainTerm/SieveSystem.lean",
+       "lines": 330,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/Spanning/MainTerm/KloostermanSum.lean",
+       "lines": 255,
+       "declarations": 12
+      },
+      {
+       "path": "src/New/Spanning/MainTerm/Frequencies.lean",
+       "lines": 282,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Spanning/MainTerm/GlobalSieve.lean",
+       "lines": 1206,
+       "declarations": 64
+      },
+      {
+       "path": "src/New/Spanning/MainTerm/FillingLevel.lean",
+       "lines": 558,
+       "declarations": 26
+      },
+      {
+       "path": "src/New/Spanning/MainTerm/GlobalToLocal.lean",
+       "lines": 942,
+       "declarations": 33
+      }
+     ],
+     "lines": 3573,
+     "declarations": 171,
+     "theorems": 20,
+     "spine_files": 1
+    },
+    {
+     "position": 30,
+     "id": "G030",
+     "folder": "src/New/Spanning",
+     "role": "New (the argument): Spanning: a second moment / The main term; Two frames at one place",
+     "titles": [
+      "Siegel's formula as an upper bound, and domination of class sums by the density at the last entry",
+      "The sieve system at the finite places",
+      "Main-term bound for the second moment over open reductions fixing given vectors",
+      "The share of non-allowed polynomials and the bad share",
+      "Sizes, lengths and balanced frames",
+      "Comparing the lengths at two points; minors and heads",
+      "Place data, floor measures and depth"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/MainTerm/SiegelTopBound.lean",
+       "lines": 968,
+       "declarations": 26
+      },
+      {
+       "path": "src/New/Spanning/MainTerm/FiniteSieveSystem.lean",
+       "lines": 332,
+       "declarations": 9
+      },
+      {
+       "path": "src/New/Spanning/MainTerm/EnergyEstimate.lean",
+       "lines": 686,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/Spanning/MainTerm/BadTypes.lean",
+       "lines": 274,
+       "declarations": 6
+      },
+      {
+       "path": "src/New/Spanning/Frames/Lengths.lean",
+       "lines": 639,
+       "declarations": 58
+      },
+      {
+       "path": "src/New/Spanning/Frames/TwoGauges.lean",
+       "lines": 435,
+       "declarations": 11
+      },
+      {
+       "path": "src/New/Spanning/Frames/Levels.lean",
+       "lines": 849,
+       "declarations": 51
+      }
+     ],
+     "lines": 4183,
+     "declarations": 176,
+     "theorems": 5,
+     "spine_files": 2
+    },
+    {
+     "position": 31,
+     "id": "G031",
+     "folder": "src/New/Spanning/Frames",
+     "role": "New (the argument): Spanning: a second moment / Two frames at one place",
+     "titles": [
+      "The scale, near points and partial correlations",
+      "Volumes on quadrics and on sections",
+      "Plancherel's formula on quadrics",
+      "Depth",
+      "The densities as integrals over pairs of frames",
+      "One frame"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Frames/Correlations.lean",
+       "lines": 566,
+       "declarations": 34
+      },
+      {
+       "path": "src/New/Spanning/Frames/QuadricVolumes.lean",
+       "lines": 558,
+       "declarations": 23
+      },
+      {
+       "path": "src/New/Spanning/Frames/QuadricPlancherel.lean",
+       "lines": 419,
+       "declarations": 10
+      },
+      {
+       "path": "src/New/Spanning/Frames/Depth.lean",
+       "lines": 917,
+       "declarations": 43
+      },
+      {
+       "path": "src/New/Spanning/Frames/Densities.lean",
+       "lines": 713,
+       "declarations": 31
+      },
+      {
+       "path": "src/New/Spanning/Frames/OneFrame.lean",
+       "lines": 790,
+       "declarations": 26
+      }
+     ],
+     "lines": 3963,
+     "declarations": 167,
+     "theorems": 18,
+     "spine_files": 0
+    },
+    {
+     "position": 32,
+     "id": "G032",
+     "folder": "src/New/Spanning/Frames",
+     "role": "New (the argument): Spanning: a second moment / Two frames at one place",
+     "titles": [
+      "Two frames: separation and the gains at one position",
+      "The sum over the shells",
+      "Floor measures at the complex place: Haar measure, place datum and gauge",
+      "Cut Bessel functions at ℂ: integration of the local estimates over shells",
+      "The normalized cell integral Ξ and the local bounds at ℂ for cut Bessel functions"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Frames/Gains.lean",
+       "lines": 1011,
+       "declarations": 21
+      },
+      {
+       "path": "src/New/Spanning/Frames/Shells.lean",
+       "lines": 283,
+       "declarations": 8
+      },
+      {
+       "path": "src/New/Spanning/Frames/RealPlaceGauge.lean",
+       "lines": 1337,
+       "declarations": 61
+      },
+      {
+       "path": "src/New/Spanning/Frames/RealShells.lean",
+       "lines": 744,
+       "declarations": 31
+      },
+      {
+       "path": "src/New/Spanning/Frames/RealBandLimits.lean",
+       "lines": 758,
+       "declarations": 26
+      }
+     ],
+     "lines": 4133,
+     "declarations": 147,
+     "theorems": 20,
+     "spine_files": 0
+    },
+    {
+     "position": 33,
+     "id": "G033",
+     "folder": "src/New/Spanning/Frames",
+     "role": "New (the argument): Spanning: a second moment / Two frames at one place",
+     "titles": [
+      "Place data and gauges at a finite place from the lattice of integral vectors",
+      "The Bessel vector at the finite places",
+      "Depth, heads and far positions at the finite places",
+      "Shells, decay and mass at the finite places",
+      "Fiber measures of the standard form, and the top quadric by its last entry",
+      "Scaled orbital integrals of the finite Bessel vector on the floor group"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Frames/StandardLevel.lean",
+       "lines": 1009,
+       "declarations": 42
+      },
+      {
+       "path": "src/New/Spanning/Frames/BesselVector.lean",
+       "lines": 699,
+       "declarations": 39
+      },
+      {
+       "path": "src/New/Spanning/Frames/FiniteDepth.lean",
+       "lines": 548,
+       "declarations": 13
+      },
+      {
+       "path": "src/New/Spanning/Frames/FiniteShells.lean",
+       "lines": 730,
+       "declarations": 22
+      },
+      {
+       "path": "src/New/Spanning/Frames/FiberMeasures.lean",
+       "lines": 524,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/Spanning/Frames/TopCorrelation.lean",
+       "lines": 760,
+       "declarations": 31
+      }
+     ],
+     "lines": 4270,
+     "declarations": 166,
+     "theorems": 77,
+     "spine_files": 0
+    },
+    {
+     "position": 34,
+     "id": "G034",
+     "folder": "src/New/Spanning/Frames",
+     "role": "New (the argument): Spanning: a second moment / Two frames at one place",
+     "titles": [
+      "The density at the last entry",
+      "Groups that fix given vectors at chosen places have a small mass integral"
+     ],
+     "files": [
+      {
+       "path": "src/New/Spanning/Frames/TopFloor.lean",
+       "lines": 746,
+       "declarations": 27
+      },
+      {
+       "path": "src/New/Spanning/Frames/FixedLines.lean",
+       "lines": 897,
+       "declarations": 36
+      }
+     ],
+     "lines": 1643,
+     "declarations": 63,
+     "theorems": 17,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "topic": "Lower bound: the determinant",
+   "stage": 2,
+   "units": [
+    {
+     "position": 35,
+     "id": "G035",
+     "folder": "src/New/Determinant",
+     "role": "New (the argument): Lower bound: the determinant / A twist for each prime; Norms of theta lifts; The exchange identity",
+     "titles": [
+      "The ratio of twisted to untwisted Hecke L-values, main pairs and regular families of twists",
+      "Theorem C: integral forms are long",
+      "The theta kernel of a descent pair with values in the weight representation",
+      "The lift Θ_W, its adjoint and its norm",
+      "Theta coefficients vanish off negative forms",
+      "Matched functions, sections over GL cosets and same-section pairs of matrix functions",
+      "The difference in the exchange identity as an equivariant lift",
+      "Criteria for a function with a matched function to lie in a stable space; vanishing of lifts"
+     ],
+     "files": [
+      {
+       "path": "src/New/Determinant/Twist/FitTwists.lean",
+       "lines": 235,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Determinant/Twist/LongForms.lean",
+       "lines": 250,
+       "declarations": 8
+      },
+      {
+       "path": "src/New/Determinant/Norms/VectorKernel.lean",
+       "lines": 173,
+       "declarations": 11
+      },
+      {
+       "path": "src/New/Determinant/Norms/AdjointThetaLift.lean",
+       "lines": 1080,
+       "declarations": 56
+      },
+      {
+       "path": "src/New/Determinant/Exchange/NegativeIndices.lean",
+       "lines": 514,
+       "declarations": 14
+      },
+      {
+       "path": "src/New/Determinant/Exchange/MatchingPartners.lean",
+       "lines": 641,
+       "declarations": 30
+      },
+      {
+       "path": "src/New/Determinant/Exchange/EquivariantDifference.lean",
+       "lines": 351,
+       "declarations": 12
+      },
+      {
+       "path": "src/New/Determinant/Exchange/StableSpacesStandardData.lean",
+       "lines": 848,
+       "declarations": 18
+      }
+     ],
+     "lines": 4092,
+     "declarations": 166,
+     "theorems": 16,
+     "spine_files": 3
+    },
+    {
+     "position": 36,
+     "id": "G036",
+     "folder": "src/New/Determinant/Exchange",
+     "role": "New (the argument): Lower bound: the determinant / The exchange identity",
+     "titles": [
+      "The image of the cone integral",
+      "Parabolic theta terms, equal ranks, and the exchange identity for the large triple",
+      "Smooth local Witt theorem and the exchange identity for `V' ⊕ W₁` and `V'`",
+      "Change of point and sign, and descent of the exchange identity by removing hyperbolic planes",
+      "Vanishing of theta integrals descends along hyperbolic planes",
+      "Exchange of theta integrals for matched functions and for data modulo an ideal"
+     ],
+     "files": [
+      {
+       "path": "src/New/Determinant/Exchange/ConeImage.lean",
+       "lines": 475,
+       "declarations": 20
+      },
+      {
+       "path": "src/New/Determinant/Exchange/LargeTriple.lean",
+       "lines": 1185,
+       "declarations": 36
+      },
+      {
+       "path": "src/New/Determinant/Exchange/RealVectors.lean",
+       "lines": 788,
+       "declarations": 27
+      },
+      {
+       "path": "src/New/Determinant/Exchange/RemovingPlanes.lean",
+       "lines": 685,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/Determinant/Exchange/VanishingDescends.lean",
+       "lines": 185,
+       "declarations": 5
+      },
+      {
+       "path": "src/New/Determinant/Exchange/TheoremForPartners.lean",
+       "lines": 1109,
+       "declarations": 27
+      }
+     ],
+     "lines": 4427,
+     "declarations": 134,
+     "theorems": 12,
+     "spine_files": 1
+    },
+    {
+     "position": 37,
+     "id": "G037",
+     "folder": "src/New/Determinant",
+     "role": "New (the argument): Lower bound: the determinant / The exchange identity; The norm of a chain of lifts",
+     "titles": [
+      "One square: up then down against down then up",
+      "Explicit real data: the exchange identity for a definite space with determinant data",
+      "The finite square law for theta lifts: special data, matched functions and Fourier form",
+      "Orders of block triangular groups and Gram forms of chains in triangles",
+      "Ratios of Hecke values and heights of functions of the twist",
+      "Theta lifts as a triangle of arrows: spaces, lifts, descents and the first lift"
+     ],
+     "files": [
+      {
+       "path": "src/New/Determinant/Exchange/OneSquare.lean",
+       "lines": 1042,
+       "declarations": 31
+      },
+      {
+       "path": "src/New/Determinant/Exchange/ExplicitMatching.lean",
+       "lines": 939,
+       "declarations": 33
+      },
+      {
+       "path": "src/New/Determinant/Chain/SquareLaw.lean",
+       "lines": 511,
+       "declarations": 26
+      },
+      {
+       "path": "src/New/Determinant/Chain/TriangleNorms.lean",
+       "lines": 498,
+       "declarations": 24
+      },
+      {
+       "path": "src/New/Determinant/Chain/Moduli.lean",
+       "lines": 430,
+       "declarations": 34
+      },
+      {
+       "path": "src/New/Determinant/Chain/TriangleLifts.lean",
+       "lines": 658,
+       "declarations": 52
+      }
+     ],
+     "lines": 4078,
+     "declarations": 200,
+     "theorems": 8,
+     "spine_files": 2
+    },
+    {
+     "position": 38,
+     "id": "G038",
+     "folder": "src/New/Determinant",
+     "role": "New (the argument): Lower bound: the determinant / The norm of a chain of lifts; Auxiliary forms",
+     "titles": [
+      "Norms along the chain of theta lifts and injectivity of ι_ϑ",
+      "The volume of ι on the target forms as a product of volumes of theta lifts",
+      "Monotone paths through two square grids, and their turns",
+      "Weights of regular parameters and bounds on boxes",
+      "Steep parameters of Y₀ and Ỹ^0_0; periods of Poincaré series of deep level",
+      "Moduli, spaces, moves, path data and periods on the two grids",
+      "Vanishing of forms on Y₀ orthogonal to the deep level on Ỹ^0_0"
+     ],
+     "files": [
+      {
+       "path": "src/New/Determinant/Chain/ChainNorms.lean",
+       "lines": 807,
+       "declarations": 24
+      },
+      {
+       "path": "src/New/Determinant/Chain/NormOfChain.lean",
+       "lines": 528,
+       "declarations": 24
+      },
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/GridPaths.lean",
+       "lines": 368,
+       "declarations": 32
+      },
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/RegularParameters.lean",
+       "lines": 165,
+       "declarations": 7
+      },
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean",
+       "lines": 761,
+       "declarations": 25
+      },
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/PathData.lean",
+       "lines": 820,
+       "declarations": 85
+      },
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean",
+       "lines": 768,
+       "declarations": 20
+      }
+     ],
+     "lines": 4217,
+     "declarations": 217,
+     "theorems": 12,
+     "spine_files": 3
+    },
+    {
+     "position": 39,
+     "id": "G039",
+     "folder": "src/New/Determinant/AuxiliaryForms",
+     "role": "New (the argument): Lower bound: the determinant / Auxiliary forms",
+     "titles": [
+      "Periods on the diagonal and path data on the first path",
+      "Turning path data, and turns off the diagonal",
+      "Turns on the diagonal, and the transfer of periods from the first path to the last",
+      "The maps `Θ^♭` and `res^♭`, and the first path",
+      "The branching pairing and the periods on the last path"
+     ],
+     "files": [
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/GridFirstColumns.lean",
+       "lines": 810,
+       "declarations": 37
+      },
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/Turns.lean",
+       "lines": 1002,
+       "declarations": 62
+      },
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/DiagonalTurns.lean",
+       "lines": 672,
+       "declarations": 33
+      },
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/FirstPath.lean",
+       "lines": 462,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/LastPath.lean",
+       "lines": 1151,
+       "declarations": 48
+      }
+     ],
+     "lines": 4097,
+     "declarations": 195,
+     "theorems": 8,
+     "spine_files": 0
+    },
+    {
+     "position": 40,
+     "id": "G040",
+     "folder": "src/New/Determinant/AuxiliaryForms",
+     "role": "New (the argument): Lower bound: the determinant / Auxiliary forms",
+     "titles": [
+      "Denominators and sizes on the last path, and the auxiliary forms"
+     ],
+     "files": [
+      {
+       "path": "src/New/Determinant/AuxiliaryForms/SpanningForms.lean",
+       "lines": 796,
+       "declarations": 29
+      }
+     ],
+     "lines": 796,
+     "declarations": 29,
+     "theorems": 0,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "topic": "Lower bound: one lift",
+   "stage": 2,
+   "units": [
+    {
+     "position": 41,
+     "id": "G041",
+     "folder": "src/New/OneLift",
+     "role": "New (the argument): Lower bound: one lift / One lift and Hecke values; The comparison operator",
+     "titles": [
+      "Point forms, Hecke adjoints and false lifts on the definite space of a descent pair",
+      "The cost of one lift: a height bound for Z_j(1)/Z_j(ξ^j)",
+      "One exchange, and class sums at the level of a row stabilizer",
+      "Gluing: residue rings, divided lattices, the congruence group and glued lattices",
+      "Gluing: the descent of product forms and the denominators",
+      "Data of the three exchanges: the carrier, the choices and the functions 𝖥_i",
+      "Products of determinants and first-column coordinates under substitution"
+     ],
+     "files": [
+      {
+       "path": "src/New/OneLift/TestedForms.lean",
+       "lines": 622,
+       "declarations": 34
+      },
+      {
+       "path": "src/New/OneLift/LiftVolumeHeight.lean",
+       "lines": 781,
+       "declarations": 29
+      },
+      {
+       "path": "src/New/OneLift/ComparisonOperator/OneExchange.lean",
+       "lines": 566,
+       "declarations": 16
+      },
+      {
+       "path": "src/New/OneLift/ComparisonOperator/GluedLattices.lean",
+       "lines": 855,
+       "declarations": 41
+      },
+      {
+       "path": "src/New/OneLift/ComparisonOperator/GluedForms.lean",
+       "lines": 634,
+       "declarations": 13
+      },
+      {
+       "path": "src/New/OneLift/ComparisonOperator/ExchangeData.lean",
+       "lines": 821,
+       "declarations": 66
+      },
+      {
+       "path": "src/New/OneLift/ComparisonOperator/DeterminantProducts.lean",
+       "lines": 173,
+       "declarations": 7
+      }
+     ],
+     "lines": 4452,
+     "declarations": 206,
+     "theorems": 2,
+     "spine_files": 1
+    },
+    {
+     "position": 42,
+     "id": "G042",
+     "folder": "src/New/OneLift/ComparisonOperator",
+     "role": "New (the argument): Lower bound: one lift / The comparison operator",
+     "titles": [
+      "Decay of Fock matrix coefficients, sparse theta sums and the isolation estimate",
+      "The polynomial map ζ, the datum Ψ^add and the series Υ; norm, degree and denominator of ζ",
+      "The first factors: P_V along W_j and W^add, integrality and size",
+      "Three exchanges: the carrier, the third exchange and its left side as a theta series"
+     ],
+     "files": [
+      {
+       "path": "src/New/OneLift/ComparisonOperator/ThetaKernelEstimates.lean",
+       "lines": 1054,
+       "declarations": 28
+      },
+      {
+       "path": "src/New/OneLift/ComparisonOperator/LineCoordinates.lean",
+       "lines": 764,
+       "declarations": 39
+      },
+      {
+       "path": "src/New/OneLift/ComparisonOperator/FirstFactors.lean",
+       "lines": 771,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/OneLift/ComparisonOperator/ThreeExchanges.lean",
+       "lines": 1026,
+       "declarations": 43
+      }
+     ],
+     "lines": 3615,
+     "declarations": 129,
+     "theorems": 8,
+     "spine_files": 2
+    },
+    {
+     "position": 43,
+     "id": "G043",
+     "folder": "src/New/OneLift",
+     "role": "New (the argument): Lower bound: one lift / The comparison operator; Periods of false lifts",
+     "titles": [
+      "Products span",
+      "The first factors and the gluing maps",
+      "The bottom of the tower: from the block datum to all data",
+      "Vanishing of theta descents from W to W plus hyperbolic planes"
+     ],
+     "files": [
+      {
+       "path": "src/New/OneLift/ComparisonOperator/ProductsSpan.lean",
+       "lines": 911,
+       "declarations": 25
+      },
+      {
+       "path": "src/New/OneLift/ComparisonOperator/GluingMaps.lean",
+       "lines": 1092,
+       "declarations": 70
+      },
+      {
+       "path": "src/New/OneLift/FalseLifts/BottomOfTower.lean",
+       "lines": 1491,
+       "declarations": 96
+      },
+      {
+       "path": "src/New/OneLift/FalseLifts/HyperbolicPlaneStep.lean",
+       "lines": 479,
+       "declarations": 15
+      }
+     ],
+     "lines": 3973,
+     "declarations": 206,
+     "theorems": 10,
+     "spine_files": 2
+    },
+    {
+     "position": 44,
+     "id": "G044",
+     "folder": "src/New/OneLift",
+     "role": "New (the argument): Lower bound: one lift / Periods of false lifts; Hecke L-values as squared norms, and their valuations",
+     "titles": [
+      "The tower of descents and the periods of false lifts",
+      "The lift of a character from U(1): kernel, descent and Galois conjugates",
+      "The lift of a character and its squared norm as a Hecke L-value",
+      "The algebraic part as a Hecke L-value, and products of L-values of twists",
+      "The lift of a character: denominators, and one group ring element for all twists",
+      "Archimedean bounds and heights of squared norms of rank-one theta lifts",
+      "Central action on lifts from U(1) and a rank-one denominator bound"
+     ],
+     "files": [
+      {
+       "path": "src/New/OneLift/FalseLifts/PeriodsOfFalseLifts.lean",
+       "lines": 768,
+       "declarations": 14
+      },
+      {
+       "path": "src/New/OneLift/HeckeValues/CharacterLift.lean",
+       "lines": 818,
+       "declarations": 34
+      },
+      {
+       "path": "src/New/OneLift/HeckeValues/CharacterLiftNorm.lean",
+       "lines": 600,
+       "declarations": 29
+      },
+      {
+       "path": "src/New/OneLift/HeckeValues/TwistedRatio.lean",
+       "lines": 442,
+       "declarations": 26
+      },
+      {
+       "path": "src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean",
+       "lines": 391,
+       "declarations": 18
+      },
+      {
+       "path": "src/New/OneLift/HeckeValues/AlgebraicPartSize.lean",
+       "lines": 525,
+       "declarations": 13
+      },
+      {
+       "path": "src/New/OneLift/HeckeValues/CentralAction.lean",
+       "lines": 348,
+       "declarations": 16
+      }
+     ],
+     "lines": 3892,
+     "declarations": 150,
+     "theorems": 10,
+     "spine_files": 1
+    },
+    {
+     "position": 45,
+     "id": "G045",
+     "folder": "src/New/OneLift/HeckeValues",
+     "role": "New (the argument): Lower bound: one lift / Hecke L-values as squared norms, and their valuations",
+     "titles": [
+      "Heights of ratios of twisted to untwisted Hecke values via rank-one theta lifts",
+      "The period of a determinant theta kernel (used in rank two for the L-value at z = 1)"
+     ],
+     "files": [
+      {
+       "path": "src/New/OneLift/HeckeValues/TwistedValueHeights.lean",
+       "lines": 1091,
+       "declarations": 24
+      },
+      {
+       "path": "src/New/OneLift/HeckeValues/PeriodAtOne.lean",
+       "lines": 300,
+       "declarations": 10
+      }
+     ],
+     "lines": 1391,
+     "declarations": 34,
+     "theorems": 11,
+     "spine_files": 1
+    }
+   ]
+  },
+  {
+   "topic": "Lower bound: congruences",
+   "stage": 2,
+   "units": [
+    {
+     "position": 46,
+     "id": "G046",
+     "folder": "src/New/Congruences",
+     "role": "New (the argument): Lower bound: congruences / Congruences and the choice of twists; Congruences and Galois representations",
+     "titles": [
+      "All data have regular families of m-fold twists",
+      "Bad places, ℓ-adic avatars and hypotheses on conjugate self-dual representations",
+      "Lift settings and conjugate self-duality of attached Galois representations",
+      "Main summands and conjugate self-dual representations from type polynomials",
+      "Base data whose forms contain those with given labels in a lift setting",
+      "Main summand conditions on Hodge–Tate jumps and existence of main summands for Hecke eigensystems"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/FitTwistsExist.lean",
+       "lines": 535,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean",
+       "lines": 739,
+       "declarations": 49
+      },
+      {
+       "path": "src/New/Congruences/GaloisRepresentations/AttachedRepresentations.lean",
+       "lines": 704,
+       "declarations": 20
+      },
+      {
+       "path": "src/New/Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean",
+       "lines": 762,
+       "declarations": 21
+      },
+      {
+       "path": "src/New/Congruences/GaloisRepresentations/BaseLevelOfLabel.lean",
+       "lines": 663,
+       "declarations": 20
+      },
+      {
+       "path": "src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean",
+       "lines": 564,
+       "declarations": 15
+      }
+     ],
+     "lines": 3967,
+     "declarations": 144,
+     "theorems": 15,
+     "spine_files": 2
+    },
+    {
+     "position": 47,
+     "id": "G047",
+     "folder": "src/New/Congruences/FirstOrder",
+     "role": "New (the argument): Lower bound: congruences / Congruences to first order",
+     "titles": [
+      "Amitsur's formula and Ribet's method for matrices over an algebra",
+      "Modules of functions, Fitting ideals and trace ideals for Ribet's method",
+      "Tied rows and the matrices of Ribet's method to first order",
+      "Ribet's method to first order over a discrete valuation ring",
+      "Norms, logarithms and first-order deformations of the norm",
+      "Even classes and auxiliary places for Selmer cocycles"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/FirstOrder/RibetMethod.lean",
+       "lines": 563,
+       "declarations": 16
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/FittingBlock.lean",
+       "lines": 763,
+       "declarations": 26
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/RibetMatrices.lean",
+       "lines": 1017,
+       "declarations": 58
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/RibetLemma.lean",
+       "lines": 685,
+       "declarations": 17
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/OnePrime.lean",
+       "lines": 865,
+       "declarations": 57
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/EvenClasses.lean",
+       "lines": 264,
+       "declarations": 12
+      }
+     ],
+     "lines": 4157,
+     "declarations": 186,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 48,
+     "id": "G048",
+     "folder": "src/New/Congruences/FirstOrder",
+     "role": "New (the argument): Lower bound: congruences / Congruences to first order",
+     "titles": [
+      "Kummer maps",
+      "Cocycles of Tate twists: the even part and the triangle cost",
+      "Tied traces and the dictionary at one auxiliary place",
+      "Taylor–Wiles places in a triangle for the even classes, with prescribed Frobenii",
+      "The family of operators at the auxiliary places",
+      "Chains of roots for weak lifts, and Hecke-stable subspaces of forms"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/FirstOrder/KummerMaps.lean",
+       "lines": 866,
+       "declarations": 68
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/TateTwistCocycles.lean",
+       "lines": 299,
+       "declarations": 5
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/TiedTraces.lean",
+       "lines": 816,
+       "declarations": 35
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/TrianglePrimes.lean",
+       "lines": 706,
+       "declarations": 22
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean",
+       "lines": 714,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/HeckeStrings.lean",
+       "lines": 496,
+       "declarations": 15
+      }
+     ],
+     "lines": 3897,
+     "declarations": 160,
+     "theorems": 7,
+     "spine_files": 2
+    },
+    {
+     "position": 49,
+     "id": "G049",
+     "folder": "src/New/Congruences/FirstOrder",
+     "role": "New (the argument): Lower bound: congruences / Congruences to first order",
+     "titles": [
+      "Constants, trace relations, lattices and local defects for Ribet's method",
+      "Ribet's element for conjugate self-dual representations",
+      "The bound for denominators"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/FirstOrder/TraceRelations.lean",
+       "lines": 982,
+       "declarations": 32
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/RibetElement.lean",
+       "lines": 420,
+       "declarations": 9
+      },
+      {
+       "path": "src/New/Congruences/FirstOrder/DenominatorBound.lean",
+       "lines": 1333,
+       "declarations": 39
+      }
+     ],
+     "lines": 2735,
+     "declarations": 80,
+     "theorems": 3,
+     "spine_files": 3
+    },
+    {
+     "position": 50,
+     "id": "G050",
+     "folder": "src/New/Congruences/Selmer",
+     "role": "New (the argument): Lower bound: congruences / Anticyclotomic twists with small Selmer groups",
+     "titles": [
+      "Auxiliary primes, anticyclotomic characters, slopes and ties",
+      "Selmer data, tied Selmer groups and classes as functions",
+      "The dual of a tied Selmer group and the count",
+      "Reciprocity at conjugate primes",
+      "The universal twist and one system of equations for all twists",
+      "The descent",
+      "The failure to be tied"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/Selmer/AuxiliaryPrimes.lean",
+       "lines": 496,
+       "declarations": 16
+      },
+      {
+       "path": "src/New/Congruences/Selmer/SelmerData.lean",
+       "lines": 721,
+       "declarations": 51
+      },
+      {
+       "path": "src/New/Congruences/Selmer/Count.lean",
+       "lines": 559,
+       "declarations": 24
+      },
+      {
+       "path": "src/New/Congruences/Selmer/Mirror.lean",
+       "lines": 707,
+       "declarations": 27
+      },
+      {
+       "path": "src/New/Congruences/Selmer/OneSystem.lean",
+       "lines": 473,
+       "declarations": 26
+      },
+      {
+       "path": "src/New/Congruences/Selmer/Descent.lean",
+       "lines": 704,
+       "declarations": 20
+      },
+      {
+       "path": "src/New/Congruences/Selmer/Untied.lean",
+       "lines": 578,
+       "declarations": 24
+      }
+     ],
+     "lines": 4238,
+     "declarations": 188,
+     "theorems": 8,
+     "spine_files": 1
+    },
+    {
+     "position": 51,
+     "id": "G051",
+     "folder": "src/New/Congruences/Selmer",
+     "role": "New (the argument): Lower bound: congruences / Anticyclotomic twists with small Selmer groups",
+     "titles": [
+      "Stickelberger systems",
+      "Stickelberger systems on a line",
+      "Restriction to a line",
+      "Roots of unity `ζ` with polynomials hardly more divisible at `ζ - 1` than at given points",
+      "Twisting, general form",
+      "Main summands are Selmer data",
+      "L-values of a pair as integral measures, and avatars of tame characters",
+      "The Stickelberger systems of the L-values",
+      "The twisting theorem"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/Selmer/StickelbergerSystems.lean",
+       "lines": 324,
+       "declarations": 23
+      },
+      {
+       "path": "src/New/Congruences/Selmer/StickelbergerLine.lean",
+       "lines": 539,
+       "declarations": 26
+      },
+      {
+       "path": "src/New/Congruences/Selmer/Line.lean",
+       "lines": 686,
+       "declarations": 24
+      },
+      {
+       "path": "src/New/Congruences/Selmer/RootsOfUnity.lean",
+       "lines": 513,
+       "declarations": 28
+      },
+      {
+       "path": "src/New/Congruences/Selmer/GeneralTheorem.lean",
+       "lines": 456,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/Congruences/Selmer/MainSummands.lean",
+       "lines": 354,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/Congruences/Selmer/ClassSums.lean",
+       "lines": 477,
+       "declarations": 14
+      },
+      {
+       "path": "src/New/Congruences/Selmer/LValueSystems.lean",
+       "lines": 408,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/Congruences/Selmer/TwistingTheorem.lean",
+       "lines": 451,
+       "declarations": 11
+      }
+     ],
+     "lines": 4208,
+     "declarations": 175,
+     "theorems": 12,
+     "spine_files": 2
+    },
+    {
+     "position": 52,
+     "id": "G052",
+     "folder": "src/New/Congruences/LocalLoss",
+     "role": "New (the argument): Lower bound: congruences / The local loss",
+     "titles": [
+      "Local loss above ℓ: main summand weights, b-places, crystalline relations and crystalline colength",
+      "Crystalline cocycles and the defect of a crystalline lattice at a place above ℓ",
+      "The defect of the dual of a summand at a place above ℓ",
+      "A bound for non-crystalline cocycles modulo `ℓ ^ m` by the Tate dual lattice",
+      "Tame classes from roots of unity and lattices read at a place above ℓ"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/LocalLoss/Basic.lean",
+       "lines": 661,
+       "declarations": 32
+      },
+      {
+       "path": "src/New/Congruences/LocalLoss/CrystallineCocycles.lean",
+       "lines": 649,
+       "declarations": 18
+      },
+      {
+       "path": "src/New/Congruences/LocalLoss/CrystallineDefect.lean",
+       "lines": 669,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/Congruences/LocalLoss/TateDualBound.lean",
+       "lines": 272,
+       "declarations": 6
+      },
+      {
+       "path": "src/New/Congruences/LocalLoss/LocalLattices.lean",
+       "lines": 273,
+       "declarations": 13
+      }
+     ],
+     "lines": 2524,
+     "declarations": 88,
+     "theorems": 0,
+     "spine_files": 1
+    },
+    {
+     "position": 53,
+     "id": "G053",
+     "folder": "src/New/Congruences/Lifting",
+     "role": "New (the argument): Lower bound: congruences / Lifting crystalline extension classes in large weight",
+     "titles": [
+      "Lattices with prescribed orders, depth steps and the depth lemma",
+      "Exponents of lattice elements in a Hodge basis and the length of one step on a line",
+      "Sides of a pairing, cokernel killers and the pairing lemma for cup products",
+      "Jump windows, the gap condition and points of the sides of a Kummer chart"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/Lifting/ExponentLattices.lean",
+       "lines": 1184,
+       "declarations": 84
+      },
+      {
+       "path": "src/New/Congruences/Lifting/HodgeExpansion.lean",
+       "lines": 774,
+       "declarations": 33
+      },
+      {
+       "path": "src/New/Congruences/Lifting/CupProductBound.lean",
+       "lines": 1248,
+       "declarations": 54
+      },
+      {
+       "path": "src/New/Congruences/Lifting/SidePoints.lean",
+       "lines": 845,
+       "declarations": 57
+      }
+     ],
+     "lines": 4051,
+     "declarations": 228,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 54,
+     "id": "G054",
+     "folder": "src/New/Congruences/Lifting",
+     "role": "New (the argument): Lower bound: congruences / Lifting crystalline extension classes in large weight",
+     "titles": [
+      "Tame Kummer charts and the power of p that kills cokernels of Kisin modules",
+      "The long gap lemma for a side of a Kummer chart, by expansion in powers of E",
+      "Safe moves and the walk for pairings of sides of a Kummer chart",
+      "Exponent bounds by cuts for paired sides of a Kummer chart: sparse thick letters, two sizes",
+      "Deep points and scaled cup coboundaries for a gap below zero or nonpositive jumps",
+      "Few low jumps: length lost to depth and a submodule cupping to zero"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/Lifting/TameCharts.lean",
+       "lines": 638,
+       "declarations": 16
+      },
+      {
+       "path": "src/New/Congruences/Lifting/LongGap.lean",
+       "lines": 477,
+       "declarations": 19
+      },
+      {
+       "path": "src/New/Congruences/Lifting/SafeMoves.lean",
+       "lines": 826,
+       "declarations": 44
+      },
+      {
+       "path": "src/New/Congruences/Lifting/CutExponentBounds.lean",
+       "lines": 1052,
+       "declarations": 37
+      },
+      {
+       "path": "src/New/Congruences/Lifting/DeepPoints.lean",
+       "lines": 411,
+       "declarations": 12
+      },
+      {
+       "path": "src/New/Congruences/Lifting/FewLowJumps.lean",
+       "lines": 1030,
+       "declarations": 31
+      }
+     ],
+     "lines": 4434,
+     "declarations": 159,
+     "theorems": 0,
+     "spine_files": 3
+    },
+    {
+     "position": 55,
+     "id": "G055",
+     "folder": "src/New/Congruences/Lifting",
+     "role": "New (the argument): Lower bound: congruences / Lifting crystalline extension classes in large weight",
+     "titles": [
+      "From sides to lattices: few low jumps, b-letters and tame types"
+     ],
+     "files": [
+      {
+       "path": "src/New/Congruences/Lifting/CupOrthogonalityBounds.lean",
+       "lines": 600,
+       "declarations": 27
+      }
+     ],
+     "lines": 600,
+     "declarations": 27,
+     "theorems": 0,
+     "spine_files": 1
+    }
+   ]
+  },
+  {
+   "topic": "Supplement",
+   "stage": 2,
+   "units": [
+    {
+     "position": 56,
+     "id": "G056",
+     "folder": "src/New/Appendix/DiscreteSeries",
+     "role": "New (the argument): Supplement / Discrete series with a large gap",
+     "titles": [
+      "Steep parameters and the setting of Laplace's method",
+      "Localizing products of discrete series coefficients near the compact subgroups",
+      "One minor of a product of three exponentials, to second order",
+      "Positions of a smaller unitary group, and the two traces",
+      "The stationary position",
+      "One minor near the identity",
+      "The Gaussian shape of the coefficient",
+      "Lower bounds for periods by Laplace's method"
+     ],
+     "files": [
+      {
+       "path": "src/New/Appendix/DiscreteSeries/SteepParameters.lean",
+       "lines": 128,
+       "declarations": 6
+      },
+      {
+       "path": "src/New/Appendix/DiscreteSeries/Localization.lean",
+       "lines": 720,
+       "declarations": 37
+      },
+      {
+       "path": "src/New/Appendix/DiscreteSeries/MinorSecondOrder.lean",
+       "lines": 585,
+       "declarations": 37
+      },
+      {
+       "path": "src/New/Appendix/DiscreteSeries/Positions.lean",
+       "lines": 484,
+       "declarations": 35
+      },
+      {
+       "path": "src/New/Appendix/DiscreteSeries/StationaryPosition.lean",
+       "lines": 751,
+       "declarations": 46
+      },
+      {
+       "path": "src/New/Appendix/DiscreteSeries/OneMinor.lean",
+       "lines": 628,
+       "declarations": 34
+      },
+      {
+       "path": "src/New/Appendix/DiscreteSeries/GaussianShape.lean",
+       "lines": 392,
+       "declarations": 15
+      },
+      {
+       "path": "src/New/Appendix/DiscreteSeries/Periods.lean",
+       "lines": 548,
+       "declarations": 22
+      }
+     ],
+     "lines": 4236,
+     "declarations": 232,
+     "theorems": 6,
+     "spine_files": 2
+    },
+    {
+     "position": 57,
+     "id": "G057",
+     "folder": "src/New/Appendix/DiscreteSeries",
+     "role": "New (the argument): Supplement / Discrete series with a large gap",
+     "titles": [
+      "The group of a position"
+     ],
+     "files": [
+      {
+       "path": "src/New/Appendix/DiscreteSeries/PositionGroup.lean",
+       "lines": 743,
+       "declarations": 32
+      }
+     ],
+     "lines": 743,
+     "declarations": 32,
+     "theorems": 4,
+     "spine_files": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,879 @@
+{\raggedright\large\bfseries Glossary for the readable edition of grh-lean\par}
+Source: lsernau/\ab{}grh-lean @72fead10, folder \code{grh/}. Built from \code{GUIDE.\ab{}md} sections 2 and 3, the first table of \code{INDEX.\ab{}md}, and the Lean text of the defining declarations. Status of the source, in its own words: machine checks only; no mathematician has read it through.
+
+How to use this file.
+
+\li{0}{--}Every entry gives: the word or letter; the Lean name; the file (path under \code{src/}) and line; the Lean definition, quoted, or its type; the meaning in one sentence; the rendering to use in prose (``Write:'').\eli
+\li{0}{--}Names omit the prefix \code{New.} unless shown. \code{P : Parameters}, \code{D : Data P} throughout. \code{D.\ab{}foo} is \code{New.\ab{}Data.\ab{}foo}.\eli
+\li{0}{--}Line numbers were copied from the scoping parser (\code{tools/\ab{}measure\_\ab{}grh.\ab{}json}) and from numbered prints of the files. A reader who uses an entry still opens the Lean line once to confirm it (READER\_\ab{}INSTRUCTIONS section 2, item 4).\eli
+\li{0}{--}Status marks. \code{[OPENED]}: the whole defining declaration was read. \code{[PART]}: the signature and first lines were read, not the whole body or not every field; state from this entry only what it quotes, and open the rest yourself. \code{[DOC]}: the meaning line rests on the docstring because the body is a choice or was not read; treat as INFERRED until you open it.\eli
+\li{0}{--}Where \code{GUIDE.\ab{}md} and the Lean text differ, this file follows the Lean text. Section 12 lists the differences.\eli
+\li{0}{--}One word, one meaning. Do not use the alternative words of the source's comments (column, row, volume, thick, fit, auxiliary pair) in prose; use the words fixed here and give the alternative once in parentheses if a quoted name contains it.\eli
+Contents: 1 Parameters and fields. 2 The data and its scales. 3 Derived numbers and ranks. 4 Places, weights, characters, twists. 5 Size classes. 6 Heights, lattices, colength. 7 Prime sums and amounts. 8 Labels, index types, spaces, target forms. 9 Source forms, chains, composite lift, Poincaré map. 10 Words of the guide defined outside the named files. 11 The last step: statements. 12 Differences between guide and Lean. 13 Mathlib names. 14 Unresolved.
+
+\par\medskip{\color{black!50}\hrule}\medskip
+\usec{1. Parameters and fields}
+{\bfseries 1. parameters; q\fbs{₀}, d} — \code{Parameters} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}64} (structure) [OPENED]
+
+\li{0}{--}Lean: fields \code{q₀ : ℕ}, \code{d : ℕ}, \code{dvd\_\ab{}q₀ : 18480 ∣ q₀}, \code{d\_\ab{}prime : d.\ab{}Prime}, \code{q₀\_\ab{}dvd\_\ab{}and\_\ab{}not\_\ab{}dvd : q₀ ∣ 2 * \ab{}(d + 1) ∧ ¬q₀ ∣ d + 1}.\eli
+\li{0}{--}Meaning: a natural number $q_0$ divisible by 18480 and a prime $d$ with $q_0 \mid 2(d+1)$ and $q_0 \nmid d+1$.\eli
+\li{0}{--}Write: ``the parameters $P = (q_0, d)$''. The congruence ``$d \equiv q_0/2 - 1 \bmod q_0$'' is the docstring's reading; the Lean field is the pair of divisibility conditions. Instances at lines 80 and 85: $q_0 \ne 0$; $d$ is a prime with $d \equiv 7 \bmod 8$ (\code{PrimeSevenModEight P.\ab{}d}).\eli
+{\bfseries 2. l\fbs{₀}} — \code{New.\ab{}l₀} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}90} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def \_\ab{}root\_\ab{}.\ab{}New.\ab{}l₀ \ab{}(s : ℕ) : ℕ :\ab{}= 3 \cH{} \ab{}(Nat.\ab{}log 3 s + 4)}\eli
+\li{0}{--}Meaning: $l_0(s) = 3^{\lfloor \log_3 s\rfloor + 4}$, with \code{Nat.\ab{}log 3 0 = 0}, so $l_0(0) = 81$.\eli
+\li{0}{--}Write: ``$l_0 = l_0(s) = 3^{\lfloor\log_3 s\rfloor+4}$''. Proved next to it: $27s < l_0(s)$ for all $s$ (\code{mul\_\ab{}lt\_\ab{}l₀}, :92); $l_0(s) \le 81s$ for $s \ne 0$ (\code{l₀\_\ab{}le\_\ab{}mul}, :97).\eli
+{\bfseries 3. T, tower degree} — \code{New.\ab{}towerDeg} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}103} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def \_\ab{}root\_\ab{}.\ab{}New.\ab{}towerDeg : ℕ :\ab{}= 3 \cH{} \ab{}(Nat.\ab{}log 3 s + 5) * 2 \cH{} s} (\code{s : ℕ} is a section variable; \code{deriving NeZero}).\eli
+\li{0}{--}Meaning: $T(s) = 3^{\lfloor\log_3 s\rfloor+5}\,2^s = 3\,l_0(s)\,2^s$ (\code{towerDeg\_\ab{}eq}, :106).\eli
+\li{0}{--}Write: ``$T = T(s)$ (\code{towerDeg s})''. It equals $q_1/q_0$ and the number of a-places (\code{card\_\ab{}aPlaces}, \code{New/\ab{}Reduction/\ab{}PrimeSums.\ab{}lean:\ab{}79}).\eli
+{\bfseries 4. q\fbs{₁}} — \code{Parameters.\ab{}q₁}, \code{Data.\ab{}q₁} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}110} (abbrev); \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean:\ab{}188} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev q₁ : ℕ :\ab{}= P.\ab{}q₀ * towerDeg s}; \code{abbrev q₁ : ℕ :\ab{}= P.\ab{}q₁ D.\ab{}towerExp}.\eli
+\li{0}{--}Meaning: $q_1 = q_0\,T(s)$, the order of the root of unity $\zeta$; for data, $s$ = \code{D.\ab{}towerExp}.\eli
+\li{0}{--}Write: ``$q_1$''.\eli
+{\bfseries 5. K} — \code{Parameters.\ab{}K} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}171} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev K : IntermediateField ℚ ℂ :\ab{}= QuadField P.\ab{}d}, with \code{def QuadField : IntermediateField ℚ ℂ :\ab{}= ℚ⟮I * √d⟯} (\code{Lib/\ab{}General/\ab{}NumberTheory/\ab{}ImaginaryQuadraticField.\ab{}lean:\ab{}97}).\eli
+\li{0}{--}Meaning: the subfield $\mathbb{Q}(i\sqrt d)$ of $\mathbb{C}$.\eli
+\li{0}{--}Write: ``$K = \mathbb{Q}(\sqrt{-d})$, a subfield of $\mathbb{C}$''.\eli
+{\bfseries 6. q\fbs{₂}} — \code{Parameters.\ab{}q₂} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}175} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def q₂ : ℕ :\ab{}= \ab{}(P.\ab{}q₀ * P.\ab{}d) \cH{} \ab{}(s + 6)}\eli
+\li{0}{--}Meaning: $q_2 = (q_0 d)^{s+6}$; it depends on $s$ although the prefix is \code{P}. \code{q₁\_\ab{}mul\_\ab{}d\_\ab{}dvd\_\ab{}q₂} (:181): $q_1 d \mid q_2$.\eli
+\li{0}{--}Write: ``$q_2 = q_2(s)$''.\eli
+{\bfseries 7. E} — \code{Parameters.\ab{}E}, \code{Data.\ab{}E} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}195} (def); \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean:\ab{}181} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def E : Type :\ab{}= CyclotomicField \ab{}(P.\ab{}q₁ s) P.\ab{}K} (deriving \code{Field{,} Algebra P.\ab{}K{,} NumberField}); \code{@\ab{}[reducible] def E : Type :\ab{}= P.\ab{}E D.\ab{}towerExp} (deriving \code{NumberField{,} CharZero{,} IsCMField}).\eli
+\li{0}{--}Meaning: the cyclotomic extension of $K$ of order $q_1$ (Mathlib's \code{CyclotomicField}).\eli
+\li{0}{--}Write: ``$E = K(\zeta)$, $\zeta$ a primitive $q_1$-th root of unity''. The chosen root is \code{Parameters.\ab{}ζ} (:296): \code{def ζ : P.\ab{}E s :\ab{}= zeta \ab{}(P.\ab{}q₁ s) P.\ab{}K \ab{}(P.\ab{}E s)}.\eli
+{\bfseries 8. Φ, the group of infinite places} — \code{Parameters.\ab{}Φ}, \code{Data.\ab{}Φ} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}200}; \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean:\ab{}184} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{protected abbrev Φ : Type :\ab{}= InfinitePlace \ab{}(P.\ab{}E s)}; \code{protected abbrev Φ : Type :\ab{}= InfinitePlace D.\ab{}E}. Group structure: \code{instance : CommGroup \ab{}(P.\ab{}Φ s)} at \code{FieldsAndPlaces.\ab{}lean:\ab{}264}, transported from $\mathrm{Gal}(E/K)$ along $g \mapsto$ the place of (a fixed $K$-embedding of $E$) $\circ\, g$.\eli
+\li{0}{--}Meaning: the set of infinite places of $E$, made a commutative group through a bijection with $\mathrm{Gal}(E/K)$.\eli
+\li{0}{--}Write: ``the group $\Phi$ of infinite places of $E$''. The letter Φ also denotes the CM type and theta data elsewhere (GUIDE section 4); say which.\eli
+{\bfseries 9. the isomorphisms of Φ} — \code{Parameters.\ab{}galOfPlace} :278, \code{Parameters.\ab{}placeMulEquiv} :282 — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def galOfPlace : P.\ab{}Φ s ≃* Gal\ab{}(P.\ab{}E s/\ab{}P.\ab{}K) :\ab{}= Equiv.\ab{}mulEquiv \_}; \code{def placeMulEquiv : P.\ab{}Φ s ≃* \ab{}(ZMod \ab{}(P.\ab{}q₁ s)\ab{})\ab{}ˣ :\ab{}= \ab{}(P.\ab{}galOfPlace s)\ab{}.\ab{}trans \ab{}(autEquivPow \ab{}(P.\ab{}E s) \ab{}(P.\ab{}irreducible\_\ab{}cyclotomic s)\ab{})}.\eli
+\li{0}{--}Meaning: $\Phi \cong \mathrm{Gal}(E/K) \cong (\mathbb{Z}/q_1)^{\times}$, the second map by the action on $\zeta$.\eli
+\li{0}{--}Write: ``the place $\sigma$, read in $(\mathbb{Z}/q_1)^{\times}$''.\eli
+{\bfseries 10. the place of an integer} — \code{Parameters.\ab{}placeOfInt} :287, \code{Data.\ab{}placeOfInt} (\code{AdmissibleData.\ab{}lean:\ab{}222}) [OPENED]
+
+\li{0}{--}Lean: \code{def placeOfInt \ab{}(ν : ℤ) : P.\ab{}Φ s :\ab{}= if h : IsUnit \ab{}(Int.\ab{}cast ν) then \ab{}(P.\ab{}placeMulEquiv s)\ab{}.\ab{}symm h.\ab{}unit else 1}\eli
+\li{0}{--}Meaning: the place whose class in $(\mathbb{Z}/q_1)^{\times}$ is $\nu$ if $\nu$ is prime to $q_1$; the identity of $\Phi$ otherwise.\eli
+\li{0}{--}Write: ``the place named by $\nu$ (the identity place if $(\nu, q_1) \ne 1$)''. The product $-\nu\sigma$ of the comments is \code{D.\ab{}placeOfInt \ab{}({-}ν) * σ}.\eli
+{\bfseries 11. class of a place modulo a divisor} — \code{Parameters.\ab{}placeClass} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}292} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def placeClass \{s m : ℕ\} \ab{}(d : m ∣ P.\ab{}q₁ s) : P.\ab{}Φ s →* \ab{}(ZMod m)\ab{}ˣ :\ab{}= \ab{}(ZMod.\ab{}unitsMap d)\ab{}.\ab{}comp \ab{}(P.\ab{}placeMulEquiv s)\ab{}.\ab{}toMonoidHom}\eli
+\li{0}{--}Meaning: reduction of a place, read in $(\mathbb{Z}/q_1)^{\times}$, modulo a divisor $m$ of $q_1$. (The argument named \code{d} here is a proof of divisibility, not the prime $d$.)\eli
+\li{0}{--}Write: ``the class of $\sigma$ modulo $m$''.\eli
+{\bfseries 12. Ω} — \code{Parameters.\ab{}bigOmega} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}204} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def bigOmega : ℝ :\ab{}= Real.\ab{}exp \ab{}(chowlaSelbergConst P.\ab{}d) * \ab{}(2 * Real.\ab{}pi / rootDiscr \ab{}(P.\ab{}E s)\ab{})}\eli
+\li{0}{--}Meaning: $\Omega = \exp(c_{CS}(d))\cdot 2\pi/\mathrm{rd}_E$ with $c_{CS}$ of entry 13; it depends on $s$.\eli
+\li{0}{--}Write: ``$\Omega = \Omega(s)$''. In Galois-theoretic files Ω is the algebraic closure of $\mathbb{Q}$ (\code{New.\ab{}Ω}); say which.\eli
+{\bfseries 13. the Chowla–Selberg constant} — \code{chowlaSelbergConst} — \code{Lib/\ab{}General/\ab{}NumberTheory/\ab{}ImaginaryQuadraticField.\ab{}lean:\ab{}74} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def chowlaSelbergConst : ℝ :\ab{}= Real.\ab{}eulerMascheroniConstant {-} \ab{}(logDeriv \ab{}(entireL \ab{}(quadTwist \ab{}(N :\ab{}= 1) 1 d)\ab{}) 1)\ab{}.\ab{}re}\eli
+\li{0}{--}Meaning: $\gamma - \mathrm{Re}\,(L'/L)(1)$ for the entire function attached (entry 15) to the twist by $(\cdot/d)$ of the character modulo 1.\eli
+\li{0}{--}Write: ``$\gamma - \mathrm{Re}\,L'/L(1,\chi_K)$ (\code{chowlaSelbergConst d})''.\eli
+{\bfseries 14. \fbm{χ}\_\ab{}K} — \code{chiK} — \code{Lib/\ab{}General/\ab{}NumberTheory/\ab{}ImaginaryQuadraticField.\ab{}lean:\ab{}58} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def chiK : DirichletCharacter ℤ d :\ab{}= quadraticChar \ab{}(ZMod d)}\eli
+\li{0}{--}Meaning: the Legendre symbol $(\cdot/d)$ as an integer-valued Dirichlet character modulo $d$.\eli
+\li{0}{--}Write: ``$\chi_K = (\cdot/d)$''. ``Split, inert, ramified in $K$'' for a prime $p$ are, in Lean, $\chi_K(p) = 1, -1, 0$; write the value of $\chi_K$ when the Lean text does.\eli
+{\bfseries 15. twisted character, entire L} — \code{quadTwist} :64, \code{entireL} :69 — \code{Lib/\ab{}General/\ab{}NumberTheory/\ab{}ImaginaryQuadraticField.\ab{}lean} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def quadTwist : DirichletCharacter ℂ \ab{}(N * d) :\ab{}= χ.\ab{}changeLevel ⟨d{,} rfl⟩ * .\ab{}changeLevel \ab{}(by simp) \ab{}(\ab{}(chiK d)\ab{}.\ab{}ringHomComp \ab{}(algebraMap ℤ ℂ)\ab{})}; \code{def entireL : ℂ → ℂ :\ab{}= if χ = 1 then DirichletCharacter.\ab{}LFunctionTrivChar₁ N else χ.\ab{}LFunction}.\eli
+\li{0}{--}Meaning: $\chi\cdot(\cdot/d)$ as a character modulo $Nd$; $L(s,\chi)$ for $\chi \ne 1$, and Mathlib's \code{LFunctionTrivChar₁} (the continuation of $(s-1)L(s,\chi)$, by the docstring) for $\chi = 1$.\eli
+\li{0}{--}Write: ``the entire function $L^{\mathrm{ent}}(s,\chi)$ (\code{entireL χ})''.\eli
+{\bfseries 16. constant bound} — \code{Parameters.\ab{}constantBound} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean:\ab{}50} (def) [OPENED]
+
+\li{0}{--}Lean: \code{P.\ab{}vacuumBoundConst + \ab{}(2 * P.\ab{}d + 6) + \ab{}(P.\ab{}q₀ + |chowlaSelbergConst P.\ab{}d| + ∑ w ∈ primitiveRoots P.\ab{}q₀ ℂ{,} |log ‖\ab{}(Polynomial.\ab{}cyclotomic P.\ab{}q₀ ℂ)\ab{}.\ab{}derivative.\ab{}eval w‖|)}\eli
+\li{0}{--}Meaning: a real number that depends on $P$ only. \code{le\_\ab{}constantBound} (\code{Magnitudes.\ab{}lean:\ab{}56}): it is at least 64, $q_0$, $d$ and $\varphi(q_0)$.\eli
+\li{0}{--}Write: ``\code{P.\ab{}constantBound}'' (no letter). \code{P.\ab{}vacuumBoundConst} was not opened.\eli
+{\bfseries 17. embedding into a cyclotomic field} — \code{Parameters.\ab{}toCycloField} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}236} (def) [PART]
+
+\li{0}{--}Lean type: \code{E P s →ₐ\ab{}[ℚ] cycloField \ab{}(P.\ab{}q₁ s * P.\ab{}d)}\eli
+\li{0}{--}Meaning: a chosen $\mathbb{Q}$-embedding of $E$ in $\mathbb{Q}(\zeta_{q_1 d})$.\eli
+\li{0}{--}Write: ``a chosen embedding $E \to \mathbb{Q}(\zeta_{q_1 d})$''. \code{D.\ab{}cyclotomicConductor} (\code{AdmissibleData.\ab{}lean:\ab{}194}) is \code{D.\ab{}q₁ * P.\ab{}d}.\eli
+\usec{2. The data and its scales}
+{\bfseries 18. the data} — \code{Data} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean:\ab{}77} (structure) [OPENED]
+
+\li{0}{--}Lean fields, in order (name : type):\eli
+\li{1}{--}\code{natX natX₁ natB : ℕ}; \code{logX logX₁ logB : ℝ}; \code{exp\_\ab{}logX : exp logX = natX}; \code{exp\_\ab{}logX₁ : exp logX₁ = natX₁}; \code{exp\_\ab{}logB : exp logB = natB}\eli
+\li{1}{--}\code{constantBound\_\ab{}le : 1e12 * P.\ab{}constantBound ≤ log logB}\eli
+\li{1}{--}\code{mul\_\ab{}log\_\ab{}logB\_\ab{}le\_\ab{}logX : 100 * log logB ≤ logX}\eli
+\li{1}{--}\code{logX\_\ab{}le\_\ab{}logX₁ : 1e6 * logX ≤ logX₁}; \code{logX₁\_\ab{}le\_\ab{}logB : 1e6 * logX₁ ≤ logB}\eli
+\li{1}{--}\code{log\_\ab{}logX₁\_\ab{}le\_\ab{}log\_\ab{}logB : 6 * log logX₁ ≤ log logB}\eli
+\li{1}{--}\code{m r towerExp : ℕ}\eli
+\li{1}{--}\code{m\_\ab{}mem : \ab{}(m : ℝ) ∈ Icc \ab{}(exp \ab{}(logX / 2)\ab{}) \ab{}(2 * exp \ab{}(logX / 2)\ab{})}\eli
+\li{1}{--}\code{r\_\ab{}mem : \ab{}(r : ℝ) ∈ Icc \ab{}(exp \ab{}(5 * logX)\ab{}) \ab{}(3 * exp \ab{}(5 * logX)\ab{})}\eli
+\li{1}{--}\code{exists\_\ab{}m\_\ab{}eq\_\ab{}two\_\ab{}pow : ∃ e : ℕ{,} m = 2 \cH{} \ab{}(e + 1) ∧ towerExp = \ab{}(e + 1) * 22}\eli
+\li{1}{--}\code{exists\_\ab{}r\_\ab{}eq\_\ab{}three\_\ab{}pow : ∃ e : ℕ{,} r = 3 \cH{} \ab{}(e + 1)}\eli
+\li{1}{--}\code{towerExp\_\ab{}le : towerExp ≤ 32 * logX}\eli
+\li{1}{--}\code{dvd\_\ab{}natB : P.\ab{}q₁ towerExp * natX₁ ∣ natB}\eli
+\li{1}{--}\code{bPlaces : Finset \ab{}(P.\ab{}Φ towerExp)}\eli
+\li{1}{--}\code{placeClass\_\ab{}of\_\ab{}mem\_\ab{}bPlaces : ∀ σ ∈ bPlaces{,} P.\ab{}placeClass \ab{}(P.\ab{}q₀.\ab{}dvd\_\ab{}mul\_\ab{}right \ab{}(towerDeg towerExp)\ab{}) σ = {-}1}\eli
+\li{1}{--}\code{towerDeg\_\ab{}le\_\ab{}card\_\ab{}bPlaces\_\ab{}mul : towerDeg towerExp ≤ bPlaces.\ab{}card * logB}\eli
+\li{1}{--}\code{sparse : P.\ab{}IsSparse towerExp \ab{}(\ab{}(r + 1 {-} m) * \ab{}(5 * r)\ab{}) bPlaces}\eli
+\li{1}{--}\code{weight : P.\ab{}Φ towerExp → ℕ}\eli
+\li{1}{--}\code{weight\_\ab{}eq \ab{}(τ) : weight τ = if τ ∈ bPlaces then natB else natX * natB / natX₁}\eli
+\li{1}{--}\code{levelPrime : Fin 2 → ℕ}; \code{levelPrime\_\ab{}prime \ab{}(i) : \ab{}(levelPrime i)\ab{}.\ab{}Prime}; \code{levelPrime\_\ab{}modEq\_\ab{}one\_\ab{}q₂\_\ab{}sq \ab{}(i) : levelPrime i ≡ 1 \ab{}[MOD P.\ab{}q₂ towerExp \cH{} 2]}; \code{levelPrime\_\ab{}injective : levelPrime.\ab{}Injective}; \code{levelPrime\_\ab{}mem \ab{}(i) : \ab{}(levelPrime i : ℝ) ∈ Icc \ab{}(exp logB \cH{} 10) \ab{}(exp logB \cH{} 11)}\eli
+\li{1}{--}\code{piMBar : 𝓞 P.\ab{}K}; \code{piMBar\_\ab{}mul\_\ab{}star : piMBar * star piMBar = levelPrime 0 * levelPrime 1}\eli
+\li{1}{--}\code{N : ℕ}; \code{N\_\ab{}prime : N.\ab{}Prime}; \code{N\_\ab{}modEq\_\ab{}one\_\ab{}q₂\_\ab{}sq : N ≡ 1 \ab{}[MOD P.\ab{}q₂ towerExp \cH{} 2]}\eli
+\li{1}{--}\code{log\_\ab{}N\_\ab{}mem : log N ∈ Icc \ab{}(P.\ab{}logLevelMin towerExp m weight \ab{}(levelPrime 0 * levelPrime 1) logB) \ab{}(P.\ab{}logLevelMin towerExp m weight \ab{}(levelPrime 0 * levelPrime 1) logB + √logB)}\eli
+\li{1}{--}\code{piN : 𝓞 \ab{}(P.\ab{}E towerExp)}; \code{piN\_\ab{}mul\_\ab{}star : piN * star piN = N}\eli
+\li{0}{--}Meaning: one record holding the scales, the ranks, the field exponent, the b-places, the weights, three primes and two integers of norm $p_0p_1$ and $N$.\eli
+\li{0}{--}Write: ``the data $D$ (for the parameters $P$)''. A field is cited as ``the field \code{D.\ab{}m\_\ab{}mem} of the data''.\eli
+{\bfseries 19. x, x\fbs{₁}, b} — \code{Data.\ab{}x} :172, \code{Data.\ab{}x₁} :175, \code{Data.\ab{}b} :178 — \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev x : ℝ :\ab{}= exp D.\ab{}logX}; \code{abbrev x₁ : ℝ :\ab{}= exp D.\ab{}logX₁}; \code{abbrev b : ℝ :\ab{}= exp D.\ab{}logB}\eli
+\li{0}{--}Meaning: the three scales as real numbers; they equal the natural numbers \code{D.\ab{}natX}, \code{D.\ab{}natX₁}, \code{D.\ab{}natB} by the fields \code{exp\_\ab{}log…}.\eli
+\li{0}{--}Write: ``$x$ (the length of the prime sum), $x_1$ (the second cut-off), $b$ (the weight at the b-places)''. When a statement uses \code{D.\ab{}natX} etc., say ``the integer $x$''.\eli
+{\bfseries 20. m} — \code{Data.\ab{}m} — field of \code{Data}, \code{AdmissibleData.\ab{}lean:\ab{}108} [OPENED]
+
+\li{0}{--}Meaning: number of lifts; $m = 2^{e+1}$ for some $e$, and $\sqrt{x} \le m \le 2\sqrt{x}$.\eli
+\li{0}{--}Write: ``the number $m$ of lifts''.\eli
+{\bfseries 21. r} — \code{Data.\ab{}r} — field, \code{AdmissibleData.\ab{}lean:\ab{}110} [OPENED]
+
+\li{0}{--}Meaning: $r = 3^{e+1}$ for some $e$, and $x^5 \le r \le 3x^5$.\eli
+\li{0}{--}Write: ``the rank $r$ (of the target)''.\eli
+{\bfseries 22. s} — \code{Data.\ab{}towerExp} — field, \code{AdmissibleData.\ab{}lean:\ab{}112} [OPENED]
+
+\li{0}{--}Meaning: $s = 22(e+1)$ where $m = 2^{e+1}$, so $2^s = m^{22}$ (\code{m\_\ab{}pow\_\ab{}eq\_\ab{}two\_\ab{}pow\_\ab{}towerExp}, \code{Sizes.\ab{}lean:\ab{}108}); $s \le 32\log x$.\eli
+\li{0}{--}Write: ``$s$ (\code{D.\ab{}towerExp})''. The letter $s$ is also a list of signs, an element of \code{D.\ab{}chosenGL}, and the complex variable; rename the others where they meet.\eli
+{\bfseries 23. p\fbs{₀}, p\fbs{₁}, M} — \code{Data.\ab{}levelPrime} (field, :140), \code{Data.\ab{}M} (\code{AdmissibleData.\ab{}lean:\ab{}235}, def) [OPENED]
+
+\li{0}{--}Lean: \code{def M : ℕ :\ab{}= D.\ab{}levelPrime 0 * D.\ab{}levelPrime 1} (deriving \code{NeZero}).\eli
+\li{0}{--}Meaning: two distinct primes $p_0, p_1 \equiv 1 \bmod q_2^2$ in $[b^{10}, b^{11}]$, and their product. \code{M\_\ab{}mem\_\ab{}Icc} (\code{Magnitudes.\ab{}lean:\ab{}508}): $b^{20} \le M \le b^{22}$.\eli
+\li{0}{--}Write: ``$p_0, p_1$'' and ``the principal level $M = p_0p_1$''.\eli
+{\bfseries 24. N} — \code{Data.\ab{}N} — field, \code{AdmissibleData.\ab{}lean:\ab{}154} [OPENED]
+
+\li{0}{--}Meaning: a prime $N \equiv 1 \bmod q_2^2$ with $\log N_- \le \log N \le \log N_- + \sqrt{\log b}$, $\log N_-$ of entry 25.\eli
+\li{0}{--}Write: ``the level $N$''. In the Selmer bounds the source's comments write $N$ for \code{D.\ab{}chosenGroupOrder}; do not.\eli
+{\bfseries 25. N\fbs{₋}} — \code{Parameters.\ab{}logLevelMin} :67, \code{Data.\ab{}logLevelTarget} (\code{New/\ab{}Reduction/\ab{}Data/\ab{}LevelAndTwists.\ab{}lean:\ab{}198}) (def) [OPENED]
+
+\li{0}{--}Lean: \code{m * \ab{}(\ab{}(∑ τ : P.\ab{}Φ s{,} log \ab{}(κ τ)\ab{}) / Core.\ab{}numInfPlaces \ab{}(P.\ab{}E s)\ab{}) + \ab{}(m {-} 1) * log \ab{}(M * rootDiscr \ab{}(P.\ab{}E s) / \ab{}(2 * Real.\ab{}pi)\ab{}) {-} 15 / 2 * logB}; \code{logLevelTarget} is the same expression with \code{D.\ab{}m}, \code{D.\ab{}weight}, \code{D.\ab{}f}, \code{D.\ab{}M}, \code{D.\ab{}rootDisc}, \code{D.\ab{}logB}.\eli
+\li{0}{--}Meaning: $\log N_- = m\cdot\overline{\log\kappa} + (m-1)\log(M\,\mathrm{rd}_E/2\pi) - \tfrac{15}{2}\log b$, where $\overline{\log\kappa}$ is the mean of $\log\kappa(\tau)$ over all infinite places.\eli
+\li{0}{--}Write: ``$\log N_-$''. \code{Parameters.\ab{}logLevelMin\_\ab{}mem\_\ab{}Icc} (\code{AdmissibleData.\ab{}lean:\ab{}338}) gives $mL \le \log N_- \le 24mL$ under its hypotheses; the bound $m\log b \le \log N \le 30\,m\log b$ is \code{D.\ab{}log\_\ab{}N\_\ab{}mem\_\ab{}Icc} in \code{LevelAndTwists.\ab{}lean} (cited at :244; not opened).\eli
+{\bfseries 26. \fbm{π}\_\ab{}M} — \code{Data.\ab{}piMBar} (field, \code{AdmissibleData.\ab{}lean:\ab{}150}), \code{Data.\ab{}piM} (\code{New/\ab{}Derivatives/\ab{}Field/\ab{}ChosenPlaces.\ab{}lean:\ab{}64}, abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{piMBar : 𝓞 P.\ab{}K} with \code{piMBar * star piMBar = levelPrime 0 * levelPrime 1}; \code{abbrev piM : 𝓞 D.\ab{}E :\ab{}= star \ab{}(algebraMap \ab{}(𝓞 P.\ab{}K) \ab{}(𝓞 D.\ab{}E) D.\ab{}piMBar)}.\eli
+\li{0}{--}Meaning: an integer of $K$ of norm $p_0p_1$; $\pi_M$ is its complex conjugate, read in $E$.\eli
+\li{0}{--}Write: ``$\pi_M$ (the conjugate of \code{D.\ab{}piMBar}, an integer of $E$ coming from $K$)''.\eli
+{\bfseries 27. \fbm{π}\_\ab{}N} — \code{Data.\ab{}piN} — field, \code{AdmissibleData.\ab{}lean:\ab{}163} [OPENED]
+
+\li{0}{--}Lean: \code{piN : 𝓞 \ab{}(P.\ab{}E towerExp)} with \code{piN * star piN = N}.\eli
+\li{0}{--}Meaning: an integer of $E$ with $\pi_N\bar\pi_N = N$.\eli
+\li{0}{--}Write: ``$\pi_N$''. The comments also write \fbm{π} for it.\eli
+\usec{3. Derived numbers and ranks}
+All in \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean} unless another file is named. All [OPENED].
+
+{\bfseries 28. f} — \code{Data.\ab{}f} :191 — \code{abbrev f : ℕ :\ab{}= Core.\ab{}numInfPlaces D.\ab{}E}, where \code{Core.\ab{}numInfPlaces : ℕ :\ab{}= card \ab{}(InfinitePlace K)} (\code{Lib/\ab{}General/\ab{}NumberTheory/\ab{}EmbeddingsAndDifferent.\ab{}lean:\ab{}77}).
+
+\li{0}{--}Meaning: the number of infinite places of $E$; \code{numInfPlaces\_\ab{}E} (\code{FieldsAndPlaces.\ab{}lean:\ab{}353}): $f = T(s)\,\varphi(q_0)$.\eli
+\li{0}{--}Write: ``$f$''.\eli
+{\bfseries 29. rd\_\ab{}E} — \code{Data.\ab{}rootDisc} :197 — \code{abbrev rootDisc : ℝ :\ab{}= rootDiscr D.\ab{}E}.
+
+\li{0}{--}Meaning: the root discriminant of $E$ (\code{rootDiscr}: Mathlib, section 13).\eli
+\li{0}{--}Write: ``$\mathrm{rd}_E$''.\eli
+{\bfseries 30. k} — \code{Data.\ab{}k} :200 — \code{def k : ℕ :\ab{}= D.\ab{}r + 1 {-} D.\ab{}m}.
+
+\li{0}{--}Meaning: natural-number subtraction; exact, since \code{r\_\ab{}add\_\ab{}one} (\code{Magnitudes.\ab{}lean:\ab{}440}) proves $r + 1 = k + m$.\eli
+\li{0}{--}Write: ``the rank $k = r + 1 - m$ of the source''. \code{k\_\ab{}le\_\ab{}r} (\code{Magnitudes.\ab{}lean:\ab{}445}), \code{r\_\ab{}le\_\ab{}two\_\ab{}mul\_\ab{}k} (\code{Sizes.\ab{}lean:\ab{}103}): $k \le r \le 2k$.\eli
+{\bfseries 31. t} — \code{Data.\ab{}t} :203 — \code{def t : ℕ :\ab{}= 5 * D.\ab{}r}.
+
+\li{0}{--}Write: ``$t = 5r$''.\eli
+{\bfseries 32. Δ/\ab{}2, Δ} — \code{Data.\ab{}halfGap} :206, \code{Data.\ab{}gap} :209 — \code{def halfGap : ℕ :\ab{}= D.\ab{}r \cH{} 8}; \code{def gap : ℕ :\ab{}= 2 * D.\ab{}halfGap}.
+
+\li{0}{--}Write: ``half the gap $\Delta/2 = r^8$'', ``the gap $\Delta = 2r^8$''.\eli
+{\bfseries 33. reduced half gap} — \code{Data.\ab{}reducedHalfGap} :212 — \code{def reducedHalfGap : ℕ :\ab{}= D.\ab{}halfGap {-} \ab{}(D.\ab{}t + 1) / 2}.
+
+\li{0}{--}Meaning: natural-number subtraction and division; $t$ is odd (docstring), so $(t+1)/2$ is exact.\eli
+\li{0}{--}Write: ``$\Delta/2 - (t+1)/2$''.\eli
+{\bfseries 34. a} — \code{Data.\ab{}a} :215 — \code{def a : ℕ :\ab{}= D.\ab{}natX * D.\ab{}natB}.
+
+\li{0}{--}Meaning: the natural number $a = xb$ (\code{cast\_\ab{}a}, \code{Magnitudes.\ab{}lean:\ab{}87}).\eli
+\li{0}{--}Write: ``the long order $a = xb$''.\eli
+{\bfseries 35. the weight off the b-places} — \code{Data.\ab{}offWeight} :218 — \code{def offWeight : ℕ :\ab{}= D.\ab{}a / D.\ab{}natX₁}.
+
+\li{0}{--}Meaning: natural-number division; exact, because $q_1x_1 \mid b$ (field \code{dvd\_\ab{}natB}).\eli
+\li{0}{--}Write: ``$a/x_1$''.\eli
+{\bfseries 36. n\_\ab{}j} — \code{Data.\ab{}n} :225 — \code{def n \ab{}(j : ℕ) : ℕ :\ab{}= D.\ab{}k + j * \ab{}(D.\ab{}t + 1)}.
+
+\li{0}{--}Write: ``the rank $n_j = k + j(t+1)$ (of $X_j$)''.\eli
+{\bfseries 37. number of plus signs of W\_\ab{}j} — \code{Data.\ab{}posRank} :230 — \code{abbrev posRank \ab{}(j : ℕ) : ℕ :\ab{}= D.\ab{}k + j {-} 1}.
+
+\li{0}{--}Write: ``$k + j - 1$'' (natural-number subtraction).\eli
+{\bfseries 38. s\_\ab{}∞} — \code{Data.\ab{}jetSize} :259 — \code{def jetSize \ab{}(j : ℕ) : ℝ :\ab{}= log j.\ab{}factorial + j * log \ab{}(D.\ab{}M / P.\ab{}bigOmega D.\ab{}towerExp)}.
+
+\li{0}{--}Meaning: $s_{\infty}(j) = \log j! + j\log(M/\Omega)$.\eli
+\li{0}{--}Write: ``the size $s_{\infty}(j)$ charged to a derivative of order $j$''.\eli
+{\bfseries 39. error unit} — \code{Data.\ab{}errorUnit} :255 — \code{abbrev errorUnit : ℝ :\ab{}= D.\ab{}f * D.\ab{}a * D.\ab{}logB \cH{} 3}.
+
+\li{0}{--}Write: ``the error unit $f\,a\,(\log b)^3$''.\eli
+{\bfseries 40. \fbm{ϱ}} — \code{Data.\ab{}ϱ} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LabelsAndIndexTypes.\ab{}lean:\ab{}247} (def) — \code{def ϱ : ℕ :\ab{}= D.\ab{}m / 2 {-} 1}.
+
+\li{0}{--}Meaning: natural-number division and subtraction. \code{m\_\ab{}eq\_\ab{}two\_\ab{}mul\_\ab{}varrho\_\ab{}add\_\ab{}two} (\code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Columns.\ab{}lean:\ab{}891}): $m = 2\varrho + 2$.\eli
+\li{0}{--}Write: ``the number $\varrho = m/2 - 1$ of hyperbolic planes of $Y_0$''. \fbm{ϱ} is also the Heisenberg operator (\code{Lib/\ab{}Weil/\ab{}Construction/\ab{}AdelicRepresentation.\ab{}lean:\ab{}253}).\eli
+\usec{4. Places, weights, characters, twists}
+{\bfseries 41. a-place, Φ\_\ab{}a} — \code{Data.\ab{}aPlaces} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean:\ab{}238} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def aPlaces : Finset D.\ab{}Φ :\ab{}= \{τ : D.\ab{}Φ | P.\ab{}placeClass \ab{}(P.\ab{}q₀.\ab{}dvd\_\ab{}mul\_\ab{}right \ab{}(towerDeg D.\ab{}towerExp)\ab{}) τ = 1\}}\eli
+\li{0}{--}Meaning: the infinite places whose class modulo $q_0$ is 1.\eli
+\li{0}{--}Write: ``a-place''; ``the set $\Phi_a$ of a-places''. There are $T(s)$ of them (\code{card\_\ab{}aPlaces}, \code{PrimeSums.\ab{}lean:\ab{}79}).\eli
+{\bfseries 42. b-place, Φ\_\ab{}b} — \code{Data.\ab{}bPlaces} — field of \code{Data}, \code{AdmissibleData.\ab{}lean:\ab{}126} [OPENED]
+
+\li{0}{--}Meaning: a finite set of infinite places, each of class $-1$ modulo $q_0$, sparse (entry 43) for the primes up to $(r+1-m)\cdot 5r$, with $T(s) \le \#\Phi_b\cdot\log b$.\eli
+\li{0}{--}Write: ``b-place''; ``the set $\Phi_b$ of b-places''. It is a datum, not the set of all places of class $-1$. The comments also say ``thick'' (and ``b-letter''); do not.\eli
+{\bfseries 43. sparse} — \code{Parameters.\ab{}IsSparse} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean:\ab{}58} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def New.\ab{}Parameters.\ab{}IsSparse \ab{}(P : Parameters) \ab{}(s L : ℕ) \ab{}(T : Finset \ab{}(P.\ab{}Φ s)\ab{}) : Prop :\ab{}= ∀ ℓ : ℕ{,} ℓ.\ab{}Prime → ℓ ≤ L → ∀ i j : ℕ{,} 0 {<} i → i {<} j → j {<} l₀ s → let φ : P.\ab{}Φ s →* \ab{}(ZMod \ab{}(ordCompl\ab{}[ℓ] \ab{}(P.\ab{}q₁ s)\ab{})\ab{})\ab{}ˣ :\ab{}= P.\ab{}placeClass \ab{}(Nat.\ab{}ordCompl\_\ab{}dvd \ab{}(P.\ab{}q₁ s) ℓ)\ab{}; ¬∃ σ ∈ T{,} ∃ τ ∈ T{,} ∃ ρ ∈ T{,} ∃ ε ε\char39{} : ℤˣ{,} \ab{}(φ \ab{}(τ / σ)\ab{})\ab{}.\ab{}val = \ab{}(ε : ℤ) * ℓ \cH{} i ∧ \ab{}(φ \ab{}(ρ / σ)\ab{})\ab{}.\ab{}val = \ab{}(ε\char39{} : ℤ) * ℓ \cH{} j}\eli
+\li{0}{--}Meaning: for every prime $\ell \le L$ and all $0 < i < j < l_0(s)$ there are no $\sigma,\tau,\rho \in T$ (not necessarily distinct) with $\tau/\sigma \equiv \pm\ell^i$ and $\rho/\sigma \equiv \pm\ell^j$ modulo the prime-to-$\ell$ part of $q_1$, the two signs independent.\eli
+\li{0}{--}Write: ``$T$ is sparse for the primes up to $L$''. Here $T$ is a set of places, not the tower degree.\eli
+{\bfseries 44. weight \fbm{κ}} — \code{Data.\ab{}weight} — field of \code{Data}, \code{AdmissibleData.\ab{}lean:\ab{}136}, with \code{weight\_\ab{}eq} :138 [OPENED]
+
+\li{0}{--}Lean: \code{weight τ = if τ ∈ bPlaces then natB else natX * natB / natX₁}\eli
+\li{0}{--}Meaning: $\kappa(\tau) = b$ at the b-places and $a/x_1$ at all other places (natural-number division, exact).\eli
+\li{0}{--}Write: ``the weight $\kappa(\tau)$''. The comments also write $w$. \code{weight\_\ab{}mem\_\ab{}Icc} (\code{LevelAndTwists.\ab{}lean:\ab{}57}): $a/x_1 \le \kappa(\sigma) \le a/x$.\eli
+{\bfseries 45. shifted weight; \fbm{κ}\_\ab{}j} — \code{Data.\ab{}shiftedWeight} :243, \code{Data.\ab{}liftWeight} :246 — \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def shiftedWeight \ab{}(i : ℕ) \ab{}(σ : D.\ab{}Φ) : ℕ :\ab{}= D.\ab{}weight σ + \ab{}(i + 1) * D.\ab{}halfGap}; \code{def liftWeight \ab{}(j : ℕ) \ab{}(σ : D.\ab{}Φ) : ℕ :\ab{}= D.\ab{}shiftedWeight \ab{}(2 * j) σ}.\eli
+\li{0}{--}Meaning: $\kappa(\sigma) + (i+1)\Delta/2$; and $\kappa_j(\sigma) = \kappa(\sigma) + (2j+1)\Delta/2 = \kappa(\sigma) + (j+\tfrac12)\Delta$.\eli
+\li{0}{--}Write: ``the weight $\kappa_j(\sigma)$ of lift $j$''. The comments also write $w_j$.\eli
+{\bfseries 46. \fbm{κ̄}} — no Lean name [OPENED as part of entry 25]
+
+\li{0}{--}Meaning: the geometric mean of the $\kappa(\tau)$ over all infinite places; in Lean only its logarithm occurs, as \code{(∑ τ{,} log \ab{}(D.\ab{}weight τ)\ab{}) / D.\ab{}f}.\eli
+\li{0}{--}Write: ``$\bar\kappa$, with $\log\bar\kappa = f^{-1}\sum_{\tau}\log\kappa(\tau)$''.\eli
+{\bfseries 47. target parameter} — \code{Data.\ab{}targetParameter} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}LevelAndTwists.\ab{}lean:\ab{}160} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def targetParameter \ab{}(v : D.\ab{}Φ) \ab{}(i : ℕ) : ℤ :\ab{}= if i + 1 {<} D.\ab{}k then D.\ab{}k / 2 {-} 1 {-} i else {-}D.\ab{}shiftedWeight \ab{}(2 * \ab{}(i + 1 {-} D.\ab{}k) + 1) v}\eli
+\li{0}{--}Meaning: entry $i$ is $k/2 - 1 - i$ for $i < k-1$ and $\Delta/2 - \kappa_{i+2-k}(v)$ for $i \ge k-1$ (\code{targetParameter\_\ab{}eq}, :170). Not doubled.\eli
+\li{0}{--}Write: ``the target parameter $\varsigma_v$'' (the source's comments call it the row parameter).\eli
+{\bfseries 48. finite place, residue field} — \code{FinPlace} (\code{Lib/\ab{}Adelic/\ab{}Adeles/\ab{}Basic.\ab{}lean:\ab{}91}), \code{ResField} (:127) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev FinPlace : Type \_ :\ab{}= HeightOneSpectrum \ab{}(𝓞 E)}; \code{def ResField : Type \_ :\ab{}= IsLocalRing.\ab{}ResidueField \ab{}(LocInt w)}.\eli
+\li{0}{--}Meaning: nonzero prime ideals of the ring of integers of $E$; the residue field of the completion at $w$. \code{w.\ab{}q} is the cardinality of the residue field (used as ``norm of $w$''; its definition was not opened).\eli
+\li{0}{--}Write: ``finite place $w$ of $E$'', ``residue field $\mathbb{F}_w$''.\eli
+{\bfseries 49. chosen place} — \code{Data.\ab{}IsChosen} :68, \code{Data.\ab{}ChosenPlace} :75 — \code{New/\ab{}Derivatives/\ab{}Field/\ab{}ChosenPlaces.\ab{}lean} [OPENED]; \code{Data.\ab{}chosenPlace} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LabelsAndIndexTypes.\ab{}lean:\ab{}334} [OPENED]
+
+\li{0}{--}Lean: \code{def IsChosen \ab{}(w : FinPlace D.\ab{}E) : Prop :\ab{}= D.\ab{}piM ∈ w.\ab{}asIdeal}; \code{protected abbrev ChosenPlace \ab{}(i : Fin 2) : Type :\ab{}= \{w : FinPlace D.\ab{}E /\ab{}/ D.\ab{}piM ∈ w.\ab{}asIdeal ∧ ↑\ab{}(D.\ab{}levelPrime i) ∈ w.\ab{}asIdeal\}}; \code{def chosenPlace \ab{}(x : Σ i : Fin 2{,} D.\ab{}ChosenPlace i) : New.\ab{}FinPlace D.\ab{}E :\ab{}= x.\ab{}2.\ab{}val}.\eli
+\li{0}{--}Meaning: a finite place of $E$ that contains $\pi_M$; \code{ChosenPlace i} is the type of chosen places above $p_i$.\eli
+\li{0}{--}Write: ``chosen place (a prime divisor of $\pi_M$)''; ``chosen place above $p_i$''.\eli
+{\bfseries 50. automorphic character of U(1)} — \code{AutChar} — \code{Lib/\ab{}ClassField/\ab{}HeckeCharacter/\ab{}Basic.\ab{}lean:\ab{}74} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev AutChar : Type \_ :\ab{}= ↥\ab{}(charsTrivialOnPrincipal E \ab{}(unitary \ab{}(𝔸 E)\ab{}) Subtype.\ab{}val)}\eli
+\li{0}{--}Meaning: by the docstring, the continuous circle-valued characters of the norm-one adeles of $E$ that are trivial on elements coming from $E$ (\code{charsTrivialOnPrincipal} not opened).\eli
+\li{0}{--}Write: ``automorphic character of $U(1)(\mathbb{A})$''.\eli
+{\bfseries 51. weight and tame part of a character} — \code{AutChar.\ab{}HasWeight} — \code{Lib/\ab{}ClassField/\ab{}HeckeCharacter/\ab{}Basic.\ab{}lean:\ab{}126} (class) [PART]
+
+\li{0}{--}Lean: \code{class AutChar.\ab{}HasWeight \ab{}(μ : AutChar E) \ab{}(e : outParam \ab{}(NumberField.\ab{}InfinitePlace E → ℤ)\ab{}) \ab{}(ψ : outParam \ab{}(∀ w : FinPlace E{,} MulChar \ab{}(ResField w) ℂ)\ab{})} with fields \code{finite\_\ab{}ramification : \{w : FinPlace E | ψ w ≠ 1\}.\ab{}Finite} and \code{apply\_\ab{}eq \ab{}(u : unitary \ab{}(𝔸 E)\ab{}) \ab{}(h : \ab{}(u : 𝔸 E)\ab{}.\ab{}snd ∈ Ô E) : …} (right side at :133 onward not copied).\eli
+\li{0}{--}Meaning (docstring for the second field): $\mu(u) = \prod_v u_v^{e(v)}\prod_w\psi_w(u \bmod w)$ whenever $u$ has integral finite part; only finitely many $\psi_w \ne 1$.\eli
+\li{0}{--}Write: ``$\mu$ has weight $e$ and tame part $\psi$''.\eli
+{\bfseries 52. tame character} — \code{Data.\ab{}TameChar} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}LevelAndTwists.\ab{}lean:\ab{}260} (structure) [OPENED]
+
+\li{0}{--}Lean fields: \code{toAutChar : AutChar D.\ab{}E}; \code{Q : Finset \ab{}(New.\ab{}FinPlace D.\ab{}E)}; \code{tamePart : \ab{}(w : New.\ab{}FinPlace D.\ab{}E) → MulChar \ab{}(ResField w) ℂ}; \code{hasWeight : toAutChar.\ab{}HasWeight 0 tamePart}; \code{tamePart\_\ab{}eq\_\ab{}one : ∀ w ∉ Q{,} tamePart w = 1}; \code{star\_\ab{}notMem : ∀ w ∈ Q{,} star w ∉ Q}; \code{coprime : \ab{}(D.\ab{}M * D.\ab{}N)\ab{}.\ab{}Coprime \ab{}(∏ w ∈ Q{,} w.\ab{}q)}.\eli
+\li{0}{--}Meaning: an automorphic character of $U(1)$ of weight 0 with a finite set $Q$ of places, disjoint from its conjugate and of norms prime to $MN$, outside which the tame part is trivial.\eli
+\li{0}{--}Write: ``tame character $\vartheta$ with modulus $Q$''. \code{TameChar.\ab{}normQ} (:277) is $\prod_{w\in Q} q_w$; write ``$\mathrm{Nm}\,Q$''.\eli
+{\bfseries 53. twist} — \code{Data.\ab{}Twist} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}LevelAndTwists.\ab{}lean:\ab{}281} (structure) [OPENED]
+
+\li{0}{--}Lean: \code{structure Twist extends D.\ab{}TameChar where tamePart\_\ab{}ne\_\ab{}one : ∀ w ∈ Q{,} tamePart w ≠ 1}\eli
+\li{0}{--}Meaning: a tame character whose tame part is non-trivial at every place of $Q$. The trivial twist 1 has $Q = \emptyset$ (instance :286).\eli
+\li{0}{--}Write: ``twist $\vartheta$''. The guide's letter \fbm{ξ} is \fbm{ϑ} in the code; write $\vartheta$. A twist used as a function or as a tame character is read through the coercion \code{Twist.\ab{}toTameChar} (:298).\eli
+{\bfseries 54. m-fold twist} — \code{Data.\ab{}MFoldTwist} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}LevelAndTwists.\ab{}lean:\ab{}372} (structure) [OPENED]
+
+\li{0}{--}Lean: \code{structure MFoldTwist extends D.\ab{}Twist where pow\_\ab{}ne\_\ab{}one : ∀ n ∈ D.\ab{}LiftIndex{,} ∀ w ∈ Q{,} tamePart w \cH{} n ≠ 1}\eli
+\li{0}{--}Meaning: a twist with $\psi_w^n \ne 1$ for all $w \in Q$ and $1 \le n \le m$.\eli
+\li{0}{--}Write: ``$m$-fold twist''. \code{MFoldTwist.\ab{}powTwist ϑ n} (:387) is $\vartheta^n$ as a twist, $1 \le n \le m$; \code{TameChar.\ab{}pow ϑ n} (:361) is $\vartheta^n$ as a tame character, same $Q$, any $n$.\eli
+{\bfseries 55. index of a lift} — \code{Data.\ab{}LiftIndex} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}LevelAndTwists.\ab{}lean:\ab{}349} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev LiftIndex : Set ℕ :\ab{}= Icc 1 D.\ab{}m}\eli
+\li{0}{--}Write: ``$1 \le j \le m$''.\eli
+{\bfseries 56. characters of the lifts} — \code{Data.\ab{}untwistedLiftChar} :308, \code{Data.\ab{}liftChar} :332, \code{Data.\ab{}liftTamePart} :336, \code{Data.\ab{}chainChar} :378 — \code{New/\ab{}Reduction/\ab{}Data/\ab{}LevelAndTwists.\ab{}lean} [OPENED]
+
+\li{0}{--}Lean: \code{def untwistedLiftChar \ab{}(j : ℕ) : AutChar D.\ab{}E :\ab{}= D.\ab{}chiZero * \ab{}(upsilonU1 \cH{} \ab{}({-}D.\ab{}gap : ℤ) * D.\ab{}chiM) \cH{} j}; \code{def liftChar \ab{}(ϑ : D.\ab{}TameChar) \ab{}(j : ℕ) : AutChar D.\ab{}E :\ab{}= D.\ab{}untwistedLiftChar j * ϑ.\ab{}toAutChar}; \code{def liftTamePart \ab{}(ϑ : D.\ab{}TameChar) \ab{}(j : ℕ) … :\ab{}= D.\ab{}chiMLocal \cH{} \ab{}(j : ℤ) * ϑ.\ab{}tamePart}; \code{abbrev chainChar \ab{}(ϑ : D.\ab{}TameChar) \ab{}(j : ℕ) : AutChar D.\ab{}E :\ab{}= D.\ab{}liftChar \ab{}(ϑ.\ab{}pow j) j}.\eli
+\li{0}{--}Meaning: $\mu_j^0 = \mu^{\flat}(\upsilon^{-\Delta}\chi)^j$; $\mu_j^0\vartheta$; its tame part $\omega^j\psi$; and $\mu_j^0\vartheta^j$. \code{untwistedLiftChar\_\ab{}hasWeight} (:318): $\mu_j^0$ has weight $-\kappa_j$ and tame part $\omega^j$.\eli
+\li{0}{--}Write: ``$\mu_j^0$'', ``$\mu_j^0\vartheta$'', ``$\mu_j^0\vartheta^j$ (the character of lift $j$ of a chain)''.\eli
+{\bfseries 57. \fbm{μ}\fbm{♭}, \fbm{χ}, \fbm{ω}, \fbm{υ}} — \code{Data.\ab{}chiZero} :255, \code{Data.\ab{}chiM} :259, \code{Data.\ab{}chiMLocal} :156 — \code{New/\ab{}Derivatives/\ab{}Field/\ab{}ChosenPlaces.\ab{}lean}; \code{WeilData.\ab{}upsilonU1} — \code{Lib/\ab{}Weil/\ab{}DualPair/\ab{}Defs.\ab{}lean:\ab{}137} [DOC for the first two]
+
+\li{0}{--}Lean: \code{def chiZero : AutChar D.\ab{}E :\ab{}= \ab{}(D.\ab{}exists\_\ab{}char\_\ab{}hasWeight 1 0)\ab{}.\ab{}choose}; \code{def chiM : AutChar D.\ab{}E :\ab{}= \ab{}(D.\ab{}exists\_\ab{}char\_\ab{}hasWeight 0 1)\ab{}.\ab{}choose}; \code{def chiMLocal \ab{}(w : FinPlace D.\ab{}E) : MulChar \ab{}(ResField w) ℂ :\ab{}= if h : D.\ab{}IsChosen w then D.\ab{}chiMLocalRoot h \cH{} P.\ab{}q₂ D.\ab{}towerExp else 1}.\eli
+\li{0}{--}Meaning: \code{chiZero} and \code{chiM} are choices; by their docstrings, of weight $-\kappa_0$ with trivial tame part, and of weight 0 with tame part $\omega$ = \code{chiMLocal}. $\omega_w$ is the $q_2$-th power of a chosen character at chosen places and 1 elsewhere. \code{upsilonU1} is the restriction of the splitting character \fbm{υ} to the norm-one ideles.\eli
+\li{0}{--}Write: ``$\mu^{\flat}$ (\code{D.\ab{}chiZero})'', ``$\chi$ (\code{D.\ab{}chiM})'', ``$\omega$ (\code{D.\ab{}chiMLocal})'', ``$\upsilon$''. State the first two as choices with the properties named by the lemmas you open (\code{exists\_\ab{}char\_\ab{}hasWeight} was not opened).\eli
+\usec{5. Size classes}
+All in \code{New/\ab{}Reduction/\ab{}Data/\ab{}Magnitudes.\ab{}lean}. All [OPENED] except where marked.
+
+{\bfseries 58. logarithmic bound} — \code{Data.\ab{}HasLogBound} :49 (class), \code{Data.\ab{}HasLogUpper} :169, \code{Data.\ab{}HasLogLower} :172 (abbrev)
+
+\li{0}{--}Lean: \code{class HasLogBound \ab{}(D : Data P) \ab{}(u : Bool) \ab{}(F : ℝ) \ab{}(l : outParam ℝ) where out : if u then |F| ≤ exp l else exp l ≤ F}; \code{abbrev HasLogUpper : ℝ → outParam ℝ → Prop :\ab{}= D.\ab{}HasLogBound true}; \code{abbrev HasLogLower : ℝ → outParam ℝ → Prop :\ab{}= D.\ab{}HasLogBound false}.\eli
+\li{0}{--}Meaning: $|F| \le e^l$ (upper), or $e^l \le F$ (lower). The inequality does not depend on $D$.\eli
+\li{0}{--}Write: ``$l$ is an upper exponent of $F$'', ``$l$ is a lower exponent of $F$''. In a Statement write the inequality itself.\eli
+{\bfseries 59. the five scale inequalities} — \code{Data.\ab{}scale\_\ab{}inequalities} :77 (lemma)
+
+\li{0}{--}Lean: \code{1e12 * P.\ab{}constantBound ≤ log D.\ab{}logB ∧ 100 * log D.\ab{}logB ≤ D.\ab{}logX ∧ 1e6 * D.\ab{}logX ≤ D.\ab{}logX₁ ∧ 1e6 * D.\ab{}logX₁ ≤ D.\ab{}logB ∧ 6 * log D.\ab{}logX₁ ≤ log D.\ab{}logB}\eli
+\li{0}{--}Meaning: $10^{12}c_P \le \log\log b$; $100\log\log b \le \log x$; $10^6\log x \le \log x_1$; $10^6\log x_1 \le \log b$; $6\log\log x_1 \le \log\log b$. These are the five corresponding fields of \code{Data}.\eli
+\li{0}{--}Write: ``the scale inequalities (\code{D.\ab{}scale\_\ab{}inequalities})''. The forms without logarithms are separate lemmas: \code{x\_\ab{}pow\_\ab{}le\_\ab{}x₁} (\code{Sizes.\ab{}lean:\ab{}46}), \code{x₁\_\ab{}pow\_\ab{}le\_\ab{}b} (:52), \code{logX₁\_\ab{}pow\_\ab{}le\_\ab{}logB} (:58), \code{logB\_\ab{}pow\_\ab{}le\_\ab{}x} (:63).\eli
+{\bfseries 60. comparison by exponents} — \code{Data.\ab{}lt\_\ab{}of\_\ab{}hasLogBound} :398, \code{Data.\ab{}le\_\ab{}of\_\ab{}hasLogBound} :405, \code{Data.\ab{}nat\_\ab{}lt\_\ab{}of\_\ab{}hasLogBound} :408, \code{Data.\ab{}nat\_\ab{}le\_\ab{}of\_\ab{}hasLogBound} :411 (lemma)
+
+\li{0}{--}Lean (section variables :389–394): \code{[D.\ab{}HasLogUpper F l] \ab{}[D.\ab{}HasLogLower G l\char39{}] \ab{}[D.\ab{}HasLogUpper A l] \ab{}[D.\ab{}HasLogLower B l\char39{}] \ab{}(h\_\ab{}exp : l {<} l\char39{} :\ab{}= by clear\_\ab{}aux\_\ab{}decl; clear * {-} D; repeat clear ‹\_\ab{}›; grind \ab{}(splits :\ab{}= 99) \ab{}[D.\ab{}scale\_\ab{}inequalities]\ab{})}; conclusions \code{F {<} G}, \code{F ≤ G}, \code{A {<} B}, \code{A ≤ B} (\code{F G : ℝ}, \code{A B : ℕ}).\eli
+\li{0}{--}Meaning: an upper exponent of $F$ strictly below a lower exponent of $G$ gives $F < G$, hence $F \le G$; the strict inequality between exponents is a default argument left to \code{grind}.\eli
+\li{0}{--}Write (in a Proof): ``exponents by instance search over \code{HasLogBound}, compared by \code{grind} with \code{D.\ab{}scale\_\ab{}inequalities}; not reproduced'' (READER\_\ab{}INSTRUCTIONS 6.1).\eli
+{\bfseries 61. positivity} — \code{Data.\ab{}HasLogBound.\ab{}pos} :183 (lemma)
+
+\li{0}{--}Lean: \code{lemma HasLogBound.\ab{}pos \ab{}[D.\ab{}HasLogLower F l] : 0 {<} F}\eli
+\li{0}{--}Write: ``$F > 0$, from a lower exponent of $F$ found by instance search''.\eli
+{\bfseries 62. transfer of exponents} — \code{Data.\ab{}HasLogBound.\ab{}of\_\ab{}mem\_\ab{}Icc} :193, \code{Data.\ab{}HasLogBound.\ab{}of\_\ab{}lower\_\ab{}of\_\ab{}upper} :208 (lemma)
+
+\li{0}{--}Lean: \code{lemma HasLogBound.\ab{}of\_\ab{}mem\_\ab{}Icc \{F l l\char39{} c : ℝ\} \{u : Bool\} \ab{}(G H : ℝ) \ab{}[D.\ab{}HasLogLower G l] \ab{}[D.\ab{}HasLogUpper H l\char39{}] \ab{}(h\_\ab{}mem : F ∈ Set.\ab{}Icc G H) \ab{}(h\_\ab{}exp : if u then l\char39{} ≤ c else c ≤ l) : HasLogBound D u F c}\eli
+\li{0}{--}Meaning: if $G \le F \le H$, a lower exponent of $G$ and an upper exponent of $H$ pass to $F$, weakened to $c$.\eli
+{\bfseries 63. sizes proved as instances or lemmas (selection)} [statements read; proofs not]
+
+\li{0}{--}$T(s)$: \code{instance} :472, \code{HasLogBound D u \ab{}(towerDeg D.\ab{}towerExp) \ab{}(11 * D.\ab{}logX + \ab{}(if u then Real.\ab{}log D.\ab{}logB / 5 else 0)\ab{})}, that is $x^{11} \le T \le x^{11}(\log b)^{1/5}$.\eli
+\li{0}{--}$f$: \code{hasLogBound\_\ab{}f} :487, exponent \code{11 * D.\ab{}logX + if u then Real.\ab{}log D.\ab{}logB / 5 + P.\ab{}constantBound else 0}, that is $x^{11} \le f \le e^{c_P}x^{11}(\log b)^{1/5}$.\eli
+\li{0}{--}$n_m$: \code{instance} :498, $x^{5.5} \le n_m \le e^{12}x^{5.5}$.\eli
+\li{0}{--}$p_i$: \code{instance} :503, $b^{10} \le p_i \le b^{11}$.\eli
+\li{0}{--}\code{ten\_\ab{}thousand\_\ab{}le\_\ab{}m} :436: $10000 \le m$. \code{hundred\_\ab{}mul\_\ab{}m\_\ab{}le\_\ab{}k} :572: $100m \le k$. \code{k\_\ab{}add\_\ab{}t\_\ab{}add\_\ab{}one\_\ab{}le\_\ab{}halfGap} :605: $k + t + 1 \le \Delta/2$.\eli
+\li{0}{--}In \code{LevelAndTwists.\ab{}lean}: $\Omega$ (\code{instance} :184): $x^{-13} \le \Omega \le 1$; $\log N$ (\code{instance} :242): $\sqrt{x}\log b \le \log N \le e^{32}\sqrt{x}\log b$; $N$ (\code{instance} :251): $b^{101} \le N$.\eli
+\li{0}{--}In \code{Sizes.\ab{}lean}: \code{m\_\ab{}sq\_\ab{}mem\_\ab{}Icc} :69: $x \le m^2 \le 4x$; \code{f\_\ab{}mem\_\ab{}Icc} :125: $m^{22} \le f \le q_1$; \code{q₁\_\ab{}le} :141: $q_1 \le x^{12}$; \code{q₂\_\ab{}le} :146: $q_2 \le x^{33 q_0 d}$; \code{towerExp\_\ab{}ne\_\ab{}zero} :80: $s \ne 0$.\eli
+\usec{6. Heights, lattices, colength}
+{\bfseries 64. \fbm{ι}} — \code{PrimePadicIso} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}Heights.\ab{}lean:\ab{}30} (structure) [OPENED]
+
+\li{0}{--}Lean: fields \code{prime : Nat.\ab{}Primes}, \code{iso : ℂ ≃+* PadicAlgCl prime}.\eli
+\li{0}{--}Meaning: a prime $l$ with a ring isomorphism $\mathbb{C} \cong \overline{\mathbb{Q}_l}$.\eli
+\li{0}{--}Write: ``$\iota$, a pair of a prime $l$ and an isomorphism $\mathbb{C} \cong \overline{\mathbb{Q}}_l$''; ``$\iota \mid l$''. Derived (\code{New/\ab{}Reduction/\ab{}Lattices/\ab{}TwistedLattice.\ab{}lean}): \code{conj} :52, $\bar\iota(z) = \iota(\bar z)$; \code{place} :55, the map $\mathbb{C} \to \mathbb{C}_l$ as a \code{PadicPlace}; \code{integers} :58, the valuation ring $\mathcal{O}_{\iota} = \{z : \|\iota z\| \le 1\}$. \fbm{ι} is also an index type and, in comments, the chain; say which.\eli
+{\bfseries 65. height bound} — \code{HeightLe} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}Heights.\ab{}lean:\ab{}41} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def HeightLe \ab{}(c : ℝ) \ab{}(y : PrimePadicIso → ℂ) : Prop :\ab{}= ∃ \ab{}(H : ℂ) \ab{}(α : ℝ) \ab{}(h : ℕ → ℝ)\ab{}{,} H ≠ 0 ∧ \ab{}(∀ l : ℕ{,} 0 ≤ h l) ∧ \ab{}(∀ σ : ℂ ≃+* ℂ{,} ‖σ H‖ ≤ exp α) ∧ \ab{}(∀ ι : PrimePadicIso{,} ‖ι.\ab{}iso \ab{}(H * y ι)\ab{}‖ ≤ \ab{}(\ab{}(ι.\ab{}prime : ℕ) : ℝ) \cH{} h ι.\ab{}prime) ∧ ∀ T : Finset ℕ{,} \ab{}(∀ l ∈ T{,} l.\ab{}Prime) → α + ∑ l ∈ T{,} h l * log l ≤ c}\eli
+\li{0}{--}Meaning: there are $H \ne 0$, $\alpha$ and $h_l \ge 0$ (for every natural number $l$) with $\|\sigma H\| \le e^{\alpha}$ for all ring automorphisms $\sigma$ of $\mathbb{C}$, $\|\iota(Hy_{\iota})\| \le l^{h_l}$ for all $\iota \mid l$, and $\alpha + \sum_{l\in T}h_l\log l \le c$ for every finite set $T$ of primes.\eli
+\li{0}{--}Write: ``the family $y$ has height at most $c$''. \code{HeightLe.\ab{}nonneg\_\ab{}of\_\ab{}one} (:191): \code{(h\_\ab{}one : HeightLe c 1) : 0 ≤ c}. Calculus: \code{mono} :77, \code{mul} :141, \code{prod} :159, \code{pow} :169, \code{neg\_\ab{}le\_\ab{}of\_\ab{}norm\_\ab{}map\_\ab{}le} :225.\eli
+{\bfseries 66. carries} — \code{PrimePadicIso.\ab{}Carries} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}TwistedLattice.\ab{}lean:\ab{}75} (structure) [OPENED]
+
+\li{0}{--}Lean: for \code{u : Matrix S S ι.\ab{}integers}, \code{y : S → W}, \code{M : Submodule ι.\ab{}integers W}, \code{a : ℝ}: \code{le\_\ab{}norm\_\ab{}det : \ab{}(\ab{}(ι.\ab{}prime : ℕ) : ℝ) \cH{} \ab{}({-}a) ≤ ‖ι.\ab{}iso \ab{}(u.\ab{}det : ℂ)\ab{}‖}; \code{sum\_\ab{}smul\_\ab{}mem \ab{}(i : S) : ∑ k : S{,} u i k • y k ∈ M}.\eli
+\li{0}{--}Write: ``the matrix $u$ over $\mathcal{O}_{\iota}$ carries the family $y$ into $M$ with loss $a$''.\eli
+{\bfseries 67. twisted lattice} — \code{TwistedLattice} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}TwistedLattice.\ab{}lean:\ab{}109} (structure) [OPENED]
+
+\li{0}{--}Lean: \code{structure TwistedLattice \ab{}(V T : Type) \ab{}[AddCommGroup V] \ab{}[Module ℂ V] \ab{}[One T]} with fields \code{Space : T → Type} (each a complex inner product space); \code{lift \ab{}(ξ : T) : V →ₗ\ab{}[ℂ] Space ξ}; \code{IsAllowed : ℕ → T → Prop}; \code{lattice \ab{}(ξ : T) \ab{}(ι : PrimePadicIso) : Submodule ι.\ab{}integers \ab{}(Space ξ)}; \code{norm\_\ab{}inner\_\ab{}le\_\ab{}one \{ξ : T\} \ab{}(ι : PrimePadicIso) \ab{}(hξ : IsAllowed ι.\ab{}prime ξ) : ∀ φ ∈ lattice ξ ι.\ab{}conj{,} ∀ φ\char39{} ∈ lattice ξ ι{,} ‖ι.\ab{}iso ⟪φ{,} φ\char39{}⟫\_\ab{}ℂ‖ ≤ 1}; \code{Coord : Type} (finite); \code{coord : Space 1 →ₗ\ab{}[ℂ] Coord → ℂ}; \code{gramMatrix : Matrix Coord Coord ℚ}; \code{posDef\_\ab{}gramMatrix : \ab{}(gramMatrix.\ab{}map \ab{}(↑) : Matrix Coord Coord ℂ)\ab{}.\ab{}PosDef}; \code{inner\_\ab{}eq \ab{}(φ φ\char39{} : Space 1) : ⟪φ{,} φ\char39{}⟫\_\ab{}ℂ = star \ab{}(coord φ) ⬝ᵥ gramMatrix.\ab{}map \ab{}(↑) *ᵥ coord φ\char39{}}.\eli
+\li{0}{--}Meaning: a family of linear maps $\Theta_{\xi} : V \to$ inner product spaces indexed by a type $T$ of ``twists'' with a distinguished element 1; a relation ``\fbm{ξ} is allowed at $l$''; integral vectors at each $\iota$ in each space; rational coordinates on the space of the trivial twist.\eli
+\li{0}{--}Write: ``twisted lattice $L$ on $V$ with twists $T$''; ``$\Theta_{\xi}$ (\code{L.\ab{}lift ξ})''; ``\fbm{ξ} is allowed at $l$''. In this abstract structure ``twist'' is an element of $T$, not a \code{D.\ab{}Twist}.\eli
+{\bfseries 68. integral vectors} — \code{TwistedLattice.\ab{}integralVectors} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}TwistedLattice.\ab{}lean:\ab{}146} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def integralVectors \ab{}(ι : PrimePadicIso) : Submodule ι.\ab{}integers V :\ab{}= ⨅ \ab{}(ξ : T) \ab{}(\_ : L.\ab{}IsAllowed ι.\ab{}prime ξ)\ab{}{,} \ab{}(L.\ab{}lattice ξ ι)\ab{}.\ab{}comap \ab{}(\ab{}(L.\ab{}lift ξ)\ab{}.\ab{}restrictScalars ι.\ab{}integers)}\eli
+\li{0}{--}Meaning: the $y \in V$ with $\Theta_{\xi} y$ integral at $\iota$ for every $\xi$ allowed at the prime of $\iota$ (\code{mem\_\ab{}integralVectors}, :150).\eli
+\li{0}{--}Write: ``the vectors of $V$ integral at $\iota$''.\eli
+{\bfseries 69. index} — \code{TwistedLattice.\ab{}IndexLe} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}TwistedLattice.\ab{}lean:\ab{}159} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def IndexLe \ab{}(y : S → V) \ab{}(δ : ℝ) : Prop :\ab{}= ∃ e : ℕ → ℝ{,} \ab{}(∀ l : ℕ{,} 0 ≤ e l) ∧ \ab{}(∀ U : Finset ℕ{,} \ab{}(∀ l ∈ U{,} l.\ab{}Prime) → ∑ l ∈ U{,} e l * log l ≤ δ) ∧ ∀ ι : PrimePadicIso{,} ∃ u : Matrix S S ι.\ab{}integers{,} ι.\ab{}Carries u y \ab{}(L.\ab{}integralVectors ι) \ab{}(e ι.\ab{}prime)}\eli
+\li{0}{--}Meaning: there are $e_l \ge 0$ with $\sum_{l\in U}e_l\log l \le \delta$ over every finite set $U$ of primes, and for every $\iota \mid l$ a matrix over $\mathcal{O}_{\iota}$ that carries $y$ into the integral vectors at $\iota$ with loss $e_l$.\eli
+\li{0}{--}Write: ``the family $y$ has index at most $\delta$''.\eli
+{\bfseries 70. covolume} — \code{TwistedLattice.\ab{}CovolumeLe} :275, with \code{conjCoord} :265, \code{normSqAt} :269, \code{conjAut} :103 — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}TwistedLattice.\ab{}lean} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def conjCoord \ab{}(σ : ℂ ≃+* ℂ) \ab{}(y : V) : L.\ab{}Coord → ℂ :\ab{}= σ ∘ L.\ab{}coord \ab{}(L.\ab{}lift 1 y)}; \code{def normSqAt \ab{}(y : V) \ab{}(σ : ℂ ≃+* ℂ) : ℝ :\ab{}= \ab{}(star \ab{}(L.\ab{}conjCoord σ y) ⬝ᵥ L.\ab{}gramMatrix.\ab{}map \ab{}(↑) *ᵥ L.\ab{}conjCoord σ y)\ab{}.\ab{}re}; \code{def CovolumeLe \ab{}(y : S → V) \ab{}(c : ℝ) : Prop :\ab{}= ∀ σ : ℂ ≃+* ℂ{,} ‖\ab{}(formGram \ab{}(L.\ab{}gramMatrix.\ab{}map \ab{}(↑)\ab{}) \ab{}(L.\ab{}conjCoord σ ∘ y)\ab{})\ab{}.\ab{}det‖ ≤ exp c}; \code{abbrev conjAut \ab{}(σ : ℂ ≃+* ℂ) : ℂ ≃+* ℂ :\ab{}= \ab{}(starRingAut.\ab{}trans σ)\ab{}.\ab{}trans starRingAut}. \code{formGram G v} is the matrix of the products \code{star \ab{}(v i) ⬝ᵥ G *ᵥ v k} (\code{Lib/\ab{}General/\ab{}LinearAlgebra/\ab{}GramDeterminant.\ab{}lean:\ab{}100}).\eli
+\li{0}{--}Meaning: for every automorphism $\sigma$ of $\mathbb{C}$, the Gram determinant of the coordinate vectors $\sigma(\Theta_1y_i)$, formed with the rational Gram matrix, has absolute value at most $e^c$.\eli
+\li{0}{--}Write: ``the family $y$ has covolume at most $c$''; ``$\|\Theta_1y\|_{\sigma}^2$ (\code{L.\ab{}normSqAt y σ})''.\eli
+{\bfseries 71. Z(\fbm{ξ})} — \code{TwistedLattice.\ab{}volume} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}TwistedLattice.\ab{}lean:\ab{}353} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def volume \ab{}(ξ : T) : ℂ :\ab{}= \ab{}(L.\ab{}lift ξ)\ab{}.\ab{}normDet \cH{} 2} (here \code{V} is a finite-dimensional inner product space).\eli
+\li{0}{--}Meaning: the square of \code{normDet} of $\Theta_{\xi}$; \code{volume\_\ab{}eq\_\ab{}det\_\ab{}adjoint\_\ab{}comp} (:359): if \code{L.\ab{}Space ξ} has finite dimension, it equals $\det(\Theta_{\xi}^*\Theta_{\xi})$.\eli
+\li{0}{--}Write: ``$Z(\xi)$''. The source's comments say ``volume''; the word here is ``determinant''.\eli
+{\bfseries 72. colength divides} — \code{ColengthDvd} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}Colength.\ab{}lean:\ab{}34} (def) [OPENED]
+
+\li{0}{--}Lean (\code{M N : Submodule O V}, \code{z : O}, \code{O} a commutative ring): \code{def ColengthDvd : Prop :\ab{}= ∀ \ab{}(n : ℕ) \ab{}(Φ : Fin n → V)\ab{}{,} \ab{}(∀ k : Fin n{,} Φ k ∈ M) → ∃ m : Matrix \ab{}(Fin n) \ab{}(Fin n) O{,} det m ∣ z ∧ ∀ i : Fin n{,} ∑ k : Fin n{,} m i k • Φ k ∈ N}\eli
+\li{0}{--}Meaning: every finite family in $M$ is carried into $N$ by a square matrix whose determinant divides $z$. $N \le M$ is not required.\eli
+\li{0}{--}Write: ``the colength of $N$ in $M$ divides $z$ (in the sense of \code{ColengthDvd})''.\eli
+{\bfseries 73. onto up to colength} — \code{IsOntoUpToColength} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}Colength.\ab{}lean:\ab{}104} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def IsOntoUpToColength \ab{}(p : O) \ab{}(M : Submodule O V) \ab{}(n : ℕ) \ab{}(y : End O V) \ab{}(c : ℝ) : Prop :\ab{}= M.\ab{}map y ≤ M ∧ ∃ l : ℕ{,} l ≤ c ∧ ColengthDvd M \ab{}(M.\ab{}map y ⊔ p \cH{} n • M) \ab{}(p \cH{} l)}\eli
+\li{0}{--}Write: ``$y$ keeps $M$ and is onto on $M$ modulo $p^n$ up to a colength dividing $p^l$ for some $l \le c$''.\eli
+\usec{7. Prime sums and amounts}
+{\bfseries 74. Λ\_\ab{}K, the weight of the prime sums} — \code{lambdaKResidueClass} — \code{New/\ab{}Reduction/\ab{}Zeros/\ab{}PrimeError.\ab{}lean:\ab{}45} (def) [OPENED]
+
+\li{0}{--}Lean (\code{d : ℕ}, \code{[Fact d.\ab{}Prime]}, \code{q : ℕ} section variables): \code{def lambdaKResidueClass \ab{}(n : ℕ) : ℝ :\ab{}= residueClass \ab{}(1 : ZMod q) n * \ab{}(1 {-} chiK d n)}; \code{residueClass} is Mathlib's \code{ArithmeticFunction.\ab{}vonMangoldt.\ab{}residueClass} (the file opens \code{ArithmeticFunction}; section 13), not \code{Lib/\ab{}SiegelWeil/\ab{}OneVector/\ab{}ResidueClasses.\ab{}lean:\ab{}53}.\eli
+\li{0}{--}Meaning: $\Lambda(n)(1 - \chi_K(n))$ if $n \equiv 1 \bmod q$, and 0 otherwise. \code{lambdaKResidueClass\_\ab{}eq\_\ab{}ite} (\code{New/\ab{}Reduction/\ab{}PrimeSums.\ab{}lean:\ab{}38}) writes it by cases.\eli
+\li{0}{--}Write: ``$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$'' for $q = 1$; ``$\lambda_q(n)$'' for general $q$.\eli
+{\bfseries 75. R\_\ab{}q, the remainder of the prime sum} — \code{primeRemainder} :65, \code{lambdaKSum} :49, \code{logDerivMean} :56 — \code{New/\ab{}Reduction/\ab{}Zeros/\ab{}PrimeError.\ab{}lean} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def lambdaKSum \ab{}(r : ℕ) \ab{}(y : ℝ) : ℝ :\ab{}= \ab{}(∑ n ∈ Icc 1 ⌊y⌋₊{,} lambdaKResidueClass d q n / n * n \cH{} r) / y \cH{} r}; \code{def logDerivMean \ab{}[NeZero q] \ab{}(s : ℂ) : ℂ :\ab{}= \ab{}(∑ ψ : DirichletCharacter ℂ q{,} \ab{}(logDeriv \ab{}(entireL \ab{}(quadTwist ψ d)\ab{}) s {-} logDeriv \ab{}(entireL ψ) s) {-} 1) / φ q}; \code{def primeRemainder \ab{}[NeZero q] \ab{}(x : ℝ) : ℝ :\ab{}= lambdaKSum d q 0 x {-} lambdaKSum d q 1 x {-} x.\ab{}log / φ q {-} re \ab{}(logDerivMean d q 1)}.\eli
+\li{0}{--}Meaning: $R_q(x) = \sum_{1\le n\le\lfloor x\rfloor}\lambda_q(n)\left(\tfrac1n - \tfrac1x\right) - \tfrac{\log x}{\varphi(q)} - c_q$, with $c_q = \mathrm{Re}\,G_q(1)$ and $G_q(s) = \left(\left(\sum_{\psi}\left(\tfrac{d}{ds}\log L^{\mathrm{ent}}(s,\psi\chi_K) - \tfrac{d}{ds}\log L^{\mathrm{ent}}(s,\psi)\right)\right) - 1\right)/\varphi(q)$; the $-1$ is outside the sum over \fbm{ψ}. For $x = 0$ the divisions are Lean's (\code{1/\ab{}0 = 0}); \code{⌊x⌋₊} is 0 for negative $x$.\eli
+\li{0}{--}Write: ``$R_q(x)$ (\code{primeRemainder d q x})'', ``$c_q$'', ``$c_1$ for $q = 1$''.\eli
+{\bfseries 76. prime sum s\_\ab{}fin} — \code{Data.\ab{}primeSum} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean:\ab{}251} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def primeSum \ab{}(y : ℝ) \ab{}(σ : D.\ab{}Φ) : ℝ :\ab{}= ∑ ν ∈ Finset.\ab{}Icc 1 D.\ab{}a{,} lambdaKResidueClass P.\ab{}d 1 ν * \ab{}(y / ν {-} D.\ab{}weight \ab{}(D.\ab{}placeOfInt \ab{}({-}ν) * σ)\ab{})\ab{}⁺}\eli
+\li{0}{--}Meaning: $s_{\mathrm{fin}}(y,\sigma) = \sum_{1\le\nu\le a}\Lambda_K(\nu)\,(y/\nu - \kappa(-\nu\sigma))_+$, where $-\nu\sigma$ is the product of $\sigma$ with the place named by $-\nu$ (entry 10: the identity place if $(\nu,q_1) \ne 1$).\eli
+\li{0}{--}Write: ``the prime sum $s_{\mathrm{fin}}(y,\sigma)$''.\eli
+{\bfseries 77. direction amount h\_\ab{}dir} — \code{Data.\ab{}directionAmount} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}AdmissibleData.\ab{}lean:\ab{}264} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def directionAmount : ℝ :\ab{}= ∑ σ : D.\ab{}Φ{,} \ab{}(D.\ab{}jetSize \ab{}(D.\ab{}weight σ) {-} D.\ab{}primeSum \ab{}(D.\ab{}weight σ) σ)}\eli
+\li{0}{--}Meaning: $h_{\mathrm{dir}} = \sum_{\sigma}\left(s_{\infty}(\kappa(\sigma)) - s_{\mathrm{fin}}(\kappa(\sigma),\sigma)\right)$ over all infinite places.\eli
+\li{0}{--}Write: ``the direction amount $h_{\mathrm{dir}}$'' (the cost of one idle direction).\eli
+{\bfseries 78. main amount h\_\ab{}main} — \code{Data.\ab{}mainAmount} — \code{New/\ab{}Reduction/\ab{}PrimeSums.\ab{}lean:\ab{}62} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def mainAmount : ℝ :\ab{}= D.\ab{}m * D.\ab{}k * D.\ab{}directionAmount}\eli
+\li{0}{--}Write: ``the main amount $h_{\mathrm{main}} = m\,k\,h_{\mathrm{dir}}$''.\eli
+{\bfseries 79. expected value s\_\ab{}main} — \code{Data.\ab{}mainPrimeSum} — \code{New/\ab{}Reduction/\ab{}PrimeSums.\ab{}lean:\ab{}68} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def mainPrimeSum : ℝ :\ab{}= D.\ab{}a * \ab{}(log D.\ab{}a {-} \ab{}(∑ τ : D.\ab{}Φ{,} log \ab{}(D.\ab{}weight τ)\ab{}) / D.\ab{}f + \ab{}(logDerivMean P.\ab{}d 1 1)\ab{}.\ab{}re)}\eli
+\li{0}{--}Meaning: $s_{\mathrm{main}} = a\left(\log a - \log\bar\kappa + c_1\right)$.\eli
+\li{0}{--}Write: ``the expected value $s_{\mathrm{main}}$''.\eli
+{\bfseries 80. total remainder rem} — \code{Data.\ab{}totalRemainder} — \code{New/\ab{}Reduction/\ab{}PrimeSums.\ab{}lean:\ab{}73} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def totalRemainder : ℝ :\ab{}= ∑ τ ∈ D.\ab{}aPlaces{,} \ab{}(D.\ab{}primeSum D.\ab{}a τ {-} D.\ab{}mainPrimeSum)}\eli
+\li{0}{--}Meaning: $\mathrm{rem} = \sum_{\tau\in\Phi_a}\left(s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}\right)$.\eli
+\li{0}{--}Write: ``the total remainder $\mathrm{rem}$''.\eli
+{\bfseries 81. local prime sum, its total, gain} — \code{Data.\ab{}localPrimeSum} :72, \code{Data.\ab{}localPrimeSumTotal} :78, \code{Data.\ab{}gain} :83 — \code{New/\ab{}UpperBound/\ab{}Size/\ab{}ShortColumns.\ab{}lean} (def; \code{p : ℕ} a section variable) [OPENED]
+
+\li{0}{--}Lean: \code{def localPrimeSum \ab{}(y : ℝ) \ab{}(σ : D.\ab{}Φ) : ℝ :\ab{}= piPrimeValuation P.\ab{}d p * ∑\char39{} e : ℕ{,} if e ∈ positivePartnerExponents P.\ab{}d p then \ab{}(y / p \cH{} e {-} D.\ab{}weight \ab{}(D.\ab{}placeOfInt \ab{}({-}p \cH{} e) * σ)\ab{})\ab{}⁺ else 0}; \code{def localPrimeSumTotal : ℝ :\ab{}= ∑ σ : D.\ab{}Φ{,} D.\ab{}localPrimeSum p \ab{}(D.\ab{}weight σ) σ}; \code{def gain : ℝ :\ab{}= D.\ab{}m * \ab{}(∑ τ ∈ D.\ab{}aPlaces{,} D.\ab{}localPrimeSum p D.\ab{}a τ + D.\ab{}k * D.\ab{}localPrimeSumTotal p)}. With \code{piPrimeValuation \ab{}(d p : ℕ) : ℝ :\ab{}= if p = d then 1 / 2 else 1} (\code{Lib/\ab{}CM/\ab{}FormalGroup/\ab{}PrimeNotation.\ab{}lean:\ab{}74}), \code{positivePartnerExponents d p = \{e | 0 {<} e ∧ e ∈ partnerExponents d p\}} (:167) and \code{partnerExponents d p = \{e | p = d ∨ chiK d p = {-}1 ∧ Odd e\}} (:163).\eli
+\li{0}{--}Meaning: $s_p(y,\sigma) = v(\pi_p)\sum_{e\in I_p}(y/p^e - \kappa(-p^e\sigma))_+$ with $v(\pi_p) = 1/2$ for $p = d$ and 1 otherwise, $I_p$ = all $e \ge 1$ if $p = d$, the odd $e$ if $\chi_K(p) = -1$, empty otherwise; $F(p) = \sum_{\sigma} s_p(\kappa(\sigma),\sigma)$; $\mathrm{gain}(p) = m\left(\sum_{\tau\in\Phi_a}s_p(a,\tau) + k\,F(p)\right)$. The sum over $e$ is an infinite sum (\code{∑\char39{}}).\eli
+\li{0}{--}Write: ``the local prime sum $s_p(y,\sigma)$'', ``$F(p)$'', ``the gain at $p$''.\eli
+{\bfseries 82. gain exponent, c\_\ab{}B} — \code{Data.\ab{}gainExponent} :89, \code{Data.\ab{}invGainFactor} :93, \code{Data.\ab{}divisibilityError} :41 — \code{New/\ab{}Reduction/\ab{}ShortAndEnough.\ab{}lean} (def) [OPENED; the error is a choice]
+
+\li{0}{--}Lean: \code{def gainExponent \ab{}(l : ℕ) : ℤ :\ab{}= ⌊D.\ab{}gain l {-} D.\ab{}divisibilityError l⌋}; \code{def invGainFactor : ℚ :\ab{}= ∏ l ∈ D.\ab{}smallNonsplitPrimes ∪ \{D.\ab{}N\}{,} \ab{}(l : ℚ) \cH{} \ab{}({-}D.\ab{}gainExponent l)}; \code{def divisibilityError : ℕ → ℝ :\ab{}= D.\ab{}exists\_\ab{}err\_\ab{}gaugeLe\_\ab{}compositeLift.\ab{}choose}; \code{abbrev smallNonsplitPrimes : Finset ℕ :\ab{}= \{p ∈ range ⌈D.\ab{}x₁⌉₊ | Nat.\ab{}Prime p ∧ chiK P.\ab{}d p ≠ 1\}} (\code{New/\ab{}UpperBound/\ab{}Size/\ab{}Estimates.\ab{}lean:\ab{}51}).\eli
+\li{0}{--}Meaning: $g_l = \lfloor\mathrm{gain}(l) - \mathrm{err}_l\rfloor$ with $\mathrm{err}_l$ a choice from \code{exists\_\ab{}err\_\ab{}gaugeLe\_\ab{}compositeLift} (not opened); $c_B = \prod l^{-g_l}$ over the primes $l < x_1$ with $\chi_K(l) \ne 1$ and over $l = N$; a rational number.\eli
+\li{0}{--}Write: ``$g_l$'', ``$c_B$'', ``the errors $\mathrm{err}_l$ (a choice with the properties of \code{D.\ab{}exists\_\ab{}err\_\ab{}gaugeLe\_\ab{}compositeLift})''.\eli
+{\bfseries 83. denominator budget} — \code{Data.\ab{}denominatorBudget} — \code{New/\ab{}Determinant/\ab{}Twist/\ab{}FitTwists.\ab{}lean:\ab{}153} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{noncomputable abbrev denominatorBudget : ℝ :\ab{}= D.\ab{}errorUnit / \ab{}(D.\ab{}m * D.\ab{}k)}\eli
+\li{0}{--}Write: ``the denominator budget $f\,a\,(\log b)^3/(mk)$''.\eli
+{\bfseries 84. clearing bound \fbm{β}\_\ab{}\fbm{ℓ}} — \code{Selmer.\ab{}clearingBound} (written \code{clearingBound}) — \code{New/\ab{}Congruences/\ab{}FirstOrder/\ab{}TraceRelations.\ab{}lean:\ab{}128} (def) [PART]
+
+\li{0}{--}Lean: \code{noncomputable def clearingBound : NNReal :\ab{}= localDefectBound D ℓ + \ab{}(1 + 2 * D.\ab{}t) * twistError ℓ D + \ab{}(denominatorError D ℓ)\ab{}.\ab{}toNNReal + padicValNat ℓ D.\ab{}chosenGroupOrder}\eli
+\li{0}{--}Meaning: a non-negative real for each prime \fbm{ℓ}; its three named summands were not opened.\eli
+\li{0}{--}Write: ``the clearing bound $\beta_{\ell}$''.\eli
+{\bfseries 85. exceptional prime} — \code{Data.\ab{}IsExceptional} :118, with \code{Data.\ab{}IsPlusMinusOneModLifts} :91, \code{Data.\ab{}ceilLogLifts} :99, \code{Data.\ab{}o₀} :113, \code{Data.\ab{}IsSmallNonsplit} :87 — \code{New/\ab{}UpperBound/\ab{}Size/\ab{}ShortColumns.\ab{}lean} (def; \code{p : ℕ}) [OPENED]
+
+\li{0}{--}Lean: \code{def IsExceptional : Prop :\ab{}= chiK P.\ab{}d p = {-}1 ∧ ¬D.\ab{}IsPlusMinusOneModLifts p ∧ Odd \ab{}(D.\ab{}o₀ p) ∧ D.\ab{}o₀ p ≤ D.\ab{}ceilLogLifts p}; \code{def IsPlusMinusOneModLifts : Prop :\ab{}= D.\ab{}m ∣ p {-} 1 ∨ D.\ab{}m ∣ p + 1}; \code{def ceilLogLifts : ℕ :\ab{}= p.\ab{}clog D.\ab{}m}; \code{def o₀ : ℕ :\ab{}= orderOf \ab{}(P.\ab{}placeClass ⟨towerDeg D.\ab{}towerExp{,} rfl⟩ \ab{}(D.\ab{}placeOfInt \ab{}({-}p)\ab{})\ab{})}; \code{abbrev IsSmallNonsplit : Prop :\ab{}= p {<} D.\ab{}x₁ ∧ chiK P.\ab{}d p ≠ 1}.\eli
+\li{0}{--}Meaning: $\chi_K(p) = -1$; $m \nmid p-1$ and $m \nmid p+1$ (natural-number $p - 1$); the order $o_0$ of the class modulo $q_0$ of the place named by $-p$ is odd and at most $\lceil\log_p m\rceil$. The definition does not assume $p$ prime.\eli
+\li{0}{--}Write: ``$p$ is exceptional (\code{D.\ab{}IsExceptional p})'', with the four conditions when first used.\eli
+{\bfseries 86. marked set, full mark} — \code{Data.\ab{}IsMarked} :57, \code{Data.\ab{}IsFullMark} :69, \code{inducedPlace} :53 — \code{New/\ab{}UpperBound/\ab{}Divisibility/\ab{}MarkedPrimes.\ab{}lean} (structure) [OPENED; the section variables \code{p}, \code{Λ} and the \code{PadicPlace} in scope were not printed]
+
+\li{0}{--}Lean: \code{IsMarked}: \code{star\_\ab{}notMem : ∀ l ∈ Λ{,} star l ∉ Λ}; \code{isExceptional : D.\ab{}IsExceptional p}; \code{induced\_\ab{}by\_\ab{}aPlace : ∀ l ∈ Λ{,} ∃ τ ∈ D.\ab{}aPlaces{,} inducedPlace τ = l}; \code{isSmallNonsplit : D.\ab{}IsSmallNonsplit p}. \code{IsFullMark extends D.\ab{}IsMarked Λ} with \code{mem\_\ab{}or\_\ab{}star\_\ab{}mem : ∀ τ ∈ D.\ab{}aPlaces{,} inducedPlace τ ∈ Λ ∨ star \ab{}(inducedPlace τ) ∈ Λ}. \code{def inducedPlace \ab{}(σ : D.\ab{}Φ) : FinPlace D.\ab{}E :\ab{}= placeOfEmb \ab{}(ιₚ.\ab{}comp \ab{}(Φ σ)\ab{})}.\eli
+\li{0}{--}Write: ``$\Lambda$ is a marked set of primes of $E$ (for the exceptional prime $p < x_1$)''; ``full mark''. Here Λ is a set of places, not the von Mangoldt function.\eli
+\usec{8. Labels, index types, spaces, target forms}
+{\bfseries 87. label} — \code{IsLabel} — \code{Lib/\ab{}LocalGL/\ab{}Green/\ab{}TauFunctions.\ab{}lean:\ab{}153} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def IsLabel : Prop :\ab{}= c.\ab{}Monic ∧ Squarefree c ∧ c.\ab{}natDegree = r ∧ c.\ab{}coeff 0 ≠ 0} (\code{c} a polynomial over a field \code{k}, \code{r : ℕ}).\eli
+\li{0}{--}Write: ``label of degree $r$ over $k$: a monic squarefree polynomial of degree $r$ with non-zero constant term''.\eli
+{\bfseries 88. idempotent of a label, of a tuple} — \code{labelIdem} (\code{Lib/\ab{}LocalGL/\ab{}Green/\ab{}TauFunctions.\ab{}lean:\ab{}171}), \code{tupleIdem} (\code{Lib/\ab{}LocalGL/\ab{}Green/\ab{}LabelCharacters.\ab{}lean:\ab{}490}) (def) [OPENED; \code{labelChar}, \code{faithfulChar}, \code{piTensorElem} not opened]
+
+\li{0}{--}Lean: \code{def labelIdem : MonoidAlgebra ℂ \ab{}(GL n k) :\ab{}= let Ξ :\ab{}= \ab{}(labelChar \ab{}(faithfulChar k) c)\ab{}.\ab{}evalGL \ab{}(n :\ab{}= n)\ab{}; if IsLabel \ab{}(Fintype.\ab{}card n) c then groupAlgElem fun g ↦ Ξ 1 / Nat.\ab{}card \ab{}(GL n k) * starRingEnd ℂ \ab{}(Ξ g) else 0}; \code{noncomputable def tupleIdem : MonoidAlgebra ℂ \ab{}(\ab{}(i : ι) → GL n \ab{}(k i)\ab{}) :\ab{}= piTensorElem fun w ↦ labelIdem n \ab{}(c w)}.\eli
+\li{0}{--}Meaning: $e_c = \sum_g\frac{\Xi_c(1)}{|G|}\overline{\Xi_c(g)}\,g$ in $\mathbb{C}[GL_n(k)]$ if $c$ is a label of degree $|n|$, and 0 otherwise; the product over a tuple.\eli
+\li{0}{--}Write: ``the element $e_c$ of the group algebra (\code{labelIdem})''. That it is an idempotent is a lemma, not part of the definition.\eli
+{\bfseries 89. primitive polynomial} — \code{IsPrimitivePolynomial} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LabelsAndIndexTypes.\ab{}lean:\ab{}54} (def) [OPENED]
+
+\li{0}{--}Lean (\code{k} a finite field): \code{def IsPrimitivePolynomial \ab{}(r : ℕ) \ab{}(c : k\ab{}[X]\ab{}) : Prop :\ab{}= IsLabel r c ∧ Irreducible c ∧ ∃ ξ : AlgebraicClosure k{,} c.\ab{}aeval ξ = 0 ∧ IsPrimitiveRoot ξ \ab{}(Nat.\ab{}card k \cH{} r {-} 1)}\eli
+\li{0}{--}Write: ``primitive label of degree $r$: an irreducible label with a root of order $|k|^r - 1$''.\eli
+{\bfseries 90. allowed polynomial} — \code{IsAllowedPolynomial} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LabelsAndIndexTypes.\ab{}lean:\ab{}122} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def IsAllowedPolynomial \ab{}(M r : ℕ) \ab{}(c : k\ab{}[X]\ab{}) : Prop :\ab{}= IsLabel r c ∧ ∀ x : k{,} x \cH{} M = 1 → ¬c.\ab{}IsRoot x}\eli
+\li{0}{--}Write: ``allowed label for $M$: a label with no root $x \in k$ with $x^M = 1$''. Here $M$ is a parameter (in use, $q_2$), not the principal level.\eli
+{\bfseries 91. good tuples, good families} — \code{goodTuples} :143, \code{Data.\ab{}goodTupleFamilies} :351 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LabelsAndIndexTypes.\ab{}lean} (def) [OPENED]
+
+\li{0}{--}Lean: \code{noncomputable def goodTuples \ab{}(M r : ℕ) : Finset \ab{}(∀ w : ι{,} \ab{}(k w)\ab{}\ab{}[X]\ab{}) :\ab{}= \{c ∈ Fintype.\ab{}piFinset fun w ↦ monicsOfDegree \ab{}(k w) r | \ab{}(∀ w : ι{,} IsAllowedPolynomial M r \ab{}(c w)\ab{}) ∧ ∃ w : ι{,} IsPrimitivePolynomial r \ab{}(c w)\ab{}\}}; \code{goodTupleFamilies :\ab{}= \ab{}(piFinset fun \_ ↦ goodTuples \ab{}(P.\ab{}q₂ D.\ab{}towerExp) \ab{}(card D.\ab{}RowIndex)\ab{})\ab{}.\ab{}map \ab{}(Equiv.\ab{}piCurry …)\ab{}.\ab{}symm.\ab{}toEmbedding}.\eli
+\li{0}{--}Meaning: tuples of monic polynomials of degree $r$, all allowed for $M$, at least one primitive; a good family has, for each of $p_0$ and $p_1$, a good tuple (for $M = q_2$, degree $\#$\code{D.\ab{}RowIndex} $= r$) over the chosen places above it.\eli
+\li{0}{--}Write: ``good tuple'', ``good family of labels''.\eli
+{\bfseries 92. the finite group \fbs{Ḡ} and e\fbs{₀}} — \code{Data.\ab{}chosenGL} :341, \code{Data.\ab{}e₀} :376 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LabelsAndIndexTypes.\ab{}lean} [OPENED]
+
+\li{0}{--}Lean: \code{abbrev chosenGL : Type :\ab{}= ∀ x : \ab{}(i : Fin 2) × D.\ab{}ChosenPlace i{,} GL D.\ab{}RowIndex \ab{}(ResField \ab{}(D.\ab{}chosenPlace x)\ab{})}; \code{def e₀ : MonoidAlgebra ℂ \ab{}(…) :\ab{}= ∑ c ∈ D.\ab{}goodTupleFamilies{,} tupleIdem D.\ab{}RowIndex c}.\eli
+\li{0}{--}Meaning: $\bar G = \prod_w GL_r(\mathbb{F}_w)$ over the chosen places above $p_0, p_1$; $e_0$ is the sum of the elements $e_c$ over the good families.\eli
+\li{0}{--}Write: ``$\bar G$ (\code{D.\ab{}chosenGL})'' and ``$e_0$''. The comments also write \fbm{𝖦}.\eli
+{\bfseries 93. index types} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LabelsAndIndexTypes.\ab{}lean} [OPENED]
+
+\li{0}{--}\code{BlockIndex} :180: \code{def BlockIndex \ab{}(S T : Type) : ℕ → Type | 0 ={>} S | j + 1 ={>} BlockIndex S T j ⊕ T} ($S$ and $j$ copies of $T$).\eli
+\li{0}{--}\code{Data.\ab{}InitIndex} :250: \code{abbrev InitIndex : Type :\ab{}= Fin \ab{}(D.\ab{}n j {-} 1)}.\eli
+\li{0}{--}\code{Data.\ab{}X} :254: \code{abbrev X : Type :\ab{}= D.\ab{}InitIndex j ⊕ Unit} (index set of a basis of $X_j$; $n_j$ elements when $n_j \ge 1$).\eli
+\li{0}{--}\code{Data.\ab{}shape} :258: \code{abbrev shape : Shape where ϱ :\ab{}= D.\ab{}ϱ; κ :\ab{}= D.\ab{}X 0; k₀ :\ab{}= Sum.\ab{}inr \ab{}()}, with \code{Shape} at \code{Lib/\ab{}General/\ab{}Groups/\ab{}BesselGroups.\ab{}lean:\ab{}40} (fields \code{ϱ : ℕ}, \code{κ : Type}, …, \code{k₀}).\eli
+\li{0}{--}\code{Data.\ab{}RowIndex} :266: \code{def RowIndex : Type :\ab{}= D.\ab{}shape.\ab{}BesselIndex} (index set of a basis of $Y_0$: $e_1,\dots,e_{\varrho}$, the indices of $X_0$, a middle vector $z$, $e_1^*,\dots,e_{\varrho}^*$, by the docstring of \code{Shape.\ab{}BesselIndex}, \code{BesselGroups.\ab{}lean:\ab{}94}).\eli
+\li{0}{--}\code{Data.\ab{}Y} :270: \code{abbrev Y : Type :\ab{}= BlockIndex D.\ab{}RowIndex \ab{}(Fin D.\ab{}t) j} (index set of $Y_j$).\eli
+\li{0}{--}\code{Data.\ab{}basisNumber} :290: \code{def basisNumber : D.\ab{}RowIndex ≃ Fin D.\ab{}r :\ab{}= equivFinOfCardEq D.\ab{}card\_\ab{}rowIndex} (a chosen numbering).\eli
+\li{0}{--}Write: ``the index set of $X_j$ (\code{D.\ab{}X j})'', ``of $Y_j$ (\code{D.\ab{}Y j})'', ``of $Y_0$ (\code{D.\ab{}RowIndex})''. Note that \code{D.\ab{}X j} and \code{D.\ab{}Y j} are index types, not the spaces.\eli
+{\bfseries 94. doubled parameter and signs on W\_\ab{}j} — \code{Data.\ab{}paramW} :297, \code{Data.\ab{}signsW} :328 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LabelsAndIndexTypes.\ab{}lean} (def; \code{τ : D.\ab{}Φ}, \code{j : ℕ} section variables) [OPENED]
+
+\li{0}{--}Lean: \code{def paramW \ab{}(i : D.\ab{}RowIndex) : ℤ :\ab{}= 2 * D.\ab{}targetParameter τ \ab{}(D.\ab{}basisNumber i)}; \code{def signsW \ab{}(i : D.\ab{}RowIndex) : ℤˣ :\ab{}= if D.\ab{}posRank j ≤ D.\ab{}basisNumber i then \ab{}({-}1 : ℤˣ) else 1}.\eli
+\li{0}{--}Meaning: twice the target parameter; signs $+1$ on the first $k+j-1$ basis numbers and $-1$ on the others.\eli
+\li{0}{--}Write: ``the doubled parameter $2\varsigma_{\tau}$ (\code{D.\ab{}paramW τ})'', ``the signs of $W_j$''.\eli
+{\bfseries 95. hermitian space with a point} — \code{Space} — \code{Lib/\ab{}Adelic/\ab{}Unitary/\ab{}Defs.\ab{}lean:\ab{}498} (structure) [OPENED]
+
+\li{0}{--}Lean: \code{structure Space \ab{}(n : Type*) \ab{}[Fintype n] \ab{}[DecidableEq n] \ab{}(s : n → ℤˣ)} with \code{J : Matrix n n E}; \code{x : GL n \ab{}(𝔸 E)}; \code{gram\_\ab{}point : x.\ab{}1ᴴ * J.\ab{}map toAdele * x.\ab{}1 = stdForm E s}.\eli
+\li{0}{--}Meaning: a matrix $J$ over $E$ and an adelic point $x$ with $x^HJx$ equal to the standard form of signs $s$ (by the docstring: $\mathrm{diag}(s)$ at the infinite places and 1 at the finite places; \code{stdForm} not opened).\eli
+\li{0}{--}Write: ``a hermitian space $(J, x)$ with signs $s$ (a \code{Space})''.\eli
+{\bfseries 96. Y\_\ab{}j} — \code{Data.\ab{}spaceY} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Rows.\ab{}lean:\ab{}244} (def) [DOC: a choice]
+
+\li{0}{--}Lean: \code{def spaceY : Space D.\ab{}E \ab{}(D.\ab{}Y j) \ab{}(D.\ab{}signsY j) :\ab{}= \ab{}(D.\ab{}exists\_\ab{}space\_\ab{}isStd\_\ab{}of\_\ab{}le\_\ab{}and\_\ab{}gram\_\ab{}eq\_\ab{}of\_\ab{}lt j)\ab{}.\ab{}choose}\eli
+\li{0}{--}Meaning: a choice. Properties: \code{spaceY\_\ab{}gram\_\ab{}eq} (:254): for $j < m$, \code{(D.\ab{}spaceY j)\ab{}.\ab{}J = gradedGram \ab{}(D.\ab{}indexEquivY j hj) \ab{}(D.\ab{}N : D.\ab{}E)}; others named in the docstring: \code{isStd\_\ab{}spaceY\_\ab{}of\_\ab{}le}, \code{exists\_\ab{}spaceY\_\ab{}xFin\_\ab{}eq} (not opened). \code{gradedGram} (\code{Lib/\ab{}Weil/\ab{}Periods/\ab{}Grading.\ab{}lean:\ab{}85}): identity on $X$; string vectors $a, b$ with $a + b = s - 1$ pair to 1, or to $-N$ if $a = b$.\eli
+\li{0}{--}Write: ``the space $Y_j$ (\code{D.\ab{}spaceY j}), a choice with the properties …''. Never give a formula for it.\eli
+{\bfseries 97. signs and parameter of Y\_\ab{}j} — \code{Data.\ab{}signsY} :143, \code{Data.\ab{}paramY} :147 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Parameters.\ab{}lean} (def) [PART]
+
+\li{0}{--}Lean: \code{def signsY \ab{}(j : ℕ) : D.\ab{}Y j → ℤˣ :\ab{}= D.\ab{}gridSigns false 0 0 j}; \code{def paramY \ab{}(j : ℕ) : D.\ab{}Φ → D.\ab{}Y j → ℤ :\ab{}= D.\ab{}gridParam false 0 0 j}. \code{gridParam} is at :97 (quoted in part in section 14); \code{gridSigns} (:88) not opened.\eli
+\li{0}{--}Write: ``the signs of $Y_j$'', ``the doubled parameter of $Y_j$''.\eli
+{\bfseries 98. W\_\ab{}j} — \code{Data.\ab{}spaceW} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Rows.\ab{}lean:\ab{}274} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev spaceW : Space D.\ab{}E D.\ab{}RowIndex \ab{}(D.\ab{}signsW j) :\ab{}= signedSpace D.\ab{}E \ab{}(D.\ab{}signsW j)}; \code{signedSpace} (\code{Lib/\ab{}Adelic/\ab{}Unitary/\ab{}ComponentsAndBlockSums.\ab{}lean:\ab{}524}) has \code{J :\ab{}= diagonal fun i ↦ s i}.\eli
+\li{0}{--}Meaning: the diagonal hermitian space of rank $r$ with the signs of entry 94.\eli
+\li{0}{--}Write: ``the space $W_j$''.\eli
+{\bfseries 99. type kernel, form of a type} — \code{typeKernel} (\code{Lib/\ab{}Adelic/\ab{}AutomorphicForms/\ab{}Basic.\ab{}lean:\ab{}68}), \code{Space.\ab{}IsForm} (:125), \code{Space.\ab{}Form} (:230) [PART]
+
+\li{0}{--}Lean: \code{abbrev typeKernel \ab{}(l : NumberField.\ab{}InfinitePlace E → n → ℤ) \ab{}(s : n → ℤˣ) \ab{}(x : GInf E s) : ℂ :\ab{}= ∏ w : NumberField.\ab{}InfinitePlace E{,} dsKernel \ab{}(l w) \ab{}(x w)}; \code{structure IsForm extends V.\ab{}IsAutomorphic F where bounded : ∃ C : ℝ{,} ∀ g : G E s{,} ‖F g‖ ≤ C; realConv\_\ab{}eq : Integrable e → realConv e F = F}; \code{def Form : Type :\ab{}= V.\ab{}formSubmodule e}.\eli
+\li{0}{--}Meaning: a function on $G_{\infty}$ built from doubled parameters; a form of type $e$ is automorphic, bounded and, if $e$ is integrable, fixed by right convolution with $e$.\eli
+\li{0}{--}Write: ``form of type $e$ on $V$''; ``the type kernel $e_{\lambda}$ of the doubled parameter $l = 2\lambda$''.\eli
+{\bfseries 100. level, forms of a level} — \code{levelOf} (\code{Lib/\ab{}Adelic/\ab{}Unitary/\ab{}CongruenceLevels.\ab{}lean:\ab{}259}), \code{levelSpace} (\code{Lib/\ab{}Adelic/\ab{}Hecke/\ab{}Basic.\ab{}lean:\ab{}63}), \code{stdLevel} (\code{Lib/\ab{}Adelic/\ab{}Unitary/\ab{}Defs.\ab{}lean:\ab{}228}) (def) [OPENED]
+
+\li{0}{--}Lean: \code{def levelOf \ab{}(w : ι → FinPlace E) \ab{}(H : Subgroup \ab{}(∀ i : ι{,} GL n \ab{}(ResField \ab{}(w i)\ab{})\ab{})\ab{}) : Subgroup \ab{}(Gf E n) :\ab{}= \ab{}(H.\ab{}comap \ab{}(reduceFamily w)\ab{})\ab{}.\ab{}map \ab{}(stdLevel E n)\ab{}.\ab{}subtype}; \code{def levelSpace \ab{}(χ : K →* A :\ab{}= 1) : Submodule A W} with carrier \code{\{v : W | ∀ k : K{,} π k v = χ k • v\}}; \code{def stdLevel : Subgroup \ab{}(Gf E n) :\ab{}= \ab{}(intGL n \ab{}(Ô E)\ab{})\ab{}.\ab{}subgroupOf \ab{}(U 1)}.\eli
+\li{0}{--}Meaning: the elements of $K_0$ whose reductions at the places $w_i$ lie in $H$; the vectors on which $K$ acts through \fbm{χ}; $K_0 = G_f \cap GL_n(\hat{\mathcal{O}})$.\eli
+\li{0}{--}Write: ``the level cut out by $H$ at the places $w_i$''; ``$K_0$''; ``principal level at the $w_i$'' for $H = \bot$.\eli
+{\bfseries 101. forms of principal level} — \code{Data.\ab{}principalForms} :281, \code{Data.\ab{}principalRep} :287 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Rows.\ab{}lean} [OPENED]
+
+\li{0}{--}Lean (\code{\{s : D.\ab{}RowIndex → ℤˣ\}}; \code{V} a \code{Space D.\ab{}E D.\ab{}RowIndex s}, its binder not printed): \code{abbrev principalForms : Submodule ℂ \ab{}(V.\ab{}Form \ab{}(typeKernel D.\ab{}paramW s)\ab{}) :\ab{}= levelSpace \ab{}(V.\ab{}formRep \ab{}(typeKernel D.\ab{}paramW s)\ab{}) \ab{}(levelOf D.\ab{}chosenPlace ⊥) \ab{}(MonoidHom.\ab{}comp 1 \ab{}(levelOf.\ab{}reduction D.\ab{}chosenPlace ⊥)\ab{})}; \code{def principalRep : Representation ℂ D.\ab{}chosenGL \ab{}(D.\ab{}principalForms V) :\ab{}= levelRep \ab{}(V.\ab{}formRep \ab{}(typeKernel D.\ab{}paramW s)\ab{}) 1 \ab{}(MonoidHom.\ab{}id D.\ab{}chosenGL) \ab{}(by simp)}.\eli
+\li{0}{--}Meaning: the forms on $V$ of the type of the doubled parameter \code{D.\ab{}paramW} that are fixed by the principal level at the chosen places; $\bar G$ acts on them.\eli
+\li{0}{--}Write: ``the forms of principal level on $V$ (\code{D.\ab{}principalForms V})''.\eli
+{\bfseries 102. good form} — \code{Data.\ab{}goodForms} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Rows.\ab{}lean:\ab{}292} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def goodForms : Submodule ℂ \ab{}(D.\ab{}principalForms V) :\ab{}= \ab{}(\ab{}(D.\ab{}principalRep V)\ab{}.\ab{}asAlgebraHom D.\ab{}e₀)\ab{}.\ab{}range}\eli
+\li{0}{--}Meaning: the image of $e_0$ acting on the forms of principal level on $V$.\eli
+\li{0}{--}Write: ``good form on $V$''.\eli
+{\bfseries 103. target form} — \code{Data.\ab{}targetForms} :296, \code{Data.\ab{}targetDim} :300 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Rows.\ab{}lean} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev targetForms : Submodule ℂ \ab{}(D.\ab{}principalForms \ab{}(D.\ab{}spaceY 0)\ab{}) :\ab{}= D.\ab{}goodForms \ab{}(D.\ab{}spaceY 0)}; \code{abbrev targetDim : ℕ :\ab{}= Module.\ab{}finrank ℂ D.\ab{}targetForms}.\eli
+\li{0}{--}Meaning: the good forms on $Y_0$, and their dimension.\eli
+\li{0}{--}Write: ``target form''; ``the dimension $\dim$ of the target forms (\code{D.\ab{}targetDim})''. The comments say ``row'' and write $d$ for the dimension; do not.\eli
+{\bfseries 104. level places of a tame character} — \code{LevelPlaces} (\code{Lib/\ab{}Adelic/\ab{}AutomorphicForms/\ab{}PAdicGauge.\ab{}lean:\ab{}346}, structure), \code{Data.\ab{}levelPlaces} (\code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Rows.\ab{}lean:\ab{}90}, def), \code{Data.\ab{}twistModulus} (:109) [OPENED]
+
+\li{0}{--}Lean: \code{LevelPlaces} fields \code{ChosenIndex TwistIndex : Type} (finite), \code{chosenPlace : ChosenIndex → FinPlace E}, \code{twistPlace : TwistIndex → FinPlace E}, \code{apart : IsConjApart \ab{}(chosenPlace ⊕ᵥ twistPlace)}; \code{IsConjApart} (\code{Lib/\ab{}Adelic/\ab{}Unitary/\ab{}CongruenceLevels.\ab{}lean:\ab{}246}): \code{injective : w.\ab{}Injective}, \code{star\_\ab{}ne \ab{}(i j : ι) : star \ab{}(w i) ≠ w j}. \code{def levelPlaces : LevelPlaces D.\ab{}E where ChosenIndex :\ab{}= \ab{}(i : Fin 2) × D.\ab{}ChosenPlace i; TwistIndex :\ab{}= ϑ.\ab{}Q; chosenPlace :\ab{}= D.\ab{}chosenPlace; twistPlace :\ab{}= \ab{}(↑)\ab{}; apart :\ab{}= …} (\code{ϑ : D.\ab{}TameChar}).\eli
+\li{0}{--}Meaning: two finite families of finite places, pairwise distinct and none conjugate to a member; for \fbm{ϑ}: the chosen places and the places of $Q$.\eli
+\li{0}{--}Write: ``the level places of $\vartheta$''.\eli
+{\bfseries 105. descent pair} — \code{DescentPair} (\code{New/\ab{}UpperBound/\ab{}Objects/\ab{}AuxiliaryPair.\ab{}lean:\ab{}172}, structure), \code{Data.\ab{}descentPair} (\code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Rows.\ab{}lean:\ab{}309}, def) [OPENED for the fields quoted]
+
+\li{0}{--}Lean: \code{structure DescentPair extends LevelPlaces E} (parameters \code{E r n}) with \code{signs : r → ℤˣ}; \code{W : Space E r signs}; \code{incl : r ↪ n}; \code{numbering : r → ℕ}; \code{colsPlus colsMinus : InfinitePlace E → ℕ → ℕ}; \code{u1Char : AutChar E}; \code{weight : InfinitePlace E → ℤ}; \code{tamePart : ∀ w : FinPlace E{,} MulChar \ab{}(ResField w) ℂ}; \code{hasWeight : u1Char.\ab{}HasWeight weight tamePart}; \code{tame\_\ab{}eq\_\ab{}one : ∀ w : FinPlace E{,} w ∉ toLevelPlaces.\ab{}places → tamePart w = 1}; \code{rank\_\ab{}lt : card r {<} card n}. For the data: \code{def descentPair : DescentPair D.\ab{}E D.\ab{}RowIndex \ab{}(D.\ab{}RowIndex ⊕ Fin D.\ab{}t)} with \code{toLevelPlaces :\ab{}= D.\ab{}levelPlaces ϑ}, \code{signs :\ab{}= D.\ab{}signsW j}, \code{W :\ab{}= D.\ab{}spaceW j}, \code{incl :\ab{}= Function.\ab{}Embedding.\ab{}inl}, \code{u1Char :\ab{}= D.\ab{}liftChar ϑ j}, and \code{numbering}, \code{colsPlus}, \code{colsMinus} as at :314–319 (fields after :320 not read).\eli
+\li{0}{--}Meaning: the data of one lift $W \to V$ with $V$ the standard definite space on the larger index set; for the data, lift $j$ from $W_j$ (rank $r$) to rank $r + t$ with the character $\mu_j^0\vartheta$.\eli
+\li{0}{--}Write: ``descent pair''; ``the descent pair of lift $j$ for $\vartheta$ (\code{D.\ab{}descentPair ϑ j})''. The file name and comments say ``auxiliary pair''; do not. Predicate \code{DescentPair.\ab{}FitsParams} (:704, [PART]): the doubled parameter on $W$ fits the pair.\eli
+\usec{9. Source forms, chains, composite lift, Poincaré map}
+{\bfseries 106. algebraic forms} — \code{AlgForm} :112, \code{algFormRep} :117 — \code{Lib/\ab{}Adelic/\ab{}AutomorphicForms/\ab{}SmoothAlgebraicForms.\ab{}lean} (abbrev) [PART]
+
+\li{0}{--}Lean: \code{abbrev AlgForm : Submodule ℂ \ab{}(Gf E n → WeylIndex n κ → ℂ) :\ab{}= SmoothForm \ab{}(stdSpace E n)\ab{}.\ab{}embFin \ab{}(weightRep κ e \ab{}(stdSpace E n)\ab{})}.\eli
+\li{0}{--}Meaning (docstring): functions \fbm{φ} on the finite adelic unitary group of the standard definite space with $\varphi(\gamma g) = \rho(\gamma)\varphi(g)$ for rational \fbm{γ} and open stabiliser under right translation; the weight is the pair (\fbm{κ}, e): \fbm{κ} gives the number of columns of each height at each place, $e$ the power of the determinant.\eli
+\li{0}{--}Write: ``algebraic form of weight $(\kappa, e)$ on the standard space of index set $n$''. Here \fbm{κ} is a column count, not the weight of a place: write ``column counts $c$'' if both occur.\eli
+{\bfseries 107. finite adelic unitary group, unitary group} — \code{Gf} :185, \code{G} :238, \code{GInf} :234 — \code{Lib/\ab{}Adelic/\ab{}Unitary/\ab{}Defs.\ab{}lean}; \code{U} — \code{Lib/\ab{}General/\ab{}Groups/\ab{}CongruenceSubgroups.\ab{}lean:\ab{}302} [OPENED]
+
+\li{0}{--}Lean: \code{def U \ab{}(J : Matrix n n R) : Subgroup \ab{}(GL n R)} with carrier \code{\{g : GL n R | g.\ab{}1ᴴ * J * g.\ab{}1 = J\}}; \code{def Gf : Type \_ :\ab{}= ↥\ab{}(U \ab{}(1 : Matrix n n \ab{}(𝔸f E)\ab{})\ab{})}; \code{abbrev GInf : Type \_ :\ab{}= InfinitePlace E → USign s}; \code{abbrev G : Type \_ :\ab{}= GInf E s × Gf E n}.\eli
+\li{0}{--}Write: ``$U(J)$'', ``$G_f$'', ``$G_{\infty}$'', ``$G = G_{\infty} \times G_f$''. A point \code{g : Gf} used in \code{G} is read as \code{(1{,} g)}.\eli
+{\bfseries 108. weight on X\_\ab{}j} — \code{Data.\ab{}columnCount} :53, \code{Data.\ab{}lastEntry} :71, \code{Data.\ab{}firstRowExcess} :141, \code{twiceBlockEntry} :101, \code{Data.\ab{}paramX} :146, \code{Data.\ab{}weightX} :169 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Weights.\ab{}lean} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def columnCount \ab{}(τ : D.\ab{}Φ) \ab{}(h : ℕ) : ℕ :\ab{}= if h = 1 then \ab{}(if τ ∈ D.\ab{}aPlaces then D.\ab{}a else 0) else if h = D.\ab{}k then D.\ab{}liftWeight 1 τ {-} \ab{}(D.\ab{}k + D.\ab{}t + 1) / 2 else if D.\ab{}k {<} h ∧ D.\ab{}t + 1 ∣ h {-} D.\ab{}k then D.\ab{}gap {-} \ab{}(D.\ab{}t + 1) else 0}; \code{def lastEntry \ab{}(j : ℕ) \ab{}(τ : D.\ab{}Φ) : ℤ :\ab{}= if j = 0 then 0 else \ab{}(D.\ab{}n \ab{}(j {-} 1) / 2 {-} D.\ab{}liftWeight j τ : ℤ)}; \code{def firstRowExcess \ab{}(τ : D.\ab{}Φ) : ℕ :\ab{}= if τ ∈ D.\ab{}aPlaces then D.\ab{}a else 0}; \code{def twiceBlockEntry \ab{}(n p : ℕ) : ℤ :\ab{}= n {-} 1 {-} 2 * p}; \code{def paramX \ab{}(τ : D.\ab{}Φ) \ab{}(p : ℕ) : ℤ :\ab{}= if p {<} D.\ab{}k then twiceBlockEntry D.\ab{}k p + if p = 0 then 2 * \ab{}(D.\ab{}firstRowExcess τ : ℤ) else 0 else twiceBlockEntry \ab{}(D.\ab{}t + 1) \ab{}(\ab{}(p {-} D.\ab{}k) \% \ab{}(D.\ab{}t + 1)\ab{}) {-} 2 * D.\ab{}liftWeight \ab{}(\ab{}(p {-} D.\ab{}k) / \ab{}(D.\ab{}t + 1) + 1) τ}; \code{def weightX \ab{}(j : ℕ) \ab{}(τ : D.\ab{}Φ) \ab{}(p : ℕ) : ℤ :\ab{}= \ab{}(D.\ab{}paramX τ p {-} twiceBlockEntry \ab{}(D.\ab{}n j) p) / 2}.\eli
+\li{0}{--}Meaning: the number of columns of height $h$ at \fbm{τ} (subtraction of natural numbers); the last entry; the doubled Harish-Chandra parameter of the $X_j$; the highest weight of $X_j$.\eli
+\li{0}{--}Write: ``the column counts \code{D.\ab{}columnCount}'', ``the last entry \code{D.\ab{}lastEntry j}'', ``the doubled parameter of $X_j$'', ``the highest weight $\mu(X_j)$''.\eli
+{\bfseries 109. weight on Y\_\ab{}m} — \code{Data.\ab{}keptColumns} :77, \code{Data.\ab{}columnsY} :82, \code{Data.\ab{}weightY} :442, \code{Data.\ab{}branchExponent} :562 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Weights.\ab{}lean} (def) [OPENED except \code{sortedParamY} :399]
+
+\li{0}{--}Lean: \code{def keptColumns \ab{}(h : ℕ) : ℕ :\ab{}= if D.\ab{}k ≤ h ∧ D.\ab{}t + 1 ∣ h {-} D.\ab{}k then D.\ab{}reducedHalfGap else 0}; \code{def columnsY \ab{}(τ : D.\ab{}Φ) \ab{}(h : ℕ) : ℕ :\ab{}= D.\ab{}keptColumns h + \ab{}(D.\ab{}columnCount τ \ab{}(h + 1) {-} D.\ab{}keptColumns \ab{}(h + 1)\ab{})}; \code{def weightY \ab{}(τ : D.\ab{}Φ) \ab{}(p : ℕ) : ℤ :\ab{}= \ab{}(D.\ab{}sortedParamY τ p {-} twiceBlockEntry \ab{}(D.\ab{}n D.\ab{}m {-} 1) p) / 2}; \code{def branchExponent \ab{}(τ : D.\ab{}Φ) : ℤ :\ab{}= ∑ p ∈ range \ab{}(D.\ab{}n D.\ab{}m)\ab{}{,} D.\ab{}weightX D.\ab{}m τ p {-} ∑ p ∈ range \ab{}(D.\ab{}n D.\ab{}m {-} 1)\ab{}{,} D.\ab{}weightY τ p}.\eli
+\li{0}{--}Write: ``the column counts \code{D.\ab{}columnsY} of the weight on $Y_m$'', ``the exponent $n_{\tau} = |\mu(X_m)_{\tau}| - |\mu(Y_m)_{\tau}|$ (\code{D.\ab{}branchExponent τ})''.\eli
+{\bfseries 110. places above N, level of stage j} — \code{Data.\ab{}piNPlaces} :593, \code{Data.\ab{}levelX} :635 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Columns.\ab{}lean}; \code{Data.\ab{}chosenLevel} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LiftChains.\ab{}lean:\ab{}465} [OPENED]
+
+\li{0}{--}Lean: \code{def piNPlaces : Finset \ab{}(FinPlace D.\ab{}E) :\ab{}= \ab{}(finite\_\ab{}factors \ab{}(span\_\ab{}singleton\_\ab{}eq\_\ab{}bot.\ab{}ne.\ab{}mpr D.\ab{}piN\_\ab{}ne\_\ab{}zero)\ab{})\ab{}.\ab{}toFinset}; \code{abbrev chosenLevel : Subgroup \ab{}(Gf D.\ab{}E n) :\ab{}= levelOf \ab{}(n :\ab{}= n) D.\ab{}chosenPlace ⊥}; \code{def levelX : Subgroup \ab{}(Gf D.\ab{}E \ab{}(D.\ab{}X j)\ab{}) :\ab{}= D.\ab{}chosenLevel \ab{}(n :\ab{}= D.\ab{}X j) ⊓ \ab{}(congruenceGL \ab{}(Ô D.\ab{}E ∙ algebraMap \ab{}(NumberField.\ab{}RingOfIntegers D.\ab{}E) \ab{}(𝔸f D.\ab{}E) D.\ab{}piN) Sum.\ab{}inr)\ab{}.\ab{}subgroupOf \ab{}(U 1)}.\eli
+\li{0}{--}Meaning: the primes of $E$ dividing $\pi_N$; the elements of the principal level at the chosen places that satisfy a congruence modulo $\pi_N$ attached to the last index (by the docstring: last row $\equiv (0,\dots,0,1)$; \code{congruenceGL} not opened).\eli
+\li{0}{--}Write: ``the primes dividing $\pi_N$'', ``the level \code{D.\ab{}levelX j} of stage $j$''.\eli
+{\bfseries 111. source form} — \code{Data.\ab{}SourceForm} :760, \code{Data.\ab{}FormX} :764 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Columns.\ab{}lean} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev SourceForm :\ab{}= levelSpace \ab{}(algFormRep D.\ab{}columnCount \ab{}(D.\ab{}lastEntry 0)\ab{}) \ab{}(D.\ab{}levelX 0)}; \code{abbrev FormX : Submodule ℂ \ab{}(Gf D.\ab{}E \ab{}(D.\ab{}X j) → WeylIndex \ab{}(D.\ab{}X j) D.\ab{}columnCount → ℂ) :\ab{}= AlgForm \ab{}(D.\ab{}X j) D.\ab{}columnCount \ab{}(D.\ab{}lastEntry j)}.\eli
+\li{0}{--}Meaning: the algebraic forms on the index set of $X_0$ of weight (\code{D.\ab{}columnCount}, \code{D.\ab{}lastEntry 0}) fixed by \code{D.\ab{}levelX 0}; the algebraic forms on $X_j$ of weight (\code{D.\ab{}columnCount}, \code{D.\ab{}lastEntry j}).\eli
+\li{0}{--}Write: ``source form''; ``algebraic form on $X_j$''. The comments say ``column''; do not. See section 12, item 6, for the weight.\eli
+{\bfseries 112. ramified source form} — \code{Data.\ab{}ramifiedSourceForms} — \code{New/\ab{}UpperBound/\ab{}Size/\ab{}ShortColumns.\ab{}lean:\ab{}741} (def) [OPENED; \code{centralRep}, \code{scalingGenerator} not opened]
+
+\li{0}{--}Lean: \code{def ramifiedSourceForms \{P : Parameters\} \ab{}(D : Data P) : Submodule ℂ D.\ab{}SourceForm :\ab{}= ⨅ w : D.\ab{}piNPlaces{,} LinearMap.\ab{}ker \ab{}(∑ i ∈ range \ab{}(D.\ab{}N {-} 1)\ab{}{,} D.\ab{}centralRep \ab{}(D.\ab{}scalingGenerator w) \cH{} i)}\eli
+\li{0}{--}Meaning: the source forms killed, for each prime $w \mid \pi_N$, by $\sum_{0\le i<N-1}z_w^i$ for the chosen scaling $z_w$.\eli
+\li{0}{--}Write: ``ramified source form''. \code{D.\ab{}integralRamified} (\code{New/\ab{}Reduction/\ab{}ShortAndEnough.\ab{}lean:\ab{}208}): the ramified source forms integral at every \fbm{ι}.\eli
+{\bfseries 113. theta kernel, lift} — \code{Kernel} :133, \code{Kernel.\ab{}lift} :189 — \code{Lib/\ab{}Weil/\ab{}CompactLift/\ab{}ThetaKernelDefs.\ab{}lean}; \code{Space.\ab{}lift} — \code{Lib/\ab{}Weil/\ab{}DualPair/\ab{}ThetaLiftConvergence.\ab{}lean:\ab{}293} [PART]
+
+\li{0}{--}Lean: \code{structure Kernel \ab{}(K : Subgroup \ab{}(Gf E n)\ab{}) \ab{}(S : Type*) …} with \code{ω : Representation ℂ \ab{}(Gf E n × Gf E n\char39{}) S}, \code{jetMap : S →ₗ\ab{}[ℂ] \ab{}(WeylIndex n κ → ℂ) →ₗ\ab{}[ℂ] WeylIndex n\char39{} κ → ℂ}, … ; \code{def Kernel.\ab{}lift : S →ₗ\ab{}[ℂ] AlgForm n κ e →ₗ\ab{}[ℂ] AlgForm n\char39{} κ ea}; \code{def Space.\ab{}lift \ab{}(φ : X) \ab{}(y : G E s → ℂ) \ab{}(h : G E t) : ℂ :\ab{}= ∫ g : G E s{,} K.\ab{}θ \ab{}(K.\ab{}ω \ab{}(g{,} h) φ) * y g ∂S.\ab{}quotMeasure}.\eli
+\li{0}{--}Meaning: the theta lift between definite spaces as a class sum (\code{Kernel.\ab{}lift}), and the adelic theta lift as an integral (\code{Space.\ab{}lift}).\eli
+\li{0}{--}Write: ``the lift with datum $\Phi$ (a class sum over $\Gamma\backslash G_f$)''; ``the adelic theta lift with datum $\varphi$''. The word ``lift'' alone means a theta lift. \code{Lift} (\code{Lib/\ab{}LocalGL/\ab{}Shintani/\ab{}CosetDescent.\ab{}lean:\ab{}99}) is Shintani lifting; \code{New/\ab{}Congruences/\ab{}Lifting} is $p$-adic Hodge theory.\eli
+{\bfseries 114. kernel of lift j+1 on the X\_\ab{}j} — \code{Data.\ab{}liftKernel} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Columns.\ab{}lean:\ab{}849} (def) [PART]
+
+\li{0}{--}Lean type: \code{Kernel \ab{}(D.\ab{}X j) \ab{}(D.\ab{}X \ab{}(j + 1)\ab{}) D.\ab{}columnCount \ab{}(D.\ab{}lastEntry j) \ab{}(D.\ab{}lastEntry \ab{}(j + 1)\ab{}) \ab{}(D.\ab{}levelX j) \ab{}(D.\ab{}homX j)\ab{}.\ab{}finitePart} (\code{ϑ : D.\ab{}TameChar}, \code{j : ℕ}).\eli
+\li{0}{--}Write: ``the theta kernel of lift $j + 1$ from $X_j$ to $X_{j+1}$ for $\vartheta$''.\eli
+{\bfseries 115. chain of lifts} — \code{chain} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LiftChains.\ab{}lean:\ab{}67} (def); \code{compUpTo} — \code{Lib/\ab{}General/\ab{}LinearAlgebra/\ab{}TensorChains.\ab{}lean:\ab{}39} [OPENED]
+
+\li{0}{--}Lean: \code{def chain \ab{}(Φ : \ab{}(j : ℕ) → S j) : ∀ j : ℕ{,} AlgForm \ab{}(n 0) κ \ab{}(e 0) →ₗ\ab{}[ℂ] AlgForm \ab{}(n j) κ \ab{}(e j) :\ab{}= compUpTo fun j ↦ \ab{}(k j)\ab{}.\ab{}lift \ab{}(Φ j)}; \code{compUpTo L 0 = id}, \code{compUpTo L \ab{}(j+1) = L j ∘ₗ compUpTo L j}.\eli
+\li{0}{--}Write: ``the chain of $j$ lifts with data $\Phi_0,\dots,\Phi_{j-1}$''.\eli
+{\bfseries 116. translations, glued tensor, chain datum} — \code{Data.\ab{}Translations} :867, \code{Data.\ab{}gluedTensor} :947, \code{Data.\ab{}IsChainDatum} :960, \code{Data.\ab{}IsWeakChainDatum} :1001 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Columns.\ab{}lean}; \code{IsAdmissibleCoeffs} — \code{New/\ab{}UpperBound/\ab{}Seesaw/\ab{}AdmissibleCombinations.\ab{}lean:\ab{}110} [OPENED for the lines quoted]
+
+\li{0}{--}Lean: \code{abbrev Translations : Type :\ab{}= ∀ j : ℕ{,} D.\ab{}X \ab{}(j + 1) × D.\ab{}X j → 𝔸f D.\ab{}E}; \code{noncomputable def gluedTensor \ab{}(Ψ : D.\ab{}Translations →₀ ℂ) : D.\ab{}ChainTensor :\ab{}= Ψ.\ab{}sum fun \ab{}(x : D.\ab{}Translations) \ab{}(c : ℂ) ↦ c • D.\ab{}gluedVacuum x}; \code{structure IsChainDatum \ab{}(Ψ : D.\ab{}Translations →₀ ℂ) : Prop extends IsAdmissibleCoeffs \ab{}(D.\ab{}admissibleTranslations ϑ.\ab{}normQ ∩ D.\ab{}supportedTranslations \ab{}(D.\ab{}M * ϑ.\ab{}normQ)\ab{}) ϑ.\ab{}normQ 1 \ab{}(ϑ.\ab{}Q = ∅) \ab{}(D.\ab{}M \cH{} \ab{}(3 * D.\ab{}f * D.\ab{}m * D.\ab{}n D.\ab{}m \cH{} 2)\ab{}) Ψ where isInvariant : \ab{}(gluedTensor Ψ)\ab{}.\ab{}IsInvariant ϑ} (\code{ϑ : D.\ab{}Twist}); \code{structure IsWeakChainDatum \ab{}(Ψ : D.\ab{}Translations →₀ ℂ) : Prop extends IsAdmissibleCoeffs \ab{}(D.\ab{}admissibleTranslations \ab{}(ϑ.\ab{}normQ * D.\ab{}N)\ab{}) ϑ.\ab{}normQ 1 \ab{}(ϑ.\ab{}Q = ∅) \ab{}(Real.\ab{}exp \ab{}(D.\ab{}x \cH{} 60)\ab{}) Ψ where isJointlyInvariant : …}. \code{IsAdmissibleCoeffs A n d p B r}: \code{support\_\ab{}subset : ∀ x ∈ r.\ab{}support{,} x ∈ A}; \code{integral \ab{}(x : X) : d * r x ∈ integralAway n}; \code{sum\_\ab{}norm\_\ab{}le : p → ∀ σ : ℂ ≃+* ℂ{,} r.\ab{}sum \ab{}(fun \ab{}(\_ : X) \ab{}(c : ℂ) ↦ ‖σ c‖) ≤ B}.\eli
+\li{0}{--}Meaning: a chain datum for \fbm{ϑ} is a finitely supported function Ψ on tuples of finite adelic matrices with support in a prescribed set, values integral away from $\mathrm{Nm}\,Q$, the bound $\sum_x\|\sigma\Psi(x)\| \le M^{3fm\,n_m^2}$ for all \fbm{σ} only if $Q = \emptyset$, and an invariant glued tensor.\eli
+\li{0}{--}Write: ``chain datum $\Psi$ for $\vartheta$''; ``weak chain datum''.\eli
+{\bfseries 117. restriction to Y\_\ab{}m} — \code{Data.\ab{}restrictToY} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Columns.\ab{}lean:\ab{}779} (def) [PART]
+
+\li{0}{--}Lean type: \code{AlgForm \ab{}(D.\ab{}InitIndex D.\ab{}m ⊕ Unit) D.\ab{}columnCount \ab{}(D.\ab{}lastEntry D.\ab{}m) →ₗ\ab{}[ℂ] AlgForm \ab{}(D.\ab{}Y D.\ab{}m) D.\ab{}columnsY \ab{}(D.\ab{}lastEntry D.\ab{}m)}; body begins \code{(∏ τ : NumberField.\ab{}InfinitePlace D.\ab{}E{,} Φ τ \ab{}(star ↑D.\ab{}piN) \cH{} \ab{}({-}D.\ab{}branchExponent τ)\ab{}) • \ab{}(\ab{}(D.\ab{}branching.\ab{}map \ab{}(↑)\ab{})\ab{}.\ab{}mulVecLin.\ab{}compLeft \ab{}(U 1) ∘ₗ .\ab{}funLeft ℂ … D.\ab{}borderU)\ab{}.\ab{}restrict …}.\eli
+\li{0}{--}Meaning: restriction of algebraic forms from $X_m$ to $Y_m$ through \code{D.\ab{}borderU} and the branching matrix, multiplied by $\prod_{\tau}\Phi_{\tau}(\bar\pi_N)^{-n_{\tau}}$.\eli
+\li{0}{--}Write: ``the restriction to $Y_m$ (\code{D.\ab{}restrictToY})''.\eli
+{\bfseries 118. composite lift} — \code{Data.\ab{}compositeLift} :992, \code{Data.\ab{}restrictedChain} :883 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Columns.\ab{}lean} (def) [OPENED]
+
+\li{0}{--}Lean: \code{noncomputable def compositeLift \ab{}(ϑ : D.\ab{}TameChar) \ab{}(Ψ : D.\ab{}Translations →₀ ℂ) \ab{}(φ : D.\ab{}SourceForm) : AlgForm \ab{}(E :\ab{}= D.\ab{}E) \ab{}(D.\ab{}Y D.\ab{}m) D.\ab{}columnsY \ab{}(D.\ab{}lastEntry D.\ab{}m) :\ab{}= restrictToYOfEq D.\ab{}m\_\ab{}eq\_\ab{}two\_\ab{}mul\_\ab{}varrho\_\ab{}add\_\ab{}two \ab{}(chainOfTensor ϑ φ \ab{}(gluedTensor Ψ)\ab{})}; \code{def restrictedChain \ab{}(Ψ : D.\ab{}Translations →₀ ℂ) : D.\ab{}SourceForm →ₗ\ab{}[ℂ] AlgForm \ab{}(E :\ab{}= D.\ab{}E) \ab{}(D.\ab{}Y D.\ab{}m) D.\ab{}columnsY \ab{}(D.\ab{}lastEntry D.\ab{}m) :\ab{}= D.\ab{}restrictToY ∘ₗ chainCombination ϑ Ψ D.\ab{}translateDatum D.\ab{}m ∘ₗ D.\ab{}SourceForm.\ab{}subtype}.\eli
+\li{0}{--}Meaning: the chain of double lifts with the glued tensor of Ψ as data, then the restriction to $Y_m$; and the combination of chains of $m$ lifts with translate data, then the restriction.\eli
+\li{0}{--}Write: ``the composite lift of $\varphi$ for $(\vartheta,\Psi)$''; ``the restricted chain of $\Psi$''.\eli
+{\bfseries 119. forms on Y\_\ab{}j and the lifts along the Y\_\ab{}j} — \code{Data.\ab{}FormY} :63, \code{Data.\ab{}liftY} :120, \code{Data.\ab{}lowerChainUpTo} :172, \code{Data.\ab{}lowerChain} :178, \code{Data.\ab{}lowerChainAtLevel} :403, \code{Data.\ab{}lastResidueLevel} :128, \code{Data.\ab{}lastLevel} :167, \code{Data.\ab{}lastLevelChar} :357 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}RowChain.\ab{}lean} [OPENED for the lines quoted]
+
+\li{0}{--}Lean: \code{abbrev FormY \ab{}(j : ℕ) : Type :\ab{}= \ab{}(D.\ab{}spaceY j)\ab{}.\ab{}Form \ab{}(typeKernel \ab{}(D.\ab{}paramY j) \ab{}(D.\ab{}signsY j)\ab{})}; \code{def liftY \ab{}(ϑ : D.\ab{}TameChar) \ab{}(j : ℕ) : D.\ab{}FormY j →ₗ\ab{}[ℂ] D.\ab{}FormY \ab{}(j + 1) :\ab{}= \ab{}(stdLevelIndex \ab{}(levelY ϑ j) : ℂ) • formLift \ab{}(thetaKernelY ϑ j) \ab{}(typeKernel \ab{}(D.\ab{}paramY j) \ab{}(D.\ab{}signsY j)\ab{}) \ab{}(typeKernel \ab{}(D.\ab{}paramY \ab{}(j + 1)\ab{}) \ab{}(D.\ab{}signsY \ab{}(j + 1)\ab{})\ab{}) \ab{}(datumY ϑ j)}; \code{def lowerChainUpTo \ab{}(ϑ : D.\ab{}TameChar) \ab{}(j : ℕ) : D.\ab{}principalForms \ab{}(D.\ab{}spaceY 0) →ₗ\ab{}[ℂ] D.\ab{}FormY j :\ab{}= compUpTo \ab{}(liftY ϑ) j ∘ₗ \ab{}(D.\ab{}principalForms \ab{}(D.\ab{}spaceY 0)\ab{})\ab{}.\ab{}subtype}; \code{def lowerChain \ab{}(ϑ : D.\ab{}TameChar) : D.\ab{}principalForms \ab{}(D.\ab{}spaceY 0) →ₗ\ab{}[ℂ] AlgForm \ab{}(D.\ab{}Y D.\ab{}m) D.\ab{}columnsY \ab{}(D.\ab{}lastEntry D.\ab{}m) :\ab{}= \ab{}(toAlgForm \ab{}(D.\ab{}spaceY D.\ab{}m) D.\ab{}isHCParam\_\ab{}paramY)\ab{}.\ab{}toLinearMap ∘ₗ lowerChainUpTo ϑ D.\ab{}m}; \code{def lowerChainAtLevel \ab{}(ϑ : D.\ab{}TameChar) : D.\ab{}principalForms \ab{}(D.\ab{}spaceY 0) →ₗ\ab{}[ℂ] LevelForm \ab{}(D.\ab{}levelPlaces ϑ) \ab{}(lastResidueLevel ϑ) \ab{}(lastLevelChar ϑ) D.\ab{}columnsY \ab{}(D.\ab{}lastEntry D.\ab{}m) :\ab{}= \ab{}(lowerChain ϑ)\ab{}.\ab{}codRestrict \_ \ab{}(lowerChain\_\ab{}mem\_\ab{}levelSpace ϑ)}.\eli
+\li{0}{--}Meaning: lift $j+1$ from $Y_j$ to $Y_{j+1}$ (a theta lift times the index of a level in $K_0$); the composite of the first $j$; the composite of all $m$, read as algebraic forms on $Y_m$; the same with values in the forms of the last level and character.\eli
+\li{0}{--}Write: ``the chain $Y_0 \to Y_m$ for $\vartheta$ (\code{D.\ab{}lowerChain ϑ})'', defined on all forms of principal level on $Y_0$. The comments write $\iota_{\mu}$, $\iota_{\vartheta}$ and ``row chain''.\eli
+{\bfseries 120. forms with level and character; integral forms} — \code{LevelPlaces.\ab{}LevelForm} :467, \code{LevelPlaces.\ab{}LevelForm.\ab{}integralForms} :738, \code{GaugeLe} :167 — \code{Lib/\ab{}Adelic/\ab{}AutomorphicForms/\ab{}PAdicGauge.\ab{}lean}; \code{weylGauge} — \code{Lib/\ab{}Adelic/\ab{}AutomorphicForms/\ab{}SmoothAlgebraicForms.\ab{}lean:\ab{}126} [PART]
+
+\li{0}{--}Lean: \code{def LevelForm : Type :\ab{}= levelSpace \ab{}(algFormRep κ e) \ab{}(levelOf S.\ab{}placeAt H) \ab{}(χ.\ab{}comp \ab{}(levelOf.\ab{}reduction S.\ab{}placeAt H)\ab{})}; \code{integralForms : Submodule embValRing \ab{}(S.\ab{}LevelForm H χ κ e)} with carrier \code{\{φ | ∀ g : Gf E n{,} weylGauge κ e g \ab{}(φ g) ≤ 1\}}; \code{def GaugeLe \ab{}(c : ℝ) \ab{}(φ : AlgForm \ab{}(E :\ab{}= E) n κ e) : Prop :\ab{}= ∀ g : Gf E n{,} weylGauge κ e \ab{}(g * d) \ab{}(φ.\ab{}val g) ≤ c}.\eli
+\li{0}{--}Meaning: algebraic forms of weight (\fbm{κ}, e) on which the level cut out by $H$ acts through \fbm{χ}; those whose values have gauge at most 1 at every point, for the $p$-adic place in scope.\eli
+\li{0}{--}Write: ``form integral at $\iota$'' (gauge at most 1 at every point); ``the gauge of a value'' for \code{weylGauge}. \code{Floors.\ab{}Gauge} (\code{New/\ab{}Spanning/\ab{}Frames/\ab{}Correlations.\ab{}lean:\ab{}123}) and \code{Filling.\ab{}maxGauge} (\code{New/\ab{}Spanning/\ab{}RemainingTerms/\ab{}BorderedDeterminant.\ab{}lean:\ab{}447}) are unrelated; name them in full.\eli
+{\bfseries 121. Θ\_\ab{}\fbm{ϑ} on the target forms} — \code{Data.\ab{}Θ} — \code{New/\ab{}Determinant/\ab{}Chain/\ab{}NormOfChain.\ab{}lean:\ab{}95} (abbrev) [OPENED]
+
+\li{0}{--}Lean: \code{abbrev Θ \ab{}(ϑ : D.\ab{}MFoldTwist) : D.\ab{}targetForms →ₗ\ab{}[ℂ] \ab{}(D.\ab{}levelPlaces ϑ.\ab{}toTameChar)\ab{}.\ab{}LevelForm \ab{}(lastResidueLevel ϑ.\ab{}toTameChar) \ab{}(lastLevelChar ϑ.\ab{}toTameChar) D.\ab{}columnsY \ab{}(D.\ab{}lastEntry D.\ab{}m) :\ab{}= D.\ab{}lowerChainAtLevel ϑ ∘ₗ D.\ab{}targetForms.\ab{}subtype}\eli
+\li{0}{--}Meaning: the chain of entry 119 with level, restricted to the target forms, for an $m$-fold twist.\eli
+\li{0}{--}Write: ``$\Theta_{\vartheta}$ (\code{D.\ab{}Θ ϑ})''.\eli
+{\bfseries 122. target lattice} — \code{Data.\ab{}targetLattice} — \code{New/\ab{}Reduction/\ab{}IntegralTargetForms.\ab{}lean:\ab{}64} (def) [PART: proof fields not read]
+
+\li{0}{--}Lean: \code{def targetLattice : TwistedLattice D.\ab{}targetForms D.\ab{}MFoldTwist where Space \ab{}(ϑ : D.\ab{}MFoldTwist) :\ab{}= \ab{}(D.\ab{}levelPlaces ϑ.\ab{}toTameChar)\ab{}.\ab{}LevelForm \ab{}(lastResidueLevel ϑ.\ab{}toTameChar) \ab{}(lastLevelChar ϑ.\ab{}toTameChar) D.\ab{}columnsY \ab{}(D.\ab{}lastEntry D.\ab{}m)\ab{}; lift :\ab{}= D.\ab{}Θ; IsAllowed \ab{}(l : ℕ) \ab{}(ϑ : D.\ab{}MFoldTwist) :\ab{}= l.\ab{}Coprime ϑ.\ab{}normQ; lattice \ab{}(\_ : D.\ab{}MFoldTwist) \ab{}(ι : PrimePadicIso) :\ab{}= integralForms ι.\ab{}place; …}\eli
+\li{0}{--}Meaning: the twisted lattice on the target forms whose twists are the $m$-fold twists, with $\vartheta$ allowed at $l$ when $l$ is prime to $\mathrm{Nm}\,Q$, and integral vectors the integral forms.\eli
+\li{0}{--}Write: ``the target lattice (\code{D.\ab{}targetLattice})''.\eli
+{\bfseries 123. determinants} — \code{Data.\ab{}liftDeterminant} :73, \code{Data.\ab{}chainDeterminant} :103 — \code{New/\ab{}Determinant/\ab{}Chain/\ab{}NormOfChain.\ab{}lean} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def liftDeterminant \ab{}(ϑ : D.\ab{}MFoldTwist) \ab{}(j : ℕ) : ℂ :\ab{}= \ab{}(\ab{}(D.\ab{}goodLift \ab{}(ϑ.\ab{}pow j) j)\ab{}.\ab{}normDet : ℂ) \cH{} 2}; \code{def chainDeterminant \ab{}(ϑ : D.\ab{}MFoldTwist) : ℂ :\ab{}= \ab{}(\ab{}(D.\ab{}Θ ϑ)\ab{}.\ab{}normDet : ℂ) \cH{} 2}.\eli
+\li{0}{--}Meaning: the squares of \code{normDet} (section 13) of the lift $W_j \to V_j$ on the good forms for the twist $\vartheta^j$, and of $\Theta_{\vartheta}$.\eli
+\li{0}{--}Write: ``$Z_j(\vartheta)$ (\code{D.\ab{}liftDeterminant ϑ j}, formed with $\vartheta^j$)'' and ``$Z(\vartheta)$ (\code{D.\ab{}chainDeterminant ϑ})''. The comments say ``volume''; the word here is ``determinant''.\eli
+{\bfseries 124. single lift, good lift} — \code{Data.\ab{}singleLift} (\code{New/\ab{}Determinant/\ab{}Norms/\ab{}AdjointThetaLift.\ab{}lean:\ab{}256}), \code{Data.\ab{}goodLift} (\code{New/\ab{}Determinant/\ab{}Twist/\ab{}FitTwists.\ab{}lean:\ab{}108}) [OPENED]
+
+\li{0}{--}Lean: \code{noncomputable def Data.\ab{}singleLift \ab{}(j : ℕ) : D.\ab{}principalForms \ab{}(D.\ab{}spaceW j) →ₗ\ab{}[ℂ] \ab{}(D.\ab{}descentPair ϑ j)\ab{}.\ab{}FormV :\ab{}= if hj : j ∈ D.\ab{}LiftIndex then \ab{}(\ab{}(D.\ab{}descentPair ϑ j)\ab{}.\ab{}thetaLift \ab{}(D.\ab{}fitsParams\_\ab{}descentPair ϑ ⟨j{,} hj⟩)\ab{})\ab{}.\ab{}domRestrict \ab{}(D.\ab{}principalForms \ab{}(D.\ab{}spaceW j)\ab{}) else 0}; \code{noncomputable abbrev goodLift \ab{}(ϑ : D.\ab{}TameChar) \ab{}(j : ℕ) : D.\ab{}goodForms \ab{}(D.\ab{}spaceW j) →ₗ\ab{}[ℂ] \ab{}(D.\ab{}descentPair ϑ j)\ab{}.\ab{}FormV :\ab{}= D.\ab{}singleLift ϑ j ∘ₗ \ab{}(D.\ab{}goodForms \ab{}(D.\ab{}spaceW j)\ab{})\ab{}.\ab{}subtype}.\eli
+\li{0}{--}Meaning: the lift $W_j \to V_j$ for \fbm{ϑ} on forms of principal level, zero for $j$ outside $1..m$; its restriction to the good forms.\eli
+\li{0}{--}Write: ``the lift $W_j \to V_j$ for $\vartheta$'', ``restricted to the good forms''.\eli
+{\bfseries 125. Poincaré map} — \code{rieszMap} :50, \code{Data.\ab{}besselPeriod} :155, \code{Data.\ab{}poincareAt} :188 — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}PoincareMap.\ab{}lean}; \code{Data.\ab{}poincare} :743, \code{Data.\ab{}besselPoint} :733, \code{Data.\ab{}besselForm} :737 — \code{New/\ab{}Spanning/\ab{}Unfolding/\ab{}SeriesPeriod.\ab{}lean} [OPENED; the last two are choices]
+
+\li{0}{--}Lean: \code{def rieszMap \ab{}(B : M →ₗ\ab{}[ℂ] F →ₗ⋆\ab{}[ℂ] ℂ) : M →ₗ\ab{}[ℂ] F :\ab{}= \ab{}(LinearEquiv.\ab{}ofBijective \ab{}(innerₛₗ ℂ)\ab{}.\ab{}flip bijective\_\ab{}flip\_\ab{}innerₛₗ)\ab{}.\ab{}symm.\ab{}toLinearMap ∘ₗ B}; \code{def besselPeriod : D.\ab{}SourceForm →ₗ\ab{}[ℂ] D.\ab{}principalForms \ab{}(D.\ab{}spaceY 0) →ₗ⋆\ab{}[ℂ] ℂ} (the integral $\int\mathcal{W}_{\varphi}(r)\,\overline{y(r\cdot(g,1))}\,dr$ over \code{(D.\ab{}gradingY 0)\ab{}.\ab{}besselGroup} with \code{besselMeasure}); \code{def poincareAt \ab{}(g : GInf D.\ab{}E \ab{}(D.\ab{}signsY 0)\ab{}) \ab{}(t : \ab{}(WeylIndex \ab{}(D.\ab{}X 0) D.\ab{}columnCount → ℂ) →ₗ\ab{}[ℂ] ℂ) : D.\ab{}SourceForm →ₗ\ab{}[ℂ] D.\ab{}principalForms \ab{}(D.\ab{}spaceY 0) :\ab{}= rieszMap \ab{}(D.\ab{}besselPeriod g t)}; \code{def poincare : D.\ab{}SourceForm →ₗ\ab{}[ℂ] D.\ab{}principalForms \ab{}(D.\ab{}spaceY 0) :\ab{}= D.\ab{}poincareAt D.\ab{}besselPoint D.\ab{}besselForm}.\eli
+\li{0}{--}Meaning: the form on $Y_0$ that represents, for the Petersson product, the Bessel period of a source form; \code{poincare} is \code{poincareAt} at a chosen point and a chosen linear form.\eli
+\li{0}{--}Write: ``the Poincaré map $\mathcal{P}$ (\code{D.\ab{}poincare})''; ``at the point $g$ and the linear form $t$'' for \code{poincareAt}. Call it a Poincaré series only where a lemma you cite identifies it with one.\eli
+{\bfseries 126. normalised Poincaré map} — \code{Data.\ab{}seesawConst} :170, \code{Data.\ab{}projectedPoincare} :180, \code{Data.\ab{}normalizedPoincare} :185 — \code{New/\ab{}Reduction/\ab{}ShortAndEnough.\ab{}lean}; \code{Data.\ab{}goodPoincare} — \code{New/\ab{}Spanning/\ab{}SecondMoment/\ab{}SpanningTheorem.\ab{}lean:\ab{}120} [OPENED; \code{scaledInclusion}, \code{goodProjTranslate} not opened]
+
+\li{0}{--}Lean: \code{def seesawConst : ℂˣ :\ab{}= \ab{}(D.\ab{}seesaw\_\ab{}identity D.\ab{}besselForm D.\ab{}besselPoint)\ab{}.\ab{}choose}; \code{noncomputable def goodPoincare \ab{}(s : D.\ab{}chosenGL) : D.\ab{}SourceForm →ₗ\ab{}[ℂ] D.\ab{}targetForms :\ab{}= D.\ab{}goodProjTranslate s ∘ₗ D.\ab{}poincare}; \code{abbrev projectedPoincare \ab{}(s : D.\ab{}chosenGL) : D.\ab{}ramifiedSourceForms →ₗ\ab{}[ℂ] D.\ab{}targetForms :\ab{}= D.\ab{}goodPoincare s ∘ₗ D.\ab{}scaledInclusion}; \code{def normalizedPoincare \ab{}(s : D.\ab{}chosenGL) : D.\ab{}ramifiedSourceForms →ₗ\ab{}[ℂ] D.\ab{}targetForms :\ab{}= \ab{}(D.\ab{}invGainFactor : ℂ) • D.\ab{}projectedPoincare s}.\eli
+\li{0}{--}Meaning: $c_{ss}$ is a choice of the constant of the seesaw identity; the normalised map is $c_B$ times the projected map; by the docstrings it is $s\mathfrak{p}$ with $\mathfrak{p} = c_B\,c_{ss}^{-1}\,\#\bar G\cdot e_0\mathcal{P}$.\eli
+\li{0}{--}Write: ``the normalised Poincaré map $s\mathfrak{p}$ (\code{D.\ab{}normalizedPoincare s}), $s \in \bar G$''; ``$c_{ss}$ (a choice, \code{D.\ab{}seesawConst})''.\eli
+{\bfseries 127. order of the product of GL(rt)} — \code{Data.\ab{}chosenGroupOrder} — \code{New/\ab{}UpperBound/\ab{}Objects/\ab{}LiftChains.\ab{}lean:\ab{}422} (def) [OPENED]
+
+\li{0}{--}Lean: \code{def chosenGroupOrder : ℕ :\ab{}= Nat.\ab{}card \ab{}(∀ x : \ab{}(i : Fin 2) × D.\ab{}ChosenPlace i{,} GL \ab{}(Fin \ab{}(D.\ab{}r * D.\ab{}t)\ab{}) \ab{}(ResField \ab{}(D.\ab{}chosenPlace x)\ab{})\ab{})}\eli
+\li{0}{--}Write: ``\code{D.\ab{}chosenGroupOrder}, the order of $\prod_w GL_{rt}(\mathbb{F}_w)$ over the chosen places''. Do not write $N$ for it.\eli
+{\bfseries 128. objects of \code{New/\ab{}UpperBound/\ab{}Objects} located, definitions not glossed here} [PART: name, kind and line from the parser; open before use]
+
+\li{0}{--}\code{LabelsAndIndexTypes.\ab{}lean}: \code{BlockIndex.\ab{}firstBlock} :185, \code{BlockIndex.\ab{}equivSum} :211, \code{Data.\ab{}entrySign} :305.\eli
+\li{0}{--}\code{Rows.\ab{}lean}: \code{Shape.\ab{}besselIndexEquiv} :44, \code{Data.\ab{}chosenIdele} :128, \code{Data.\ab{}ideleA} :147, \code{Data.\ab{}piNIdele} :150, \code{Data.\ab{}latticeScale} :166, \code{Data.\ab{}indexEquivY} :171, \code{Data.\ab{}inclY} :349 (\code{D.\ab{}Y j ↪ D.\ab{}Y \ab{}(j + 1)}, first summand), \code{Data.\ab{}levelY} :359 (\code{levelOf \ab{}(n :\ab{}= D.\ab{}Y j) \ab{}(D.\ab{}levelPlaces ϑ)\ab{}.\ab{}placeAt ⊥}), \code{Data.\ab{}LevelReductionsY} :370, \code{Data.\ab{}pointDatumY} :377, \code{Data.\ab{}thetaKernelY} :383, \code{Data.\ab{}chainTamePart} :390 (\code{D.\ab{}liftTamePart \ab{}(TameChar.\ab{}pow ϑ \ab{}(j + 1)\ab{}) \ab{}(j + 1)}), \code{Data.\ab{}descentCentres} :695.\eli
+\li{0}{--}\code{RowChain.\ab{}lean}: \code{blockNumber} :40, \code{Data.\ab{}harmonicY} :69, \code{Data.\ab{}datumY} :75, \code{Data.\ab{}firstBlockLift} :411.\eli
+\li{0}{--}\code{Columns.\ab{}lean}: \code{Seesaw.\ab{}poleColumn} :92, \code{Seesaw.\ab{}poleRow} :98, \code{Seesaw.\ab{}doubleLiftGluing} :118, \code{Space.\ab{}vacuumProjFinPart} :126, \code{detCharAt} :134, \code{schrodingerOpAt} :140, \code{embedGL} :151, \code{Data.\ab{}lastIndexEquiv} :653, \code{Data.\ab{}IsBranchingMap} :675, \code{Data.\ab{}branching} :744, \code{Data.\ab{}borderU} :771, \code{Data.\ab{}homX} :839, \code{Data.\ab{}translateDatum} :871, \code{Data.\ab{}chainCombination} :876, \code{Data.\ab{}gluedDoubleLiftDatum} :914, \code{Data.\ab{}admissibleTranslations} :922, \code{Data.\ab{}ChainTensor} :926, \code{Data.\ab{}ChainTensor.\ab{}IsInvariant} :932, \code{Data.\ab{}gluedVacuum} :938, \code{Data.\ab{}plainTensor} :942, \code{Data.\ab{}supportedTranslations} :951, \code{Data.\ab{}restrictToYOfEq} :974, \code{Data.\ab{}chainOfTensor} :986.\eli
+\li{0}{--}\code{LiftChains.\ab{}lean}: \code{doubleLiftChain} :146, \code{twoKernelAction} :152, \code{IsJointlyInvariant} :170, \code{classPoints} :177, \code{kernelProduct} :188, \code{Data.\ab{}chosenEquiv} :382.\eli
+\li{0}{--}\code{LiftLawsModuloN.\ab{}lean}: \code{IsSplitLevel} :50 (class: \code{star\_\ab{}notMem}, \code{q\_\ab{}eq : ∀ w ∈ P{,} w.\ab{}q = N}, \code{v\_\ab{}natCast}, \code{natCast\_\ab{}mem\_\ab{}iff}; here \code{P} is a finite set of places, not the parameters), \code{residueOverN} :62, \code{diagN} :83, \code{residueEquiv} :91, \code{reduction} :96, \code{psiN} :147, \code{lastRowColGL} :170, \code{upOperator} :200, \code{mirabolic} :206, \code{ramified} :222 (a set of vectors of a representation; not the ramified source forms), \code{lastRowDatum} :250, \code{lastColDatum} :255, \code{charDatum} :259, \code{gluedDatum} :275, \code{LiftLaw} :296, \code{gluedLift} :875.\eli
+\li{0}{--}\code{Parameters.\ab{}lean} (grids; not the structure \code{Parameters}): \code{Data.\ab{}GridIndex} :52, \code{Data.\ab{}gridNumber} :67, \code{Data.\ab{}gridBlockEquiv} :75, \code{Data.\ab{}gridSigns} :88, \code{Data.\ab{}gridParam} :97, \code{Data.\ab{}gridWeight} :154, \code{Data.\ab{}gridHarmonic} :162, \code{Data.\ab{}gridDiagEquiv} :235, \code{Data.\ab{}gridCentres} :504, \code{Data.\ab{}gridBlocks} :513.\eli
+\li{0}{--}\code{Weights.\ab{}lean}: \code{Data.\ab{}liftDiagram} :186, \code{Data.\ab{}sortedParamY} :399.\eli
+\li{0}{--}\code{InsertBlock.\ab{}lean}: \code{CentreSystem} :38 (fields \code{centres}, \code{centre}, \code{length}, \code{isUp}), \code{block} :57, \code{entries} :60, \code{rank} :63, \code{lowering} :67, \code{CountsFor} :70, \code{sign} :79, \code{IsSeparated} :83, \code{IsParam} :96.\eli
+\li{0}{--}\code{AuxiliaryPair.\ab{}lean}: \code{LevelPlaces.\ab{}ChosenGL} :86, \code{firstBlockHom} :96, \code{descentResidueLevel} :112, \code{DescentPair.\ab{}levelGroup} :210, \code{residueBlockDatum} :217, \code{columnCount} :225 and \code{detExp} :229 (of a descent pair; not \code{Data.\ab{}columnCount}), \code{residueLevelChar} :235, \code{levelChar} :266, \code{FormV} :272, \code{chosenGLRep} :278, \code{formAction} :291, \code{tensorPoly} :301, \code{fockPoly} :325, \code{charW} :332, \code{charV} :337, \code{pairThetaKernel} :341, \code{blockDatum} :348, \code{fockDatum} :355, \code{conjKernel} :362, \code{normalizedDescent} :371, \code{heckePolyOnForms} :383, \code{rankDiff} :409, \code{liftHeckeRoot} :413, \code{HasLiftHeckePolynomial} :419, \code{LevelPlaces.\ab{}TwistGL} :449, \code{LevelPlaces.\ab{}twistResidue} :457, \code{LevelPlaces.\ab{}twistResidueLift} :473, \code{DescentPair.\ab{}identityBlockIndicator} :497, \code{paramV} :691, \code{fockRowSubst} :725, \code{productOfMinors} :824.\eli
+\li{0}{--}\code{PoincareMap.\ab{}lean}: \code{Form.\ab{}levelTrace} :72.\eli
+\li{0}{--}\code{CharactersAtLevel.\ab{}lean}: no definitions (9 lemmas).\eli
+\usec{10. Words of the guide defined outside the named files}
+Each is located; the quoted text is the declaration's head. All [PART] unless marked: open the declaration before stating anything beyond the quoted lines.
+
+{\bfseries 129. lift setting} — \code{Selmer.\ab{}IsLiftSetting} (written \code{IsLiftSetting}) — \code{New/\ab{}Congruences/\ab{}GaloisRepresentations/\ab{}SelmerHypotheses.\ab{}lean:\ab{}583} (structure). First fields: \code{toLevelPlaces\_\ab{}eq : O.\ab{}toLevelPlaces = D.\ab{}levelPlaces ϑ}; \code{exists\_\ab{}tamePart\_\ab{}eq\_\ab{}chiMLocal\_\ab{}zpow\_\ab{}mul : ∃ j ∈ Icc 1 D.\ab{}m{,} O.\ab{}tamePart = D.\ab{}chiMLocal \cH{} \ab{}(j : ℤ) * ϑ.\ab{}tamePart}. Write: ``the descent pair $O$ with the labels $c$ is a lift setting for $\vartheta$''.
+
+{\bfseries 130. cut} — \code{Floors.\ab{}PlaceData.\ab{}IsCut} — \code{New/\ab{}Spanning/\ab{}Frames/\ab{}Densities.\ab{}lean:\ab{}78} (structure, namespace \code{New.\ab{}Floors}). \code{structure PlaceData.\ab{}IsCut : Prop extends P.\ab{}IsBessel W F.\ab{}levelUnit⁻¹ where exists\_\ab{}mul\_\ab{}mem\_\ab{}box : ∀ \{x : T.\ab{}G\}{,} W x ≠ 0 → ∃ u ∈ T.\ab{}besselU{,} u * x ∈ F.\ab{}boxSet}. Write: ``$W$ is a cut Bessel function for the place datum''.
+
+{\bfseries 131. string} — \code{Grading} — \code{Lib/\ab{}Weil/\ab{}Periods/\ab{}Grading.\ab{}lean:\ab{}100} (structure): \code{structure Grading \ab{}(N : E) \ab{}(X : Type \_\ab{}) \ab{}[DecidableEq X] \ab{}(s : ℕ)} with \code{indexEquiv : X ⊕ Fin s ≃ ι}, \code{gram\_\ab{}eq : V.\ab{}J = gradedGram indexEquiv N}, …. \code{Selmer.\ab{}HasLiftTrace} — \code{New/\ab{}Congruences/\ab{}GaloisRepresentations/\ab{}SelmerHypotheses.\ab{}lean:\ab{}611} (def) [OPENED]: \code{∀ g : AbsGal D{,} \ab{}(u g)\ab{}.\ab{}val.\ab{}trace = ψ g * \ab{}(R g)\ab{}.\ab{}val.\ab{}trace + ∑ e ∈ Finset.\ab{}range t{,} cyclotomicInv ℓ D.\ab{}E \ab{}(PadicAlgCl ℓ) g \cH{} e}. Write: ``a string of $s$ vectors'' (grading); ``the string $\sum_{e<t}\mathrm{cyc}^{-e}$'' (traces). Say which.
+
+{\bfseries 132. jet} — \code{jet} — \code{Lib/\ab{}GLn/\ab{}SchurModule/\ab{}Basic.\ab{}lean:\ab{}88} (def) [OPENED]: \code{def jet : MvPolynomial σ R →ₗ\ab{}[R] MvPowerSeries σ R →ₗ\ab{}[R] R :\ab{}= \ab{}(basisMonomials σ R)\ab{}.\ab{}constr ℕ fun d ↦ \ab{}(d.\ab{}prod fun \_ j ↦ j {!}) • MvPowerSeries.\ab{}coeff d}. \code{schurJet} — \code{Lib/\ab{}Weil/\ab{}Construction/\ab{}ThetaJets.\ab{}lean:\ab{}121}. Write: ``the jet $P(\partial)F(0)$''.
+
+{\bfseries 133. seesaw identity} — \code{Data.\ab{}seesaw\_\ab{}identity} (written \code{seesaw\_\ab{}identity}) — \code{New/\ab{}UpperBound/\ab{}Seesaw/\ab{}SeesawIdentity.\ab{}lean:\ab{}624} (theorem) [statement OPENED]
+
+\li{0}{--}Lean: \code{theorem seesaw\_\ab{}identity \{P : Parameters\} \{D : Data P\} \ab{}(t : \ab{}(WeylIndex \ab{}(D.\ab{}X 0) D.\ab{}columnCount → ℂ) →ₗ\ab{}[ℂ] ℂ) \ab{}(g : GInf D.\ab{}E \ab{}(D.\ab{}signsY 0)\ab{}) : ∃ c : ℂˣ{,} ∀ ϑ : D.\ab{}Twist{,} ∃ Ψ : D.\ab{}Translations →₀ ℂ{,} IsChainDatum ϑ Ψ ∧ ∀ φ : D.\ab{}ramifiedSourceForms{,} lowerChain ϑ \ab{}(D.\ab{}poincareAt g t φ) = \ab{}(c : ℂ) • compositeLift ϑ Ψ φ}\eli
+\li{0}{--}Write: ``the seesaw identity'': one unit $c$ for all twists; for each twist a chain datum; the identity on ramified source forms.\eli
+{\bfseries 134. filling, spread} — \code{Filling} — \code{New/\ab{}Spanning/\ab{}Unfolding/\ab{}Setup.\ab{}lean:\ab{}58} (structure; first fields \code{N : ℕ}, \code{levelPrime : Fin 2 → ℕ}, \code{piN : \ab{}(𝔸f E)\ab{}ˣ}). \code{IsSpread} — \code{New/\ab{}Spanning/\ab{}SecondMoment/\ab{}FewTranslates.\ab{}lean:\ab{}41} (def) [OPENED]: \code{def IsSpread \{W : Type*\} \ab{}[AddCommMonoid W] \ab{}[Module ℂ W] \ab{}(B : Θ → V →ₗ\ab{}[ℂ] W) \ab{}(η : ℝ) : Prop :\ab{}= ∀ F : Submodule ℂ W{,} let α : ℝ :\ab{}= finrank ℂ F / finrank ℂ W; ∃ s : Θ{,} finrank ℂ \ab{}(comap \ab{}(B s) F) ≤ \ab{}(\ab{}(1 + α) / 2 + η) * finrank ℂ V}. \code{Data.\ab{}isSpread\_\ab{}goodPoincare} — \code{New/\ab{}Spanning/\ab{}SecondMoment/\ab{}SpanningTheorem.\ab{}lean:\ab{}339}: \code{IsSpread D.\ab{}goodPoincare \ab{}(3 / 2 * \ab{}(8 * D.\ab{}b \cH{} 2)\ab{}⁻¹)}. Write: ``filling datum''; ``the family $B$ is spread with defect $\eta$''. (In \code{IsSpread}, Θ is an index type.)
+
+{\bfseries 135. floor} — \code{Shape.\ab{}Form.\ab{}floorGroup} — \code{Lib/\ab{}DiscreteSeries/\ab{}Bruhat/\ab{}FloorGroups.\ab{}lean:\ab{}176} (def). Docstring: the isometries that fix every basis vector of floor below $l$. Write: ``the floor group $H_l$''.
+
+{\bfseries 136. exchange} — \code{Exchange.\ab{}exchange\_\ab{}identity} (written \code{exchange\_\ab{}identity}) — \code{New/\ab{}Determinant/\ab{}Exchange/\ab{}TheoremForPartners.\ab{}lean:\ab{}1051} (theorem; statement runs past :1057, not read to the end). Write: ``the exchange identity (\code{exchange\_\ab{}identity})''; state it only from its Lean text.
+
+{\bfseries 137. square} — \code{Exchange.\ab{}one\_\ab{}square\_\ab{}identity\_\ab{}of\_\ab{}isEdgeFamily} — \code{New/\ab{}Determinant/\ab{}Exchange/\ab{}OneSquare.\ab{}lean:\ab{}965} (lemma; statement not read to the end). Write: ``the one-square identity''.
+
+{\bfseries 138. grid, path, turn} — \code{Data.\ab{}gridSpace} — \code{New/\ab{}Determinant/\ab{}AuxiliaryForms/\ab{}PathData.\ab{}lean:\ab{}152} (def) [OPENED]: by cases, \code{| 0{,} true{,} 0{,} 0 ={>} \ab{}(\ab{}(D.\ab{}spaceY 0)\ab{}.\ab{}sum \ab{}(signedSpace D.\ab{}E 1)\ab{})\ab{}.\ab{}reindex …}, \code{| 0{,} false{,} 0{,} j ={>} D.\ab{}spaceY j}, \code{| o + 1{,} z{,} 0{,} 0 ={>} \ab{}(gridSpace o z 0 0)\ab{}.\ab{}neg}, \code{| o{,} z{,} i{,} j ={>} signedSpace D.\ab{}E \ab{}(D.\ab{}gridSigns z o i j)}. \code{TwoGridPath} — \code{New/\ab{}Determinant/\ab{}AuxiliaryForms/\ab{}GridPaths.\ab{}lean:\ab{}155} (structure: \code{diagonalIndex : ℕ}, \code{half : Bool → GridPath 0 m diagonalIndex diagonalIndex}). \code{TwoGridPath.\ab{}Turn} — same file :175 (inductive). \code{exists\_\ab{}transfersPeriods\_\ab{}first\_\ab{}last} — \code{New/\ab{}Determinant/\ab{}AuxiliaryForms/\ab{}DiagonalTurns.\ab{}lean:\ab{}650}. Write: ``the space at the node $(z,i,j)$ with offset $o$'', ``path through the two grids'', ``turn at $(i,j)$''.
+
+{\bfseries 139. auxiliary form} — \code{Data.\ab{}IsAuxiliaryForm} — \code{New/\ab{}Determinant/\ab{}Twist/\ab{}LongForms.\ab{}lean:\ab{}43} (structure). First field: \code{smul\_\ab{}lift\_\ab{}mem\_\ab{}integralForms \ab{}(ι : PrimePadicIso) \ab{}(ϑ : D.\ab{}MFoldTwist) \ab{}(hϑ : Nat.\ab{}Coprime ι.\ab{}1 ϑ.\ab{}normQ) : γ ϑ • D.\ab{}Θ ϑ y ∈ integralForms ι.\ab{}place}; second (docstring): every conjugate of $\Theta_1y$ has squared norm at most $\exp(2x_1^2b^2)$. Write: ``$y$ is an auxiliary form for the scalars $\gamma$''.
+
+{\bfseries 140. false lift} — \code{DescentPair.\ab{}falseLiftsAt} — \code{New/\ab{}OneLift/\ab{}TestedForms.\ab{}lean:\ab{}373} (abbrev) [OPENED]: \code{noncomputable abbrev falseLiftsAt \{w : FinPlace E\} \ab{}(hw : star w ≠ w) \ab{}(hS : w ∉ O.\ab{}places.\ab{}conjClosure) \ab{}(e₀ : MonoidAlgebra ℂ \ab{}(O.\ab{}ChosenGL r)\ab{}) \ab{}(Z : Submodule ℂ O.\ab{}FormV) : Submodule ℂ O.\ab{}FormV :\ab{}= \ab{}(O.\ab{}groupAlgAction e₀)\ab{}.\ab{}range ⊓ \ab{}(O.\ab{}heckePolyOnForms hw hS \ab{}(O.\ab{}liftHeckeRoot w)\ab{})\ab{}.\ab{}ker ⊓ Z}. Write: ``false lift at $w$ in $Z$''.
+
+{\bfseries 141. type (local)} — \code{HasParahoricType} — \code{Lib/\ab{}GaloisRep/\ab{}LocalGlobal/\ab{}LocalFormTypes.\ab{}lean:\ab{}223} (def). Write: ``$f$ has a parahoric type at $w$''. For the type at infinity see entry 99.
+
+{\bfseries 142. denominator; regular family} — \code{Selmer.\ab{}DenominatorLe} — \code{New/\ab{}OneLift/\ab{}TestedForms.\ab{}lean:\ab{}413} (def); \code{Data.\ab{}ClearsProjection} :164, \code{Data.\ab{}HasDenominatorsLe} :180, \code{Data.\ab{}IsDenominatorBound} :197, \code{Data.\ab{}HasSmallRatios} :218, \code{Data.\ab{}IsRegularFamily} :229 — \code{New/\ab{}Determinant/\ab{}Twist/\ab{}FitTwists.\ab{}lean} [OPENED for the lines quoted]
+
+\li{0}{--}Lean: \code{def ClearsProjection \{ℓ : ℕ\} \ab{}[Fact ℓ.\ab{}Prime] \ab{}(ι : ℂ ≃+* PadicAlgCl ℓ) \ab{}(ϑ : D.\ab{}Twist) \ab{}(j : ℕ) \ab{}(β : ℝ) : Prop :\ab{}= ∃ Λ : Module.\ab{}End ℂ \ab{}(D.\ab{}goodLift ϑ j)\ab{}.\ab{}range{,} Real.\ab{}exp \ab{}({-}\ab{}(Module.\ab{}finrank ℂ \ab{}(D.\ab{}goodLift ϑ j)\ab{}.\ab{}range * \ab{}(D.\ab{}r * β)\ab{})\ab{}) ≤ ‖ι Λ.\ab{}det‖ ∧ ∀ y ∈ integralForms …{,} \ab{}(D.\ab{}descentPair ϑ j)\ab{}.\ab{}IsOrthogonalToFalseLifts D.\ab{}e₀ \ab{}(D.\ab{}goodLift ϑ j)\ab{}.\ab{}rangeᗮ y → \ab{}(Λ \ab{}(… orthogonalProjectionOnto y) …) ∈ integralForms …}; \code{structure HasSmallRatios \ab{}(θ : PrimePadicIso → D.\ab{}MFoldTwist) : Prop where coprime \ab{}(ι : PrimePadicIso) : Nat.\ab{}Coprime ι.\ab{}1 \ab{}(θ ι)\ab{}.\ab{}normQ; height\_\ab{}le \ab{}(j : D.\ab{}LiftIndex) \ab{}(p : D.\ab{}CriticalPair) \ab{}(s : ℤˣ) \ab{}(hp : p.\ab{}IsRamified) : HeightLe \ab{}(D.\ab{}x₁) fun ι : PrimePadicIso ↦ \ab{}(p.\ab{}ratio \ab{}(\ab{}(θ ι)\ab{}.\ab{}powTwist j) s)\ab{}⁻¹}; \code{structure IsDenominatorBound \ab{}(θ) \ab{}(j : D.\ab{}LiftIndex) \ab{}(γ : ℕ → ℝ) : Prop where sum\_\ab{}le \ab{}(T : Finset ℕ) \ab{}(hT : ∀ ℓ ∈ T{,} ℓ.\ab{}Prime) : ∑ ℓ ∈ T{,} γ ℓ ≤ D.\ab{}denominatorBudget; hasDenominatorsLe \ab{}(ι : PrimePadicIso) : D.\ab{}HasDenominatorsLe ι.\ab{}2 \ab{}(\ab{}(θ ι)\ab{}.\ab{}powTwist j) j \ab{}(γ ι.\ab{}1)}; \code{structure IsRegularFamily \ab{}(θ : PrimePadicIso → D.\ab{}MFoldTwist) : Prop extends D.\ab{}HasSmallRatios θ where exists\_\ab{}denominator\_\ab{}bound \ab{}(j : D.\ab{}LiftIndex) : ∃ γ : ℕ → ℝ{,} D.\ab{}IsDenominatorBound θ j γ}.\eli
+\li{0}{--}Write: ``an operator $\Lambda$ with $\|\iota\det\Lambda\| \ge \exp(-\dim Z\cdot r\beta)$ clears the denominators of the projection to $Z$''; ``the family $\theta$ of $m$-fold twists has small ratios''; ``regular family of twists''. The comments say ``fit''; do not. Here Λ is an operator.\eli
+{\bfseries 143. pair, ramified pair, main pair, ratio} — \code{Data.\ab{}CriticalPair} — \code{New/\ab{}Derivatives/\ab{}Field/\ab{}ChosenPlaces.\ab{}lean:\ab{}272} (structure) [OPENED]; \code{Data.\ab{}CriticalPair.\ab{}IsRamified} :115, \code{Data.\ab{}CriticalPair.\ab{}IsMainPair} :124, \code{Data.\ab{}CriticalPair.\ab{}ratio} :78 — \code{New/\ab{}Determinant/\ab{}Twist/\ab{}FitTwists.\ab{}lean} [OPENED except the last fields of \code{IsMainPair}]
+
+\li{0}{--}Lean: \code{CriticalPair} fields \code{character : AutChar D.\ab{}E}; \code{negWeight : D.\ab{}Φ → ℕ}; \code{tamePart}; \code{z : ℕ}; \code{hasWeight : character.\ab{}HasWeight \ab{}(fun v : D.\ab{}Φ ↦ {-}negWeight v) tamePart}; \code{tamePart\_\ab{}eq\_\ab{}one \ab{}(w) \ab{}(hw : ¬D.\ab{}IsChosen w) : tamePart w = 1}; \code{z\_\ab{}mem : z ∈ Set.\ab{}Icc 1 D.\ab{}t}; \code{le\_\ab{}negWeight \ab{}(v : D.\ab{}Φ) : z ≤ negWeight v}; \code{negWeight\_\ab{}le \ab{}(v : D.\ab{}Φ) : negWeight v ≤ 4 * D.\ab{}b}. \code{def CriticalPair.\ab{}IsRamified \{D : Data P\} \ab{}(p : D.\ab{}CriticalPair) : Prop :\ab{}= ∀ w : FinPlace D.\ab{}E{,} p.\ab{}tamePart w ≠ 1 ↔ D.\ab{}IsChosen w}. \code{IsMainPair p j}: \code{hasLiftRank}, \code{z\_\ab{}mem : p.\ab{}z ∈ Ioc D.\ab{}m D.\ab{}r}, \code{j\_\ab{}mem : j ∈ D.\ab{}LiftIndex}, \code{tamePart\_\ab{}eq : p.\ab{}tamePart = D.\ab{}chiMLocal \cH{} \ab{}(j : ℤ)}, and a weight condition (docstring: $\kappa_j + r - t \le c \le \kappa_j$). \code{noncomputable def CriticalPair.\ab{}ratio \ab{}(p : D.\ab{}CriticalPair) \ab{}(ϑ : D.\ab{}TameChar) \ab{}(s : ℤˣ :\ab{}= 1) : ℂ :\ab{}= \ab{}(‖\ab{}(p.\ab{}character * ϑ.\ab{}toAutChar \cH{} \ab{}(s : ℤ)\ab{})\ab{}⁻¹.\ab{}L \ab{}(\{w : FinPlace D.\ab{}E | D.\ab{}IsChosen w\} ∪ ϑ.\ab{}Q) p.\ab{}z‖ / ‖p.\ab{}character⁻¹.\ab{}L \{w : FinPlace D.\ab{}E | D.\ab{}IsChosen w\} p.\ab{}z‖ : ℂ)}.\eli
+\li{0}{--}Write: ``pair $p = (\nu, z)$ with $\nu$ of weight $-c$''; ``ramified pair''; ``main pair for $j$''; ``the ratio of $p$ at $\vartheta$ (sign $s$)''. Here $p$ is a pair, not a prime; rename the prime where both occur.\eli
+{\bfseries 144. stably unramified} — \code{HasPrimitiveRoot5040} — \code{Lib/\ab{}Adelic/\ab{}Adeles/\ab{}Basic.\ab{}lean:\ab{}414} (class) [OPENED]: \code{class HasPrimitiveRoot5040 \ab{}[IsCMField E] : Prop where exists\_\ab{}primitive\_\ab{}root : ∃ ζ : E{,} IsPrimitiveRoot ζ 5040}. Write: ``$E$ contains a primitive 5040-th root of unity''. That $E/E^+$ is then unramified at the finite places is a consequence stated in docstrings, not the definition.
+
+{\bfseries 145. polar} — \code{IsPolar} — \code{Lib/\ab{}Analytic/\ab{}EntireLFunction.\ab{}lean:\ab{}76} (def): \code{def IsPolar \ab{}(E : ℝ → ℝ) \ab{}(r : ℂ → ℂ) : Prop :\ab{}= Measurable E ∧ ∃ \ab{}(C : ℝ) \ab{}(Φ : ℂ → ℂ)\ab{}{,} Meromorphic Φ ∧ \ab{}(∀ v ≥ \ab{}(0 : ℝ)\ab{}{,} |E v| ≤ C * Real.\ab{}exp v) ∧ …} (clauses after (a) not read). Write: ``$E$ is polar with residues $r$''. Here $E$ is a real function, not the field.
+
+{\bfseries 146. rapid; height of a point} — \code{Space.\ab{}IsRapid} :298, \code{Space.\ab{}height} :289 — \code{Lib/\ab{}Adelic/\ab{}Reduction/\ab{}FirstMinimumShortBases.\ab{}lean} (def) [OPENED]: \code{def height \ab{}(g : G E s) : ℝ :\ab{}= \ab{}(V.\ab{}move g)\ab{}.\ab{}firstMinimum⁻¹}; \code{def IsRapid \ab{}(F : G E s → ℂ) : Prop :\ab{}= ∀ B : ℕ{,} ∃ C : ℝ{,} ∀ g : G E s{,} ‖F g‖ * V.\ab{}height g \cH{} B ≤ C}. Write: ``$F$ has rapid decay''; ``the cusp height $\mathrm{ht}(g)$'' (to keep it apart from the height bound of entry 65).
+
+{\bfseries 147. edge, arrow} — \code{IsEdge} :391, \code{IsArrow} :773 — \code{Lib/\ab{}Weil/\ab{}Lift.\ab{}lean} [OPENED]: \code{structure IsEdge extends IsHalfEdge Ω e e\char39{} Φ where swapped : IsHalfEdge \ab{}(Ω ·.\ab{}swap) \ab{}(Star.\ab{}star e\char39{}) \ab{}(Star.\ab{}star e) Φ}; \code{def IsArrow \ab{}(φ : X) : Prop :\ab{}= ∀ y : S.\ab{}Form e{,} y.\ab{}val ∈ S.\ab{}rapidFunctions ∧ T.\ab{}IsForm e\char39{} \ab{}(lift K φ y)}. Write: ``$\Phi$ is an edge for $\Omega$ with kernels $e, e'$''; ``$\varphi$ is an arrow $e \to e'$ for the kernel $K$''.
+
+{\bfseries 148. carrier} — \code{carrierForm} — \code{New/\ab{}OneLift/\ab{}ComparisonOperator/\ab{}ExchangeData.\ab{}lean:\ab{}120} (def): a \code{Space.\ab{}lift} of the constant function 1 (body :121–126). Write: ``the carrier $\varphi^{\circ}$''.
+
+{\bfseries 149. tie} — \code{Selmer.\ab{}tieRelations} (written \code{tieRelations}) — \code{New/\ab{}Congruences/\ab{}Selmer/\ab{}AuxiliaryPrimes.\ab{}lean:\ab{}474} (def). Write: ``the tie relations of datum $i$''.
+
+{\bfseries 150. even class, odd class} — \code{Selmer.\ab{}evenClasses} (written \code{evenClasses}) — \code{New/\ab{}Congruences/\ab{}FirstOrder/\ab{}EvenClasses.\ab{}lean:\ab{}56} (def); \code{shaOdd} — \code{Lib/\ab{}GaloisRep/\ab{}Main/\ab{}SelmerModules.\ab{}lean:\ab{}183} (def) [carrier OPENED]: \code{\{z | \ab{}(∀ g ∈ shaLocalSet ℓ E e{,} z g = 0) ∧ \ab{}(e ≠ 0 → ∀ g : Gal\ab{}(Ω/\ab{}E)\ab{}{,} z \ab{}(conjGal g) = {-}z g) ∧ z ∈ selmerModule \ab{}(tateTwist ℓ E Λ e) \ab{}(placesDividing E ℓ) ∅ \ab{}(QuotSpan \ab{}(ℓ \cH{} ν : Λ)\ab{})\ab{}\}}. Write: ``even class of exponent $e$ for $S$''; ``odd class (\code{shaOdd})''. Here Λ is a coefficient ring.
+
+{\bfseries 151. most Frobenii} — \code{mostFrobenii} — \code{Lib/\ab{}GaloisRep/\ab{}Main/\ab{}Defs.\ab{}lean:\ab{}209} (def): \code{def mostFrobenii : Filter \ab{}(FrobeniusDatum E)}. Write: ``for most Frobenii''.
+
+{\bfseries 152. main summand} — \code{Selmer.\ab{}IsMainSummandLike} (written \code{IsMainSummandLike}) — \code{New/\ab{}Congruences/\ab{}GaloisRepresentations/\ab{}SelmerHypotheses.\ab{}lean:\ab{}434} (structure). Write: ``main summand''. The comments of \code{New/\ab{}Congruences} also call it ``row''; do not.
+
+{\bfseries 153. attached representation} — \code{GaloisRep.\ab{}Attached} (written \code{Attached}) — \code{Lib/\ab{}GaloisRep/\ab{}Main/\ab{}AttachedRepresentations.\ab{}lean:\ab{}62} (structure; first fields \code{continuous}, \code{isTraceNondeg}). Write: ``$\rho$ is attached to the system $P$ of polynomials (in the sense of \code{Attached}: for most Frobenii and up to each $\eta > 0$)''. Here $P$ is a family of polynomials.
+
+{\bfseries 154. classes that fix data} — \code{ThePrime} :59, \code{PadicIso} :69, \code{PadicPlace} :76 — \code{Lib/\ab{}General/\ab{}Algebra/\ab{}AdicCompletion.\ab{}lean}; \code{CMType} — \code{Lib/\ab{}Adelic/\ab{}Adeles/\ab{}Basic.\ab{}lean:\ab{}82}; \code{WeilData} — \code{Lib/\ab{}Weil/\ab{}Construction/\ab{}WeilData.\ab{}lean:\ab{}73} [OPENED except \code{WeilData}, PART]
+
+\li{0}{--}Lean: \code{class ThePrime \ab{}(p : outParam ℕ) : Prop extends Fact p.\ab{}Prime}; \code{class PadicIso \ab{}(ℓ : outParam ℕ) \ab{}[Fact ℓ.\ab{}Prime] where ιℓ : ℂ ≃+* PadicAlgCl ℓ}; \code{class PadicPlace \ab{}(p : outParam ℕ) \ab{}[Fact p.\ab{}Prime] where ιₚ : ℂ →+* ℂ\_\ab{}\ab{}[p]}; \code{class CMType extends NumberField E{,} IsCMField E{,} PlaceEmbedding E}; \code{class WeilData extends HasPrimitiveRoot5040 E{,} SplittingChar E where j : E; star\_\ab{}j : star j = {-}j; …}.\eli
+\li{0}{--}Write: ``$p$ is the prime in scope''; ``a fixed isomorphism $\mathbb{C} \cong \overline{\mathbb{Q}}_{\ell}$''; ``a fixed homomorphism $\mathbb{C} \to \mathbb{C}_p$''; ``$E$ is a CM field with a chosen embedding $\Phi_v$ at each infinite place $v$''; ``Weil data on $E$''. State each as a hypothesis of the statement.\eli
+{\bfseries 155. void} — \code{New.\ab{}IsVoid} — \code{Lib/\ab{}Speed.\ab{}lean:\ab{}72} (def) [OPENED]: \code{def New.\ab{}IsVoid : Sort* → Prop :\ab{}= IsEmpty}. Write: ``the type is empty''.
+
+{\bfseries 156. modulus (ideal)} — \code{Modulus} — \code{Lib/\ab{}Weil/\ab{}DualPair/\ab{}Defs.\ab{}lean:\ab{}207} (structure): \code{ideal : Ideal \ab{}(𝓞 E)}, \code{ne\_\ab{}bot : ideal ≠ ⊥}, and: no prime divides it together with its conjugate. Write: ``modulus $\mathfrak{m}$ (a nonzero ideal prime to its conjugate)''. The ``modulus $Q$'' of a tame character (entry 52) is a finite set of places.
+
+\usec{11. The last step: statements}
+From the first table of \code{INDEX.\ab{}md}; the Lean statements were read, the proofs were not.
+
+{\bfseries 157. Theorem A (short forms)} — \code{Data.\ab{}span\_\ab{}short\_\ab{}integralRamified\_\ab{}eq\_\ab{}top} — \code{New/\ab{}Reduction/\ab{}ShortAndEnough.\ab{}lean:\ab{}254}
+
+\li{0}{--}Lean: \code{span ℂ \{φ ∈ D.\ab{}integralRamified | ∀ \ab{}(s : D.\ab{}chosenGL) \ab{}(σ : ℂ ≃+* ℂ)\ab{}{,} \ab{}(D.\ab{}Θ 1 \ab{}(D.\ab{}normalizedPoincare s φ)\ab{})\ab{}.\ab{}normSqAt σ ≤ exp \ab{}(D.\ab{}mainAmount {-} D.\ab{}m * D.\ab{}totalRemainder + D.\ab{}f * D.\ab{}a * D.\ab{}logB \cH{} 4)\ab{}\} = ⊤}\eli
+{\bfseries 158. Theorem A (index)} — \code{Data.\ab{}indexLe\_\ab{}normalizedPoincare} — \code{New/\ab{}Reduction/\ab{}ShortAndEnough.\ab{}lean:\ab{}373}
+
+\li{0}{--}Lean: \code{(t : Finset D.\ab{}chosenGL) \{n : ℕ\} \{y : Fin n → D.\ab{}targetForms\} \ab{}(hy : ∀ i : Fin n{,} ∃ s ∈ t{,} y i ∈ D.\ab{}normalizedPoincare s \char39{}\char39{} D.\ab{}integralRamified) : D.\ab{}targetLattice.\ab{}IndexLe y \ab{}(\#t * finrank ℂ D.\ab{}ramifiedSourceForms * \ab{}(2 * D.\ab{}errorUnit)\ab{})}\eli
+{\bfseries 159. Theorem B (enough forms)} — \code{Data.\ab{}enough\_\ab{}forms} — \code{New/\ab{}Reduction/\ab{}ShortAndEnough.\ab{}lean:\ab{}448}
+
+\li{0}{--}Lean: \code{0 {<} D.\ab{}targetDim ∧ ∃ t : Finset D.\ab{}chosenGL{,} \#t * finrank ℂ D.\ab{}ramifiedSourceForms ≤ 5 * D.\ab{}targetDim * log \ab{}(1 + 2 * D.\ab{}b \cH{} 2) ∧ \ab{}(1 {-} 4 / D.\ab{}b \cH{} 2) * D.\ab{}targetDim ≤ finrank ℂ ↥\ab{}(⨆ s ∈ t{,} \ab{}(D.\ab{}normalizedPoincare s)\ab{}.\ab{}range)}\eli
+{\bfseries 160. covolume and index} — \code{TwistedLattice.\ab{}covolume\_\ab{}add\_\ab{}index\_\ab{}nonneg} — \code{New/\ab{}Reduction/\ab{}Lattices/\ab{}TwistedLattice.\ab{}lean:\ab{}477}
+
+\li{0}{--}Lean: \code{\{n n\char39{} : ℕ\} \{y : Fin n → V\} \{z : Fin n\char39{} → V\} \ab{}(h\_\ab{}inj : ∀ ξ : T{,} Function.\ab{}Injective \ab{}(L.\ab{}lift ξ)\ab{}) \ab{}(h\_\ab{}indep : LinearIndependent ℂ \ab{}(Sum.\ab{}elim y z)\ab{}) \ab{}(h\_\ab{}card : finrank ℂ V = n + n\char39{}) \{θ : PrimePadicIso → T\} \ab{}(hθ : ∀ ι : PrimePadicIso{,} L.\ab{}IsAllowed ι.\ab{}prime \ab{}(θ ι)\ab{}) \{c δ b\_\ab{}volume b\_\ab{}short b\_\ab{}denom : ℝ\} \ab{}(hc : L.\ab{}CovolumeLe y c) \ab{}(hδ : L.\ab{}IndexLe y δ) \{γ : T → ℂ\} \ab{}(hγ\_\ab{}ne : ∀ ξ : T{,} γ ξ ≠ 0) \ab{}(hz\_\ab{}int : ∀ \ab{}(i : Fin n\char39{}) \ab{}(ι : PrimePadicIso) \ab{}(ξ : T)\ab{}{,} L.\ab{}IsAllowed ι.\ab{}prime ξ → γ ξ • L.\ab{}lift ξ \ab{}(z i) ∈ L.\ab{}lattice ξ ι) \ab{}(hz\_\ab{}short : ∀ \ab{}(i : Fin n\char39{}) \ab{}(σ : ℂ ≃+* ℂ)\ab{}{,} L.\ab{}normSqAt \ab{}(z i) σ ≤ exp b\_\ab{}short) \ab{}(hγ : HeightLe b\_\ab{}denom fun ι : PrimePadicIso ↦ \ab{}(\ab{}(‖γ \ab{}(θ ι)\ab{}‖ : ℂ) \cH{} 2)\ab{}⁻¹) \ab{}(hZ : HeightLe b\_\ab{}volume fun ι : PrimePadicIso ↦ L.\ab{}volume 1 / L.\ab{}volume \ab{}(θ ι)\ab{}) : 0 ≤ c + 2 * δ + n\char39{} * \ab{}(b\_\ab{}short + b\_\ab{}denom) + b\_\ab{}volume}\eli
+{\bfseries 161. Theorem C (integral forms are long)} — \code{Data.\ab{}integral\_\ab{}forms\_\ab{}long} — \code{New/\ab{}Determinant/\ab{}Twist/\ab{}LongForms.\ab{}lean:\ab{}214}
+
+\li{0}{--}Lean: \code{\{n : ℕ\} \{y : Fin n → D.\ab{}targetForms\} \{δ c : ℝ\} \ab{}(hy : LinearIndependent ℂ y) \ab{}(hn : \ab{}(1 {-} 4 / D.\ab{}b \cH{} 2) * D.\ab{}targetDim ≤ n) \ab{}(hδ : D.\ab{}targetLattice.\ab{}IndexLe y δ) \ab{}(hc : D.\ab{}targetLattice.\ab{}CovolumeLe y c) : D.\ab{}targetDim * \ab{}(D.\ab{}mainAmount {-} 3 * \ab{}(D.\ab{}f * D.\ab{}a * D.\ab{}logB \cH{} 4)\ab{}) ≤ c + 2 * δ}\eli
+{\bfseries 162. the main inequality} — \code{star\_\ab{}inequality} — \code{New/\ab{}Reduction/\ab{}MainInequality.\ab{}lean:\ab{}87}
+
+\li{0}{--}Lean: \code{theorem star\_\ab{}inequality \{P : Parameters\} \ab{}(D : Data P) : D.\ab{}m * D.\ab{}totalRemainder ≤ D.\ab{}f * D.\ab{}a * D.\ab{}logB \cH{} 5}\eli
+{\bfseries 163. existence of data} — \code{eventually\_\ab{}exists\_\ab{}data} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}Existence.\ab{}lean:\ab{}898}
+
+\li{0}{--}Lean: \code{(P : Parameters) \{ε : ℝ\} \ab{}(hε : 0 {<} ε) \ab{}(hε\_\ab{}lt : ε {<} 1 / 100) : ∀ᶠ x : ℕ in atTop{,} ∃ D : Data P{,} D.\ab{}natX = x ∧ D.\ab{}natX₁ = ⌊exp \ab{}(\ab{}(x : ℝ) \cH{} \ab{}(ε / 6)\ab{})\ab{}⌋₊ ∧ IsLeast \{b : ℕ | D.\ab{}q₁ * D.\ab{}natX₁ ∣ b ∧ exp \ab{}(\ab{}(x : ℝ) \cH{} ε) {<} b\} D.\ab{}natB ∧ IsLeast \{n : ℕ | \ab{}(∃ j : ℕ{,} n = 2 \cH{} j) ∧ √x ≤ n\} D.\ab{}m ∧ IsLeast \{n : ℕ | \ab{}(∃ j : ℕ{,} n = 3 \cH{} j) ∧ \ab{}(x : ℝ) \cH{} 5 ≤ n\} D.\ab{}r ∧ \ab{}(x : ℝ) \cH{} \ab{}(ε / 6) {-} 1 ≤ D.\ab{}logX₁ ∧ D.\ab{}logB ∈ Set.\ab{}Icc \ab{}(\ab{}(x : ℝ) \cH{} ε) \ab{}(\ab{}(x : ℝ) \cH{} ε + 1)}\eli
+\li{0}{--}Related structures in the same file: \code{Parameters.\ab{}IsPrincipalLevelPrime} :290, \code{Parameters.\ab{}IsAdmissibleData} :552, \code{Data.\ab{}HasFields} :593, \code{Parameters.\ab{}IsLargeScale} :621 [PART].\eli
+{\bfseries 164. the bound at integers} — \code{eventually\_\ab{}primeRemainder\_\ab{}natCast\_\ab{}le} — \code{New/\ab{}Reduction/\ab{}OneSidedBound.\ab{}lean:\ab{}125}
+
+\li{0}{--}Lean: \code{(P : Parameters) \{ε : ℝ\} \ab{}(hε : 0 {<} ε) \ab{}(hε\_\ab{}lt : ε {<} 1 / 100) : ∀ᶠ x : ℕ in atTop{,} primeRemainder P.\ab{}d P.\ab{}q₀ x ≤ \ab{}(64 * P.\ab{}q₀.\ab{}totient + 3) * \ab{}(x : ℝ) \cH{} \ab{}({-}1 / 2 + 6 * ε)}\eli
+{\bfseries 165. the one-sided bound} — \code{eventually\_\ab{}primeRemainder\_\ab{}le\_\ab{}rpow} — \code{New/\ab{}Reduction/\ab{}OneSidedBound.\ab{}lean:\ab{}200}
+
+\li{0}{--}Lean: \code{\{q₀ : ℕ\} \ab{}[NeZero q₀] \ab{}(hq₀ : 18480 ∣ q₀) \{d : ℕ\} \ab{}[hd\_\ab{}prime : Fact d.\ab{}Prime] \ab{}(hd : d ≡ q₀ / 2 {-} 1 \ab{}[MOD q₀]\ab{}) \{ε : ℝ\} \ab{}(hε : 0 {<} ε) : ∀ᶠ y : ℝ in atTop{,} primeRemainder d q₀ y ≤ y \cH{} \ab{}({-}1 / 2 + ε)}\eli
+{\bfseries 166. the criterion} — \code{LFunction\_\ab{}ne\_\ab{}zero\_\ab{}of\_\ab{}primeRemainder\_\ab{}le} — \code{New/\ab{}Reduction/\ab{}Zeros/\ab{}Criterion.\ab{}lean:\ab{}37}
+
+\li{0}{--}Lean: \code{\{q₀ : ℕ\} \ab{}[NeZero q₀] \ab{}(hq₀ : 8 ∣ q₀) \{d₀ : ℕ\} \ab{}(hd₀\_\ab{}mod : d₀ \% 8 = 7) \ab{}(hd₀\_\ab{}cop : d₀.\ab{}Coprime q₀) \{β : ℝ\} \ab{}(hβ : 1 / 2 {<} β) \ab{}(h\_\ab{}bound : ∀ d : Primes{,} \ab{}(d : ℕ) ≡ d₀ \ab{}[MOD q₀] → ∀ᶠ x : ℝ in atTop{,} primeRemainder d q₀ x ≤ x \cH{} \ab{}(β {-} 1)\ab{}) \ab{}(ψ : DirichletCharacter ℂ q₀) \{ρ : ℂ\} \ab{}(hρ\_\ab{}ne : ρ ≠ 1) \ab{}(hρ\_\ab{}re : β {<} ρ.\ab{}re) : ψ.\ab{}LFunction ρ ≠ 0}\eli
+{\bfseries 167. the final statement} — \code{grh} — \code{New/\ab{}Reduction/\ab{}OneSidedBound.\ab{}lean:\ab{}239}; \code{DirichletLNonvanishingRightOfHalf} — \code{Statements.\ab{}lean:\ab{}6}
+
+\li{0}{--}Lean: \code{theorem grh : DirichletLNonvanishingRightOfHalf}, with \code{def DirichletLNonvanishingRightOfHalf : Prop :\ab{}= ∀ \ab{}(N : ℕ) \ab{}[NeZero N] \ab{}(χ : DirichletCharacter ℂ N) \ab{}(s : ℂ)\ab{}{,} 1 / 2 {<} s.\ab{}re → \ab{}(χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.\ab{}LFunction χ s ≠ 0}.\eli
+\li{0}{--}Write: ``the declaration \code{grh} has the type: for every $N \ne 0$, every Dirichlet character $\chi$ modulo $N$ and every complex $s$ with $\mathrm{Re}\,s > 1/2$ and ($\chi \ne 1$ or $s \ne 1$), $L(s,\chi) \ne 0$''. Never state it in your own voice as proved. Other statements of \code{Statements.\ab{}lean}: \code{RiemannZetaZerosOnLine} :3, \code{DirichletLZerosOnLine} :10, \code{PrimitiveDirichletLZerosOnLine} :14.\eli
+{\bfseries 168. other lemmas the guide names} — statements read
+
+\li{0}{--}\code{HeightLe.\ab{}nonneg\_\ab{}of\_\ab{}one} — entry 65.\eli
+\li{0}{--}\code{Parameters.\ab{}thirteen\_\ab{}le\_\ab{}of\_\ab{}chiK\_\ab{}ne\_\ab{}one} — \code{New/\ab{}Reduction/\ab{}Data/\ab{}FieldsAndPlaces.\ab{}lean:\ab{}162}: \code{\{p : ℕ\} \ab{}(hp : p.\ab{}Prime) \ab{}(h\_\ab{}ne : chiK P.\ab{}d p ≠ 1) : 13 ≤ p}.\eli
+\li{0}{--}\code{Data.\ab{}spaceY\_\ab{}gram\_\ab{}eq} — entry 96.\eli
+\li{0}{--}\code{Data.\ab{}finrank\_\ab{}goodForms\_\ab{}inf\_\ab{}eigenPart\_\ab{}eq} — \code{New/\ab{}Spanning/\ab{}Multiplicities/\ab{}EqualMultiplicities.\ab{}lean:\ab{}372}: under two \code{HasGap} instance hypotheses, \code{finrank ℂ \ab{}(D.\ab{}goodForms V ⊓ D.\ab{}eigenPart V q) = finrank ℂ \ab{}(D.\ab{}goodForms V\char39{} ⊓ D.\ab{}eigenPart V\char39{} q)} for \code{q : FinPlace D.\ab{}E × ℕ → ℂ} (binders of \code{V}, \code{V\char39{}}, \code{s}, \code{s\char39{}} not printed).\eli
+\li{0}{--}\code{Data.\ab{}heightLe\_\ab{}liftDeterminant\_\ab{}ratio} — \code{New/\ab{}OneLift/\ab{}LiftVolumeHeight.\ab{}lean:\ab{}729}: \code{\{θ : PrimePadicIso → D.\ab{}MFoldTwist\} \ab{}(hθ : D.\ab{}IsRegularFamily θ) \ab{}(j : D.\ab{}LiftIndex) : HeightLe \ab{}(D.\ab{}targetDim * \ab{}(D.\ab{}k * \ab{}(D.\ab{}logB * D.\ab{}denominatorBudget {-} D.\ab{}directionAmount)\ab{})\ab{}) fun ι : PrimePadicIso ↦ D.\ab{}liftDeterminant 1 j / D.\ab{}liftDeterminant \ab{}(θ ι) j}.\eli
+\li{0}{--}\code{eventually\_\ab{}abs\_\ab{}primeRemainder\_\ab{}le} (\code{New/\ab{}Reduction/\ab{}Zeros/\ab{}PrimeNumberTheorem}, INDEX) — not opened.\eli
+\usec{12. Differences between the guide and the Lean text}
+Readers follow the Lean text in every case. ``Guide'' is \code{GUIDE.\ab{}md} sections 2 and 3.
+
+\li{0}{1.}{\bfseries \fbm{π}\_\ab{}M.} The guide's table of letters gives \code{D.\ab{}piM} for $\pi_M$. \code{Data} has no field \code{piM}: the field is \code{piMBar : 𝓞 P.\ab{}K} (\code{AdmissibleData.\ab{}lean:\ab{}150}), and \code{D.\ab{}piM} is defined in another file (\code{New/\ab{}Derivatives/\ab{}Field/\ab{}ChosenPlaces.\ab{}lean:\ab{}64}) as the conjugate of the image of \code{piMBar} in $\mathcal{O}_E$. The guide says only of $\pi_N$ that it is an integer of $E$; $\pi_M$ comes from $K$.\eli
+\li{0}{2.}{\bfseries The scale inequalities.} The guide states the five bounds of \code{D.\ab{}scale\_\ab{}inequalities} as $(\log b)^{100} \le x$, $x^{10^6} \le x_1$, $x_1^{10^6} \le b$, $(\log x_1)^6 \le \log b$, $\log\log b \ge 10^{12}c_P$. The Lean lemma (\code{Magnitudes.\ab{}lean:\ab{}77}) states them for the logarithms (entry 59). The power forms are separate lemmas of \code{Sizes.\ab{}lean}.\eli
+\li{0}{3.}{\bfseries Comparison of exponents.} The guide says that \code{D.\ab{}le\_\ab{}of\_\ab{}hasLogBound : F ≤ G} ``compares'' an upper exponent of $F$ and a lower exponent of $G$. In Lean the default argument is the strict inequality \code{l {<} l\char39{}} (entry 60).\eli
+\li{0}{4.}{\bfseries Height bound.} The guide writes ``$\alpha + \sum h_{\ell}\log\ell \le c$''. Lean asks $\alpha + \sum_{l\in T}h_l\log l \le c$ for every finite set $T$ of primes; $h$ is defined and non-negative on all natural numbers; the archimedean condition is $\|\sigma H\| \le e^{\alpha}$ for all ring automorphisms \fbm{σ} of $\mathbb{C}$ (entry 65). The same ``every finite set of primes'' form holds for the index (entry 69) and for \code{IsDenominatorBound.\ab{}sum\_\ab{}le}.\eli
+\li{0}{5.}{\bfseries Index and ``twists of modulus prime to \fbm{ℓ}''.} In \code{TwistedLattice} the condition is an abstract relation \code{IsAllowed l ξ} on an index type $T$. ``Modulus prime to \fbm{ℓ}'' is its value only in \code{D.\ab{}targetLattice} (\code{IsAllowed l ϑ :\ab{}= l.\ab{}Coprime ϑ.\ab{}normQ}), whose twists are the $m$-fold twists (\code{D.\ab{}MFoldTwist}), not all twists (entries 67, 122).\eli
+\li{0}{6.}{\bfseries Weight of a source form.} The guide says: ``of weight $(a, 0, \dots, 0)$ at the a-places and 0 elsewhere''. The Lean weight is the pair (\code{D.\ab{}columnCount}, \code{D.\ab{}lastEntry 0}): \code{columnCount τ 1} is $a$ at the a-places and 0 elsewhere, \code{lastEntry 0 τ = 0}, and in addition \code{columnCount τ k = κ\_\ab{}1\ab{}(τ) {-} \ab{}(k+t+1)\ab{}/\ab{}2} (natural-number operations) at every place \fbm{τ} when $k \ne 1$, that is, columns of height $k$ = the rank of $X_0$ (entry 108). How columns of full height act (\code{weightRep}) was not opened; state the weight as the pair of Lean functions.\eli
+\li{0}{7.}{\bfseries Θ\_\ab{}\fbm{ξ}.} The guide's table gives ``\code{D.\ab{}lowerChain} (on the target forms \code{D.\ab{}Θ})''. \code{D.\ab{}lowerChain ϑ} takes a tame character and is defined on all forms of principal level on $Y_0$, with values in \code{AlgForm}; \code{D.\ab{}Θ ϑ} takes an $m$-fold twist, is \code{D.\ab{}lowerChainAtLevel ϑ} restricted to the target forms, and has values in \code{LevelForm} (entries 119, 121).\eli
+\li{0}{8.}{\bfseries Determinants.} The guide says ``det(u*u)''. Lean defines \code{chainDeterminant}, \code{liftDeterminant} and \code{TwistedLattice.\ab{}volume} as \code{normDet \cH{} 2}; the equality with $\det(\Theta^*\Theta)$ is the lemma \code{volume\_\ab{}eq\_\ab{}det\_\ab{}adjoint\_\ab{}comp} under a finite-dimension hypothesis. Both determinants take an $m$-fold twist.\eli
+\li{0}{9.}{\bfseries l\fbs{₀}.} The guide says ``least power of 3 above $27s$'' without restriction. Lean: $l_0(s) = 3^{\lfloor\log_3 s\rfloor+4}$; this is the least power of 3 above $27s$ for $s \ge 1$ (as the docstring says), and $l_0(0) = 81$. The bound $l_0 \le 81s$ needs $s \ne 0$.\eli
+\li{0}{10.}{\bfseries Chosen place.} The guide says ``prime dividing \code{D.\ab{}piM}, half of those above $M = p_0p_1$'' and lists it under the data. \code{D.\ab{}IsChosen w} is \code{D.\ab{}piM ∈ w.\ab{}asIdeal} only (entry 49); ``half of those above $M$'' is not part of the definition, and the definition is in \code{New/\ab{}Derivatives/\ab{}Field/\ab{}ChosenPlaces.\ab{}lean}.\eli
+\li{0}{11.}{\bfseries Target form.} The guide says ``parameter \code{D.\ab{}targetParameter} at infinity''. The Lean type uses the doubled parameter \code{D.\ab{}paramW} $= 2\cdot$\code{targetParameter} on the numbering \code{D.\ab{}basisNumber}, in a \code{typeKernel} (entries 94, 101). The guide's section 4 notes that \code{targetParameter} itself is not doubled.\eli
+\li{0}{12.}{\bfseries Prime sum.} The guide gives the sum over $1 \le \nu \le a$ of $\Lambda(\nu)(1-\chi_K(\nu))(y/\nu - \kappa(-\nu\sigma))_+$. Lean agrees and fixes one convention the guide omits: for \fbm{ν} not prime to $q_1$, $-\nu\sigma$ is \fbm{σ} itself, because \code{placeOfInt} is then the identity place (entry 76).\eli
+\li{0}{13.}{\bfseries Local prime sum and gain.} The guide describes \code{D.\ab{}localPrimeSum} as ``its part at $p$ divided by $2\log p$'' and the gain as ``the exponent of $p$ asked to divide the composite lift''. Lean defines them by formulas (entry 81); the relation to \code{D.\ab{}primeSum} is not part of the definition.\eli
+\li{0}{14.}{\bfseries c\_\ab{}B.} The guide writes $c_B = \prod\ell^{-g_{\ell}}$. Lean takes the product over the primes below $x_1$ with $\chi_K \ne 1$ and over $N$ only; the value is a rational number; \code{g\_\ab{}ℓ} uses an error term defined by choice (entry 82).\eli
+\li{0}{15.}{\bfseries Exceptional prime.} The guide: ``an inert prime $p \not\equiv \pm1 \bmod m$ for which the place $-p^e$ is an a-place for some odd $e$ with $p^{e-1} < m$''. Lean: four conditions on a natural number $p$ (not assumed prime) through the order $o_0$ and $\lceil\log_p m\rceil$ (entry 85). The equivalence of the two wordings for prime $p$ was not checked here.\eli
+\li{0}{16.}{\bfseries \fbm{ϱ}.} The guide gives $m = 2\varrho + 2$. Lean defines $\varrho = m/2 - 1$ with natural-number operations; $m = 2\varrho + 2$ is a lemma (entry 40).\eli
+\li{0}{17.}{\bfseries T and f.} The guide's size ``$[x^{11}, x^{11}(\log b)^{1/5}]$'' is the Lean bound for $T$ (\code{Magnitudes.\ab{}lean:\ab{}472}). The Lean upper bound for $f$ has the further factor $e^{c_P}$ (\code{hasLogBound\_\ab{}f}). The table at the head of \code{Sizes.\ab{}lean} gives the rounded chain $x^{11} \le m^{22} = 2^s \le f \le q_1 \le x^{12}$.\eli
+\li{0}{18.}{\bfseries Label names.} The guide lists \code{Floors.\ab{}PlaceData.\ab{}IsCut}, \code{Selmer.\ab{}clearingBound}, \code{Selmer.\ab{}IsLiftSetting}, \code{Selmer.\ab{}HasLiftTrace}, \code{Selmer.\ab{}tieRelations}, \code{Selmer.\ab{}evenClasses}, \code{Exchange.\ab{}exchange\_\ab{}identity}. The scoping parser records the written names without these prefixes (\code{PlaceData.\ab{}IsCut}, \code{clearingBound}, …). The namespace \code{New.\ab{}Floors} was confirmed for \code{IsCut}; for the others take the namespace from \code{COV {-}{-}list}.\eli
+\li{0}{19.}{\bfseries Weights ``a/\ab{}x\fbs{₁}'' and ``a/\ab{}x''.} The guide writes the weight at the b-places as $b = a/x$ and elsewhere $a/x_1$. Lean: \code{natB} and \code{natX * natB / natX₁} with natural-number division (exact by \code{dvd\_\ab{}natB}).\eli
+\li{0}{20.}{\bfseries Ω, q\fbs{₂} carry \code{P}.} As the guide says, \code{P.\ab{}q₂ s} and \code{P.\ab{}bigOmega s} take the argument $s$; with data it is \code{D.\ab{}towerExp}. No difference; recorded because the prefix misleads.\eli
+\usec{13. Mathlib names used often}
+Mathlib is not in the clone. Every entry here is ``Mathlib, not opened'': the meaning is the standard one as known to the writer of this glossary; a Statement that depends on a detail of one of these is marked INFERRED unless the reader is sure of it.
+
+\par{\footnotesize\setlength\tabcolsep{3pt}\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.5000\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.5000\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Name} & \textbf{Standard meaning (Mathlib, not opened)}\\
+\midrule\endhead
+\code{ℕ}, \code{ℤ}, \code{ℚ}, \code{ℝ}, \code{ℂ}; \code{(x : ℝ)} & the number systems; a coercion written as a cast\\
+natural-number \code{{-}}, \code{/} & truncated subtraction ($a - b = 0$ if $a < b$) and floor division\\
+\code{⌊y⌋₊} (\code{Nat.\ab{}floor}), \code{⌈y⌉₊} (\code{Nat.\ab{}ceil}), \code{⌊y⌋} (\code{Int.\ab{}floor}) & floor and ceiling as natural numbers (0 for negative $y$); integer floor\\
+\code{Nat.\ab{}log b n}, \code{Nat.\ab{}clog b n} & $\lfloor\log_b n\rfloor$ and $\lceil\log_b n\rceil$ for $b \ge 2$, with value 0 in the degenerate cases ($b \le 1$, or $n = 0$ for \code{log}, $n \le 1$ for \code{clog})\\
+\code{Nat.\ab{}Prime}, \code{Nat.\ab{}Primes}, \code{Fact p.\ab{}Prime} & primality; the subtype of primes; primality as an instance hypothesis\\
+\code{NeZero n} & $n \ne 0$ as an instance hypothesis\\
+\code{Nat.\ab{}Coprime}, \code{a ≡ b \ab{}[MOD n]} (\code{Nat.\ab{}ModEq}), \code{∣} & coprimality, congruence, divisibility\\
+\code{Nat.\ab{}totient}, \code{φ} & Euler's function (the files open \code{Nat} to write \code{φ q})\\
+\code{ordCompl\ab{}[ℓ] n} & $n$ divided by the largest power of \fbm{ℓ} dividing it\\
+\code{padicValNat p n}, \code{padicNorm} & the $p$-adic valuation of a natural number; the $p$-adic norm on $\mathbb{Q}$\\
+\code{ZMod n}, \code{(ZMod n)\ab{}ˣ}, \code{ZMod.\ab{}unitsMap} & $\mathbb{Z}/n$, its units, and the reduction map of units for a divisor\\
+\code{orderOf} & order of a group element (0 if infinite)\\
+\code{Real.\ab{}exp}, \code{Real.\ab{}log}, \code{x \cH{} \ab{}(t : ℝ)} (\code{Real.\ab{}rpow}), \code{√} (\code{Real.\ab{}sqrt}) & real exponential; logarithm with \code{log 0 = 0} and \code{log x = log |x|}; real power; square root (0 for negative arguments)\\
+\code{1e12}, \code{1e6} & the numerals $10^{12}$, $10^6$\\
+\code{x⁺} (\code{posPart}) & $\max(x, 0)$\\
+\code{Set.\ab{}Icc a b}, \code{Ioc}, \code{Ioo}; \code{Finset.\ab{}Icc}, \code{Finset.\ab{}range n} & closed, half-open, open intervals; finite intervals; $\{0,\dots,n-1\}$\\
+\code{∑ x ∈ s{,} f x}, \code{∏}, \code{∑\char39{} e{,} f e} (\code{tsum}) & finite sum, product; infinite sum (0 if not summable)\\
+\code{IsLeast S a} & $a \in S$ and $a$ is a lower bound of $S$\\
+\code{∀ᶠ x in atTop{,} P x} (\code{Filter.\ab{}Eventually}, \code{Filter.\ab{}atTop}) & $P(x)$ for all sufficiently large $x$\\
+\code{Finset}, \code{\#s} / \code{Finset.\ab{}card}, \code{Fintype.\ab{}card}, \code{Nat.\ab{}card} & finite sets and cardinalities (\code{Nat.\ab{}card} is 0 for infinite types)\\
+\code{Classical.\ab{}choose}, \code{Exists.\ab{}choose}, \code{.\ab{}choose\_\ab{}spec} & a chosen witness of an existence statement and its property\\
+\code{NumberField K}, \code{𝓞 K} (\code{NumberField.\ab{}RingOfIntegers}) & number field; its ring of integers\\
+\code{NumberField.\ab{}InfinitePlace K}, \code{InfinitePlace.\ab{}mk} & infinite places of $K$; the place of a complex embedding\\
+\code{IsTotallyComplex}, \code{IsCMField} & no real place; CM field\\
+\code{NumberField.\ab{}discr}, \code{rootDiscr} & discriminant; root discriminant $|\mathrm{disc}|^{1/[K:\mathbb{Q}]}$ (the project uses \code{rootDiscr\_\ab{}def}; not found as a definition in the clone, so taken to be Mathlib's or imported with it)\\
+\code{classNumber} & class number\\
+\code{differentIdeal}, \code{Ideal.\ab{}absNorm} & the different; absolute norm of an ideal\\
+\code{IsDedekindDomain.\ab{}HeightOneSpectrum}, \code{.\ab{}asIdeal} & nonzero prime ideals of a Dedekind domain; the underlying ideal\\
+\code{CyclotomicField n K}, \code{IsCyclotomicExtension}, \code{IsCyclotomicExtension.\ab{}zeta}, \code{Polynomial.\ab{}cyclotomic}, \code{primitiveRoots}, \code{IsPrimitiveRoot ζ n} & the $n$-th cyclotomic extension of $K$; its characterisation; a chosen primitive root; cyclotomic polynomial; primitive roots; ``\fbm{ζ} has exact order $n$''\\
+\code{IsCyclotomicExtension.\ab{}autEquivPow} & $\mathrm{Gal} \cong (\mathbb{Z}/n)^{\times}$ when the cyclotomic polynomial is irreducible\\
+\code{IntermediateField ℚ ℂ}, \code{ℚ⟮a⟯} & subfields of $\mathbb{C}$; the subfield generated by $a$\\
+\code{Gal\ab{}(L/\ab{}K)} & the group of $K$-algebra automorphisms of $L$\\
+\code{DirichletCharacter R N}, \code{.\ab{}changeLevel}, \code{.\ab{}IsPrimitive}, \code{DirichletCharacter.\ab{}LFunction}, \code{LFunctionTrivChar₁} & Dirichlet characters modulo $N$ with values in $R$; change of modulus; primitivity; the meromorphic $L$-function; the entire function $(s-1)L(s,\chi_0)$ extended to $s = 1$\\
+\code{riemannZeta} & the Riemann zeta function\\
+\code{ArithmeticFunction.\ab{}vonMangoldt} (\code{Λ}), \code{ArithmeticFunction.\ab{}vonMangoldt.\ab{}residueClass a} & von Mangoldt function; the function $n \mapsto \Lambda(n)$ if $n \equiv a \bmod q$ and 0 otherwise, real-valued\\
+\code{quadraticChar}, \code{jacobiSym}, \code{legendreSym} & quadratic character of a finite field; Jacobi and Legendre symbols\\
+\code{MulChar R S} & multiplicative characters of $R$ with values in $S$ (0 on non-units)\\
+\code{logDeriv f} & $f'/f$\\
+\code{Real.\ab{}eulerMascheroniConstant} & Euler's constant \fbm{γ}\\
+\code{Padic}, \code{ℚ\_\ab{}\ab{}[p]}, \code{ℤ\_\ab{}\ab{}[p]}, \code{PadicAlgCl p}, \code{ℂ\_\ab{}\ab{}[p]} (\code{PadicComplex}) & $p$-adic numbers and integers; the algebraic closure of $\mathbb{Q}_p$ with its norm; its completion $\mathbb{C}_p$\\
+\code{ValuationSubring}, \code{Valuation.\ab{}comap}, \code{NormedField.\ab{}valuation} & valuation subrings; pull-back of a valuation; the valuation of a normed field\\
+\code{Matrix m n R}, \code{GL n R}, \code{det}, \code{ᴴ}, \code{⬝ᵥ}, \code{*ᵥ}, \code{Matrix.\ab{}map}, \code{diagonal}, \code{fromBlocks}, \code{PosDef} & matrices, general linear group, determinant, conjugate transpose, dot product, matrix–vector product, entrywise map, diagonal and block matrices, positive definiteness\\
+\code{Submodule R M}, \code{span}, \code{comap}, \code{map}, \code{⊓}, \code{⊔}, \code{⨅}, \code{⨆}, \code{⊤}, \code{⊥}, \code{.\ab{}subtype}, \code{LinearMap.\ab{}range}, \code{.\ab{}ker} & submodules and their lattice operations; inclusion; image and kernel\\
+\code{M →ₗ\ab{}[R] N}, \code{→ₗ⋆\ab{}[ℂ]}, \code{∘ₗ}, \code{≃ₗ}, \code{→*}, \code{≃*}, \code{→+*}, \code{≃+*}, \code{→ₐ\ab{}[R]} & linear, conjugate-linear, composed linear maps; linear equivalences; monoid, ring and algebra homomorphisms and isomorphisms\\
+\code{Module.\ab{}finrank}, \code{LinearIndependent}, \code{Module.\ab{}End}, \code{LinearMap.\ab{}det}, \code{LinearMap.\ab{}adjoint} & dimension (0 if infinite), linear independence, endomorphisms, determinant, adjoint\\
+\code{InnerProductSpace ℂ V}, \code{⟪x{,} y⟫\_\ab{}ℂ}, \code{inner}, \code{ᗮ}, \code{orthogonalProjection} & complex inner product spaces (conjugate-linear in the first variable), orthogonal complement and projection\\
+\code{LinearMap.\ab{}normDet} & not found as a definition in the clone; by the head note of \code{Lib/\ab{}General/\ab{}LinearAlgebra/\ab{}GramDeterminant.\ab{}lean}, $(\mathrm{normDet}\,u)^2 = \det(u^*u)$. INFERRED\\
+\code{MonoidAlgebra ℂ G}, \code{Representation k G V}, \code{.\ab{}asAlgebraHom} & group algebra; representations; the action of the group algebra\\
+\code{Subgroup G}, \code{.\ab{}subgroupOf}, \code{.\ab{}comap}, \code{.\ab{}map}, \code{Subgroup.\ab{}pi} & subgroups and their operations\\
+\code{star}, \code{starRingEnd ℂ}, \code{starRingAut}, \code{unitary R} & the involution (complex conjugation on $\mathbb{C}$ and on a CM field as instanced by the project); the unitary elements\\
+\code{Polynomial}, \code{k\ab{}[X]}, \code{.\ab{}Monic}, \code{Squarefree}, \code{Irreducible}, \code{.\ab{}natDegree}, \code{.\ab{}coeff}, \code{.\ab{}IsRoot}, \code{aeval}, \code{MvPolynomial}, \code{MvPowerSeries} & polynomials and their predicates; multivariate polynomials and power series\\
+\code{AlgebraicClosure k} & an algebraic closure of $k$\\
+\code{IsLocalRing.\ab{}ResidueField} & residue field of a local ring\\
+\code{Function.\ab{}Embedding} (\code{↪}), \code{Equiv} (\code{≃}), \code{Sum} (\code{⊕}), \code{Sigma} (\code{Σ}, \code{(i : ι) × α i}), \code{Fin n}, \code{Unit}, \code{Bool} & injections, bijections, disjoint unions, dependent pairs, $\{0,\dots,n-1\}$, one-point type, two-point type\\
+\code{ℤˣ} & $\{\pm1\}$\\
+\code{MeasureTheory.\ab{}Integrable}, \code{∫ x{,} f x ∂μ} & integrability; the Bochner integral (0 if not integrable)\\
+\code{Meromorphic}, \code{Measurable}, \code{Continuous}, \code{IsOpen} & the usual analytic and topological predicates\\
+\code{Filter}, \code{cofinite} & filters; the cofinite filter (``for almost all'')\\
+\code{outParam}, \code{Prop}, \code{Type}, \code{Sort*} & elaboration marker for output parameters; universes\\
+\bottomrule\end{longtable}}
+\usec{14. Unresolved}
+\li{0}{--}Entries marked [PART] or [DOC] (17, 51, 57, 84, 96, 97, 99, 105, 106, 113, 114, 117, 120, 122, the lists of entry 128, and section 10 except where marked) give the located declaration and quote only part of it. They fix the word and the place; the reader opens the rest.\eli
+\li{0}{--}\code{D.\ab{}exists\_\ab{}char\_\ab{}hasWeight}, \code{D.\ab{}exists\_\ab{}space\_\ab{}isStd\_\ab{}of\_\ab{}le\_\ab{}and\_\ab{}gram\_\ab{}eq\_\ab{}of\_\ab{}lt}, \code{D.\ab{}exists\_\ab{}err\_\ab{}gaugeLe\_\ab{}compositeLift}, \code{D.\ab{}exists\_\ab{}poincareAt\_\ab{}eq\_\ab{}poincareMap\_\ab{}comp}: the existence statements behind the chosen objects \code{chiZero}, \code{chiM}, \code{spaceY}, \code{divisibilityError}, \code{besselPoint}, \code{besselForm} were not opened.\eli
+\li{0}{--}\code{Data.\ab{}gridParam} (\code{New/\ab{}UpperBound/\ab{}Objects/\ab{}Parameters.\ab{}lean:\ab{}97}), behind \code{paramY}: \code{def gridParam \ab{}(j : ℕ) \ab{}(τ : D.\ab{}Φ) : HCParam \ab{}(D.\ab{}gridSigns z o i j) :\ab{}= fun x : D.\ab{}GridIndex z i j ↦ let y : ℤ :\ab{}= \ab{}(D.\ab{}gridBlockEquiv x)\ab{}.\ab{}elim \ab{}(Sum.\ab{}elim \ab{}(fun n : Fin \ab{}(D.\ab{}r + z.\ab{}toNat) ↦ 2 * D.\ab{}targetParameter τ n.\ab{}val) fun \ab{}(l{,} b) ↦ 2 * D.\ab{}liftWeight \ab{}(l + 1) τ + D.\ab{}t {-} 1 {-} 2 * b) fun \ab{}(l{,} b) ↦ D.\ab{}t {-} 1 {-} 2 * \ab{}(D.\ab{}liftWeight \ab{}(l + 1 + o) τ + z.\ab{}toNat) {-} 2 * b; bif z then y + 1 else if \ab{}(j + i) \% 2 = 1 then y {-} 1 else y}. Quoted, not glossed: \code{gridBlockEquiv} and \code{gridSigns} were not opened.\eli
+\li{0}{--}\code{weightRep}, \code{WeylIndex}, \code{stdSpace}, \code{stdForm}, \code{congruenceGL}, \code{dsKernel}, \code{formRep}, \code{levelRep}, \code{toAlgForm}, \code{formLift}, \code{integralAway}, \code{placeOfEmb}, \code{w.\ab{}q}: used in quoted definitions, not opened.\eli
+\li{0}{--}The hidden binders (section variables) of the entries from \code{Rows.\ab{}lean}, \code{Columns.\ab{}lean}, \code{RowChain.\ab{}lean}, \code{ShortColumns.\ab{}lean}, \code{MarkedPrimes.\ab{}lean}, \code{TestedForms.\ab{}lean} were read only as far as the \code{variable} lines at the top of their sections; take the binders from \code{COV {-}{-}list}.\eli
+\li{0}{--}\code{rootDiscr}, \code{PadicAlgCl}, \code{LinearMap.\ab{}normDet}: no defining declaration was found in the clone by search; listed under Mathlib on that ground.\eli
+\li{0}{--}Statements of the guide about \code{Lib} (section 1, last paragraph) and its words for objects of \code{New/\ab{}Congruences}, \code{New/\ab{}Spanning}, \code{New/\ab{}Determinant} beyond those located in section 10 were not compared with Lean text.\eli
+\li{0}{--}Section 12, items 6 and 15: the comparison stops at the definitions; the guide's wording may be equivalent through lemmas that were not opened.\eli

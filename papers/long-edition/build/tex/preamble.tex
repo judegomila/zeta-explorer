@@ -1,0 +1,118 @@
+% preamble.tex -- shared preamble of the long edition (all volumes). Engine: XeLaTeX.
+% Fonts: Latin Modern (text) and New Computer Modern Math (mathematics), the Computer Modern design of the short edition,
+% JuliaMono for Lean text; STIX Two Math and JuliaMono supply single symbols that New Computer Modern lacks
+% (the converter build/md2tex.py chooses the font per character from build/fontcov.json).
+\usepackage[letterpaper,textwidth=6.6in,textheight=9.2in,headsep=14pt,includehead,centering]{geometry}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{unicode-math}
+% text: Latin Modern (the default of fontspec, with optical sizes), as in the short edition. New Computer Modern text fonts
+% are not used for text: in the PDF their letters n, u, h, o are mapped to Armenian code points, which breaks search and copy.
+\setmathfont{NewCMMath-Regular.otf}
+\setmonofont{JuliaMono}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-RegularItalic,BoldItalicFont=*-BoldItalic,
+  Scale=0.80,RawFeature={-calt;-liga;-dlig;-zero}]
+\newfontfamily\fbmfont{NewCMMath-Regular.otf}
+\newfontfamily\fbsfont{STIXTwoMath-Regular.otf}
+\newfontfamily\fbjfont{JuliaMono-Regular.ttf}[Scale=0.80,RawFeature={-calt;-liga;-dlig}]
+\DeclareRobustCommand\fbm[1]{{\fbmfont #1}}
+\DeclareRobustCommand\fbs[1]{{\fbsfont #1}}
+\DeclareRobustCommand\fbj[1]{{\fbjfont #1}}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+% space test before headings (no glue left on the page, unlike the package needspace)
+\newcommand\needspace[1]{\par\ifdim\pagegoal=\maxdimen\else\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi\fi}
+\usepackage[unicode,hidelinks,pdfusetitle,bookmarksnumbered=false]{hyperref}
+\usepackage[depth=3,open,openlevel=0]{bookmark}
+\pdfstringdefDisableCommands{\def\fbm#1{#1}\def\fbs#1{#1}\def\fbj#1{#1}\def\code#1{#1}\def\ab{}\def\im#1{#1}\def\bs{\textbackslash}\def\cH{\textasciicircum}\def\cT{\textasciitilde}}
+\tracinglostchars=2
+\emergencystretch=3em
+\tolerance=9999
+\hbadness=10000 \vbadness=10000
+\hfuzz=0.5pt
+\parindent=0pt
+\parskip=3pt plus 1pt
+\raggedbottom
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks
+
+% ---- macros of mathematics used by the unit files and not defined by the packages
+\providecommand\llbracket{\lBrack}
+\providecommand\rrbracket{\rBrack}
+\renewcommand\boldsymbol[1]{\symbf{#1}}
+\providecommand\Bbbk{\symbb{k}}
+\providecommand\square{\mdlgwhtsquare}
+\providecommand\lessdot{\mathrel{\lessdot}}
+% a comma inside inline mathematics allows a line break after it
+\begingroup\lccode`\~=`\,\lowercase{\endgroup\def\mathcommaactive{\let~\mcomma}}
+\mathchardef\mcommachar=\mathcode`\,
+\def\mcomma{\mcommachar\penalty\binoppenalty}
+\AtBeginDocument{\mathchardef\mcommachar=\mathcode`\, \mathcode`\,="8000 \mathcommaactive}
+% display formula, scaled down when wider than the line
+\newsavebox\dmbox
+\newcommand\dm[1]{\[\setbox\dmbox=\hbox{$\displaystyle #1$}\ifdim\wd\dmbox>\linewidth\wlog{LE-scaled display, page \thepage, natural width \the\wd\dmbox}\resizebox{\linewidth}{!}{\box\dmbox}\else\box\dmbox\fi\]}
+% inline formula that cannot be broken and is wider than the line: scaled to the line
+\newcommand\im[1]{\setbox\dmbox=\hbox{$#1$}\ifdim\wd\dmbox>\linewidth\wlog{LE-scaled inline formula, page \thepage, natural width \the\wd\dmbox}\resizebox{\linewidth}{!}{\box\dmbox}\else\box\dmbox\fi}
+
+% ---- Lean text
+\newcommand\ab{\allowbreak}
+\newcommand\bs{\char"5C\relax}
+\newcommand\cH{\char"5E\relax}
+\newcommand\cT{\char"7E\relax}
+\DeclareRobustCommand\code[1]{{\ttfamily\hyphenchar\font=-1 #1}}
+\newdimen\cw
+\newfontfamily\blockfont{JuliaMono}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,RawFeature={-calt;-liga;-dlig;-zero}]
+\newenvironment{lean}{\par\addvspace{3pt}\begingroup\blockfont\fontsize{7.6}{9.4}\selectfont
+  \setbox0=\hbox{0}\cw=\wd0 \spaceskip=\cw \xspaceskip=\cw \parskip=0pt \rightskip=0pt plus 1fil \pretolerance=-1 \tolerance=10000
+  \hyphenpenalty=10000 \exhyphenpenalty=10000 \interlinepenalty=0 \widowpenalty=0 \clubpenalty=0}{\par\endgroup\addvspace{3pt}}
+% one line of Lean text: #1 = number of leading spaces; a line longer than the measure is continued with a hanging indent
+\newcommand\cl[1]{\par\noindent\hangafter=1 \hangindent=\dimexpr#1\cw+4\cw\relax
+  \llap{\color{black!35}\vrule width 0.8pt height 7.2pt depth 2.4pt\hskip 5pt}\hskip#1\cw\relax}
+\newcommand\cle{\par\noindent\llap{\color{black!35}\vrule width 0.8pt height 7.2pt depth 2.4pt\hskip 5pt}\mbox{}}
+
+% ---- structure: volume part, unit, section of a unit, file, declaration
+\newwrite\declout
+\newcommand\opendeclout[1]{\immediate\openout\declout=#1\relax}
+\newcount\filecnt
+\newcommand\filewrite[1]{\write\declout{#1|\thepage}}
+\newcommand\volpart[2]{% #1 printed title, #2 plain title
+  \clearpage\phantomsection\addcontentsline{toc}{part}{#2}%
+  \thispagestyle{plain}\vspace*{2.2in}{\centering\Large\bfseries #1\par}\vspace{1em}}
+\newcommand\partnote[1]{{\centering\small #1\par}}
+\newcommand\unit[3]{% #1 id, #2 printed title, #3 plain title
+  \clearpage\phantomsection\addcontentsline{toc}{section}{#1: #3}\hypertarget{unit.#1}{}%
+  \markright{#1}\gdef\curunit{#1}\gdef\curfile{}\global\filecnt=0 %
+  \write\declout{U|#1|\thepage}%
+  {\raggedright\Large\bfseries #1: #2\par}\vspace{4pt}}
+\newcommand\usec[1]{\par\addvspace{10pt plus 3pt}\needspace{4\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}%
+  {\raggedright\large\bfseries #1\par}\nobreak\vspace{2pt}}
+\newcommand\ufile[2]{% #1 printed, #2 plain
+  \par\addvspace{10pt plus 3pt}\needspace{6\baselineskip}\phantomsection\addcontentsline{toc}{subsubsection}{#2}\gdef\curfile{#2}%
+  \global\advance\filecnt 1 \edef\filerec{F|\curunit|\the\filecnt}\expandafter\filewrite\expandafter{\filerec}%
+  \markright{\curunit\quad #2}%
+  {\raggedright\normalsize\bfseries File \code{#1}\par}\nobreak{\color{black!50}\hrule height 0.5pt}\nobreak\vspace{2pt}}
+\newcommand\uhead[1]{\par\addvspace{8pt plus 2pt}\needspace{4\baselineskip}{\raggedright\bfseries #1\par}\nobreak}
+% declaration: #1 unit, #2 number, #3 written name, #4 kind, #5 mark, #6 second line (full name, file:line)
+\newcommand\decl[6]{\par\addvspace{9pt plus 3pt}\needspace{5\baselineskip}%
+  \hypertarget{d.#1.#2}{}\write\declout{D|#1|#2|\thepage}%
+  {\raggedright\textbf{#2.\ \code{#3}}\quad{\small(#4)\enspace[#5]}\par\nobreak
+   \vskip-1pt{\footnotesize\color{black!70}#6\par}}\nobreak\vskip 1pt}
+\newcommand\lab[1]{\textbf{#1}}
+% list item as a paragraph with hanging label: #1 level, #2 label
+\newcommand\li[2]{\par\begingroup\leftskip=\dimexpr 1.4em*#1+1.2em\relax\noindent\llap{#2\enspace}\ignorespaces}
+\newcommand\eli{\par\endgroup}
+\newcommand\lic[1]{\par\begingroup\leftskip=\dimexpr 1.4em*#1+1.2em\relax\noindent\ignorespaces}
+% running heads
+\makeatletter
+\renewcommand\l@section{\@dottedtocline{1}{1.2em}{0em}}
+\renewcommand\@pnumwidth{2.4em}\renewcommand\@tocrmarg{3.4em}
+\def\ps@longed{\ps@empty
+  \def\@oddhead{\footnotesize\setbox0=\hbox{\rightmark}\rightmark\hfil\ifdim\wd0>0.58\hsize\volshort\else\voltitle\fi\qquad\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\newcommand\voltitle{}\newcommand\volshort{}
+\pagestyle{longed}
+
+% index of declarations: #1 name, #2 kind, #3 unit and entry, #4 volume and page
+\newcommand\ix[4]{\par{\rightskip=0pt plus 10em \noindent\hangindent=1.2em\hangafter=1 \code{#1}\nobreak\hfil\penalty50\hskip0.8em\hbox{}\nobreak\hfil\hbox{\textit{#2}\enspace #3\enspace\textbf{#4}}\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand\ixhead[1]{\par\addvspace{8pt}\needspace{4\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}{\normalsize\bfseries #1\par}\nobreak\vspace{2pt}}
+\usepackage{multicol}

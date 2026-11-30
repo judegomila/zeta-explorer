@@ -1,0 +1,427 @@
+[
+ {
+  "part": "New",
+  "groups": [
+   {
+    "index": 1,
+    "title": "Statements and final theorems",
+    "units": [
+     "G001"
+    ],
+    "pages_est": 8
+   },
+   {
+    "index": 2,
+    "title": "The theorem and its reduction",
+    "units": [
+     "G002",
+     "G003",
+     "G004"
+    ],
+    "pages_est": 110
+   },
+   {
+    "index": 3,
+    "title": "Derivatives of theta functions",
+    "units": [
+     "G005",
+     "G006",
+     "G007",
+     "G008"
+    ],
+    "pages_est": 189
+   },
+   {
+    "index": 4,
+    "title": "Upper bound: a composite lift",
+    "units": [
+     "G009",
+     "G010",
+     "G011",
+     "G012",
+     "G013",
+     "G014",
+     "G015",
+     "G016",
+     "G017",
+     "G018"
+    ],
+    "pages_est": 536
+   }
+  ],
+  "pages_est": 843,
+  "vol": 1,
+  "label": "The argument (\\texttt{src/New} and the three top files): topics 1 to 4",
+  "short": "the argument, topics 1 to 4",
+  "file": "Long_Edition_Vol01_Argument_Topics_1-4.pdf"
+ },
+ {
+  "part": "New",
+  "groups": [
+   {
+    "index": 5,
+    "title": "Spanning: a second moment",
+    "units": [
+     "G019",
+     "G020",
+     "G021",
+     "G022",
+     "G023",
+     "G024",
+     "G025",
+     "G026",
+     "G027",
+     "G028",
+     "G029",
+     "G030",
+     "G031",
+     "G032",
+     "G033",
+     "G034"
+    ],
+    "pages_est": 860
+   }
+  ],
+  "pages_est": 860,
+  "vol": 2,
+  "label": "The argument (\\texttt{src/New} and the three top files): topic 5",
+  "short": "the argument, topic 5",
+  "file": "Long_Edition_Vol02_Argument_Topic_5.pdf"
+ },
+ {
+  "part": "New",
+  "groups": [
+   {
+    "index": 6,
+    "title": "Lower bound: the determinant",
+    "units": [
+     "G035",
+     "G036",
+     "G037",
+     "G038",
+     "G039",
+     "G040"
+    ],
+    "pages_est": 335
+   },
+   {
+    "index": 7,
+    "title": "Lower bound: one lift",
+    "units": [
+     "G041",
+     "G042",
+     "G043",
+     "G044",
+     "G045"
+    ],
+    "pages_est": 250
+   }
+  ],
+  "pages_est": 585,
+  "vol": 3,
+  "label": "The argument (\\texttt{src/New} and the three top files): topics 6 to 7",
+  "short": "the argument, topics 6 to 7",
+  "file": "Long_Edition_Vol03_Argument_Topics_6-7.pdf"
+ },
+ {
+  "part": "New",
+  "groups": [
+   {
+    "index": 8,
+    "title": "Lower bound: congruences",
+    "units": [
+     "G046",
+     "G047",
+     "G048",
+     "G049",
+     "G050",
+     "G051",
+     "G052",
+     "G053",
+     "G054",
+     "G055"
+    ],
+    "pages_est": 494
+   },
+   {
+    "index": 9,
+    "title": "Supplement",
+    "units": [
+     "G056",
+     "G057"
+    ],
+    "pages_est": 76
+   }
+  ],
+  "pages_est": 570,
+  "vol": 4,
+  "label": "The argument (\\texttt{src/New} and the three top files): topics 8 to 9",
+  "short": "the argument, topics 8 to 9",
+  "file": "Long_Edition_Vol04_Argument_Topics_8-9.pdf"
+ },
+ {
+  "part": "Lib",
+  "groups": [
+   {
+    "index": 1,
+    "title": "Cyclotomic: Cyclotomic fields",
+    "units": [
+     "G086"
+    ],
+    "pages_est": 50
+   },
+   {
+    "index": 2,
+    "title": "Analytic: Analytic number theory",
+    "units": [
+     "G068",
+     "G069"
+    ],
+    "pages_est": 48
+   },
+   {
+    "index": 3,
+    "title": "GaloisRep: Galois representations",
+    "units": [
+     "G096",
+     "G097",
+     "G098",
+     "G099",
+     "G100"
+    ],
+    "pages_est": 265
+   },
+   {
+    "index": 4,
+    "title": "PadicHodge: p-adic Hodge theory",
+    "units": [
+     "G116",
+     "G117",
+     "G118",
+     "G119",
+     "G120",
+     "G121"
+    ],
+    "pages_est": 272
+   },
+   {
+    "index": 5,
+    "title": "PadicComparison: p-adic comparison theorems",
+    "units": [
+     "G113",
+     "G114",
+     "G115"
+    ],
+    "pages_est": 170
+   }
+  ],
+  "pages_est": 805,
+  "vol": 5,
+  "label": "The library (\\texttt{src/Lib}): theories 1 to 5",
+  "short": "the library, theories 1 to 5",
+  "file": "Long_Edition_Vol05_Library_Theories_1-5.pdf"
+ },
+ {
+  "part": "Lib",
+  "groups": [
+   {
+    "index": 6,
+    "title": "Cohomology: Cohomology of schemes",
+    "units": [
+     "G080",
+     "G081",
+     "G082",
+     "G083",
+     "G084",
+     "G085"
+    ],
+    "pages_est": 314
+   },
+   {
+    "index": 7,
+    "title": "Shimura: Moduli of abelian varieties",
+    "units": [
+     "G122",
+     "G123",
+     "G124",
+     "G125",
+     "G126",
+     "G127",
+     "G128",
+     "G129"
+    ],
+    "pages_est": 432
+   }
+  ],
+  "pages_est": 746,
+  "vol": 6,
+  "label": "The library (\\texttt{src/Lib}): theories 6 to 7",
+  "short": "the library, theories 6 to 7",
+  "file": "Long_Edition_Vol06_Library_Theories_6-7.pdf"
+ },
+ {
+  "part": "Lib",
+  "groups": [
+   {
+    "index": 8,
+    "title": "ClassField: Class field theory and Galois cohomology",
+    "units": [
+     "G073",
+     "G074",
+     "G075",
+     "G076",
+     "G077",
+     "G078",
+     "G079"
+    ],
+    "pages_est": 334
+   },
+   {
+    "index": 9,
+    "title": "SiegelWeil: Siegel\u2013Weil and Rallis formulas",
+    "units": [
+     "G130",
+     "G131",
+     "G132",
+     "G133"
+    ],
+    "pages_est": 213
+   }
+  ],
+  "pages_est": 547,
+  "vol": 7,
+  "label": "The library (\\texttt{src/Lib}): theories 8 to 9",
+  "short": "the library, theories 8 to 9",
+  "file": "Long_Edition_Vol07_Library_Theories_8-9.pdf"
+ },
+ {
+  "part": "Lib",
+  "groups": [
+   {
+    "index": 10,
+    "title": "Weil: The Weil representation and theta lifts",
+    "units": [
+     "G134",
+     "G135",
+     "G136",
+     "G137",
+     "G138",
+     "G139",
+     "G140",
+     "G141",
+     "G142",
+     "G143"
+    ],
+    "pages_est": 524
+   }
+  ],
+  "pages_est": 524,
+  "vol": 8,
+  "label": "The library (\\texttt{src/Lib}): theory 10",
+  "short": "the library, theory 10",
+  "file": "Long_Edition_Vol08_Library_Theory_10.pdf"
+ },
+ {
+  "part": "Lib",
+  "groups": [
+   {
+    "index": 11,
+    "title": "Adelic: Adeles, unitary groups and automorphic forms",
+    "units": [
+     "G059",
+     "G060",
+     "G061",
+     "G062",
+     "G063",
+     "G064",
+     "G065",
+     "G066",
+     "G067"
+    ],
+    "pages_est": 463
+   },
+   {
+    "index": 12,
+    "title": "DiscreteSeries: Discrete series of U(p,q)",
+    "units": [
+     "G087",
+     "G088",
+     "G089",
+     "G090",
+     "G091",
+     "G092",
+     "G093"
+    ],
+    "pages_est": 359
+   }
+  ],
+  "pages_est": 822,
+  "vol": 9,
+  "label": "The library (\\texttt{src/Lib}): theories 11 to 12",
+  "short": "the library, theories 11 to 12",
+  "file": "Long_Edition_Vol09_Library_Theories_11-12.pdf"
+ },
+ {
+  "part": "Lib",
+  "groups": [
+   {
+    "index": 13,
+    "title": "CM: Complex multiplication",
+    "units": [
+     "G070",
+     "G071",
+     "G072"
+    ],
+    "pages_est": 139
+   },
+   {
+    "index": 14,
+    "title": "GLn: Polynomial representations of GL(n)",
+    "units": [
+     "G094",
+     "G095"
+    ],
+    "pages_est": 118
+   },
+   {
+    "index": 15,
+    "title": "LocalGL: GL(n) over finite and local fields",
+    "units": [
+     "G110",
+     "G111",
+     "G112"
+    ],
+    "pages_est": 132
+   },
+   {
+    "index": 16,
+    "title": "General: General lemmas",
+    "units": [
+     "G101",
+     "G102",
+     "G103",
+     "G104",
+     "G105",
+     "G106",
+     "G107",
+     "G108",
+     "G109"
+    ],
+    "pages_est": 473
+   },
+   {
+    "index": 17,
+    "title": "Base settings",
+    "units": [
+     "G058"
+    ],
+    "pages_est": 4
+   }
+  ],
+  "pages_est": 866,
+  "vol": 10,
+  "label": "The library (\\texttt{src/Lib}): theories 13 to 17",
+  "short": "the library, theories 13 to 17",
+  "file": "Long_Edition_Vol10_Library_Theories_13-17.pdf"
+ }
+]

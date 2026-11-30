@@ -210,6 +210,130 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     estimatedTime: 'Decades of community research',
     relatedTickets: ['imp-345', 'imp-366', 'imp-454', 'imp-470'],
   }),
+
+  // Release of 2026-11-30 (papers/RELEASE_NOTES.md). The PDFs are in the
+  // repository under papers/, not under public/; pdfPath is a raw GitHub URL.
+  Object.freeze({
+    id: 'nucleus-horizon-twin-ladder-2026-11',
+    releaseOrder: 5,
+    status: 'draft',
+    title: 'A heavy nucleus, a horizon, and the twin ladder',
+    authors: ['Jude Gomila'],
+    abstractSummary:
+      'DRAFT. A physical analogy model with exact dictionaries and numerical comparisons ' +
+      '(U-238 resonances, horizons, dense matter). It is not a proof of the Riemann Hypothesis, ' +
+      'not evidence for it and not a physical derivation of it. Prepared by an AI system under ' +
+      'the author\'s direction; no person has checked it. Sources, scripts and result files: ' +
+      'papers/nucleus-horizon/ in the repository.',
+    pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf',
+    fileSizeBytes: 3466660,
+    pageCount: 106,
+    builtAt: '2026-11-30',
+    pdfSha256: 'b94992fa03e0020674275db0c278a06a4d879b9b0966f6c1b30a53e1272ce3c0',
+    citationKey: null,
+    bibtexSuggestion: null,
+    blockers: Object.freeze([
+      'No person has read the paper or run its scripts',
+      'Not refereed',
+    ]),
+    relatedTickets: Object.freeze([]),
+  }),
+
+  Object.freeze({
+    id: 'twin-ladder-geometric-reduction-v2-2026-11',
+    releaseOrder: 6,
+    status: 'draft',
+    title:
+      'The twin ladder: a geometric reduction of the Riemann Hypothesis for Dirichlet ' +
+      'L-functions to stated theorems of grh-lean (after Alpöge)',
+    authors: ['Jude Gomila'],
+    abstractSummary:
+      'DRAFT. A reduction: it imports eight named, Lean-checked statements of the Lean 4 ' +
+      'development grh-lean and proves the passage from them to the conclusion; that passage ' +
+      'is formalised in Lean 4 (package TwinLadder) and compiled against grh-lean. It is not a ' +
+      'proof independent of grh-lean and does not state in its own voice that the Riemann ' +
+      'Hypothesis is proved. Sources, Lean package and checker logs: papers/geometric-v2/ in ' +
+      'the repository.',
+    pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/geometric-v2/Twin_Ladder_Geometric_Reduction_v2.pdf',
+    fileSizeBytes: 874244,
+    pageCount: 39,
+    builtAt: '2026-11-30',
+    pdfSha256: '441a75fc00410f71af34e481a96d31e17f4140fba665c9adae31175801c126a1',
+    citationKey: null,
+    bibtexSuggestion: null,
+    blockers: Object.freeze([
+      'The eight imported statements are theorems of grh-lean; their proofs were compiled, not read',
+      'No human referee has read grh-lean, the Lean package or the manuscript',
+    ]),
+    relatedTickets: Object.freeze([]),
+  }),
+
+  Object.freeze({
+    id: 'grh-lean-readers-edition-short-2026-11',
+    releaseOrder: 7,
+    status: 'draft',
+    title:
+      'A reader\'s edition of grh-lean, the short Lean 4 formalisation of the Riemann ' +
+      'Hypothesis for Dirichlet L-functions, after Alpöge',
+    authors: [
+      'Prepared under the direction of Jude Gomila from the Lean development grh-lean ' +
+        '(L. Sernau and colleagues, Anthropic, with Claude; after L. Alpöge)',
+    ],
+    abstractSummary:
+      'EXPOSITION. Restates in prose the statements and the proof structure of the folder ' +
+      'src/New of grh-lean (commit 72fead10). It adds no verification beyond the comparison of ' +
+      'its statements with the Lean text and does not state in its own voice that the Riemann ' +
+      'Hypothesis is proved. A derived work of grh-lean (Apache License 2.0, Copyright 2026 ' +
+      'Anthropic, PBC); not prepared or reviewed by its authors. Sources and notes: ' +
+      'papers/short-proof/ in the repository.',
+    pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/short-proof/Short_Proof_Readers_Edition.pdf',
+    fileSizeBytes: 2907373,
+    pageCount: 381,
+    builtAt: '2026-11-30',
+    pdfSha256: '373c570a3e3b3ac1b72728dc483b30ca889b550ce598fb580644b9ce92a7f704',
+    citationKey: null,
+    bibtexSuggestion: null,
+    blockers: Object.freeze([
+      'Nothing of the Lean development was compiled or run for this document',
+      'Not refereed; the limits are listed in papers/short-proof/README.md',
+    ]),
+    relatedTickets: Object.freeze([]),
+  }),
+
+  Object.freeze({
+    id: 'grh-lean-readers-edition-long-2026-11',
+    releaseOrder: 8,
+    status: 'draft',
+    title:
+      'grh-lean, reader\'s edition with every declaration in prose (long edition, ' +
+      'sample-checked): volume 0, front matter',
+    authors: [
+      'Prepared under the direction of Jude Gomila from the Lean development grh-lean ' +
+        '(L. Sernau and colleagues, Anthropic, with Claude; after L. Alpöge)',
+    ],
+    abstractSummary:
+      'SAMPLE-CHECKED. Twelve volumes, 7,589 pages: each of the 23,841 declarations of ' +
+      'grh-lean (commit 72fead10) with its Lean statement, a statement in prose and a proof ' +
+      'sketch, produced by machine reading. Independent checkers compared 3,911 of the 23,841 ' +
+      'statements with the Lean text (3,866 faithful, 38 imprecise, 0 false, 7 uncertain); the ' +
+      'rest were not individually checked. A derived work of grh-lean (Apache License 2.0, ' +
+      'Copyright 2026 Anthropic, PBC); not prepared or reviewed by its authors. This link is ' +
+      'volume 0; the other volumes and the unit files are assets of the GitHub release ' +
+      'papers-2026-11-30 of judegomila/zeta-explorer; inventory and method: ' +
+      'papers/long-edition/ in the repository.',
+    pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/long-edition/Long_Edition_Vol00_Front.pdf',
+    fileSizeBytes: 381603,
+    pageCount: 56,
+    builtAt: '2026-11-30',
+    pdfSha256: '782bcae282f5fb41f00e32d959116a63e0fd20ebe854e6423c7c027168f2daaa',
+    citationKey: null,
+    bibtexSuggestion: null,
+    blockers: Object.freeze([
+      '19,930 of the 23,841 statements were compared with the Lean text only by their reader',
+      'Not refereed; the limits are listed in papers/long-edition/README.md',
+    ]),
+    relatedTickets: Object.freeze([]),
+  }),
 ]);
 
 export const PAPERS_RELEASE_MANIFEST_ASSERTIONS = [

@@ -20,6 +20,15 @@ The goal is RH itself. The sharpest measurable axis is the de Bruijn–Newman co
 >
 > The site is [exploreriemann.com](https://exploreriemann.com): the Observatory at `/observatory/` and the research pages at `/#/…`; the current status page is `/#/state-of-program`. This repository was created on 2026-11-20 from an earlier private repository; see [`docs/old-repository-map/`](docs/old-repository-map/README.md).
 
+## Papers · 30 November 2026
+
+Four documents under [`papers/`](papers/), each with a README that states what it is, how it was produced and checked, and its limits. None of them states in its own voice that the Riemann Hypothesis is proved; none is refereed. Status sentence: a Lean 4 proof (L. Alpöge, with Claude) was certified as a formal statement and proof by the Lean FRO and the Mathlib Initiative on 21 November 2026; no human referee report on the mathematics has been published. Changes made for the release are listed in [`papers/RELEASE_NOTES.md`](papers/RELEASE_NOTES.md).
+
+- [A heavy nucleus, a horizon, and the twin ladder](papers/nucleus-horizon/README.md) ([PDF](papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf), 106 pages): a physical analogy model with exact dictionaries and numerical comparisons; scripts and result files included.
+- [The twin ladder: a geometric reduction to stated theorems of grh-lean](papers/geometric-v2/README.md) ([PDF](papers/geometric-v2/Twin_Ladder_Geometric_Reduction_v2.pdf), 39 pages): a reduction that imports eight named, Lean-checked statements of `grh-lean`; the passage from them to the conclusion is formalised in Lean 4 (package `TwinLadder`).
+- [Reader's edition of grh-lean, short](papers/short-proof/README.md) ([PDF](papers/short-proof/Short_Proof_Readers_Edition.pdf), 381 pages): an exposition in prose of the argument of the Lean development `grh-lean`.
+- [Reader's edition of grh-lean, long](papers/long-edition/README.md) (twelve volumes, 7,589 pages; [volume 0](papers/long-edition/Long_Edition_Vol00_Front.pdf) here, all volumes as assets of the release `papers-2026-11-30`): every declaration with its Lean statement and a statement in prose. Sample-checked: independent checkers compared 3,911 of the 23,841 statements with the Lean text (3,866 faithful, 38 imprecise, 0 false, 7 uncertain); the rest were not individually checked.
+
 ## Arithmetic theta geometry · 20 November 2026
 
 The [research module](https://exploreriemann.com/#/rh-arithmetic-theta-geometry) presents version 0.2 of the geometric compression. It proves the finite frame and singular Schur identities, integral CM-minor separation, a packing bound without the source's extra support factor, and exact lattice cost accounting. The unrestricted lattice target is proved equivalent to the full-ray prime-ramp criterion; a specified arithmetic family still needs an independent cost estimate.

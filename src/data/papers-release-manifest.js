@@ -57,6 +57,53 @@ const V1_SECTIONS_INCLUDED = Object.freeze([
     'Platt-Trudgian 2021)',
 ]);
 
+// Verification record, version 2 of the papers release (1 December 2026). The same paragraph
+// stands in every document of the release, in the READMEs under papers/, in
+// papers/geometric-v2/lean/CHECKERS.md and in the papers section of the top-level README.
+export const PAPERS_VERIFICATION_RECORD =
+  'Verification record (version 2, 1 December 2026). Two Lean artefacts are to be kept apart. ' +
+  '(i) Alpöge\'s release (L. Alpöge, with Claude; 20 November 2026; 175,187 files). The joint ' +
+  'statement of the Lean FRO and the Mathlib Initiative of 21 November 2026 says of this ' +
+  'release: "We hereby certify that both the statement and the proof of the Riemann Hypothesis ' +
+  'are correct"; the statement meant is Mathlib\'s RiemannHypothesis, and the criteria named are ' +
+  'reproduced compilation, comparison of the statement by Comparator and by con-leche ' +
+  '--compare, and acceptance of the exported proof by Lean\'s kernel, con-leche, con-ron and ' +
+  'third-party checkers. The joint statement names the Riemann Hypothesis only; it was issued ' +
+  'before grh-lean existed and says nothing about it. The checks of all five final theorems of ' +
+  'that release, the three on Dirichlet L-functions included, are recorded by A. V. Sutherland ' +
+  '(MIT; page last updated 27 November 2026) and, for compilation, axioms, kernel replay and ' +
+  'nanoda, by M. O. Rubinstein (Waterloo; 21 November 2026). (ii) grh-lean (L. Sernau and ' +
+  'colleagues at Anthropic, with Claude; after Alpöge; one commit, 72fead10, 25 November 2026; ' +
+  'a readable and a compact edition), the development that the present documents follow in its ' +
+  'readable edition. Its README says: "The proof has passed machine checks only ... No ' +
+  'mathematician has read it through, and no paper comes with it"; no maintainer has replied to ' +
+  'any of the eight issues opened on the repository up to 30 November 2026. Independent checks ' +
+  'of grh-lean: Sutherland\'s second page reports, for both editions and the same five theorems, ' +
+  'compilation, the axioms propext, Classical.choice, Quot.sound only, kernel replay of every ' +
+  'module, and lake comparator --paranoid (Lean v4.35.0) ending with "Your solution is okay!"; ' +
+  'for the readable edition that run finished on 26 November 2026 on one machine and includes ' +
+  'lean4lean, which accepted the readable export on the same day with 332 GB of memory (on a ' +
+  'second machine with 128 GB it was stopped without a verdict). Rubinstein\'s second page (26 ' +
+  'November 2026) reports lake comparator --paranoid on the compact edition, run without the ' +
+  'sandbox. Our own runs, beside these: an offline build of commit 72fead10 (readable edition) ' +
+  'on 26 November 2026, with the three axioms only; on 30 November 2026 (UTC) the official ' +
+  'replay tool leanchecker (also in its paranoid, fresh and from-export modes), nanoda, ' +
+  'con-leche and con-ron accepted both grh-lean (readable edition) and the package TwinLadder; ' +
+  'our lean4lean run gave no verdict (stopped at 60 GiB of memory), and we did not run ' +
+  'Comparator, so for TwinLadder neither of these two checks has been done. No human referee ' +
+  'report on the mathematics has been published, for either artefact. Each sentence above ' +
+  'reports what named programs accepted or what named persons state; the present document does ' +
+  'not state in its own voice that the Riemann Hypothesis is proved. Sources (read on 30 ' +
+  'November 2026): https://leanprover-community.github.io/blog/posts/riemann-hypothesis/; ' +
+  'https://math.mit.edu/~drew/grh/ and https://math.mit.edu/~drew/shortgrh/; ' +
+  'https://mrubinst.github.io/grh-lean-verification/ and ' +
+  'https://mrubinst.github.io/grh-lean-compact-check/; https://github.com/lsernau/grh-lean ' +
+  '(README and issues); our record: papers/geometric-v2/lean/CHECKERS.md.';
+
+const SEE_VERIFICATION_RECORD =
+  ' Verification record (what was certified, for which artefact, by whom and when): see the ' +
+  'entry of the twin-ladder reduction on this page and the README of the document.';
+
 export const PAPERS_RELEASE_MANIFEST = Object.freeze([
   Object.freeze({
     id: 'gomila-finite-height-beat-2026-05',
@@ -211,8 +258,9 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     relatedTickets: ['imp-345', 'imp-366', 'imp-454', 'imp-470'],
   }),
 
-  // Release of 2026-11-30 (papers/RELEASE_NOTES.md). The PDFs are in the
-  // repository under papers/, not under public/; pdfPath is a raw GitHub URL.
+  // Release of 2026-11-30 (papers/RELEASE_NOTES.md), version 2 of 2026-12-01
+  // (papers/RELEASE_NOTES_V2.md; version 1 remains at the tag papers-2026-11-30). The PDFs are
+  // in the repository under papers/, not under public/; pdfPath is a raw GitHub URL.
   Object.freeze({
     id: 'nucleus-horizon-twin-ladder-2026-11',
     releaseOrder: 5,
@@ -223,13 +271,14 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'DRAFT. A physical analogy model with exact dictionaries and numerical comparisons ' +
       '(U-238 resonances, horizons, dense matter). It is not a proof of the Riemann Hypothesis, ' +
       'not evidence for it and not a physical derivation of it. Prepared by an AI system under ' +
-      'the author\'s direction; no person has checked it. Sources, scripts and result files: ' +
-      'papers/nucleus-horizon/ in the repository.',
+      'the author\'s direction; no person has checked it. Version 2, 1 December 2026 (verification ' +
+      'record and list of related expositions added; no formula or number changed). Sources, ' +
+      'scripts and result files: papers/nucleus-horizon/ in the repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf',
-    fileSizeBytes: 3466558,
-    pageCount: 106,
-    builtAt: '2026-11-30',
-    pdfSha256: 'bddde618d1f1ffccb6b2a0e8644f9996cccf87de489e9c31cc9661bc3fac6493',
+    fileSizeBytes: 3523604,
+    pageCount: 108,
+    builtAt: '2026-12-01',
+    pdfSha256: 'bac47a36e0b3dd0d9eaa2d648066204345157ee3627c22dc60db2411c4bd0960',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -252,13 +301,16 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'development grh-lean and proves the passage from them to the conclusion; that passage ' +
       'is formalised in Lean 4 (package TwinLadder) and compiled against grh-lean. It is not a ' +
       'proof independent of grh-lean and does not state in its own voice that the Riemann ' +
-      'Hypothesis is proved. Sources, Lean package and checker logs: papers/geometric-v2/ in ' +
-      'the repository.',
+      'Hypothesis is proved. Release version 2, 1 December 2026: Appendix C (verification ' +
+      'record, edition note, related expositions) added; M. O. Rubinstein\'s outline proves the ' +
+      'same deduction by hand in standard notation, and this paper differs in being compiled ' +
+      'against grh-lean. Sources, Lean package and checker logs: papers/geometric-v2/ in the ' +
+      'repository. ' + PAPERS_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/geometric-v2/Twin_Ladder_Geometric_Reduction_v2.pdf',
-    fileSizeBytes: 874244,
-    pageCount: 39,
-    builtAt: '2026-11-30',
-    pdfSha256: '441a75fc00410f71af34e481a96d31e17f4140fba665c9adae31175801c126a1',
+    fileSizeBytes: 924654,
+    pageCount: 43,
+    builtAt: '2026-12-01',
+    pdfSha256: '214c848b0e06188970a7e7082c95b85fe477c127bd5ea17fb48c6b07ce4561f4',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -274,20 +326,24 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     status: 'draft',
     title:
       'A reader\'s edition of grh-lean, the short Lean 4 formalisation of the Riemann ' +
-      'Hypothesis for Dirichlet L-functions, after Alpöge',
+      'Hypothesis for Dirichlet L-functions (after Alpöge): the argument, following the ' +
+      'readable edition',
     authors: ['Jude Gomila'],
     abstractSummary:
-      'EXPOSITION. Restates in prose the statements and the proof structure of the folder ' +
-      'src/New of grh-lean (commit 72fead10). It adds no verification beyond the comparison of ' +
+      'EXPOSITION, version 2 (1 December 2026). A reader\'s edition prepared by the author, by ' +
+      'machine reading with Claude, from the Lean development grh-lean (L. Sernau and ' +
+      'colleagues, Anthropic, with Claude; after L. Alpöge). "Short" describes grh-lean, the ' +
+      'shorter Lean development, not this text. Restates in prose the statements and the proof ' +
+      'structure of the folder src/New of the readable edition of grh-lean (commit 72fead10). It adds no verification beyond the comparison of ' +
       'its statements with the Lean text and does not state in its own voice that the Riemann ' +
       'Hypothesis is proved. A derived work of grh-lean (Apache License 2.0, Copyright 2026 ' +
       'Anthropic, PBC); not prepared or reviewed by its authors. Sources and notes: ' +
-      'papers/short-proof/ in the repository.',
+      'papers/short-proof/ in the repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/short-proof/Short_Proof_Readers_Edition.pdf',
-    fileSizeBytes: 2907732,
-    pageCount: 381,
-    builtAt: '2026-11-30',
-    pdfSha256: '189fc6e738a13957b667964b020fdd21caca672f6325af34ca2f5fdb3468c87b',
+    fileSizeBytes: 2955190,
+    pageCount: 386,
+    builtAt: '2026-12-01',
+    pdfSha256: 'f2b662674e902e6d6f40aa86f892e5c6c1cda5a739b7ff329cd8087c17072f2d',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -302,29 +358,71 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     releaseOrder: 8,
     status: 'draft',
     title:
-      'grh-lean, reader\'s edition with every declaration in prose (long edition, ' +
-      'sample-checked): volume 0, front matter',
+      'grh-lean, reader\'s edition of every declaration (long edition; sample-checked; ' +
+      'quotations program-checked): volume 0, front matter',
     authors: ['Jude Gomila'],
     abstractSummary:
-      'SAMPLE-CHECKED. Twelve volumes, 7,589 pages: each of the 23,841 declarations of ' +
+      'SAMPLE-CHECKED; QUOTATIONS PROGRAM-CHECKED. Version 2 (1 December 2026). A reader\'s ' +
+      'edition prepared by the author, by machine reading with Claude, from the Lean ' +
+      'development grh-lean (L. Sernau and colleagues, Anthropic, with Claude; after ' +
+      'L. Alpöge). Twelve volumes, 7,593 pages: each of the 23,841 declarations of ' +
       'grh-lean (commit 72fead10) with its Lean statement, a statement in prose and a proof ' +
       'sketch, produced by machine reading. Independent checkers compared 3,911 of the 23,841 ' +
       'statements with the Lean text (3,866 faithful, 38 imprecise, 0 false, 7 uncertain); the ' +
-      'rest were not individually checked. A derived work of grh-lean (Apache License 2.0, ' +
+      'rest were not individually checked. A program compared the quoted Lean statement and the ' +
+      'reference of all 23,841 entries with the source (23,124 exact, 553 exact after ' +
+      'normalisation, 164 truncated with a mark, 0 otherwise, after 37 corrections); this ' +
+      'checks quotations, not prose. A derived work of grh-lean (Apache License 2.0, ' +
       'Copyright 2026 Anthropic, PBC); not prepared or reviewed by its authors. This link is ' +
-      'volume 0; the other volumes and the unit files are assets of the GitHub release ' +
-      'papers-2026-11-30 of judegomila/zeta-explorer; inventory and method: ' +
-      'papers/long-edition/ in the repository.',
+      'volume 0; the other volumes and the unit files of version 2 are assets of the GitHub ' +
+      'release papers-2026-12-01-v2 of judegomila/zeta-explorer (version 1 remains available at ' +
+      'the tag papers-2026-11-30); inventory, method and quotation check: papers/long-edition/ ' +
+      'in the repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/long-edition/Long_Edition_Vol00_Front.pdf',
-    fileSizeBytes: 382185,
-    pageCount: 56,
-    builtAt: '2026-11-30',
-    pdfSha256: '43478ea5726e46870fa309e5b376a1d18fcd54436831e55e0025ccface41f4ba',
+    fileSizeBytes: 420650,
+    pageCount: 61,
+    builtAt: '2026-12-01',
+    pdfSha256: '10428a9e9c4b073b9917ad212a0ca48dd26b9cd2206c6809eaa073a4f32e95c6',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
       '19,930 of the 23,841 statements were compared with the Lean text only by their reader',
+      'The program check covers quotations and references, not the prose',
       'Not refereed; the limits are listed in papers/long-edition/README.md',
+    ]),
+    relatedTickets: Object.freeze([]),
+  }),
+
+  Object.freeze({
+    id: 'deduction-from-abc-standard-notation-2026-12',
+    releaseOrder: 9,
+    status: 'draft',
+    title:
+      'The deduction of the zero-free half-plane from Theorems A, B, C of grh-lean, in ' +
+      'standard notation',
+    authors: ['Jude Gomila'],
+    abstractSummary:
+      'DRAFT. Companion note to the twin-ladder reduction, 1 December 2026: the same deduction ' +
+      'in the notation of analytic number theory, without the twin-ladder vocabulary. The ' +
+      'three theorems and five further statements of grh-lean (readable edition, commit ' +
+      '72fead10) are quoted with their Lean names and not proved; the main inequality, the ' +
+      'remainder identity, the one-sided bound, a criterion of Landau\'s type and the passage ' +
+      'to zeros are proved. Each of the 14 numbered statements with a proof names its ' +
+      'declaration in the Lean package TwinLadder: 12 are machine-checked as printed, 2 in a ' +
+      'narrower form stated in the note. It contains no mathematics beyond that of the paper ' +
+      'and does not state in its own voice that the Riemann Hypothesis is proved. Prepared by ' +
+      'an AI system under the author\'s direction; no person has checked it. Source: ' +
+      'papers/geometric-v2/deduction/ in the repository.' + SEE_VERIFICATION_RECORD,
+    pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/geometric-v2/Deduction_From_ABC_Standard_Notation.pdf',
+    fileSizeBytes: 605181,
+    pageCount: 11,
+    builtAt: '2026-12-01',
+    pdfSha256: 'a2bd167bc94e3500e882079a1c2f27c2a197696434d6f638eca9353c1d3b2b5d',
+    citationKey: null,
+    bibtexSuggestion: null,
+    blockers: Object.freeze([
+      'The imported statements are theorems of grh-lean; their proofs were compiled, not read',
+      'No human referee has read grh-lean, the Lean package or the note',
     ]),
     relatedTickets: Object.freeze([]),
   }),

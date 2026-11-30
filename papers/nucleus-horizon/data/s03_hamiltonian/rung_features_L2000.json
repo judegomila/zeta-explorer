@@ -1,0 +1,316 @@
+{
+ "Lam": 2000,
+ "half_width": 0.008,
+ "cases": {
+  "xi0": [
+   {
+    "n": 2,
+    "t": 0.34657359027997264,
+    "roughness_at_threshold": 0.009310103994196335,
+    "roughness_at_midpoint_to_next": 0.004307853002225504
+   },
+   {
+    "n": 3,
+    "t": 0.5493061443340549,
+    "roughness_at_threshold": 0.01017516023214225,
+    "roughness_at_midpoint_to_next": 0.00452797461625438
+   },
+   {
+    "n": 4,
+    "t": 0.6931471805599453,
+    "roughness_at_threshold": 0.008054671814415252,
+    "roughness_at_midpoint_to_next": 0.010991559996328388
+   },
+   {
+    "n": 5,
+    "t": 0.8047189562170501,
+    "roughness_at_threshold": 0.006066903904759873,
+    "roughness_at_midpoint_to_next": 0.007009480453098175
+   },
+   {
+    "n": 6,
+    "t": 0.8958797346140275,
+    "roughness_at_threshold": 0.010446991622821002,
+    "roughness_at_midpoint_to_next": 0.021113918413669434
+   },
+   {
+    "n": 7,
+    "t": 0.9729550745276566,
+    "roughness_at_threshold": 0.008049694921442944,
+    "roughness_at_midpoint_to_next": 0.01752478423865363
+   },
+   {
+    "n": 8,
+    "t": 1.0397207708399179,
+    "roughness_at_threshold": 0.009429023939205734,
+    "roughness_at_midpoint_to_next": 0.03015441363013739
+   },
+   {
+    "n": 9,
+    "t": 1.0986122886681098,
+    "roughness_at_threshold": 0.00918753394205982,
+    "roughness_at_midpoint_to_next": 0.015191284599365772
+   },
+   {
+    "n": 10,
+    "t": 1.151292546497023,
+    "roughness_at_threshold": 0.022037222473964963,
+    "roughness_at_midpoint_to_next": 0.011730547522053427
+   },
+   {
+    "n": 11,
+    "t": 1.1989476363991853,
+    "roughness_at_threshold": 0.018309146905555126,
+    "roughness_at_midpoint_to_next": 0.01912953203586458
+   }
+  ],
+  "xi_a0.01": [
+   {
+    "n": 2,
+    "t": 0.34657359027997264,
+    "roughness_at_threshold": 0.009306767997009675,
+    "roughness_at_midpoint_to_next": 0.004305933910309651
+   },
+   {
+    "n": 3,
+    "t": 0.5493061443340549,
+    "roughness_at_threshold": 0.010175898506112896,
+    "roughness_at_midpoint_to_next": 0.004525986075998559
+   },
+   {
+    "n": 4,
+    "t": 0.6931471805599453,
+    "roughness_at_threshold": 0.008053323157180202,
+    "roughness_at_midpoint_to_next": 0.010987848428893329
+   },
+   {
+    "n": 5,
+    "t": 0.8047189562170501,
+    "roughness_at_threshold": 0.006064352806041022,
+    "roughness_at_midpoint_to_next": 0.007007413312960607
+   },
+   {
+    "n": 6,
+    "t": 0.8958797346140275,
+    "roughness_at_threshold": 0.010443749899829217,
+    "roughness_at_midpoint_to_next": 0.02110760878654587
+   },
+   {
+    "n": 7,
+    "t": 0.9729550745276566,
+    "roughness_at_threshold": 0.00804735499260462,
+    "roughness_at_midpoint_to_next": 0.017519908976780782
+   },
+   {
+    "n": 8,
+    "t": 1.0397207708399179,
+    "roughness_at_threshold": 0.009427422851307272,
+    "roughness_at_midpoint_to_next": 0.030148197887755947
+   },
+   {
+    "n": 9,
+    "t": 1.0986122886681098,
+    "roughness_at_threshold": 0.009185523913193001,
+    "roughness_at_midpoint_to_next": 0.015187655638934053
+   },
+   {
+    "n": 10,
+    "t": 1.151292546497023,
+    "roughness_at_threshold": 0.02202935742319572,
+    "roughness_at_midpoint_to_next": 0.011726881456484537
+   },
+   {
+    "n": 11,
+    "t": 1.1989476363991853,
+    "roughness_at_threshold": 0.01830593203155546,
+    "roughness_at_midpoint_to_next": 0.019123793525329454
+   }
+  ],
+  "xi_a0.1": [
+   {
+    "n": 2,
+    "t": 0.34657359027997264,
+    "roughness_at_threshold": 0.008995069949302298,
+    "roughness_at_midpoint_to_next": 0.004121121690134142
+   },
+   {
+    "n": 3,
+    "t": 0.5493061443340549,
+    "roughness_at_threshold": 0.010243686212082685,
+    "roughness_at_midpoint_to_next": 0.004340069059508676
+   },
+   {
+    "n": 4,
+    "t": 0.6931471805599453,
+    "roughness_at_threshold": 0.00791769162038708,
+    "roughness_at_midpoint_to_next": 0.01063019779973614
+   },
+   {
+    "n": 5,
+    "t": 0.8047189562170501,
+    "roughness_at_threshold": 0.005822699639380675,
+    "roughness_at_midpoint_to_next": 0.0068108789561315735
+   },
+   {
+    "n": 6,
+    "t": 0.8958797346140275,
+    "roughness_at_threshold": 0.010130135322407766,
+    "roughness_at_midpoint_to_next": 0.020500829815429982
+   },
+   {
+    "n": 7,
+    "t": 0.9729550745276566,
+    "roughness_at_threshold": 0.007822317829091504,
+    "roughness_at_midpoint_to_next": 0.017054570458517344
+   },
+   {
+    "n": 8,
+    "t": 1.0397207708399179,
+    "roughness_at_threshold": 0.009270239424941866,
+    "roughness_at_midpoint_to_next": 0.029543537017572116
+   },
+   {
+    "n": 9,
+    "t": 1.0986122886681098,
+    "roughness_at_threshold": 0.008993439218175404,
+    "roughness_at_midpoint_to_next": 0.014824186940308173
+   },
+   {
+    "n": 10,
+    "t": 1.151292546497023,
+    "roughness_at_threshold": 0.021281919010696263,
+    "roughness_at_midpoint_to_next": 0.011376875975105453
+   },
+   {
+    "n": 11,
+    "t": 1.1989476363991853,
+    "roughness_at_threshold": 0.018005595154017427,
+    "roughness_at_midpoint_to_next": 0.019302307319627142
+   }
+  ],
+  "xi_a0.5": [
+   {
+    "n": 2,
+    "t": 0.34657359027997264,
+    "roughness_at_threshold": 0.0067349758409125365,
+    "roughness_at_midpoint_to_next": 0.0016292310624419289
+   },
+   {
+    "n": 3,
+    "t": 0.5493061443340549,
+    "roughness_at_threshold": 0.005520994447585033,
+    "roughness_at_midpoint_to_next": 0.002158672629583479
+   },
+   {
+    "n": 4,
+    "t": 0.6931471805599453,
+    "roughness_at_threshold": 0.005098708834203351,
+    "roughness_at_midpoint_to_next": 0.0055155609989176995
+   },
+   {
+    "n": 5,
+    "t": 0.8047189562170501,
+    "roughness_at_threshold": 0.0026215158361806512,
+    "roughness_at_midpoint_to_next": 0.0042834724114777555
+   },
+   {
+    "n": 6,
+    "t": 0.8958797346140275,
+    "roughness_at_threshold": 0.005503218109964716,
+    "roughness_at_midpoint_to_next": 0.01192729714212971
+   },
+   {
+    "n": 7,
+    "t": 0.9729550745276566,
+    "roughness_at_threshold": 0.004616142750541122,
+    "roughness_at_midpoint_to_next": 0.010568823003805548
+   },
+   {
+    "n": 8,
+    "t": 1.0397207708399179,
+    "roughness_at_threshold": 0.0060733610990161505,
+    "roughness_at_midpoint_to_next": 0.019266612910246204
+   },
+   {
+    "n": 9,
+    "t": 1.0986122886681098,
+    "roughness_at_threshold": 0.006208316641620148,
+    "roughness_at_midpoint_to_next": 0.009394788212078937
+   },
+   {
+    "n": 10,
+    "t": 1.151292546497023,
+    "roughness_at_threshold": 0.011702867556266386,
+    "roughness_at_midpoint_to_next": 0.006849325198330689
+   },
+   {
+    "n": 11,
+    "t": 1.1989476363991853,
+    "roughness_at_threshold": 0.014435546103895028,
+    "roughness_at_midpoint_to_next": 0.011784630276605266
+   }
+  ],
+  "xi_a2": [
+   {
+    "n": 2,
+    "t": 0.34657359027997264,
+    "roughness_at_threshold": 0.00015025310084945264,
+    "roughness_at_midpoint_to_next": 5.411208445833907e-06
+   },
+   {
+    "n": 3,
+    "t": 0.5493061443340549,
+    "roughness_at_threshold": 0.00013604636946161011,
+    "roughness_at_midpoint_to_next": 2.1961504127924076e-05
+   },
+   {
+    "n": 4,
+    "t": 0.6931471805599453,
+    "roughness_at_threshold": 0.0003118557669275637,
+    "roughness_at_midpoint_to_next": 8.766620284942192e-05
+   },
+   {
+    "n": 5,
+    "t": 0.8047189562170501,
+    "roughness_at_threshold": 0.00010455439227285087,
+    "roughness_at_midpoint_to_next": 0.00015827689851656692
+   },
+   {
+    "n": 6,
+    "t": 0.8958797346140275,
+    "roughness_at_threshold": 0.00012105549481986309,
+    "roughness_at_midpoint_to_next": 0.0005955689111419634
+   },
+   {
+    "n": 7,
+    "t": 0.9729550745276566,
+    "roughness_at_threshold": 0.000310157613210236,
+    "roughness_at_midpoint_to_next": 0.0007143960119228468
+   },
+   {
+    "n": 8,
+    "t": 1.0397207708399179,
+    "roughness_at_threshold": 0.00043547279631365527,
+    "roughness_at_midpoint_to_next": 0.00285986780213704
+   },
+   {
+    "n": 9,
+    "t": 1.0986122886681098,
+    "roughness_at_threshold": 0.0005110591411009282,
+    "roughness_at_midpoint_to_next": 0.0014986658228125374
+   },
+   {
+    "n": 10,
+    "t": 1.151292546497023,
+    "roughness_at_threshold": 0.0005422080698862976,
+    "roughness_at_midpoint_to_next": 0.0004082733036305978
+   },
+   {
+    "n": 11,
+    "t": 1.1989476363991853,
+    "roughness_at_threshold": 0.001956885460426422,
+    "roughness_at_midpoint_to_next": 0.0012858135458494223
+   }
+  ]
+ }
+}

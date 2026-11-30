@@ -1,0 +1,325 @@
+% The zeta fluid, the horizon, and strings, II (follow-up section, merged 25 November 2026).
+
+\section{The zeta fluid, the horizon, and strings, II: strings and the twin ladder}\label{fs:strings}
+
+This section records where the free relativistic string meets the objects of Section~\ref{sec:ladder}, with
+each link labelled. Every identity below holds without RH. Those that rest only on evenness of the kernel hold
+for any function $\int\psi(r)\e^{(a-\ii z)r}\dd r$ with $\psi$ even, including functions with zeros off the line;
+none carries information on zeros. \NONE\ marks a place where no correspondence was found. The limiting temperature of the primon gas is
+treated in Section~\ref{sec:limiting} and the ladder sums in Section~\ref{sec:balance}; they are referred to here
+and not restated.
+
+Notation. $\vartheta(t)=\sum_{n\in\mathbb Z}\e^{-\pi n^2t}$; $\mathcal D=t\,\dd/\dd t$;
+$\Gamma_\R(s)=\pi^{-s/2}\Gamma(\tfrac s2)$; $\zeta^*=\Gamma_\R\zeta$; $\xi(s)=\tfrac{s(s-1)}2\zeta^*(s)$;
+$E_a(z)=\xi(\tfrac12+a-\ii z)$, $E_a^{\#}(z)=\xi(\tfrac12-a-\ii z)$, $A_a$, $B_a$, $S_a$, $K_a$ as in
+Section~\ref{sec:ladder}, $W_a(t)=\pi K_a(t,t)$. String side: one coordinate on a circle of radius $R$,
+$x=R^2/\alpha'$; worldsheet torus $\tau=\tau_1+\ii t_2$; units $\hbar=c=k_B=1$.
+
+\subsection{T-duality, Poisson summation and the bridge}\label{fs:tdual}
+
+The zero-mode (momentum $n$, winding $w$) sum of the compact boson, without the oscillator factor
+$|\eta(\tau)|^{-2}$, is~\cite{FSPolchinski}
+\begin{equation}\label{fs:eq:Z0}
+Z_0(\tau;x)=\sum_{n,w\in\mathbb Z}\exp\Bigl(-\pi t_2\bigl(\tfrac{n^2}{x}+w^2x\bigr)+2\pi\ii\tau_1nw\Bigr),
+\qquad Z_0(\ii t_2;x)=\vartheta(t_2/x)\,\vartheta(t_2x).
+\end{equation}
+The factor $\vartheta(t_2/x)$ is the momentum ladder and $\vartheta(t_2x)$ the winding ladder \IDN\
+($10^{-40}$). Riemann's proof of the functional equation uses $\vartheta(1/t)=\sqrt t\,\vartheta(t)$, which is
+Poisson summation; in the string it turns a momentum sum into a winding sum. Thus: ladder
+$\leftrightarrow$ momentum sum; dual ladder $\leftrightarrow$ winding sum; $\zeta(s)=\chi(s)\zeta(1-s)$
+$\leftrightarrow$ Poisson; and the bridge of the author's site, $\chi(s)=\Gamma_\R(1-s)/\Gamma_\R(s)$, is the
+ratio of the two proper-time integrals $\int\e^{-\pi n^2t}t^{s/2}\dd t/t=\Gamma_\R(s)n^{-s}$ of the dual and
+the direct ladder \IDN.
+
+\begin{proposition}[theta transform; \THM, classical]\label{fs:prop:theta}
+Let $h(t)=(\mathcal D^2+\tfrac12\mathcal D)\vartheta(t)=\sum_{n\in\mathbb Z}\bigl(\pi^2n^4t^2-\tfrac32\pi n^2t\bigr)\e^{-\pi n^2t}$.
+Then for every $s\in\C$
+\begin{equation}\label{fs:eq:theta}
+\xi(s)=\int_0^\infty h(t)\,t^{s/2}\,\frac{\dd t}t,\qquad h(1/t)=\sqrt t\,h(t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $\re s>1$, $\zeta^*(s)=\int_0^\infty\tfrac12(\vartheta(t)-1)t^{s/2}\dd t/t$. Integration by parts gives
+$\int(\mathcal Df)t^{s/2}\dd t/t=-\tfrac s2\int f\,t^{s/2}\dd t/t$, hence
+$\int h\,t^{s/2}\dd t/t=\tfrac{s(s-1)}4\cdot2\zeta^*(s)=\xi(s)$. The operator $\mathcal D^2+\tfrac12\mathcal D$
+annihilates $1$ and $t^{-1/2}$, the leading terms of $\vartheta$ at $\infty$ and (by Poisson) at $0$; so $h$
+decays like $\e^{-\pi t}$ and $\e^{-\pi/t}$, the integral is entire, and the formula holds for all $s$. The
+symmetry of $h$ is $\xi(s)=\xi(1-s)$.
+\end{proof}
+\noindent This is Riemann's second proof in differentiated form; $2\e^{r/2}h(\e^{2r})$ is the kernel of $\Xi$.
+The two terms removed are the zero-momentum state and its Poisson dual, i.e.\ the poles of $\zeta^*$ at $0$ and
+$1$. Checked: $10^{-41}$ at $s=2.5+3\ii$, $0.3+7\ii$, $-1.7$. For one ladder,
+$\int_0^\infty h(t_2/x)\,t_2^{s/2}\dd t_2/t_2=x^{s/2}\xi(s)$ and
+$\int_0^\infty h(t_2x)\,x^{-s/2}\dd x/x=t_2^{s/2}\xi(-s)$: a single ladder depends on $t_2/x$ only, so the Mellin
+transform over the modulus and over the radius are the same transform \IDN. On one ladder T-duality
+$x\to1/x$ alone gives $s\to-s$; the functional equation $s\to1-s$ is T-duality followed by the Poisson factor
+$\sqrt{x/t_2}$, and at the square torus $t_2=1$ the two coincide.
+
+\begin{proposition}[two arms; \IDN]\label{fs:prop:twoarms}
+Let $\mathrm DZ_0(t_2,x)=h(t_2/x)\,h(t_2x)$ and $\dd\mu=\frac{\dd t_2}{t_2}\frac{\dd x}{x}$. For all
+$\alpha,\beta\in\C$,
+\begin{equation}\label{fs:eq:twoarms}
+2\iint\mathrm DZ_0\;t_2^{\alpha}\,x^{\beta}\,\dd\mu=\xi(\alpha-\beta)\,\xi(\alpha+\beta).
+\end{equation}
+In particular, with $L=\log x$, $\delta=(\bar w-z)/2$ and $s=\tfrac12+a+\ii t$:
+\begin{align}
+E_a(z)E_a^{\#}(z)=A_a(z)^2+B_a(z)^2&=2\iint\mathrm DZ_0\;t_2^{1/2-\ii z}\,x^{a}\,\dd\mu,\label{fs:eq:arms}\\
+W_a(t)=|\xi(s)|^2\,\re\frac{\xi'}{\xi}(s)&=\iint\mathrm DZ_0\;t_2^{1/2-\ii t}\,x^{a}\,L\,\dd\mu,\label{fs:eq:W}\\
+K_a(w,z)&=\frac1\pi\iint\mathrm DZ_0\;t_2^{1/2-\ii(\bar w+z)/2}\,\sinh(aL)\,\frac{\sin(\delta L)}{\delta}\,\dd\mu.\label{fs:eq:K}
+\end{align}
+\end{proposition}
+\begin{proof}
+With $u=t_2/x$, $v=t_2x$ one has $\dd\mu=\tfrac12\frac{\dd u}u\frac{\dd v}v$ and
+$t_2^\alpha x^\beta=u^{(\alpha-\beta)/2}v^{(\alpha+\beta)/2}$; the integral factorises and
+Proposition~\ref{fs:prop:theta} applies to each factor. \eqref{fs:eq:arms} is the case $\alpha=\tfrac12-\ii z$,
+$\beta=a$. \eqref{fs:eq:W} is $\tfrac12\partial_a$ of~\eqref{fs:eq:arms} on the real axis. For~\eqref{fs:eq:K}
+the numerator of $K_a$ is a difference of two products of the form~\eqref{fs:eq:twoarms} with
+$\beta=\pm a+\ii\delta$; invariance of $\mathrm DZ_0$ under $x\to1/x$ keeps the part odd in $L$.
+\end{proof}
+\noindent Checked by two-dimensional trapezoid quadrature on a grid in $(\log t_2,\log x)$, rotated by
+$45^\circ$ against the product grid so that the factorisation is not built in: relative errors
+$2\times10^{-40}$ to $3\times10^{-35}$ at $a=0.3$ (seven points, one at the ordinate of the first zero).
+The identity is elementary. We have not found it stated in the sources read; no systematic search for it was
+made. Its content is the identification of variables:
+\begin{enumerate}
+\item The energy $z$ is conjugate to $\log t_2$ (the modulus). The thickness $a$ is the exponent conjugate to
+ $\log x=\log(R^2/\alpha')$ (the radius) \IDN.
+\item T-duality $x\to1/x$ is $a\to-a$: it exchanges $E_a$ and $E_a^{\#}$, sends $S_a$ to $1/S_a$ and $B_a$ to
+ $-B_a$ \IDN. The rails are $A_a=\int\psi\cosh(ar)\cos(zr)\,\dd r$ (even in $a$) and
+ $B_a=\int\psi\sinh(ar)\sin(zr)\,\dd r$ (odd in $a$), $r=\tfrac12\log(t_2/x)$.
+\item The critical line $a=0$ is the value at which the weight on the radius is T-duality invariant \IDN\ (in
+ this transform). $a$ is not a displacement from the self-dual radius: the displacement is the integration
+ variable $r$. ``Critical line $\leftrightarrow$ self-dual radius'' therefore remains \ANA: it exchanges a
+ variable with its conjugate; moreover the functional equation holds at every radius, and the string acquires
+ extra massless states at the self-dual radius with no counterpart at $\re s=\tfrac12$.
+\item $W_a(t)\ge0$ for all $a>0$ and real $t$ is \EQV\ (Theorem~\ref{thm:D}). By~\eqref{fs:eq:W} it reads: a
+ Fourier component in $\log t_2$ of the positive density $\mathrm DZ_0$, weighted by $x^aL$, is non-negative.
+ This is a restatement and not a reduction: \eqref{fs:eq:arms}--\eqref{fs:eq:K} hold for any even $\psi$.
+\item The de~Bruijn time of Section~\ref{fs:two} multiplies the kernel by a Gaussian in $r$; no string meaning
+ is known \NONE.
+\end{enumerate}
+
+\paragraph{The modular-invariant form fixes $a=\tfrac12$.} \THM\ (Angelantonj, Florakis and
+Pioline~\cite{FSAFP}, eq.~3.24): with $\Gamma_{(1,1)}(R)=\sqrt{t_2}\,Z_0(\tau;R^2)$ and $E^*(s,\tau)$ the
+completed Eisenstein series, the renormalised integral over the fundamental domain is
+$2\zeta^*(2s)\zeta^*(2s-1)(R^{1-2s}+R^{2s-1})$. Putting $2s=1-\ii z$ and using
+$\zeta^*(1-\ii z)\zeta^*(-\ii z)=4E_{1/2}(z)E_{1/2}^{\#}(z)/(z^2(1+z^2))$,
+\begin{equation}\label{fs:eq:AFP}
+\mathrm{R.N.}\!\int_{\mathcal F}\dd\mu\;\Gamma_{(1,1)}(R)\,E^*\bigl(\tfrac{1-\ii z}2,\tau\bigr)
+=\frac{16\cos(z\log R)\,E_{1/2}(z)\,E_{1/2}^{\#}(z)}{z^2(1+z^2)} .
+\end{equation}
+The projection of the lattice sum on the continuous spectrum of the modular surface is the two-arm product at
+thickness $a=\tfrac12$, the value at which $S_a$ is, up to a sign and one Blaschke factor, the scattering
+coefficient of that surface (Section~\ref{sec:toy}). Only the unfolded form was computed here ($10^{-41}$); the integral over
+$\mathcal F$ was not. The same Eisenstein series at $s=\tfrac32$, with $\tau$ the type~IIB coupling, gives the
+tree and one-loop coefficients of the $R^4$ term, $2\zeta(3)\tau_2^{3/2}$ and
+$\tfrac{2\pi^2}3\tau_2^{-1/2}$ (Green--Gutperle~\cite{FSGreenGutperle}), so that
+\begin{equation}\label{fs:eq:R4}
+\frac{\text{one loop}}{\text{tree}}=\frac{\pi^2}{3\zeta(3)}=\frac{3\,\xi(2)}{\xi(3)}=3\,S_{1/2}(2\ii)=2.7368655552
+\end{equation}
+\IDN\ ($9\times10^{-41}$). $S_{1/2}$ is evaluated at an imaginary point; only $\zeta(2)$ and $\zeta(3)$ enter
+(compare Section~\ref{sec:zeta3}).
+
+\paragraph{Where the correspondence stops.} (i)~Zero modes only: the oscillator factor $|\eta|^{-2}$ has no
+counterpart in $\xi$. (ii)~Rectangular tori, or the level-matched average, only. (iii)~No arithmetic beyond the
+lattice $\mathbb Z$: the Euler product is not visible, and lattices of class number above one give the same
+structure with zeros off the line~\cite{DavenportHeilbronn}. (iv)~The zeros of $\xi$ are zeros of a Mellin
+transform of a positive density; they are not a spectrum, a pole of an amplitude or a point of enhanced
+symmetry on the string side \NONE. (v)~One theorem of the literature does involve the zeros: the rate at which
+horocycle averages of a one-loop string integrand converge is governed by them
+(Zagier~\cite{FSZagier}; \cite{FSACER}); this is a property of horocycles on the modular surface and
+gives no information on the zeros.
+
+\subsection{The ladders and the vacuum constants}\label{fs:vacuum}
+
+The ladder sums are those of Section~\ref{sec:balance}: $\zeta(-1)=-\tfrac1{12}$ for the integer ladder
+\eqref{eq:vac-ladder} and $\zeta(-1,\theta)=-\tfrac12B_2(\theta)$ for the ladder shifted by $\theta$
+\eqref{eq:hurwitz-balance}, in particular $+\tfrac1{24}$ at $\theta=\tfrac12$ \THM\ (the finite parts do not depend
+on the cutoff; three cutoffs were checked for this section). For $a\ge\tfrac12$, where the phase of $E_a$ is monotone~\cite{Lagarias05}, the zeros of $B_a$ sit at the
+integers and those of $A_a$ at the half-integers of the phase variable $\varphi_a/\pi$ \IDN: in that variable
+the rails are a half-shifted pair of ladders (in the gamma-factor variable $u$ of Section~\ref{sec:balance} they
+are the same two ladders with displaced rungs). The two numbers are ladder sums. As zero-point energies they are halved, with a
+sign for statistics: boson on the integer ladder $-\tfrac1{24}$; boson on the half-shifted ladder
+$+\tfrac1{48}$; Neveu--Schwarz fermion $-\tfrac1{48}$; Ramond fermion $+\tfrac1{24}$. The string uses them as
+follows \THM~\cite{FSPolchinski}: intercept $(D-2)/24=1$, $D=26$ (bosonic); $(D-2)/16=\tfrac12$, $D=10$
+(Neveu--Schwarz); $0$ (Ramond). The value $-\tfrac1{12}$ is obtained without zeta regularisation from a cutoff
+and a counterterm~\cite{FSBrinkNielsen}, or from Lorentz invariance.
+
+One rail and its half-shifted twin, both read as bosons, give $-\tfrac1{24}+\tfrac1{48}=-\tfrac1{48}$ per pair.
+The superstring combination per transverse dimension is $-\tfrac1{16}$ or $0$. \NONE: the pair does not
+reproduce a string ground-state energy; it would give $-\tfrac1{16}$ only if the half-shifted rail were
+fermionic, and both rails enter the model symmetrically through $m_a$. The value $-\tfrac1{48}$ equals
+$h-\tfrac c{24}=\tfrac1{16}-\tfrac2{24}$, the ground energy of one untwisted and one $\mathbb Z_2$-twisted
+boson \IDN: a sector of an orbifold worldsheet, not a string ground state.
+
+For the integer ladder the vacuum term and the growth of the level density are the two ends of the functional
+equation: $\zeta(-1)=-\zeta(2)/2\pi^2$, and $\log d(N)\sim2\sqrt{24\zeta(2)N}=4\pi\sqrt N$ \IDN\ (Cardy's
+formula in string language). This is the perfect-ladder case
+\eqref{eq:vac-ladder}--\eqref{eq:jit-ladder} of the balance between vacuum and jitter energy
+of Section~\ref{sec:balance}; with the primes in, the one-point balance fails there and the balance measured from
+the rungs holds~\eqref{eq:rail-balance}. No string
+quantity equal to the jitter energy was found \NONE.
+
+The closed string is itself a pair of ladders (left- and right-moving oscillators, rungs at the integers)
+joined by one constraint $N=\tilde N$. \ANA: its ladders are identical and independent apart from that
+constraint; the rails $A_a$, $B_a$ are the two parts of one function and are coupled at every height.
+
+\subsection{Level density: the Hagedorn point and the primon gas}\label{fs:hagedorn}
+
+\THM. By Proposition~\ref{prop:lim} the primon gas has $\lfloor\e^E\rfloor$ states with energy $\le E$, and its
+microcanonical temperature equals the limiting temperature at every energy; the density is
+$\e^E$ with prefactor exponent $0$ and $Z=\zeta$ has a simple pole of residue $1$ (the exponents $\alpha=0$,
+$\alpha_1=1$ of Section~\ref{sec:lim-gas}). The one-particle density is $\e^E/E$ (prime number theorem),
+and the one-particle partition function is $\sum_pp^{-\beta}=-\log(\beta-1)+C+o(1)$,
+$C=-0.3157184521$. The passage from one particle to the gas is $\log\zeta=\sum_kP(k\beta)/k$: the exponential
+of a logarithmic singularity is a simple pole.
+
+String side. The level density of the closed bosonic string in 26 non-compact dimensions, in the variable
+$E=\beta_HM$, is $(8\pi/E)^{25}E^{-1}\e^E$ \THM\ (Hardy--Ramanujan asymptotics; $\log d(N)^2/E=0.92$ at
+$N=3000$ from exact coefficients). For an ideal string gas with every spatial direction compact, the partition
+function has a simple pole at $\beta_H$ as leading singularity \CLA\ (the compact case of the classification in
+Section~\ref{sec:lim-gas}; \cite{FSBassett}, eq.~57;
+\cite{FSAbel}, eq.~3.9; see also~\cite{FSBrandenbergerVafa,DeoJainTan}); equivalently the one-string density
+is $\e^E/E$ and the gas density $\e^E$.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.40\textwidth}ccp{0.26\textwidth}@{}}
+\toprule
+ & one particle & gas & leading singularity of $Z$ at $\beta_H$\\
+\midrule
+primon gas \THM & $1$ & $0$ & simple pole, residue $1$\\
+ideal string gas, all directions compact \CLA & $1$ & $0$ & simple pole\\
+closed bosonic string, 26 non-compact dimensions \THM & $26$; $\tfrac{27}2$ & -- & none\\
+\bottomrule
+\end{tabular}\\[0.3em]
+{\footnotesize Columns 2 and 3: exponent $k$ of the prefactor in the level density $E^{-k}\e^{E}$. For the
+non-compact string, $26$ is the exponent of the density of mass levels and $\tfrac{27}2$ that of the
+one-string energy density after the momentum integral; the latter is the quantity comparable to $\e^E/E$.}
+\end{center}
+
+\ANA\ with an exact common leading singularity: the prime ladder, taken as a gas, is the string-like side of the
+model; primes correspond to single long strings and integers to multi-string states. It breaks at:
+(i)~the compact string gas has further real poles; $\zeta$ has none besides $s=1$, and $\log\zeta$ has the
+zeros, which enter the one-particle density as terms $-\e^{\rho E}/E$ with complex exponent, without a string
+counterpart; (ii)~additive against multiplicative counting; (iii)~above $T_H$ the interacting string gas is
+replaced by another phase through a first-order transition below $T_H$~\cite{AtickWitten}, while $\zeta$
+continues analytically and is negative on $(0,1)$; (iv)~the symmetry breaking of~\cite{BostConnes} has no
+string counterpart. The zeros themselves are not string-like: their density $\tfrac1{2\pi}\log\tfrac T{2\pi}$
+is logarithmic. Writing $\zeta(\beta)$ as a sum over winding numbers on circles of circumference $\log p$, as
+one module of the author's site does, is the primon gas with occupation numbers renamed \IDN; it is not a
+string partition function (no momentum modes, no oscillators, no level matching) \ANA.
+
+\subsection{The adelic string and the S-matrix}\label{fs:adelic}
+
+Local factors: $\zeta_p(s)=(1-p^{-s})^{-1}$, $\zeta_\infty=\Gamma_\R$, and
+$\Gamma_v(s)=\zeta_v(s)/\zeta_v(1-s)$. \THM\ (Freund--Witten~\cite{FSFreundWitten}; see
+also~\cite{FSFreundOlson}): for $a+b+c=1$ the crossing-symmetric four-tachyon amplitude at each place is
+$A_v=\Gamma_v(a)\Gamma_v(b)\Gamma_v(c)$, and $A_\infty\prod_pA_p=1$ in the sense of analytic continuation of the
+Euler products; this is the functional equation of $\zeta$ used three times. Checked to $4\times10^{-40}$
+with $\zeta$ continued without the functional equation. The site bridge is $\chi=1/\Gamma_\infty$ \IDN\
+($9\times10^{-42}$), so $A_\infty=1/(\chi(a)\chi(b)\chi(c))$.
+
+In the variables of the model, define the local bridge ratio
+$\Theta^{(v)}_a(w)=\zeta_v(\tfrac12+w-a)/\zeta_v(\tfrac12+w+a)$. Then, with $w=-\ii z$ and a rational factor
+$\mathrm{Rat}_a$ from $s(s-1)$,
+\begin{equation}\label{fs:eq:adelic}
+S_a(z)=\mathrm{Rat}_a(w)\prod_v\Theta^{(v)}_a(w),\qquad
+\Gamma_v(s)=\Theta^{(v)}_{1/2-s}(0),\qquad \Gamma_\infty(\tfrac12+\ii E)=\e^{2\ii\theta(E)}
+\end{equation}
+\IDN\ ($10^{-41}$; the Euler product converges for $\re w>\tfrac12+a$ and is continued otherwise). So the
+Freund--Witten formula reads $\prod_iS_{a_i}(0)=1$ at three thicknesses $a_i=\tfrac12-z_i$ with
+$a_1+a_2+a_3=\tfrac12$, which is evenness of $\Xi$; and on the critical line each local factor is the
+zero-thickness phase, the archimedean one being the even-parity S-matrix of Section~\ref{sec:horizon}.
+
+\THM\ (elementary): every finite product of factors $\Gamma_v(s_j)^{\pm1}$ has global product $1$, whereas
+$S_a\not\equiv1$ for $a\ne0$. Hence $S_a(z)$ with $az\ne0$, which carries the zeros as poles, is not a product
+of Freund--Witten factors. The adelic amplitude lies on the two degenerate loci of the model, zero energy or
+zero thickness, where the zeros cancel (compare~\eqref{eq:ratio}). Label for ``adelic amplitude
+$\leftrightarrow S_a$'': \IDN\ on those loci, \NONE\ elsewhere. Limits: the product over primes converges for
+no kinematics; another regularisation gives a non-constant answer~\cite{FSJepsen}; the formula has no agreed
+physical interpretation.
+
+\subsection{Strings and horizons (class A), and the chain to the fluid}\label{fs:horizon-strings}
+
+\CLA, none of it involving $\zeta$ (the temperatures are collected in Table~\ref{tab:lim-phys}). Free strings have $T_H\sqrt{\alpha'}=1/4\pi$ (bosonic), $1/(2\sqrt2\pi)$
+(type~II), $1/((2+\sqrt2)\pi)$ (heterotic). With gravity and the dilaton the transition is first order and
+occurs below $T_H$~\cite{AtickWitten}. The local temperature of static observers (Section~\ref{fs:classA}) equals $T_H$ at proper
+distance $2\sqrt{\alpha'}$ (bosonic) or $\sqrt{2\alpha'}$ (type~II) from a horizon; identifying this surface
+with the stretched horizon is a heuristic~\cite{FSSusskind,FSSTU}. At horizon size of order the string length
+the entropies of a black hole and of a string state agree up to a factor of order
+one~\cite{FSHorowitzPolchinski}; whether the transition is continuous is open~\cite{FSChenMaldacenaWitten}. The
+Rindler string gas at one loop is dominated by a long string at string-scale distance from the
+horizon~\cite{FSMVZ}. Exact entropy counts exist for supersymmetric holes~\cite{FSStromingerVafa}. String
+theory supplies no description of the Schwarzschild interior, no equation of state inside a horizon, and no
+role for the primes.
+
+Four links, with their status. (1)~String $\leftrightarrow$ horizon: the paragraph above. (2)~Nuclear fluid
+$\leftrightarrow$ string: the hadron spectrum rises exponentially with a limiting temperature of about
+$150$--$160$~MeV~\cite{Hagedorn65}, near the QCD crossover and about nine times the liquid--gas critical
+temperature; phenomenology of flux tubes \CLA. (3)~Zeta fluid $\leftrightarrow$ string: the common leading
+singularity of Section~\ref{fs:hagedorn} \ANA. (4)~Zeta fluid $\leftrightarrow$ horizon: none directly; the
+exact common object is the gamma factor of~\eqref{fs:eq:adelic}, which is on the bridge side of the model and
+not on the fluid side. The composite ``$\sigma=1\leftrightarrow$ Hagedorn point $\leftrightarrow$ stretched
+horizon'' joins one analogy to one heuristic and is \SPEC\ as a statement about black holes.
+
+\subsection{Conditional statements (class B), continued: speculation, not physics}\label{fs:classB-strings}
+
+\emph{Every statement in this subsection is \SPEC. None is physics and none bears on RH.} Numbering continues
+Table~\ref{fs:tab:classB}.
+\begin{description}
+\item[B1, string form.] If the primon gas modelled the string gas at the stretched horizon, then $Z$ would
+ have a simple pole at $\beta_H$, $(\beta-\beta_H)U\to1$, and the one-string prefactor exponent would be $1$.
+ Class~(A) gives this only when every spatial direction is compact at the string scale; a horizon of area much
+ larger than $\alpha'$ has non-compact directions and a weaker singularity. Refuting computation: a
+ near-horizon single-string density with exponent different from $1$. Consistent only at $r_h\sim\ell_s$.
+\item[B10, radial map.] If $\sigma=\ell/\ell_H$ for all $\sigma$, then $\sigma=\tfrac12$ lies at
+ $\ell=\sqrt{\alpha'}$ (bosonic) or $0.707\sqrt{\alpha'}$ (type~II), and $\sigma\to1-\sigma$ should be a
+ symmetry of the thermal circle. It is not: thermal T-duality (bosonic string) is $\ell\to\alpha'/\ell$, which sends
+ $\sigma=\tfrac14$ to $1$ and not to $\tfrac34$. Refuted as a map; it survives only as a label for the point
+ $\sigma=1$.
+\item[B11, complex limiting temperatures.] If the zeros were limiting temperatures of the one-particle
+ density (terms $\e^{\rho E}/E$), a string realisation would need a state becoming massless at complex
+ $\beta=\rho$. Test: a thermal winding spectrum with $m^2(\beta)=0$ at complex $\beta$. None is known. Under
+ this reading RH says that all such points have $\re\beta=\beta_H/2$, which is a relabelling of RH and gives
+ no argument.
+\item[B12, adelic phases.] If the adelic amplitude were read as scattering at a horizon, every local factor
+ would be a phase on $\re s=\tfrac12$. This holds for any function with the same gamma factor and functional
+ equation; nothing distinguishes it, so it is not a prediction.
+\end{description}
+
+\subsection{Summary: new, known, limits, open}\label{fs:new}
+
+\paragraph{Stated here and not found in the sources read} (all elementary; none concerns zeros, RH or black
+holes; no systematic search for prior statements was made): the link~\eqref{fs:eq:link2} between the Burgers
+velocity gradient and the specific heat; Proposition~\ref{fs:prop:twoarms} with the reading of $z$ and $a$ as
+conjugate to modulus and radius and of T-duality as $a\to-a$; the rewritings~\eqref{fs:eq:AFP},
+\eqref{fs:eq:R4} and~\eqref{fs:eq:adelic}; the separation of the three continuations of the pressure in
+Section~\ref{fs:eos} and the reading of Proposition~\ref{fs:prop:kink}; the timeline of
+Table~\ref{fs:tab:infall}.
+
+\paragraph{Known.} The primon gas and its limiting temperature; the Laurent laws; Mertens' estimate;
+Littlewood's lemma; the mean-square theorem; the de~Bruijn flow and the Cole--Hopf substitution; Riemann's
+theta proof; the compact-boson sum; Hagedorn growth; the Freund--Witten formula; all of
+Sections~\ref{fs:classA} and~\ref{fs:horizon-strings}.
+
+\paragraph{Limits.} Floating-point numerics at 40 digits. Proposition~\ref{fs:prop:twoarms} is for
+$\tau_1=0$. The identity~\eqref{fs:eq:AFP} was checked in unfolded form only. Positivity of $h$ is elementary
+(for $t\ge1$ every term with $n\ge1$ has $\pi n^2t\ge\pi>\tfrac32$; the symmetry of $h$ covers $t<1$). The twist-field weight $\tfrac1{16}$, Zagier's exponents and the works flagged [U] in the
+bibliography are from memory.
+
+\paragraph{Open, each a finite computation.}
+\begin{enumerate}
+\item The constant term of $U$ at the Hagedorn pole of the bosonic string gas on a 25-torus at the self-dual
+ radius, to be set beside $-\gE$ (row B1 of Section~\ref{fs:classB}). By Section~\ref{sec:lim-phys} the constant
+ $-\gE$ is specific to the integer spectrum and no comparable physical constant was found; the string constant
+ depends on the radii and the zero of energy, so the outcome is a number for that compactification only and
+ is not a test of a universal constant.
+\item The transform of Proposition~\ref{fs:prop:twoarms} for the full partition function $Z_0/|\eta|^2$
+ (a renormalised Rankin--Selberg transform).
+\item Direct numerical verification of~\eqref{fs:eq:AFP} over the fundamental domain at one $(R,z)$.
+\item The analogue of~\eqref{fs:eq:W} for a binary form of class number above one, locating its first sign
+ change: a control showing that the positivity is not a property of lattice sums.
+\item Whether the profile $\gamma_{1/2}(t)$ of Section~\ref{sec:ham} is the cusp metric coefficient of the
+ modular surface.
+\item A single-string level density in Rindler space with transverse area of order $\alpha'$.
+\end{enumerate}

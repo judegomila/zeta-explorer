@@ -1,0 +1,992 @@
+% =====================================================================
+\section{The passive coupled system}\label{sec:passive}
+
+\subsection{R-function, S-matrix, time delay, reduced widths}
+
+With $\xi(\tfrac12+a+\ii t)=|\xi|\e^{\ii\varphi_a(t)}$ define
+\begin{align}
+m_a(z)&=\frac{B_a(z)}{A_a(z)}=\tan\varphi_a &&\text{(R-function / impedance / Weyl function)},\label{eq:m}\\
+S_a(z)&=\frac{E_a^{\#}(z)}{E_a(z)}=\frac{1+\ii m_a}{1-\ii m_a}=\e^{2\ii\varphi_a}\ \text{on }\R &&\text{(S-matrix; the author's }\Theta_a),\label{eq:S}\\
+\tau_a(t)&=2\varphi_a'(t)=2\re\frac{\xi'}{\xi}(\tfrac12+a+\ii t) &&\text{(Wigner--Smith time delay)},\label{eq:tau}\\
+w_n&=-\operatorname*{Res}_{z=t_n}m_a=\frac1{\varphi_a'(t_n)},\quad A_a(t_n)=0 &&\text{(reduced widths)},\label{eq:w}\\
+m_a(z)&=\sum_{t_n>0}w_n\frac{2z}{t_n^2-z^2} &&\text{(valid under (N) below)}.\label{eq:pf}
+\end{align}
+All are \IDN\ (elementary; checked to between $10^{-23}$ and $2\times10^{-35}$). The time delay is that of Wigner~\cite{Wigner55} and Smith~\cite{Smith60}. The partial-fraction form
+\eqref{eq:pf} with the 10143 poles in $(0,10^4)$ and a first-order tail reproduces $m_a(z)$ at four test points
+with absolute error $2\times10^{-9}$ to $2\times10^{-6}$ for $a=1$ and $a=\tfrac12$ \NUM. First poles and reduced
+widths at $a=\tfrac12$: $t_n=13.98838070,\,20.83154836,\,24.86637287,\,30.18680412$;
+$w_n=0.533237,\,0.551629,\,0.518458,\,0.569904$.
+
+\paragraph{Resonances.} The poles of $S_a$ are at $z=g-\ii(a\mp b)$ for a zero pair of displacement $\pm b$ at
+height $g$ \IDN. If $b=0$ for all zeros, every resonance has the same total width $2a$, and
+\begin{equation}\label{eq:lorentz}
+\tau_a(t)=\sum_{n}\frac{2a}{(t-g_n)^2+a^2}\qquad\text{(sum over both signs of }g_n)
+\end{equation}
+(checked against the first $10^6$ zeros: differences $-1.9\times10^{-10}$ at $a=0.25$, $t=20$;
+$4.8\times10^{-13}$ at $a=0.25$, $t=g_1$, where $\tau=8.0338$). The mean of $\tau_a$ is $\log(t/2\pi)$, that is
+$2\pi$ times the mean density of zeros: the time delay averages to the Heisenberg time \THM\ (asymptotic
+statement: the uniform mean of $\tau_a$ over $t$ is $\log(t/2\pi)+O(1/t)$; it is the leading term, not an
+exact dictionary). The ratio of width
+to spacing is $\Gamma/D=(a/\pi)\log(t/2\pi)$: $0.13$ at $t=g_1$ and $0.81$ at $t=10^3$ for $a=\tfrac12$; the
+resonances overlap ($\Gamma>D$) above $t=2\pi\e^{2\pi}=3364$ for $a=\tfrac12$.
+
+\subsection{Energy forms}
+
+The bridge kernel is the de Branges kernel of $E_a$:
+\begin{align}
+K_a(w,z)&=\frac{\overline{E_a(w)}E_a(z)-\overline{E_a^{\#}(w)}E_a^{\#}(z)}{2\pi\ii(\bar w-z)}
+=\frac1\pi A_a(z)\overline{A_a(w)}\,\frac{m_a(z)-\overline{m_a(w)}}{z-\bar w},\label{eq:K}\\
+4\pi(\im z)\,K_a(z,z)&=|E_a(z)|^2\bigl(1-|S_a(z)|^2\bigr)\qquad\text{(flux balance)},\label{eq:flux}\\
+W_a(t):=\pi K_a(t,t)&=|\xi(s)|^2\re\frac{\xi'}{\xi}(s)=\tfrac12|E_a(t)|^2\tau_a(t)=A_a(t)^2m_a'(t),\quad s=\tfrac12+a+\ii t,\label{eq:W}\\
+E_+(t,h)-E_-(t,h)&=\frac{W_h(t)}{h}=\frac{|\Xi(t+\ii h)|^2\,\tau_h(t)}{2h}.\label{eq:Epm}
+\end{align}
+Here $E_\pm(t,h)$ are the author's even and odd boundary energies, defined in his catalogue as follows: fix a
+boundary shift $b$ with $h<b$ (he uses $b=\tfrac12$), let $P_b(u,v)=(\pi/b)K_b(v,u)$ be the normalised bridge kernel at real arguments and $\omega_{b,h}(r)=\pi r\sin(\pi h/b)\sinh(\pi r/b)\big/\bigl(bh\,[\cosh(\pi r/b)+\cos(\pi h/b)]^2\bigr)$
+the strip-Poisson weight on $r\ge0$; then
+$E_\pm(t,h)=\int_0^\infty\omega_{b,h}(r)\,\tfrac14\bigl[P_b(t-r,t-r)+P_b(t+r,t+r)\pm2P_b(t-r,t+r)\bigr]\dd r$,
+the weighted norms of the even and odd parts of the kernel sections at $t\pm r$. Only their difference is used
+in this paper. All are \IDN\ (checked to
+$4\times10^{-30}$ and $2\times10^{-23}$ here, and to $10^{-44}$ in the author's own stress test). \emph{The same
+identities hold with any real entire function of the same decay in place of $\Xi$, including the
+Davenport--Heilbronn function.}
+
+Three readings of the bridge energy follow, each an identity:
+\begin{enumerate}
+\item \emph{Stored energy.} By Foster's reactance theorem~\cite{Foster} the time-averaged energy stored in a
+ lossless one-port of reactance $m_h$ driven with amplitude $A_h(t)$ is $\tfrac14A_h^2m_h'=\tfrac\pi4K_h(t,t)=\tfrac h4(E_+-E_-)$
+ (\THM\ for lossless one-ports; the application to $\xi$ is an exact dictionary). In scattering language,
+ $W_a=\tfrac12|E_a|^2\tau_a$ is time delay times flux.
+\item \emph{Flux balance at complex frequency.} \eqref{eq:flux}: for a drive growing as $\e^{bt}$, incoming minus
+ outgoing power. $K_a(z,z)\ge0$ is passivity.
+\item \emph{Gram matrix of resonance states.} For zeros on the line, $K_a(w_n,w_n)=|\xi(\tfrac12+2a+\ii g_n)|^2/(4\pi a)$
+ at $w_n=g_n-\ii a$, and the normalised overlap of two resonance states is $2a/|2a+\ii(g_m-g_n)|$ (0.072 for
+ the first two zeros at $a=\tfrac14$): a Cauchy (Pick) matrix.
+\end{enumerate}
+$E_+$ and $E_-$ separately have no such reading. The sign statements remain \EQV\ for $a<\tfrac12$.
+
+\subsection{The central statement}\label{sec:central}
+
+Let $a>0$. Consider the following properties of $E_a$.
+\begin{description}[leftmargin=3.2em,labelwidth=2.6em,itemsep=0.05em]
+\item[(HB)] $|E_a^{\#}(z)|<|E_a(z)|$ for $\im z>0$.
+\item[(S)] $S_a$ is analytic in $\Cp$ with $|S_a|<1$ there (no growing mode; a passive lossless one-port).
+\item[(N)] $m_a$ is analytic in $\Cp$ with $\im m_a>0$ (Nevanlinna; an R-function in Wigner's sense).
+\item[(W)] $m_a$ has only real simple poles $t_n$ with positive reduced widths $w_n$, and
+ $m_a(z)=\alpha z+\beta+\sum_nw_n\bigl(\tfrac1{t_n-z}-\tfrac{t_n}{1+t_n^2}\bigr)$ with $\alpha\ge0$, $\beta$ real.
+ (For a general $E$ the terms $\alpha z+\beta$ can be present: $E(z)=1-\ii z$ gives $m(z)=z$. For $E_a$ they are
+ absent: $m_a$ is odd, so $\beta=0$ and the sum takes the form \eqref{eq:pf}; and
+ $S_a(\ii y)=\xi(\tfrac12+y-a)/\xi(\tfrac12+y+a)\to0$ as $y\to\infty$, so $m_a(\ii y)\to\ii$ and $\alpha=0$.)
+\item[(K)] $K_a$ is positive semidefinite on $\Cp$ (positive energy form).
+\item[(H)] a canonical-system Hamiltonian $H_a(t)\ge0$ on an interval $[0,t_1)$, $t_1\le\infty$, in the sense
+ of Proposition~\ref{prop:CS} exists: the solution of \eqref{eq:CSgen} starts at $(A_a,B_a)$ and its kernel
+ $J(t;z,z)$ tends to zero at $t_1$ (a Krein string with non-negative mass distribution; a passive transmission
+ line). The form $\mathrm{diag}(1/\gamma_a,\gamma_a)$ with a function $\gamma_a$ is not part of (H).
+\item[(T)] $\tau_a(t)>0$ for all real $t$ (positive time delay; $E_-\le E_+$ at thickness $h=a$).
+\item[(I)] for every real $\omega$, $\cos\omega\,A_a+\sin\omega\,B_a$ has only real simple zeros, and the zeros
+ of $A_a$, $B_a$ interlace.
+\end{description}
+
+\begin{theorem}[classical]\label{thm:A}
+Let $E$ be entire with no real zeros, with no common zero of $E$ and $E^{\#}$ in $\Cp$, and with $E^{\#}$ not a
+constant multiple of $E$. Then {\rm(HB)}, {\rm(S)}, {\rm(N)}, {\rm(W)}, {\rm(K)} are equivalent, and each
+implies {\rm(H)}, {\rm(T)}, {\rm(I)}. {\rm(H)} implies {\rm(HB)} when $\det H$ is not almost everywhere zero
+(the converse quoted after Proposition~\ref{prop:CS}). The Hamiltonian in {\rm(H)} is diagonal when
+$E^{\#}(z)=E(-z)$.
+\end{theorem}
+
+\begin{theorem}[unconditional range]\label{thm:B}
+For every $a\ge\tfrac12$ all of {\rm(HB)}--{\rm(I)} hold for $E_a$.
+\end{theorem}
+
+\begin{theorem}[threshold]\label{thm:C}
+For $a>0$, the strict inequality {\rm(HB)} holds for $E_a$ if and only if $a\ge\Delta$. If a zero with
+displacement exactly $a$ exists, $E_a$ has real zeros and {\rm(HB)} still holds in the open half-plane.
+\end{theorem}
+
+\begin{theorem}[equivalents of RH]\label{thm:D}
+Each of the following is equivalent to RH: {\rm(HB)} for all $a>0$; {\rm(S)} for all $a>0$; {\rm(N)} for all
+$a>0$; {\rm(W)} for all $a>0$; {\rm(K)} for all $a>0$; {\rm(T)} for all $a>0$; {\rm(I)}
+for all $a>0$. RH implies {\rm(H)} for all $a>0$; conversely, {\rm(H)} for all $a>0$ with $\det H_a$ not almost
+everywhere zero implies RH. For one fixed $a\in(0,\tfrac12)$, {\rm(HB)} is equivalent to the zero-free
+half-plane $\re s>\tfrac12+a$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+(HB)$\Leftrightarrow$(S): a zero of $E$ in $\Cp$ would contradict $|E^{\#}|<|E|$, so $S$ is analytic and
+$|S|<1$. Conversely, if $S$ is analytic in $\Cp$ and $E,E^{\#}$ have no common zero there, $E$ has no zero in
+$\Cp$ and $|S|<1$ is (HB). (S)$\Leftrightarrow$(N): $\im m=(1-|S|^2)/|1+S|^2$. (N)$\Leftrightarrow$(W):
+Nevanlinna's integral representation; $m$ is meromorphic and real on the axis, so the measure is a sum of point
+masses $w_n$ at real poles; conversely $\im\,1/(t_n-z)=\im z/|t_n-z|^2>0$ (Wigner~\cite{Wigner51}).
+(W)$\Rightarrow$(K): the Nevanlinna kernel of $m$ is $\alpha+\sum_nw_n/((t_n-z)(t_n-\bar w))$ with $\alpha\ge0$, a sum of positive
+rank-one kernels, and $K=\tfrac1\pi A(z)\overline{A(w)}N_m(z,w)$ by \eqref{eq:K}. (K)$\Rightarrow$(HB):
+$K(z,z)=(|E|^2-|E^{\#}|^2)/(4\pi\im z)\ge0$ gives $|E^{\#}|\le|E|$; a zero of $E$ in $\Cp$ would then be a
+common zero, which is excluded, and the maximum principle gives strict inequality. (W)$\Rightarrow$(T):
+$m'=\sum w_n/(t_n-t)^2>0$ and $\varphi'=m'/(1+m^2)$. (HB)$\Rightarrow$(I): the Hermite--Biehler theorem
+(e.g.\ Levin~\cite{Levin}, ch.~VII). (HB)$\Rightarrow$(H): Proposition~\ref{prop:CS}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:B} and \ref{thm:C}]
+(Lagarias~\cite{Lagarias05}, Lemmas 2.1, 6.1 and Theorem 2.1; Suzuki~\cite{Suzuki12}, Prop.~1.2;
+\cite{Suzuki21}, Prop.~4.3; reproduced.) In the Hadamard product of $\xi$ pair the zero $\tfrac12+b+\ii g$ with
+$\tfrac12-b+\ii g$. With $\sigma=\re s-\tfrac12>0$, $T=\im s-g$, $u=\sigma+a$, $v=\sigma-a$, the paired factor of
+$|\xi(s+a)|^2/|\xi(s-a)|^2$ is
+\[
+\frac{(u^2-b^2)^2+2T^2(u^2+b^2)+T^4}{(v^2-b^2)^2+2T^2(v^2+b^2)+T^4}.
+\]
+$u^2>v^2$ always, and $(u^2-b^2)^2\ge(v^2-b^2)^2$ when $a\ge|b|$ (it is $(u^2-v^2)(u^2+v^2-2b^2)\ge0$ with
+$u^2+v^2=2\sigma^2+2a^2$). So every factor is $\ge1$, with strict inequality overall, when $a\ge\Delta$; since
+$|b|<\tfrac12$ for every zero, $a\ge\tfrac12$ suffices. Conversely, for $a<\Delta$ there is a zero with $b>a$;
+$E_a$ vanishes at $g+\ii(b-a)\in\Cp$ and the strict inequality fails there. The remaining properties for
+$a\ge\tfrac12$ follow from Theorem~\ref{thm:A}; for $a=\tfrac12$ the hypotheses of Theorem~\ref{thm:A} hold
+because $\zeta$ has no zero on $\re s=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+RH is $\Delta=0$, so by Theorem~\ref{thm:C} it is (HB) for all $a>0$. Under RH the zeros of $E_a$ are at
+$g-\ii a$ and those of $E_a^{\#}$ at $g+\ii a$, so the hypotheses of Theorem~\ref{thm:A} hold for every $a>0$
+and RH gives (S), (N), (W), (K), (H), (T), (I) for all $a>0$. Conversely, suppose a zero with $b>0$ exists at
+height $g$. Only finitely many zeros share that height, so for all but finitely many $a\in(0,b)$ the zero of
+$E_a$ at $z_0=g+\ii(b-a)$ is not a zero of $E_a^{\#}$. For such $a$, $S_a$ has a pole at $z_0$, so (S) fails;
+$m_a=\ii(1-S_a)/(1+S_a)$ takes the value $-\ii$ there, so (N) and (W) fail; and
+$K_a(z_0,z_0)=-|E_a^{\#}(z_0)|^2/(4\pi(b-a))<0$, so (K) fails. (H): RH gives (HB) and then (H) by
+Proposition~\ref{prop:CS}; in the other direction, by the converse quoted after Proposition~\ref{prop:CS}, (H)
+at $a$ with $\det H_a$ not almost everywhere zero gives (HB) at $a$. (Suzuki~\cite{Suzuki21}, Theorem 2.4,
+gives a criterion of this kind for the powers $E_a^\nu$, $\nu a>1$, in terms of determinants together with the
+limit condition at infinity; it is not a statement about $E_a$ itself for $a\le1$.) (T): under RH every term of
+$\varphi_a'(t)=\sum_\rho(\tfrac12+a-\beta)/((\tfrac12+a-\beta)^2+(t-g)^2)$ is positive; if a zero $\beta_0+\ii g_0$
+with $\beta_0>\tfrac12$ exists, put $t=g_0$ and let $\tfrac12+a$ increase to $\beta_0$: that term tends to
+$-\infty$ and the rest stays bounded. This is the statement ``$\re\xi'/\xi>0$ for $\re s>\tfrac12$''
+(Hinkkanen~\cite{Hinkkanen}, Lagarias~\cite{Lagarias99}) and the modulus-monotonicity
+criterion~\cite{SondowDumitrescu}. (I): one direction is the Hermite--Biehler theorem; in the other,
+$A_a\to\Xi$ locally uniformly as $a\to0$ and Hurwitz's theorem gives real zeros of $\Xi$.
+\end{proof}
+
+\begin{remark}[Limits of the statement]\label{rem:limits}
+(i) (T) at one fixed $a$ does not imply (HB): $X(z)=(z^2+b^2)\sin(\pi Lz)/(\pi Lz)$ with $b=0.3$, $L=10$,
+$a=0.1$ has $\min_t\varphi'=19.03>0$ on the real axis (time delay $\tau=2\varphi'\ge38.07$) while $S$ has a pole
+at $0.2\ii\in\Cp$ \THM\ (closed form). (ii) At one fixed $a<\Delta$, properties (S), (N), (W), (K) are not excluded by the argument above if
+every zero of $E_a$ in $\Cp$ is cancelled by a zero of $E_a^{\#}$ at the same point (aligned pairs with
+displacements $b$ and $|b-2a|$ at one height). This cannot happen for all $a$ at once, which is why
+Theorem~\ref{thm:D} is stated for all $a>0$. (iii) Every identity used is generic: it holds for control
+functions with off-line zeros, where the positivity statements fail exactly below the displacement of the zero
+(Section~\ref{sec:control}; Table~\ref{tab:DH}).
+\end{remark}
+
+\begin{proposition}[finite window; \THM]\label{prop:window}
+If every zero $\rho$ of $\zeta$ with $|\im\rho|\le T$ is on the line, then $\varphi_a'(x)>0$ for all $a>0$ and
+$|x|\le T-\tfrac12$.
+\end{proposition}
+\begin{proof}
+$\re(\xi'/\xi)(s)=\sum_\rho\re\,1/(s-\rho)$, summed in pairs $\rho=\tfrac12+b+\ii g$, $1-\bar\rho=\tfrac12-b+\ii g$.
+With $s=\tfrac12+a+\ii x$ and $T'=x-g$ the pair contributes
+\[
+\frac{a-b}{(a-b)^2+T'^2}+\frac{a+b}{(a+b)^2+T'^2}=\frac{2a\,(a^2-b^2+T'^2)}{((a-b)^2+T'^2)((a+b)^2+T'^2)},
+\]
+which is positive when $T'^2>b^2-a^2$, in particular when $b=0$ or $|T'|\ge\tfrac12$ (since $|b|<\tfrac12$).
+\end{proof}
+\noindent With the verified height of
+about $3\times10^{12}$, \emph{every positivity observed for $\xi$ in this paper follows from known
+verification}.
+
+\subsection{The same statement in four vocabularies}
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}
+\toprule
+Vocabulary & Statement equivalent to RH (for all $a>0$) & Where it is a theorem for other reasons\\
+\midrule
+Circuit & the one-port of impedance $m_a$ is passive and lossless; the stored energy $\tfrac\pi4K_a(t,t)$ is
+non-negative at every real frequency & every network of positive inductances and capacitances (Foster)\\
+Nuclear reaction theory & $m_a$ is an R-function with real poles and positive reduced widths; $S_a$ has no pole
+in the upper half-plane & every self-adjoint interior
+Hamiltonian with real boundary condition, in the one-channel (elastic) case (Wigner--Eisenbud; Lane--Thomas)\\
+Wave scattering / horizon & $S_a$ has no growing mode; the time delay is non-negative & every wave equation with
+a positive conserved energy, e.g.\ linear perturbations of Schwarzschild (mode stability)\\
+Canonical system & $H_a(t)\ge0$ exists and is non-degenerate; the string has non-negative mass distribution &
+every Hermite--Biehler function (de Branges)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row is an exact rewriting (\IDN\ between vocabularies; Theorem~\ref{thm:A}). In the right-hand column
+positivity is the consequence of an operator given in advance. For $E_a$ with $a<\tfrac12$ no such operator is
+given, and positivity is the statement equivalent to RH.
+
+\paragraph{Wigner's causality bound at zero channel radius.} Wigner's bound for s-waves is
+$\dd\delta/\dd k\ge-a_c+\sin(2(\delta+ka_c))/(2k)$ (Section~\ref{sec:rmatrix}). At $a_c=0$ it reads
+$\dd\delta/\dd k\ge\sin(2\delta)/(2k)$, not $\dd\delta/\dd k\ge0$: the second term comes from the factor $k$ in
+the penetrability and does not vanish with the channel radius. The exact counterpart for the two-rail system
+is
+\begin{equation}\label{eq:wignerbound}
+\varphi_a'(t)\ \ge\ \frac{\sin(2\varphi_a(t))}{2t}\qquad(t>0),
+\end{equation}
+\THM\ under (W), a consequence of passivity. Proof: under (W), $m_a(z)=zF(z^2)$ with
+$F(Z)=\sum_{t_n>0}2w_n/(t_n^2-Z)$ and $F'(Z)=\sum2w_n/(t_n^2-Z)^2>0$; then $m_a'=F+2t^2F'$,
+$\sin2\varphi_a=2m_a/(1+m_a^2)$, and
+$\varphi_a'-\sin(2\varphi_a)/(2t)=2t^2F'(t^2)/(1+m_a^2)\ge0$. This is a different inequality from (T): it is
+stronger where $\sin2\varphi_a>0$ and weaker where $\sin2\varphi_a<0$. Whether \eqref{eq:wignerbound} for all
+$a>0$ implies RH was not examined; it is \emph{not} listed among the equivalents. \NUM\ (check of the
+inequality inside the verified range): on $0.5\le t\le60$, step $0.37$, the minimum of the left side minus the
+right side is $+2.1\times10^{-5}$ ($a=\tfrac12$), $+9.6\times10^{-6}$ ($a=\tfrac14$) and $+3.7\times10^{-6}$
+($a=0.1$), each at $t=0.5$, where the margin vanishes like $t^2$.
+
+\subsection{If RH is proved}\label{sec:ifproved}
+
+Suppose the proof of RH described in Section~\ref{sec:alpoge-intro} (formal proof announced 20 November 2026;
+recompiled and kernel-checked by independent parties on 21 November 2026; no complete human reading reported
+as of 24 November 2026) is accepted. Then:
+\begin{itemize}
+\item $\Delta=0$ and every item of Theorem~\ref{thm:D} is a theorem for every $a>0$: $S_a$ is inner, $m_a$ is an
+ R-function, $K_a$ is a positive kernel, $E_-\le E_+$ for all $t$ and $0<h<\tfrac12$, every resonance of $S_a$
+ has width exactly $2a$.
+\item $H_a(t)\ge0$ in the sense of Proposition~\ref{prop:CS} exists for every $a>0$ (its diagonal form with a
+ function $\gamma_a$ stays unproved for $a\le1$), and the limit string $\gamma_0$ with Weyl function $-\Xi'/\Xi$
+ is a positive Krein string whose spectra are the squared zeros of $\Xi$ and of $\Xi'$. A self-adjoint operator
+ with the zeros as spectrum then exists by de Branges--Krein theory. Such existence is automatic for any real
+ sequence (a diagonal operator suffices); it is not an independent construction.
+\item Still not available: a proved formula for $\gamma_a$ when $a\le1$; a construction of $H_a$ from the primes
+ that does not pass through the zeros; any operator whose self-adjointness is established first and RH deduced
+ from it.
+\item None of the identities of this model contributes to such a proof, and the numbers in this paper would be
+ unchanged. Unless that proof itself proceeds through one of these positivity statements (not examined),
+ passivity would be a corollary of RH and not a reason for it. The place to check this is Rubinstein's
+ guide~\cite{RubinsteinPage}, which reduces RH to one ``main inequality'' for a weighted sum over prime powers;
+ whether that inequality is a positivity statement of the kind (K) or (T) was not examined.
+\item The same announcement covers GRH for Dirichlet $L$-functions. On the same conditional footing the two end
+ points $\omega=0,\tfrac\pi2$ of the mod-5 pencil of Section~\ref{sec:coupling} are passive for every $a>0$ at
+ all heights, and the loss of passivity for intermediate mixing angles is then a statement about linear
+ combinations only.
+\end{itemize}
+
+\subsection{Energy average, strength function, optical model}\label{sec:optical}
+
+\THM\ (Poisson integral; the Lorentzian energy average of the optical model,
+cf.~\cite{FeshbachPorterWeisskopf}): if $S$ is bounded and analytic in $\Cp$, then
+$\int S(t')\,\tfrac{I/\pi}{(t-t')^2+I^2}\,\dd t'=S(t+\ii I)$. For a function violating (S) the left side is still
+defined and differs from the right side. \NUM: for $\Xi$ at $a=\tfrac12$, $t=30.003$, $I=1$ the two sides
+differ by $1.3\times10^{-5}$ (quadrature tail bound $4.2\times10^{-4}$); for Davenport--Heilbronn at
+$t=85.703$, $I=0.5$ by $9.0\times10^{-5}$ at $a=0.4$ (passive) and by $0.569$ at $a=0.2$ (not passive).
+
+For $\Xi$, by Stirling's formula and with the zeta ratio set to 1,
+\begin{equation}\label{eq:optical}
+\langle S_a\rangle(t)\approx\Bigl(\frac{t}{2\pi}\Bigr)^{-a}\e^{\ii\pi a/2},\qquad
+\pi s(t)=\frac{1-r^2}{1+2r\cos(\pi a/2)+r^2},\quad r=\Bigl(\frac t{2\pi}\Bigr)^{-a},
+\end{equation}
+where $s(t)$ is the strength function (reduced width per unit $t$). No error term is proved. \NUM: measured
+$\pi\sum w_n/\text{length}$ against the average of $(1-|S|^2)/|1+S|^2$ at $t+3\ii$: $0.27986/0.27986$
+($a=0.1$), $0.62786/0.62785$ ($a=0.25$), $0.91805/0.91806$ ($a=0.5$) in $1000<t<3000$. The transmission
+coefficient $1-|\langle S\rangle|^2=1-(t/2\pi)^{-2a}$ tends to 1: the two-rail system becomes ``black'' as $t$
+grows, with limit strength $\pi s=1$. \emph{Falsifier}: a systematic deviation growing with $t$.
+
+\subsection{An explicit effective Hamiltonian}\label{sec:heff}
+
+For rank-one coupling, $S=(1+\ii m)/(1-\ii m)$ with $m=v^{T}(H-E)^{-1}v$ has its poles at the eigenvalues of
+\begin{equation}
+H_{\rm eff}=H-\ii\,vv^{T},\qquad H=\mathrm{diag}(e_n),\qquad v_n=\sqrt{w_n},
+\end{equation}
+the one-channel case of the effective Hamiltonian $H-\ii\pi WW^\dagger$ of compound-nucleus
+theory (Mahaux--Weidenm\"uller~\cite{MahauxWeidenmuller}; used with a random $H$ in~\cite{VWZ}) \IDN\ (of form). \NUM: with the 1517 levels $e_n$ (zeros of $A_a$) below $t=2000$, their
+reduced widths, the level set symmetrised to $\pm e_n$, and the far levels represented by 600 pseudo-levels
+with strength from \eqref{eq:optical} (matrix size 4234), every eigenvalue with $0<\re E<1000$ lies within
+$1.6\times10^{-6}$ ($a=\tfrac14$) or $5.2\times10^{-5}$ ($a=\tfrac12$) of $g_n-\ii a$, one per zero (649 zeros);
+imaginary parts between $-0.2500009$ and $-0.2499984$ for $a=\tfrac14$ (Figure~\ref{fig:heff}). This is a
+consistency check of the realisation ``real levels plus one decay channel'': the $e_n$ and $w_n$ were computed
+from $\xi$ itself, so it is not an independent computation of zeros. \emph{Falsifier}: a missing or extra
+eigenvalue, or one off the line $\im E=-a$ beyond truncation error.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{horizon_model_fig2_resonances.png}\hfill
+\includegraphics[width=0.49\textwidth]{coupled_fig3_time_delay_DH.png}
+\caption{Left: eigenvalues of the effective Hamiltonian $H_{\rm eff}=\mathrm{diag}(e_n)-\ii vv^T$ against
+$g_n-\ii a$. Right: time delay $\tau_a(t)$ of the Davenport--Heilbronn two-rail system near its first off-line
+zero ($g=85.6993$, displacement $b=0.30852$): negative at the zero for $a<b$, positive for $a>b$. \NUM}
+\label{fig:heff}
+\end{figure}
+
+\subsection{Stability under coupling}\label{sec:coupling}
+
+\paragraph{Rotation of the rails.} All members of the pencil $\cos\omega\,A_a+\sin\omega\,B_a$ have only real
+zeros if and only if $E_a$ is Hermite--Biehler (within the class at hand). So ``the coupled pair of rails is
+stable under every real rotation of the coupling'' is \EQV\ (all $a>0$) and \THM\ for $a\ge\tfrac12$. The pencil
+is the family of self-adjoint boundary conditions of the canonical system.
+
+\paragraph{Where passivity is lost: Davenport--Heilbronn.} \NUM\ Table~\ref{tab:DH} gives the four indicators
+of the dictionary for the Davenport--Heilbronn two-rail system in the window $84.5<t<87$. All four change sign
+together between $a=0.305$ and $0.309$, at $a=b=0.3085171825$. In the window $0<t<100$ this system is passive
+exactly for $a\ge0.30852$; up to $t=1000$ (28 off-axis pairs located, largest displacement $0.36953058$ at
+$g=240.40467$) exactly for $a\ge0.36953$. The loss of passivity is the off-line zero itself: at $a<b$ the
+resonance of width $2(a-b)<0$ is a pole of $S_a$ in $\Cp$. The dictionary detects the zero and adds nothing to
+it.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$a$ & $\min_t\varphi_a'(t)$ & $|S_a|$ at a test point of $\Cp$ & $\im m_a$ there & $K_a(z,z)/|E_a(z)|^2$ there\\
+\midrule
+0.01 & $-0.2018$ & 1.078 & $-0.0377$ & $-0.0867$\\
+0.10 & $-2.2627$ & 1.693 & $-0.2575$ & $-1.4255$\\
+0.20 & $-7.0789$ & 2.117 & $-0.3609$ & $-5.1059$\\
+0.30 & $-115.51$ & 1.059 & $-0.0870$ & $-2.2659$\\
+0.305 & $-282.43$ & 1.007 & $-0.0175$ & $-0.6274$\\
+0.309 & $+0.6589$ & 0.817 & $+0.8284$ & $+0.5296$\\
+0.32 & $+0.6807$ & 0.592 & $+2.0680$ & $+1.0330$\\
+0.40 & $+0.8340$ & 0.297 & $+0.8955$ & $+1.4510$\\
+0.50 & $+1.0111$ & 0.504 & $+0.5115$ & $+1.1876$\\
+\bottomrule
+\end{tabular}
+\caption{Davenport--Heilbronn function, window $84.5<t<87$ around the off-line zero at $g=85.6993484854$,
+$b=0.3085171825$. Test point: $z=g+0.03+\ii(b-a)/2$ for $a<b$, $g+0.03+0.05\ii$ for $a>b$. \NUM}
+\label{tab:DH}
+\end{table}
+
+\paragraph{Two passive systems coupled by a mixing angle.} Let $\chi$ be the character mod 5 with
+$\chi(2)=\ii$, $Z(z)$ the real entire function built from $\Lambda(\tfrac12+\ii z,\chi)$, and
+$X_\omega(z)=\cos\omega\,Z(z)+\sin\omega\,Z(-z)$. At $\omega=0$ and $\tfrac\pi2$ these are the two Dirichlet
+$L$-functions (all zeros with $0<\re z<5000$ found real: 5799 and 5801 sign changes; passive for every $a>0$
+in this range; at all heights if GRH for Dirichlet $L$-functions holds, which is part of the announcement of
+Section~\ref{sec:alpoge-intro}); $\omega=\tfrac\pi4$ is the Davenport--Heilbronn function. \NUM\ (real zeros counted by sign
+changes on a grid of step 0.004 in 128-bit ball arithmetic; off-axis pairs from positive minima and negative
+maxima; not rigorous zero counts):
+
+\begin{center}\small
+\begin{tabular}{rrrrl}
+\toprule
+$T$ & real zeros at $\tfrac\pi4$ & off-axis fraction at $\tfrac\pi4$ & mean over $\omega$ & $\omega$-interval around 0 with no off-axis pair\\
+\midrule
+200 & 122 & 5.8\,\% & 15.6\,\% & $(-0.0276,\ 0.1687)$\\
+1000 & 848 & 6.2\,\% & 14.7\,\% & $(-0.0011,\ 0.0252)$\\
+5000 & 5295 & 8.7\,\% & 14.6\,\% & $(-0.0007,\ 0.0057)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the range computed ($T\le5000$), the set of mixing angles for which the coupled system is passive up to
+height $T$ shrinks towards the two uncoupled points as $T$ grows. Whether it shrinks to the two points alone
+as $T\to\infty$ is an extrapolation that is not made here. Mechanism proposed, not proved: the zeros of $Z(z)$
+and $Z(-z)$ do not interlace, and for polynomials a pencil of two functions with non-interlacing real zeros
+cannot stay real-rooted for all real coefficients (Hermite--Kakeya--Obreschkoff criterion; statement confirmed
+by search, no reference re-read; its extension to entire functions of order 1 was not checked, and it gives
+``some $\omega$ has non-real zeros'', not ``every small $\omega$''). No statement for $T\to\infty$ is proved
+here; Bombieri and
+Hejhal~\cite{BombieriHejhal} prove, under hypotheses not re-checked here, that almost all zeros of such
+combinations lie on the line asymptotically, and the measured fraction is not yet decreasing at these heights.
+\emph{Falsifier}: an interval of $\omega$ around 0 that stops shrinking.
+
+\paragraph{Archimedean rail against prime rail.} In \eqref{eq:archfin} neither rail is passive alone:
+$\mathrm{arch}_a(t)<0$ for $t<6.3$; $\mathrm{fin}_a(t)<0$ on a fraction $0.78$ to $0.47$ of $0\le t\le3000$ for
+$a$ from $0.05$ to $2$. Coupling them with a weight, $\varphi'_\lambda=\mathrm{arch}_a+\lambda\,\mathrm{fin}_a$
+($\lambda=1$ is $\xi$), the delay is non-negative on $0\le t\le3000$ exactly for
+$\lambda_-(a)\le\lambda\le\lambda_+(a)$ \NUM:
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$a$ & 0.05 & 0.1 & 0.25 & 0.5 & 1 & 2\\
+\midrule
+$\lambda_-$ (binding at $t=0$) & 0.99907 & 0.99802 & 0.99411 & 0.98536 & 0.96028 & 0.88195\\
+$\lambda_+$ (binding at $t\approx17.7$) & 1.02289 & 1.04683 & 1.12548 & 1.28271 & 1.72804 & 3.59060\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\lambda_+-1\approx0.46\,a$ and $1-\lambda_-\approx0.019\,a$ for small $a$: the window closes linearly onto
+$\lambda=1$ as the thickness goes to zero. Passivity of the sum is a balance without slack in the regime that
+carries RH. Scope: criterion (T) only (necessary, not sufficient, at fixed $a$), $t\le3000$, step $0.02$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{coupled_fig4_pencil_fraction.png}\hfill
+\includegraphics[width=0.49\textwidth]{coupled_fig6_lambda_window.png}
+\caption{Left: fraction of off-axis zeros of the mod-5 pencil $X_\omega$ as a function of the mixing angle.
+Right: window of the weight $\lambda$ of the prime rail for which $\mathrm{arch}_a+\lambda\,\mathrm{fin}_a\ge0$
+on $0\le t\le3000$, as a function of $a$. \NUM}
+\label{fig:coupling}
+\end{figure}
+
+% =====================================================================
+\section{The nucleus}\label{sec:nucleus}
+
+\subsection{Uranium-238: data}
+
+Ground-state numbers (IAEA LiveChart of Nuclides, ENSDF and AME2020 values, retrieved 24 November 2026; see
+Appendix~\ref{app:data}): $Z=92$, $N=146$, $J^\pi=0^+$; natural abundance $99.2742(10)\,\%$; r.m.s.\ charge
+radius $5.8571(33)$~fm; binding energy per nucleon $7570.1262(63)$~keV (total $1801.690$~MeV); half-life
+$4.468(6)\times10^9$~y; $Q_\alpha=4269.86$~keV; spontaneous-fission branch $5.45(7)\times10^{-5}\,\%$;
+$S_n(^{238}\mathrm U)=6153.72$~keV; $S_n(^{239}\mathrm U)=4806.38(17)$~keV; first $2^+$ level at $44.915$~keV;
+quadrupole deformation $\beta_2=0.286$ (computed from $B(E2)$). Decay widths $\hbar\ln2/T_{1/2}$:
+$\Gamma_\alpha=3.24\times10^{-33}$~eV, $\Gamma_{\rm SF}=1.76\times10^{-39}$~eV. The liquid-drop formula gives
+$1789.9$~MeV for the binding energy against the measured $1801.69$~MeV with one textbook coefficient set
+($a_V=15.5$, $a_S=16.8$, $a_C=0.72$ with $Z(Z-1)$, $a_{\rm sym}=23$, pairing $34A^{-3/4}$, all in MeV); other
+textbook sets give $1804$ to $1812$~MeV.
+
+s-wave neutron resonances (\U{238}${}+n$, $J^\pi=\tfrac12^+$ states of \U{239}): evaluated mean spacing
+$D_0=21.19\pm0.55$~eV, a model-corrected number (the evaluators added 22 to 27 levels inferred from a
+Porter--Thomas fit; the mean spacings of the rows actually in the file are $21.97$~eV in 0--2.5~keV, $21.55$~eV
+in 0--10~keV and $22.35$~eV in 0--20~keV; the other evaluation quoted in this paper gives $20.3\pm0.6$~eV,
+$1.1$ standard deviations lower); strength function $S_0=(1.025\pm0.047)\times10^{-4}$ over 0--20~keV; mean radiative
+width $23.3$~meV; effective scattering radius $9.48$~fm (Derrien et al.~\cite{Derrien}). $\Gamma/D_0$ is
+$1.2\times10^{-3}$ at 10~eV and $4.5\times10^{-3}$ at 1~keV: the resonances are isolated.
+
+Resonance parameters: ENDF/B-VIII.0~\cite{ENDF8}, MAT 9237, resolved range (Reich--Moore) $10^{-5}$~eV to
+20~keV: 926 rows with $l=0$ (895 in $(0,20\text{ keV}]$) and 2419 with $l=1$. First s-wave levels: $6.674$,
+$20.872$, $36.683$, $66.030$, $80.752$, $102.563$~eV.
+
+\paragraph{A caveat that limits every nuclear entry of this paper.} The evaluators state~\cite{Derrien} that
+the full resonance set ``should not be used for a statistical study'', because unobserved weak resonances were
+added at random so that the set conforms to the Wigner distribution of spacings and the Porter--Thomas
+distribution of reduced widths. Below 2.5~keV, 93 resonances are observed with more than 99\,\% probability of
+being s-wave, and 22 to 27 weak levels are estimated missing. Agreement of this file with GOE and
+Porter--Thomas is therefore partly built in. The independent evidence for GOE statistics in nuclei is the
+nuclear data ensemble of Haq, Pandey and Bohigas~\cite{HPB,BHP83}.
+
+Three further limits, found on the file itself. (i) Even in 0--2.5~keV the 114 $l=0$ rows are not an observed
+complete sequence: 23 of them have $\Gamma_n^0<0.20$~meV, which is the population whose $l$-assignment is
+statistical (a weak resonance cannot be assigned to $l=0$ or $l=1$ by its shape) or which was added; 91 rows
+are strong. The same window holds 290 rows with $l=1$. (ii) The file has 43 $l=0$ levels in 0--1~keV (mean
+spacing $23.5$~eV) against $47.2\pm1.2$ expected from $D_0=21.19\pm0.55$~eV; the GOE number variance at
+$L=47$ is $1.22$, so the shortfall of $4.2$ levels is about $2.5$ standard deviations when both sources are
+combined (about 2 against the file's own mean spacing); completeness is not established inside the file. (iii) The lineage of the evaluation used the $\Delta_3$ statistic to place
+levels, so agreement of $\Delta_3$ with GOE in 0--10~keV is not evidence.
+
+Consequently: the window 0--2.5~keV (114 rows, 91 strong) is the only one from which numbers are quoted as
+observations, and they are quoted with a missing-level-corrected null; 0--10~keV (464 rows) is reported as
+file-internal consistency and not as evidence. The statement that nuclei belong to the orthogonal class rests
+on Dyson's classification and the nuclear data ensemble; the \U{238} file is an illustration compatible with
+it.
+
+\subsection{R-matrix theory: the dictionary}\label{sec:rmatrix}
+
+Configuration space is divided at a channel radius $a_c$. Inside, the Hamiltonian with a real boundary
+condition is self-adjoint with real eigenvalues $E_\lambda$ and real eigenfunctions (time-reversal invariance);
+the reduced-width amplitude $\gamma_\lambda$ is the surface value of the eigenfunction and is real. For one
+channel
+\begin{equation}
+R(E)=\sum_\lambda\frac{\gamma_\lambda^2}{E_\lambda-E},\qquad
+U(E)=\e^{-2\ii ka_c}\,\frac{1+\ii ka_cR}{1-\ii ka_cR}\quad(\text{s-wave}),
+\end{equation}
+and \THM\ for exactly one open channel (Wigner--Eisenbud~\cite{WignerEisenbud},
+Lane--Thomas~\cite{LaneThomas}, Wigner~\cite{Wigner51}): $\im R>0$ for $\im E>0$; $R'(E)>0$ on the real axis
+between poles; $|U|=1$ on the real axis; the poles of $U$ lie in the lower half of the $k$-plane or on the
+positive imaginary $k$-axis (bound states; \U{239} has them, and the file carries 22 negative-energy $l=0$ rows
+for this reason); and Wigner's causality bound~\cite{Wigner55}
+\begin{equation}
+\frac{\dd\delta}{\dd k}\ \ge\ -a_c+\frac{\sin(2(\delta+ka_c))}{2k}
+\end{equation}
+holds. These follow from self-adjointness of the interior Hamiltonian with real boundary conditions and hold
+for \emph{every} such Hamiltonian; they say nothing about where the $E_\lambda$ are.
+
+\paragraph{The idealisation.} The one-channel formulas above are the elastic-only idealisation. The measured
+\U{238}${}+n$ system is not a lossless one-port at the energies used here.
+\begin{itemize}
+\item Radiative capture dominates the low-energy resonances: the mean radiative width is $23.3$~meV, while the
+ neutron width of the 6.674~eV resonance is $1.49$~meV (capture fraction 94\,\%); the mean neutron width
+ $S_0D_0\sqrt{E}=2.17~\text{meV}\times\sqrt{E/\text{eV}}$ reaches the radiative width only near 110~eV. So the
+ elastic collision function has $|U_{nn}|<1$ on the real axis at resonance.
+\item The ENDF file is a Reich--Moore fit, in which the photon channels are eliminated and the level
+ denominators become $E_\lambda-E-\ii\Gamma_\gamma/2$. The reduced one-channel R-function from which the
+ tabulated widths were taken is not real on the real axis and is not a ratio of two real entire functions:
+ it is not in the function class of $m_a$.
+\item The object that is lossless is the full R-matrix over the neutron channel and all photon channels, a
+ real symmetric matrix-valued Herglotz function. The scalar object in the function class of $m_a$ is the
+ one-channel R-function with capture neglected.
+\item The Reich--Moore reduced R-function still has $\im R>0$ in the closed upper half-plane, including the
+ real axis: it is passive but lossy. Its counterpart on the zeta side is $S_a$ read on a horizontal line
+ $\im z=c>0$, where $|S_a|<1$ strictly, not $S_a$ on the real axis \ANA.
+\end{itemize}
+The correspondence ``lossless one-port'' therefore holds between the two-rail system and the formal
+one-channel R-matrix theory, not between the two-rail system and the measured nucleus.
+
+The correspondence with Section~\ref{sec:passive} is: $R\leftrightarrow m_a$ (\IDN\ of function class, for the one-channel R-function with capture neglected: both are
+Weyl--Titchmarsh $m$-functions), $\gamma_\lambda^2\leftrightarrow w_n$ (\IDN\ of definition: residue of the
+R-function), $U\leftrightarrow S_a$ (\ANA\ with exact common algebra, the Cayley transform; the two-rail system
+has channel radius zero and no hard-sphere phase), causality bound $\leftrightarrow$ the pair of inequalities
+$\dd\delta/\dd k\ge\sin(2\delta)/(2k)$ (Wigner at $a_c=0$) and
+$\varphi_a'(t)\ge\sin(2\varphi_a(t))/(2t)$ (\eqref{eq:wignerbound}; \THM\ under (W)); this is not the inequality
+$\tau_a\ge0$ of (T), and it is not shown here to be an equivalent of RH. The limit object is
+\begin{equation}
+\text{RH}\iff R_\zeta(z):=-\frac{\Xi'(z)}{\Xi(z)}=\sum_n\frac1{g_n-z}\ \text{is an R-function with unit reduced widths}
+\end{equation}
+\EQV\ (classical; cf.~\cite{Lagarias99}). This is the bridge-kernel diagonal in another normalisation and
+carries no information beyond RH.
+
+\paragraph{Where the correspondence breaks.} (a) Direction of implication: in the nucleus the operator is given
+first and the Herglotz property follows; for $E_a$ with $a<\tfrac12$ the Herglotz property is the open statement
+and the operator would follow. (b) The function class is generic: any real entire function with real zeros
+gives a Herglotz ratio. (c) $z$ is a wave number, not an energy; the poles of $m_a$ are symmetric under
+$t\to-t$ and unbounded in both directions, whereas a nuclear spectrum is bounded below. (d) The nucleus has many
+channels; the two-rail system has one, so the symmetry of the S-matrix is empty. (e) Loss: the neutron channel
+of \U{238}${}+n$ is lossy because of capture, and the data come from a Reich--Moore fit (paragraph ``The
+idealisation'' above); the two-rail system on the real axis is lossless. (f) Coupling strength. Numbers for
+\U{238} with ENDF conventions ($a_c=8.401$~fm): $\gamma_\lambda^2=0.157,\,0.600,\,1.509,\,0.813,\,0.056,\,1.904$~eV
+for the first six s-wave levels; pole strength $s=\sum\gamma^2/\Delta E=0.030$. The number $\pi s=0.095$ depends
+on the conventional channel radius (it scales as $1/a_c$) and is not the coupling: in
+$U=\e^{-2\ii ka_c}(1+\ii ka_cR)/(1-\ii ka_cR)$ the quantity in the position of the two-rail $\pi s$ is $\pi ka_cs$.
+The convention-free measure is the transmission coefficient $T=1-|\langle U\rangle|^2$. Nucleus:
+$T\approx2\pi S_0\sqrt{E/\text{eV}}=6.4\times10^{-4}$ at 1~eV, $2.0\times10^{-2}$ at 1~keV, $9.1\times10^{-2}$ at
+20~keV ($\pi ka_cs=1.7\times10^{-4}$, $5.5\times10^{-3}$, $2.5\times10^{-2}$). Two-rail system:
+$T=1-(t/2\pi)^{-2a}$ (Section~\ref{sec:optical}), which is $0.55$ at $t=g_1$ and $0.99$ at $t=10^3$ for
+$a=\tfrac12$ and tends to 1. The nucleus is weakly coupled to its neutron channel at these energies; the
+two-rail system is strongly coupled at every height above the first few zeros.
+
+\paragraph{Stability and positive energy for a nucleus.} The nuclear Hamiltonian is bounded below. \U{238} is
+bound against neutron emission ($S_n=6.154$~MeV), proton emission and single $\beta$ decay
+($Q_{\beta^-}=-0.147$~MeV), and not bound against $\alpha$ emission ($Q_\alpha=+4.270$~MeV), fission, or double
+$\beta$ decay to $^{238}$Pu ($Q\approx1.14$~MeV, half-life of order $2\times10^{21}$~y; values from memory, not
+verified): its ground state is a resonance embedded in those continua with total width
+$3.24\times10^{-33}$~eV, long-lived because the dominant channels require tunnelling. Its S-matrix poles lie in
+the lower half of the $k$-plane, apart from bound-state poles on the positive imaginary $k$-axis. \ANA\ with the
+two-rail system, with this break: the nucleus is unstable but causal; an off-line zero with displacement $b>a$
+would be a pole of $S_a$ in the \emph{upper} half-plane, a growing mode, which no decay process produces.
+
+\subsection{Level statistics and symmetry class}\label{sec:stats}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright}p{0.31\textwidth}r>{\raggedright}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}}
+\toprule
+spectrum & $N$ & $\langle r\rangle$ & reading\\
+\midrule
+\U{238} s-wave, 0--2.5 keV, all rows of the file & 114 & $0.509\pm0.029$ & GOE null $0.531\pm0.029$ ($-0.8$ s.d.); GUE null $0.599\pm0.026$ ($-3.4$ s.d.); Poisson null $0.386\pm0.031$ ($+4.0$ s.d.)\\
+\U{238} s-wave, 0--2.5 keV, strong rows only ($\Gamma_n^0\ge0.20$~meV) & 91 & $0.485\pm0.032$ & nulls with 20\,\% of levels missing at random: GOE $0.513\pm0.032$ ($-0.9$ s.d.); GUE $0.564\pm0.032$ ($-2.5$ s.d.)\\
+\U{238} s-wave, 0--10 keV (file-internal, not evidence) & 464 & $0.539\pm0.015$ & GOE null $0.530\pm0.015$; the file was completed by the evaluators to conform to the Wigner law\\
+zeta zeros, $n=10^{12}+(1..10^4)$ & $10^4$ & $0.6000\pm0.0029$ & GUE large-$N$ value $0.5996$ ($+0.1$ s.d.; KS $p=0.73$); GOE value $0.5307$ is 24 s.d.\ away\\
+zeta zeros, $n=1..10^6$ & $10^6$ & $0.60736\pm0.00027$ & exceeds the GUE large-$N$ value by $0.0078\pm0.0003$ (statistical): known finite-height effect~\cite{BBLM}\\
+zeros of $A_a$ at $t\approx10^6$, $a=0.1$ / $0.5$ / $1$ / $2$ & 19070 & $0.663$ / $0.919$ / $0.975$ / $0.9935$ & no Wigner--Dyson class; equally spaced $=1$\\
+\bottomrule
+\end{tabular}
+\caption{Mean nearest-neighbour spacing ratio $\langle r\rangle$, $r_n=\min(s_n,s_{n+1})/\max(s_n,s_{n+1})$
+(Oganesyan--Huse~\cite{OganesyanHuse}); large-$N$ reference values $0.5307$ (GOE), $0.5996$ (GUE) and
+$2\ln2-1=0.3863$ (Poisson) from Atas et al.~\cite{Atas}. Error convention, one for the whole table: for the
+nuclear rows the $\pm$ is the Monte Carlo standard deviation of $\langle r\rangle$ over samples of the same $N$
+from the GOE null (for the strong-rows entry, GOE with 20\,\% of levels removed at random), and each ``s.d.''
+is the distance of the observed value from the mean of the named null in units of that null's own Monte Carlo
+standard deviation at the same $N$. For the zero rows the $\pm$ is the block-bootstrap error of the data
+(scaling the same-$N$ GUE Monte Carlo value $0.028$ at $N=114$ by $N^{-1/2}$ gives $0.0030$ and $0.00030$),
+and distances are in units of it. \NUM. Methods and code validation in
+Appendix~\ref{app:methods}.}
+\label{tab:r}
+\end{table}
+
+Table~\ref{tab:r} and Figure~\ref{fig:nnsd}. Nuclei are in the orthogonal class and the zeros in the unitary
+class; the statement ``nuclear levels and zeta zeros have the same statistics'' is false as stated. On the
+nuclear side the class is fixed by a \THM\ (Dyson's threefold way~\cite{Dyson62}): time-reversal invariance
+together with rotation invariance gives real symmetric matrices in each block of fixed $J^\pi$. For the odd-$A$
+compound system \U{239} (239 fermions, $J=\tfrac12$) one has $T^2=-1$, which without a further symmetry would
+give the symplectic class; it is the conserved angular momentum that puts each $J$ block in the orthogonal
+class (the product of $T$ with a rotation by $\pi$ is an antiunitary operator of square $+1$ on the block, so a
+real basis exists). That the fluctuations of real nuclear spectra then follow the Gaussian orthogonal ensemble
+is an empirical statement, established by the nuclear data ensemble~\cite{HPB,BHP83} (review:~\cite{WeidenmuellerMitchell});
+the Bohigas--Giannoni--Schmit conjecture~\cite{BGS} concerns quantum systems with a chaotic classical limit and
+is linked to compound nuclei, which have no established classical limit, by analogy only. On the zeta side the
+unitary class is a \THM\ only for test functions with Fourier support in $(-1,1)$ under RH
+(Montgomery~\cite{Montgomery}) and otherwise a \NUM\ (Odlyzko~\cite{Odlyzko}; this paper).
+
+What the \U{238} file adds \NUM: it is compatible with the orthogonal class. In 0--2.5~keV all 114 rows give
+$\langle r\rangle=0.509$, $0.8$ standard deviations below the GOE null; the unitary null is $3.4$ standard
+deviations away, but 23 of those rows are weak levels assigned or added with a statistical prior. The 91
+strong rows alone give $0.485$; against nulls in which 20\,\% of the levels are missing at random this is $0.9$
+standard deviations below GOE and $2.5$ below GUE (an independent Monte Carlo by the physics referee of this
+paper gave $0.8$ and $2.7$). That figure, GUE disfavoured at about $2.5$ standard deviations, is the
+discriminating power of this data set without evaluator input. The 0--10~keV numbers are file-internal.
+
+\paragraph{Sensitivity} \NUM\ (600 samples per ensemble, central 114 eigenvalues of $500\times500$ matrices;
+2000 random draws for the data rows). Data, 0--2.5~keV: all rows $0.509$; strong rows $0.485$; random removal
+of 20\,\% of the 114 rows $0.505$ (spread $0.025$); admixture of 3, 6 or 11 randomly chosen $l=1$ rows of the
+file $0.504$, $0.500$, $0.494$ (spread $0.008$ to $0.014$). Nulls at $N=114$: GOE $0.534\pm0.029$, GUE
+$0.601\pm0.028$, Poisson $0.386\pm0.030$; with 20\,\% removed, GOE $0.513\pm0.032$, GUE $0.564\pm0.032$; with 6
+uniformly placed foreign levels added (5\,\%), GOE $0.517\pm0.028$, GUE $0.577\pm0.028$. Missing levels and
+p-wave contamination both move $\langle r\rangle$ towards the Poisson value by $0.02$ to $0.04$, which is the
+size of the difference at issue; the purity of the s-wave sequence depends on the evaluators' Bayesian
+assignment and no test independent of it is available in the file.
+
+\emph{Falsifier} for the nuclear reading: an independent level set without inserted levels with
+$\langle r\rangle$ outside $0.53\pm0.09$ (3 standard deviations) at $N\approx100$, or outside $0.53\pm0.03$ at
+$N\approx1000$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{spectra_nnsd.pdf}
+\caption{Nearest-neighbour spacing distributions with the Wigner surmises for GOE and GUE and the Poisson
+law. Top row: \U{238} s-wave resonances (ENDF/B-VIII.0, two windows) and two blocks of zeta zeros. Bottom row:
+sampled GOE and GUE matrices and the zeros of the rail $A_a$ for two values of $a$. \NUM}
+\label{fig:nnsd}
+\end{figure}
+
+\paragraph{Rigidity.} \NUM\ (Dyson--Mehta statistic $\Delta_3$~\cite{DysonMehta}.) $\Delta_3(30)=0.341$ for
+\U{238} (0--10 keV; GOE $0.341$, GUE $0.231$; file-internal and not evidence, because levels in this file's
+lineage were placed with the help of $\Delta_3$);
+$0.192,\,0.218,\,0.223$ for zeros near $n=10^6,\,10^{12},\,10^{22}$; $0.173,\,0.106,\,0.092,\,0.085$ for the zeros
+of $A_a$ at $a=0.1,\,0.5,\,1,\,2$ (picket fence $0.0833$). Number variance $\Sigma^2(10)=1.093$ (\U{238},
+0--10~keV; GOE null at the same $N$: $0.907\pm0.090$, so $+2.1$ s.d.), $0.412,\,0.502,\,0.547$ (zeros; GUE
+$0.579$), $0.380,\,0.218,\,0.142,\,0.069$ (zeros of $A_a$). The 0--20~keV nuclear window fails GOE at long range
+($\Sigma^2(10)=2.57$, $\Delta_3(80)=1.27$ against $0.44$). This is attributed to missing and misassigned levels
+above 10~keV and not to a saturation scale; the attribution was not tested (Figure~\ref{fig:rigidity}).
+
+\paragraph{Saturation by primes.} The rigidity of the zeros saturates beyond
+$L\approx\log(E/2\pi)/\log2=16.5,\,35.3,\,67.6$ (at $n=10^6,10^{12},10^{22}$). Berry's prime-sum
+formula~\cite{Berry88} with no fitted parameter reproduces the measured $\Delta_3$ to $0.001$ at every $L$ and
+block and $\Sigma^2$ to about $0.01$, with one isolated exception in the lowest block; the form factor of the
+$10^{12}$ block has lines at $\tau=r\log p/\log(E/2\pi)$ ($0.0283$ for $p=2$, $0.0449$ for $p=3$), three orders
+of magnitude above the background (Figure~\ref{fig:rigidity}). Status: heuristic prediction (Berry; see
+also~\cite{BogomolnyKeating}) confirmed numerically; proved only conditionally~\cite{LMQ}. This is Berry's
+prediction reproduced, not a prediction specific to the present model. The nucleus has no counterpart in the
+compound-level sequence \NOC: the single-particle level density of a heavy nucleus does show short-orbit
+(shell) structure, but for compound levels at $S_n$ the scale at which universality would fail is the
+spreading width divided by $D$, of order $10^4$ to $10^5$ spacings, beyond any available sequence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{spectra_u238_rigidity.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{spectra_zeros_saturation.pdf}\\[0.5em]
+\includegraphics[width=0.85\textwidth]{spectra_form_factor.pdf}
+\caption{Top left: long-range statistics of the \U{238} s-wave sequence with GOE/GUE bands for the same $N$.
+Top right: saturation of the rigidity of zeta zeros against Berry's prime-sum formula. Bottom: spectral form
+factors; the block of zeros near $n=10^{12}$ shows lines at $\tau=r\log p/\log(E/2\pi)$. \NUM}
+\label{fig:rigidity}
+\end{figure}
+
+\subsection{Porter--Thomas widths against zeta widths}\label{sec:widths}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+system & $n$ & relative variance & $\chi^2$ d.o.f.\ (ML) & KS distance to Porter--Thomas\\
+\midrule
+Porter--Thomas law & -- & 2 & 1 & 0\\
+\U{238}, 0--2.5 keV & 114 & 1.741 & $1.01\pm0.11$ & 0.050 ($p=0.87$)\\
+\U{238}, 0--10 keV & 464 & 1.816 & $1.06\pm0.06$ & 0.033 ($p=0.50$)\\
+zeta, $a=\tfrac14$, $t\in[3000,10^4]$ & 7674 & 0.00978 & 209 & 0.617\\
+zeta, $a=\tfrac12$, $t\in[3000,10^4]$ & 7674 & 0.01760 & 118 & 0.605\\
+zeta, $a=\tfrac12$, $t$ near $10^9$ & 2705 & 0.00459 & 445 & 0.644\\
+zeta, $a=1$, $t$ near $10^9$ & 2705 & 0.00091 & 2213 & 0.666\\
+zeta, $a=2$, $t$ near $10^7$ & 2272 & 0.00021 & 9401 & 0.676\\
+point mass & -- & 0 & $\infty$ & 0.683\\
+\bottomrule
+\end{tabular}
+\caption{Statistics of reduced widths: neutron reduced widths $\Gamma_n^0$ of \U{238} against the reduced
+widths $w_n=1/\re(\xi'/\xi)(\tfrac12+a+\ii t_n)$ of the two-rail system, each normalised to its local mean. A
+Monte Carlo for an exact Porter--Thomas sample of 114 gives relative variance $1.97\pm0.45$. Errors of the
+fitted number of degrees of freedom are bootstrap standard deviations (2000 resamples). The $p$-values are from
+a parametric bootstrap (4000 Porter--Thomas samples, each normalised to its own mean, as the data are), which
+corrects the upward bias of the standard Kolmogorov--Smirnov $p$-value when the mean is estimated from the
+same sample (uncorrected values: $0.93$ and $0.67$). The nuclear widths are elastic partial widths $\Gamma_n^0$ from a
+Reich--Moore fit. \NUM}
+\label{tab:widths}
+\end{table}
+
+In the statistical model of the compound nucleus the reduced-width amplitudes are Gaussian, so
+$\gamma_\lambda^2$ follows a $\chi^2$ law with one degree of freedom (Porter--Thomas~\cite{PorterThomas};
+relative variance 2). The law is not uncontested for neutron resonances: Koehler et al.~\cite{Koehler} report
+its rejection for $^{192,194}$Pt at a confidence level of at least $99.997\,\%$. For the \U{238} rows of
+Table~\ref{tab:widths} the test is largely a test of the evaluators' prior: the weak s-wave rows, which carry
+most of the weight in a fit of the number of degrees of freedom, are the ones assigned or added with a
+Porter--Thomas prior. Table~\ref{tab:widths} and
+Figure~\ref{fig:widths}: the widths of the two-rail system are nearly constant. For $t>1000$ the relative
+variance lies between $2\times10^{-4}$ and $2\times10^{-2}$ in every window computed; no reduced width below
+$0.62$ of the local mean occurs, whereas Porter--Thomas puts $24.8\,\%$ of widths below $0.1$ of the mean
+(\U{238} file: $21.9\,\%$ in 0--2.5~keV).
+
+Cause: by \eqref{eq:archfin}, $1/w_n=\mathrm{arch}_a(t_n)+\mathrm{fin}_a(t_n)$ \IDN, and the fluctuating part has
+mean square
+\begin{equation}
+V(a)=\tfrac12\sum_n\Lambda(n)^2n^{-1-2a},\qquad V(\tfrac12)=0.402605,\quad V(1)=0.080242
+\end{equation}
+(mean value of an absolutely convergent Dirichlet series for $a>\tfrac12$; standard as a uniform mean over $t$,
+not proved here at the poles $t_n$; for $a\le\tfrac12$ the uniform mean is the subject of
+Proposition~\ref{prop:lim-var}: \THM\ at $a=\tfrac12$, conditional on a zero-free condition for $a<\tfrac12$). \NUM: measured $0.401124$ and $0.080250$
+on $[0,10^4]$. The relative variance $V(a)/\varphi_s'^2$ then falls like $1/\log^2t$: $0.00586$ and $0.00459$
+measured against $0.00586$ and $0.00452$ at $t=10^8,10^9$, $a=\tfrac12$. For $a<\tfrac12$ the variance first
+rises with height while $\Gamma/D<1$ (maximum $0.0148$ near $10^7$ at $a=\tfrac14$). \emph{Falsifier}: a window at
+larger height where the variance at fixed $a$ grows towards order 1.
+
+The widths are deterministic arithmetic functions of position: the nuclear channel vector is random relative
+to the eigenvectors, the ladder's is fixed by the primes \NOC\ (for the statistics). The Davenport--Heilbronn
+control, where its system is passive, has widths at least as regular (variance $0.0136$ against $0.0186$ for
+zeta at $a=\tfrac12$ in matched windows). So regularity of the widths separates the two-rail system from the
+statistical model of the nucleus and does not separate zeta from a function with off-line zeros. The \U{238}
+width statistics are not an independent test of Porter--Thomas (evaluators' statement above).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{coupled_fig1_width_cdf.png}
+\caption{Cumulative distributions of normalised reduced widths: two-rail system at $a=\tfrac14,\tfrac12,1$;
+\U{238} neutron reduced widths; the Porter--Thomas law. \NUM}
+\label{fig:widths}
+\end{figure}
+
+\subsection{The spectra of the rails}\label{sec:bridge-spectra}
+
+The zeros of $A_a$ and $B_a$ were computed for $a=0.1,\,0.5,\,1,\,2$ in $t\in[5000,20100]$ and
+$[10^6,10^6+10^4]$ (about 18\,000 to 19\,000 each). They interlace without exception in all eight runs (\THM\ for
+$a\ge\tfrac12$; at $a=0.1$ it follows from the verified height). They form a unit lattice displaced by
+$-\tfrac1\pi\arg\zeta(\tfrac12+a+\ii t)$ \IDN. For $a>\tfrac12$ the increment variance over an unfolded length
+$L$ is
+\begin{equation}
+v_a(L)=\frac{2}{\pi^2}\sum_{p,r}\frac{\sin^2\bigl(\pi Lr\log p/\log(t/2\pi)\bigr)}{r^2\,p^{r(1+2a)}}
+\end{equation}
+as the variance of the increment of $\tfrac1\pi\arg\zeta(\tfrac12+a+\ii t)$ over a uniform average in $t$
+(\THM\ up to the slow drift of $\log(t/2\pi)$ across the window: mean value of an absolutely convergent
+Dirichlet series): Berry's diagonal sum with $p^r$ replaced by $p^{r(1+2a)}$ and no random-matrix term. Its use
+for the spacing variance of the zeros $t_n$ of $A_a$ is a heuristic of first order in the fluctuation, not a
+theorem: the zeros are sampled with density $\varphi_a'/\pi$, which is correlated with $\arg\zeta$, and the
+unfolding is linearised. The comparison is therefore a \NUM, measured against predicted spacing variance: $0.000297/0.000295$ ($a=2$), $0.002177/0.002137$ ($a=1$),
+$0.01061/0.00973$ ($a=0.5$), $0.1207/0.0935$ ($a=0.1$; outside the proved range). The random-matrix statistics
+of the zeros are confined to $a=0$: at $a=0.1$ ($0.19$ mean spacings off the line at $t=10^6$) the zeros of
+$A_a$ are 40 s.d.\ away from GUE in $\langle r\rangle$ (Figure~\ref{fig:bridge}). The two-rail object is
+one-channel and carries no symmetry-class information; the source of the unitary class of the zeros is not in
+it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.56\textwidth]{spectra_bridge.pdf}\hfill
+\includegraphics[width=0.42\textwidth]{spectra_bridge_nnsd_r.pdf}
+\caption{Statistics of the zeros of the rails $A_a$, $B_a$ for $a=0.1,\,0.5,\,1,\,2$: long-range statistics
+(left group of panels) and spacing distributions with the spacing ratio (right group). The spectra approach a
+picket fence as $a$ grows. \NUM}
+\label{fig:bridge}
+\end{figure}
+
+% =====================================================================
+\section{The horizon}\label{sec:horizon}
+
+\subsection{Dilation and the scattering phase}
+
+Near a Schwarzschild horizon ($r_s=2GM/c^2$, surface gravity $\kappa=c^4/4GM$) the metric is two-dimensional
+Rindler space times a sphere, and Schwarzschild time translation is a Lorentz boost \THM\ (elementary). In null
+coordinates the boost acts as $V\to\e^{\lambda}V$, and on an ingoing mode its generator is the dilation
+operator
+\begin{equation}
+K=-\ii\hbar\bigl(V\partial_V+\tfrac12\bigr)=\tfrac12(VP_V+P_VV)
+\end{equation}
+\IDN. Its spectrum on $L^2(0,\infty)$ is continuous, all of $\R$; the operator is essentially self-adjoint
+(deficiency indices $(0,0)$), so there is no boundary condition to choose. In two conjugate light-cone
+variables the generator is the inverted harmonic oscillator. The Fourier transform exchanges the in- and
+out-representations, and on even functions its multiplier is
+\begin{equation}\label{eq:Seven}
+S_{\rm even}(E)=\frac{\Gamma_\R(\tfrac12+\ii E)}{\Gamma_\R(\tfrac12-\ii E)}=\e^{2\ii\theta(E)}=\frac1{\chi(\tfrac12+\ii E)},
+\qquad \Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2),
+\end{equation}
+\IDN\ (checked to $3.3\times10^{-30}$ at five energies). This is Tate's local functional equation at the real
+place written as scattering (the inverted-oscillator S-matrix is standard, e.g.\ Barton~\cite{Barton}; its link
+to the phase of $\zeta$ is in~\cite{BhaduriKhareLaw}). Convention: $S_{\rm even}$ as written maps the in- to the
+out-representation with the sign of $E$ used in this paper; the opposite in/out convention replaces it by its
+inverse $\chi(\tfrac12+\ii E)$ ($E\to-E$). With the present convention the poles of $S_{\rm even}$ are at
+$E=\ii(2n+\tfrac12)$, $n\ge0$, in the upper half-plane, so $S_{\rm even}$ alone is not passive in the sense of
+(S) (consistently, the archimedean part of the time delay is negative for $t<6.3$,
+Section~\ref{sec:coupling}).
+
+The transmission and reflection probabilities of the full $2\times2$ inverted-oscillator S-matrix are
+$1/(1+\e^{\mp2\pi E})$, exact for that problem. \ANA\ with the Unruh and Hawking effect
+(Bisognano--Wichmann~\cite{BisognanoWichmann}, Unruh~\cite{Unruh}): the element common to both is the ratio
+$\e^{-2\pi E}$ (reflection over transmission on one side, $|\beta/\alpha|^2$ of the Bogoliubov coefficients on
+the other), that is, periodicity $2\pi$ in imaginary boost time. Break: the thermal spectrum of a horizon for a
+bosonic field is Bose--Einstein, $1/(\e^{2\pi E}-1)$, times greybody factors, not the Fermi function; the two
+distribution functions are not equal.
+
+\paragraph{'t Hooft and Betzios--Gaddam--Papadoulaki.} In 't Hooft's horizon S-matrix~\cite{tHooft96,tHooft16}
+the gravitational shock wave of an ingoing particle makes, in each partial wave, the ingoing position conjugate
+to the outgoing one: $[u^+_{lm},u^-_{l'm'}]=\ii\lambda_l\delta\delta$ with $\lambda_l=8\pi G/(R^2(l^2+l+1))$. The
+partial-wave S-matrix of Betzios, Gaddam and Papadoulaki~\cite{BGP16} is the inverted-oscillator S-matrix with
+Planck constant $\lambda_l$, and its even-parity eigenvalue is
+\begin{equation}
+S^{\rm BGP}_{\rm even}(k)=\chi(\tfrac12+\ii k)\,(2\pi\lambda_l)^{-\ii k}
+\end{equation}
+\IDN\ (checked to $2.9\times10^{-30}$; the equations of~\cite{BGP16} were read through an automated page reader
+and not re-read for this revision). This is the inverse of $S_{\rm even}$ of \eqref{eq:Seven}, apart from the
+factor $(2\pi\lambda_l)^{-\ii k}$: the two differ by the in/out convention. At $2\pi\lambda_l=1$ it equals
+$\chi(\tfrac12+\ii k)=\zeta(\tfrac12+\ii k)/\zeta(\tfrac12-\ii k)$ by the functional equation. Their
+density of states is the trace over both parities; the smooth density of zeta zeros is its even-parity half at
+$2\pi\lambda=1$ \IDN\ (duplication formula).
+
+\paragraph{What the horizon contains and what it does not.} The horizon S-matrix is the gamma factor. By the
+functional equation the gamma factor is itself a ratio of zeta values,
+\begin{equation}\label{eq:ratio}
+S_{\rm even}(E)=\frac1{\chi(\tfrac12+\ii E)}=\frac{\zeta(\tfrac12-\ii E)}{\zeta(\tfrac12+\ii E)}\qquad\text{identically in }E
+\end{equation}
+\IDN\ (functional equation; residual $2.9\times10^{-42}$ at $E=3.7$ in the referee's recomputation). So the
+ratio $\zeta(\tfrac12-\ii E)/\zeta(\tfrac12+\ii E)$ is present in the horizon S-matrix on the nose (and its
+inverse in the convention of~\cite{BGP16}). It carries no information on the nontrivial zeros: every zero
+$\rho$ of one factor is cancelled, with multiplicity, by the zero $1-\rho$ of the other, and as a meromorphic
+function the ratio is $\pi^{-\ii E}\Gamma(\tfrac14+\tfrac{\ii E}2)/\Gamma(\tfrac14-\tfrac{\ii E}2)$, with poles at
+$E=\ii(2n+\tfrac12)$ whether or not RH holds. No statement about the poles of this ratio is equivalent to RH.
+Whether the ``prime phase cancels
+the inverted-oscillator phase'' or equals it is a matter of the in/out convention.
+
+What the geometry does not supply is: (i) $\zeta$ or $\xi$ as a Jost function, that is, a wave equation on the
+horizon geometry whose Jost solution is $F(E)=\zeta(\tfrac12+\ii E)$ or $\xi(\tfrac12+\ii E)$, so that
+$S=F(-E)/F(E)$ is derived and the zeros of $F$ acquire the meaning of resonances or bound states (the
+factorisation \eqref{eq:ratio} is an identity between functions, not such a derivation); (ii) the shifted
+ratio $S_a=\xi(s-a)/\xi(s+a)$ with $a\ne0$, in which the zeros do not cancel and which is the object of
+Theorem~\ref{thm:D}. In~\cite{BGP20} the arithmetic enters through an identification imposed on the dilation
+eigenfunctions; that step is a choice, not a consequence of the geometry (abstract-level reading). The time
+delay of the gamma factor alone is $2\theta'(E)=\re\psi(\tfrac14+\tfrac{\ii E}2)-\log\pi$, which is $2\pi$ times
+the smooth zero density \IDN.
+
+\subsection{Quasi-normal modes and stability}
+
+Quasi-normal modes (QNMs) are poles of the retarded Green's function of the exterior wave equation. The
+fundamental $l=2$ gravitational mode of Schwarzschild is $M\omega=0.37367-0.08896\,\ii$~\cite{Leaver} ($12.07$~kHz
+and damping time $0.0554$~ms for $1\,\Msun$); highly damped modes approach
+$8\pi M\omega_n\to\ln3-2\pi\ii(n+\tfrac12)$~\cite{Motl}. No mode has $\im\omega>0$ (mode stability:
+Regge--Wheeler~\cite{ReggeWheeler}, Vishveshwara~\cite{Vishveshwara}); linear stability of
+Schwarzschild is a theorem~\cite{DHR}.
+
+\ANA\ with the two-rail system: ``all poles in the lower half-plane'' is the same kind of statement as (S).
+Breaks: (i) QNMs are not on a line; (ii) the imaginary parts of the highly damped modes form an equally spaced
+tower, $\im\omega_n\to-\kappa(n+\tfrac12)$, with spacing 1 in boost units ($\kappa=1$). The poles of $S_{\rm even}$
+are at $E=\ii(2n+\tfrac12)$, spacing 2; the spacing-1 tower of depths $\tfrac12,\tfrac32,\tfrac52,\dots$ is
+obtained only from both parities together (the odd-parity factor $\Gamma_\R(\tfrac32+\ii E)/\Gamma_\R(\tfrac32-\ii E)$
+has poles at $E=\ii(2n+\tfrac32)$). The match is of $|\im|$ only: with the convention of \eqref{eq:Seven} the
+gamma poles are in the upper half-plane and the QNMs in the lower (the two are related by $E\to-E$), and the
+asymptotic QNMs have real part $T_H\ln3$ while the gamma poles are purely imaginary. The tower matches gamma
+poles, not the nontrivial zeros; (iii) QNM stability follows from a positive conserved energy that is proved, whereas for
+$\zeta$ the positive form is the thing to be proved; (iv) QNMs are classical, of order one per multipole, not
+the $\e^{S}$ quantum microstates.
+
+\paragraph{Bridge thickness and surface gravity.} In boost units ($\kappa=1$) the lowest pole of the gamma
+factor is at depth $\tfrac12$, which is the edge of the critical strip and coincides with the unconditional
+threshold $a=\tfrac12$. So ``$a<\tfrac12$'' reads ``resonances less damped than the first thermal pole of the
+horizon'' \ANA. The coincidence is definitional: the first pole of $\Gamma(s/2)$ is at $s=0$, the edge of the
+strip, in any normalisation of $E$. No derivation follows from this placement.
+
+\subsection{Level densities}\label{sec:density}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{>{\raggedright}p{0.15\textwidth}>{\raggedright}p{0.38\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}}
+\toprule
+system & law & $\dd\ln N/\dd\ln E$ & levels at comparable scale\\
+\midrule
+zeros & $\tfrac1{2\pi}\log\tfrac E{2\pi}$ (\THM, Riemann--von Mangoldt) & 1.58 at $E=80$; 1.096 at $6.0\times10^5$; 1.021 at $10^{22}$ & 22 below $E=83$\\
+\U{239} at $S_n$ & back-shifted Fermi gas, $a_{\rm LD}=26.67$~MeV$^{-1}$, $E_1=-0.31$~MeV~\cite{Guttormsen} (a fitted model) & about 10 to 12 & about $2.6\times10^6$ (all $J^\pi$) below 83 single-particle spacings ($61.7$~keV each)\\
+solar-mass hole & $\exp(S)$, $S=4\pi GM^2/\hbar c=1.0489\times10^{77}k_B$ & $2S=2.1\times10^{77}$ & $10^{4.555\times10^{76}}$ (state counting assumed)\\
+\bottomrule
+\end{tabular}
+\caption{Counting laws of the three systems, each in its own microscopic unit.}
+\label{tab:density}
+\end{table}
+
+Table~\ref{tab:density} and Figure~\ref{fig:counting}. The back-shifted Fermi-gas model (Bethe~\cite{Bethe36};
+parameters of~\cite{Guttormsen}, which follow von Egidy and Bucurescu~\cite{EgidyBucurescu}) gives $D_0=20.57$~eV.
+The parameters were fitted to $D_0=20.3\pm0.6$~eV (the value used in~\cite{Guttormsen}), so the agreement with
+that number is a check of arithmetic and not a prediction; the evaluated, missing-level-corrected value of
+Section~\ref{sec:nucleus} is $21.19\pm0.55$~eV, $1.1$ standard deviations from $20.3\pm0.6$~eV. The plain Bethe
+formula with $a_{\rm LD}=A/8$ and no shift gives $9.38$~eV with the same spin cut-off as the row above (von
+Egidy--Bucurescu rigid-body form, $\sigma=7.84$), a factor $2.3$ from $21.19$~eV, and $5.86$~eV with the
+Gilbert--Cameron spin cut-off ($\sigma=6.40$), a factor $3.6$. Nuclear temperature at $S_n$: the Fermi-gas
+thermodynamic definition $T=\sqrt{U/a_{\rm LD}}$ gives $0.438$~MeV ($U=5.116$~MeV); the microcanonical
+definition from the level density used, $1/T=\dd\ln\rho/\dd U=\sqrt{a_{\rm LD}/U}-5/(4U)$, gives $0.490$~MeV.
+The source of the parameters~\cite{Guttormsen} itself concludes that the measured level densities of these
+isotopes below $S_n$ follow the constant-temperature form and not the Fermi-gas form; its
+constant-temperature parameter for \U{239} was not transcribed here, so the Fermi-gas numbers above are model
+values. For the hole:
+$T_H=\hbar c^3/8\pi GMk_B=6.170\times10^{-8}$~K and evaporation time $5120\pi G^2M^3/\hbar c^4=2.10\times10^{67}$~y
+for $1\,\Msun$ (two photon polarisations radiating as a black body from the area $4\pi r_s^2$, no greybody
+factors; Page's calculation with greybody factors and other species~\cite{Page76} gives a different number);
+the entropy as a thermodynamic quantity is established semiclassically
+(Bekenstein~\cite{Bekenstein}, Hawking~\cite{Hawking75}), and its interpretation as a count of discrete states
+is an assumption for Schwarzschild.
+
+Comparison of the three counting laws (arithmetic on the three formulas; the first is a theorem, the second
+a fitted model, the third assumes state counting): $N(E)\sim(E/2\pi)\log E$ has logarithmic exponent tending to
+1, the law of a system with one degree of freedom; the nucleus has exponent about 10 to 12 at $S_n$
+($\sqrt{a_{\rm LD}U}=U/T=11.7$ at leading order; $10.0$ to $10.6$ from the integrated density actually used); a
+horizon has exponent $2S$. None of the many-body systems considered here has the counting law $E\log E$ \NOC. A black hole with the mass of a
+\U{238} nucleus ($3.9521\times10^{-25}$~kg) has formal entropy $4.14\times10^{-33}k_B$ and Schwarzschild radius
+$3.6\times10^{-17}$ Planck lengths: outside the domain of the Bekenstein--Hawking formula.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{horizon_model_fig3_counting.png}
+\caption{Counting functions of zeta zeros, \U{239} compound levels and black-hole microstates (formal), each
+in its own microscopic unit.}
+\label{fig:counting}
+\end{figure}
+
+\subsection{The leaky toy model and the modular surface}\label{sec:toy}
+
+The two-rail system read as a scatterer with resonances at $g_n-\ii a$ (Section~\ref{sec:passive}) is a
+well-defined ``leaky'' system when $S_a$ is inner: for $a\ge\tfrac12$ unconditionally, and for all $a>0$ if and
+only if RH. At $a=\tfrac12$ it coincides, up to the factors named below, with a known physical system. The scattering matrix of the Laplacian on the
+modular surface $\mathrm{PSL}(2,\mathbb Z)\backslash\mathbb H$ (one cusp; continuous spectrum $s=\tfrac12+\ii k$)
+is $\phi(s)=\xi(2s-1)/\xi(2s)$ up to the normalisation of $\xi$ (Faddeev--Pavlov~\cite{FaddeevPavlov},
+Lax--Phillips~\cite{LaxPhillips76}), and
+\begin{equation}\label{eq:modular}
+S_{1/2}(2k)\ \phi(\tfrac12+\ii k)\ \frac{1-2\ii k}{1+2\ii k}=-1\qquad\text{for all complex }k
+\end{equation}
+\IDN\ (checked at five points, two of them complex, to $2\times10^{-31}$). The factor
+$(1+2\ii k)/(1-2\ii k)$ is the pole of $\phi$ at $s=1$ (the constant eigenfunction, a bound state). So the
+two-rail S-matrix at bridge thickness $a=\tfrac12$ is
+$S_{1/2}(2k)=-\tfrac{1+2\ii k}{1-2\ii k}\,\phi(\tfrac12-\ii k)$ (using $\phi(s)\phi(1-s)=1$): up to the sign, the
+bound-state Blaschke factor and the convention $k\to-k$, it is the scattering coefficient of a free particle
+on the modular surface escaping through the cusp, at $k=z/2$, with resonances at $s=\rho/2$. This system has a self-adjoint Hamiltonian defined without reference to
+the zeros, one open channel, and its passivity is a theorem. (Gutzwiller~\cite{Gutzwiller} studied a related
+one-cusp surface as a model of chaotic scattering with phase shift given by $\zeta$ on $\re s=1$.)
+
+Self-adjointness places these resonances in $\re s<\tfrac12$, which is the known zero-free region, not on
+$\re s=\tfrac14$. RH is the statement that all these resonances have the same width. For $0<a<\tfrac12$ the
+function $E_a$ is the Jost denominator of that system continued to $E-\ii(\tfrac12-a)$; no self-adjoint
+one-channel system is known to have it as Jost function, and the existence of one is \EQV.
+
+\subsection{Random-matrix descriptions of horizons}
+
+The Sachdev--Ye--Kitaev model~\cite{SachdevYe,Kitaev15,MaldacenaStanford} and Jackiw--Teitelboim gravity are described
+at late times by random-matrix ensembles: Cotler et al.~\cite{Cotler} for the spectral form factor of SYK
+(ramp and plateau), Saad--Shenker--Stanford~\cite{SSS} for JT gravity as a matrix integral, and
+Stanford--Witten~\cite{StanfordWitten} for the dependence of the ensemble on time-reversal symmetry and fermion
+content. The symmetry class is model-dependent: SYK is in the orthogonal, unitary or symplectic class
+according to $N$ mod 8; JT gravity is of unitary type without time-reversal symmetry and of orthogonal or
+symplectic type with it. \ANA\ with the zeros: a horizon theory without time-reversal symmetry would have
+microstates, if they exist as a discrete spectrum, in the same (unitary) ensemble family as the zeros; a
+time-reversal-invariant one would be in the class of the nucleus. Symmetry class therefore does not align
+``horizon with zeros'' against ``nucleus''. Breaks: these are ensembles of Hamiltonians with level
+density $\e^{S}$, not a single spectrum with density $\tfrac1{2\pi}\log E$; nothing in them selects the
+ordinates $g_n$; and the form factor of the zeros has prime lines at short times that no random-matrix
+ensemble has (Section~\ref{sec:stats}).
+
+\subsection{Nuclear fluid inside a black hole}\label{sec:fluid}
+
+Established physics. Nuclear matter saturates at $n_0=0.16$~fm$^{-3}$ with about 16~MeV binding per nucleon;
+static fluid equilibrium has a maximum mass (about $2.0$--$2.3\,\Msun$ from observations of heavy pulsars and
+GW170817, as quoted in reviews). \THM\ (Buchdahl~\cite{Buchdahl}): a static perfect-fluid sphere with
+isotropic pressure and density non-increasing outwards has radius $R>\tfrac98r_s$; under those two assumptions
+no static fluid configuration exists with $R\le\tfrac98r_s$, for any equation of state (anisotropic
+configurations can violate the bound). Inside a Schwarzschild horizon the coordinate $r$ is timelike and every
+timelike worldline reaches $r=0$ within proper time $\pi GM/c^3=15.5~\mu$s for $1\,\Msun$. There is no static
+observer, no hydrostatic equilibrium, and therefore \emph{no stationary fluid inside a Schwarzschild horizon
+and no stationary spectrum of such a fluid in general relativity} (the inner regions of charged or rotating
+holes are different and are not treated here). The mean density of a Schwarzschild hole, $3M/4\pi r_s^3=1.84\times10^{19}$~kg/m$^3$
+(about 69 times nuclear density) for $1\,\Msun$, scales as $M^{-2}$: horizon formation is not a statement about
+nuclear density. The fluid that is established is the membrane paradigm (Damour~\cite{Damour78};
+Thorne--Price--Macdonald~\cite{ThornePriceMacdonald}): for external observers the stretched horizon responds
+as a two-dimensional viscous fluid with shear viscosity $1/(16\pi G)$, which with entropy density $1/(4G)$
+gives $\eta/s=\hbar/4\pi k_B$, and with a negative bulk viscosity, so it is not a physical fluid. The same
+ratio is derived for strongly coupled field theories with gravity duals by Kovtun, Son and
+Starinets~\cite{KSS}, who connect it to the stretched horizon in~\cite{KSS03} (see also~\cite{IqbalLiu}). All
+of this describes the exterior response, not interior matter.
+
+\SPEC\ (each a research proposal, none established): fuzzballs, gravastars, Planck stars. Each would replace
+the interior by a structure with a spectrum; a test in the present context would be an independently computed
+spectrum or S-matrix of such an object compared with $S_a$. None is available.
+
+Consequence for the comparison \NOC: a heavy nucleus is a bound, quasi-static quantum fluid drop with a
+discrete spectrum of long-lived resonances. A black hole is not a larger version of that. The bulk of the
+nucleus has no counterpart in the two-rail system either.
+
+\subsection{What breaks, in one list}
+\begin{enumerate}
+\item The horizon supplies only the dilation operator, i.e.\ the archimedean local factor. That factor equals a
+ ratio of zeta values in which the nontrivial zeros cancel \eqref{eq:ratio}. A function that has the zeros as
+ its own zeros or poles ($\zeta$ or $\xi$ as a Jost function; $S_a$ with $a\ne0$) is inserted by hand in every
+ construction in the literature read.
+\item The spectrum of the horizon generator is continuous; every discretisation is a choice.
+\item In each construction the reality of the spectrum is either assumed or equivalent to RH.
+\item No black-hole quantity is computed independently and then found to equal a zero. Relabelling in
+ solar-mass units ($4GM/c^3=19.70~\mu$s) puts the rung $\log2$ at $13.66~\mu$s and the first zero at
+ $114.2$~kHz, or $88.8\,T_H$ in boost units; nothing in the geometry selects these values \ANA.
+\item The $2\pi$ of the zero density $\tfrac1{2\pi}\log\tfrac E{2\pi}$ is the Weyl cell and the
+ Poisson-summation normalisation (it changes under rescaling of the Fourier kernel); the thermal $2\pi$ of the
+ Hawking temperature appears in the zero density only as the separate term $-1/(4\cosh\pi E)$
+ ($-2.6\times10^{-20}$ at the first zero) \IDN\ ($5\times10^{-32}$). Reading the density's $2\pi$ as a
+ temperature is refuted by the kernel-rescaling test.
+\end{enumerate}

@@ -1,0 +1,409 @@
+% Beyond uranium and the limit of infinite mass (follow-up section, merged 25 November 2026).
+\section{Beyond uranium and the limit of infinite mass}\label{sec:heavy}
+
+This section answers two questions. What happens to nuclei heavier than uranium, and to nuclear matter as
+the mass number $A$ tends to infinity: does it approach a nuclear fluid? And what is the same limit in the
+two-rail system? Subsections~\ref{sec:heavy-nuclei}--\ref{sec:heavy-limit} are nuclear physics (data, fitted
+models and standard results; nothing in them concerns $\zeta$). Subsections~\ref{sec:heavy-overlap}--\ref{sec:heavy-table}
+carry the limit into the model, with the labels of the rest of the paper. Nothing in this section is evidence
+for or against RH. Data: masses and separation energies from AME2020~\cite{AME2020}; average resonance
+parameters from RIPL-3~\cite{RIPL3}; both read from the files of the TALYS structure library~\cite{TALYS};
+half-lives and branching ratios from isotope tables that follow NUBASE2020~\cite{NUBASE2020} (retrieved 24
+November 2026).
+
+\subsection{Nuclei heavier than uranium}\label{sec:heavy-nuclei}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrllrrrr}
+\toprule
+nuclide & $Z$ & $N$ & half-life & decay & $B/A$ (MeV) & $Z^2/A$ & $x$ & $B_f^{\rm LD}$ (MeV)\\
+\midrule
+\U{238} & 92 & 146 & $4.468\times10^{9}$ yr & $\alpha$; SF $5.4\times10^{-5}\,\%$ & 7.570 & 35.56 & 0.711 & 6.4\\
+$^{244}$Pu & 94 & 150 & $8.13\times10^{7}$ yr & $\alpha$; SF $0.123\,\%$ & 7.525 & 36.21 & 0.724 & 5.2\\
+$^{248}$Cm & 96 & 152 & $3.48\times10^{5}$ yr & $\alpha$; SF $8.39\,\%$ & 7.497 & 37.16 & 0.743 & 4.1\\
+$^{252}$Cf & 98 & 154 & 2.645 yr & $\alpha$; SF $3.10\,\%$ & 7.465 & 38.11 & 0.762 & 3.1\\
+$^{257}$Fm & 100 & 157 & 100.5 d & $\alpha$; SF $0.210\,\%$ & 7.422 & 38.91 & 0.778 & 2.3\\
+$^{267}$Rf & 104 & 163 & 48 min & SF & 7.342$^\#$ & 40.51 & 0.810 & 1.2\\
+$^{269}$Sg & 106 & 163 & 13 min & $\alpha$ $87\,\%$; SF $13\,\%$ & 7.318$^\#$ & 41.77 & 0.835 & 0.7\\
+$^{289}$Fl & 114 & 175 & 1.9 s & $\alpha$ & 7.149$^\#$ & 44.97 & 0.899 & 0.04\\
+$^{294}$Og & 118 & 176 & 0.7 ms & $\alpha$ & 7.079$^\#$ & 47.36 & 0.947 & 0.00\\
+\bottomrule
+\end{tabular}
+\caption{Nuclei from uranium to oganesson. $B/A$: binding energy per nucleon (AME2020; $\#$ marks masses
+extrapolated in the evaluation). $x=(Z^2/A)/50$: fissility. $B_f^{\rm LD}$: fission barrier of the charged
+liquid drop (Cohen--Swiatecki interpolation with the Myers--Swiatecki surface energy; a model number, not a
+measurement).}
+\label{tab:heavy-nuclides}
+\end{table}
+
+\paragraph{Data.} Table~\ref{tab:heavy-nuclides}. The heaviest nuclide reported is $^{294}$Og ($Z=118$),
+half-life $0.7\pm0.3$~ms~\cite{Oganessian06}. The partial half-life for spontaneous fission falls from
+$8.2\times10^{15}$~yr (\U{238}) to $6.6\times10^{10}$~yr ($^{244}$Pu), $4.1\times10^{6}$~yr ($^{248}$Cm), 85~yr
+($^{252}$Cf) and $370~\mu$s ($^{258}$Fm): 27 orders of magnitude for a change of $Z^2/A$ from 35.6 to 38.8.
+Above $Z=110$ the known nuclides decay mainly by $\alpha$ emission in milliseconds to seconds.
+
+\paragraph{Liquid drop.} The Bethe--Weizs\"acker formula~\cite{Weizsacker,BohrWheeler}
+\[
+B(A,Z)=a_VA-a_SA^{2/3}-a_C\frac{Z^2}{A^{1/3}}-a_{\rm sym}\frac{(A-2Z)^2}{A}+\delta
+\]
+with $(a_V,a_S,a_C,a_{\rm sym})=(15.75,\,17.8,\,0.711,\,23.7)$~MeV and $\delta=\pm11.18/\sqrt A$~MeV or 0 reproduces the nine binding energies of Table~\ref{tab:heavy-nuclides}
+within 5~MeV ($0.25\,\%$). A charged drop is unstable against quadrupole deformation when its Coulomb energy
+exceeds twice its surface energy~\cite{BohrWheeler}; the fissility is $x=E_C/2E_S=(Z^2/A)/(Z^2/A)_{\rm crit}$
+with $(Z^2/A)_{\rm crit}=2a_S/a_C=50.1$. For $\tfrac23<x<1$ the barrier is
+$B_f^{\rm LD}\approx0.83\,E_S(1-x_{\rm MS})^3$~\cite{CohenSwiatecki}, with $x_{\rm MS}$ the fissility for the
+isospin-dependent surface energy of~\cite{MyersSwiatecki} ($x_{\rm MS}=0.770$ for \U{238}, $1.000$ for
+$^{294}$Og). Along the liquid-drop line of $\beta$ stability the barrier is 2~MeV at $Z=102$, 1~MeV at
+$Z=106$, 0.5~MeV (about the zero-point energy of the fission mode) at $Z=109$, and zero at $Z=121$
+($x_{\rm MS}=1$) or $Z=140$ ($Z^2/A=50$). Measured barriers of the actinides stay near 5 to 6.5~MeV while the
+liquid-drop value falls from 6.4 to 3.1~MeV; the difference is the shell correction~\cite{Strutinsky}. Nuclei
+with $Z\gtrsim104$ exist only because of it. Calculations since the 1960s predict closed shells at $N=184$
+and $Z=114$, 120 or 126 (the ``island of stability''), with barriers of several MeV where the drop has
+none~\cite{OganessianUtyonkov}. The known isotopes of flerovium have $N\le176$; their half-lives rise with
+neutron number (2.5~ms, 105~ms, 0.65~s, 1.9~s for $N=170,172,174,175$). No nuclide with $N=184$ has been made.
+
+\paragraph{The Coulomb limit.} For fixed $Z/A$ the Coulomb energy $a_CZ^2/A^{1/3}$ grows as $A^{5/3}$ and
+the volume term as $A$. With $Z/A$ fixed at the uranium value the liquid-drop binding energy is negative for
+$A>1340$. If $Z$ is free, the most bound charge grows only as $A^{1/3}$ and the binding per nucleon tends to
+$a_V-a_{\rm sym}=-7.95$~MeV: neutron matter, which is unbound; the binding energy is zero at $A\approx3000$.
+Shell corrections are of order 10~MeV in total and do not change this. There is no sequence of charged
+nuclei with $A\to\infty$.
+
+\subsection{Level density, widths and the overlap of resonances}\label{sec:heavy-density}
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{lrrrrrrr}
+\toprule
+compound nucleus & $S_n$ (MeV) & $D_0$ formula & $D_0$ RIPL-3 & $A/a_{\rm LD}$ & $\langle\Gamma_\gamma\rangle$ (meV) & $\Gamma_\gamma/D_0$ & $10^4S_0$\\
+\midrule
+$^{57}$Fe & 7.646 & 27.9 keV & $25.4\pm2.2$ keV & 7.9 & $920\pm410$ & $3.6\times10^{-5}$ & 2.3\\
+$^{121}$Sn & 6.170 & 1.06 keV & $1.25\pm0.20$ keV & 8.2 & $40\pm5$ & $3.2\times10^{-5}$ & 0.10\\
+$^{198}$Au & 6.512 & 0.47 eV & $15.5\pm0.8$ eV & 11.1 & $128\pm6$ & $8.3\times10^{-3}$ & 1.9\\
+\U{239} & 4.806 & 31.1 eV & $20.3\pm0.6$ eV & 7.7 & $23.6\pm0.8$ & $1.2\times10^{-3}$ & 1.03\\
+\U{236} & 6.546 & -- & $0.45\pm0.03$ eV & -- & $38\pm3$ & $8.4\times10^{-2}$ & 0.98\\
+$^{240}$Pu & 6.534 & 1.96 eV & $2.20\pm0.09$ eV & 8.1 & $43\pm4$ & $2.0\times10^{-2}$ & 1.2\\
+$^{253}$Cf & 4.804 & 17.7 eV & $27\pm3$ eV & 8.3 & 42 ($^{252}$Cf) & $1.6\times10^{-3}$ & --\\
+$^{295}$Og & 6.02$^\#$ & 0.19 eV & none & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\caption{$s$-wave resonance spacing $D_0$ at the neutron separation energy $S_n$ and radiative width.
+``Formula'': back-shifted Fermi gas with $a_{\rm LD}=A/8$~MeV$^{-1}$, shift $\chi\,12/\sqrt A$~MeV
+($\chi=0,1,2$ for odd-odd, odd, even-even), rigid-body spin cut-off. $A/a_{\rm LD}$: from the value of
+$a_{\rm LD}$ that reproduces the RIPL-3 spacing. $S_0$: $s$-wave strength function. The entry for \U{236}
+(\U{235}${}+n$) is given for $\Gamma_\gamma/D_0$ only.}
+\label{tab:heavy-D0}
+\end{table}
+
+\paragraph{Level density.} In the Fermi-gas model~\cite{Bethe36,GilbertCameron,EgidyBucurescu}
+$\rho_{\rm tot}(U)=\exp(2\sqrt{a_{\rm LD}U})/(12\sqrt2\,\sigma a_{\rm LD}^{1/4}U^{5/4})$ with
+$a_{\rm LD}\approx A/8$~MeV$^{-1}$, entropy $2\sqrt{a_{\rm LD}U}$ and temperature $T=\sqrt{U/a_{\rm LD}}$.
+Table~\ref{tab:heavy-D0}: the observed spacing falls from 25~keV ($A=57$) to 2.2~eV ($A=240$). The rule
+$a_{\rm LD}=A/8$ holds within $5\,\%$ except next to closed shells ($^{198}$Au, where the formula is wrong by a
+factor 33; for $^{209}$Pb, $A/a_{\rm LD}=16.7$). Extrapolated, the formula gives for $J=\tfrac12$, one parity:
+at fixed $U=6$~MeV, $\log_{10}(D_0/\text{eV})=-0.3,\,-1.4,\,-11.2,\,-60.6,\,-734$ for
+$A=239,\,294,\,10^3,\,10^4,\,10^6$; at fixed $T=0.5$~MeV, $-1.4,\,-4.0,\,-40.3,\,-525,\,-5.4\times10^4$. So
+\[
+D\propto\exp\bigl(-\sqrt{AU/2\ \mathrm{MeV}}\,\bigr)\ \ (\text{fixed }U),\qquad
+D\propto\exp\bigl(-AT/4\ \mathrm{MeV}\bigr)\ \ (\text{fixed }T).
+\]
+
+\paragraph{Widths against spacings at threshold.} The radiative width is 23 to 130~meV in heavy nuclei and
+changes little with $A$; the ratio $\Gamma_\gamma/D_0$ therefore follows the spacing and rises from
+$3\times10^{-5}$ to $8\times10^{-2}$ across Table~\ref{tab:heavy-D0}. The mean neutron width is
+$\langle\Gamma_n\rangle/D_0=S_0\sqrt{E/\text{eV}}$: $3.3\times10^{-3}$ at 1~keV and $0.033$ at 100~keV for
+\U{238}${}+n$. Every known nucleus has $\Gamma/D<1$ at neutron threshold; this is where resolved resonances,
+the Porter--Thomas law and GOE spacing statistics are observed (Section~\ref{sec:stats}). With
+$\Gamma_\gamma=30$~meV the formula puts $\Gamma_\gamma/D_0=1$ at $A=303$ ($a_{\rm LD}=A/8$) or $A=385$
+($a_{\rm LD}=A/10$) for $U=6$~MeV, masses at which no nucleus exists.
+
+\paragraph{Overlap.} For compound states of one $J^\pi$ the transmission coefficients
+$T_c=1-|\langle S_{cc}\rangle|^2$ satisfy~\cite{Moldauer67}
+\begin{equation}\label{eq:moldauer}
+T_c=1-\exp(-2\pi\Gamma_c/D),\qquad 2\pi\langle\Gamma\rangle/D\approx\sum_cT_c\ \ \text{(weak absorption)},
+\end{equation}
+so $\Gamma/D>1$ when $\sum_cT_c>2\pi$, i.e.\ when about seven channels are open. The criterion counts
+channels; the mass enters only through the number of channels open at a given energy. With the elastic
+channel alone $\Gamma/D\le0.3$; with inelastic channels the estimate is a neutron energy of 0.5 to 1.5~MeV
+for \U{238} and several MeV for $^{56}$Fe (estimates from the channel count, not measurements). For
+$\Gamma/D>1$:
+\begin{itemize}
+\item individual levels are not observable: the cross-section at each energy is a coherent sum over about
+ $\Gamma/D$ levels;
+\item the cross-section fluctuates reproducibly with autocorrelation $\Gamma^2/(\Gamma^2+\varepsilon^2)$,
+ whose width is the mean total width and not the spacing (Ericson fluctuations~\cite{Ericson60,Ericson63,MRW10});
+ for one pair of channels and no direct reaction the relative variance of the cross-section is 1;
+\item averages follow the Hauser--Feshbach formula~\cite{HauserFeshbach}, $\sigma_{ab}\propto T_aT_b/\sum_cT_c$;
+\item the average $S$-matrix is that of a one-body complex potential, the optical
+ model~\cite{FeshbachPorterWeisskopf}.
+\end{itemize}
+In this regime the compound nucleus is described as a refracting and absorbing medium, by a density, a
+potential and an absorption rate, and by no individual level. That is the precise spectral sense of
+``fluid''.
+
+\subsection{The limit \texorpdfstring{$A\to\infty$}{A to infinity}}\label{sec:heavy-limit}
+
+\paragraph{Infinite nuclear matter.} With $N=Z$ and the Coulomb force switched off, the limit is a defined
+medium: saturation density $n_0=0.16$~fm$^{-3}$ and binding 16~MeV per nucleon (Section~\ref{sec:fluid}), incompressibility
+$K\approx230$ to $240$~MeV~\cite{GargColo}, symmetry energy $31.6\pm2.7$~MeV with slope
+$L=58.9\pm16$~MeV~\cite{LiHan,Oertel}. It is a Fermi liquid in Landau's sense, and with pairing a superfluid;
+$a_{\rm LD}$ is its specific-heat coefficient. The constancy of the central density and of the volume energy
+of real nuclei shows that the interior of a heavy nucleus already is this medium.
+
+\paragraph{The realised limit.} Gravity is the only attraction that grows faster than the Coulomb repulsion.
+For a uniform sphere at nuclear density the gravitational binding per nucleon is
+$\tfrac35Gm^2A^{2/3}/r_0=5.8\times10^{-37}A^{2/3}$~MeV: $2\times10^{-35}$~MeV for \U{238}, 8~MeV at
+$A=5\times10^{55}$ ($0.04\,\Msun$). A neutron star of $1.4\,\Msun$ has $A=1.66\times10^{57}$; the nuclear
+radius formula $r_0A^{1/3}$ gives 14.2~km against measured radii of 11 to 13~km; the mean density is $1.4\,n_0$.
+It differs from a nucleus: it is bound by gravity (neutron matter alone is unbound), its proton fraction is a
+few per cent, its centre is at several times $n_0$ where the equation of state is known only from
+astronomical observations, and it is superfluid. Its growth ends at the maximum mass of about $2.0$ to
+$2.3\,\Msun$ (Section~\ref{sec:fluid}), beyond which no static fluid configuration exists and collapse to a
+horizon follows; the pressure at that point and the fate of the matter that falls in are in
+Section~\ref{fs:classA}. The whole path from here to the horizon (the gap in baryon number, the minimum and maximum
+mass, the radial instability, the collapse) is followed with computed sequences in Section~\ref{sec:path}. The Fermi-gas entropy of such a star at $10^8$~K is of order $10^{54}k_B$, against
+$1.05\times10^{77}k_B$ for a horizon of one solar mass.
+
+\paragraph{What ``fluid'' means.} (i) Thermodynamic: saturation and surface tension
+($a_SA^{2/3}=4\pi R^2\times1.0$~MeV\,fm$^{-2}$); true of every nucleus above $A\approx20$. (ii) Hydrodynamic
+(local equilibrium, first sound, viscosity): not true of a cold nucleus, in which Pauli blocking makes the
+nucleon mean free path longer than the diameter; the collective modes are of zero-sound type (giant dipole,
+monopole and quadrupole resonances near $13.3$, $12.9$ and $10.2$~MeV for $A=238$, falling as $A^{-1/3}$), and
+their spreading widths of 4 to 6~MeV play the role of a viscosity. (iii) Spectral: $\Gamma/D>1$. So the
+statement ``$A\to\infty$ approaches a nuclear fluid'' is correct for the bulk (a saturated Fermi liquid, already
+at $A=238$) and for the spectrum (the spacing tends to zero exponentially and only averaged, hydrodynamic
+descriptions remain), and incorrect as a statement about a sequence of charged nuclei, which ends near
+$Z\approx120$.
+
+\paragraph{Spectral statistics.} The symmetry class (GOE within one $J^\pi$) and the Porter--Thomas law do not
+depend on $A$~\cite{HPB,WeidenmuellerMitchell}; they are fixed by time-reversal invariance and by the
+complexity of the compound states. What changes is observability: for $\Gamma/D>1$ spacing distributions and
+width distributions cannot be measured and random-matrix theory is tested through averages and Ericson
+correlation functions~\cite{MRW10}. The range of energies over which GOE correlations hold is bounded by the
+spreading width (1 to 5~MeV) and by the inverse transit time $\hbar v_F/R=7.2$~MeV ($A=239$), of order $10^5$
+spacings for \U{239} and growing exponentially with $A$. Collective modes (of order $A^{2/3}$ to $A$ in
+number) remain regular and appear in the compound spectrum as doorways of Lorentzian shape.
+
+\subsection{The overlap parameter of the two-rail system}\label{sec:heavy-overlap}
+
+\THM\ (Riemann--von Mangoldt): the mean spacing of the ordinates $g_n$ at height $t$ is $2\pi/\log(t/2\pi)$.
+\IDN: the poles of $S_a$ are at $g-\ii(a\mp b)$ for a zero pair of displacement $\pm b$. \EQV: all
+resonances have the same width $2a$. Define
+\begin{equation}\label{eq:kappa}
+\kappa(a,t)=\frac{2a}{2\pi/\log(t/2\pi)}=\frac a\pi\log\frac t{2\pi},\qquad
+\kappa=1\ \text{at}\ t^*(a)=2\pi\,\e^{\pi/a}.
+\end{equation}
+Below the verified height of about $3\times10^{12}$ all zeros are on the line, so there $\kappa$ is the ratio of
+width to spacing without hypothesis; above it, it is that ratio under RH.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$a$ & $t=10$ & $10^3$ & $10^6$ & $10^{12}$ & $10^{22}$ & $10^{100}$ & $t^*(a)$ & zeros below $t^*$\\
+\midrule
+0.01 & 0.0015 & 0.016 & 0.038 & 0.082 & 0.155 & 0.727 & $1.72\times10^{137}$ & $8.6\times10^{138}$\\
+0.1 & 0.015 & 0.161 & 0.381 & 0.821 & 1.554 & 7.27 & $2.77\times10^{14}$ & $1.3\times10^{15}$\\
+0.25 & 0.037 & 0.403 & 0.953 & 2.053 & 3.885 & 18.2 & $1.80\times10^{6}$ & $3.3\times10^{6}$\\
+0.5 & 0.074 & 0.807 & 1.906 & 4.105 & 7.770 & 36.4 & 3364.6 & 2829\\
+1 & 0.148 & 1.614 & 3.813 & 8.210 & 15.54 & 72.7 & 145.4 & 50\\
+\bottomrule
+\end{tabular}
+\caption{Overlap parameter $\kappa(a,t)=(a/\pi)\log(t/2\pi)$ of~\eqref{eq:kappa}, the height $t^*$ at which it
+reaches 1, and the leading-order number of zeros below $t^*$.}
+\label{tab:kappa}
+\end{table}
+
+Consequence (Table~\ref{tab:kappa}): at any fixed thickness $a>0$ the resonances overlap at sufficient
+height. The growth is logarithmic: $\dd\ln\kappa/\dd\ln t=1/\log(t/2\pi)\to0$. In a nucleus
+$\ln(\Gamma/D)\approx2\sqrt{a_{\rm LD}U}$ and $\dd\ln(1/D)/\dd\ln U\approx\sqrt{a_{\rm LD}U}\approx11$ at
+$S_n$ for \U{239}: there a rise of $U$ by a factor 1.7 multiplies $\Gamma_\gamma/D$ by about $860$ and brings it
+from $1.2\times10^{-3}$ to 1, whereas multiplying $\kappa$ by 860 requires $\log(t/2\pi)$ to grow by that
+factor.
+
+\ANA\ Which limit corresponds to which. The height $t$ at fixed $a$ plays the role of the excitation energy in
+one nucleus: overlap is reached in nuclei by raising the energy, and in the model by raising $t$. The mass
+number labels different systems; its counterparts are the parameters of a family of $L$-functions. For a
+primitive Dirichlet character mod $q$ the density of zeros at height $t$ is $\tfrac1{2\pi}\log(q|t|/2\pi)$
+(\THM~\cite{Davenport}), so $\kappa=(a/\pi)\log(q|t|/2\pi)$: at leading order the conductor is a rescaling of
+the height ($\kappa=1$ at $t=10$ for $q=14.5,\,336,\,1.8\times10^5$ when $a=1,\tfrac12,\tfrac14$) and is not
+an independent direction. For an $L$-function of degree $d$ and conductor $N$ the density is
+$\tfrac1{2\pi}\bigl(\log N+d\log(t/2\pi)\bigr)$ (\THM, leading order~\cite{IwaniecKowalski}): it is proportional
+to $d$, as the level-density parameter is proportional to $A$, and $\kappa=1$ is reached at
+$t=2\pi\e^{\pi/(ad)}$ ($1.8\times10^6$, $3365$, $145$, $22$ for $d=1,2,4,10$ at $a=\tfrac14$). The degree is
+the closer counterpart of the mass number. Where the correspondence breaks: the density of zeros is linear in
+$d$ and logarithmic in $t$ for every $L$-function, while the nuclear level density is exponential in
+$\sqrt{AU}$; a product of $d$ $L$-functions is a union of $d$ independent spectra, which has no nuclear
+counterpart except $d$ non-interacting nuclei.
+
+\subsection{The observables in the overlapping regime}\label{sec:heavy-observables}
+
+\paragraph{Absorption.} By~\eqref{eq:optical}, $|\langle S_a\rangle|=(t/2\pi)^{-a}=\e^{-\pi\kappa}$, so the
+transmission coefficient is
+\begin{equation}\label{eq:T-kappa}
+1-|\langle S_a\rangle|^2=1-\Bigl(\frac t{2\pi}\Bigr)^{-2a}=1-\e^{-2\pi\kappa}
+\end{equation}
+\IDN\ (algebra, within the leading-order form~\eqref{eq:optical}): this is Moldauer's
+relation~\eqref{eq:moldauer} with $\Gamma/D=\kappa$. At $\kappa=1$ it is $0.9981$. \NUM: Hann-weighted
+window averages of $S_a=\e^{2\ii\varphi_a}$ give $|\langle S_a\rangle|=0.155,\,0.0239,\,5.72\times10^{-4}$ at
+$t=10^4$ for $a=\tfrac14,\tfrac12,1$ against $(t/2\pi)^{-a}=0.155,\,0.0239,\,5.71\times10^{-4}$;
+$0.0500,\,2.51\times10^{-3},\,6.28\times10^{-6}$ at $t=10^6$ against $0.0501,\,2.51\times10^{-3},\,6.28\times10^{-6}$;
+$0.0158,\,2.51\times10^{-4},\,6.28\times10^{-8}$ at $t=10^8$ against the same three numbers. Direct evaluation:
+$|S_a(t+3\ii)|/(t/2\pi)^{-a}$ equals $|\zeta(\tfrac72-a-\ii t)/\zeta(\tfrac72+a-\ii t)|$ to five digits at
+$t=10^4,\dots,10^{12}$.
+The system is a nearly complete absorber of the incident wave on average (``black'') once $\kappa\gtrsim1$;
+for comparison $T_0=2\pi S_0\sqrt{E/\text{eV}}=0.02$ for \U{238} at 1~keV (Section~\ref{sec:optical}).
+
+\paragraph{Time delay: mean and fluctuation.} Write $\tau_a=\bar\tau_a+\tilde\tau_a$ with
+$\bar\tau_a=2\re[1/s+1/(s-1)-\tfrac12\log\pi+\tfrac12\psi(s/2)]=\log(t/2\pi)+O(t^{-2})$ and
+$\tilde\tau_a=2\re\,\zeta'/\zeta(s)$, $s=\tfrac12+a+\ii t$. For $a>\tfrac12$ (absolutely convergent
+Dirichlet series; mean values of almost periodic functions) the first formula holds, and the second is a \THM:
+\begin{equation}\label{eq:tau-fluct}
+\tilde\tau_a(t)=-2\sum_{n\ge2}\frac{\Lambda(n)}{n^{1/2+a}}\cos(t\log n),\qquad
+\lim_{T\to\infty}\frac1T\int_0^T\tilde\tau_a(t)\tilde\tau_a(t+\delta)\,\dd t=C_a(\delta)
+=2\re\sum_{n\ge2}\frac{\Lambda(n)^2}{n^{1+2a+\ii\delta}},
+\end{equation}
+so the variance is $C_a(0)=4V(a)$, with $V(a)=\tfrac12\sum\Lambda(n)^2n^{-1-2a}$ as in Section~\ref{sec:widths}, independent of height:
+$4V=7.1828,\,1.6104,\,0.3210$ for $a=\tfrac14,\tfrac12,1$. For $a\le\tfrac12$ the series for $\tilde\tau_a$ does
+not converge absolutely, and the status of the limit $C_a(0)=4V(a)$ is that of
+Proposition~\ref{prop:lim-var}: \THM\ for $a\ge\tfrac12$; for $0<a<\tfrac12$ \THM\ under the hypothesis that $\zeta$ has no zero with real part above $\tfrac12+a-\delta$ for some $\delta>0$, hence for every $a>0$ under RH; values in finite windows \NUM. The windows of Table~\ref{tab:heavy-tau} are of the last
+kind. The behaviour of $V(a)$ as $a\to0$ and its rounding at finite height are in
+Section~\ref{sec:lim-rail}. The relative fluctuation is therefore
+\begin{equation}\label{eq:relfluct}
+\frac{\mathrm{sd}(\tau_a)}{\langle\tau_a\rangle}\approx\frac{2\sqrt{V(a)}}{\log(t/2\pi)}
+=\frac{2a\sqrt{V(a)}}{\pi}\cdot\frac1{\kappa}.
+\end{equation}
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+$t_0$ & $W$ & $a$ & $\kappa$ & $\langle\tau_a\rangle$ & sd$(\tau_a)$ & sd/mean & $2\sqrt V$/mean & truncated & half width\\
+\midrule
+$10^{2}$ & 200 & 0.25 & 0.275 & 3.4154 & 2.4532 & 0.7183 & 0.7847 & 0.7142 & 0.284\\
+$10^{2}$ & 200 & 0.5 & 0.551 & 3.4137 & 1.2565 & 0.3681 & 0.3717 & 0.3674 & 0.464\\
+$10^{2}$ & 200 & 1.0 & 1.101 & 3.4137 & 0.5663 & 0.1659 & 0.1660 & 0.1660 & 0.803\\
+$10^{4}$ & 2000 & 0.25 & 0.594 & 7.4678 & 2.6537 & 0.3554 & 0.3589 & 0.3542 & 0.239\\
+$10^{4}$ & 2000 & 0.5 & 1.189 & 7.4675 & 1.2689 & 0.1699 & 0.1699 & 0.1699 & 0.446\\
+$10^{4}$ & 2000 & 1.0 & 2.377 & 7.4671 & 0.5665 & 0.0759 & 0.0759 & 0.0759 & 0.802\\
+$10^{6}$ & 2000 & 0.25 & 0.953 & 11.9770 & 2.6778 & 0.2236 & 0.2238 & 0.2235 & 0.232\\
+$10^{6}$ & 2000 & 0.5 & 1.906 & 11.9775 & 1.2691 & 0.1060 & 0.1060 & 0.1060 & 0.445\\
+$10^{6}$ & 2000 & 1.0 & 3.813 & 11.9779 & 0.5663 & 0.0473 & 0.0473 & 0.0473 & 0.802\\
+$10^{8}$ & 2000 & 0.25 & 1.320 & 16.5814 & 2.6767 & 0.1614 & 0.1616 & 0.1616 & 0.231\\
+$10^{8}$ & 2000 & 0.5 & 2.639 & 16.5820 & 1.2689 & 0.0765 & 0.0765 & 0.0765 & 0.445\\
+$10^{8}$ & 2000 & 1.0 & 5.278 & 16.5825 & 0.5663 & 0.0341 & 0.0342 & 0.0342 & 0.801\\
+$10^{10}$ & 1000 & 0.25 & 1.686 & 21.1856 & 2.6795 & 0.1265 & 0.1265 & 0.1264 & 0.229\\
+$10^{10}$ & 1000 & 0.5 & 3.372 & 21.1861 & 1.2682 & 0.0599 & 0.0599 & 0.0599 & 0.447\\
+$10^{10}$ & 1000 & 1.0 & 6.744 & 21.1868 & 0.5668 & 0.0268 & 0.0267 & 0.0267 & 0.802\\
+$10^{12}$ & 200 & 0.25 & 2.053 & 25.8018 & 2.6967 & 0.1045 & 0.1039 & 0.1038 & 0.229\\
+$10^{12}$ & 200 & 0.5 & 4.105 & 25.7988 & 1.2707 & 0.0493 & 0.0492 & 0.0492 & 0.444\\
+$10^{12}$ & 200 & 1.0 & 8.210 & 25.7959 & 0.5665 & 0.0220 & 0.0220 & 0.0220 & 0.805\\
+\bottomrule
+\end{tabular}
+\caption{Time delay $\tau_a(t)=2\re\,\xi'/\xi(\tfrac12+a+\ii t)$ on windows $[t_0,t_0+W]$, step 0.05. $\kappa$ is
+evaluated at the window midpoint $t_0+W/2$: for $t_0=10^4$, $W=2000$ that is $t=11\,000$, where
+$\kappa=1.1885$ at $a=\tfrac12$ (at $t=10^4$ itself $\kappa=1.1734$; Table~\ref{tab:lim-var} uses the window
+$[10^4,10^4+400]$ and has $1.1765$). ``$2\sqrt V$/mean'':
+\eqref{eq:relfluct} with the measured mean. ``Truncated'': diagonal prime sum cut at $n\le t/2\pi$ plus the term
+$(L/a)(t/2\pi)^{-2a}$ (heuristic). Half width: half width at half maximum of the measured autocorrelation of
+$\tilde\tau_a$; the prime sum~\eqref{eq:tau-fluct} gives $0.230,\,0.446,\,0.802$ for $a=\tfrac14,\tfrac12,1$.}
+\label{tab:heavy-tau}
+\end{table}
+
+\NUM\ (Table~\ref{tab:heavy-tau}; $\tau_a$ computed with Arb at 80 bits on grids of step 0.05, ball radii below
+$10^{-21}$; windows as in the table; 27 values checked against an independent \texttt{mpmath} evaluation to $4\times10^{-15}$). The
+measured relative fluctuation agrees with~\eqref{eq:relfluct} within $0.2\,\%$ for $a\ge\tfrac12$ at every
+height from $10^4$, and for $a=\tfrac14$ once the diagonal sum is cut at $n\le t/2\pi$ and the term
+$(L/a)(t/2\pi)^{-2a}$, $L=\log(t/2\pi)$, is added (a heuristic of the type of~\cite{Berry88,BogomolnyKeating},
+not a theorem). The relative fluctuation falls like $1/\log t$. \emph{Falsifier}: a window at larger height
+with a relative fluctuation differing from~\eqref{eq:relfluct} by more than the window-to-window scatter.
+
+Comparison spectrum. For the sine-kernel point process of mean density $L/2\pi$ with every point carrying a
+Lorentzian of width $2a$ (\THM\ about that process, from its form factor $\min(|\tau|,1)$):
+\[
+\mathrm{Var}=\frac{1-\e^{-2\pi\kappa}}{2a^2},\qquad\frac{\mathrm{sd}}{\text{mean}}\to\frac1{\sqrt2\,\pi\kappa};
+\qquad\text{Poisson points: }\frac1{\sqrt{\pi\kappa}};\qquad\text{GOE points: }\to\frac1{\pi\kappa}.
+\]
+The ratio of~\eqref{eq:relfluct} to the sine-kernel value is $\sqrt{8a^2V(a)}=0.994,\,0.983,\,0.948,\,0.897,\,
+0.801,\,0.588,\,0.253$ for $a=0.05,\,0.1,\,0.25,\,0.5,\,1,\,2,\,4$. For small $a$ the two agree, because
+$\sum\Lambda(n)^2n^{-s}\sim(s-1)^{-2}$; for larger $a$ the model fluctuates less, like $2^{-a}$ instead of
+$1/a$. This is the saturation of long-range rigidity by the primes (Section~\ref{sec:stats}) seen through a
+Lorentzian window.
+
+\paragraph{Correlation length.} From~\eqref{eq:tau-fluct}: for small $a$,
+$C_a(\delta)\approx2\re(2a+\ii\delta)^{-2}$, with half width at half maximum $2a\sqrt{\sqrt5-2}=0.972\,a$ and
+first zero at $\delta=2a$; for large $a$, $C_a(\delta)\to2(\log2)^2\,2^{-1-2a}\cos(\delta\log2)$, with half
+width $(\pi/3)/\log2=1.511$, first zero $2.266$ and period $2\pi/\log2=9.065$. Exact values from the Dirichlet
+series: half width $0.0482,\,0.0951,\,0.2302,\,0.4455,\,0.8016,\,1.198,\,1.447$ for
+$a=0.05,\,0.1,\,0.25,\,0.5,\,1,\,2,\,4$. \NUM: measured half widths $0.232,\,0.445,\,0.802$ at $t=10^6$
+for $a=\tfrac14,\tfrac12,1$ (Table~\ref{tab:heavy-tau}). So the correlation length is set by the width when
+$a\ll1/\log2$ (as in Ericson's regime, where it equals $\Gamma$; here it is $0.49\,\Gamma$ and the correlation
+function has a negative lobe, the mark of a rigid spectrum), by the prime 2 when $a\gtrsim2$, and by both in
+between. It does not depend on height. Unlike an Ericson correlation function, $C_a$ does not decay: it is
+almost periodic, with recurrences at multiples of $2\pi/\log2$.
+
+\paragraph{Verdict.} At fixed $a$ and $t\to\infty$ the two-rail system is a smooth, nearly black absorber:
+$\kappa\to\infty$, transmission $\to1$, relative fluctuation of the time delay $\to0$ like $1/\log t$. It
+differs from a nucleus in the overlapping regime in four ways. (i) The fluctuation $\tilde\tau_a$ is the
+fixed almost periodic function~\eqref{eq:tau-fluct}, a sum over prime powers; it is not random and has no
+ensemble. (ii) Its absolute size $2\sqrt{V(a)}$ does not change with height; only the mean grows. In a nucleus
+the relative size of Ericson fluctuations is fixed by the number of channels and does not fall with
+$\Gamma/D$. (iii) There is one channel and all widths are equal; there is no Porter--Thomas law
+(Section~\ref{sec:widths}). (iv) The overlap grows logarithmically and not exponentially.
+
+\subsection{Stability in the limit}\label{sec:heavy-stability}
+
+In nuclei growth is cut off by fission: a collective shape degree of freedom in which Coulomb repulsion
+competes with surface tension, and whose barrier vanishes at $x=1$. Overlap of resonances is not an
+instability: for $\Gamma>D$ every pole of the $S$-matrix is still in the lower half-plane. The two-rail
+system has no shape degree of freedom and no counterpart of the Coulomb--surface competition \NOC. What is
+known about its stability is the content of Theorems~\ref{thm:B}--\ref{thm:D} (the comparison with the turning
+point of the neutron-star sequence is in Section~\ref{sec:path-verdicts}): for $a\ge\tfrac12$ the system is
+passive at all heights \THM; for $0<a<\tfrac12$ passivity at all heights is \EQV; the critical thickness is
+$\Delta=\sup|b|$, and the system is passive exactly for $a\ge\Delta$ \THM. From the verified height, $S_a$ has
+no pole in the upper half-plane with real part below about $3\times10^{12}$ for any $a>0$. The growth of
+$\kappa$ with height creates no instability, since it moves no pole. No instability is known; the only
+possible one is a zero off the critical line, which would be a growing mode for thicknesses below its
+displacement (see Section~\ref{sec:ifproved} for the case that RH is proved). Nothing in this section bears
+on whether such a zero exists.
+
+\subsection{Summary table}\label{sec:heavy-table}
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{>{\raggedright}p{0.11\textwidth}>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}}
+\toprule
+ & heavy nucleus as $A$ grows & two-rail system as $t$ grows at fixed $a$ & black hole as $M$ grows\\
+\midrule
+level density & $\exp(2\sqrt{a_{\rm LD}U})$, $a_{\rm LD}\approx A/8$~MeV$^{-1}$; spacing 25~keV ($A=57$) to 2.2~eV ($A=240$) at threshold (data, model) &
+ $\tfrac1{2\pi}\log(t/2\pi)$; spacing $2.27$ at $t=100$, $0.244$ at $t=10^{12}$ \THM &
+ $\exp(S)$, $S=4\pi GM^2/\hbar c=1.05\times10^{77}(M/\Msun)^2$ (thermodynamics; state counting assumed)\\
+width over spacing & $\Gamma_\gamma/D_0=3\times10^{-5}$ to $8\times10^{-2}$ at threshold; $>1$ when $\sum T_c>2\pi$ (about 1~MeV neutrons in actinides); formula: at threshold for $A\gtrsim300$ (data, estimate) &
+ $\kappa=(a/\pi)\log(t/2\pi)$; $>1$ for $t>2\pi\e^{\pi/a}$ (\IDN; widths equal: \EQV) &
+ damping rate of quasi-normal modes $\sim c^3/GM$ against spacing $\sim\e^{-S}$: ratio of order $\e^{S}$; always overlapping (if microstates exist)\\
+statistics & GOE and Porter--Thomas within $J^\pi$ while isolated; not resolvable when overlapping; Ericson fluctuations, relative size fixed by channel number (established) &
+ zeros: GUE at short range, saturated by primes at long range; overlapping regime: fixed almost periodic prime sum, relative size $2\sqrt{V(a)}/\log(t/2\pi)$ (\THM\ $a\ge\tfrac12$; conditional for $a<\tfrac12$, Proposition~\ref{prop:lim-var}; windows \NUM) &
+ random-matrix statistics in models (SYK, JT gravity); not observable\\
+what ``fluid'' means & saturated Fermi liquid (bulk); optical-model absorber for $\Gamma/D>1$; hydrodynamics for hot or large systems (established) &
+ averaged $S$-matrix of modulus $(t/2\pi)^{-a}$: a nearly black one-channel absorber; no bulk, no density, no equation of state \ANA &
+ membrane paradigm: viscous two-dimensional fluid describing the exterior response, $\eta/s=\hbar/4\pi k_B$; no stationary interior fluid\\
+what limits growth & fission: barrier of the charged drop gone at $Z\approx120$ to 140; with gravity instead of charge, the maximum neutron-star mass, about 2.0 to $2.3\,\Msun$, then collapse to a horizon (established) &
+ nothing known: passive for $a\ge\tfrac12$ at all heights \THM; for $a<\tfrac12$ \EQV; the only possible failure is an off-line zero &
+ nothing: mass is unbounded; evaporation time grows as $M^3$\\
+growth law of overlap & exponential in $\sqrt{AU}$ (fixed $U$) or in $AT$ (fixed $T$) & logarithmic in $t$; linear in the degree for $L$-functions & exponential in $M^2$\\
+\bottomrule
+\end{tabular}
+\caption{The three systems in the limit of large size. Entries of the middle column carry the labels of this
+paper; the other two columns are physics. No row is an identity between columns.}
+\label{tab:heavy-summary}
+\end{table}
+
+Table~\ref{tab:heavy-summary}. Answer to the question of this section: heavier nuclei approach, and in the bulk
+already are, a nuclear Fermi liquid, and at high level density their spectrum is that of an absorbing
+medium; a charged nucleus cannot be taken to infinite mass, and the object that realises the limit is a
+neutron star, which ends in a horizon. The two-rail system has a limit of the same spectral kind, overlapping
+resonances and a smooth absorber, reached logarithmically in height. This correspondence is an \ANA: the
+shared structure is the ratio of width to spacing and Moldauer's relation~\eqref{eq:T-kappa}; the level-density
+law, the statistics and the mechanism that limits growth are different, and the model has no bulk medium.
+Section~\ref{sec:path} continues both columns of this comparison along one path, from a single nucleus to a
+horizon.

@@ -1,0 +1,305 @@
+{
+ "C1_vacuum": {
+  "zeta(-1)+1/12": 0.0,
+  "hurwitz(-1,1/2)-1/24": 0.0,
+  "cutoff_exp": [
+   {
+    "eps": 0.1,
+    "int_ladder_finite_part": -0.08329168319527304,
+    "half_int_ladder_finite_part": 0.04163022434528518
+   },
+   {
+    "eps": 0.01,
+    "int_ladder_finite_part": -0.0833329166683201,
+    "half_int_ladder_finite_part": 0.041666302084935096
+   }
+  ],
+  "cutoff_gauss": [
+   {
+    "eps": 0.1,
+    "int_ladder_finite_part": -0.08341686577698379,
+    "half_int_ladder_finite_part": 0.0417397762378221
+   },
+   {
+    "eps": 0.01,
+    "int_ladder_finite_part": -0.08333416668650863,
+    "half_int_ladder_finite_part": 0.04166739585255525
+   }
+  ],
+  "cutoff_lorentz4": [
+   {
+    "eps": 0.1,
+    "int_ladder_finite_part": -0.083332936583611,
+    "half_int_ladder_finite_part": null
+   },
+   {
+    "eps": 0.01,
+    "int_ladder_finite_part": -0.0833333332936508,
+    "half_int_ladder_finite_part": null
+   }
+  ],
+  "sawtooth_B1_form_at_s=-1/2_minus_zeta": 0.0006588078453537187,
+  "sawtooth_B2_form_at_s=-0.5_minus_zeta": -5.146936228829574e-13,
+  "sawtooth_B2_form_at_s=-1.0_minus_zeta": 0.0,
+  "sawtooth_B2_form_at_s=-1.5_minus_zeta": 2.0587745068500916e-09,
+  "B2_int_at_s=-1 (finite, multiplied by s(s+1)=0)": 0.0024910457588203654,
+  "B2(0)-zeta(2)/pi^2": 0.0
+ },
+ "C2_dimension": {
+  "bosonic a=(D-2)/24 at D=26": "1",
+  "NS a=(D-2)(1/24+1/48) at D=10": "1/2",
+  "R  a=(D-2)(1/24-1/24) at D=10": "0",
+  "fermion NS zero point -(1/2) zeta_H(-1,1/2)": -0.020833333333333332,
+  "fermion R zero point -(1/2) zeta(-1)": 0.041666666666666664
+ },
+ "C3_Tduality_theta": {
+  "Z(tau,x)": [
+   2.280316715576067,
+   -7.093974579043804e-45
+  ],
+  "T-duality |Z(tau,x)-Z(tau,1/x)|": 4.591777036936032e-41,
+  "modular S |Z(tau,x)-Z(-1/tau,x)|": 4.5917748085195754e-40,
+  "modular T |Z(tau,x)-Z(tau+1,x)|": 1.3775324423698682e-40,
+  "Z(i t2,x) - theta(t2/x) theta(t2 x)/eta(i t2)^2": 1.3775324423698682e-40,
+  "Jacobi theta(1/t)-sqrt(t) theta(t), t=0.37": 0.0,
+  "eta(i/t)-sqrt(t) eta(i t), t=0.37": 5.739718509874451e-42,
+  "theta(1/(t2 x)) - sqrt(t2 x) theta(t2 x)": 0.0,
+  "theta(t) - eta(tau)^5/(eta(tau/2)^2 eta(2tau)^2), tau=it": 9.183549615799121e-41,
+  "Mellin of theta vs completed zeta, s=2.5+3i": 4.22724307974586e-36,
+  "|completed zeta at first zero| from theta, split at self-dual point t=1": 1.1622319421661494e-20,
+  "eta(it) - sum chi12(n) q^(n^2/24), t=0.5": 4.591774807899561e-41,
+  "Mellin of eta(it): int eta t^(s/2) dt/t - (pi/12)^(-s/2) Gamma(s/2) L(s,chi12), s=3": 5.410407800773111e-06,
+  "functional equation Lambda12(s)-Lambda12(1-s), s=0.3+2i": 3.050702234200873e-41,
+  "Epstein x=1, s=3: lattice sum(|n|,|w|<=400) - 4 zeta(3) beta(3)": -4.232869004582512e-11,
+  "beta(2)-Catalan": 0.0,
+  "Mellin of theta^2-1 at s=3 minus pi^-3 Gamma(3) 4 zeta(3) beta(3)": 1.7219155529623352e-41,
+  "Epstein completed functional equation x=1: Z*(s)-Z*(1-s), s=0.2+1.3i": 6.417200379896535e-42
+ },
+ "C4_hagedorn": {
+  "d(0..5)": [
+   1,
+   24,
+   324,
+   3200,
+   25650,
+   176256
+  ],
+  "hardy_ramanujan": [
+   {
+    "N": 10,
+    "log d(N)": 20.27580507710173,
+    "4 pi sqrt N": 39.738353063184405,
+    "d(N)/[2^(-1/2) N^(-27/4) e^(4 pi sqrt N)]": 0.028056778510130106
+   },
+   {
+    "N": 100,
+    "log d(N)": 92.99325830882016,
+    "4 pi sqrt N": 125.66370614359172,
+    "d(N)/[2^(-1/2) N^(-27/4) e^(4 pi sqrt N)]": 0.28968084715671716
+   },
+   {
+    "N": 1000,
+    "log d(N)": 350.0049391917175,
+    "4 pi sqrt N": 397.38353063184405,
+    "d(N)/[2^(-1/2) N^(-27/4) e^(4 pi sqrt N)]": 0.6671971385324207
+   },
+   {
+    "N": 3000,
+    "log d(N)": 633.6637438688654,
+    "4 pi sqrt N": 688.2884651454572,
+    "d(N)/[2^(-1/2) N^(-27/4) e^(4 pi sqrt N)]": 0.7904391478025024
+   }
+  ],
+  "beta_H/sqrt(alpha') bosonic closed": 12.566370614359172,
+  "T_H*sqrt(alpha') bosonic closed": 0.07957747154594767,
+  "beta_H/sqrt(alpha') type II": 8.885765876316732,
+  "T_H*sqrt(alpha') type II": 0.11253953951963826,
+  "beta_H/sqrt(alpha') heterotic": 10.726068245337952,
+  "T_H*sqrt(alpha') heterotic": 0.09323080714451415,
+  "4 pi": 12.566370614359172,
+  "2 sqrt2 pi": 8.885765876316732,
+  "(2+sqrt2) pi": 10.726068245337952,
+  "primon beta=1.1": {
+   "(beta-1) zeta": 1.058444846495081,
+   "(beta-1) U": 0.9441036385284637
+  },
+  "primon beta=1.01": {
+   "(beta-1) zeta": 1.0057794333849688,
+   "(beta-1) U": 0.9942465464327023
+  },
+  "primon beta=1.001": {
+   "(beta-1) zeta": 1.0005772884759014,
+   "(beta-1) U": 0.9994229718296574
+  }
+ },
+ "C6_freund_witten": {
+  "a,b,c": [
+   0.3,
+   0.45,
+   0.25
+  ],
+  "A_inf integral": 17.013244961388615,
+  "B(a,b)+B(b,c)+B(c,a)": 17.01324496145594,
+  "Ginf(a)Ginf(b)Ginf(c)": 17.01324496145594,
+  "|integral - Gamma product| (quadrature limited)": 6.732460062633287e-11,
+  "|3 Betas - Gamma product|": 0.0,
+  "Ginf(a) - 2 (2pi)^-a cos(pi a/2) Gamma(a)": 0.0,
+  "|Ginf(s) chi(s) - 1|, s=0.31+7.7i": 9.03066318517926e-42,
+  "p-adic amplitude": [
+   {
+    "p": 2,
+    "shell sum": 6.17172656471828,
+    "Gp(a)Gp(b)Gp(c)": 6.17172656471828,
+    "diff": 9.183549615799121e-41
+   },
+   {
+    "p": 3,
+    "shell sum": 5.19276490417393,
+    "Gp(a)Gp(b)Gp(c)": 5.19276490417393,
+    "diff": 9.183549615799121e-41
+   },
+   {
+    "p": 5,
+    "shell sum": 4.256442874290451,
+    "Gp(a)Gp(b)Gp(c)": 4.256442874290451,
+    "diff": 9.183549615799121e-41
+   },
+   {
+    "p": 7,
+    "shell sum": 3.7754809109095766,
+    "Gp(a)Gp(b)Gp(c)": 3.7754809109095766,
+    "diff": 4.591774807899561e-41
+   },
+   {
+    "p": 101,
+    "shell sum": 1.9091100757502126,
+    "Gp(a)Gp(b)Gp(c)": 1.9091100757502126,
+    "diff": 2.2958874039497803e-41
+   }
+  ],
+  "unit-shell measures p=5 (expect 1/5, 3/5, 1/5)": {
+   "|x|<1,": 0.2,
+   "unit": 0.6,
+   "|1-x|<1": 0.2
+  },
+  "zeta_em(-1)+1/12": 0.0,
+  "zeta_em(0.5+14.1347i) vs mpmath": 1.1960113850051872e-41,
+  "adelic product, Euler-Maclaurin regularisation": [
+   {
+    "a": "0.3",
+    "b": "0.45",
+    "c": "0.25",
+    "|A_inf * prod_p A_p (regularised) - 1|": 3.9030085867146265e-40,
+    "|A_inf|": 17.01324496145594
+   },
+   {
+    "a": "2.5",
+    "b": "-0.25",
+    "c": "-1.25",
+    "|A_inf * prod_p A_p (regularised) - 1|": 3.319141461016158e-36,
+    "|A_inf|": 8.133245614022199
+   },
+   {
+    "a": "(0.5 + 3.0j)",
+    "b": "(0.5 - 1.0j)",
+    "c": "(0.0 - 2.0j)",
+    "|A_inf * prod_p A_p (regularised) - 1|": 1.5672190026002167e-39,
+    "|A_inf|": 1.7757669033229453
+   },
+   {
+    "a": "(1.699999999999999955591079014993738383055 + 0.4000000000000000222044604925031308084726j)",
+    "b": "(-2.200000000000000177635683940025046467781 + 5.0j)",
+    "c": "(1.500000000000000222044604925031308084726 - 5.400000000000000022204460492503130808473j)",
+    "|A_inf * prod_p A_p (regularised) - 1|": 6.422266397760404e-37,
+    "|A_inf|": 0.11899398617219807
+   },
+   {
+    "a": "-3.5",
+    "b": "4.333333333333333333333333333333333333333",
+    "c": "0.1666666666666666666666666666666666666666",
+    "|A_inf * prod_p A_p (regularised) - 1|": 5.0408119509569955e-33,
+    "|A_inf|": 10.485249523143024
+   }
+  ],
+  "Euler product p<=1e6 at s=2.5 minus zeta(2.5)": -6.188606103912735e-11,
+  "sharp-cutoff partial products (a,b,c)=(0.3,0.45,0.25)": [
+   {
+    "X": 100,
+    "A_inf * prod_{p<=X} A_p": 373667804113.99384,
+    "log prod Gp(a)": 9.248718767266057,
+    "log prod Gp(b)": 2.0423213404366702,
+    "log prod Gp(c)": 12.521600751575999
+   },
+   {
+    "X": 1000,
+    "A_inf * prod_{p<=X} A_p": 2.9317319112517437e+38,
+    "log prod Gp(a)": 32.606010785231135,
+    "log prod Gp(b)": 6.5537065213806684,
+    "log prod Gp(c)": 46.580117415469694
+   },
+   {
+    "X": 10000,
+    "A_inf * prod_{p<=X} A_p": 1.1758615264609687e+142,
+    "log prod Gp(a)": 119.42080996751152,
+    "log prod Gp(b)": 20.770544973163314,
+    "log prod Gp(c)": 184.1037372013319
+   },
+   {
+    "X": 100000,
+    "A_inf * prod_{p<=X} A_p": Infinity,
+    "log prod Gp(a)": 461.2720687550063,
+    "log prod Gp(b)": 66.2052332657584,
+    "log prod Gp(c)": 780.3520335358195
+   },
+   {
+    "X": 1000000,
+    "A_inf * prod_{p<=X} A_p": Infinity,
+    "log prod Gp(a)": 1867.8560220184681,
+    "log prod Gp(b)": 212.7400706836293,
+    "log prod Gp(c)": 3504.0553672415163
+   }
+  ],
+  "|Gp(1/2+9.3i)| p=2,3,5": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "|Ginf(1/2+9.3i)|": 1.0,
+  "Gp(1/2), Ginf(1/2)": [
+   1.0,
+   1.0
+  ]
+ },
+ "C7_amplitudes": {
+  "veneziano residues at alpha(s)=n": [
+   {
+    "n": 0,
+    "residue (numeric, h=1e-15)": -1.0000000000000018,
+    "predicted": -1.0
+   },
+   {
+    "n": 1,
+    "residue (numeric, h=1e-15)": -1.370000000000002,
+    "predicted": -1.37
+   },
+   {
+    "n": 2,
+    "residue (numeric, h=1e-15)": -1.6234500000000025,
+    "predicted": -1.62345
+   },
+   {
+    "n": 3,
+    "residue (numeric, h=1e-15)": -1.8236755000000027,
+    "predicted": -1.8236755
+   },
+   {
+    "n": 4,
+    "residue (numeric, h=1e-15)": -1.9923654837500029,
+    "predicted": -1.99236548375
+   }
+  ],
+  "Virasoro-Shapiro vs exp(odd zeta) form, rel diff": 1.1479437019748901e-41,
+  "VS + 1/(stu) + 2 zeta(3) (should be O(s^2))": -0.0012236639996167618,
+  "2 zeta(3)": 2.4041138063191885
+ }
+}

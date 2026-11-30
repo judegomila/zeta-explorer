@@ -1,0 +1,680 @@
+{
+ "constants": {
+  "rho0_kg_m3": 2.6568625119999994e+17,
+  "t_Planck_s": 5.391246446661944e-44,
+  "rho_Planck_kg_m3": 5.154848506403409e+96
+ },
+ "holes": {
+  "10 Msun": {
+   "r_s_m": 29533.393820668785,
+   "tau_horizon_s": 6.567519858614718e-05,
+   "tau_max_piGM_c3_s": 0.00015474354105096807,
+   "T_Hawking_K": 6.170073824811395e-09,
+   "horizon_crossing_density_kg_m3": 1.8428515995982218e+17,
+   "horizon_crossing_density_over_rho0": 0.6936194821052232,
+   "tide_at_horizon_s2": 103042097.98955971,
+   "infall": [
+    {
+     "event": "horizon crossing r = r_s",
+     "tau_remaining_s": 6.567519858614718e-05,
+     "r_m": 29533.393820668767,
+     "r_over_rs": 0.9999999999999993,
+     "tidal_gradient_s2": 103042097.98955971,
+     "tidal_stress_on_U_nucleus_Pa": 0.0014991573316892534,
+     "tidal_stress_MeV_fm3": 9.35700408978286e-36,
+     "ratio_to_nuclear_stiffness": 2.1913358524081643e-36,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 0.6936194821052231,
+     "collapse_density_w13_over_rho0": 0.39016095868418793
+    },
+    {
+     "event": "r = r_s/2",
+     "tau_remaining_s": 2.3219689138018917e-05,
+     "r_m": 14766.696910334384,
+     "r_over_rs": 0.49999999999999967,
+     "tidal_gradient_s2": 824336783.9164776,
+     "tidal_stress_on_U_nucleus_Pa": 0.011993258653514026,
+     "tidal_stress_MeV_fm3": 7.485603271826287e-35,
+     "ratio_to_nuclear_stiffness": 1.7530686819265311e-35,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 5.548955856841784,
+     "collapse_density_w13_over_rho0": 3.1212876694735034
+    },
+    {
+     "event": "r = r_s/10",
+     "tau_remaining_s": 2.076832133160952e-06,
+     "r_m": 2953.339382066877,
+     "r_over_rs": 0.09999999999999995,
+     "tidal_gradient_s2": 103042097989.55966,
+     "tidal_stress_on_U_nucleus_Pa": 1.4991573316892528,
+     "tidal_stress_MeV_fm3": 9.357004089782857e-33,
+     "ratio_to_nuclear_stiffness": 2.1913358524081633e-33,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 693.6194821052228,
+     "collapse_density_w13_over_rho0": 390.1609586841878
+    },
+    {
+     "event": "neutron-star-size body (12 km) disrupted: tau = (2/3) L sqrt(rho/P*)",
+     "tau_remaining_s": 3.3e-05,
+     "r_m": 18666.162979535893,
+     "r_over_rs": 0.6320358267281995,
+     "tidal_gradient_s2": 408121620.2428323,
+     "tidal_stress_on_U_nucleus_Pa": 0.00593775292958351,
+     "tidal_stress_MeV_fm3": 3.706053879190146e-35,
+     "ratio_to_nuclear_stiffness": 8.679283089438283e-36,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 2.747237414531872,
+     "collapse_density_w13_over_rho0": 1.5453210456741782
+    },
+    {
+     "event": "1 m lump of nuclear fluid disrupted: tau = (2/3) L/c_s, c_s = 0.17 c",
+     "tau_remaining_s": 1.3080944909731451e-08,
+     "r_m": 100.7252849399585,
+     "r_over_rs": 0.003410555710311439,
+     "tidal_gradient_s2": 2597402466549403.5,
+     "tidal_stress_on_U_nucleus_Pa": 37789.5542409261,
+     "tidal_stress_MeV_fm3": 2.358638457145675e-28,
+     "ratio_to_nuclear_stiffness": 5.523743459357554e-29,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 17484202.95022881,
+     "collapse_density_w13_over_rho0": 9834864.159503708
+    },
+    {
+     "event": "U-238 nucleus: tidal stress = K n0/9; tau = (2/3) L/c_s",
+     "tau_remaining_s": 9.679899233201274e-23,
+     "r_m": 3.824954891417645e-08,
+     "r_over_rs": 1.2951288005175928e-12,
+     "tidal_gradient_s2": 4.743247747533608e+43,
+     "tidal_stress_on_U_nucleus_Pa": 6.900941241951444e+32,
+     "tidal_stress_MeV_fm3": 4.307228738396047,
+     "ratio_to_nuclear_stiffness": 1.008718674097435,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 3.1928785519044584e+35,
+     "collapse_density_w13_over_rho0": 1.795994185446258e+35
+    },
+    {
+     "event": "U-238 nucleus: tau = L/c (no causal equation of state can hold the shape)",
+     "tau_remaining_s": 2.4683743044663254e-23,
+     "r_m": 1.5381066083441032e-08,
+     "r_over_rs": 5.208025253324146e-13,
+     "tidal_gradient_s2": 7.294498650570711e+44,
+     "tidal_stress_on_U_nucleus_Pa": 1.0612750852674262e+34,
+     "tidal_stress_MeV_fm3": 66.23958075195762,
+     "ratio_to_nuclear_stiffness": 15.51278237750764,
+     "element_density_over_n0_range": [
+      1.0,
+      3.92156862745098
+     ],
+     "collapse_density_dust_over_rho0": 4.9102322981998565e+36,
+     "collapse_density_w13_over_rho0": 2.762005667737419e+36
+    },
+    {
+     "event": "tau = 1 fm/c (strain rate = strong-interaction rate; local equilibrium lost)",
+     "tau_remaining_s": 3.3356409519815205e-24,
+     "r_m": 4.050406626784369e-09,
+     "r_over_rs": 1.3714667035488871e-13,
+     "tidal_gradient_s2": 3.9944674610525225e+46,
+     "tidal_stress_on_U_nucleus_Pa": 5.811542366924428e+35,
+     "tidal_stress_MeV_fm3": 3627.2794419772003,
+     "ratio_to_nuclear_stiffness": 849.4799629923186,
+     "element_density_over_n0_range": [
+      7.4,
+      29.01960784313725
+     ],
+     "collapse_density_dust_over_rho0": 2.688843206494242e+38,
+     "collapse_density_w13_over_rho0": 1.5124743036530113e+38
+    },
+    {
+     "event": "nucleon: tidal stress = eps0 (DENSE_MATTER 3.3)",
+     "tau_remaining_s": 2.2e-24,
+     "r_m": 3.0689811014367943e-09,
+     "r_over_rs": 1.0391562581910192e-13,
+     "tidal_gradient_s2": 9.182736455463727e+46,
+     "tidal_stress_on_U_nucleus_Pa": 1.3359944091562898e+36,
+     "tidal_stress_MeV_fm3": 8338.62122817783,
+     "ratio_to_nuclear_stiffness": 1952.8386951236137,
+     "element_density_over_n0_range": [
+      11.21988320211966,
+      43.9995419690967
+     ],
+     "collapse_density_dust_over_rho0": 6.181284182696714e+38,
+     "collapse_density_w13_over_rho0": 3.4769723527669016e+38
+    },
+    {
+     "event": "tau = Planck time (curvature at the Planck scale; no description known)",
+     "tau_remaining_s": 5.391246446661944e-44,
+     "r_m": 2.589237471319551e-22,
+     "r_over_rs": 8.767151811409792e-27,
+     "tidal_gradient_s2": 1.5291113505017009e+86,
+     "tidal_stress_on_U_nucleus_Pa": 2.2247009104047415e+75,
+     "tidal_stress_MeV_fm3": 1.3885490920252317e+43,
+     "ratio_to_nuclear_stiffness": 3.2518714098951566e+42,
+     "element_density_over_n0_range": [
+      4.57848538160345e+20,
+      1.7954844633739016e+21
+     ],
+     "collapse_density_dust_over_rho0": 1.029308839503317e+78,
+     "collapse_density_w13_over_rho0": 5.789862222206158e+77
+    }
+   ],
+   "collapse": [
+    {
+     "density_over_rho0": 1.940201453075194e+79,
+     "tau_dust_s": 1.2417627371198853e-44,
+     "tau_w13_s": 9.31322052839914e-45,
+     "r_over_rs_freefall": 3.29426212029252e-27,
+     "pressure_band_MeV_fm3": null,
+     "fermi_energy_MeV": null,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": null
+    },
+    {
+     "density_over_rho0": 40,
+     "tau_dust_s": 8.648325769224367e-06,
+     "tau_w13_s": 6.486244326918275e-06,
+     "r_over_rs_freefall": 0.25883346754253245,
+     "pressure_band_MeV_fm3": [
+      2334,
+      4284
+     ],
+     "fermi_energy_MeV": 432.7546252555041,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 102.59855680060181
+    },
+    {
+     "density_over_rho0": 7,
+     "tau_dust_s": 2.0673452764441678e-05,
+     "tau_w13_s": 1.550508957333126e-05,
+     "r_over_rs_freefall": 0.4627443032751448,
+     "pressure_band_MeV_fm3": [
+      390,
+      1100
+     ],
+     "fermi_energy_MeV": 135.39431127084993,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 57.38793548317167
+    },
+    {
+     "density_over_rho0": 5,
+     "tau_dust_s": 2.446115918931566e-05,
+     "tau_w13_s": 1.8345869391986745e-05,
+     "r_over_rs_freefall": 0.5176669350850649,
+     "pressure_band_MeV_fm3": [
+      250,
+      520
+     ],
+     "fermi_energy_MeV": 108.18865631387604,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 51.299278400300906
+    },
+    {
+     "density_over_rho0": 3,
+     "tau_dust_s": 3.157922072304936e-05,
+     "tau_w13_s": 2.368441554228702e-05,
+     "r_over_rs_freefall": 0.6137620184533198,
+     "pressure_band_MeV_fm3": [
+      57,
+      102
+     ],
+     "fermi_energy_MeV": 76.96310145292045,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 43.26748710922225
+    },
+    {
+     "density_over_rho0": 2,
+     "tau_dust_s": 3.8676488623097685e-05,
+     "tau_w13_s": 2.9007366467323266e-05,
+     "r_over_rs_freefall": 0.7025821240617959,
+     "pressure_band_MeV_fm3": [
+      14,
+      33
+     ],
+     "fermi_energy_MeV": 58.733838922823374,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 37.79763149684619
+    },
+    {
+     "density_over_rho0": 1,
+     "tau_dust_s": 5.4696814755753464e-05,
+     "tau_w13_s": 4.10226110668151e-05,
+     "r_over_rs_freefall": 0.885198007385308,
+     "pressure_band_MeV_fm3": [
+      1.9,
+      4.6
+     ],
+     "fermi_energy_MeV": 37.0,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 30.0
+    }
+   ],
+   "static_outside": [
+    {
+     "r_over_rs": 3.0,
+     "proper_acceleration_m_s2": 207062366696.27505,
+     "T_loc_K": 7.556766273045242e-09,
+     "photon_pressure_Pa": 8.22382255088981e-49,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 12548.378557056576,
+     "weight_stress_across_U_nucleus_over_Pstar": 5.897176249786165e-19
+    },
+    {
+     "r_over_rs": 1.5,
+     "proper_acceleration_m_s2": 1171321628955.773,
+     "T_loc_K": 1.0686881351024168e-08,
+     "photon_pressure_Pa": 3.2895290203559226e-48,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 2218.2608926476423,
+     "weight_stress_across_U_nucleus_over_Pstar": 3.3359466528608403e-18
+    },
+    {
+     "r_over_rs": 1.1,
+     "proper_acceleration_m_s2": 4170700708748.806,
+     "T_loc_K": 2.046381980569243e-08,
+     "photon_pressure_Pa": 4.422589016256296e-47,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 622.9881124710103,
+     "weight_stress_across_U_nucleus_over_Pstar": 1.1878236280703268e-17
+    },
+    {
+     "r_over_rs": 1.01,
+     "proper_acceleration_m_s2": 14990495655163.564,
+     "T_loc_K": 6.200847451248815e-08,
+     "photon_pressure_Pa": 3.7284983929611913e-45,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 173.3296231155589,
+     "weight_stress_across_U_nucleus_over_Pstar": 4.2693221545092856e-17
+    },
+    {
+     "r_over_rs": 1.000001,
+     "proper_acceleration_m_s2": 1521589147679031.5,
+     "T_loc_K": 6.170076910036172e-06,
+     "photon_pressure_Pa": 3.6550395553550365e-37,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 1.7076205927127288,
+     "weight_stress_across_U_nucleus_over_Pstar": 4.333515320428615e-15
+    }
+   ]
+  },
+  "4e6 Msun": {
+   "r_s_m": 11813357528.267513,
+   "tau_horizon_s": 26.27007943445887,
+   "tau_max_piGM_c3_s": 61.89741642038723,
+   "T_Hawking_K": 1.542518456202849e-14,
+   "horizon_crossing_density_kg_m3": 1151782.2497488884,
+   "horizon_crossing_density_over_rho0": 4.335121763157644e-12,
+   "tide_at_horizon_s2": 0.0006440131124347483,
+   "infall": [
+    {
+     "event": "horizon crossing r = r_s",
+     "tau_remaining_s": 26.27007943445887,
+     "r_m": 11813357528.267498,
+     "r_over_rs": 0.9999999999999987,
+     "tidal_gradient_s2": 0.0006440131124347483,
+     "tidal_stress_on_U_nucleus_Pa": 9.369733323057836e-15,
+     "tidal_stress_MeV_fm3": 5.848127556114289e-47,
+     "ratio_to_nuclear_stiffness": 1.369584907755103e-47,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 4.335121763157644e-12,
+     "collapse_density_w13_over_rho0": 2.4385059917761748e-12
+    },
+    {
+     "event": "r = r_s/2",
+     "tau_remaining_s": 9.287875655207566,
+     "r_m": 5906678764.133749,
+     "r_over_rs": 0.49999999999999933,
+     "tidal_gradient_s2": 0.005152104899477985,
+     "tidal_stress_on_U_nucleus_Pa": 7.495786658446267e-14,
+     "tidal_stress_MeV_fm3": 4.678502044891431e-46,
+     "ratio_to_nuclear_stiffness": 1.0956679262040822e-46,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 3.468097410526115e-11,
+     "collapse_density_w13_over_rho0": 1.9508047934209395e-11
+    },
+    {
+     "event": "r = r_s/10",
+     "tau_remaining_s": 0.8307328532643807,
+     "r_m": 1181335752.82675,
+     "r_over_rs": 0.0999999999999999,
+     "tidal_gradient_s2": 0.644013112434748,
+     "tidal_stress_on_U_nucleus_Pa": 9.369733323057831e-12,
+     "tidal_stress_MeV_fm3": 5.848127556114287e-44,
+     "ratio_to_nuclear_stiffness": 1.3695849077551022e-44,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 4.335121763157643e-09,
+     "collapse_density_w13_over_rho0": 2.438505991776174e-09
+    },
+    {
+     "event": "neutron-star-size body (12 km) disrupted: tau = (2/3) L sqrt(rho/P*)",
+     "tau_remaining_s": 3.3e-05,
+     "r_m": 1375334.6475073062,
+     "r_over_rs": 0.0001164219946967952,
+     "tidal_gradient_s2": 408121620.2428323,
+     "tidal_stress_on_U_nucleus_Pa": 0.00593775292958351,
+     "tidal_stress_MeV_fm3": 3.706053879190146e-35,
+     "ratio_to_nuclear_stiffness": 8.679283089438283e-36,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 2.747237414531872,
+     "collapse_density_w13_over_rho0": 1.5453210456741782
+    },
+    {
+     "event": "1 m lump of nuclear fluid disrupted: tau = (2/3) L/c_s, c_s = 0.17 c",
+     "tau_remaining_s": 1.3080944909731451e-08,
+     "r_m": 7421.5024485667045,
+     "r_over_rs": 6.28229733232759e-07,
+     "tidal_gradient_s2": 2597402466549403.5,
+     "tidal_stress_on_U_nucleus_Pa": 37789.5542409261,
+     "tidal_stress_MeV_fm3": 2.358638457145675e-28,
+     "ratio_to_nuclear_stiffness": 5.523743459357554e-29,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 17484202.95022881,
+     "collapse_density_w13_over_rho0": 9834864.159503708
+    },
+    {
+     "event": "U-238 nucleus: tidal stress = K n0/9; tau = (2/3) L/c_s",
+     "tau_remaining_s": 9.679899233201274e-23,
+     "r_m": 2.818250860172244e-06,
+     "r_over_rs": 2.3856476479515763e-16,
+     "tidal_gradient_s2": 4.743247747533608e+43,
+     "tidal_stress_on_U_nucleus_Pa": 6.900941241951444e+32,
+     "tidal_stress_MeV_fm3": 4.307228738396047,
+     "ratio_to_nuclear_stiffness": 1.008718674097435,
+     "element_density_over_n0_range": [
+      1.0,
+      1.0
+     ],
+     "collapse_density_dust_over_rho0": 3.1928785519044584e+35,
+     "collapse_density_w13_over_rho0": 1.795994185446258e+35
+    },
+    {
+     "event": "U-238 nucleus: tau = L/c (no causal equation of state can hold the shape)",
+     "tau_remaining_s": 2.4683743044663254e-23,
+     "r_m": 1.1332866386813214e-06,
+     "r_over_rs": 9.593264539480364e-17,
+     "tidal_gradient_s2": 7.294498650570711e+44,
+     "tidal_stress_on_U_nucleus_Pa": 1.0612750852674262e+34,
+     "tidal_stress_MeV_fm3": 66.23958075195762,
+     "ratio_to_nuclear_stiffness": 15.51278237750764,
+     "element_density_over_n0_range": [
+      1.0,
+      3.92156862745098
+     ],
+     "collapse_density_dust_over_rho0": 4.9102322981998565e+36,
+     "collapse_density_w13_over_rho0": 2.762005667737419e+36
+    },
+    {
+     "event": "tau = 1 fm/c (strain rate = strong-interaction rate; local equilibrium lost)",
+     "tau_remaining_s": 3.3356409519815205e-24,
+     "r_m": 2.9843651190750735e-07,
+     "r_over_rs": 2.5262632676052982e-17,
+     "tidal_gradient_s2": 3.9944674610525225e+46,
+     "tidal_stress_on_U_nucleus_Pa": 5.811542366924428e+35,
+     "tidal_stress_MeV_fm3": 3627.2794419772003,
+     "ratio_to_nuclear_stiffness": 849.4799629923186,
+     "element_density_over_n0_range": [
+      7.4,
+      29.01960784313725
+     ],
+     "collapse_density_dust_over_rho0": 2.688843206494242e+38,
+     "collapse_density_w13_over_rho0": 1.5124743036530113e+38
+    },
+    {
+     "event": "nucleon: tidal stress = eps0 (DENSE_MATTER 3.3)",
+     "tau_remaining_s": 2.2e-24,
+     "r_m": 2.261244609285043e-07,
+     "r_over_rs": 1.9141421935924983e-17,
+     "tidal_gradient_s2": 9.182736455463727e+46,
+     "tidal_stress_on_U_nucleus_Pa": 1.3359944091562898e+36,
+     "tidal_stress_MeV_fm3": 8338.62122817783,
+     "ratio_to_nuclear_stiffness": 1952.8386951236137,
+     "element_density_over_n0_range": [
+      11.21988320211966,
+      43.9995419690967
+     ],
+     "collapse_density_dust_over_rho0": 6.181284182696714e+38,
+     "collapse_density_w13_over_rho0": 3.4769723527669016e+38
+    },
+    {
+     "event": "tau = Planck time (curvature at the Planck scale; no description known)",
+     "tau_remaining_s": 5.391246446661944e-44,
+     "r_m": 1.9077664803602417e-20,
+     "r_over_rs": 1.6149231713297898e-30,
+     "tidal_gradient_s2": 1.5291113505017009e+86,
+     "tidal_stress_on_U_nucleus_Pa": 2.2247009104047415e+75,
+     "tidal_stress_MeV_fm3": 1.3885490920252317e+43,
+     "ratio_to_nuclear_stiffness": 3.2518714098951566e+42,
+     "element_density_over_n0_range": [
+      4.57848538160345e+20,
+      1.7954844633739016e+21
+     ],
+     "collapse_density_dust_over_rho0": 1.029308839503317e+78,
+     "collapse_density_w13_over_rho0": 5.789862222206158e+77
+    }
+   ],
+   "collapse": [
+    {
+     "density_over_rho0": 1.940201453075194e+79,
+     "tau_dust_s": 1.2417627371198853e-44,
+     "tau_w13_s": 9.31322052839914e-45,
+     "r_over_rs_freefall": 6.068082707967753e-31,
+     "pressure_band_MeV_fm3": null,
+     "fermi_energy_MeV": null,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": null
+    },
+    {
+     "density_over_rho0": 40,
+     "tau_dust_s": 8.648325769224367e-06,
+     "tau_w13_s": 6.486244326918275e-06,
+     "r_over_rs_freefall": 4.767753236645017e-05,
+     "pressure_band_MeV_fm3": [
+      2334,
+      4284
+     ],
+     "fermi_energy_MeV": 432.7546252555041,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 102.59855680060181
+    },
+    {
+     "density_over_rho0": 7,
+     "tau_dust_s": 2.0673452764441678e-05,
+     "tau_w13_s": 1.550508957333126e-05,
+     "r_over_rs_freefall": 8.523822945410165e-05,
+     "pressure_band_MeV_fm3": [
+      390,
+      1100
+     ],
+     "fermi_energy_MeV": 135.39431127084993,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 57.38793548317167
+    },
+    {
+     "density_over_rho0": 5,
+     "tau_dust_s": 2.446115918931566e-05,
+     "tau_w13_s": 1.8345869391986745e-05,
+     "r_over_rs_freefall": 9.535506473290034e-05,
+     "pressure_band_MeV_fm3": [
+      250,
+      520
+     ],
+     "fermi_energy_MeV": 108.18865631387604,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 51.299278400300906
+    },
+    {
+     "density_over_rho0": 3,
+     "tau_dust_s": 3.157922072304936e-05,
+     "tau_w13_s": 2.368441554228702e-05,
+     "r_over_rs_freefall": 0.00011305593043255658,
+     "pressure_band_MeV_fm3": [
+      57,
+      102
+     ],
+     "fermi_energy_MeV": 76.96310145292045,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 43.26748710922225
+    },
+    {
+     "density_over_rho0": 2,
+     "tau_dust_s": 3.8676488623097685e-05,
+     "tau_w13_s": 2.9007366467323266e-05,
+     "r_over_rs_freefall": 0.0001294167337712662,
+     "pressure_band_MeV_fm3": [
+      14,
+      33
+     ],
+     "fermi_energy_MeV": 58.733838922823374,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 37.79763149684619
+    },
+    {
+     "density_over_rho0": 1,
+     "tau_dust_s": 5.4696814755753464e-05,
+     "tau_w13_s": 4.10226110668151e-05,
+     "r_over_rs_freefall": 0.000163054867087059,
+     "pressure_band_MeV_fm3": [
+      1.9,
+      4.6
+     ],
+     "fermi_energy_MeV": 37.0,
+     "T_adiabatic_MeV_if_30MeV_at_rho0": 30.0
+    }
+   ],
+   "static_outside": [
+    {
+     "r_over_rs": 3.0,
+     "proper_acceleration_m_s2": 517655.9167406878,
+     "T_loc_K": 1.8891915682613106e-14,
+     "photon_pressure_Pa": 3.2124306839413303e-71,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 5019351422.822629,
+     "weight_stress_across_U_nucleus_over_Pstar": 1.4742940624465417e-24
+    },
+    {
+     "r_over_rs": 1.5,
+     "proper_acceleration_m_s2": 2928304.072389433,
+     "T_loc_K": 2.671720337756042e-14,
+     "photon_pressure_Pa": 1.2849722735765321e-70,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 887304357.0590568,
+     "weight_stress_across_U_nucleus_over_Pstar": 8.339866632152104e-24
+    },
+    {
+     "r_over_rs": 1.1,
+     "proper_acceleration_m_s2": 10426751.771872018,
+     "T_loc_K": 5.115954951423108e-14,
+     "photon_pressure_Pa": 1.7275738344751152e-69,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 249195244.98840407,
+     "weight_stress_across_U_nucleus_over_Pstar": 2.969559070175818e-23
+    },
+    {
+     "r_over_rs": 1.01,
+     "proper_acceleration_m_s2": 37476239.13790891,
+     "T_loc_K": 1.5502118628122036e-13,
+     "photon_pressure_Pa": 1.456444684750465e-67,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 69331849.24622355,
+     "weight_stress_across_U_nucleus_over_Pstar": 1.0673305386273216e-22
+    },
+    {
+     "r_over_rs": 1.000001,
+     "proper_acceleration_m_s2": 3803972869.19758,
+     "T_loc_K": 1.542519227509043e-11,
+     "photon_pressure_Pa": 1.4277498263105606e-59,
+     "height_of_nuclear_fluid_column_with_base_pressure_Pstar_m": 683048.2370850913,
+     "weight_stress_across_U_nucleus_over_Pstar": 1.083378830107154e-20
+    }
+   ]
+  }
+ },
+ "near_horizon_static_marks": [
+  {
+   "mark": "1 mm",
+   "l_m": 0.001,
+   "acceleration_m_s2": 8.987551787368176e+19,
+   "T_loc_MeV": 3.1405564336057546e-11,
+   "T_loc_K": 0.3644464404552868,
+   "photon_pressure_MeV_fm3": 2.7768615581522754e-50,
+   "membrane_surface_pressure_N_m": 4.815453886722423e+45,
+   "weight_stress_across_U_nucleus_MeV_fm3": 1.09298e-09,
+   "r_over_rs_minus_1_for_10Msun": 2.866244902599151e-16
+  },
+  {
+   "mark": "1 angstrom",
+   "l_m": 1e-10,
+   "acceleration_m_s2": 8.987551787368176e+26,
+   "T_loc_MeV": 0.00031405564336057547,
+   "T_loc_K": 3644464.404552868,
+   "photon_pressure_MeV_fm3": 2.7768615581522758e-22,
+   "membrane_surface_pressure_N_m": 4.815453886722422e+52,
+   "weight_stress_across_U_nucleus_MeV_fm3": 0.0109298,
+   "r_over_rs_minus_1_for_10Msun": 2.8662449025991507e-30
+  },
+  {
+   "mark": "weight stress across a U nucleus = K n0/9: l = L eps0/P*",
+   "l_m": 2.5596721311475415e-13,
+   "acceleration_m_s2": 3.51121211111476e+29,
+   "T_loc_MeV": 0.12269369953243947,
+   "T_loc_K": 1423801259.6242146,
+   "photon_pressure_MeV_fm3": 6.468697884758193e-12,
+   "membrane_surface_pressure_N_m": 1.8812776168186735e+55,
+   "weight_stress_across_U_nucleus_MeV_fm3": 4.27,
+   "r_over_rs_minus_1_for_10Msun": 1.8779411369362695e-35
+  },
+  {
+   "mark": "T_loc = 1 MeV",
+   "l_m": 3.140556433605755e-14,
+   "acceleration_m_s2": 2.86177051021794e+30,
+   "T_loc_MeV": 0.9999999999999999,
+   "T_loc_K": 11604518121.550081,
+   "photon_pressure_MeV_fm3": 2.8544853682200152e-08,
+   "membrane_surface_pressure_N_m": 1.5333123249097846e+56,
+   "weight_stress_across_U_nucleus_MeV_fm3": 34.80211303654623,
+   "r_over_rs_minus_1_for_10Msun": 2.827004494402153e-37
+  },
+  {
+   "mark": "T_loc = 17.9 MeV (liquid-gas T_c)",
+   "l_m": 1.7545008008970698e-15,
+   "acceleration_m_s2": 5.122569213290113e+31,
+   "T_loc_MeV": 17.9,
+   "T_loc_K": 207720874375.74646,
+   "photon_pressure_MeV_fm3": 0.0029304879850534093,
+   "membrane_surface_pressure_N_m": 2.744629061588515e+57,
+   "weight_stress_across_U_nucleus_MeV_fm3": 622.9578233541777,
+   "r_over_rs_minus_1_for_10Msun": 8.823084468032062e-40
+  },
+  {
+   "mark": "T_loc = 156.5 MeV (QCD crossover)",
+   "l_m": 2.0067453249877028e-16,
+   "acceleration_m_s2": 4.4786708484910765e+32,
+   "T_loc_MeV": 156.5,
+   "T_loc_K": 1816107086022.588,
+   "photon_pressure_MeV_fm3": 17.123210229030107,
+   "membrane_surface_pressure_N_m": 2.3996337884838136e+58,
+   "weight_stress_across_U_nucleus_MeV_fm3": 5446.530690219486,
+   "r_over_rs_minus_1_for_10Msun": 1.1542445036295774e-41
+  },
+  {
+   "mark": "Planck length",
+   "l_m": 1.61625502392855e-35,
+   "acceleration_m_s2": 5.560726280387723e+51,
+   "T_loc_MeV": 1.9431069893735966e+21,
+   "T_loc_K": 2.2548820270296527e+31,
+   "photon_pressure_MeV_fm3": 4.0692528558938745e+77,
+   "membrane_surface_pressure_N_m": 2.979389895424882e+77,
+   "weight_stress_across_U_nucleus_MeV_fm3": 6.762422908628295e+22,
+   "r_over_rs_minus_1_for_10Msun": 7.487435100840442e-80
+  }
+ ]
+}

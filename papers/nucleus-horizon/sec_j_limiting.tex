@@ -1,0 +1,303 @@
+% The limiting temperature (follow-up section, merged 25 November 2026).
+\section{The limiting temperature}\label{sec:limiting}
+
+This section fixes what the limiting temperature of the prime gas is, what lies beyond it, and how it is
+placed in the two-rail system. The pressure of the same gas with a cutoff and its continuations below
+$\beta=1$ are treated in Section~\ref{fs:fluid}, and the comparison with string gases in Section~\ref{fs:strings};
+the statements common to those sections are made here once. The thickness is $a=\sigma-\tfrac12$; $v=\beta-1$; $\gamma_k$ are the Stieltjes
+constants, $\gamma_0=\gE$. Nothing in this section is evidence for or against RH: every positivity observed in a
+computed window lies below the verified height of zeros.
+
+\subsection{The gas and its expansions at \texorpdfstring{$\beta=1$}{beta = 1}}\label{sec:lim-gas}
+
+The primon gas has Hamiltonian $H=\sum_p(\log p)N_p$; its states are the integers $n$, with energy
+$\log n$~\cite{Julia,Spector}. \THM\ For $\beta>1$,
+\[
+Z_{\rm B}=\zeta(\beta),\qquad Z_{\rm F}=\sum_n\mu(n)^2n^{-\beta}=\frac{\zeta(\beta)}{\zeta(2\beta)},\qquad
+Z_{\rm S}=\prod_p\frac{1+p^{-\beta}}{1-p^{-\beta}}=\frac{\zeta(\beta)^2}{\zeta(2\beta)},
+\]
+for bosons, fermions and one boson and one fermion per prime; the Witten index of the last is
+$\zeta(\beta)\cdot\zeta(\beta)^{-1}=1$ (M\"obius inversion)~\cite{Spector}. With $U=-\partial_\beta\log Z$,
+$C=\beta^2\partial_\beta^2\log Z$, $S=\log Z+\beta U$ and
+$\zeta(1+v)=v^{-1}+\sum_{k\ge0}(-1)^k\gamma_kv^k/k!$: \IDN
+\begin{align}
+\log Z_{\rm B}&=-\log v+\gE v-\bigl(\gamma_1+\tfrac12\gE^2\bigr)v^2+\dots,\nonumber\\
+U_{\rm B}&=\frac1v-\gE+(\gE^2+2\gamma_1)\,v-\bigl(\gE^3+3\gE\gamma_1+\tfrac32\gamma_2\bigr)v^2+\dots,\label{eq:lim-U}\\
+C_{\rm B}&=\frac1{v^2}+\frac2v+1-\gE^2-2\gamma_1+\dots,\qquad
+S_{\rm B}=-\log v+\frac1v+1-\gE+(\gE^2+2\gamma_1)v+\dots,\nonumber
+\end{align}
+convergent for $|v|<3$. Numerically
+\begin{align*}
+\gE&=0.577215664901532860606512090082, & \gamma_1&=-0.0728158454836767248605863758749,\\
+\gamma_2&=-0.00969036319287231848453038603521, & \gE^2+2\gamma_1&=0.187546232840365224597203384605,
+\end{align*}
+and $1-\gE^2-2\gamma_1=0.812453767159634775402796615395$. For the other two gases the pole part is the same up to
+the order $k$ of the pole of $Z$ ($k=1$ for fermions, $k=2$ for the supersymmetric gas), and the constants
+change:
+\begin{align*}
+U_{\rm F}&=\frac1v-\gE+\frac{2\zeta'(2)}{\zeta(2)}+\dots
+ =\frac1v-1.71713765109059847340624081012+3.72547356869\,v-\dots,\\
+U_{\rm S}&=\frac2v-2\gE+\frac{2\zeta'(2)}{\zeta(2)}+\dots=\frac2v-2.29435331599213133401275290020+\dots,\\
+\log Z_{\rm F}&=-\log v+\log\frac6{\pi^2}+\dots
+\end{align*}
+($\zeta'(2)/\zeta(2)=-0.569960993094532806399864360020$; radius $\tfrac12$). The series through $v^4$
+reproduce direct evaluation at $v=10^{-3}$ to $10^{-18}$ (bosons) and $6\times10^{-14}$ (fermions).
+
+\begin{proposition}[limiting temperature; \THM]\label{prop:lim}
+\textup{(i)} $U\to\infty$ as $\beta\to1^+$: no finite energy reaches $\beta=1$. \textup{(ii)} The number of states
+with energy at most $E$ is $\lfloor\e^E\rfloor$, so $S(E)=E+O(\e^{-E})$ and the microcanonical temperature is $1$ at
+every energy. \textup{(iii)} The canonical and microcanonical ensembles are inequivalent: the canonical
+temperature is $1/(1+v)<1$ at every finite $U$; the canonical specific heat is finite and the microcanonical one
+infinite; and $\mathrm{sd}(E)/U\to1$, not $0$, as $v\to0$.
+\end{proposition}
+\begin{proof} (i) is \eqref{eq:lim-U}. (ii) is the count of integers $n\le\e^E$. (iii): $S(E)-\beta E=-vE+O(\e^{-E})$
+has no interior maximum, and $\partial_\beta^2\log Z=v^{-2}+O(1)=U^2(1+O(v))$. Computed $\mathrm{sd}(E)/U=1.650$,
+$1.058$, $1.0058$, $1.00058$ at $v=1$, $0.1$, $0.01$, $0.001$.
+\end{proof}
+
+\paragraph{Limit or transition.} For a density of states $\Omega(E)\sim CE^{-\alpha}\e^{\beta_HE}$ the energy at
+$\beta_H$ is infinite if and only if $\alpha\le2$, and the specific heat diverges if and only if $\alpha\le3$
+(Laplace transform; the standard classification~\cite{Frautschi,CabibboParisi,DeoJainTan}). For an ideal gas the
+same thresholds apply to the one-particle exponent $\alpha_1$ and $\log Z$. The primon gas has $\alpha=0$ and
+$\alpha_1=1$ (the primes, by the prime number theorem): a true limiting temperature, with $\log Z\sim-\log v$.
+The ideal closed-string gas with every space direction compact has the same singularity; with $d$ non-compact
+space directions $\alpha_1=d/2+1$, and for $d>2$ the Hagedorn temperature is reached at finite
+energy~\cite{DeoJainTan}; interacting strings have a first-order transition~\cite{AtickWitten}. For hadrons with
+$\rho(m)\sim m^{-a_{\rm h}}\e^{m/T_H}$ in three dimensions the energy density at $T_H$ is finite if and only if
+$a_{\rm h}>\tfrac72$; Hagedorn's model~\cite{Hagedorn65} has $a_{\rm h}=\tfrac52$ and $\log Z\propto-\log v$, as the primon gas;
+QCD has a crossover at $156.5\pm1.5$~MeV~\cite{HotQCD19}. \ANA\ between the primon gas and the two limiting
+cases, with one matching exponent; it breaks at additive against multiplicative counting and at the absence of
+any string or hadron counterpart of the zeros.
+
+\subsection{Beyond the limit}\label{sec:lim-beyond}
+
+\THM\ (Bost and Connes~\cite{BostConnes}). On the Hecke $C^*$-algebra $C_{\mathbb Q}=C^*(\mathbb Q/\mathbb Z)\rtimes
+\mathbb N^\times$ with the evolution generated, on $\ell^2(\mathbb N^\times)$, by $H\e_n=(\log n)\e_n$, and symmetry group
+$W=\mathrm{Gal}(\mathbb Q^{\rm cycl}/\mathbb Q)$: for $0<\beta\le1$ there is a unique KMS$_\beta$ state, $W$-invariant, of
+type III$_1$; for $\beta>1$ the extremal KMS$_\beta$ states are parametrised by the embeddings
+$\mathbb Q^{\rm cycl}\to\C$, $W$ acts on them freely and transitively, they are of type I$_\infty$, and the
+partition function is $\zeta(\beta)$. In fluid terms: hotter than the limit there is one symmetric phase
+(not a Gibbs state: $\operatorname{Tr}\e^{-\beta H}=\infty$); colder, the symmetry $W$ is broken. The point
+$\beta=1$ is a limiting temperature for Gibbs states of the gas and a transition for KMS states of the larger
+algebra. The KMS state is unique for all $0<\beta\le1$: nothing happens at $\beta=\tfrac12$ in this system.
+
+On the real axis below $1$: \THM\ $\zeta(\beta)<0$ for $0<\beta<1$, so $Z$ is not a sum of positive weights and
+$F$, $S$ are not real; $U=-\zeta'/\zeta$ continues and is negative on $(0,1)$, with \IDN\
+$U(\tfrac12)=-\tfrac12(\gE+\tfrac\pi2+\log8\pi)=-2.68609170961283279111647874872$ and $U(0)=-\log2\pi$;
+$Z_{\rm F}$ and $Z_{\rm S}$ vanish at $\beta=\tfrac12$, the pole of $\zeta(2\beta)$. With finitely many primes the
+gas exists at all temperatures, and at $\beta=1$ one has $\log Z_x(1)=\log\log x+\gE+o(1)$ (Mertens).
+
+\begin{proposition}[second moments; \THM~\cite{Titchmarsh}]\label{prop:lim-mean}
+For $\sigma>\tfrac12$, $\lim_{T\to\infty}T^{-1}\int_1^T|\zeta(\sigma+\ii t)|^2\,\dd t=\zeta(2\sigma)$; for $\sigma=\tfrac12$ the
+mean square is $\log(T/2\pi)+2\gE-1+o(1)$.
+\end{proposition}
+\noindent So the mean square on the line $\sigma$ is the partition function of the gas at inverse temperature
+$2\sigma$, and its limiting point is $\sigma=\tfrac12$: the critical line is half the limiting inverse temperature.
+The reason is the random-phase model (Bohr--Jessen): with independent uniform phases $X_p$ in place of
+$p^{-\ii t}$, $\mathbb E\bigl|\sum_nX_nn^{-\sigma}\bigr|^2=\sum_nn^{-2\sigma}$, finite exactly for $\sigma>\tfrac12$. \NUM\ (Simpson,
+step $0.02$): $T^{-1}\!\int_0^T|\zeta(\sigma+\ii t)|^2\dd t$ at $T=10^4$ is $1.202211$, $2.540339$, $4.322490$, $5.571928$ for
+$\sigma=1.5$, $0.75$, $0.6$, $0.55$, against $\zeta(2\sigma)=1.202057$, $2.612375$, $5.591582$, $10.584448$; after the
+second main term $(2\pi)^{2\sigma-1}\zeta(2-2\sigma)T^{1-2\sigma}/(2-2\sigma)$ is added the differences are $1.2\times10^{-3}$,
+$5.7\times10^{-4}$, $4.2\times10^{-4}$ for the last three; at $\sigma=\tfrac12$ the difference from
+$\log(T/2\pi)+2\gE-1$ is $3.2\times10^{-4}$.
+
+\subsection{The correspondence with the two-rail system}\label{sec:lim-rail}
+
+Let $\Delta=\sup_\rho|\re\rho-\tfrac12|$. ``Passive'' means the equivalent properties of Theorem~\ref{thm:A}.
+\begin{enumerate}[leftmargin=2em]
+\item \THM\ The limiting inverse temperature $\beta=1$ is the abscissa of absolute convergence of $\sum n^{-s}$, of
+the Euler product and of $\sum\Lambda(n)n^{-s}$ (Landau: for non-negative coefficients the abscissa is a
+singularity).
+\item \IDN\ $+$ \THM\ It is the thickness $a=\tfrac12$: the prime series of the time delay,
+$-\sum\Lambda(n)n^{-1/2-a}\cos(t\log n)$, converges absolutely if and only if $a>\tfrac12$.
+\item \THM\ (one direction). Passivity holds for all $a\ge\tfrac12$ (Theorem~\ref{thm:B}); the proof uses only that no
+zero has $\re\rho\ge1$. By Theorem~\ref{thm:C} the passive thicknesses are exactly $a\ge\Delta$. No bound
+$\Delta<\tfrac12$ is established in the refereed literature, so $a=\tfrac12$ is the edge of what is proved, not a proved
+edge of passivity.
+\item \THM\ The endpoint $a=\tfrac12$, real axis included, is $\zeta(1+\ii t)\ne0$, which is equivalent to the prime
+number theorem.
+\item \THM\ The pole-compensated series $\zeta'/\zeta(s)+\zeta(s)=-\sum(\Lambda(n)-1)n^{-s}$ converges for
+$\re s>\tfrac12+\Delta$ and for no $s$ with $\re s<\tfrac12+\Delta$. So the edge of conditional convergence of the compensated
+prime series is the edge of passivity, $a=\Delta$; absolute convergence ends at the limiting temperature, $a=\tfrac12$.
+\end{enumerate}
+\EQV\ By Theorems~\ref{thm:B}--\ref{thm:D}: RH holds if and only if the two-rail system is passive for every $a$ in
+the open interval $(0,\tfrac12)$, i.e.\ at every thickness between the limiting inverse temperature and half of it.
+Three specifications make the sentence exact: the interval is open at $a=0$ (the rails collapse there for every
+function); ``half'' refers to $\beta$ (the temperature runs from $T_H$ up to $2T_H$); and for $a<\tfrac12$ the word
+``temperature'' is a label of the continuation, since $\zeta(\beta)<0$ there (\ANA). This is a restatement of
+RH. It is not a reason for it: the Davenport--Heilbronn function has the same abscissae $1$ and $\tfrac12$ for its
+series and its mean square, and its system is not passive below the displacement of its off-line zeros
+(Section~\ref{sec:control}).
+
+\paragraph{Fluctuations between $a=\tfrac12$ and $a=0$.} The mean of $\tau_a$ over a long window is $\log(t/2\pi)$
+for every $a$. Its variance at infinite height is $4V(a)$, with $V(a)=\tfrac12\sum\Lambda(n)^2n^{-1-2a}$ as in
+Section~\ref{sec:widths} and~\eqref{eq:tau-fluct}. The series for $V(a)$ converges for every $a>0$; the series
+for $\tilde\tau_a$ itself converges absolutely only for $a>\tfrac12$. What is proved, what is conditional and
+what is measured:
+\begin{proposition}[mean square of the fluctuation]\label{prop:lim-var}
+Let $\tilde\tau_a(t)=2\re\,\zeta'/\zeta(\tfrac12+a+\ii t)$ and $M_a(T)=T^{-1}\int_T^{2T}\tilde\tau_a(t)^2\,\dd t$.
+\begin{enumerate}[label=(\roman*)]
+\item \THM\ For $a>\tfrac12$, $M_a(T)\to4V(a)$.
+\item \THM\ For $a=\tfrac12$, $M_a(T)\to4V(\tfrac12)$, without hypothesis.
+\item \THM, conditional. For $0<a<\tfrac12$, $M_a(T)\to4V(a)$ if $\zeta$ has no zero with real part above
+ $\tfrac12+a-\delta$ for some $\delta>0$, that is, if $a>\Delta$ with $\Delta$ of Theorem~\ref{thm:C}. Under
+ RH this holds for every $a>0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof (sketch)]
+(i) The Dirichlet series $-\sum\Lambda(n)n^{-s}$ converges absolutely on the line, $\tilde\tau_a$ is uniformly
+almost periodic, and the mean square is the sum of the squares of the coefficients: $4\cdot\tfrac12
+\sum\Lambda(n)^2n^{-1-2a}$. (ii), (iii) Put $s=\sigma+\ii t$, $\sigma=\tfrac12+a\le1$, $T\le t\le2T$, $X\ge2$. Moving the
+line of integration in $\frac1{2\pi\ii}\int_{(2)}\Gamma(w)\bigl(-\tfrac{\zeta'}\zeta(s+w)\bigr)X^w\,\dd w
+=\sum_n\Lambda(n)n^{-s}\e^{-n/X}$ to $\re w=-\tfrac32$ gives, without hypothesis~\cite{Titchmarsh},
+\[
+-\frac{\zeta'}{\zeta}(s)=\sum_n\frac{\Lambda(n)}{n^{s}}\e^{-n/X}+\sum_\rho\Gamma(\rho-s)X^{\rho-s}
+-\Gamma(1-s)X^{1-s}+O\bigl(X^{-1}\log t\bigr).
+\]
+By the mean value theorem for Dirichlet polynomials~\cite{MontgomeryVaughan74},
+$\int_T^{2T}|\sum_na_nn^{-\ii t}|^2\dd t=\sum_n|a_n|^2(T+O(n))$, the first sum has mean square
+$\sum\Lambda(n)^2n^{-2\sigma}\e^{-2n/X}+O\bigl(T^{-1}\sum\Lambda(n)^2n^{1-2\sigma}\e^{-2n/X}\bigr)$, and the mean of its
+square (not of its modulus squared) is $O(T^{-1}(\sum\Lambda(n)n^{-\sigma}\e^{-n/X})^2)$ because no product $mn$ equals 1.
+The term with $\Gamma(1-s)$ is exponentially small in $t$. It remains to make the sum over zeros small in mean
+square while keeping the error terms $o(1)$.
+In (iii) every zero has $\re(\rho-s)\le-\delta$, so $|\Gamma(\rho-s)|\ll\delta^{-1}\e^{-|\gamma-t|}$ and the sum is
+$O(\delta^{-1}X^{-\delta}\log T)$; with $X=T^\eta$, $\eta(1-2a)<1$, both error terms tend to 0.
+In (ii), $\sigma=1$: take $X=T^3$; the error terms of the mean value theorem are $O(T^{-1}\log^2T)$.
+By the Cauchy--Schwarz inequality and $\sum_\rho|\Gamma(\rho-s)|\ll\log^2T$ (zero-free region
+$1-\beta\ge c/\log T$), the mean square of the sum over zeros is at most a constant times
+$T^{-1}\log^2T\,\log\log T\sum_{|\gamma|\le3T}X^{2(\beta-1)}$ plus an exponentially small term, and by
+Ingham's density estimate $N(\sigma',T)\ll T^{3(1-\sigma')}\log^5T$~\cite{Titchmarsh} the last
+sum is $O(\log^6T)$. So the mean square of the sum over zeros is $O(T^{-1}\log^9T)$.
+In both cases $-\zeta'/\zeta$ differs from the first sum by a function of mean square $o(1)$, and
+$(\re f)^2=\tfrac12|f|^2+\tfrac12\re f^2$ gives the limit $2\sum\Lambda(n)^2n^{-2\sigma}=4V(a)$.
+\end{proof}
+\noindent The same argument gives the correlation function $C_a(\delta)$ of~\eqref{eq:tau-fluct} under the same
+conditions. Not covered: $0<a\le\Delta$ if $\Delta>0$. The statement ``$M_a(T)\to4V(a)$ for every $a>0$''
+follows from RH and is not shown here to be equivalent to it: one zero pair of displacement $b$ changes
+$\int_T^{2T}\tilde\tau_a^2$ by $O(1/|a-b|)$, which is $o(T)$, so the limit does not detect finitely many
+zeros off the line. The condition in (iii) is used only to bound the sum over zeros; whether (iii) holds
+without it is open (Section~\ref{sec:open}). The agreement of the variance in finite windows with $4V(a)$
+(Table~\ref{tab:lim-var}, Tables~\ref{tab:heavy-tau} and~\ref{tab:path-model}) is a \NUM\ at every $a$; for
+$\kappa\lesssim1$ the window variance is far below the limit, which is reached only as $T\to\infty$ at fixed
+$a$. The proof of case (ii) was written for this paper and was not compared with a reference. \IDN\ With
+$g=(\log\zeta)''$ and $c(K)=\prod_{p\mid K}(1-p)$,
+\[
+\sum_n\Lambda(n)^2n^{-s}=\sum_{K\ge1}c(K)\,g(Ks),\qquad
+V(a)=\frac1{8a^2}+V_0+V_1a+\dots\quad(|a|<\tfrac14),
+\]
+\begin{align*}
+V_0&=\tfrac12\Bigl[-(\gE^2+2\gamma_1)+\sum_{K\ge2}c(K)g(K)\Bigr]=-0.786575535662477613639890981443,\\
+V_1&=6.02404097319776246715183527666 .
+\end{align*}
+The divergence is a double pole in $\beta_2=1+2a$: $2V(a)$ is the energy variance of the primon gas at inverse
+temperature $1+2a$ minus a prime-power sum that is finite at $a=0$. The mean squares of $\log\zeta$, $\zeta$ and
+$\zeta'/\zeta$ on the line $\tfrac12+a$ diverge as $-\log 2a$, $1/(2a)$ and $1/(4a^2)$: the orders of $\log Z$,
+$Z$ and $\mathrm{Var}\,E$ of the gas at its limiting temperature, with $v$ replaced by $2a$. Values
+(two methods, relative difference below $5\times10^{-41}$): Table~\ref{tab:lim-V}.
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{lllll}
+\toprule
+$a$ & $V(a)$ & $8a^2V(a)$ & $\zeta(1+2a)$ & $\sum_p\sum_kp^{-k(1+2a)}/k^2$\\
+\midrule
+1 & 0.080242019551761946297 & 0.641936 & 1.2020569031595942854 & 0.17926959658062467933\\
+0.5 & 0.40260491011420701475 & 0.805210 & 1.6449340668482264365 & 0.47369434517677779436\\
+0.25 & 1.7957112919162996304 & 0.897856 & 2.6123753486854883433 & 0.90043080841774361132\\
+0.1 & 12.090574160116199030 & 0.967246 & 5.5915824411777507765 & 1.6103492512600658023\\
+0.05 & 49.446783989905809847 & 0.988936 & 10.584448464950809826 & 2.2205218266050015021\\
+0.01 & 1249.2704311413671220 & 0.999416 & 50.578670041015603218 & 3.7557022806829691220\\
+\bottomrule
+\end{tabular}
+\caption{Second moments on the line $\re s=\tfrac12+a$ as Dirichlet series in $1+2a$.}
+\label{tab:lim-V}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{llrrrrrr}
+\toprule
+$t$ & $a$ & $\kappa$ & $\mathrm{Var}\,\tau_a$ & $4V(a)$ & truncated & $\dfrac{1-\e^{-2aL}}{2a^2}$ & rel.\ var.\ of $w_n$\\
+\midrule
+$10^4$ & 0.5 & 1.177 & 1.618 & 1.610 & 1.609 & 1.999 & $1.7\times10^{-2}$\\
+$10^4$ & 0.25 & 0.588 & 7.073 & 7.183 & 6.993 & 7.801 & $9.7\times10^{-3}$\\
+$10^4$ & 0.1 & 0.235 & 37.63 & 48.36 & 37.05 & 38.60 & $8.8\times10^{-4}$\\
+$10^4$ & 0.05 & 0.118 & 103.7 & 197.8 & 102.5 & 104.5 & $7.7\times10^{-5}$\\
+$10^4$ & 0.02 & 0.047 & 320.1 & 1247.3 & 317.6 & 320.0 & $2.8\times10^{-6}$\\
+$10^4$ & 0.01 & 0.024 & 688.6 & 4997.1 & 684.7 & 687.2 & $\le8\times10^{-7}$\\
+$10^6$ & 0.5 & 1.906 & 1.603 & 1.610 & 1.610 & 2.000 & $1.0\times10^{-2}$\\
+$10^6$ & 0.25 & 0.953 & 7.169 & 7.183 & 7.163 & 7.980 & $1.5\times10^{-2}$\\
+$10^6$ & 0.1 & 0.381 & 43.96 & 48.36 & 43.81 & 45.44 & $3.2\times10^{-3}$\\
+$10^6$ & 0.05 & 0.191 & 138.1 & 197.8 & 137.4 & 139.6 & $3.8\times10^{-4}$\\
+$10^6$ & 0.02 & 0.076 & 474.3 & 1247.3 & 473.1 & 475.8 & $1.3\times10^{-5}$\\
+$10^6$ & 0.01 & 0.038 & 1063.5 & 4997.1 & 1062.2 & 1065.1 & $\le1.6\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\caption{Variance of the time delay in windows $[10^4,10^4+400]$ and $[10^6,10^6+200]$; $L=\log(t/2\pi)$,
+$\kappa=aL/\pi$ at the window midpoint $t_0+W/2$ (the overlap parameter~\eqref{eq:kappa}). At $t_0=10^4$,
+$a=\tfrac12$ ($a=\tfrac14$ is half of each value): $\kappa=1.1734$ at $t=10^4$ itself; $1.1765$ at the midpoint
+$10\,200$ of this window (range $1.1734$ to $1.1796$); $1.1885$ at the midpoint $11\,000$ of the window
+$[10^4,1.2\times10^4]$ of Table~\ref{tab:heavy-tau} (range $1.1734$ to $1.2024$). The entries $1.177$ here and
+$1.189$ there are the same function at different points; the measured variances differ for the same reason.
+At $t_0=10^6$ the two midpoint values are $1.9063$ and $1.9065$. ``Truncated'': $2\sum_{n\le t/2\pi}\Lambda(n)^2n^{-1-2a}+(L/a)(t/2\pi)^{-2a}$ (heuristic of
+Section~\ref{sec:heavy-observables}). Sixth column: exact variance for sine-kernel points of density $L/2\pi$ carrying
+Lorentzians of half-width $a$ (a comparison process). Last column: reduced widths $w_n=2/\tau_a(t_n)$ at the zeros
+of $A_a$.}
+\label{tab:lim-var}
+\end{table}
+
+\NUM\ (Table~\ref{tab:lim-var}). At a finite height the $1/a^2$ divergence is rounded: for $a\gtrsim1/L$ the
+measured variance is $4V(a)$ within $1.5\,\%$; for $a\ll1/L$ it is $L/a-L^2+\dots$, the sum of isolated
+Lorentzians corrected by the repulsion of neighbouring zeros, and agrees with both rounded forms within
+$1.2\,\%$. The crossover is at $2aL$ of order $1$. The reduced widths become uniform, $w_n/a\to1$ with relative
+variance falling from $10^{-2}$ to $10^{-6}$, while the variance of $\tau_a$ along the line grows: the widths
+sample the peaks of $\tau_a$. The approach to the critical line is thus a second limiting-temperature phenomenon,
+for fluctuations, in the variable $2\sigma$; at fixed height it is seen in rounded form.
+
+\subsection{Physical limiting temperatures and the constant \texorpdfstring{$-\gE$}{-gamma}}\label{sec:lim-phys}
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{p{3.4cm}p{3.7cm}p{4.0cm}p{3.0cm}}
+\toprule
+system & temperature & limit or transition & relation to the primon gas\\
+\midrule
+hadron resonance gas~\cite{Hagedorn65} & $T_H\approx150$--$160$~MeV & limit within the model ($a_{\rm h}=\tfrac52$) & same $\log Z\sim-\log v$\\
+QCD matter~\cite{HotQCD19,CabibboParisi} & $156.5\pm1.5$~MeV & crossover; finite energy density & none\\
+free string gas & $\beta_H=4\pi\sqrt{\alpha'}$ (bosonic) & limit if compact or $d\le2$; finite energy if $d>2$~\cite{DeoJainTan} & compact case: same simple pole\\
+interacting strings~\cite{AtickWitten} & below $T_H$ & first-order transition & none\\
+nuclear liquid--gas point~\cite{Elliott13,Natowitz02} (Section~\ref{fs:classA}) & $17.9\pm0.4$~MeV; $16.6\pm0.9$~MeV & critical end point & none\\
+hot nuclei~\cite{LevitBonche,BLV85} & about $5$--$8$~MeV (heavy) & Coulomb instability at finite energy & none\\
+horizon, static observer~\cite{Unruh} (Section~\ref{fs:classA}) & $\hbar c/(2\pi k_{\rm B}l)$ at proper distance $l$ & neither: redshift relation & through the string row only (Section~\ref{fs:horizon-strings})\\
+Bost--Connes system~\cite{BostConnes} & $\beta=1$ & transition with symmetry breaking & same $H$ and $Z$\\
+primon gas & $\beta=1$ & true limit, $U=1/v-\gE+\dots$ & --\\
+\bottomrule
+\end{tabular}
+\caption{Limiting and transition temperatures. Values for hot nuclei are quoted from memory of the cited
+calculations.}
+\label{tab:lim-phys}
+\end{table}
+
+Table~\ref{tab:lim-phys} compares. The constant $-\gE$ in \eqref{eq:lim-U} is defined relative to the ground
+state $n=1$ and in units of $1/\beta_H$. \IDN\ $\zeta(1+v)=\e^{\gE v}v^{-1}(1+O(v^2))$: to first order the gas is a
+smooth spectrum of density $\e^E$ starting at $E_0=-\gE$, i.e.\ at $n_0=\e^{-\gE}=0.561459483566885$; the same
+constant appears at $\beta=1$ with a prime cutoff (Mertens). It is not universal: spectra with the same simple
+pole give $0$ (continuous density $\e^E$ on $E\ge0$), $-\tfrac12\log2$ (levels $k\ge0$ with degeneracy $2^k$),
+$-\gE$ (integers) and $-\gE+2\zeta'(2)/\zeta(2)$ (squarefree integers) for $(U-1/v)\beta_H$. For the string gas in a
+compact space the corresponding constant depends continuously on the radii and on the volume; no closed formula
+was located and none was computed. The constant also depends on the zero of energy: \IDN\ replacing $E$ by
+$E+E_0$ multiplies $Z$ by $\e^{-\beta E_0}$ and adds $E_0$ to $U$, so $-\gE$ is a number only once the ground
+state is put at $E=0$. Status, which is the one used in Sections~\ref{fs:classB}
+and~\ref{fs:new}: the constant $-\gE$ is specific to the integer spectrum; no physical system with a
+parameter-free additive constant was found, so no comparable physical constant is known here and no comparison
+was made. One computation remains open and is listed in Section~\ref{fs:new}: the constant term of $U$ for the
+bosonic string gas at one specified compactification. Its outcome would be a number for that compactification
+and that zero of energy; agreement or disagreement with $-\gE$ at one radius would not decide anything about
+other radii.
+
+\paragraph{Conditional statements.} \SPEC\ (i) That $0<a<\tfrac12$ is a temperature range of one physical gas:
+test, a positive state at $\tfrac12<\beta<1$ carrying the observables of the two-rail system; the Bost--Connes state
+there is unique and has no known relation to $S_a$. (ii) That the two limiting points ($\sigma=1$ for first
+moments, $\sigma=\tfrac12$ for second moments) explain passivity: tested on the Davenport--Heilbronn function and
+false as stated. (iii) That the symmetry breaking at $\beta=1$ has an image at $a=\tfrac12$: test, the same
+construction for Dirichlet $L$-functions; not done.

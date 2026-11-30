@@ -1,0 +1,879 @@
+% From one nucleus to a horizon: the path in mass (section added 27 November 2026).
+\section{From one nucleus to a horizon: the path in mass}\label{sec:path}
+
+Section~\ref{sec:heavy} follows nuclei towards a fluid and Section~\ref{fs:classA} places nuclear matter at a
+horizon. This section joins the two: one path in the baryon number $A$, from $A=1$ to about $10^{58}$, with
+the mechanics of each stage (Sections~\ref{sec:path-table}--\ref{sec:path-horizon}), and beside it the path of
+the two-rail system in its own parameter (Sections~\ref{sec:path-model}--\ref{sec:path-verdicts}).
+Sections~\ref{sec:path-table}--\ref{sec:path-horizon} are physics and do not involve $\zeta$: statements marked
+\CLA\ are established results with references, \EST\ marks an order-of-magnitude number, and ``computed here''
+marks a number obtained for this section by integrating the stated equations for a stated equation of state.
+The model part uses only what Sections~\ref{sec:passive}, \ref{sec:heavy} and~\ref{fs:fluid} establish, with
+their labels, and adds one set of computations (Table~\ref{tab:path-model}; further windows and the outcomes of
+four tests were added on 29 November 2026, Tables~\ref{tab:path-model2} and~\ref{tab:path-s1}). Nothing in this
+section is evidence for or against RH, and every zeta computation in it lies below the verified height of zeros.
+The tests of Section~\ref{sec:path-shows} also use Dirichlet $L$-functions below height $1400$ and the
+Davenport--Heilbronn function below height $50000$; no statement on the location of zeros of any function is drawn from
+them.
+
+Notation. $A$ is the baryon number; $M$ the gravitational mass and $R$ the circumferential radius of a star;
+$\rho_c$ the central energy density divided by $c^2$; $n_0=0.16$~fm$^{-3}$; $r_s=2GM/c^2$;
+$\beta_{\rm c}=GM/Rc^2$ the compactness; $z=(1-2\beta_{\rm c})^{-1/2}-1$ the surface redshift; $m_n$ the neutron
+mass. As in Section~\ref{fs:fluid}, $\kappa_{\rm g}$ is the surface gravity and $\kappa$ the overlap
+parameter~\eqref{eq:kappa}. Constants: CODATA values and $\Msun=1.98841\times10^{30}$~kg
+(Appendix~\ref{app:data}); $G\Msun/c^2=1.4766$~km.
+
+\subsection{The stages}\label{sec:path-table}
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright}p{0.12\textwidth}>{\raggedright}p{0.13\textwidth}>{\raggedright}p{0.19\textwidth}>{\raggedright}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+stage & range of $A$ & what holds it together & what limits it & energy and time scales\\
+\midrule
+1. nucleon, light and medium nuclei & $1$ to about $60$ & nuclear force (volume term $15.75$~MeV per nucleon) against
+surface tension & nothing: binding per nucleon rises to $8.79$~MeV at $A=56$ to $62$ & MeV; $1~\text{fm}/c=3.3\times10^{-24}$~s;
+level spacing keV to MeV\\[0.3em]
+2. heavy nuclei & $60$ to about $300$ & nuclear force against Coulomb repulsion; shell corrections of a few MeV
+& fission ($x=E_C/2E_S\to1$) and $\alpha$ decay; last known nuclide $A=294$ & $B/A$ $8.8\to7.1$~MeV; barrier
+$6\to0$~MeV; half-lives $4.5\times10^9$~yr to $0.7$~ms; $D_0\approx20$~eV, $\Gamma/D\approx10^{-3}$\\[0.3em]
+3. the gap & about $300$ to $1.1\times10^{56}$ & nothing at nuclear density & neutral matter at $n_0$ is unbound by
+about $14$~MeV per baryon; charged matter is unbound above $A\approx3000$ & (matter in this range of $A$ is atomic:
+dust, planets, white dwarfs)\\[0.3em]
+4. onset of gravitational binding & $5\times10^{55}$ to $1.1\times10^{56}$ & gravity against neutron degeneracy
+pressure & minimum mass $0.095\,\Msun$ (below it the star is unbound against expansion to atomic matter) &
+gravitational binding of order $8$~MeV per baryon; $R\approx210$~km; $\beta_{\rm c}=6.6\times10^{-4}$\\[0.3em]
+5. neutron stars & $1.1\times10^{56}$ to $(2.8$--$3.6)\times10^{57}$ & gravity against the pressure of matter
+at $2$ to $8\,n_0$ & maximum mass: $2.0$ to $2.5\,\Msun$ for the four fitted equations of state; $2.9\,\Msun$
+if the sound speed is $c$ above $2n_0$ & binding $60$ to $170$~MeV per baryon; $\beta_{\rm c}=0.12$ to $0.33$;
+radial mode $3.1\to0$~kHz\\[0.3em]
+6. turning point and collapse & about $3\times10^{57}$ & nothing: no static configuration & --
+& $\omega^2$ of the radial mode passes through zero; growth times $0.1$ to $0.8$~ms; free-fall time
+$67~\mu$s\\[0.3em]
+7. horizon & from about $3\times10^{57}$ upward & gravity alone; no matter outside & nothing (mass unbounded);
+evaporation time $\propto M^3$ & for $2.5\,\Msun$: ringing at $4.83$~kHz damped in $0.138$~ms;
+$T_H=2.47\times10^{-8}$~K; $S=6.6\times10^{77}k_B$\\
+\bottomrule
+\end{tabular}
+\caption{The physical path in baryon number. Numbers are derived or referenced in
+Sections~\ref{sec:path-nuclei}--\ref{sec:path-horizon}; those for stages 4 to 6 are computed here for the
+equations of state of Table~\ref{tab:path-tov}.}
+\label{tab:path-master}
+\end{table}
+
+Table~\ref{tab:path-master} is the summary; the left panel of Figure~\ref{fig:path-compact} shows the same
+path as compactness against $A$. The path is not continuous in the object: between stage 2 and stage 4 lie
+53 powers of ten in $A$ in which no bound object at nuclear density exists.
+
+\subsection{Stages 1 and 2: nuclei}\label{sec:path-nuclei}
+
+\CLA\ The nucleon has $A=1$ and mass $938.27$~MeV (proton) or $939.57$~MeV (neutron). The deuteron is bound by
+$2.2246$~MeV, $^4$He by $28.296$~MeV ($7.07$~MeV per nucleon); the binding per nucleon has its maximum,
+$8.7945$~MeV, at $^{62}$Ni ($8.790$~MeV for $^{56}$Fe) and falls to $7.570$~MeV at \U{238} and $7.08$~MeV at
+$^{294}$Og (AME2020~\cite{AME2020}; the light-nucleus values are quoted from memory of that evaluation, the
+heavy ones are in Table~\ref{tab:heavy-nuclides}). The liquid-drop formula of Section~\ref{sec:heavy-nuclei}
+accounts for this with four terms: volume $a_VA$, surface $-a_SA^{2/3}$, Coulomb $-a_CZ^2/A^{1/3}$ and symmetry
+$-a_{\rm sym}(A-2Z)^2/A$, with $(a_V,a_S,a_C,a_{\rm sym})=(15.75,\,17.8,\,0.711,\,23.7)$~MeV. The surface term
+costs $17.8A^{-1/3}$~MeV per nucleon ($4.7$~MeV at $A=56$, $2.9$~MeV at $A=238$) and limits light nuclei; the
+Coulomb term grows as $Z^2/A^{4/3}$ per nucleon and limits heavy ones. Along the line of $\beta$ stability of
+this drop, $Z=\tfrac12A/(1+a_CA^{2/3}/4a_{\rm sym})$, the binding per nucleon is (computed here)
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$A$ & 56 & 120 & 238 & 300 & 500 & 1000 & 3000 & $10^4$\\
+\midrule
+$Z$ & 25.2 & 50.7 & 92.4 & 112.3 & 169.8 & 285.7 & 585.9 & 1116\\
+$B/A$ (MeV) & 8.75 & 8.48 & 7.58 & 7.13 & 5.90 & 3.81 & 0.07 & $-3.49$\\
+fissility $x$ & 0.227 & 0.429 & 0.716 & 0.839 & 1.151 & 1.630 & 2.285 & 2.486\\
+\bottomrule
+\end{tabular}
+\end{center}
+with $x=E_C/2E_S=(Z^2/A)/50.07$. A charged drop has no barrier against quadrupole deformation for $x\ge1$
+(Bohr and Wheeler~\cite{BohrWheeler}); on this line $x=1$ at $A=394$, $Z=141$, and the binding energy itself
+is zero at $A=3067$ (Section~\ref{sec:heavy-nuclei} gives the same two numbers as $Z=140$ and $A\approx3000$).
+Shell corrections of a few MeV~\cite{Strutinsky} hold the barrier at 5 to 6.5~MeV in the actinides and give
+the nuclides with $Z\ge104$ their existence; they do not change the trend.
+
+\CLA\ Lifetimes (Section~\ref{sec:heavy-nuclei}, NUBASE2020~\cite{NUBASE2020}). The partial half-life for
+spontaneous fission falls from $8.2\times10^{15}$~yr at \U{238} ($x=0.711$) to $85$~yr at $^{252}$Cf and
+$370~\mu$s at $^{258}$Fm ($x=0.78$): 27 powers of ten while $x$ changes by $0.07$, because the fission rate is
+a tunnelling rate through a barrier whose height and width both shrink. The $\alpha$ half-life falls from
+$4.468\times10^9$~yr at \U{238} to $0.7$~ms at $^{294}$Og as the decay energy rises from $4.27$ to
+about $11.8$~MeV (the latter from memory). \EST\ Once the barrier is gone, the time scale of fission is that of
+collective nuclear motion, $10^{-21}$ to $10^{-20}$~s (from memory of the standard estimate, of order
+$\hbar/1$~MeV$\,=6.6\times10^{-22}$~s). So no charged nucleus exists beyond $A$ of a few hundred: known
+nuclides end at $A=294$, the drop loses its barrier between $Z\approx120$ and $140$, and the binding energy is
+gone at $A\approx3000$.
+
+Gravity plays no role at this stage. For a uniform sphere of radius $r_0A^{1/3}$, $r_0=1.2$~fm,
+\begin{equation}\label{eq:path-grav}
+\frac{E_{\rm grav}}{A}=\frac35\frac{Gm_n^2}{r_0}A^{2/3}=5.84\times10^{-37}A^{2/3}\ \text{MeV},\qquad
+\beta_{\rm c}=\frac{Gm_n}{r_0c^2}A^{2/3}=1.04\times10^{-39}A^{2/3},
+\end{equation}
+which is $2.2\times10^{-35}$~MeV per nucleon and $\beta_{\rm c}=4.0\times10^{-38}$ for \U{238}.
+
+The spectral description at this stage is that of Sections~\ref{sec:nucleus} and~\ref{sec:heavy-density}:
+isolated compound resonances at neutron threshold, with $\Gamma_\gamma/D_0$ rising from $3\times10^{-5}$
+($A=57$) to $8\times10^{-2}$ ($A=236$) (Table~\ref{tab:heavy-D0}).
+
+\subsection{Stage 3: the gap}\label{sec:path-gap}
+
+\CLA\ Between $A\approx300$ and $A\approx10^{56}$ no bound object at nuclear density exists. The reasons are
+three numbers. (i) Charged matter: the Coulomb energy per nucleon grows as $A^{2/3}$ at fixed $Z/A$, and with
+$Z$ free the drop is unbound above $A\approx3000$ (table above). (ii) Neutral matter needs electrons, and at
+nuclear density electrons are relativistic and degenerate: for a proton fraction $x_p$ their Fermi energy is
+$\hbar c(3\pi^2x_pn_0)^{1/3}=331\,x_p^{1/3}$~MeV, that is $242$~MeV at the proton fraction of uranium. Matter
+lowers this by converting protons to neutrons until $\mu_e=\mu_n-\mu_p\approx4S(1-2x_p)$; with the symmetry
+energy $S=31.6$~MeV of Section~\ref{sec:heavy-limit} this gives $x_p\approx0.04$ and $\mu_e\approx113$~MeV
+\EST. (iii) Such matter is almost pure neutron matter, which is unbound: its energy per baryon at $n_0$ is
+about $-16+S(1-2x_p)^2+\tfrac34x_p\mu_e\approx+14$~MeV relative to free nucleons \EST\ (the drop formula, whose
+symmetry coefficient $23.7$~MeV includes a surface part, gives $a_{\rm sym}-a_V=+7.95$~MeV). With no pressure
+applied it expands. The state of lowest energy of neutral matter at zero pressure is a lattice of nuclei near
+$^{56}$Fe and $^{62}$Ni with their electrons, at $7.9$~g\,cm$^{-3}$~\cite{BPS71}.
+
+So in this range of $A$ matter exists, but as atomic matter: grains, planets and white dwarfs are aggregates
+of nuclei of stage 1 and 2, at densities from $1$ to about $10^{9}$~g\,cm$^{-3}$, held by electromagnetic
+forces and, from planetary masses upward, by gravity against electron pressure. That branch ends at the
+Chandrasekhar mass ($1.4\,\Msun$ for two baryons per electron; about $1.0\,\Msun$ for cold catalysed matter,
+because electron capture softens the equation of state above $10^{9}$~g\,cm$^{-3}$~\cite{HTWW,BPS71}; from
+memory). It is a different branch from the one followed here and overlaps it in $A$: a white dwarf of
+$1\,\Msun$ and a neutron star of $1\,\Msun$ have the same $A=1.2\times10^{57}$ and densities that differ by a
+factor $10^{8}$. Nuclei with $A$ up to several hundred or more, and non-spherical phases, occur in the inner
+crust of neutron stars, where they are held by the pressure of the surrounding neutron gas and are not
+self-bound~\cite{DouchinHaensel}.
+
+\SPEC\ The one proposed exception is strange quark matter. If three-flavour quark matter had an energy per
+baryon below $930$~MeV (the hypothesis of Bodmer and Witten~\cite{Witten84,FarhiJaffe}), lumps of it
+(``strangelets'') would be self-bound at every $A$ from about $10^2$ to $10^{57}$, carry a small charge, and
+fill the gap. No such object has been observed; the hypothesis is not part of established physics and is not
+used below.
+
+\subsection{Stage 4: the onset of gravitational binding}\label{sec:path-onset}
+
+\CLA\ Two thresholds, one number. For $N$ fermions of mass $m_n$ in a radius $R$, the Fermi energy of
+relativistic particles is of order $\hbar cN^{1/3}/R$ and the gravitational energy per particle of order
+$-Gm_n^2N/R$. Both scale as $1/R$, so no radius balances them once
+\begin{equation}\label{eq:path-Nstar}
+N>N_*=\Bigl(\frac{\hbar c}{Gm_n^2}\Bigr)^{3/2}=\alpha_G^{-3/2}=2.19\times10^{57},\qquad
+N_*m_n=1.85\,\Msun,\qquad\alpha_G=\frac{Gm_n^2}{\hbar c}=5.92\times10^{-39}
+\end{equation}
+(Landau's argument~\cite{Landau32}; numbers computed here). This is the scale of the maximum mass
+(Section~\ref{sec:path-ns}). The lower threshold is where gravity first competes with nuclear energies.
+By~\eqref{eq:path-grav}, with $Gm_n^2/r_0=(\hbar c/r_0)N_*^{-2/3}$ and $\hbar c/r_0=164$~MeV,
+\[
+\frac{E_{\rm grav}}{A}=98.7~\text{MeV}\times\Bigl(\frac A{N_*}\Bigr)^{2/3},
+\]
+which equals the $7.95$~MeV by which neutron matter is unbound at $A=5.0\times10^{55}$ ($0.042\,\Msun$) and
+$16$~MeV at $A=1.4\times10^{56}$ ($0.12\,\Msun$) \EST\ (Section~\ref{sec:heavy-limit} quotes the first of
+these). The threshold is $N_*$ times $(E_{\rm nuc}r_0/\hbar c)^{3/2}\approx0.02$ to $0.07$: gravity binds
+nuclear matter two powers of ten in $A$ before it overwhelms it. The same estimate puts
+$\beta_{\rm c}=\tfrac12$ for a uniform sphere of nuclear density at $A=1.06\times10^{58}$ ($8.9\,\Msun$); the
+dotted line of Figure~\ref{fig:path-compact} is this unrealised continuation.
+
+The exact statement is the minimum mass of the neutron-star branch. Computed here with the fit of the SLy
+equation of state described in Section~\ref{sec:path-ns}: $M_{\min}=0.0951\,\Msun$, $A=1.13\times10^{56}$,
+$R=214$~km, $\rho_c=1.9\times10^{14}$~g\,cm$^{-3}$ ($0.70\,n_0$), $\beta_{\rm c}=6.6\times10^{-4}$. The value of
+Haensel, Zdunik and Douchin for the SLy equation of state itself is $0.094\,\Msun$~\cite{HZD02}; the
+difference is $1\,\%$. The radius of this configuration depends on the crust part of the fit and is not
+compared. Below $M_{\min}$ a configuration at nuclear density is unstable against expansion. A star at the
+minimum mass is mostly crust: its liquid core holds a few per cent of the mass~\cite{HZD02}.
+
+\subsection{Stage 5: neutron stars}\label{sec:path-ns}
+
+\CLA\ A static, spherical, cold star obeys the Tolman--Oppenheimer--Volkoff equations~\cite{FSTOV}
+\begin{equation}\label{eq:path-tov}
+\frac{\dd P}{\dd r}=-\frac{G\,(\varepsilon+P)\,(m+4\pi r^3P/c^2)}{c^2\,r\,(r-2Gm/c^2)},\qquad
+\frac{\dd m}{\dd r}=\frac{4\pi r^2\varepsilon}{c^2},
+\end{equation}
+with $\varepsilon$ the energy density and $P(\varepsilon)$ the equation of state; $M=m(R)$ at $P(R)=0$, and
+the baryon number is $A=\int4\pi r^2n\,(1-2Gm/rc^2)^{-1/2}\dd r$. Pressure appears three times on the right:
+it adds to the inertia, to the source and, through $m$, to the denominator. A stiffer equation of state
+therefore does not support an arbitrarily large mass.
+
+\paragraph{Computation.} The equations were integrated here in Lindblom's form~\cite{Lindblom92}, with
+$h=\int_0^P\dd P/(\varepsilon+P)$ as independent variable, which is zero at the surface, so that $R$ and $M$
+need no cut-off in pressure (Dormand--Prince integrator of order 8, relative tolerance $10^{-11}$; the maximum
+of $M$ located by bounded minimisation). Equations of state:
+\begin{itemize}
+\item the free degenerate neutron gas, the case of Oppenheimer and Volkoff~\cite{FSTOV};
+\item piecewise polytropes fitted by Read, Lackey, Owen and Friedman~\cite{FSRead} to four tabulated nuclear
+ equations of state: SLy~\cite{DouchinHaensel}, APR4 (named AP4 in~\cite{FSRead}), MPA1 and H4, with their
+ four-piece fit of the SLy crust below about $10^{14}$~g\,cm$^{-3}$ (seven pieces in all, as in
+ Section~\ref{fs:classA}). The parameters used here were compared on 29 November 2026 with Tables~II and~III
+ of~\cite{FSRead} (arXiv source) and equal the published ones in every digit: $\log_{10}(p_1/\text{dyn\,cm}^{-2})$,
+ $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ $=$ $(34.384,\,3.005,\,2.988,\,2.851)$ for SLy, $(34.269,\,2.830,\,3.445,\,3.348)$
+ for AP4, $(34.495,\,3.446,\,3.572,\,2.887)$ for MPA1, $(34.669,\,2.909,\,2.246,\,2.144)$ for H4; dividing densities
+ $10^{14.7}$ and $10^{15.0}$~g\,cm$^{-3}$; crust exponents $1.58425$, $1.28733$, $0.62223$, $1.35692$ with
+ dividing densities $2.44034\times10^{7}$, $3.78358\times10^{11}$, $2.62780\times10^{12}$~g\,cm$^{-3}$. No
+ parameter differed, so no stellar model was recomputed;
+ \item the stiffest equation of state allowed by causality: $P=\varepsilon-\varepsilon_s$ (sound speed $c$
+ everywhere, zero pressure at the energy density $\varepsilon_s$), and the SLy fit continued with sound speed
+ $c$ above a matching density of $n_0$ or $2n_0$.
+\end{itemize}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+equation of state & $M_{\max}$ & $R$ & $\rho_c$ & $n_c/n_0$ & $A$ & $GM/Rc^2$ & $z$ & $R/r_s$ & $R_{1.4}$\\
+ & ($\Msun$) & (km) & ($10^{15}$\,g/cm$^{3}$) & & ($10^{57}$) & & & & (km)\\
+\midrule
+free neutron gas & 0.710 & 9.16 & 4.21 & 13.2 & 0.87 & 0.114 & 0.139 & 4.37 & --\\
+SLy & 2.048 & 9.98 & 2.86 & 7.6 & 2.91 & 0.303 & 0.594 & 1.65 & 11.71\\
+APR4 & 2.188 & 9.90 & 2.79 & 7.2 & 3.18 & 0.326 & 0.697 & 1.53 & 11.32\\
+MPA1 & 2.456 & 11.29 & 2.12 & 5.6 & 3.59 & 0.321 & 0.673 & 1.56 & 12.43\\
+H4 & 2.014 & 11.70 & 2.17 & 6.1 & 2.75 & 0.254 & 0.426 & 1.97 & 13.95\\
+SLy, causal above $2n_0$ & 2.927 & 12.69 & 1.58 & 4.2 & 4.44 & 0.340 & 0.770 & 1.47 & 12.43\\
+SLy, causal above $n_0$ & 4.083 & 17.40 & 0.81 & 2.2 & 6.31 & 0.347 & 0.805 & 1.44 & --\\
+$P=\varepsilon-\varepsilon_s$ & 4.071 & 16.98 & 0.82 & 2.3 & 6.46 & 0.354 & 0.851 & 1.41 & --\\
+\midrule
+SLy at $M=1.0\,\Msun$ & 1.000 & 11.87 & 0.74 & 2.6 & 1.28 & 0.124 & 0.154 & 4.02 & \\
+SLy at $M=1.4\,\Msun$ & 1.400 & 11.71 & 0.99 & 3.4 & 1.85 & 0.177 & 0.243 & 2.83 & \\
+SLy at $M=2.0\,\Msun$ & 2.000 & 10.63 & 2.05 & 6.0 & 2.82 & 0.278 & 0.500 & 1.80 & \\
+\bottomrule
+\end{tabular}
+\caption{Static stars from~\eqref{eq:path-tov}, computed here. Upper block: the configuration of maximum mass
+for each equation of state ($R_{1.4}$: radius at $1.4\,\Msun$ on the same sequence). Lower block: three
+configurations of the SLy sequence. $A$ uses the atomic mass unit as rest mass per baryon for the fits and
+$m_n$ for the neutron gas. For $P=\varepsilon-\varepsilon_s$ the row is for $\varepsilon_s/c^2=2.7\times10^{14}$~g\,cm$^{-3}$; the mass and radius scale as
+$\varepsilon_s^{-1/2}$ and the dimensionless columns do not depend on $\varepsilon_s$.}
+\label{tab:path-tov}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{path_fig1_mass_radius.png}
+\caption{Left: mass against radius for the equations of state of Table~\ref{tab:path-tov} (thick: stable
+branch; thin: beyond the maximum mass), with the lines $R=2GM/c^2$ (horizon; shaded beyond it),
+$R=\tfrac94GM/c^2$ (Buchdahl) and $R=2.823\,GM/c^2$ (causal limit), and the mass of PSR~J0740+6620 (band).
+Right: mass and squared frequency of the fundamental radial mode against central density for two of the
+sequences; $\omega^2$ changes sign at the maximum mass. Computed here.}
+\label{fig:path-mr}
+\end{figure}
+
+\paragraph{Results and agreement with the literature.} Table~\ref{tab:path-tov} and
+Figure~\ref{fig:path-mr}.
+\begin{itemize}
+\item Free neutron gas: $M_{\max}=0.7102\,\Msun$ at $R=9.16$~km and $\rho_c=4.2\times10^{15}$~g\,cm$^{-3}$.
+ Oppenheimer and Volkoff: $0.71\,\Msun$~\cite{FSTOV} (agreement to the digits quoted; later recalculations
+ give $0.712\,\Msun$ and $9.14$~km, the 1939 paper $9.5$~km, as found by search).
+\item SLy fit: $M_{\max}=2.048\,\Msun$, $R_{1.4}=11.71$~km. Literature for the tabulated SLy equation of
+ state: $2.05\,\Msun$~\cite{DouchinHaensel} (abstract); $2.049\,\Msun$ and $11.736$~km in Table~III
+ of~\cite{FSRead}, which also gives the error of the fit, $+0.02\,\%$ and $-0.21\,\%$, that is $2.049\,\Msun$
+ and $11.71$~km for the fit (confirmed on 29 November 2026; agreement within $0.05\,\%$).
+ The other three fits give $2.188$, $2.456$ and $2.014\,\Msun$. Table~III of~\cite{FSRead} lists $2.213$,
+ $2.461$ and $2.032\,\Msun$ for the tabulated equations of state with fit errors $-1.08$, $-0.16$ and
+ $-0.85\,\%$, that is $2.189$, $2.457$ and $2.015\,\Msun$ for the fits: the values computed here differ from
+ the published fit values by at most $0.05\,\%$ and from the tabulated equations of state by at most $1.2\,\%$.
+\item Causal limit: maximum compactness $GM/Rc^2=0.3540$, that is $R=2.824\,GM/c^2$, and
+ $M_{\max}=4.07\,\Msun\times(\varepsilon_s/c^2\,/\,2.7\times10^{14}~\text{g\,cm}^{-3})^{-1/2}$. Literature:
+ $R\ge2.823\,GM/c^2$ and a coefficient $4.1\,\Msun$~\cite{KorandaSF,LattimerPrakash16} (the first confirmed by
+ search on 27 November 2026, the second through a search summary on 29 November 2026). With the SLy fit below $2n_0$ the limit is $2.93\,\Msun$; Kalogera and Baym
+ obtain $2.9\,\Msun$ for matching at twice nuclear density with a different equation of state below
+ it~\cite{KalogeraBaym}, and Rhoades and Ruffini $3.2\,\Msun$ for matching at
+ $4.6\times10^{14}$~g\,cm$^{-3}$~\cite{RhoadesRuffini}.
+\end{itemize}
+No computed value differs from its literature value by more than $1.2\,\%$.
+
+\paragraph{Observations.} \CLA\ Measured masses: $2.01\pm0.04\,\Msun$ for PSR~J0348+0432~\cite{Antoniadis13}
+and $2.08\pm0.07\,\Msun$ for PSR~J0740+6620~\cite{Fonseca21}. Measured radii: $12.71^{+1.14}_{-1.19}$~km and
+$13.02$~km in the two analyses of PSR~J0030+0451 (at $1.34$ and $1.44\,\Msun$), $12.39^{+1.30}_{-0.98}$~km and
+$13.7^{+2.6}_{-1.5}$~km in the two analyses of
+PSR~J0740+6620~\cite{Riley19,Miller19,Riley21,Miller21}. The gravitational-wave signal GW170817 gives radii of
+$11.9\pm1.4$~km for both stars of the binary when the equation of state is required to support
+$1.97\,\Msun$~\cite{LVC18}, and, with the electromagnetic counterpart, upper limits on the maximum mass of a
+non-rotating star between $2.16$ and $2.3\,\Msun$ depending on the
+analysis~\cite{MargalitMetzger,RezzollaMW,RuizST,Shibata19}. The free neutron gas is excluded by the masses
+alone. Of the fits, SLy and APR4 lie inside the mass window and the radius ranges; H4 reaches $2.01\,\Msun$
+with $R_{1.4}=13.95$~km, above the GW170817 range; MPA1 exceeds the upper mass limits. The causal sequences are
+bounds, not candidates.
+
+\paragraph{Binding.} For the SLy sequence the mass defect $(Am_u-M)/Am_u$ is $6.3\,\%$, $9.4\,\%$,
+$15.0\,\%$ and $15.6\,\%$ at $1.0$, $1.4$, $2.0$ and $2.048\,\Msun$: $59$, $88$, $140$ and $146$~MeV per
+baryon (computed here), against $8$~MeV in a nucleus. From stage 5 on, gravity is the dominant binding.
+
+\subsection{Stages 6 and 7: the approach to the horizon}\label{sec:path-horizon}
+
+\paragraph{Bounds on compactness.} \THM\ (Buchdahl~\cite{Buchdahl}; Section~\ref{sec:fluid}): a static fluid
+sphere with isotropic pressure and density non-increasing outwards has $GM/Rc^2<\tfrac49$, that is
+$R>\tfrac98r_s$ and $z<2$. The bound is approached only by the sphere of uniform density with infinite central
+pressure, in which the sound speed is infinite. \CLA\ With the sound speed bounded by $c$, the largest
+compactness of a stable star is $0.354$ ($R\ge1.41\,r_s$, $z\le0.851$), reached by
+$P=\varepsilon-\varepsilon_s$~\cite{KorandaSF,LattimerPrakash16}; computed here: $0.3540$ and $0.8509$. The
+equations of state fitted to nuclear physics reach, at their maximum mass, $GM/Rc^2=0.25$ to $0.33$ and
+$z=0.43$ to $0.70$ (Table~\ref{tab:path-tov}); a star of $1.4\,\Msun$ has $0.15$ to $0.18$ and $z=0.19$ to
+$0.26$. On the path, the compactness rises by 37 powers of ten between \U{238} and a neutron star and then
+stops a factor $1.5$ to $2$ short of $\tfrac12$: the last step is not taken through static configurations.
+
+\paragraph{The turning point.} \THM\ (Harrison, Thorne, Wakano and Wheeler~\cite{HTWW}; Chandrasekhar~\cite{Chandra64}).
+Along a one-parameter sequence of cold stars a radial mode changes stability only where
+$\dd M/\dd\rho_c=0$; on the neutron-star branch the squared frequency $\omega^2$ of the fundamental radial
+mode is positive below the maximum mass, zero at it and negative beyond. The mode equation is
+Chandrasekhar's~\cite{Chandra64}; it was integrated here in the first-order form of Gondek, Haensel and
+Zdunik~\cite{GondekHZ} for $\xi=\Delta r/r$ and the Lagrangian pressure perturbation $\Delta P$, with
+regularity at the centre, $\Delta P=0$ at the surface, the adiabatic index of the cold equation of state, and
+shooting in $\omega^2$ (the lowest root; the eigenfunction has no node).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$\rho_c/\rho_c(M_{\max})$ & $M$ ($\Msun$) & $\omega^2$ (km$^{-2}$) & frequency (kHz) & growth time (ms)\\
+\midrule
+0.257 & 1.0000 & $4.357\times10^{-3}$ & 3.149 & \\
+0.345 & 1.4000 & $4.022\times10^{-3}$ & 3.026 & \\
+0.550 & 1.8717 & $2.420\times10^{-3}$ & 2.347 & \\
+0.716 & 2.0000 & $1.340\times10^{-3}$ & 1.747 & \\
+0.880 & 2.0422 & $5.054\times10^{-4}$ & 1.073 & \\
+0.970 & 2.0481 & $1.195\times10^{-4}$ & 0.522 & \\
+0.995 & 2.0484 & $1.962\times10^{-5}$ & 0.211 & \\
+1.000 & 2.0484 & $|\omega^2|<10^{-8}$ & 0 & \\
+1.005 & 2.0484 & $-1.951\times10^{-5}$ & & 0.755\\
+1.030 & 2.0481 & $-1.154\times10^{-4}$ & & 0.311\\
+1.100 & 2.0454 & $-3.700\times10^{-4}$ & & 0.173\\
+1.350 & 2.0222 & $-1.144\times10^{-3}$ & & 0.099\\
+\bottomrule
+\end{tabular}
+\caption{Fundamental radial mode along the SLy sequence, computed here ($\omega^2$ in units of $c^2$ per
+km$^2$; frequency $\omega/2\pi$; growth time $1/\sqrt{-\omega^2}$). $\rho_c(M_{\max})=2.86\times10^{15}$~g\,cm$^{-3}$.}
+\label{tab:path-modes}
+\end{table}
+
+Table~\ref{tab:path-modes} and the right panels of Figure~\ref{fig:path-mr}. The frequency is $3.03$~kHz at
+$1.4\,\Msun$, $1.75$~kHz at $2.0\,\Msun$ and falls to zero at the maximum mass. Reliability: the theorem above
+is the check, since the mode computation does not use the location of the maximum. At the central density of
+the maximum mass the computed $|\omega^2|$ is below $10^{-8}$~km$^{-2}$, which is $2\times10^{-6}$ of its value
+at $1.4\,\Msun$; linear interpolation between the neighbouring rows puts the zero at
+$1.00001\,\rho_c(M_{\max})$. The same code applied to the free neutron gas gives the zero at
+$1.0000003\,\rho_c(M_{\max})$ (frequency $1.10$~kHz at $0.67\,\Msun$). Moving the outer boundary from
+$P=10^{-9}P_c$ to $10^{-7}P_c$ changes $\omega^2$ by less than $4\times10^{-8}$~km$^{-2}$. The frequencies away
+from the turning point were not compared with published tables~\cite{KokkotasRuoff} and carry the accuracy of
+the fit only. Near the maximum, $\omega^2$ is linear in $\rho_c-\rho_c(M_{\max})$ while $M_{\max}-M$ is
+quadratic, so $\omega^2\propto(M_{\max}-M)^{1/2}$: the stable and the unstable configuration of equal mass
+merge and disappear, as at a fold.
+
+\paragraph{Collapse.} Beyond the turning point no neighbouring equilibrium exists and the perturbation grows
+with the times of Table~\ref{tab:path-modes}: $0.76$~ms at $0.5\,\%$ above the critical central density and
+$0.10$ to $0.3$~ms further out. The free-fall time $(3\pi/32G\bar\rho)^{1/2}$ at the mean density
+$\bar\rho=9.8\times10^{14}$~g\,cm$^{-3}$ of the star of maximum mass is $67~\mu$s, and $R/c=33~\mu$s
+(computed here). \EST\ A horizon forms within about a millisecond of the onset; numerical evolutions of
+unstable stars give times of this order~\cite{Baiotti05} (from memory; the abstract of that paper, read on
+29 November 2026, gives no collapse time). For SLy the star of maximum mass has
+$R=9.98$~km $=1.65\,r_s$ with $r_s=6.05$~km, so the surface has to move inwards by less than $40\,\%$ of its
+radius before it is inside its own Schwarzschild radius. The numbers of baryons at this point are
+$2.8\times10^{57}$ to $3.6\times10^{57}$ for the four fits (Table~\ref{tab:path-tov}), $1.3$ to $1.6$ times
+$N_*$ of~\eqref{eq:path-Nstar}, and at most $4.4\times10^{57}$ if the equation of state is trusted up to
+$2n_0$. The horizon on this path forms at $A\approx3\times10^{57}$.
+
+\paragraph{What is left outside.} \THM\ (uniqueness theorems of Israel and Carter~\cite{Israel67,Carter71}):
+the stationary exterior is described by the mass, the angular momentum and the charge. The baryon number, the
+equation of state, the composition and every other property of the matter are not parameters of it.
+\CLA\ The exterior settles by ringing in quasi-normal modes. For the fundamental $l=2$ mode of a
+Schwarzschild hole, $GM\omega/c^3=0.37367-0.08896\,\ii$~\cite{Leaver} (Section~\ref{sec:horizon}), which for
+$2.5\,\Msun$ is a frequency of $4.83$~kHz and a damping time of $0.138$~ms (quality factor $2.1$); for the SLy
+maximum mass, $5.89$~kHz and $0.113$~ms. A hole formed from a rotating star rings at a higher frequency with a
+longer damping time; not computed here. For comparison, the star rang radially at $3$~kHz with no damping in
+this approximation, and that frequency went to zero; the hole rings at $5$ to $6$~kHz and loses the excitation
+in one and a half cycles.
+
+\paragraph{Temperature and entropy.} \CLA\ A hole of $2.5\,\Msun$ has $T_H=\hbar c^3/8\pi GMk_B
+=2.47\times10^{-8}$~K ($2.1\times10^{-12}$~eV) and $S_{\rm BH}=4\pi GM^2k_B/\hbar c=6.56\times10^{77}k_B$
+(Section~\ref{sec:density} for $1\,\Msun$). Before collapse the matter has $E_F=58$ to $147$~MeV for neutrons
+at $n_0$ to $4n_0$ and temperatures from $10^{11}$~K ($8.6$~MeV) just after formation to $10^{8}$~K
+($8.6$~keV) after about $10^4$ to $10^5$ years (cooling times from memory); the ratio $k_BT_H/1~\text{MeV}$ is $2\times10^{-18}$. The
+entropy per baryon of degenerate neutrons is $\tfrac{\pi^2}2k_BT/E_F$: $4.6\times10^{-4}k_B$ at $10^8$~K and
+$2n_0$ (total $1.3\times10^{54}k_B$ for the SLy star of maximum mass, as in Section~\ref{sec:heavy-limit}),
+and of order $1k_B$ in a newly formed star \EST. After collapse (computed here):
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+star of maximum mass & $M$ ($\Msun$) & $A$ & $S_{\rm BH}/k_B$ & $S_{\rm BH}/Ak_B$\\
+\midrule
+free neutron gas & 0.710 & $8.74\times10^{56}$ & $5.29\times10^{76}$ & $6.0\times10^{19}$\\
+SLy & 2.048 & $2.91\times10^{57}$ & $4.40\times10^{77}$ & $1.5\times10^{20}$\\
+MPA1 & 2.456 & $3.59\times10^{57}$ & $6.33\times10^{77}$ & $1.8\times10^{20}$\\
+SLy, causal above $2n_0$ & 2.927 & $4.44\times10^{57}$ & $8.98\times10^{77}$ & $2.0\times10^{20}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entropy per baryon rises from between $10^{-3}$ and $1$ to between $6\times10^{19}$ and
+$2\times10^{20}$~$k_B$: a factor $10^{20}$ for a hot star and $3\times10^{23}$ for a cold one. Per baryon,
+$S_{\rm BH}/A\propto M$, so the jump grows with the mass that collapses. The horizon entropy is a
+thermodynamic quantity (Section~\ref{sec:density}); its reading as a count of states is an assumption.
+
+\subsection{The path of the two-rail system}\label{sec:path-model}
+
+\paragraph{The parameter.} Section~\ref{sec:heavy-overlap} fixes the convention, which is kept here. The
+two-rail system has the thickness $a$ and the height $t$; the quantity that orders its regimes is the overlap
+parameter $\kappa=(a/\pi)\log(t/2\pi)$ of~\eqref{eq:kappa}, the ratio of the common width $2a$ to the mean
+spacing $D=2\pi/\log(t/2\pi)$ (\THM\ for the spacing; equal widths: below the verified height without
+hypothesis, at all heights \EQV). The path is traversed by raising $t$ at fixed $a$, as in
+Table~\ref{tab:heavy-summary}. The caveat of Section~\ref{sec:heavy-overlap} stands: $t$ at fixed $a$ is the
+counterpart of the excitation energy of one nucleus, and the closer counterpart of the mass number is the
+degree $d$ of an $L$-function, with $\kappa=(a/\pi)(\log N+d\log(t/2\pi))$; both enter the observables below
+through $\kappa$ and through the prime sum $V(a)$. There is one parameter, and it is $\kappa$ \ANA.
+
+\paragraph{Computation.} $\tau_a(t)=2\re\,\xi'/\xi(\tfrac12+a+\ii t)$ was computed with Arb at 80 bits (ball
+radii below $10^{-19}$) on windows $[t_0,t_0+W]$ for $a=0.01$, $0.05$, $0.1$ ($t_0=10^2,\dots,10^{10}$, and
+$10^{12}$ for $a=0.1$; steps $a/5$; $W=200$, or $100$ at $10^{10}$ and $40$ at $10^{12}$), and the grids of
+Section~\ref{sec:heavy-observables} were reused for $a=\tfrac14,\tfrac12,1$ (step $0.05$). New observables: the
+number of local maxima of $\tau_a$ in the window divided by the number of zeros in it, and the minimum of
+$\tau_a$ over its mean. The first counts how many resonances are seen as separate peaks.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrrrrrr}
+\toprule
+$a$ & $t_0$ & $D$ & $\kappa$ & $\langle\tau_a\rangle$ & $\mathrm{Var}\,\tau_a$ & $4V(a)$ & $a\,\mathrm{sd}$ & $1-\e^{-2\pi\kappa}$ & maxima & $c(a)/\kappa$ & $\min/$mean\\
+ & & & & & & & & & per zero & & \\
+\midrule
+0.01 & $10^{2}$ & 1.816 & 0.011 & 3.42 & 330.9 & 4997.1 & 0.182 & 0.0669 & 0.990 & -- & 0.006\\
+0.01 & $10^{4}$ & 0.851 & 0.023 & 7.41 & 688.7 & 4997.1 & 0.262 & 0.1373 & 1.004 & -- & 0.011\\
+0.01 & $10^{6}$ & 0.525 & 0.038 & 11.97 & 1063.5 & 4997.1 & 0.326 & 0.2130 & 0.999 & -- & 0.017\\
+0.01 & $10^{8}$ & 0.379 & 0.053 & 16.56 & 1410.6 & 4997.1 & 0.376 & 0.2823 & 0.998 & -- & 0.020\\
+0.05 & $10^{4}$ & 0.851 & 0.117 & 7.41 & 104.0 & 197.8 & 0.510 & 0.5220 & 1.004 & -- & 0.055\\
+0.05 & $10^{6}$ & 0.525 & 0.191 & 11.96 & 138.1 & 197.8 & 0.588 & 0.6981 & 0.999 & -- & 0.085\\
+0.05 & $10^{8}$ & 0.379 & 0.264 & 16.56 & 161.1 & 197.8 & 0.635 & 0.8095 & 0.995 & -- & 0.100\\
+0.05 & $10^{10}$ & 0.297 & 0.337 & 21.18 & 175.8 & 197.8 & 0.663 & 0.8798 & 0.990 & -- & 0.146\\
+0.1 & $10^{6}$ & 0.525 & 0.381 & 11.96 & 43.96 & 48.36 & 0.663 & 0.9089 & 0.984 & -- & 0.168\\
+0.1 & $10^{8}$ & 0.379 & 0.528 & 16.56 & 47.08 & 48.36 & 0.686 & 0.9637 & 0.962 & -- & 0.197\\
+0.25 & $10^{4}$ & 0.841 & 0.594 & 7.47 & 7.045 & 7.183 & 0.664 & 0.9761 & 0.959 & -- & 0.262\\
+0.1 & $10^{10}$ & 0.297 & 0.674 & 21.18 & 48.99 & 48.36 & 0.700 & 0.9856 & 0.934 & -- & 0.282\\
+0.1 & $10^{12}$ & 0.244 & 0.821 & 25.86 & 48.75 & 48.36 & 0.698 & 0.9943 & 0.865 & -- & 0.410\\
+0.25 & $10^{6}$ & 0.525 & 0.953 & 11.98 & 7.171 & 7.183 & 0.669 & 0.9975 & 0.819 & 0.754 & 0.352\\
+0.25 & $10^{8}$ & 0.379 & 1.320 & 16.58 & 7.165 & 7.183 & 0.669 & 0.9997 & 0.619 & 0.545 & 0.446\\
+0.25 & $10^{10}$ & 0.297 & 1.686 & 21.19 & 7.180 & 7.183 & 0.670 & 1.0000 & 0.442 & 0.426 & 0.560\\
+0.5 & $10^{6}$ & 0.525 & 1.906 & 11.98 & 1.611 & 1.610 & 0.635 & 1.0000 & 0.392 & 0.381 & 0.602\\
+0.25 & $10^{12}$ & 0.244 & 2.053 & 25.80 & 7.272 & 7.183 & 0.674 & 1.0000 & 0.351 & 0.350 & 0.657\\
+0.5 & $10^{8}$ & 0.379 & 2.639 & 16.58 & 1.610 & 1.610 & 0.634 & 1.0000 & 0.264 & 0.276 & 0.697\\
+0.5 & $10^{10}$ & 0.297 & 3.372 & 21.19 & 1.608 & 1.610 & 0.634 & 1.0000 & 0.217 & 0.216 & 0.781\\
+1 & $10^{6}$ & 0.525 & 3.813 & 11.98 & 0.321 & 0.321 & 0.566 & 1.0000 & 0.193 & 0.191 & 0.833\\
+0.5 & $10^{12}$ & 0.244 & 4.105 & 25.80 & 1.615 & 1.610 & 0.635 & 1.0000 & 0.179 & 0.177 & 0.838\\
+1 & $10^{8}$ & 0.379 & 5.278 & 16.58 & 0.321 & 0.321 & 0.566 & 1.0000 & 0.132 & 0.138 & 0.883\\
+1 & $10^{10}$ & 0.297 & 6.744 & 21.19 & 0.321 & 0.321 & 0.567 & 1.0000 & 0.106 & 0.108 & 0.911\\
+1 & $10^{12}$ & 0.244 & 8.210 & 25.80 & 0.321 & 0.321 & 0.567 & 1.0000 & 0.090 & 0.089 & 0.938\\
+\bottomrule
+\end{tabular}
+\caption{The two-rail system along its path, ordered by the overlap parameter $\kappa$ (window midpoint).
+$D=2\pi/\log(t/2\pi)$: mean spacing of the zeros. $\langle\tau_a\rangle$, $\mathrm{Var}\,\tau_a$: mean and
+variance of the time delay over the window. $4V(a)$: the variance at infinite height~\eqref{eq:tau-fluct}.
+$1-\e^{-2\pi\kappa}$: transmission~\eqref{eq:T-kappa}. ``Maxima per zero'': local maxima of $\tau_a$ in the window
+over the number of zeros in it. $c(a)/\kappa$:~\eqref{eq:path-rice}. Last column: smallest value of $\tau_a$ in
+the window over its mean. Rows with $a\ge\tfrac14$ use the grids of Table~\ref{tab:heavy-tau}. \NUM}
+\label{tab:path-model}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{path_fig2_compactness_kappa.png}
+\caption{Left: the physical path, compactness $GM/Rc^2$ against baryon number: nuclei (\eqref{eq:path-grav}),
+the gap (shaded), neutron stars for three equations of state up to their maximum mass (circles), and the
+bounds. The dashed branch is the low-density end of the same fit (white-dwarf-like configurations up to
+$1.07\,\Msun$ at $1.8\times10^{8}$~g\,cm$^{-3}$; indicative only, the fit was not made for it). The inset enlarges
+$A=5\times10^{55}$ to $2\times10^{58}$; the vertical dotted line is $N_*$ of~\eqref{eq:path-Nstar}. Right: the model
+path, observables of Table~\ref{tab:path-model} against $\kappa$. Top: maxima of $\tau_a$ per zero (circles),
+$\min\tau_a/\langle\tau_a\rangle$ (squares), transmission $1-\e^{-2\pi\kappa}$ (line). Bottom:
+$a\,\mathrm{sd}(\tau_a)$ against the sine-kernel comparison value $\sqrt{(1-\e^{-2\pi\kappa})/2}$ (line).
+No row of the two panels is an identity. \NUM}
+\label{fig:path-compact}
+\end{figure}
+
+\paragraph{Three regimes.} \NUM\ (Table~\ref{tab:path-model}, Figure~\ref{fig:path-compact}; all heights below
+$3\times10^{12}$.)
+
+\emph{(a) Isolated resonances, $\kappa\lesssim0.3$.} Every zero is one peak of $\tau_a$: the count of maxima per
+zero is $0.99$ to $1.00$ in the twelve windows with $\kappa\le0.34$ (the window count of zeros is known to
+$\pm1$ in about $110$ to $530$). An isolated peak has height $2/a$; the minimum of
+$\tau_a$ is $0.6$ to $15\,\%$ of its mean, the standard deviation is $0.6$ to $5$ times the mean, the transmission
+$1-\e^{-2\pi\kappa}$ of~\eqref{eq:T-kappa} is below $0.9$, and the variance is that of separate Lorentzians,
+$L/a-L^2$ with $L=\log(t/2\pi)$, far below its limit $4V(a)$ (Section~\ref{sec:lim-rail}). This is the regime
+of a nucleus at neutron threshold, where $\Gamma/D=10^{-5}$ to $10^{-1}$ (Table~\ref{tab:heavy-D0}); the value
+$\Gamma/D=1.2\times10^{-3}$ of \U{239} corresponds to $a=7.4\times10^{-4}$ at $t=10^3$.
+
+\emph{(b) Crossover, $0.3\lesssim\kappa\lesssim2$.} Peaks merge: $0.96$ maxima per zero at $\kappa=0.53$ to
+$0.59$, $0.82$ at $0.95$, $0.70$ to $0.75$ at $1.1$ to $1.2$, $0.35$ at $2.05$. The variance reaches $4V(a)$
+(within $2\,\%$ in every window with $a\ge\tfrac14$ and $t_0\ge10^4$). The transmission passes $0.998$ at $\kappa=1$.
+
+\emph{(c) Overlapping resonances, $\kappa\gtrsim2$.} Individual zeros are no longer visible in $\tau_a$. The
+fluctuation is the almost periodic prime sum~\eqref{eq:tau-fluct}, of fixed variance $4V(a)$, on a mean that
+grows as $\log(t/2\pi)$; the minimum of $\tau_a$ rises to $0.94$ of the mean at $\kappa=8.2$; the transmission
+differs from 1 by $\e^{-2\pi\kappa}$. The number of maxima per zero is then $c(a)/\kappa$ with
+\begin{equation}\label{eq:path-rice}
+c(a)=\frac a\pi\sqrt{\frac{M_4(a)}{M_2(a)}},\qquad M_k(a)=\sum_{n\ge2}\Lambda(n)^2(\log n)^k\,n^{-1-2a},
+\qquad c(a)\to\frac{\sqrt5}\pi=0.7118\quad(a\to0),
+\end{equation}
+which is the rate of maxima of a stationary Gaussian process with the spectrum of~\eqref{eq:tau-fluct}
+(Rice's formula) times the spacing. $c(a)=0.712$, $0.713$, $0.719$, $0.727$, $0.727$ for
+$a=0.05$, $0.1$, $\tfrac14$, $\tfrac12$, $1$. This is a heuristic: $\tilde\tau_a$ is not a Gaussian process.
+It agrees with the count in the nine windows that have $\kappa>2$ within $6\,\%$, and within $2\,\%$ in six of them ($74$ to $1396$ maxima per window; columns 10 and 11 of
+Table~\ref{tab:path-model}). In terms of the width $\Gamma=2a$ the maxima have density $0.712/\Gamma$ per unit
+$t$. For a process with a Lorentzian autocorrelation function of width $\Gamma$, the Ericson
+case~\cite{Ericson63} with uncorrelated levels, the same formula gives $\sqrt3/\pi\,\Gamma^{-1}=0.551/\Gamma$.
+The ratio $\sqrt{5/3}$ comes from the factor $|\omega|$ in the spectrum of the prime sum at low frequency, the
+same rigidity that gives the negative lobe of the correlation function in
+Section~\ref{sec:heavy-observables}. \emph{Falsifier}: a window with $\kappa>3$ and at least $300$ maxima in
+which the count differs from $c(a)/\kappa$ per zero by more than $10\,\%$.
+
+\emph{Further windows (29 November 2026).} The two statements were checked in 8 windows at $t_0=2\times10^{12}$
+and $2.9\times10^{12}$, above every window of Table~\ref{tab:path-model} (Table~\ref{tab:path-model2}). Isolated
+regime, 3 windows with $\kappa=0.17$ to $0.34$: 0.988 to 1.008 maxima per zero (67 to 101 zeros per window, so one
+maximum is $1.0$ to $1.5\,\%$). Overlapping regime, 5 windows with $\kappa=2.11$ to $8.55$ (142 to 309 maxima):
+deviations from $c(a)/\kappa$ of $-4.0,\ +1.2,\ -0.3,\ -2.1,\ -2.4\,\%$, the largest in absolute value $4.0\,\%$. One of the new windows meets the conditions of the falsifier ($\kappa>3$, at least 300 maxima): deviation $+1.2\,\%$, inside the $10\,\%$ band. Both statements hold in the new windows within the deviations of the earlier ones. The observation keeps the label \NUM: the constant $c(a)$ rests on a heuristic, and
+for products of $L$-functions the count at small $\kappa$ is below 1 (test (S1) of Section~\ref{sec:path-shows}).
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$a$ & $t_0$ & $W$ & $\kappa$ & zeros & maxima & maxima per zero & predicted & deviation (\%)\\
+\midrule
+0.02 & $2\times10^{12}$ & 16 & 0.169 & 67.4 & 68 & 1.008 & 1 & $+0.8$\\
+0.04 & $2\times10^{12}$ & 24 & 0.337 & 101.2 & 100 & 0.988 & 1 & $-1.2$\\
+0.25 & $2\times10^{12}$ & 200 & 2.108 & 843.1 & 276 & 0.327 & 0.341 & $-4.0$\\
+0.5 & $2\times10^{12}$ & 420 & 4.215 & 1770.5 & 309 & 0.175 & 0.173 & $+1.2$\\
+1 & $2\times10^{12}$ & 400 & 8.431 & 1686.2 & 145 & 0.086 & 0.086 & $-0.3$\\
+0.03 & $2.9\times10^{12}$ & 19.998 & 0.256 & 85.5 & 85 & 0.994 & 1 & $-0.6$\\
+0.5 & $2.9\times10^{12}$ & 420 & 4.275 & 1795.3 & 299 & 0.167 & 0.170 & $-2.1$\\
+1 & $2.9\times10^{12}$ & 400 & 8.549 & 1709.8 & 142 & 0.083 & 0.085 & $-2.4$\\
+\bottomrule
+\end{tabular}
+\caption{Count of maxima of $\tau_a$ per zero in 8 further windows $[t_0,t_0+W]$ above the heights of
+Table~\ref{tab:path-model} and below the verified height $3\times10^{12}$ (computed on 29 November 2026; Arb at
+80 bits, the abscissa formed in ball arithmetic; steps $a/5$ for $a\le0.04$, $0.05$ for $a=\tfrac14$, $0.1$ for
+$a\ge\tfrac12$). $\kappa$ at the window midpoint; ``zeros'': $W\log(t/2\pi)/2\pi$; ``predicted'': 1 for
+$\kappa\le0.34$, $c(a)/\kappa$ of~\eqref{eq:path-rice} for $\kappa>2$. \NUM}
+\label{tab:path-model2}
+\end{table}
+
+\paragraph{The end of the path.} As $\kappa\to\infty$ at fixed $a$ the observables are those of the gamma
+factor alone, to relative accuracy $2\sqrt{V(a)}/\log(t/2\pi)$ (\eqref{eq:relfluct}): the mean delay is
+$2\theta'(t)+O(1/t)$, which is the time delay of the dilation S-matrix~\eqref{eq:Seven} \IDN\ (for the smooth
+part, at every $\kappa$, not only at the end), and $|\langle S_a\rangle|=(t/2\pi)^{-a}$. Formula values beyond
+the computed heights, for $a=\tfrac14$: $\kappa=3.88$, $9.02$, $18.2$ and relative fluctuation $0.055$,
+$0.024$, $0.012$ at $t=10^{22}$, $10^{50}$, $10^{100}$ (the spacing is $0.129$, $0.055$, $0.028$). The poles of
+$S_a$ stay at distance $a$ below the real axis at every height reached (\IDN\ with the zeros on the line; all
+heights: \EQV). Nothing in the model changes kind along the way: $\tau_a$, $S_a$ and $m_a$ are the same
+functions at $\kappa=0.01$ and at $\kappa=8$.
+
+\subsection{Stage by stage: the correspondence}\label{sec:path-verdicts}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright}p{0.16\textwidth}>{\raggedright}p{0.29\textwidth}>{\raggedright}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\caption{The physical path against the model path. Third column: the label of the correspondence.}\label{tab:path-verdicts}\\
+\toprule
+physical stage & two-rail system & label & where it breaks\\
+\midrule
+\endfirsthead
+\toprule
+physical stage & two-rail system & label & where it breaks\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1--2. Nucleus at threshold: isolated resonances, $\Gamma/D\ll1$ & $\kappa\lesssim0.3$: one peak of $\tau_a$ per
+zero, R-function $m_a$ with real poles and positive reduced widths & \IDN\ of function class (one-channel
+idealisation, Section~\ref{sec:rmatrix}); \ANA\ for $\Gamma/D\leftrightarrow\kappa$ & widths equal against
+Porter--Thomas; one channel; the measured neutron channel is lossy; orthogonal against unitary class
+(Section~\ref{sec:stats})\\[0.3em]
+2. Growth of $\Gamma/D$ with $A$ and with excitation energy & growth of $\kappa$ with $t$, and with the degree
+$d$ & \ANA & exponential in $\sqrt{AU}$ against logarithmic in $t$, linear in $d$
+(Section~\ref{sec:heavy-overlap})\\[0.3em]
+2. Overlapping resonances, Ericson fluctuations, optical model & $\kappa\gtrsim2$: transmission
+$1-\e^{-2\pi\kappa}$; fixed prime sum of variance $4V(a)$; $0.712/\Gamma$ maxima per unit $t$ & \IDN\ for
+Moldauer's relation~\eqref{eq:T-kappa} (algebra); otherwise \ANA & no ensemble; relative fluctuation falls as
+$1/\log t$; maxima density $0.712/\Gamma$ against $0.551/\Gamma$\\[0.3em]
+2. End of charged nuclei: fission, $x\to1$ & none: no shape degree of freedom, no competition of two energies
+that changes sign & \NOC & Section~\ref{sec:heavy-stability}\\[0.3em]
+3. The gap, $300<A<10^{56}$ & none: $\kappa$ takes every positive value on $t>2\pi$; no interval of height is
+empty of zeros beyond the first (the mean spacing is at most $2.27$ above $t=100$) & \NOC & --\\[0.3em]
+4. Onset of gravity at $A\sim0.03\,N_*$ & none: no second force with a different law in the size. The
+archimedean and prime rails (Section~\ref{sec:coupling}) are both present at every height with fixed weight
+$\lambda=1$ & \NOC & the weight $\lambda$ is not a function of height\\[0.3em]
+5. Neutron stars: a bulk fluid with an equation of state, $M(R)$, compactness & the absorber of regime (c): an
+averaged S-matrix of modulus $(t/2\pi)^{-a}$ & \ANA\ (spectral sense of ``fluid'' only); \NOC\ for the bulk, the
+equation of state, the radius & no density, no pressure, no volume variable
+(Sections~\ref{sec:heavy-table}, \ref{fs:dict})\\[0.3em]
+5. Compactness bounded by $\tfrac49$ and by $0.354$ & transmission bounded by 1; $|S_a|<1$ in the upper
+half-plane & \NOC & the bounds of the star come from the field equations and causality of sound; the bound
+$|S_a|<1$ is passivity itself\\[0.3em]
+6. Maximum mass: $\dd M/\dd\rho_c=0$, $\omega^2\to0$, a growing mode beyond & none along the path. Passivity
+holds for $a\ge\tfrac12$ at all heights \THM; for $0<a<\tfrac12$ at all heights it is \EQV; below
+$t=3\times10^{12}$ it holds for every $a>0$ \THM\ (Proposition~\ref{prop:window}) & \NOC & see the paragraph
+below\\[0.3em]
+6. Collapse on a time scale of $0.1$ to $1$~ms & none: the system is stationary; $t$ is a frequency variable,
+not a time & \NOC & --\\[0.3em]
+7. Horizon: near-horizon dilation, S-matrix $1/\chi(\tfrac12+\ii E)$ & the gamma factor of $\xi$; the mean
+delay $2\theta'(t)$ & \IDN\ for the archimedean factor (Section~\ref{sec:horizon}) & holds at every $\kappa$;
+the zeros cancel in that factor; the geometry supplies neither $\xi$ as a Jost function nor $S_a$,
+$a\ne0$\\[0.3em]
+7. Black absorber & transmission $1-(t/2\pi)^{-2a}\to1$ & not adopted (row 9 of Table~\ref{fs:tab:dict}) &
+power-law against exponential approach\\[0.3em]
+7. Quasi-normal ringing: $0.3737-0.0890\,\ii$ in units of $c^3/GM$; overtones at depth
+$\kappa_{\rm g}(n+\tfrac12)$ & poles of $S_a$ on the line $\im z=-a$, one per zero & \ANA, adopted only as ``$a$
+in units of $\kappa_{\rm g}$'' (row 6 of Table~\ref{fs:tab:dict}) & a tower at fixed real part against a line
+at fixed depth; the tower matches gamma-factor poles; least-damped modes at $0.356$ to
+$0.385\,\kappa_{\rm g}$\\[0.3em]
+7. No hair: only $M$, $J$, $Q$ remain & none: the prime sum keeps its absolute size $2\sqrt{V(a)}$ at every
+height; only its size relative to the mean falls & \NOC & nothing is lost along the model path\\[0.3em]
+7. Entropy per baryon jumps by $10^{20}$ or more; $T_H$ & none: the counting law $\tfrac t{2\pi}\log t$ is the
+same along the path; no temperature (row 15 of Appendix~\ref{app:dictionary}) & \NOC & Section~\ref{sec:density}\\
+\end{longtable}}
+
+\paragraph{The maximum mass has no counterpart.} The physical path ends in an instability and a horizon. The
+model path has no turning point. Stated with the labels of Section~\ref{sec:passive}:
+\begin{itemize}
+\item \THM\ For $a\ge\tfrac12$ the two-rail system is passive at every height (Theorem~\ref{thm:B}). For
+ $0<a<\tfrac12$, passivity at every height is \EQV\ (Theorem~\ref{thm:D}). In neither case does the growth of
+ $\kappa$ move a pole (Section~\ref{sec:heavy-stability}).
+\item The star becomes unstable when a pole of its linear response moves, continuously in the parameter
+ $\rho_c$, through zero frequency onto the growing side. The only growing mode the two-rail system can have is
+ a zero of $\xi$ with displacement $b>a$, which is a pole of $S_a$ at $g+\ii(b-a)$. Its position does not
+ depend on $\kappa$, and it sits at a real frequency $g\ne0$, not at zero frequency.
+\item The model does contain a threshold, in a different variable: the critical thickness $\Delta=\sup|b|$ of
+ Theorem~\ref{thm:C}, below which passivity fails. Lowering $a$ through the displacement $b$ of a zero narrows
+ that resonance to width $2(a-b)\to0$ and then makes it grow, which resembles $\omega^2\to0$ \ANA. It breaks at
+ three points: the variable is the coupling $a$ and not the path parameter; the crossing is at non-zero real
+ frequency; and under RH there is no zero with $b>0$, so the threshold is at $a=0$, where the rails collapse
+ for every function.
+\item For a function with off-line zeros the path does end. Define $T^*(a)$ as the smallest ordinate of a zero
+ with displacement above $a$. For the Davenport--Heilbronn function, \NUM\ from Section~\ref{sec:coupling}:
+ $T^*(a)=85.699$ for $a<0.30852$, and $T^*(a)\le240.405$ for $a<0.36953$; from test (S2) of
+ Section~\ref{sec:path-shows}, $T^*(a)$ is $2442.530$ for $0.37\le a<0.39775$; $20011.160$ for $0.39775\le a<0.40022$; $24415.479$ for $0.40022\le a<0.41860$; $49688.343$ for $0.41860\le a<0.43706$. Going up in height at fixed
+ $a=0.3$, that system is passive in every window below $85.7$ and has a growing mode above. For $\xi$,
+ $T^*(a)>3\times10^{12}$ for every $a>0$ \THM\ (verified height), and $T^*(a)=\infty$ for every $a>0$ is \EQV.
+ This is Theorem~\ref{thm:C} restated; it is the nearest object to a ``maximum mass'', and for $\xi$ no
+ finite value of it is known. No observable of the path announces it: for the Davenport--Heilbronn function
+ nothing in $\tau_a$ at heights below $85$ signals the zero at $85.7$, whereas $\omega^2$ of the star falls
+ over a factor 4 in central density before it vanishes.
+\item One observable does have an extremum along the model path: the relative variance of the reduced widths
+ at $a=\tfrac14$ has a maximum $0.0148$ near $t=10^7$, where $\kappa\approx1.1$ (Section~\ref{sec:widths}). It
+ marks the crossover (b) and has no stability meaning.
+\end{itemize}
+So for the maximum mass, the turning point and the collapse the label is \NOC. The same holds for the gap and
+for the onset of gravity. What the two paths share is the first half: the passage from isolated to overlapping
+resonances as a single ratio of width to spacing grows.
+
+\subsection{What this path does and does not show}\label{sec:path-shows}
+
+\begin{enumerate}
+\item No statement of this section is evidence for or against the Riemann Hypothesis, and none gives
+ information on the location of zeros. All zeta computations are at heights below $3\times10^{12}$, where the
+ zeros are known to be on the line and every positivity observed follows from verification
+ (Proposition~\ref{prop:window}). The observables of Table~\ref{tab:path-model} are functions of $\kappa$ and
+ of prime sums; by Section~\ref{sec:widths} quantities of this kind do not separate $\zeta$ from a function
+ with off-line zeros.
+\item The physical path shows that a nucleus cannot be grown into a horizon through bound states of one kind:
+ there is a gap of 53 powers of ten, a second force, and an instability. The model path shows a single smooth
+ crossover. That the model has no instability along its path is not an argument that it has none at all:
+ whether it has one is the statement \EQV\ for $a<\tfrac12$, and the path does not bear on it.
+\item The rows of Section~\ref{fs:dict} that were refuted stay refuted. Row $1'$ ($\sigma=1$ against the
+ Buchdahl limit): the computed sequences confirm that the Buchdahl limit is approached by no causal equation
+ of state (largest compactness $0.354$), which adds nothing in favour of the row. Row 2 (the strip as a region
+ with no static equilibrium), row 4 (zeros as microstates), row 5 ($\Lambda$ as a critical point), row 8 (pair
+ collision as collapse): unchanged; in particular the fold $\omega^2\propto(M_{\max}-M)^{1/2}$ found here is
+ not the exponent $\tfrac12$ of row 8, which concerns the gap of a colliding pair of zeros in de~Bruijn time
+ and was compared with the collapse exponents $\tfrac23$ and 2. Row 9 (heavy limit as black absorber): not
+ adopted, as before. The three adopted analogies (rows 1, 3, 6) are not strengthened: none of them involves
+ the path parameter.
+\item What is new in this section: on the physical side, nothing (standard results recomputed and joined in
+ one table); on the model side, the count of maxima of $\tau_a$ per zero as a function of $\kappa$ and the
+ constant~\eqref{eq:path-rice} \NUM, and the outcomes of the four tests below: the count is a function of
+ $\kappa$ alone for single Dirichlet $L$-functions and not for products (S1); first heights
+ $T^*(a)$ of the Davenport--Heilbronn function for $0.37\le a<0.43706$ (S2); no precursor of its first off-line zero in
+ the window statistics (S3); no dependence of the window $\lambda_\pm(a;T)$ on $T$ up to $10^6$ (S4).
+\end{enumerate}
+
+\paragraph{Testable statements and their outcomes.} The four statements were made as \SPEC\ on 27 November 2026 and
+the tests were run on 29 November 2026. None tests RH. Each item gives the statement, the test, the outcome with
+numbers, and the label that the statement has after the test; a failed test is recorded as failed.
+\begin{enumerate}[label=(S\arabic*)]
+\item \emph{Degree as mass} (made as \SPEC). For $L$-functions of degree $d$ and conductor $N$ at a fixed height, the
+ observables of Table~\ref{tab:path-model} are the same functions of
+ $\kappa=(a/\pi)(\log N+d\log(t/2\pi))$, with $V(a)$ and $M_k(a)$ replaced by the prime sums of the
+ $L$-function. \emph{Test}: compute $\tau_a$ at $t\approx10^3$ for Dirichlet $L$-functions of growing
+ conductor and for $\zeta^d$-like products and degree-2 $L$-functions; the count of maxima per zero should
+ follow $1$ for $\kappa\lesssim0.3$ and $c/\kappa$ beyond $\kappa\approx2.5$. A failure would mean
+ that the height and the degree are not interchangeable beyond the mean density.
+ \emph{Outcome (29 November 2026; Table~\ref{tab:path-s1}).} Computed: $\zeta$ and eight primitive Dirichlet
+ $L$-functions (conductors 5, 13, 101, 1009) at $a=0.05$, $0.1$, $\tfrac14$, $\tfrac12$, $1$ in windows starting at
+ $t=1000$, and from them six products of degree 2, 3, 4 and 6, four of which are Dedekind zeta functions of abelian
+ fields (the time delay of a product is the sum of the time delays). (i) Degree 1, conductor in place of height:
+ the statement holds. In the 13 windows with $\kappa\le0.31$ the count is 0.988 to 1.007 maxima per zero; in the 2 windows
+ with $\kappa>2.5$ it differs from $c/\kappa$ by $+2.0$ and $-3.7\,\%$ (148 and 105 maxima). \NUM\ (ii) Products, isolated
+ regime: the statement fails. The count is 0.929 to 0.947 per zero at $\kappa=0.19$ to $0.23$ in the three products of degree 2
+ and 0.853 at $\kappa=0.33$ in degree 3, where $\zeta$ and the single $L$-functions have $0.99$ to $1.01$ at the same $\kappa$. The zeros of different factors do not repel
+ each other, and two zeros closer than about $1.2\,a$ give one maximum; the count is then a function of $\kappa$ and of the number of
+ factors, not of $\kappa$ alone. \FAL\ for products, as stated. (iii) Products, overlapping regime, 10 windows with
+ $\kappa=3.3$ to $13.2$ (125 to 306 maxima): the count is $c/\kappa$ within $16.5\,\%$, with deviations from $+0.9$ to $-16.5\,\%$ and
+ mean $-6.0\,\%$; two windows are beyond $10\,\%$ (125 and 257 maxima). One window meets the conditions of the falsifier of regime (c)
+ ($\kappa>3$, at least 300 maxima): deviation $-1.2\,\%$.
+ The variance of the fluctuating part equals $2\sum\Lambda(n)^2|b(n)|^2n^{-1-2a}$, $b(n)=\sum_j\chi_j(n)$, within $4.7\,\%$ in
+ all 21 windows with $\kappa\ge1.9$, for every degree. \NUM\ (iv) Not computed: a primitive $L$-function of degree 2 or
+ more (for example that of a cusp form), whose zeros repel one another; for these the statement stays a \SPEC. The
+ heights are below $1400$; no statement on the location of the zeros of these functions is used (the number of zeros
+ is taken from the counting formula). In short: conductor and height are interchangeable in degree 1; for products the
+ degree is not interchangeable with the height in the isolated regime, as a union of independent spectra
+ (Section~\ref{sec:heavy-overlap}) has no level repulsion between its parts.
+\item \emph{A maximum height for the controls} (made as \SPEC). For the Davenport--Heilbronn function $T^*(a)$ is finite
+ for every $a<\tfrac12$, and its two-rail system is the counterpart of a sequence with a maximum mass at
+ every thickness. \emph{Test}: locate the first zero with displacement above $a$ for
+ $a=0.37,0.40,0.45,0.49$; zeros to the right of $\re s=1$ would make $T^*(a)$ finite even for some
+ $a\ge\tfrac12$. Before the test only $T^*$ for $a<0.36953$ was known (Section~\ref{sec:coupling}).
+ \emph{Outcome (29 November 2026).} Finiteness: Davenport and Heilbronn proved that this function has
+ infinitely many zeros with $\re s>1$~\cite{DavenportHeilbronn} (confirmed on 29 November 2026 through summaries in
+ citing papers; the original was not read), so $T^*(a)$ is finite for every $a<\tfrac12$ and for some
+ $a\ge\tfrac12$: \THM\ (quoted). Values \NUM: the argument of $f$ was followed along $\re s=0.87$ for $1\le t\le20060$ (step $0.05$) and along
+ $\re s=0.90$ for $20060\le t\le50000$ (step $0.2$; steps with a change above 2~rad bisected), each zero to the right
+ located by Newton iteration and refined in 128-bit ball arithmetic ($|f|<10^{-32}$). Zeros with displacement above
+ $0.37$ and ordinate below $20060$, as ordinate (displacement): 2442.530\ (0.3978),\ 5833.282\ (0.3741),\ 8235.593\ (0.3753),\ 8561.594\ (0.3836),\ 11535.285\ (0.3796),\ 12313.799\ (0.3866),\ 14063.598\ (0.3728),\ 16620.382\ (0.3742),\ 17363.413\ (0.3738),\ 19239.533\ (0.3906),\ 20011.160\ (0.4002). With displacement above $0.40$ and ordinate
+ between $20060$ and $50000$: 24415.479\ (0.4186),\ 43488.471\ (0.4090),\ 44838.475\ (0.4161),\ 46714.572\ (0.4103),\ 49688.343\ (0.4371). Hence
+ \[
+ T^*(a)=2442.530\ \ (0.37\le a<0.39775),\qquad T^*(a)=20011.160\ \ (0.39775\le a<0.40022),
+ \]
+ \[
+ T^*(a)=24415.479\ \ (0.40022\le a<0.41860),\qquad T^*(a)=49688.343\ \ (0.41860\le a<0.43706)
+ \]
+ (the first from the zero $0.897750154977+2442.53029246848\,\ii$). The largest displacement found is $0.43706$, at ordinate $49688.343$. No zero
+ with displacement above $0.45$ was found below $t=50000$: $T^*(0.45)$ and $T^*(0.49)$ exceed $50000$ and are not
+ known, and no zero with $\re s>1$ was located. The change of the argument along each block equals $-2\pi$ times the number of zeros
+ found within $0.14$ of a turn, which is the check that none was missed; this is not a rigorous count. The zeros were not compared with
+ published tables~\cite{BalanzarioSanchez,Spira}. So the counterpart of a largest passive height exists for this function at every
+ thickness below $\tfrac12$, and its value is known here for $0.37\le a<0.43706$ only (for $a<0.36953$, Section~\ref{sec:coupling}).
+\item \emph{No precursor} (made as \SPEC). For a function with an off-line zero at height $g$ and displacement $b$, the
+ window statistics of $\tau_a$ at fixed $a<b$ in windows ending below $g-1$ are indistinguishable from those
+ of the on-line case at the same $\kappa$. \emph{Test}: the four window statistics of
+ Table~\ref{tab:path-model} for the Davenport--Heilbronn function at $a=0.25$ on $[20,84]$ against $\zeta$ and
+ against the two Dirichlet $L$-functions of the mod-5 pencil on windows with the same number of zeros. A
+ systematic difference would be a precursor, which the star has and which the argument of
+ Section~\ref{sec:path-verdicts} says the model lacks.
+ \emph{Outcome (29 November 2026).} Computed at $a=0.25$, step $0.01$: the Davenport--Heilbronn function on
+ $[20,84]$ ($\kappa=0.296$ at the midpoint, 37 real zeros in the window, $37.9$ by the counting formula); $L(s,\chi)$ and
+ $L(s,\bar\chi)$ on $[20,84]$; $\zeta$ on $[228,292]$ (same $\kappa$ at the midpoint and same number of zeros) and on
+ $[100,420]$. The spread was estimated from 35 further windows of the same length at nearly the same $\kappa$ (22
+ shifted windows of the two $L$-functions, 13 of $\zeta$). Davenport--Heilbronn against the mean $\pm$ standard
+ deviation of the 35 windows: mean of $\tau_a$ over $\log(qt/2\pi)$, $0.9771$ against $0.9910\pm0.0107$; variance, $6.019$ against
+ $6.070\pm0.106$; maxima per zero, $0.976$ against $0.991\pm0.015$; minimum over mean, $0.188$ against $0.181\pm0.021$. The four differences are
+ $-1.3$, $-0.5$, $-1.0$ and $0.3$ standard deviations. On $[20,84]$ the two $L$-functions give $6.032$ and $5.908$ for the variance and
+ 0.139 and 0.145 for the minimum over mean. No statistic separates the function with the off-line zero from the others
+ in this window: no precursor is seen. \NUM\ (one window, 38 zeros; the statement for other functions and windows stays a \SPEC).
+ The reason is elementary: at distance $d$ from the height of a zero pair of displacement $\pm b$ its
+ contribution to $\tau_a$ is $2(a-b)/((a-b)^2+d^2)+2(a+b)/((a+b)^2+d^2)$, which differs from that of two zeros on the line,
+ $4a/(a^2+d^2)$, by a term of order $ab^2/d^4$; at the end of the window ($d=1.70$) the two are $0.3086$ and $0.3390$, a
+ difference of $-0.030$ where the mean of $\tau_a$ is $3.64$.
+\item \emph{A second coupling as a second force} (made as \SPEC). If the weight $\lambda$ of the prime rail against the
+ archimedean rail (Section~\ref{sec:coupling}) is allowed to differ from 1, the window of $\lambda$ in which
+ $\tau\ge0$ up to height $T$ might shrink with $T$, which would give, for each $\lambda\ne1$, a largest
+ passive height: a turning point in the sense of stage 6. \emph{Test}: $\lambda_\pm(a;T)$ for $T=10^3$ to
+ $10^6$. The values in Section~\ref{sec:coupling} are for $T=3000$ and bind at $t=0$ and $t\approx17.7$, which
+ suggested no dependence on $T$ and hence no turning point.
+ \emph{Outcome (29 November 2026).} $\lambda_\pm(a;T)$ was computed for $T$ up to $10^6$: directly (Arb, step
+ $0.02$) for $t\le1000$; above, from $\tau_a(t)=\sum_g2a/(a^2+(t-g)^2)$ with the $1\,747\,146$ zeros below $10^6$ (the
+ count equals the exact one) on a grid of step $0.05$, the 40 blocks of length 50 with the smallest value in each decade of $t$ being
+ re-evaluated with Arb on a grid of step $0.002$. The sum over zeros selects the blocks only; every value below is an Arb value. At 50
+ random points per thickness the two evaluations of $\tau_a$ differ by at most $8.0\times10^{-4}$.
+
+ \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+ \begin{tabular}{lrrrrrr}
+ \toprule
+ $a$ & 0.05 & 0.1 & 0.25 & 0.5 & 1 & 2\\
+ \midrule
+ $\lambda_-(a;T)$, every $T\le10^6$ (binding at $t=0$) & 0.99907 & 0.99802 & 0.99411 & 0.98536 & 0.96028 & 0.88195\\
+ $\lambda_+(a;T)$, $18\le T\le10^6$ (binding at $t=17.7$) & 1.02289 & 1.04683 & 1.12548 & 1.28271 & 1.72804 & 3.59060\\
+ smallest $\mathrm{arch}_a/(-\mathrm{fin}_a)$ on $10^3\le t<10^4$ & 1.0478 & 1.1001 & 1.2873 & 1.7220 & 3.2210 & 10.1487\\
+ \quad on $10^4\le t<10^5$ & 1.0562 & 1.1185 & 1.3482 & 1.9077 & 3.9651 & 13.7867\\
+ \quad on $10^5\le t\le10^6$ & 1.0637 & 1.1353 & 1.4059 & 2.0928 & 4.7311 & 17.5511\\
+ \bottomrule
+ \end{tabular}
+ \end{center}
+ The window does not depend on $T$: $\lambda_-$ is fixed by $t=0$ for every $T$, because
+ $\mathrm{arch}_a(t)>0$ for $t>6.3$ and a lower bound on $\lambda$ can only come from points with $\mathrm{arch}_a<0$ (this part needs no
+ computation); $\lambda_+$ is fixed by $t\approx17.7$ for every $T$ from $18$ to $10^6$, and the values are those of
+ Section~\ref{sec:coupling}. The smallest value of the ratio in each decade rises with height (for $a=0.05$: $1.0478$ at
+ $t=1178.43$, $1.0562$ at $14303.97$, $1.0637$ at $130060.55$, all in long gaps between zeros). So for $\lambda\le\lambda_+(a)$ no
+ largest passive height appears up to $10^6$, and for $\lambda>\lambda_+(a)$ the delay is already negative at $t\approx17.7$: the
+ statement is not supported. \NUM\ for $T\le10^6$; recorded as failed. It is not excluded at larger height: the margin
+ $\min\tau_a/(2\,\mathrm{arch}_a)$ in a gap of $\delta$ mean spacings is of order $\kappa/\delta^2$, and both $\kappa$ and the square of
+ the largest gap grow like $\log T$, so the sign of the trend beyond $10^6$ is not settled by this computation \SPEC. Scope as in
+ Section~\ref{sec:coupling}: criterion (T) only.
+\end{enumerate}
+
+{\footnotesize
+\begin{longtable}{@{}lrrrrrrrr@{}}
+\caption{Test (S1): maxima of the time delay per zero for $L$-functions of degree $d$ and conductor $N$ in windows starting at
+$t_0=1000$ (length 100 to 400; 40 to 300 for conductor 1009), for the windows with $\kappa\le0.34$ or $\kappa>2.5$;
+$\kappa=(a/\pi)(\log N+d\log(t/2\pi))$ at the window midpoint; ``predicted'': 1 for $\kappa\le0.34$, $c/\kappa$ beyond,
+with $c$ from~\eqref{eq:path-rice} and the prime sums of the $L$-function. Products are products of distinct primitive
+Dirichlet $L$-functions; $\zeta_K$ is the Dedekind zeta function of the field $K$; ``product of six'' is
+$\zeta_{\mathbb Q(\e^{2\pi\ii/5})}$ times the two cubic $L$-functions of conductor 13. \NUM}\label{tab:path-s1}\\
+\toprule
+function & $d$ & $N$ & $a$ & $\kappa$ & maxima & per zero & predicted & deviation (\%)\\
+\midrule
+\endfirsthead
+\toprule
+function & $d$ & $N$ & $a$ & $\kappa$ & maxima & per zero & predicted & deviation (\%)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\zeta$ & 1 & 1 & 0.05 & 0.081 & 81 & 0.994 & 1 & $-0.6$\\
+$\zeta$ & 1 & 1 & 0.1 & 0.163 & 81 & 0.994 & 1 & $-0.6$\\
+$L(\chi_5)$, order 4 & 1 & 5 & 0.05 & 0.107 & 107 & 0.999 & 1 & $-0.1$\\
+$L(\chi_5)$, real & 1 & 5 & 0.05 & 0.107 & 107 & 0.999 & 1 & $-0.1$\\
+$L(\chi_5)$, order 4 & 1 & 5 & 0.1 & 0.214 & 107 & 0.999 & 1 & $-0.1$\\
+$L(\chi_5)$, real & 1 & 5 & 0.1 & 0.214 & 107 & 0.999 & 1 & $-0.1$\\
+$L(\chi_{13})$, order 3 & 1 & 13 & 0.05 & 0.122 & 122 & 0.998 & 1 & $-0.2$\\
+$L(\chi_{13})$, real & 1 & 13 & 0.05 & 0.122 & 122 & 0.998 & 1 & $-0.2$\\
+$L(\chi_{13})$, order 3 & 1 & 13 & 0.1 & 0.245 & 122 & 0.998 & 1 & $-0.2$\\
+$L(\chi_{13})$, real & 1 & 13 & 0.1 & 0.245 & 122 & 0.998 & 1 & $-0.2$\\
+$L(\chi_{101})$, order 100 & 1 & 101 & 0.05 & 0.155 & 156 & 1.007 & 1 & $+0.7$\\
+$L(\chi_{101})$, order 100 & 1 & 101 & 0.1 & 0.310 & 153 & 0.988 & 1 & $-1.2$\\
+$L(\chi_{101})$, order 100 & 1 & 101 & 1 & 3.141 & 148 & 0.236 & 0.231 & $+2.0$\\
+$L(\chi_{1009})$, order 1008 & 1 & 1009 & 0.05 & 0.191 & 77 & 1.007 & 1 & $+0.7$\\
+$L(\chi_{1009})$, order 1008 & 1 & 1009 & 1 & 3.860 & 105 & 0.181 & 0.188 & $-3.7$\\
+\midrule
+$\zeta_K$, $K=\mathbb Q(\sqrt5)$ & 2 & 5 & 0.05 & 0.189 & 177 & 0.939 & 1 & $-6.1$\\
+$\zeta_K$, $K=\mathbb Q(\sqrt5)$ & 2 & 5 & 1 & 3.856 & 174 & 0.226 & 0.224 & $+0.9$\\
+$\zeta_K$, $K=\mathbb Q(\sqrt{13})$ & 2 & 13 & 0.05 & 0.204 & 193 & 0.947 & 1 & $-5.3$\\
+$\zeta_K$, $K=\mathbb Q(\sqrt{13})$ & 2 & 13 & 1 & 4.160 & 135 & 0.162 & 0.178 & $-8.8$\\
+$L(\chi_5)L(\chi_{13})$ & 2 & 65 & 0.05 & 0.229 & 213 & 0.929 & 1 & $-7.1$\\
+$L(\chi_5)L(\chi_{13})$ & 2 & 65 & 1 & 4.672 & 151 & 0.162 & 0.167 & $-3.5$\\
+$\zeta_K$, cubic field of conductor 13 & 3 & 169 & 0.05 & 0.326 & 278 & 0.853 & 1 & $-14.7$\\
+$\zeta_K$, cubic field of conductor 13 & 3 & 169 & 0.5 & 3.324 & 306 & 0.230 & 0.233 & $-1.2$\\
+$\zeta_K$, cubic field of conductor 13 & 3 & 169 & 1 & 6.648 & 125 & 0.094 & 0.113 & $-16.5$\\
+$\zeta_K$, $K=\mathbb Q(\e^{2\pi\ii/5})$ & 4 & 125 & 0.5 & 4.112 & 292 & 0.178 & 0.187 & $-5.1$\\
+$\zeta_K$, $K=\mathbb Q(\e^{2\pi\ii/5})$ & 4 & 125 & 1 & 8.224 & 174 & 0.106 & 0.112 & $-5.7$\\
+product of six & 6 & 21125 & 0.25 & 3.259 & 257 & 0.197 & 0.223 & $-11.6$\\
+product of six & 6 & 21125 & 0.5 & 6.600 & 291 & 0.110 & 0.117 & $-5.5$\\
+product of six & 6 & 21125 & 1 & 13.201 & 157 & 0.059 & 0.062 & $-3.5$\\
+\end{longtable}}
+
+
+\subsection{Limits of this section}\label{sec:path-limits}
+
+The stellar models are static, spherical, cold and non-rotating; uniform rotation raises the maximum mass by
+about $20\,\%$ ($(1.203\pm0.022)\,M_{\rm TOV}$ as quoted in~\cite{RezzollaMW}; confirmed at the level of the
+abstract on 29 November 2026) and was not treated. The piecewise-polytropic parameters equal the published
+ones (Section~\ref{sec:path-ns}); the fits are not the tabulated equations of state and differ from them by
+up to $1.1\,\%$ in the maximum mass and $1.3\,\%$ in $R_{1.4}$ according to~\cite{FSRead}. The low-density end of the fit (the dashed branch
+of Figure~\ref{fig:path-compact}, and the radius at the minimum mass) is indicative. The adiabatic index in
+the mode equation is that of the equilibrium equation of state; slow reactions would stiffen the perturbation
+and shift the zero of $\omega^2$ slightly beyond the maximum mass. The collapse time and the fission time are
+order-of-magnitude statements, and no dynamical evolution was computed. The estimates of the proton fraction
+and of the energy of neutral matter at $n_0$ use a parabolic symmetry energy. Statements quoted from memory
+are marked in the text and flagged [U] in the bibliography; the observational numbers and the two limits
+$2.823$ and $0.094\,\Msun$ were confirmed by web search on 27 November 2026 at the level of abstracts, and
+the bibliographic data of the entries added for this section on 29 November 2026 (flags in the bibliography).
+Still from memory: the light-nucleus binding energies, the fission barrier estimate and time scale, the
+collapse time, and the cooling times. On the
+model side the numerics are midpoint values from ball arithmetic on finite windows; the
+constant~\eqref{eq:path-rice} rests on a Gaussian heuristic; the density $0.551/\Gamma$ for the Ericson case is
+derived here from the same formula and was not compared with the literature on Ericson fluctuations. The
+tests of 29 November 2026: (S1) uses a central difference in $\sigma$ (step $10^{-7}$, 96-bit balls) for $L'/L$ and
+windows at one starting height, $t=1000$, with 77 to 432 maxima each; (S2) follows the argument in double
+precision (Euler--Maclaurin summation, agreement with Arb to $10^{-13}$ at five test points) and is not a rigorous
+zero count; (S3) is one window of 38 zeros; (S4) selects the candidate points from a sum over zeros obtained from
+the Riemann--Siegel formula (not a rigorous enumeration; the count agrees with the exact one) and evaluates them with
+Arb. For the windows of Table~\ref{tab:path-model2}, 40 points per window were re-evaluated at 128 bits and agree
+with the stored values to $5\times10^{-9}$ (three of the grids were computed with an inexact abscissa, which
+enlarges the reported ball and not the error of the midpoint). No interval certification was made. No person has
+checked this section.

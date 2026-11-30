@@ -1,0 +1,24 @@
+{
+ "a": 2.0,
+ "rail": "A",
+ "M": 6000,
+ "grid_step": 0.02,
+ "J_window": 0.08515931708390537,
+ "rows": {
+  "0.02": {
+   "rung_sum_over_L": -0.08508608406709683,
+   "origin_mean": 6.014886220841075e-05,
+   "lhs": -0.08514623292930525,
+   "boundary_GF_over_L": 3.397629260229187e-06,
+   "lhs_plus_J_plus_boundary": 1.64817838603501e-05
+  },
+  "0.01": {
+   "rung_sum_over_L": -0.08509646257351179,
+   "origin_mean": 6.328878117513153e-05,
+   "lhs": -0.08515975135468692,
+   "boundary_GF_over_L": 4.355473839640342e-06,
+   "lhs_plus_J_plus_boundary": 3.921203058082898e-06
+  }
+ },
+ "residual_extrapolated": -2.656572093395026e-07
+}

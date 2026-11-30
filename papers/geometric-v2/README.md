@@ -69,6 +69,5 @@ Size: 2.1 MB.
   from statements of `grh-lean`; `lean/third-party/grh-lean/` holds its `LICENSE`, `NOTICE` and
   `ATTRIBUTION.md`. Changes: the package re-proves the last steps of the development (the files named in
   `lean/README.md`, "Size comparison") by a different argument and imports the rest unchanged.
-- The Lean files of `TwinLadder` carry no licence header. Which licence applies to them (MIT, as for Lean
-  sources elsewhere in this repository, or Apache 2.0, as for `grh-lean`) has not been decided; see
-  `../RELEASE_NOTES.md`, "Open points".
+- The Lean files of `TwinLadder` and the build scripts: MIT, by the same policy (Lean sources and scripts). The
+  package depends on `grh-lean` (Apache License 2.0), which is not included.

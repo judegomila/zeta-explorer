@@ -226,10 +226,10 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'the author\'s direction; no person has checked it. Sources, scripts and result files: ' +
       'papers/nucleus-horizon/ in the repository.',
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf',
-    fileSizeBytes: 3466660,
+    fileSizeBytes: 3466558,
     pageCount: 106,
     builtAt: '2026-11-30',
-    pdfSha256: 'b94992fa03e0020674275db0c278a06a4d879b9b0966f6c1b30a53e1272ce3c0',
+    pdfSha256: 'bddde618d1f1ffccb6b2a0e8644f9996cccf87de489e9c31cc9661bc3fac6493',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -275,10 +275,7 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     title:
       'A reader\'s edition of grh-lean, the short Lean 4 formalisation of the Riemann ' +
       'Hypothesis for Dirichlet L-functions, after Alpöge',
-    authors: [
-      'Prepared under the direction of Jude Gomila from the Lean development grh-lean ' +
-        '(L. Sernau and colleagues, Anthropic, with Claude; after L. Alpöge)',
-    ],
+    authors: ['Jude Gomila'],
     abstractSummary:
       'EXPOSITION. Restates in prose the statements and the proof structure of the folder ' +
       'src/New of grh-lean (commit 72fead10). It adds no verification beyond the comparison of ' +
@@ -287,10 +284,10 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'Anthropic, PBC); not prepared or reviewed by its authors. Sources and notes: ' +
       'papers/short-proof/ in the repository.',
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/short-proof/Short_Proof_Readers_Edition.pdf',
-    fileSizeBytes: 2907373,
+    fileSizeBytes: 2907732,
     pageCount: 381,
     builtAt: '2026-11-30',
-    pdfSha256: '373c570a3e3b3ac1b72728dc483b30ca889b550ce598fb580644b9ce92a7f704',
+    pdfSha256: '189fc6e738a13957b667964b020fdd21caca672f6325af34ca2f5fdb3468c87b',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -307,10 +304,7 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     title:
       'grh-lean, reader\'s edition with every declaration in prose (long edition, ' +
       'sample-checked): volume 0, front matter',
-    authors: [
-      'Prepared under the direction of Jude Gomila from the Lean development grh-lean ' +
-        '(L. Sernau and colleagues, Anthropic, with Claude; after L. Alpöge)',
-    ],
+    authors: ['Jude Gomila'],
     abstractSummary:
       'SAMPLE-CHECKED. Twelve volumes, 7,589 pages: each of the 23,841 declarations of ' +
       'grh-lean (commit 72fead10) with its Lean statement, a statement in prose and a proof ' +
@@ -322,10 +316,10 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'papers-2026-11-30 of judegomila/zeta-explorer; inventory and method: ' +
       'papers/long-edition/ in the repository.',
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/long-edition/Long_Edition_Vol00_Front.pdf',
-    fileSizeBytes: 381603,
+    fileSizeBytes: 382185,
     pageCount: 56,
     builtAt: '2026-11-30',
-    pdfSha256: '782bcae282f5fb41f00e32d959116a63e0fd20ebe854e6423c7c027168f2daaa',
+    pdfSha256: '43478ea5726e46870fa309e5b376a1d18fcd54436831e55e0025ccface41f4ba',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([

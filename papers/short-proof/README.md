@@ -106,8 +106,8 @@ Source: `https://github.com/lsernau/grh-lean`, folder `grh/` (readable edition),
 
 This document is a derived work of that development: it restates its statements and proof structure in prose, reproduces Lean names and file names and quotes sentences of its documents. Copies of the files `LICENSE`, `NOTICE` and `ATTRIBUTION.md` of the work are in `third-party/grh-lean/`; the text of `NOTICE` and a statement of changes are printed in the section "Licence notice" of the document. The document is not part of the original work and was not prepared or reviewed by its authors.
 
-Licence of the new text. The licence notice printed in the document says: "No separate licence is declared here for the new text of the present document." The file `LICENSES.md` at the root of this repository lists `papers/` under CC BY 4.0. Whether the new text of this derived work is offered under CC BY 4.0, under the Apache License 2.0, or under both has not been decided; see `../RELEASE_NOTES.md`, "Open points". The material taken from `grh-lean` (Lean names, file names, quoted sentences, the text of `NOTICE`) remains under the Apache License, Version 2.0.
+Licence. The new prose of this document is released under CC BY 4.0, by this repository's policy for `papers/` (`LICENSES.md` at the root). The Lean names and sentences quoted in it are from `grh-lean`, Copyright 2026 Anthropic, PBC, licensed under the Apache License, Version 2.0, and are reproduced with its `NOTICE` and a statement of changes (printed in the section "Licence notice" of the document; copies of `LICENSE`, `NOTICE` and `ATTRIBUTION.md` are in `third-party/grh-lean/`).
 
-Changes made for the release of 30 November 2026 are listed in `../RELEASE_NOTES.md` (in the document itself: four words removed from the licence notice; 381 pages before and after).
+Changes made for the release of 30 November 2026 are listed in `../RELEASE_NOTES.md` (in the document itself: the sentence on the licence of the new prose in the licence notice; 381 pages before and after).
 
 The companion edition that reads every declaration, including the library, is in `../long-edition/`.

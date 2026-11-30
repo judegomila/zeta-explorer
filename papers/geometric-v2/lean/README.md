@@ -1,5 +1,9 @@
 # TwinLadder: Lean 4 formalisation of "The twin ladder" (geometric-v2)
 
+Licence: the files of this package are under the MIT licence, by the policy of this repository for Lean sources
+(`LICENSES.md` at the root). The package depends on grh-lean (Copyright 2026 Anthropic, PBC; Apache License 2.0),
+which is not included; its `LICENSE`, `NOTICE` and `ATTRIBUTION.md` are in `third-party/grh-lean/`.
+
 Lean v4.35.0, Mathlib at the revision pinned by grh-lean (commit 72fead10 of grh-lean, readable
 edition). Package `TwinLadder`. This directory is the copy of record; it is compiled on the build
 machine in `~/rh-push/grh-build/work/twin`, beside the compiled grh-lean. Nothing here is

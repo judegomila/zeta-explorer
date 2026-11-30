@@ -43,21 +43,22 @@ text (3,866 faithful, 38 imprecise, 0 false, 7 uncertain); the rest were not ind
 | PDF | reason | pages before and after | engine |
 |---|---|---|---|
 | `geometric-v2/Twin_Ladder_Geometric_Reduction_v2.pdf` | references to an unreleased earlier draft reworded; two sentences about the repository reworded; one file name updated (section 4) | 39, 39 | pdfLaTeX (latexmk) |
-| `short-proof/Short_Proof_Readers_Edition.pdf` | four words on publication status removed from the licence notice | 381, 381 | pdfLaTeX (latexmk) |
-| `long-edition/Long_Edition_Vol00_Front.pdf` | the same words removed from the licence notice of volume 0 | 56, 56 | XeLaTeX, three runs of `build/tex/vol00.tex` |
+| `short-proof/Short_Proof_Readers_Edition.pdf` | licence notice: the sentence on the new prose now states CC BY 4.0 and the Apache 2.0 origin of the quoted material | 381, 381 | pdfLaTeX (latexmk) |
+| `long-edition/Long_Edition_Vol00_Front.pdf` | the same sentence in the licence notice of volume 0; "Sample-checked edition" with the counts added to the title page | 56, 56 | XeLaTeX, three runs of `build/tex/vol00.tex` |
+| `nucleus-horizon/nucleus-horizon-twin-ladder.pdf` | Section 1.5: the certification is stated by the status sentence above, sourced to the joint statement, in place of a quotation taken from a magazine report | 106, 106 | pdfLaTeX (latexmk) |
 
-For the short edition and volume 0 the extracted text of the old and new PDF differs in that sentence only (and
-in the line breaks of the paragraph after it). No undefined reference in the three builds. Volumes 1 to 11 of the
-long edition, the two PDFs of `nucleus-horizon/` and `geometric-v2/notes/sub_ladder_standalone.pdf` are the files
-of the working copy, unchanged.
+No undefined reference in the four builds. Volumes 1 to 11 of the long edition, `nucleus-horizon/From_Nucleus_To_Horizon.pdf`
+(Section 14 only; it does not contain the changed passage) and `geometric-v2/notes/sub_ladder_standalone.pdf` are the
+files of the working copy, unchanged.
 
 ## 4. Edits to the released copies
 
 
-132 replacements in 52 files (110 distinct edits). Kinds:
+152 replacements in 55 files (120 distinct edits). Kinds:
 
 - 50: reference to an unreleased document reworded
 - 24: absolute local path / local clone directory name replaced
+- 14: scratch file names under /tmp replaced by a temporary directory variable
 - 9: log file renamed from .log to .log.txt (the repository guard rejects *.log); reference updated
 - 8: citation key renamed to earlierdraft (not visible in the PDF)
 - 8: scripts README brought into line with the released file set
@@ -67,14 +68,17 @@ of the working copy, unchanged.
 - 3: user name and network address of the build machine removed
 - 3: reference to unreleased material reworded
 - 3: four words on publication status removed from the licence notice (no longer true once released)
+- 3: licence statement for the new prose (CC BY 4.0 by the repository policy for papers/; quoted grh-lean material Apache 2.0)
 - 2: reference to an unreleased document reworded (log label, to match the script)
 - 2: label renamed (not visible in the PDF)
 - 2: local path replaced by environment variable
 - 2: wording about the working repository removed; licence paragraph added
+- 2: "sample-checked" added to the title page of volume 0
 - 1: repository wording updated for release
 - 1: local path replaced by argument/environment variable
 - 1: placeholder path in third-party help text normalised to the form the repository guard accepts
 - 1: local paths replaced by environment variables
+- 1: status of the Lean proof: quotation via a magazine replaced by the status sentence sourced to the joint statement
 
 No formula, number, statement or proof was changed. In `geometric-v2` the name by which the paper cited the
 earlier, unreleased draft of the reduction was replaced by "the earlier draft" throughout the paper and
@@ -284,18 +288,23 @@ not reproduced here, because it is what was removed; the kind says what it was.
 | n | kind | new text |
 |---:|---|---|
 | 1 | four words on publication status removed from the licence notice (no longer true once released) | `No separate licence is declared here for the new text of the present document. The notice` |
+| 1 | licence statement for the new prose (CC BY 4.0 by the repository policy for papers/; quoted grh-lean material Apache 2.0) | `The new prose of the present document is released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), by the policy of the repository ` |
+| 1 | "sample-checked" added to the title page of volume 0 | ` # title page of volume 0: the words "sample-checked" under the date (added for the release of 30 November 2026) L[-1] = L[-1].replace("\\end{center}", "\\vspac` |
 
 ### `long-edition/build/tex/vol00.tex`
 
 | n | kind | new text |
 |---:|---|---|
 | 1 | four words on publication status removed from the licence notice (no longer true once released) | `No separate licence is declared here for the new text of the present document. The notice` |
+| 1 | licence statement for the new prose (CC BY 4.0 by the repository policy for papers/; quoted grh-lean material Apache 2.0) | `The new prose of the present document is released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), by the policy of the repository ` |
+| 1 | "sample-checked" added to the title page of volume 0 | `\vspace{1em}{\small 29 November 2026\par} \vspace{1.4em}{\large\bfseries Sample-checked edition\par}\vspace{0.5em}{\small Independent checkers compared 3,911 of` |
 
 ### `short-proof/tex/front.tex`
 
 | n | kind | new text |
 |---:|---|---|
 | 1 | four words on publication status removed from the licence notice (no longer true once released) | `No separate licence is declared here for the new text of the present document. The notice` |
+| 1 | licence statement for the new prose (CC BY 4.0 by the repository policy for papers/; quoted grh-lean material Apache 2.0) | `The new prose of the present document is released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), by the policy of the repository ` |
 
 ### `short-proof/STYLE.md`
 
@@ -466,11 +475,32 @@ not reproduced here, because it is what was removed; the kind says what it was.
 | 1 | log file renamed from .log to .log.txt (the repository guard rejects *.log); reference updated | `- 'checker-logs/logs/*.log.txt': one log per step` |
 | 1 | log file renamed from .log to .log.txt (the repository guard rejects *.log); reference updated | `The two '*-lean4lean-import.log.txt' files` |
 
+### `nucleus-horizon/sec_a.tex`
+
+| n | kind | new text |
+|---:|---|---|
+| 1 | status of the Lean proof: quotation via a magazine replaced by the status sentence sourced to the joint statement | `\item The Lean~4 proof (L.~Alp\"oge, with Claude) was certified as a formal statement and proof by the Lean  FRO and the Mathlib Initiative on 21 November 2026 ` |
+
+### `geometric-v2/lean/checker-logs/census.sh`
+
+| n | kind | new text |
+|---:|---|---|
+| 2 | scratch file names under /tmp replaced by a temporary directory variable | `$T/` |
+| 1 | scratch file names under /tmp replaced by a temporary directory variable | ` f=$1 T=$(mktemp -d) ` |
+
+### `geometric-v2/lean/checker-logs/identify.sh`
+
+| n | kind | new text |
+|---:|---|---|
+| 10 | scratch file names under /tmp replaced by a temporary directory variable | `$T/` |
+| 1 | scratch file names under /tmp replaced by a temporary directory variable | ` f=$1 T=$(mktemp -d) ` |
+
 ## 5. Left as it is, after review
 
-- Scratch file names under `/tmp` in container scripts of `geometric-v2/lean/checker-logs/` (`identify.sh`,
-  `census.sh`) and in one reader's log of the long edition (unit G084, printed in volume 6): they name no user,
-  host or project directory.
+- Mentions of scratch files under `/tmp` in the readers' logs of 13 units of the long edition (in `units/` and
+  printed in the volumes, for example unit G084 in volume 6): they name no user, host or project directory, and
+  the units are the text of record of the printed volumes. In the two container scripts of
+  `geometric-v2/lean/checker-logs/` the scratch names were replaced by a temporary directory variable.
 - Paths inside the build container (`/work/...`, `/checkers/...`) and the home-relative directory `~/rh-push/...`
   of the build machine in `geometric-v2/lean/` (`README.md`, `PLAN.md`, `CHECKERS.md`, the drivers and logs): the
   logs are verbatim and these paths contain no host name, user name or address.
@@ -493,22 +523,22 @@ Result: no match. Two strings are allowed by the scan: the placeholder home path
 third-party tool (`geometric-v2/lean/checker-logs/help/nanoda_bin.txt`, line 77) and the URL of this repository. The only personal name in the released files other than
 names of cited authors is the author's, Jude Gomila, as in the README of this repository.
 
-## 7. Open points (owner's decision)
+## 7. Licences and credits (reviewer's decisions, applied)
 
-1. Licence of the new text of the two reader's editions. The licence notice printed in both says that no
-   separate licence is declared for the new text. `LICENSES.md` lists `papers/` under CC BY 4.0. The editions
-   are derived works of `grh-lean` (Apache License 2.0, Copyright 2026 Anthropic, PBC). To decide: CC BY 4.0,
-   Apache 2.0, or both, for the new text; then state it in the two READMEs and in `LICENSES.md`.
-2. Licence of the Lean files of `TwinLadder` (no header in the files): MIT, as for Lean sources elsewhere in
-   this repository, or Apache 2.0, as for `grh-lean`, from which some statements are transcribed.
-3. `nucleus-horizon/data/s05_nucleus/u238_basic.json` is released as a hand-compiled table of single values
-   with sources. The three other groups of third-party data were left out; if their terms are confirmed they
-   can be added.
-4. The entries for the two reader's editions on the site's papers page give the author line as "Prepared under
-   the direction of Jude Gomila from the Lean development grh-lean (...)"; the PDFs themselves name no preparer.
-5. Titles: the volumes of the long edition are titled "complete reader's edition, every declaration in prose".
-   "Complete" refers to coverage. The READMEs, the site entry and the release text say "sample-checked"; the
-   title pages were not changed (it would need a rebuild of all twelve volumes).
-6. The release is a draft with target `main`: publish it after the pull request is merged, so that the tag
-   `papers-2026-11-30` is created on a commit that contains `papers/`.
+The repository's policy in `LICENSES.md` applies without addition.
+
+1. Text, PDFs and figures under `papers/` are CC BY 4.0. The licence notices of the two reader's editions (front
+   matter of the short edition and of volume 0, and the two READMEs) say: the new prose is released under
+   CC BY 4.0 by this repository's policy for `papers/`; the Lean declarations (short edition: Lean names and
+   sentences) quoted in it are from `grh-lean`, Copyright 2026 Anthropic, PBC, licensed under Apache 2.0,
+   reproduced with the `NOTICE` and a statement of changes.
+2. Lean sources and scripts are MIT: the Lean files of `TwinLadder` and the scripts of all four folders. The README
+   of `TwinLadder` says that it depends on `grh-lean` (Apache 2.0), which is not included.
+3. `nucleus-horizon/data/s05_nucleus/u238_basic.json` is kept: it is a tabulation made for the paper (51 lines) of
+   single published values, each with its source cited in the file; it is not a copy of a database file.
+4. The site entries credit the documents as the existing entries of the manifest do (`authors: ['Jude Gomila']`).
+5. The volumes of the long edition keep "complete" in their titles (every declaration is covered); the title page
+   of volume 0 now carries "Sample-checked edition" with the counts.
+6. The release is a draft with target `main`: publishing it after the merge creates the tag `papers-2026-11-30` on
+   `main`.
 

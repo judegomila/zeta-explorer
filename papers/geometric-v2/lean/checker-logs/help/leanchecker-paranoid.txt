@@ -1,0 +1,6 @@
+===== leanchecker-paranoid --version
+uncaught exception: Could not find any oleans for: GRH
+exit 1
+===== leanchecker-paranoid --help
+uncaught exception: Could not find any oleans for: GRH
+exit 1

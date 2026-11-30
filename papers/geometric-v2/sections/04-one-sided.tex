@@ -1,0 +1,254 @@
+\section{From the three theorems to the one-sided bound}\label{sec:onesided}
+
+This section proves, from \Imps{1}{6} and \Imp{8}: the main inequality (\cref{prop:star}), the
+remainder identity (\cref{prop:remainder}) and the one-sided bound (\cref{thm:onesided}). The
+order of the argument is that of the files \rpath{MainInequality.lean},
+\rpath{PrimeSums.lean} and \rpath{OneSidedBound.lean} of the development; the proofs are
+written out here and do not use those files; the Lean proofs of this section (files
+\rpath{Sizes.lean}, \rpath{MainInequality.lean}, \rpath{Remainder.lean}, \rpath{OneSided.lean} of
+the package \texttt{TwinLadder}) do not import them. Throughout, $P$ are parameters, $D$ data for $P$,
+and the notation is that of \cref{def:data} and \cref{ssec:opaque}.
+
+\subsection{Sizes}\label{ssec:sizes}
+
+\begin{proposition}[sizes]\label{prop:sizes}
+Assume \Imp{8}\ref{J8:scales}--\ref{J8:f}. Then for all data $D$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item\label{sz:L} $\Lb\ge128$, and $b=e^{\Lb}$ satisfies $4/b^{2}\le1/2$ and
+$\log(1+2b^{2})\le3\Lb$;
+\item\label{sz:x} $x\ge1$, $\xone\le b$, $a=xb>0$, $x\le a$ and $\xone\le a$;
+\item\label{sz:m} $m\ge\sqrt x>0$;
+\item\label{sz:places} $1\le\#\Phia\le\#\Phib\cdot\Lb$; in particular $\#\Phib\ge1$, and $f\ge1$;
+\item\label{sz:err} with $\loss=f\,a\,\Lb^{4}$ and $\errunit=f\,a\,\Lb^{3}$: $\loss\ge0$,
+$\errunit\ge0$ and
+\[2\bigl(4\,\loss+20\log(1+2b^{2})\cdot\errunit\bigr)\le f\,a\,\Lb^{5}.\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{sz:L} The logarithm in \Imp{8}\ref{J8:scales} is Mathlib's real logarithm, defined for
+all reals by $\log t=\log\abs t$ and $\log0=0$; we first show $\Lb>0$. By
+\Imp{8}\ref{J8:scales},\ref{J8:const}, $\log\Lb\ge10^{12}c_P\ge64\cdot10^{12}>0$. Then
+$\leanx{logX}\ge100\log\Lb>0$, $\leanx{logX\tsub{1}}\ge10^{6}\,\leanx{logX}>0$ and
+$\Lb\ge10^{6}\,\leanx{logX\tsub{1}}>0$. So $\Lb>0$, $\log\Lb$ is the usual logarithm, and
+$\Lb\ge\exp(64\cdot10^{12})\ge128$. Then $b^{2}=e^{2\Lb}\ge8$, so $4/b^{2}\le1/2$; and
+$1+2b^{2}\le3b^{2}$ gives $\log(1+2b^{2})\le\log3+2\Lb\le3\Lb$.
+\ref{sz:x} By the proof of \ref{sz:L}, $\leanx{logX}>0$, so $x=e^{\leanx{logX}}\ge1$, and
+$\Lb\ge10^{6}\,\leanx{logX\tsub{1}}\ge\leanx{logX\tsub{1}}>0$, so $\xone\le b$. By \Imp{8}\ref{J8:a}, $a=xb>0$, and $x\le xb$, $\xone\le b\le xb$ because
+$b\ge1$ and $x\ge1$.
+\ref{sz:m} \cref{def:data}\ref{D:m}.
+\ref{sz:places} $\Phia$ contains the unit element of $\PhiE$, so $\#\Phia\ge1$. By
+\Imp{8}\ref{J8:carda} and \cref{def:data}\ref{D:tower}, $\#\Phia=t_D\le\#\Phib\cdot\Lb$; as
+$\#\Phia>0$ and $\Lb>0$, $\#\Phib>0$. By \Imp{8}\ref{J8:f}, $f=\#\Phia\varphi(\qz)\ge1$.
+\ref{sz:err} $f$ and $a$ are natural numbers and $\Lb>0$, so $\loss,\errunit\ge0$. By
+\ref{sz:L},
+$2(4\loss+20\log(1+2b^{2})\errunit)\le2fa(4\Lb^{4}+60\Lb^{4})=128\,fa\,\Lb^{4}\le fa\,\Lb^{5}$.
+\end{proof}
+
+\emph{Lean:} the $26$ declarations of the namespace \lean{TwinLadder.Sizes}, among them
+\lean{logB_ge}, \lean{four_div_b_sq_le}, \lean{log_one_add_le}, \lean{a_pos},
+\lean{card_aPlaces_le}, \lean{card_bPlaces_pos}, \lean{f_pos} and \lean{err_le}. One step differs:
+$\log(1+2b^{2})\le3\Lb$ is proved there from $1+2b^{2}\le b^{3}$, which holds because
+$b\ge129$.
+
+\subsection{The main inequality}\label{ssec:star}
+
+\begin{proposition}[main inequality]\label{prop:star}
+Assume \Imps{1}{4} and \Imp{8}. Then for all parameters $P$ and all data $D$:
+\[m\cdot\remn\le f\cdot a\cdot\Lb^{5}.\]
+\end{proposition}
+
+\begin{proof}
+Put $\nu_0=\hmain-m\,\remn+\loss$ and $\delta_0=10\log(1+2b^{2})\cdot\errunit$.
+
+\emph{Step 1 (the family).} \Imp{3} gives $\dimT>0$ and a finite set
+$\mathcal G\subseteq\Gbar$ with
+\begin{equation}\label{eq:B}
+\#\mathcal G\cdot\dram\le5\,\dimT\log(1+2b^{2}),\qquad(1-4/b^{2})\,\dimT\le\dim_{\C}W,\qquad
+W=\sum_{\gamma\in\mathcal G}\range(\nP{\gamma})\subseteq V_T .
+\end{equation}
+Let $\mathcal S$ be the set of \Imp{1}: the $\phi\in V_{\mathrm{ram}}^{\mathrm{int}}$ with
+$\nsq{\Th{1}(\nP{\gamma}\phi)}{\sigma}\le e^{\nu_0}$ for all $\gamma\in\Gbar$ and all $\sigma$,
+the norm being that of the target lattice by \Imp{8}\ref{J8:norm}. By \Imp{1},
+$\Span_{\C}\mathcal S=V_{\mathrm{ram}}$. Since each $\nP{\gamma}$ is linear,
+$\range(\nP{\gamma})=\Span\nP{\gamma}(\mathcal S)$, so the set
+$\mathcal T=\bigcup_{\gamma\in\mathcal G}\nP{\gamma}(\mathcal S)$ spans $W$. The space $V_T$ has
+finite dimension (\Imp{8}\ref{J8:fin}), hence so has $W$, and a spanning set of a
+finite-dimensional space contains a basis: choose $y_1,\dots,y_n\in\mathcal T$, a basis of
+$W$. Then $y$ is linearly independent, $n=\dim W$, and by \eqref{eq:B} and $W\subseteq V_T$,
+\begin{equation}\label{eq:n}
+(1-4/b^{2})\,\dimT\le n\le\dimT .
+\end{equation}
+
+\emph{Step 2 (upper bound for the covolume).} Each $y_i$ is $\nP{\gamma}\phi$ with
+$\gamma\in\mathcal G$ and $\phi\in\mathcal S$, so $\nsq{\Th{1}y_i}{\sigma}\le e^{\nu_0}$ for all
+$\sigma$. By \cref{lem:hadamard}, $y$ has covolume at most $n\,\nu_0$ in the target lattice.
+
+\emph{Step 3 (upper bound for the index).} Each $y_i$ lies in
+$\nP{\gamma}(V_{\mathrm{ram}}^{\mathrm{int}})$ for some $\gamma\in\mathcal G$, because
+$\mathcal S\subseteq V_{\mathrm{ram}}^{\mathrm{int}}$. By \Imp{2}, $y$ has index at most
+$\#\mathcal G\cdot\dram\cdot2\errunit$, and by \eqref{eq:B} and $\errunit\ge0$
+(\cref{prop:sizes}\ref{sz:err}) this is at most
+$5\,\dimT\log(1+2b^{2})\cdot2\errunit=\dimT\cdot\delta_0$. So $y$ has index at most
+$\dimT\,\delta_0$.
+
+\emph{Step 4 (lower bound).} \Imp{4}, whose four hypotheses are the independence of $y$,
+\eqref{eq:n}, Step~3 and Step~2, gives
+\[\dimT\cdot(\hmain-3\,\loss)\le n\,(\hmain-m\,\remn+\loss)+2\,\dimT\,\delta_0 .\]
+
+\emph{Step 5 (the main amount cancels).} Rearranged,
+\[n\cdot m\,\remn\le n\,(\hmain+\loss)-\dimT\,\hmain+3\,\dimT\,\loss+2\,\dimT\,\delta_0 .\]
+By \Imp{8}\ref{J8:main} and $\loss\ge0$, $\hmain+\loss\ge0$; with $n\le\dimT$ this gives
+$n(\hmain+\loss)\le\dimT(\hmain+\loss)$. The terms $\dimT\,\hmain$ cancel, and
+\[n\cdot m\,\remn\le\dimT\cdot\mathrm{err},\qquad\mathrm{err}=4\,\loss+2\,\delta_0\ge0 .\]
+
+\emph{Step 6 (division).} By \cref{prop:sizes}\ref{sz:L} and \eqref{eq:n},
+$n\ge\dimT/2>0$, so $\dimT\le2n$ and $n\cdot m\,\remn\le2n\cdot\mathrm{err}$. Dividing by
+$n>0$ and using \cref{prop:sizes}\ref{sz:err}, in which
+$2\,\mathrm{err}=2(4\loss+20\log(1+2b^{2})\errunit)$:
+$m\,\remn\le2\,\mathrm{err}\le f\,a\,\Lb^{5}$.
+\end{proof}
+
+\emph{Lean:} \lean{main_inequality}, with the statement of the declaration
+\lean{New.star_inequality} of the development and the six steps above.
+
+The geometric content of the proof: the Gram determinant of the family $\Th{1}y$ is bounded
+above by the product of the squared lengths of its members (Step~2, Hadamard) and, after
+correction by the index, below by \Imp{4}; the squared lengths carry the factor
+$e^{-m\,\remn}$, and the two bounds agree to the first order $\dimT\cdot\hmain$. The factor $m$
+multiplies $\remn$ and none of the three errors; this is the source of the exponent $-1/2$ in
+\cref{thm:onesided}, since $m\ge\sqrt x$.
+
+\subsection{The remainder identity}\label{ssec:remainder}
+
+\begin{proposition}[remainder identity]\label{prop:remainder}
+Assume \Imp{8}\ref{J8:scales}--\ref{J8:count}. Then for all parameters $P$ and data $D$:
+\[\remn=a\Bigl(\#\Phib\cdot\bigl(\Rq[\qz](x)-\Rq[\qz](\xone)\bigr)+\#\Phia\cdot\Rq[1](\xone)\Bigr),\]
+the remainders formed with the prime $d$ of the parameters.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (one rung).} Fix a natural number $\nu\ge1$. By \Imp{8}\ref{J8:weight} the weight
+takes two values, $a/x$ on $\Phib$ and $a/\xone$ elsewhere. Hence, for every $\sigma\in\PhiE$,
+\[\pos{\tfrac a\nu-\wt(\sigma)}=\pos{\tfrac a\nu-\tfrac a\xone}+\mathbf 1_{\Phib}(\sigma)\,
+\Bigl(\pos{\tfrac a\nu-\tfrac ax}-\pos{\tfrac a\nu-\tfrac a\xone}\Bigr).\]
+Take $\sigma=[-\nu]\cdot\tau$ and sum over $\tau\in\Phia$. By \Imp{8}\ref{J8:count} the number of
+$\tau\in\Phia$ with $[-\nu]\cdot\tau\in\Phib$ is $\#\Phib$ if $\nu\equiv1$ modulo $\qz$ and $0$
+otherwise. Multiplying by $\lam[1](\nu)$ and using
+$\lam[\qz](\nu)=\lam[1](\nu)\mathbf 1_{\nu\equiv1\,(\qz)}$:
+\begin{multline*}\sum_{\tau\in\Phia}\lam[1](\nu)\,\pos{\tfrac a\nu-\wt([-\nu]\cdot\tau)}=
+\#\Phia\cdot\lam[1](\nu)\,\pos{\tfrac a\nu-\tfrac a\xone}\\
++\#\Phib\cdot\lam[\qz](\nu)\Bigl(\pos{\tfrac a\nu-\tfrac ax}-\pos{\tfrac a\nu-\tfrac a\xone}\Bigr).
+\end{multline*}
+
+\emph{Step 2 (the ladder response at two points).} Sum over $1\le\nu\le a$ and apply
+\cref{cor:ramp} with $A=a$ three times, for $(q,z)=(1,\xone)$, $(\qz,x)$ and $(\qz,\xone)$; the
+hypothesis $0<z\le A$ holds by \cref{prop:sizes}\ref{sz:x}. This gives
+\begin{multline*}\sum_{\tau\in\Phia}\sfin(a,\tau)=a\,\#\Phia\Bigl(\Rq[1](\xone)+\log\xone+\cq[1]\Bigr)\\
++a\,\#\Phib\Bigl(\Rq[\qz](x)-\Rq[\qz](\xone)+\frac{\log x-\log\xone}{\varphi(\qz)}\Bigr),
+\end{multline*}
+the constant $\cq[\qz]$ having cancelled between the two points $x$ and $\xone$.
+
+\emph{Step 3 (the expected value).} By \Imp{8}\ref{J8:weight},
+$\sum_{\tau\in\PhiE}\log\wt(\tau)=f(\log a-\log\xone)-\#\Phib(\log x-\log\xone)$. Hence
+$\smain=a\bigl(\log\xone+\#\Phib(\log x-\log\xone)/f+\cq[1]\bigr)$, and by
+\Imp{8}\ref{J8:f} ($f=\#\Phia\varphi(\qz)$, $\#\Phia\ge1$),
+\[\#\Phia\cdot\smain=a\,\#\Phia\bigl(\log\xone+\cq[1]\bigr)+a\,\#\Phib\,\frac{\log x-\log\xone}{\varphi(\qz)} .\]
+
+\emph{Step 4.} $\remn=\sum_{\tau\in\Phia}\sfin(a,\tau)-\#\Phia\cdot\smain$ by
+\cref{def:data}\ref{D:sums}; subtract Step~3 from Step~2. The terms with $\log x$,
+$\log\xone$ and $\cq[1]$ cancel.
+\end{proof}
+
+In the language of \cref{ssec:ladder}: the weight $a/x$ at the places of $\Phib$ and the weight
+$a/\xone$ elsewhere turn the prime sums into values of ladder responses at the two points
+$\log x$ and $\log\xone$ (\cref{lem:ramp}); the class condition of the places selects the
+sub-ladder $\muq[\qz]$ of $\muq[1]$ at the point $\log x$. \Cref{prop:remainder} is the statement
+of the declaration \lean{Data.totalRemainder_eq}; it is proved here from the three lemmas
+\ref{J8:weight}, \ref{J8:f}, \ref{J8:count} and not imported. \emph{Lean:}
+\lean{totalRemainder_eq'}; Steps~1 to~3 are \lean{one_rung}, \lean{sum_aPlaces_primeSum'},
+\lean{sum_log_weight'} and \lean{card_aPlaces_mul_mainPrimeSum'}.
+
+\subsection{The one-sided bound}\label{ssec:onesided}
+
+\begin{proposition}[one datum]\label{prop:onedatum}
+Assume \Imps{1}{4} and \Imp{8}. Then for all parameters $P$ and data $D$:
+\[\Rq[\qz](x)\le\frac{\varphi(\qz)\,\Lb^{6}}{m}+\abs{\Rq[\qz](\xone)}+\Lb\cdot\abs{\Rq[1](\xone)} .\]
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:sizes}, $a>0$, $m>0$, $\#\Phib>0$ and $\#\Phia/\#\Phib\le\Lb$. By
+\cref{prop:remainder},
+\[\Rq[\qz](x)=\frac{\remn}{a\,\#\Phib}+\Rq[\qz](\xone)-\frac{\#\Phia}{\#\Phib}\,\Rq[1](\xone).\]
+By \cref{prop:star}, $\remn\le f\,a\,\Lb^{5}/m$, and $f=\#\Phia\varphi(\qz)$
+(\Imp{8}\ref{J8:f}); so the first term is at most
+$\varphi(\qz)(\#\Phia/\#\Phib)\Lb^{5}/m\le\varphi(\qz)\Lb^{6}/m$. The last term is at most
+$(\#\Phia/\#\Phib)\abs{\Rq[1](\xone)}\le\Lb\abs{\Rq[1](\xone)}$.
+\end{proof}
+
+\emph{Lean:} \lean{one_datum}.
+
+\begin{lemma}[from integers to reals]\label{lem:floor}
+Assume \Cl{3}. Let $d$ be a prime, $q\ge1$ and $y\ge2$ real, $N=\floor y$. Then
+$\Rq(y)-\Rq(N)\le2C_0/y$.
+\end{lemma}
+
+\begin{proof}
+The sums in $\Rq(y)$ and $\Rq(N)$ run over the same $n\le N$, so
+\[\Rq(y)-\Rq(N)=\Bigl(\frac1N-\frac1y\Bigr)\sum_{n\le N}\lam(n)-\frac{\log y-\log N}{\varphi(q)}
+\le\frac{y-N}{Ny}\cdot2\sum_{n\le N}\Lambda(n)\le\frac{2C_0}{y},\]
+because $\log y\ge\log N$, $0\le\lam\le2\Lambda$, $y-N\le1$ and \Cl{3}.
+\end{proof}
+
+\emph{Lean:} \lean{floor_step}, with the constant of Mathlib's form of \Cl{3}:
+$\Rq(y)-\Rq(\floor y)\le2(\log4+4)/y$ for $y\ge2$. (The corresponding declaration of the
+development has the constant $26$.)
+
+\begin{theorem}[one-sided bound]\label{thm:onesided}
+Assume \Imps{1}{6}, \Imp{8} and \Cl{3}. Let $\qz\ge1$ be a natural number with
+$18480\mid\qz$, $d$ a prime with $d\equiv\qz/2-1$ modulo $\qz$, and $\varepsilon>0$. Then for
+all sufficiently large real $y$:
+\[\Rq[\qz](y)\le y^{-1/2+\varepsilon}.\]
+\end{theorem}
+
+\begin{proof}
+By the remark after \cref{def:parameters}, $(\qz,d)$ are parameters $P$; $d$ is odd and prime
+to $\qz$. Put $\delta=\min(1/200,\varepsilon/7)$, so $0<\delta<1/100$, and
+$C=64\varphi(\qz)+3$.
+
+\emph{Step 1 (the second cut-off).} Choose a natural number $B\ge18/\delta$. By \Imp{6} for
+$(d,\qz)$ and for $(d,1)$ there is $Y_0\ge e$ with $\abs{\Rq[\qz](z)}\le(\log z)^{-B}$ and
+$\abs{\Rq[1](z)}\le(\log z)^{-B}$ for all real $z\ge Y_0$.
+
+\emph{Step 2 (integers).} Let $x$ be a natural number, so large that \Imp{5} (with
+$\varepsilon:=\delta$) gives data $D$ with $\leanx{natX}=x$,
+$\leanx{logX\tsub{1}}\ge x^{\delta/6}-1$ and $x^{\delta}\le\Lb\le x^{\delta}+1$, and that
+$x^{\delta/6}\ge2$, $x^{\delta/6}/2\ge\log Y_0$ and $x\ge2^{B}$. For these data the real number
+$x$ of \cref{def:data}\ref{D:scales} is the given integer; $\Lb\le2x^{\delta}$; $m\ge\sqrt x$
+by \cref{prop:sizes}\ref{sz:m}; and $\log\xone=\leanx{logX\tsub{1}}\ge x^{\delta/6}/2\ge\log Y_0$.
+By Step~1, for $q\in\{\qz,1\}$,
+\[\abs{\Rq(\xone)}\le(\log\xone)^{-B}\le2^{B}x^{-B\delta/6}\le2^{B}x^{-3}\le x^{-2}.\]
+\Cref{prop:onedatum} gives
+\[\Rq[\qz](x)\le\frac{\varphi(\qz)(2x^{\delta})^{6}}{x^{1/2}}+x^{-2}+2x^{\delta}x^{-2}
+\le C\,x^{-1/2+6\delta},\]
+since $x^{-2}\le x^{-1/2+6\delta}$ and $x^{\delta-2}\le x^{-1/2+6\delta}$ for $x\ge1$. Hence there is
+$X_0$ with $\Rq[\qz](N)\le C\,N^{-1/2+6\delta}$ for all natural numbers $N\ge X_0$.
+
+\emph{Step 3 (reals).} Put $t=-1/2+6\delta\in[-1,0]$. Let $y\ge\max(X_0+1,2)$ be real and
+$N=\floor y$. Then $N\ge y/2$, so $N^{t}\le(y/2)^{t}\le2y^{t}$, and $y^{-1}\le y^{t}$. By
+\cref{lem:floor} and Step~2,
+\[\Rq[\qz](y)\le C\,N^{t}+2C_0\,y^{-1}\le(2C+2C_0)\,y^{t}.\]
+For $y$ so large that $2C+2C_0\le y^{\delta}$ this is at most
+$y^{t+\delta}=y^{-1/2+7\delta}\le y^{-1/2+\varepsilon}$.
+\end{proof}
+
+\Cref{thm:onesided} is the statement of the declaration
+\lean{New.eventually_primeRemainder_le_rpow}. \emph{Lean:} \lean{one_sided_bound}, with that
+statement; Step~2 is \lean{eventually_at_integers}. The Lean proof uses the constants of the
+proof above ($B\ge18/\delta$, $x^{\delta/6}\ge2$, $x\ge2^{B}$) with one change: the condition
+$x^{\delta/6}/2\ge\log Y_0$ is replaced by $x^{\delta/6}\ge2Y_0$, which implies it because
+$e^{l}\ge l+1$. In the ladder variable it reads
+$\gq[\qz](\tau)\le e^{(1/2+\varepsilon)\tau}$ for all large $\tau$: the centred response of the
+ladder $\muq[\qz]$ lies below every exponential of rate greater than $1/2$, from some point on.
+It is a one-sided statement, for every prime $d$ of the class $\qz/2-1$ modulo $\qz$; the data,
+and with them all objects of \Imps{1}{4}, depend on $d$ and on $x$.

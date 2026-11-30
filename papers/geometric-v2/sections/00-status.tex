@@ -1,0 +1,58 @@
+\section{Status of this document}\label{sec:status}
+
+\emph{What this document is.} A reduction. Its main statement, \cref{thm:R}, has the form:
+\emph{if the eight Imports of \cref{sec:imports} hold, then no Dirichlet $L$-function vanishes in
+$\Re s>1/2$}. Every Import is the statement of a named declaration of the Lean~4 development
+\texttt{grh-lean} at commit \texttt{\grhcommit} \cite{grhlean}, quoted from the Lean text. The
+passage from the Imports to the conclusion is written out in full
+(\cref{sec:onesided,sec:zeros}) and uses, besides the Imports, four textbook facts on Dirichlet
+$L$-functions (\cref{ssec:classical}). The passage has been formalised in Lean~4 and compiled
+against \texttt{grh-lean} (\cref{sec:formal}): the reduction is machine-checked.
+
+\emph{What this document is not.} It is not a proof of the conclusion that is independent of
+\texttt{grh-lean}, and it does not state in its own voice that the Riemann Hypothesis or its
+analogue for Dirichlet $L$-functions is proved. The conclusion of \cref{thm:R} is already the
+type of the declaration \lean{New.grh} of the development; whoever trusts the development has
+the conclusion without this document. The document adds no evidence for the conclusion. It
+replaces the last steps of the development by an argument that is written out here and checked
+in Lean, and measures how much that is (\cref{sec:geometry}).
+
+\emph{What the machine check says.} In Lean the Imports are theorems of \texttt{grh-lean}.
+The formal counterparts of \cref{thm:R} and of its corollaries are therefore theorems without
+hypotheses, and the Lean kernel accepts them, from the stated Imports, in the build described
+in \cref{sec:formal}. This is a statement about that build. It covers the passage from the
+Imports to the conclusion; it does not examine the proofs of the Imports in any new way.
+Independent checkers run on 30~November 2026 accepted the compiled proofs of
+\texttt{grh-lean} and of the package, with one tool giving no verdict and one not run
+(\cref{ssec:checkers}). \Cref{sec:subladder}, on the sub-ladders of single primes, is outside
+the chain and is not machine-checked: it is proved in the text and checked numerically.
+
+\emph{Status of the sources.} (1) The authors of \texttt{grh-lean} state that the development
+``has passed machine checks only'' and that ``no mathematician has read it through''; these
+are their words as quoted in the reader's edition \cite{readers}. (2) The Lean FRO and the
+Mathlib Initiative, in a joint statement dated 21~November 2026, certified the release of
+L.~Alp\"oge \cite{AlpogeRelease}, announced on 20~November 2026, as a formal statement and a
+formal proof of Mathlib's \lean{RiemannHypothesis}. That certification concerns Alp\"oge's
+release, of about 17~million lines; \texttt{grh-lean} is a later, shorter development after it
+(the folder \texttt{src/New} has $191{,}998$ lines), and nothing in this document depends on a
+certification of \texttt{grh-lean} by a third party. (3) No report of a human referee on the
+mathematical argument of either development is known to us.
+
+\emph{What was read.} The reader's edition \cite{readers} of \texttt{grh-lean} (introduction,
+Part~P1 in full, the openings of Parts~P2 to P10, its outline), and the Lean files that
+contain the Imports and the declarations replaced here; each Import was compared with the Lean
+text twice (\cref{app:ledger}). The proofs of the Imports were not read. For the
+formalisation, \texttt{grh-lean} was built from source, unmodified, at commit
+\texttt{\grhcommit}; the proofs of the Imports were compiled in that build (\cref{sec:formal}). The
+statements of Theorems~A, B and~C are expressed through definitions of the development (source
+forms, target forms, the chain of theta lifts, the normalised Poincar\'e maps) that are not
+reproduced here; \cref{ssec:opaque} says exactly which properties of them the reduction uses.
+
+\emph{Classes of statements.} Every numbered statement is one of: \emph{Import} (J1--J8: a
+statement of \texttt{grh-lean}, not proved here); \emph{Classical fact} (C1--C4: a textbook
+theorem, cited, not proved here); \emph{Theorem, Proposition, Lemma, Corollary} (proved here,
+from the Imports and Classical facts named in the statement or its proof); \emph{Definition};
+\emph{Remark} (not used in any proof). There is no Hypothesis in this version. For every
+statement of the third class, \cref{tab:lean} names the Lean declaration that has been
+compiled; where the Lean statement is narrower than the statement of the text, this is said
+at the statement and in the table.

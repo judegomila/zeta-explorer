@@ -1,0 +1,60 @@
+LABEL twin-lean4lean-import-tty
+CWD /work/twin
+CMD command -v script timeout; timeout 2100 script -qfec "lean4lean --verbose --import /checkers/exports/twin.ndjson" /dev/null | tail -n 40; echo "pipeline status "
+ENV LEAN_NUM_THREADS=8 stack=8192
+START 2026-11-30T06:10:45Z
+----- output
+/usr/bin/script
+/usr/bin/timeout
+
+Session terminated, killing shell... ...killed.
+adding defnDecl New.Variety.PadicTest.nearZeros.match_1
+adding thmDecl New.Variety.PadicTest.nearZeros._proof_6
+adding defnDecl New.Variety.PadicTest.nearZeros
+adding thmDecl New.Variety.tiltTheory._proof_6
+adding thmDecl New.Variety.tiltTheory._proof_7
+adding thmDecl New.Variety.tiltTheory._proof_10
+adding thmDecl New.Variety.tiltTheory._proof_2
+adding thmDecl New.Variety.PadicTest.tiltNearZeros._proof_1
+adding thmDecl New.Variety.PadicTest.tiltNearZeros._proof_2
+adding defnDecl New.Variety.PadicTest.tiltNearZeros
+adding thmDecl HenselianRing.jac
+adding thmDecl New.Variety.PadicTest.le_ker_of_tiltNearZeros_le_ker
+adding thmDecl New.Variety.PadicTest.perfectRing_quotient_tiltNearZeros
+adding thmDecl New.Variety.map_eq_zero_of_dies_along_quotient_sieve
+adding thmDecl New.Variety.surjective_and_map_eq_zero_of_quotient_sieve
+adding thmDecl New.Variety.tiltTheory._proof_8
+adding defnDecl New.Variety.tiltTheory.match_1
+adding thmDecl New.Variety.tiltTheory._proof_9
+adding thmDecl New.Variety.tiltTheory._proof_4
+adding thmDecl New.Variety.tiltTheory._proof_3
+adding thmDecl New.Variety.PadicTest.exists_isQuotientByElem._simp_1_2
+adding thmDecl New.Variety.PadicTest.exists_isQuotientByElem._simp_1_1
+adding defnDecl Subtype.restrict
+adding thmDecl Subtype.restrict_apply
+adding thmDecl _private.Mathlib.Data.Subtype.0.Subtype.surjective_restrict._proof_1_2
+adding thmDecl _private.Mathlib.Data.Subtype.0.Subtype.surjective_restrict._proof_1_1
+adding thmDecl _private.Mathlib.Data.Subtype.0.Subtype.surjective_restrict._proof_1_3
+adding thmDecl Subtype.surjective_restrict
+adding thmDecl AlgHom.liftOfSurjective_comp
+adding thmDecl New.Variety.PadicTest.exists_isQuotientByElem
+adding thmDecl New.Variety.hasZariskiDescent_genericOver
+adding thmDecl New.Variety.tiltTheory._proof_11
+adding thmDecl New.Variety.bijective_prod_tilt._simp_1_1
+adding thmDecl New.Variety.bijective_prod_tilt
+adding thmDecl New.Variety.tiltTheory._proof_12
+adding thmDecl New.Variety.tiltTheory._proof_13
+adding thmDecl New.Variety.PadicTest.mem_nearZeros_of_rTensor_eq_zero
+adding thmDecl New.Variety.tiltTheory._proof_15
+adding thmDecl New.Variety.tiltTheory._proof_14
+adding defnDecl New.Variety.tiltTheory
+pipeline status 
+----- end
+EXIT 0
+END 2026-11-30T06:45:47Z
+WALL_SECONDS 2102.0
+CGROUP_MEMORY_PEAK_BYTES 33731100672
+CGROUP_FINAL_anon 1196032
+CGROUP_FINAL_file 4491186176
+CPU_USAGE usage_usec 2092917485
+UNIT rh-twin-lean4lean-import-tty-1130061045 systemd_MemoryPeak=18464768

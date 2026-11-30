@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\footnotesize,scale=0.93,
+  imp/.style={draw,dashed,rounded corners=2pt,align=center,inner sep=3pt,text width=27mm},
+  thm/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,text width=38mm},
+  arr/.style={-{Stealth[length=2mm]},semithick}]
+\node[imp] (A) at (0,0) {J1, J2: Theorem A\\ size and index};
+\node[imp] (B) at (3.5,0) {J3: Theorem B\\ enough forms};
+\node[imp] (C) at (7.0,0) {J4: Theorem C\\ lower bound};
+\node[imp] (S) at (10.6,0) {J8: lemmas on the data};
+\node[thm] (star) at (3.5,-1.8) {main inequality\\ $m\cdot\mathrm{rem}\le f\,a\,(\log b)^{5}$\\ (Hadamard)};
+\node[thm] (rem) at (9.0,-1.8) {remainder identity\\ (ladder and ramp)};
+\node[imp] (E) at (0,-3.7) {J5: data exist\\ J6: PNT for $R_{d,q}$};
+\node[thm] (one) at (5.4,-3.7) {one-sided bound\\ $R_{d,q_0}(y)\le y^{-1/2+\varepsilon}$};
+\node[thm] (tr) at (10.3,-3.7) {transform of the ladder response; two-rail criterion};
+\node[imp] (T) at (0,-5.6) {J7: prime $d$ with twists zero-free in a box};
+\node[thm] (crit) at (5.4,-5.6) {passage to the zeros};
+\node[thm] (R) at (10.3,-5.6) {Theorem R:\\ $L(s,\chi)\ne0$ for $\mathrm{Re}\,s>1/2$};
+\draw[arr] (A) -- (star); \draw[arr] (B) -- (star); \draw[arr] (C) -- (star);
+\draw[arr] (S) -- (rem); \draw[arr] (S.south west) -- (star.north east);
+\draw[arr] (star) -- (one); \draw[arr] (rem) -- (one); \draw[arr] (E) -- (one);
+\draw[arr] (one) -- (crit); \draw[arr] (tr) -- (crit); \draw[arr] (T) -- (crit);
+\draw[arr] (crit) -- (R);
+\end{tikzpicture}

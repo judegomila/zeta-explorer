@@ -1,0 +1,19 @@
+name = "TwinLadder"
+defaultTargets = ["TwinLadder"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000
+
+[[require]]
+name = "GRH"
+path = "../grh-lean/grh"
+
+[[lean_lib]]
+name = "TwinLadder"
+
+[[lean_lib]]
+name = "Check"

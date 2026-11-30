@@ -1,0 +1,78 @@
+\section{Status, licence, and what was not checked}\label{sec:notchecked}
+
+\subsection{Status}
+This document is a draft and has not been refereed. Its
+main statement is conditional (\cref{thm:R}); the deduction of the main statement and of its
+corollaries from the Imports is machine-checked (\cref{sec:formal}). The sentences of
+\cref{sec:status} on the status of \texttt{grh-lean} and of Alp\"oge's release are quotations
+or summaries of the sources named there. Of \texttt{grh-lean} this document adds: the
+comparison of statements recorded in \cref{app:ledger}, and the fact that the development was
+built from source at commit \texttt{\grhcommit} and that the build completed
+(\cref{ssec:compiled}). It adds no verification of Alp\"oge's release.
+
+\subsection{Licence notes}
+\texttt{grh-lean} is distributed under the Apache License, Version~2.0 (copyright 2026
+Anthropic, PBC; its \rpath{NOTICE} file states that it is a rewriting of L.~Alp\"oge's Lean
+proof). \Cref{app:ledger} quotes the statements of $38$ declarations of \texttt{grh-lean},
+transliterated to ASCII, with file and line; these quotations are the only text taken from
+the repository; \cref{sec:formal} quotes names of further declarations. No file of
+\texttt{grh-lean} is copied, modified or redistributed in this folder: the folder \rpath{lean/}
+contains the files of the package \texttt{TwinLadder} only, which requires \texttt{grh-lean} by
+a path, and the build left the files of \texttt{grh-lean} unchanged (\cref{ssec:compiled}). The reader's edition \cite{readers} is
+released in the same repository as this document.
+
+\subsection{What was not checked}\label{ssec:notchecked}
+\begin{enumerate}[label=\textup{(N\arabic*)},leftmargin=2.8em]
+\item The proofs of \Imps{1}{8} in \texttt{grh-lean} were not read. The development was
+compiled from source for the formalisation (\cref{ssec:compiled}); that the Imports have proofs
+accepted by Lean rests on that build, on the repository's own statement and on the reader's
+edition. Independent proof checkers were run on 30~November 2026 on \texttt{grh-lean} and on
+the package \texttt{TwinLadder}; those that completed accepted both, \texttt{lean4lean} gave
+no verdict, and the Comparator tool was not run (\cref{ssec:checkers}).
+\item The definitions behind \Imps{1}{4} (source forms, target forms, the chain $\Th{1}$, the
+normalised Poincar\'e maps, the target lattice, $\hmain$) were not unfolded in the Lean text.
+The reduction uses them only through \cref{ssec:opaque}; that \lean{D.normalizedPoincare} is
+$\C$-linear on \lean{D.ramifiedSourceForms} is read from the type in the statements (a linear
+map) and is confirmed by the type checker in the formal proof of \cref{prop:star}; that $V_T$
+is finite-dimensional is a theorem of the development, \Imp{8}\ref{J8:fin}.
+\item \Cref{def:data}\ref{D:places}: that $\PhiE$ is a finite group, that the class is a group
+homomorphism and that $\Phia$ is the set of elements of class $1$ was read in the Lean
+definitions \lean{placeClass}, \lean{D.aPlaces} and in the reader's edition; the instance
+that makes the set of infinite places a group was not opened.
+\item The match between the mathematical statements of \Imps{1}{8} in \cref{sec:imports} and
+the Lean text of \cref{app:ledger} was checked by reading, twice. The Lean conventions that
+enter were taken into account where noticed (real logarithm of non-positive numbers in
+\cref{prop:sizes}; division by zero in $\Gq$; natural-number casts in \Imp{8}); a convention
+not noticed could change a statement of \cref{sec:imports}. This concerns the wording of
+the Imports in the text only: the formal proofs use the Lean declarations themselves, not
+their paraphrase. In \Imp{6} and \Imp{7} the Lean objects
+\lean{primeRemainder}, \lean{entireL}, \lean{quadTwist}, \lean{chiK} were identified with
+$\Rq$, $\Lent$, $\psi\chid$, $\chid$ from their definitions and docstrings; \lean{entireL},
+\lean{quadTwist} and \lean{chiK} are library definitions whose Lean text was read only through
+the reader's edition.
+\item The Classical facts C1--C4 are cited from a textbook; the pages were not re-read for
+this version. The formal proofs use the formal counterparts named in \cref{ssec:classical};
+that these say what the textbook statements say was judged by reading.
+\item The corollaries of \cref{ssec:corollaries} have been compared with the types of the five
+final declarations of the development by the type checker (\cref{ssec:statements}); this item
+of the first form of this version is closed.
+\item The counts of \cref{tab:replaced} rest on a textual search of names, not on a
+dependency graph. The dependency check of \cref{ssec:deps} concerns the package
+\texttt{TwinLadder}, not the internal dependencies of \texttt{grh-lean}.
+\item Pairings (a)--(e) of \cref{ssec:analogies} were decided from the reader's edition and the
+author's catalogue of his constructions; the identity in pairing~(e) uses a definition read
+in the reader's edition and, for \cref{sec:subladder}, in the Lean source text. The cosine-transform identity in pairing~(a) was not checked
+numerically.
+\item The proofs of \cref{sec:framework,sec:onesided,sec:zeros} are machine-checked in the forms
+listed in \cref{tab:lean}. Proved in the text only, and not read by a second person:
+\cref{lem:gram}\ref{gram:i} for a general matrix and the inequality $0\le\det M$ of
+\cref{lem:gram}\ref{gram:ii}; the formula \eqref{eq:M} and the convergence of the integral for
+$1<\Re s\le2$; the remarks; \cref{sec:subladder} as a whole (numerically checked, not
+formalised; the Lean statements it quotes were read in the source text and not compiled for
+it; its line counts are a text scan); and \cref{sec:geometry,sec:comparison}. The correspondence between
+a statement of the text and the Lean declaration named for it was established by reading; for
+the five final statements and for the statements whose Lean form has the type of a declaration
+of \texttt{grh-lean}, see \cref{ssec:statements}.
+\item No human referee has read \texttt{grh-lean}, the package \texttt{TwinLadder} or this
+manuscript.
+\end{enumerate}

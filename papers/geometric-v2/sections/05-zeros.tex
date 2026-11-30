@@ -1,0 +1,456 @@
+\section{From the one-sided bound to the zeros}\label{sec:zeros}
+
+This section computes the Laplace transform of the centred response $\gq$ and its poles
+(\cref{lem:transform}), proves the two-rail criterion (\cref{thm:tworail}), deduces the passage
+to the zeros (\cref{thm:criterion}) with \Imp{7}, and proves \cref{thm:R}. It replaces the
+declarations \lean{isPolar_primeRemainder},
+\lean{New.LFunction_ne_zero_of_primeRemainder_le} and the library file of Landau's lemma
+(\lean{IsPolar.landau}) of the development. The Lean files are \rpath{Transform.lean},
+\rpath{TwoRail.lean}, \rpath{TwoRailPolar.lean}, \rpath{Criterion.lean} and \rpath{Final.lean} of
+the package \texttt{TwinLadder}.
+
+\subsection{The transform of the ladder response}\label{ssec:transform}
+Let $d$ be an odd prime and $q\ge1$ a natural number prime to $d$. For $s\in\C$ put
+\[n(s)=\sum_{\psi\bmod q}\ord_s\Lent(\cdot,\psi),\qquad
+n_d(s)=\sum_{\psi\bmod q}\ord_s\Lent(\cdot,\psi\chid),\]
+the orders of vanishing at $s$ (natural numbers; the functions are entire and not
+identically zero by \Cl{1}).
+
+\begin{lemma}[transform]\label{lem:transform}
+Assume \Cl{1} and \Cl{2}. Let $d$ be an odd prime and $q\ge1$ prime to $d$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item\label{tr:growth} $\abs{\gq(\tau)}\le(3+\abs{\cq})(1+\tau)^{2}e^{\tau}$ for $\tau\ge0$.
+\item\label{tr:formula} The integral $\cM(s)=\int_0^{\infty}\gq(\tau)e^{-s\tau}\dd\tau
+=\int_1^{\infty}\Rq(y)\,y^{-s}\dd y$ converges absolutely for $\Re s>1$, and there
+\begin{equation}\label{eq:M}
+\cM(s)=\frac{\Gq(s)/s-\cq}{s-1}.
+\end{equation}
+The rung at $\log n$ contributes $\lam(n)\,n^{-s}/(s(s-1))$.
+\item\label{tr:poles} The right side of \eqref{eq:M} is a meromorphic function on $\C$, again
+written $\cM$. It is holomorphic at $s=1$. At a point $\rho\ne1$ with $\Re\rho>0$ it has at most
+a simple pole, with residue
+\[r(\rho)=\frac{n(\rho)-n_d(\rho)}{\varphi(q)\,\rho\,(1-\rho)},\]
+and it is holomorphic at $\rho$ if $n(\rho)=n_d(\rho)$.
+\end{enumerate}
+\textup{Machine-checked \textup{(}\lean{isPolar_centredResponse}\textup{)}: the bound
+$\abs{\gq(\tau)}\le2(3+\abs{\cq})e^{2\tau}$ for $\tau\ge0$, proved through \ref{tr:growth}; the formula \eqref{eq:M} for $\Re s>2$;
+\ref{tr:poles} in the form: the right side of \eqref{eq:M} is meromorphic on $\C$, and for every
+$\rho$ with $\Re\rho>0$ the limit of $(z-\rho)\cM(z)$ at $\rho$ exists and equals $r(\rho)$ if
+$\rho\ne1$ and $0$ if $\rho=1$. The formula \eqref{eq:M} and the absolute convergence of the
+integral in the range $1<\Re s\le2$ are proved in the text only; \cref{thm:criterion} uses
+\eqref{eq:M} for $\Re s>2$ only.}
+\end{lemma}
+
+\begin{proof}
+\emph{Preliminaries.} Since $d$ is odd and prime to $q$, there is $n\equiv1$ modulo $q$ with
+$\chid(n)=-1$ (Chinese remainder theorem); then $(\psi\chid)(n)=-1$, so $\psi\chid$ is not
+principal, $\Lent(s,\psi\chid)=L(s,\psi\chid)$, and this function is entire. Write
+$\ell_\chi=\Lent(\cdot,\chi)'/\Lent(\cdot,\chi)$; it is meromorphic on $\C$ with simple poles
+exactly at the zeros of $\Lent(\cdot,\chi)$, the residue being the order of the zero. Hence
+$\Gq$ is meromorphic on $\C$, with at most simple poles and
+$\Res_{\rho}\Gq=(n_d(\rho)-n(\rho))/\varphi(q)$. At $s=1$: $\Lent(1,\psi)\ne0$ for every $\psi$
+(\Cl{1}(ii) for the principal character, \Cl{2} otherwise) and $L(1,\psi\chid)\ne0$ (\Cl{2}),
+so $\Gq$ is holomorphic at $1$. Moreover $\Gq(1)$ is real: by \Cl{1}(iii),
+$\overline{\Lent(\bar s,\chi)}=\Lent(s,\bar\chi)$ (the factor $s-1$ for a principal character
+is compatible with conjugation), the same holds for the derivatives, and so
+$\overline{\ell_\chi(1)}=\ell_{\bar\chi}(1)$; the map $\psi\mapsto\bar\psi$ permutes the
+characters modulo $q$, and $\overline{\psi\chid}=\bar\psi\chid$ because $\chid$ is real. So
+$\cq=\Gq(1)$.
+
+\ref{tr:growth} Let $y=e^{\tau}\ge1$. From $0\le\lam\le2\Lambda$, $\Lambda(n)\le\log y$ for
+$n\le y$ and $\sum_{n\le y}1/n\le1+\log y$:
+$0\le\sum_{n\le y}\lam(n)(1/n-1/y)\le2\tau(1+\tau)$. Hence
+$\abs{\Rq(y)}\le2\tau(1+\tau)+\tau+\abs{\cq}\le(3+\abs{\cq})(1+\tau)^{2}$, and
+$\gq(\tau)=e^{\tau}\Rq(e^{\tau})$.
+
+\ref{tr:formula} The substitution $y=e^{\tau}$ gives the equality of the two integrals, and
+\ref{tr:growth} gives absolute convergence for $\Re s>1$. For $n\ge1$ and $\Re s>1$,
+\[\int_n^{\infty}\Bigl(\frac1n-\frac1y\Bigr)y^{-s}\dd y=\frac{n^{-s}}{s-1}-\frac{n^{-s}}{s}
+=\frac{n^{-s}}{s(s-1)} .\]
+For real $s>1$ the terms are non-negative, so by Tonelli's theorem, and for complex $s$ by
+Fubini's theorem (the integrand is dominated by its value at $\Re s$),
+\[\int_1^{\infty}\Bigl(\sum_{n\le y}\lam(n)\Bigl(\frac1n-\frac1y\Bigr)\Bigr)y^{-s}\dd y
+=\frac{\mathcal D(s)}{s(s-1)},\qquad\mathcal D(s)=\sum_{n\ge1}\lam(n)n^{-s}.\]
+Also $\int_1^{\infty}(\log y)\,y^{-s}\dd y=(s-1)^{-2}$ and $\int_1^{\infty}y^{-s}\dd y=(s-1)^{-1}$.
+Hence
+\begin{equation}\label{eq:M1}
+\cM(s)=\frac{\mathcal D(s)}{s(s-1)}-\frac{1}{\varphi(q)(s-1)^{2}}-\frac{\cq}{s-1}.
+\end{equation}
+By \Cl{1}(v), for every $n\ge1$ the indicator of $n\equiv1$ modulo $q$ equals
+$\varphi(q)^{-1}\sum_{\psi}\psi(n)$ (if $n$ is not prime to $q$, both sides vanish). With
+\Cl{1}(i), for $\Re s>1$,
+\[\mathcal D(s)=\frac1{\varphi(q)}\sum_{\psi}\sum_n\Lambda(n)\bigl(\psi(n)-\psi(n)\chid(n)\bigr)n^{-s}
+=\frac1{\varphi(q)}\sum_{\psi}\Bigl(\frac{L'}{L}(s,\psi\chid)-\frac{L'}{L}(s,\psi)\Bigr).\]
+For non-principal $\psi$ and for all $\psi\chid$, $L'/L=\ell$; for the principal character
+$\psi_0$, $L(s,\psi_0)=\Lent(s,\psi_0)/(s-1)$ and $L'/L=\ell_{\psi_0}-1/(s-1)$. Therefore
+\[\mathcal D(s)=\Bigl(\Gq(s)+\frac1{\varphi(q)}\Bigr)+\frac{1}{\varphi(q)(s-1)}
+=\Gq(s)+\frac{s}{\varphi(q)(s-1)} .\]
+Inserting this into \eqref{eq:M1}, the terms $\pm1/(\varphi(q)(s-1)^{2})$ cancel and
+\eqref{eq:M} follows.
+
+\ref{tr:poles} The right side of \eqref{eq:M} is meromorphic because $\Gq$ is. At $s=1$ the
+numerator $\Gq(s)/s-\cq$ is holomorphic and vanishes, by the preliminaries; so the
+singularity is removable. At $\rho\ne1$ with $\Re\rho>0$ the factors $1/s$ and $1/(s-1)$ are
+holomorphic and non-zero, so $\cM$ has at most a simple pole, with residue
+$\Res_\rho\Gq/(\rho(\rho-1))=(n(\rho)-n_d(\rho))/(\varphi(q)\rho(1-\rho))$; if this is $0$,
+$\Gq$ and hence $\cM$ is holomorphic at $\rho$.
+\end{proof}
+
+\Cref{lem:transform} corresponds to the declaration \lean{isPolar_primeRemainder} of the
+development; the residue function is the same (\cref{app:ledger}). The Lean declaration
+\lean{isPolar_centredResponse} has the conclusion of \lean{isPolar_primeRemainder}, the
+proposition \lean{IsPolar} of \cref{app:ledger} for $E(v)=\Rq(e^{v})$ and the residue function
+$r$, under the hypothesis $d\ne2$ of the lemma in place of $d\bmod8=7$. The Lean proof follows
+the proof above: the growth bound is \lean{abs_centredResponse_le}; the integral of one rung and
+the exchange of sum and integral are proved for $\Re s>1$ (\lean{integral_rung},
+\lean{integral_ladder}, with domination by the value at $\Re s$; the separate use of Tonelli's
+theorem is not needed); the Dirichlet series is \lean{lseriesHasSum_weight}; the assembled
+formula \eqref{eq:M} is \lean{integral_centredResponse}, stated for $\Re s>2$ because
+\lean{IsPolar} asks for no more and integrability is then taken from the bound $Ce^{v}$; the
+reality of $\Gq(1)$ is \lean{logDerivMean_one_real}, by the conjugation symmetry, which is proved
+there (\cref{ssec:classical}); the residues are \lean{tendsto_residue}. ``Holomorphic at $s=1$''
+appears as: $(z-1)\cM(z)\to0$ at $1$, proved from the vanishing of the numerator. Numerical confirmations of
+\eqref{eq:M}, of the constant $\cq$ and of one residue are in \cref{app:checks}.
+
+\subsection{The two-rail criterion}\label{ssec:tworail}
+
+In this subsection a meromorphic function is said to have \emph{no pole} at a point $\rho$ if
+it agrees on a punctured neighbourhood of $\rho$ with a function that is holomorphic at
+$\rho$.
+
+\begin{theorem}[two-rail criterion]\label{thm:tworail}
+Let $g\colon[0,\infty)\to\R$ be measurable, and let $a,K\in\R$ with
+$\abs{g(\tau)}\le Ke^{a\tau}$ for all $\tau\ge0$. Let $\cM$ be a meromorphic function on $\C$
+with $\cM(s)=\int_0^{\infty}g(\tau)e^{-s\tau}\dd\tau$ for $\Re s>a$. Let $\beta<a$, $C$ and
+$\tau_0$ be real numbers such that
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=2.8em]
+\item\label{T1} $g(\tau)\le Ce^{\beta\tau}$ for all $\tau\ge\tau_0$;
+\item\label{T2} for every $\rho\in\C$ with $\Re\rho>\beta$ the limit
+$r(\rho)=\lim_{z\to\rho,\,z\ne\rho}(z-\rho)\cM(z)$ exists in $\C$ \textup{(}that is, $\cM$ has
+at most a simple pole at $\rho$, with residue $r(\rho)$\textup{)};
+\item\label{T3} $\Re r(x)\ge0$ for every real $x>\beta$.
+\end{enumerate}
+Then $\cM$ has no pole in the half-plane $\Re s>\beta$.
+\end{theorem}
+
+This is the statement of the Lean declaration \lean{two_rail_function}, and the proof below is
+the argument of its Lean proof, step by step. The hypothesis \ref{T1} is one-sided; no lower
+bound for $g$ beyond the growth bound is assumed. No sign is assumed for $C$, $K$ or $\tau_0$.
+If every pole of $\cM$ in $\Re s>\beta$ is simple and the residue at every real pole $x>\beta$
+is a non-negative real number, then \ref{T2} and \ref{T3} hold, with $r(\rho)=0$ at the points
+that are not poles; this is the form in which the theorem was stated in the first form of this
+version.
+
+\begin{proof}
+\emph{Step 0 \textup{(}\ref{T1} on the whole half-line; \lean{exists_majorant}\textup{)}.} Put
+$C'=\max\bigl(C,\ \abs K e^{\abs a\abs{\tau_0}}e^{\abs\beta\abs{\tau_0}}\bigr)$. Then
+\begin{equation}\label{eq:majorant}
+g(\tau)\le C'e^{\beta\tau}\qquad\text{for all }\tau>0 .
+\end{equation}
+For $\tau\ge\tau_0$ this is \ref{T1}, since $C\le C'$. For $0<\tau<\tau_0$:
+$g(\tau)\le\abs Ke^{a\tau}\le\abs Ke^{\abs a\abs{\tau_0}}$, and
+$1\le e^{\abs\beta\abs{\tau_0}}e^{\beta\tau}$ because $\beta\tau\ge-\abs\beta\abs{\tau_0}$.
+
+\emph{Step 1 \textup{(}a positive measure\textup{)}.} Put $h(\tau)=C'e^{\beta\tau}-g(\tau)$ for
+$\tau>0$ and $H(s)=C'/(s-\beta)-\cM(s)$. By \eqref{eq:majorant}, $h\ge0$, so
+$\dd\mu(\tau)=h(\tau)\dd\tau$ is a positive measure on $(0,\infty)$. For $\Re s>a$ the functions
+$e^{(\beta-s)\tau}$ and $g(\tau)e^{-s\tau}$ are integrable on $(0,\infty)$ (here $\beta<a$ and
+the growth bound are used), $\int_0^{\infty}e^{(\beta-s)\tau}\dd\tau=1/(s-\beta)$, and therefore
+\begin{equation}\label{eq:HN}
+\int_0^{\infty}e^{-\sigma\tau}\dd\mu(\tau)<\infty\ \ (\sigma>a\text{ real}),\qquad
+H(s)=\int_0^{\infty}e^{-s\tau}\dd\mu(\tau)\ \ (\Re s>a).
+\end{equation}
+The function $H$ is meromorphic on $\C$. At a point $\rho$ with $\Re\rho>\beta$ the function
+$C'/(s-\beta)$ is holomorphic, so $\cM$ has no pole at $\rho$ if and only if $H$ has none, and
+by \ref{T2}
+\[\lim_{z\to\rho}(z-\rho)H(z)=-r(\rho).\]
+By \ref{T3} this limit has real part $\le0$ at real points $\rho=x>\beta$. Hence the theorem
+follows from the following statement about $\mu$ and $H$ (the Lean declaration \lean{two_rail},
+the \emph{measure form}), in which $\beta<a$ is not needed.
+
+\emph{Claim.} Let $\mu$ be a positive measure on $(0,\infty)$ and $H$ a meromorphic function on
+$\C$ such that \eqref{eq:HN} holds; suppose that for every $\rho$ with $\Re\rho>\beta$ the limit
+$c(\rho)=\lim_{z\to\rho}(z-\rho)H(z)$ exists, and that $\Re c(x)\le0$ for real $x>\beta$. Then
+$H$ has no pole in $\Re s>\beta$.
+
+\emph{Step 2 \textup{(}derivatives; one rail and two rails\textup{)}.} For $\Re z>a$ the function
+$H$ is holomorphic at $z$, and differentiation under the integral sign in \eqref{eq:HN} gives
+$H^{(n)}(z)=\int_0^{\infty}(-\tau)^{n}e^{-z\tau}\dd\mu(\tau)$ for $n\ge0$. For real $\sigma>a$ put
+\[m_n(\sigma)=\int_0^{\infty}\tau^{n}e^{-\sigma\tau}\dd\mu(\tau)\ \ge0 ,\]
+the total mass of the positive measure $\dd\nu_n(\tau)=\tau^{n}e^{-\sigma\tau}\dd\mu(\tau)$. Then,
+for $z=\sigma+i\omega$,
+\begin{equation}\label{eq:one-rail}
+H^{(n)}(\sigma)=(-1)^{n}m_n(\sigma),\qquad
+\abs{H^{(n)}(\sigma+i\omega)}=\abs{\widehat{\nu_n}(\omega)}\le\nu_n\bigl((0,\infty)\bigr)
+=\abs{H^{(n)}(\sigma)} .
+\end{equation}
+The first formula is positivity of $\nu_n$ on the single rail $1$
+(\lean{iteratedDeriv_transform_real}); the second is the bridge inequality (\cref{cor:bridge})
+for $\nu_n$ and the two rails $1$, $e^{-i\omega\tau}$ (\lean{norm_iteratedDeriv_transform_le}). By
+the second, the Taylor coefficients of $H$ at $\sigma+i\omega$ are bounded in absolute value by
+those at $\sigma$, so
+for $\sigma>a$ and real $\omega$,
+\begin{equation}\label{eq:bridge}
+\text{the radius of convergence of the Taylor series of $H$ at $\sigma+i\omega$ is at least
+that at $\sigma$.}
+\end{equation}
+
+\emph{Step 3 \textup{(}Taylor series and poles\textup{)}.} Let $z\in\C$ be a point at which $H$ is
+holomorphic, and $R>0$.
+
+\textup{(A)} If $H$ has no pole in the disk $\abs{s-z}<R$, then the Taylor series of $H$ at $z$
+has radius of convergence at least $R$ and converges to $H(s)$ at every point $s$ of the disk
+at which $H$ is continuous. (\lean{taylor_of_removable}: $H$ agrees near $z$, and outside a
+discrete set of the disk, with a function holomorphic in the disk; Cauchy's formula on the
+closed disks of radius less than $R$.)
+
+\textup{(B)} If the Taylor series of $H$ at $z$ has radius of convergence at least $R$, then
+$H$ has no pole in the disk $\abs{s-z}<R$. (\lean{removable_of_le_radius}: the sum $G$ of the
+series is holomorphic in the disk and equals $H$ near $z$; the function $H-G$ is meromorphic in
+the disk, which is connected, and vanishes near $z$; by the identity theorem for meromorphic
+functions it vanishes on a punctured neighbourhood of every point of the disk.)
+
+\emph{Step 4 \textup{(}the abscissa of the poles\textup{)}.} Let $S$ be the set of real numbers
+$\vartheta\ge\beta$ such that $H$ has no pole in $\Re s>\vartheta$. By \eqref{eq:HN},
+$\max(a,\beta)\in S$. Put $\theta=\inf S$; then $\theta\ge\beta$, and $H$ has no pole in
+$\Re s>\theta$, because every $\rho$ with $\Re\rho>\theta$ has $\Re\rho>\vartheta$ for some
+$\vartheta\in S$. It is to be shown that $\theta=\beta$. Suppose $\theta>\beta$. Put
+\[\sigma=\max(a,\theta)+1,\qquad L=\sigma-\theta>0\]
+(the \emph{first centre}). Then $\sigma>a$, and the disk $\abs{s-\sigma}<L$ lies in
+$\Re s>\theta$, so $H$ has no pole in it.
+
+\emph{Step 5 \textup{(}one rail: $\theta$ is not a pole\textup{)}.} The function $H$ is meromorphic
+at $\theta$, hence holomorphic at the real points $x>\theta$ close to $\theta$. For such $x$,
+with $x<\sigma$, Step~3(A) and \eqref{eq:one-rail} give
+\[H(x)=\sum_{n\ge0}\frac{H^{(n)}(\sigma)}{n!}(x-\sigma)^{n}
+=\sum_{n\ge0}\frac{m_n(\sigma)}{n!}(\sigma-x)^{n}\ \ge0 ,\]
+a sum of non-negative real numbers. So $(x-\theta)H(x)$ is real and non-negative for these
+$x$, and letting $x$ decrease to $\theta$ we get that $c(\theta)$ is real and $c(\theta)\ge0$.
+By hypothesis $\Re c(\theta)\le0$, since $\theta>\beta$ is real. Hence $c(\theta)=0$: the
+function $(z-\theta)H(z)$ tends to $0$ at $\theta$, so the meromorphic function $H$ has no pole
+at $\theta$ (\lean{removable_of_tendsto_zero}), and there is $\delta>0$ such that $H$ has no pole
+in the disk $\abs{s-\theta}<\delta$.
+
+\emph{Step 6 \textup{(}a larger disk about the first centre\textup{)}.} Put
+$\varepsilon=\min\bigl(1,\delta^{2}/(2L+2)\bigr)>0$. A point $s$ with
+$\abs{s-\sigma}<L+\varepsilon$ and $\Re s\le\theta$ satisfies $\abs{s-\theta}<\delta$: with
+$u=\theta-\Re s\ge0$ and $v=\Im s$, the inequality $(L+u)^{2}+v^{2}<(L+\varepsilon)^{2}$ gives
+$u^{2}+v^{2}<2L\varepsilon+\varepsilon^{2}-2Lu\le\varepsilon(2L+2)\le\delta^{2}$. So $H$ has no
+pole in the disk $\abs{s-\sigma}<L+\varepsilon$ (Steps~4 and~5), and by Step~3(A) the Taylor
+series of $H$ at $\sigma$ has radius of convergence at least $L+\varepsilon$.
+
+\emph{Step 7 \textup{(}two rails\textup{)}.} Let $\rho$ be a point with
+$\theta-\varepsilon<\Re\rho\le\theta$, and $z=\sigma+i\Im\rho$ (the \emph{second centre}). By
+\eqref{eq:bridge} and Step~6 the Taylor series of $H$ at $z$ has radius of convergence at least
+$L+\varepsilon$, and $H$ is holomorphic at $z$ because $\Re z=\sigma>a$. By Step~3(B), $H$ has
+no pole in the disk $\abs{s-z}<L+\varepsilon$, which contains $\rho$:
+$\abs{\rho-z}=\sigma-\Re\rho<L+\varepsilon$. With Step~4, $H$ has no pole in
+$\Re s>\theta-\varepsilon$. So $\max(\beta,\theta-\varepsilon)$ belongs to $S$ and is smaller
+than $\theta=\inf S$, a contradiction. Hence $\theta=\beta$, and the claim and the theorem are
+proved.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\figinput{fig-centres}
+\caption{The proof of \cref{thm:tworail} (schematic). $H$ has no pole to the right of the
+abscissa $\theta$. One rail (Step~5): on the real segment between $\theta$ and the first centre
+$\sigma$ the Taylor series at $\sigma$ has non-negative terms, so $\theta$ is not a pole, and
+$H$ has no pole in a disk of radius $\delta$ about $\theta$; the disk of radius $L+\varepsilon$
+about $\sigma$ is then free of poles (Step~6). Two rails (Step~7): the bridge inequality gives
+the same radius of convergence at the second centre $z=\sigma+i\omega$, which excludes a pole
+at every $\rho$ with $\theta-\varepsilon<\Re\rho\le\theta$, $\Im\rho=\omega$.}\label{fig:centres}
+\end{figure}
+
+\begin{remark}[relation to Landau's lemma, to the earlier draft and to the first form of this
+version]\label{rem:tworail}
+(a) The library declaration \lean{IsPolar.landau} of the development is a special case of
+\cref{thm:tworail}. Its hypothesis \leanx{IsPolar E r} (\cref{app:ledger}) says that $E$ is
+measurable with $\abs{E(v)}\le C_Ee^{v}$ for $v\ge0$ and that a meromorphic function $\Phi$
+equals $\int_0^{\infty}E(v)e^{(1-s)v}\dd v$ for $\Re s>2$ and satisfies
+$(z-\rho)\Phi(z)\to r(\rho)$ at every $\rho$ with $\Re\rho>0$; so the condition ``at most simple
+poles, with residue $r(\rho)$'' is built into it. Its further hypotheses are $\beta>0$,
+$\Re r(x)\ge0$ for real $x>\beta$, and $E(v)\le e^{(\beta-1)v}$ for large $v$; its conclusion
+is $r(\rho)=0$ for $\Re\rho>\beta$. This is \cref{thm:tworail} for $g(v)=e^{v}E(v)$,
+$\cM=\Phi$, with the growth exponent $a=\beta+2$, $K=\abs{C_E}$ and $C=1$. (The exponent $a=2$
+would require $\beta<2$, which \lean{IsPolar.landau} does not assume.) The Lean declaration
+\lean{IsPolar.two_rail}, deduced in this way from \lean{two_rail_function}, has the statement of
+\lean{IsPolar.landau}. The development proves that statement by Landau's lemma on the abscissa
+of convergence of a Laplace transform of one sign. The proof above does not use the abscissa of
+convergence of the integral; it uses the abscissa $\theta$ of the poles and compares Taylor
+coefficients at the centres $\sigma$ and $\sigma+i\omega$. It is the same method in the sense
+of Landau \cite{Landau1905}: derivatives of high order of a transform of one sign at a real
+point. It is not a new analytic input.
+(b) The two-rail Gram theorem of the earlier draft \cite{earlierdraft} is the two-rails step for $\cM$ formed
+with $\zeta$, where no real pole occurs, under a hypothesis on windows $[Y,Y^{3/2}]$; it was
+organised around a pole nearest to a centre, and the windows required a localisation of the
+weight $\tau^{N}e^{-\sigma\tau}$ by a Chernoff bound. The first form of this version kept that
+organisation: a first centre $\sigma$ with its nearest poles, two cases (a non-real nearest
+pole, treated with a second centre having a unique nearest pole, chosen by a countability
+argument; a real nearest pole), Cauchy estimates for $H$ minus a principal part, and an error
+term $E_N\le(C+K)\tau_0^{N+1}/(N+1)!$ for the interval $[0,\tau_0)$ on which \ref{T1} is not
+assumed. The proof above uses the same two inequalities \eqref{eq:one-rail} and reorganises the
+rest: \ref{T1} is extended to the whole half-line by a larger constant (Step~0), so that $\mu$
+is a positive measure and no error term occurs; and the nearest pole is replaced by the infimum
+$\theta$ of the abscissas to the right of which there is no pole, so that neither the
+countability argument nor the subtraction of a principal part is needed. This is the argument
+that was formalised. No error was found in the earlier proof; it was not formalised line by
+line. The one-rail step is needed because $L$-functions of real characters modulo $\qz$ are not
+known to be free of real zeros in $(1/2,1)$ independently of the conclusion.
+(c) In the two-rails step the positivity \eqref{eq:majorant} is used through the Gram matrix of
+the two rails; in the one-rail step through the sign of the Taylor coefficients at a real
+centre. A bound for a signed mean of $g$ would not make $\mu$ a positive measure.
+\end{remark}
+
+\subsection{The passage to the zeros}\label{ssec:criterion}
+
+\begin{theorem}[one-sided criterion]\label{thm:criterion}
+Assume \Imp{7}, \Cl{1} and \Cl{2}. Let $\qz\ge1$ be a natural number with $8\mid\qz$, $d_0$ a
+natural number prime to $\qz$ with $d_0\bmod8=7$, and $\beta>1/2$ real. Suppose that for every
+prime $d\equiv d_0$ modulo $\qz$ there is $y_d$ with
+\[\Rq[\qz](y)\le y^{\beta-1}\qquad\text{for all real }y\ge y_d .\]
+Then $L(\rho,\psi)\ne0$ for every Dirichlet character $\psi$ modulo $\qz$ and every $\rho\in\C$
+with $\Re\rho>\beta$ and $\rho\ne1$.
+\end{theorem}
+
+\begin{proof}
+Fix $\psi$ and $\rho$.
+
+\emph{Step 1 (the prime).} A prime $d$ with $d\equiv d_0$ modulo $\qz$ satisfies
+$d\equiv d_0\equiv7$ modulo $8$, because $8\mid\qz$, and is prime to $\qz$, because
+$\gcd(d,\qz)=\gcd(d_0,\qz)=1$. So \Imp{7} applies with $N=\qz$, $\alpha$ the class of $d_0$ and
+$H=\abs{\Im\rho}$: there is a prime $d\equiv d_0$ modulo $\qz$ such that
+\begin{equation}\label{eq:box}
+L(s,\xi\chid)\ne0\qquad\text{for all }\xi\bmod\qz\text{ and all }s\text{ with }\Re s\ge\beta,\
+\abs{\Im s}\le\abs{\Im\rho} .
+\end{equation}
+(As in the proof of \cref{lem:transform}, $\xi\chid$ is not principal and
+$\Lent(\cdot,\xi\chid)=L(\cdot,\xi\chid)$.) From here on $d$ is this prime; it is odd and prime
+to $\qz$.
+
+\emph{Step 2 (the transform).} By \cref{lem:transform}\ref{tr:growth} for $(d,\qz)$, the function
+$g=\gq[\qz]$ has $\abs{g(\tau)}\le Ke^{2\tau}\le Ke^{a\tau}$ for $\tau\ge0$, with
+$K=2(3+\abs{\cq[\qz]})$ and $a=\beta+2$ (use $(1+\tau)^{2}\le2e^{\tau}$). Let $\cM$ be the right
+side of \eqref{eq:M}. It is meromorphic on $\C$; it equals the transform of $g$ for
+$\Re s>a$, because $a>2$; and for every $s$ with $\Re s>0$ the limit $r(s)$ of $(z-s)\cM(z)$ at
+$s$ exists, with $r(s)=(n(s)-n_d(s))/(\varphi(\qz)s(1-s))$ for $s\ne1$ and $r(1)=0$. By
+\eqref{eq:box}, $n_d(s)=0$ in the box $\Re s\ge\beta$, $\abs{\Im s}\le\abs{\Im\rho}$.
+
+\emph{Step 3 (the hypotheses of \cref{thm:tworail}).} $\beta<a$. \ref{T1}: for
+$\tau\ge\tau_0=\log\max(1,y_d)$, $g(\tau)=e^{\tau}\Rq[\qz](e^{\tau})\le e^{\beta\tau}$; so
+$C=1$. \ref{T2} holds by Step~2, because $\beta>0$. \ref{T3}: let $x>\beta$ be real. The point
+$x$ lies in the box, so $n_d(x)=0$. If $x<1$, then
+$r(x)=n(x)/(\varphi(\qz)\,x\,(1-x))\ge0$, since $0<x<1$. If $x=1$, $r(x)=0$. If $x>1$, then
+$n(x)=0$, because no $\Lent(\cdot,\psi)$ vanishes at a real point $x>1$ (\Cl{1}(i)), and
+$r(x)=0$.
+
+\emph{Step 4.} By \cref{thm:tworail}, $\cM$ has no pole in $\Re s>\beta$. In particular
+$r(\rho)=0$; as $\rho\ne0,1$, this gives $n(\rho)=n_d(\rho)$, and $n_d(\rho)=0$ because $\rho$
+lies in the box. So $n(\rho)=0$: $\Lent(\rho,\psi)\ne0$, and since $\rho\ne1$,
+$L(\rho,\psi)\ne0$.
+\end{proof}
+
+\emph{Lean:} \lean{criterion}, with the statement of the declaration
+\lean{New.LFunction_ne_zero_of_primeRemainder_le} of the development (the hypothesis reads: for
+every prime $d\equiv d_0$ modulo $\qz$, $\Rq[\qz](y)\le y^{\beta-1}$ for all sufficiently large
+real $y$). It applies \lean{IsPolar.two_rail}, that is \cref{thm:tworail} with the parameters of
+Step~2 and~3 (\cref{rem:tworail}(a)), to the output of \lean{isPolar_centredResponse}.
+
+The sign in Step~3 is the place where the weights $1-\chid(n)\ge0$ of the ladder $\muq[\qz]$
+are used a second time: the residues of the transform are differences of orders of
+$L$-functions and of their twists, and the prime $d$ is chosen so that the twists contribute
+nothing in the box. The prime depends on the height of $\rho$; this is why the hypothesis is
+for every prime of the class.
+
+\subsection{Proof of Theorem R}\label{ssec:proofR}
+
+\begin{proof}[Proof of \cref{thm:R}]
+Let $N\ge1$, $\chi$ modulo $N$ and $\rho$ with $\Re\rho>1/2$ be given, with $\chi$ not
+principal or $\rho\ne1$. If $\rho=1$, then $\chi$ is not principal and $L(1,\chi)\ne0$ by
+\Cl{2}. Let $\rho\ne1$. Choose $\beta$ with $1/2<\beta<\Re\rho$, and put $\qz=18480\,N$ and
+$d_0=9240\,N-1$. Then $8\mid\qz$; $d_0\bmod8=7$ because $8\mid9240$; $\qz=2(d_0+1)$ and $d_0$
+is odd, so $\gcd(d_0,\qz)=\gcd(d_0,2)=1$; and $d_0=\qz/2-1$. For every prime $d\equiv d_0$
+modulo $\qz$, \cref{thm:onesided} with $\varepsilon=\beta-1/2$ (it uses \Imps{1}{6}, \Imp{8}
+and \Cl{3}) gives $\Rq[\qz](y)\le y^{\beta-1}$ for all large real $y$. By
+\cref{thm:criterion}, $L(\rho,\psi)\ne0$ for the character $\psi$ modulo $\qz$ induced by
+$\chi$. By \Cl{1}(iv), $L(s,\psi)=L(s,\chi)\prod_{p\mid\qz}(1-\chi(p)p^{-s})$; since $\rho\ne1$
+is not a pole of $L(\cdot,\chi)$, $L(\rho,\chi)=0$ would give $L(\rho,\psi)=0$. Hence
+$L(\rho,\chi)\ne0$.
+\end{proof}
+
+\emph{Lean:} \lean{theorem_R}, of type \lean{DirichletLNonvanishingRightOfHalf}
+(\cref{app:ledger}): for all $N\ge1$, $\chi$ modulo $N$ and $s$ with $\Re s>1/2$, if
+$\chi\ne1$ or $s\ne1$, then $L(s,\chi)\ne0$. The Lean proof is the proof above, with the same
+$\qz=18480\,N$ and $d_0=9240\,N-1$. In Lean the Imports are theorems, so \lean{theorem_R} has no
+hypothesis.
+
+\subsection{Corollaries}\label{ssec:corollaries}
+
+\begin{corollary}[zeros in the strip]\label{cor:line}
+Assume \Imps{1}{8}. Let $N\ge1$, $\chi$ a Dirichlet character modulo $N$ and $s\in\C$ with
+$0<\Re s<1$ and $L(s,\chi)=0$. Then $\Re s=1/2$. \textup{(Uses \Cl{1}--\Cl{4}.)}
+\end{corollary}
+
+\begin{proof}
+Let $\chi^{*}$ be the primitive character inducing $\chi$. By \Cl{1}(iv),
+$L(s,\chi)=L(s,\chi^{*})\prod_{p\mid N}(1-\chi^{*}(p)p^{-s})$, and the factors do not vanish for
+$\Re s>0$, because $\abs{\chi^{*}(p)p^{-s}}<1$; so $L(s,\chi^{*})=0$. Since $s\ne1$,
+\cref{thm:R} for $\chi^{*}$ gives $\Re s\le1/2$. By \Cl{4}(i), $L(1-s,\overline{\chi^{*}})=0$,
+and $1-s\ne1$; \cref{thm:R} for $\overline{\chi^{*}}$ gives $\Re(1-s)\le1/2$. Hence
+$\Re s=1/2$.
+\end{proof}
+
+\emph{Lean:} \lean{zeros_on_line}, of type \lean{DirichletLZerosOnLine}, proved in this way from
+\lean{theorem_R}; \Cl{4}(i) enters through the completed $L$-function and its gamma factor,
+which does not vanish for $\Re s>0$.
+
+\begin{corollary}[the case of $\zeta$]\label{cor:zeta}
+Assume \Imps{1}{8}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item\label{zeta:i} $\zeta(s)\ne0$ for $\Re s>1/2$, $s\ne1$.
+\item\label{zeta:ii} Let $s\in\C$ with $\zeta(s)=0$ and $s\ne1$, and suppose that $s$ is not of
+the form $-2(n+1)$ with a natural number $n\ge0$. Then $\Re s=1/2$.
+\end{enumerate}
+Part \ref{zeta:ii} is the statement that Mathlib names \lean{RiemannHypothesis}. It contains
+the assertion that $\zeta$ has no zero with $\Re s\le0$ other than the trivial zeros
+$-2,-4,\dots$, and the assertion that every zero with $0<\Re s<1$ has $\Re s=1/2$.
+\textup{(Uses \Cl{1}--\Cl{3} and \Cl{4}(ii).)}
+\end{corollary}
+
+\begin{proof}
+\ref{zeta:i} The case $N=1$ of \cref{thm:R}: the only character modulo $1$ is principal, and
+its $L$-function is $\zeta$.
+\ref{zeta:ii} Since $\zeta(0)=-1/2$ (\Cl{4}(ii)), $s\ne0$; so $s$ is none of the numbers
+$0,-2,-4,\dots$, and by the functional equation (\Cl{4}(ii)) $\zeta(1-s)=0$. Moreover
+$1-s\ne1$. By \ref{zeta:i} for $s$ and for $1-s$, $\Re s\le1/2$ and $\Re(1-s)\le1/2$. Hence
+$\Re s=1/2$. In particular, a zero with $\Re s\le0$ that is not a trivial zero would give, by
+the functional equation, a zero $1-s$ with $\Re(1-s)\ge1$, which is excluded.
+\end{proof}
+
+\emph{Lean:} \lean{zeta_zeros_on_line}, of type \lean{RiemannZetaZerosOnLine}, proved in this way
+from \lean{theorem_R}: for $s\ne0$ Mathlib has $\zeta(s)=\Lambda(s)/\Gamma_{\R}(s)$ with the
+completed zeta function $\Lambda$, the gamma factor vanishes in Mathlib's convention exactly at
+its poles $0,-2,-4,\dots$, and $\Lambda(1-s)=\Lambda(s)$. In the first form of this version the
+corollary asserted \ref{zeta:i} and the statement for $0<\Re s<1$ only, which is weaker than
+Mathlib's \lean{RiemannHypothesis}; part \ref{zeta:ii} and the step through the functional
+equation of $\zeta$ were added after the formalisation.
+
+\subsection{The final statements in the terms of Mathlib}\label{ssec:final}
+These corollaries correspond to the declarations \lean{New.zeros_on_line} and
+\lean{New.zeta_zeros_on_line} of the file \rpath{New/Main.lean} and to the five declarations
+of \rpath{Main.lean} of the development, whose types are Mathlib's \lean{RiemannHypothesis}
+and the four propositions defined in the file \rpath{Statements.lean} of the development. The
+package \texttt{TwinLadder} contains five declarations with the same five types, deduced from
+\lean{theorem_R}, \lean{zeros_on_line} and \lean{zeta_zeros_on_line}; that the types are the same
+is checked by Lean (\cref{ssec:statements}). So the comparison with the Mathlib forms, with
+their conventions for the values of $\zeta$ and $L$ at poles, which the first form of this
+version left open, is made by the type checker: \cref{thm:R} is
+\lean{DirichletLNonvanishingRightOfHalf}, \cref{cor:line} is \lean{DirichletLZerosOnLine} (and
+its restriction to primitive characters is \lean{PrimitiveDirichletLZerosOnLine}), and
+\cref{cor:zeta}\ref{zeta:ii} is \lean{RiemannZetaZerosOnLine}, which is the proposition
+\lean{RiemannHypothesis} of Mathlib.
+
+Like \cref{thm:R}, the corollaries are stated here under the Imports; this manuscript does not
+assert their conclusions in its own voice. What the machine check establishes is that the
+Lean kernel accepts the five statements from the Imports, which are theorems of
+\texttt{grh-lean} accepted by the same build.

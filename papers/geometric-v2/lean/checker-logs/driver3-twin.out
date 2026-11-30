@@ -1,0 +1,23 @@
+2026-11-30T03:33:23Z cmp-build2 UNIT rh-cmp-build2-1130033323
+2026-11-30T03:33:33Z cmp-build2 DONE unit=rh-cmp-build2-1130033323 systemd_MemoryPeak=16871424 EXIT 0 WALL_SECONDS 8.8 CGROUP_MEMORY_PEAK_BYTES 1090166784 
+2026-11-30T03:33:33Z cmp-grh UNIT rh-cmp-grh-1130033333
+2026-11-30T03:36:49Z cmp-grh DONE unit=rh-cmp-grh-1130033333 systemd_MemoryPeak=16904192 EXIT 0 WALL_SECONDS 190.5 CGROUP_MEMORY_PEAK_BYTES 12976021504 
+2026-11-30T03:36:49Z cmp-twin UNIT rh-cmp-twin-1130033649
+2026-11-30T03:39:19Z cmp-twin DONE unit=rh-cmp-twin-1130033649 systemd_MemoryPeak=17543168 EXIT 0 WALL_SECONDS 146.9 CGROUP_MEMORY_PEAK_BYTES 10296254464 
+2026-11-30T03:39:19Z cmp-neg UNIT rh-cmp-neg-1130033919
+2026-11-30T03:42:00Z cmp-neg DONE unit=rh-cmp-neg-1130033919 systemd_MemoryPeak=17305600 EXIT 1 WALL_SECONDS 159.0 CGROUP_MEMORY_PEAK_BYTES 10291048448 
+2026-11-30T03:42:00Z twin-conleche UNIT rh-twin-conleche-1130034200
+2026-11-30T03:44:05Z twin-conleche DONE unit=rh-twin-conleche-1130034200 systemd_MemoryPeak=16756736 EXIT 0 WALL_SECONDS 120.8 CGROUP_MEMORY_PEAK_BYTES 5890125824 
+2026-11-30T03:44:05Z twin-conron UNIT rh-twin-conron-1130034405
+2026-11-30T03:45:21Z twin-conron DONE unit=rh-twin-conron-1130034405 systemd_MemoryPeak=18571264 EXIT 0 WALL_SECONDS 74.4 CGROUP_MEMORY_PEAK_BYTES 7672332288 
+2026-11-30T03:45:21Z twin-leanchecker-fromexport UNIT rh-twin-leanchecker-fromexport-1130034521
+2026-11-30T04:26:32Z twin-leanchecker-fromexport DONE unit=rh-twin-leanchecker-fromexport-1130034521 systemd_MemoryPeak=18522112 EXIT 0 WALL_SECONDS 2466.9 CGROUP_MEMORY_PEAK_BYTES 6641594368 
+2026-11-30T04:26:32Z twin-leanchecker-permodule UNIT rh-twin-leanchecker-permodule-1130042632
+2026-11-30T04:26:42Z twin-leanchecker-permodule DONE unit=rh-twin-leanchecker-permodule-1130042632 systemd_MemoryPeak=16515072 EXIT 0 WALL_SECONDS 6.4 CGROUP_MEMORY_PEAK_BYTES 5244223488 
+2026-11-30T04:26:42Z twin-paranoid-permodule UNIT rh-twin-paranoid-permodule-1130042642
+2026-11-30T04:26:52Z twin-paranoid-permodule DONE unit=rh-twin-paranoid-permodule-1130042642 systemd_MemoryPeak=16592896 EXIT 0 WALL_SECONDS 6.8 CGROUP_MEMORY_PEAK_BYTES 5016334336 
+2026-11-30T04:26:52Z twin-lean4lean-permodule UNIT rh-twin-lean4lean-permodule-1130042652
+2026-11-30T04:26:57Z twin-lean4lean-permodule DONE unit=rh-twin-lean4lean-permodule-1130042652 systemd_MemoryPeak=262144 EXIT 1 WALL_SECONDS 2.9 CGROUP_MEMORY_PEAK_BYTES 633389056 
+2026-11-30T04:26:58Z twin-leanchecker-fresh UNIT rh-twin-leanchecker-fresh-1130042657
+2026-11-30T05:10:35Z twin-leanchecker-fresh DONE unit=rh-twin-leanchecker-fresh-1130042657 systemd_MemoryPeak=16162816 EXIT 0 WALL_SECONDS 2615.4 CGROUP_MEMORY_PEAK_BYTES 3149197312 
+2026-11-30T05:10:35Z QUEUE-DONE q-twin3.txt

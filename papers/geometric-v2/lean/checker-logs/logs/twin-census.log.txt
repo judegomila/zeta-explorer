@@ -1,0 +1,42 @@
+LABEL twin-census
+CWD /work/twin
+CMD bash /checkers/census.sh /checkers/exports/twin.ndjson
+ENV LEAN_NUM_THREADS=2 stack=8192
+START 2026-11-30T05:10:43Z
+----- output
+file /checkers/exports/twin.ndjson
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"eb6cafb7290e8bd5f2937522d8d804f58f02bafc","version":"4.35.0"}}}
+records by first key:
+73644597 app
+      3 axiom
+    632 bvar
+ 626167 const
+  36447 def
+2156422 forallE
+4309497 ie
+  13100 il
+1426416 in
+   2662 inductive
+      1 meta
+     81 opaque
+      4 quot
+ 177447 thm
+axiom records:
+{"axiom":{"isUnsafe":false,"levelParams":[],"name":2770,"type":14045}}
+{"axiom":{"isUnsafe":false,"levelParams":[2],"name":3159,"type":16311}}
+{"axiom":{"isUnsafe":false,"levelParams":[2],"name":5098,"type":39115}}
+"axiom":{"isUnsafe":false,"levelParams":[],"name":2770,"type":14045
+"axiom":{"isUnsafe":false,"levelParams":[2],"name":3159,"type":16311
+"axiom":{"isUnsafe":false,"levelParams":[2],"name":5098,"type":39115
+axiom name index 2770 = propext
+axiom name index 3159 = Quot.sound
+axiom name index 5098 = Classical.choice
+----- end
+EXIT 0
+END 2026-11-30T05:11:07Z
+WALL_SECONDS 24.3
+CGROUP_MEMORY_PEAK_BYTES 1631936512
+CGROUP_FINAL_anon 1191936
+CGROUP_FINAL_file 1142722560
+CPU_USAGE usage_usec 25381379
+UNIT rh-twin-census-1130051043 systemd_MemoryPeak=17788928

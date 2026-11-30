@@ -1,0 +1,293 @@
+\section{The Imports}\label{sec:imports}
+
+This section fixes the notation for the objects of \texttt{grh-lean} that occur in the
+Imports, says which of their properties are used (\cref{ssec:opaque}), states the eight
+Imports with their Lean names (\cref{ssec:list}), the further declarations of
+\texttt{grh-lean} that the formal proofs reference (\cref{ssec:further}) and the four Classical
+facts (\cref{ssec:classical}). The Lean text of each Import is in \cref{app:ledger}. All names are in
+the namespace \lean{New}; \lean{D.foo} abbreviates \lean{New.Data.foo}.
+
+\subsection{Parameters and data}\label{ssec:data}
+
+\begin{definition}[parameters; \lean{New.Parameters}]\label{def:parameters}
+\emph{Parameters} $P$ are a natural number $\qz$ with $18480\mid\qz$ and a prime $d$ with
+$\qz\mid2(d+1)$ and $\qz\nmid d+1$. (Then $\qz\ge1$, because $0\nmid2(d+1)$; $d\equiv\qz/2-1$ modulo $\qz$; since $16\mid\qz$,
+$d\equiv7$ modulo $8$; and $d$ is odd and prime to $\qz$.)
+\end{definition}
+
+The assertions in parentheses: $d+1\equiv\qz/2$ modulo $\qz$ is the only class whose double
+vanishes and which is not zero; $8\mid\qz/2$ gives $d\equiv-1$ modulo $8$; and a common prime
+factor $p$ of $d$ and $\qz$ would be $p=d$, with $d\mid2(d+1)$, which is impossible for a prime
+$d\equiv7$ modulo $8$. Conversely, for $\qz$ with $18480\mid\qz$ and a prime
+$d\equiv\qz/2-1$ modulo $\qz$, the pair $(\qz,d)$ forms parameters.
+
+\begin{definition}[data: the part used; \lean{New.Data}]\label{def:data}
+For parameters $P$, \emph{data} $D$ are a term of the structure \lean{New.Data} of
+\texttt{grh-lean}, which has 42 fields \cite[Definition of the data]{readers}. The reduction
+uses the following fields and derived numbers, and no others.
+\begin{enumerate}[label=\textup{(D\arabic*)},leftmargin=2.8em]
+\item\label{D:scales} Natural numbers \leanx{natX}, \leanx{natX\tsub{1}}, \leanx{natB} and reals
+\leanx{logX}, \leanx{logX\tsub{1}}, \leanx{logB} with $\exp(\leanx{logX})=\leanx{natX}$ and likewise
+for the other two (fields \leanx{exp\_logX}, \leanx{exp\_logX\tsub{1}}, \leanx{exp\_logB}). We write
+$x=\exp(\leanx{logX})$, $\xone=\exp(\leanx{logX\tsub{1}})$, $\Lb=\leanx{logB}$ and $b=e^{\Lb}$, as the
+development does (\lean{D.x}, \leanx{D.x\tsub{1}}, \lean{D.b}); so $x,\xone,b$ are positive
+integers. The natural number $a=\leanx{natX}\cdot\leanx{natB}$ is \lean{D.a}.
+\item\label{D:m} A natural number $m$ with $e^{\leanx{logX}/2}\le m\le2e^{\leanx{logX}/2}$, that
+is $\sqrt x\le m\le2\sqrt x$ (field \leanx{m\_mem}).
+\item\label{D:places} A finite group $\PhiE$ (the infinite places of a CM field, with the group
+structure of a Galois group), of order $f$ (\lean{D.f}); a group homomorphism from $\PhiE$ to
+$(\Z/\qz)^{\times}$, the \emph{class} (\lean{placeClass}); the set $\Phia$ of elements of class
+$1$ (\lean{D.aPlaces}), which contains the unit element; a subset $\Phib\subseteq\PhiE$
+(\lean{D.bPlaces}); and for every integer $\nu$ an element $[\nu]\in\PhiE$
+(\lean{placeOfInt}).
+\item\label{D:tower} A natural number $t_D$ (\leanx{towerDeg D.towerExp}) with
+$t_D\le\#\Phib\cdot\Lb$ (field \leanx{towerDeg\_le\_card\_bPlaces\_mul}).
+\item\label{D:weight} A function $\wt\colon\PhiE\to\N$, the \emph{weight} (\lean{D.weight}).
+\item\label{D:sums} For real $y$ and $\tau\in\PhiE$ the \emph{prime sum}
+\[\sfin(y,\tau)=\sum_{1\le\nu\le a}\lam[1](\nu)\,\pos{\frac{y}{\nu}-\wt\bigl([-\nu]\cdot\tau\bigr)}\]
+(\lean{D.primeSum}); the \emph{expected value}
+$\smain=a\bigl(\log a-\frac1f\sum_{\tau\in\PhiE}\log\wt(\tau)+\cq[1]\bigr)$
+(\lean{D.mainPrimeSum}); and the \emph{total remainder}
+$\remn=\sum_{\tau\in\Phia}\bigl(\sfin(a,\tau)-\smain\bigr)$ (\lean{D.totalRemainder}). Here
+$\lam[1]$ and $\cq[1]$ are formed with the prime $d$ of the parameters.
+\item\label{D:unit} The \emph{error unit} $\errunit=f\,a\,\Lb^{3}$ (\lean{D.errorUnit}, an
+abbreviation with this definition).
+\end{enumerate}
+\end{definition}
+
+\subsection{The objects that are not reproduced}\label{ssec:opaque}
+\Imps{1}{4} speak of the following objects of the development. Their definitions occupy
+Parts~P1 to~P7 of the reader's edition and are not reproduced. The reduction uses only the
+properties listed.
+\begin{enumerate}[label=\textup{(O\arabic*)},leftmargin=2.8em]
+\item\label{O:main} A real number $\hmain$, the \emph{main amount} (\lean{D.mainAmount}). Used:
+its sign, \Imp{8}\ref{J8:main}.
+\item\label{O:spaces} A finite-dimensional complex vector space $V_{\mathrm{ram}}$, the
+\emph{ramified source forms} (\lean{D.ramifiedSourceForms}), of dimension $\dram$, with a
+subset $V_{\mathrm{ram}}^{\mathrm{int}}$ (\lean{D.integralRamified}: the forms integral at every
+$\iota$); a finite-dimensional complex vector space $V_T$, the \emph{target forms}
+(\lean{D.targetForms}), of dimension $\dimT$ (\lean{D.targetDim}). Used: that these are complex
+vector spaces, and that $V_T$ has finite dimension. The latter is a theorem of
+\texttt{grh-lean} (an instance); it is counted among the Imports as \Imp{8}\ref{J8:fin}. For
+$V_{\mathrm{ram}}$ only the number $\dram$ is used (in Lean \lean{finrank}, which is defined for
+every vector space).
+\item\label{O:maps} A finite group $\Gbar$ (\lean{D.chosenGL}) and, for $\gamma\in\Gbar$, a
+$\C$-linear map $\nP{\gamma}\colon V_{\mathrm{ram}}\to V_T$, the \emph{normalised Poincar\'e
+map} (\lean{D.normalizedPoincare}). Used: linearity.
+\item\label{O:lattice} A twisted lattice on $V_T$ in the sense of \cref{def:twisted}, the
+\emph{target lattice} (\lean{D.targetLattice}); its map $\Th{1}$ is the chain of $m$ theta
+lifts for the trivial twist (\leanx{D.\(\Theta\) 1}). Used: \cref{def:twisted} and
+\Imp{8}\ref{J8:norm}.
+\end{enumerate}
+The numbers $f$, $a$, $\Lb$, $b$, $m$, $\remn$ in \Imps{1}{4} are those of \cref{def:data}.
+Throughout, $\loss=f\,a\,\Lb^{4}$.
+
+\subsection{The list}\label{ssec:list}
+
+\begin{import}[Theorem A(a): short integral forms span]\label{imp:J1}
+\emph{Lean name:} \lean{New.Data.span_short_integralRamified_eq_top}.
+For all parameters $P$ and data $D$: the $\C$-span of the set of all
+$\phi\in V_{\mathrm{ram}}^{\mathrm{int}}$ such that, for all $\gamma\in\Gbar$ and all ring
+automorphisms $\sigma$ of $\C$,
+\[\bigl(\Th{1}(\nP{\gamma}\phi)\bigr)\!.\lean{normSqAt}\ \sigma\ \le\
+\exp\bigl(\hmain-m\cdot\remn+f\,a\,\Lb^{4}\bigr),\]
+is $V_{\mathrm{ram}}$. \textup{(}The left side is the squared norm at $\sigma$ of the form
+$\Th{1}(\nP{\gamma}\phi)$ as the development defines it for forms; by \Imp{8}\ref{J8:norm} it
+equals $\nsq{\Th{1}(\nP{\gamma}\phi)}{\sigma}$ of \cref{def:twisted} for the target
+lattice.\textup{)} File \rpath{New/Reduction/ShortAndEnough.lean}.
+\end{import}
+
+\begin{import}[Theorem A(b): the index]\label{imp:J2}
+\emph{Lean name:} \lean{New.Data.indexLe_normalizedPoincare}.
+Let $D$ be data, $\mathcal G$ a finite subset of $\Gbar$, $n$ a natural number and
+$y_1,\dots,y_n\in V_T$. If for every $i$ there is $\gamma\in\mathcal G$ with
+$y_i\in\nP{\gamma}(V_{\mathrm{ram}}^{\mathrm{int}})$, then $y$ has index at most
+$\#\mathcal G\cdot\dram\cdot(2\,\errunit)$ in the target lattice. Same file.
+\end{import}
+
+\begin{import}[Theorem B: enough forms]\label{imp:J3}
+\emph{Lean name:} \lean{New.Data.enough_forms}.
+For data $D$: $0<\dimT$, and there is a finite set $\mathcal G\subseteq\Gbar$ with
+\[\#\mathcal G\cdot\dram\le5\,\dimT\log(1+2b^{2})\qquad\text{and}\qquad
+(1-4/b^{2})\cdot\dimT\le\dim_{\C}\sum_{\gamma\in\mathcal G}\range(\nP{\gamma}).\]
+Same file.
+\end{import}
+
+\begin{import}[Theorem C: integral forms are long]\label{imp:J4}
+\emph{Lean name:} \lean{New.Data.integral_forms_long}.
+Let $D$ be data, $n$ a natural number, $y_1,\dots,y_n\in V_T$ and $\delta,c$ reals. If $y$ is
+linearly independent over $\C$, $(1-4/b^{2})\cdot\dimT\le n$, $y$ has index at most $\delta$ and
+$y$ has covolume at most $c$ in the target lattice, then
+\[\dimT\cdot\bigl(\hmain-3\,(f\,a\,\Lb^{4})\bigr)\le c+2\,\delta .\]
+File \rpath{New/Determinant/Twist/LongForms.lean}.
+\end{import}
+
+\begin{import}[existence of data]\label{imp:J5}
+\emph{Lean name:} \lean{New.eventually_exists_data}.
+Let $P$ be parameters and $\varepsilon$ real with $0<\varepsilon<1/100$. For all sufficiently
+large natural numbers $x$ there exist data $D$ for $P$ with
+$\leanx{natX}=x$, $x^{\varepsilon/6}-1\le\leanx{logX\tsub{1}}$ and
+$x^{\varepsilon}\le\Lb\le x^{\varepsilon}+1$. \textup{(}The Lean statement has four further
+clauses, on \leanx{natX\tsub{1}}, \leanx{natB}, $m$ and $r$, which are not used.\textup{)} File
+\rpath{New/Reduction/Data/Existence.lean}.
+\end{import}
+
+\begin{import}[prime number theorem for $R_{d,q}$]\label{imp:J6}
+\emph{Lean name:} \lean{New.eventually_abs_primeRemainder_le}.
+Let $d$ be a prime with $d\ne2$, $q\ge1$ a natural number prime to $d$, and $B$ a natural
+number. Then for all sufficiently large real $y$: $\abs{\Rq(y)}\le1/(\log y)^{B}$. File
+\rpath{New/Reduction/Zeros/PrimeNumberTheorem.lean}.
+\end{import}
+
+\begin{import}[choice of the prime]\label{imp:J7}
+\emph{Lean name:} \lean{New.exists_entireL_quadTwist_ne_zero}.
+Let $N\ge1$ be a natural number, $\beta$ and $H$ real with $1/2<\beta$, and $\alpha$ a unit of
+$\Z/N$. Suppose that every prime $d$ with $d=\alpha$ in $\Z/N$ satisfies $d\bmod8=7$ and is
+prime to $N$. Then there is a prime $d$ with $d=\alpha$ in $\Z/N$ such that for every Dirichlet
+character $\xi$ modulo $N$ and every $s\in\C$ with $\beta\le\Re s$ and $\abs{\Im s}\le H$:
+$\Lent(s,\xi\chid)\ne0$. File \rpath{Lib/Analytic/QuadraticTwist.lean} (the library of the
+development).
+\end{import}
+
+\begin{import}[ten lemmas on the data]\label{imp:J8}
+For all parameters $P$ and data $D$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item\label{J8:scales} \lean{Data.scale_inequalities}: $10^{12}\,c_P\le\log\Lb$,
+$100\log\Lb\le\leanx{logX}$, $10^{6}\,\leanx{logX}\le\leanx{logX\tsub{1}}$,
+$10^{6}\,\leanx{logX\tsub{1}}\le\Lb$ and $6\log\leanx{logX\tsub{1}}\le\log\Lb$, where
+$c_P=\lean{P.constantBound}$ is a real number that depends on $P$ only;
+\item\label{J8:const} \lean{Data.le_constantBound}: $64\le c_P$ \textup{(}and $\qz\le c_P$,
+$d\le c_P$, $\varphi(\qz)\le c_P$\textup{)};
+\item\label{J8:a} \lean{Data.cast_a}: $a=x\cdot b$ as real numbers;
+\item\label{J8:weight} \lean{Data.cast_weight}: for $\tau\in\PhiE$, as real numbers,
+$\wt(\tau)=a/x$ if $\tau\in\Phib$ and $\wt(\tau)=a/\xone$ otherwise;
+\item\label{J8:carda} \lean{Data.card_aPlaces}: $\#\Phia=t_D$;
+\item\label{J8:f} \lean{Data.f_eq_card_aPlaces_mul}: $f=\#\Phia\cdot\varphi(\qz)$;
+\item\label{J8:count} \lean{Data.card_filter_mem_bPlaces}: for every natural number $\nu$,
+the number of $\tau\in\Phia$ with $[-\nu]\cdot\tau\in\Phib$ is $\#\Phib$ if $\nu\equiv1$ modulo
+$\qz$ and $0$ otherwise;
+\item\label{J8:main} \lean{Data.mainAmount_nonneg}: $0\le\hmain$;
+\item\label{J8:norm} \lean{Data.normSqAt_targetLattice}: for $y\in V_T$ and a ring automorphism
+$\sigma$ of $\C$, the number $\nsq{\Th{1}y}{\sigma}$ of \cref{def:twisted} for the target
+lattice equals $(\Th{1}y).\lean{normSqAt}\ \sigma$, the squared norm at $\sigma$ of the form
+$\Th{1}y$;
+\item\label{J8:fin} the space $V_T$ of target forms is a complex vector space of finite
+dimension; this is the instance\newline
+{\footnotesize\leanx{New.Data.instFiniteComplexSubtypeFormERowIndexTypeKernelParamWMemSubmodulePrincipalForms}}.
+\textup{(}The
+instance has a proof-valued argument, the declaration \lean{Data.hasGap_signsY_paramW}, which
+the formal proofs therefore reference as well.\textup{)}
+\end{enumerate}
+Files \rpath{New/Reduction/Data/Magnitudes.lean} \textup{(a)--(d)},
+\rpath{New/Reduction/PrimeSums.lean} \textup{(e)--(h)},
+\rpath{New/Reduction/IntegralTargetForms.lean} \textup{(i)},
+\rpath{New/UpperBound/Objects/Rows.lean} \textup{(j)}.
+\end{import}
+
+Item \ref{J8:fin} was listed in the first form of this version as a property read from the
+types (\cref{ssec:opaque}); the formalisation showed that it is a theorem of the development
+that the proof of \cref{prop:star} uses (a spanning set contains a basis; a linearly
+independent family has at most $\dimT$ members), so it is an Import. Its Lean text, at line~508
+of the file named, is \texttt{instance \{V : Space D.E D.RowIndex s\} : Module.Finite C
+(D.principalForms V)}; it is not among the entries of \cref{app:ledger}.
+
+\Imps{1}{4} carry the arithmetic of the development: according to the reader's edition
+\cite{readers}, Theorem~A rests on a seesaw identity and on the size and divisibility of
+derivatives of theta functions of CM elliptic curves (its Parts P2--P4), Theorem~B on a second
+moment of Poincar\'e series (P5, P6, P10), and Theorem~C on a product formula for a Gram
+determinant with a twist for each prime, an exchange identity, and congruences and Galois
+representations (P7--P9). \Imp{6} is classical in content (a prime number theorem in a
+residue class for a fixed modulus); \Imp{7} is a weak zero-density statement for quadratic
+twists. \Imp{8} consists of bookkeeping lemmas; items \ref{J8:scales}--\ref{J8:f} and
+\ref{J8:main} have proofs of a few lines in the development. \Imp{6} depends, inside
+\texttt{grh-lean}, on the development's own proof of the transform formula \eqref{eq:M}
+(\lean{integral_primeRemainder}) and on its own floor step (\lean{abs_primeRemainder_sub_le}),
+two statements that \cref{lem:transform,lem:floor} prove again; the formal proofs of this
+manuscript do not reference these two declarations, and the dependency check finds them only
+inside the proof of \Imp{6} (\cref{ssec:deps}). The Import is used as a whole.
+
+\subsection{Further declarations of \texttt{grh-lean} referenced by the formal proofs}\label{ssec:further}
+The text of \cref{sec:framework,sec:onesided,sec:zeros} uses the Imports and the Classical
+facts. The Lean proofs reference $31$ theorems of \texttt{grh-lean}
+(\cref{ssec:deps} gives the list printed by the checker). Of these, $18$ are the declarations
+of \Imps{1}{8} ($7$ for \Imps{1}{7}, $9$ for items (a)--(i) of \Imp{8}, and the instance of item
+(j) with its proof argument). The other $13$ are not Imports in the sense of
+\cref{ssec:list}; they are statements that the text proves in a line or cites as classical:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item \lean{New.TwistedLattice.IndexLe.mono}: the remark after \cref{def:twisted};
+\item \lean{New.lambdaKResidueClass_nonneg}, \lean{New.lambdaKResidueClass_le_two_mul_vonMangoldt}:
+$0\le\lam\le2\Lambda$ (\cref{def:remainder}(i));
+\item \lean{New.chiK_eq_legendreSym}, \lean{New.quadTwist_apply}, \lean{New.quadTwist_ne_one}: the
+character $\chid$ of the development is the Legendre symbol, the values of $\psi\chid$, and
+that $\psi\chid$ is not principal;
+\item \lean{New.LSeriesHasSum_mul_vonMangoldt}, \lean{New.analyticAt_entireL},
+\lean{New.entireL_ne_zero}, \lean{New.analyticOrderNatAt_entireL_eq_zero_iff},
+\lean{New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt}: \Cl{1}(i),~(ii) and \Cl{2} for
+the function $\Lent$, which Mathlib does not state in this form (the Dirichlet series of the
+logarithmic derivative; $\Lent$ is entire; $\Lent(s,\chi)\ne0$ for $\Re s\ge1$; the order of
+vanishing is $0$ exactly where $\Lent\ne0$; $(\Lent)'/\Lent$ has simple poles with residue the
+order). The third of these is stated in the library for $\Re s\ge1$, which for $\Re s=1$,
+$s\ne1$ is more than \Cl{1} and \Cl{2} say; the formal proofs use it at $s=1$ and at real
+points $s\ge1$ only;
+\item \lean{New.laplace_pow}, \lean{New.integrableOn_laplace_of_abs_le}: two elementary integrals
+($\int_0^{\infty}v^{k}e^{-sv}\dd v=k!/s^{k+1}$, and integrability of $E(v)e^{(1-s)v}$ for
+$\abs{E(v)}\le Ce^{v}$, $\Re s>2$).
+\end{enumerate}
+The formal proofs also use the following fields of the structures of the development, which
+are part of \cref{def:parameters,def:data,def:twisted}: the three fields of \lean{New.Parameters};
+\leanx{Data.exp\_logX}, \leanx{Data.m\_mem}, \leanx{Data.towerDeg\_le\_card\_bPlaces\_mul}
+(\ref{D:scales}, \ref{D:m}, \ref{D:tower}); and \lean{TwistedLattice.posDef_gramMatrix}
+($\Gamma$ is positive definite).
+
+\subsection{Classical facts}\label{ssec:classical}
+The following are theorems of the classical theory, cited and not proved here. Mathlib and
+the library of \texttt{grh-lean} contain formal versions of them. The formal proofs use those
+versions; they are named after \Cl{4}, and they are theorems accepted by the build of
+\cref{sec:formal}.
+
+\begin{classical}[Dirichlet $L$-functions]\label{cl:C1}
+Let $\chi$ be a Dirichlet character modulo $N\ge1$. \textup{(i)} The series
+$L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}$ converges absolutely for $\Re s>1$, has no zero there, and
+satisfies $-L'(s,\chi)/L(s,\chi)=\sum_{n\ge1}\Lambda(n)\chi(n)n^{-s}$ there. \textup{(ii)} If
+$\chi$ is not principal, $L(s,\chi)$ extends to an entire function. If $\chi$ is principal,
+$L(s,\chi)$ extends to a meromorphic function on $\C$ whose only pole is a simple pole at
+$s=1$; so $\Lent(s,\chi)=(s-1)L(s,\chi)$ is entire, and $\Lent(1,\chi)\ne0$. \textup{(iii)}
+$\overline{L(\bar s,\chi)}=L(s,\bar\chi)$. \textup{(iv)} If $\chi$ modulo $N$ and $\psi$ modulo
+$N'$, $N\mid N'$, satisfy $\psi(n)=\chi(n)$ for $n$ prime to $N'$, then
+$L(s,\psi)=L(s,\chi)\prod_{p\mid N'}(1-\chi(p)p^{-s})$ as meromorphic functions.
+\textup{(v)} For $n$ prime to $q$: $\frac1{\varphi(q)}\sum_{\psi\bmod q}\psi(n)$ equals $1$ if
+$n\equiv1$ modulo $q$ and $0$ otherwise. \cite[Chapters 1, 4, 9]{Davenport}
+\end{classical}
+
+\begin{classical}[Dirichlet]\label{cl:C2}
+$L(1,\chi)\ne0$ for every non-principal Dirichlet character $\chi$.
+\cite[Chapters 1, 4]{Davenport}
+\end{classical}
+
+\begin{classical}[Chebyshev]\label{cl:C3}
+There is an absolute constant $C_0$ with $\sum_{n\le N}\Lambda(n)\le C_0N$ for all $N\ge1$.
+\cite[Chapter 7]{Davenport}
+\end{classical}
+
+\begin{classical}[functional equation]\label{cl:C4}
+\textup{(i)} Let $\chi$ be a primitive Dirichlet character modulo $N$. If $0<\Re s<1$ and
+$L(s,\chi)=0$, then $L(1-s,\bar\chi)=0$. \textup{(ii)} $\zeta(0)=-1/2$. If $\zeta(s)=0$,
+$s\ne1$, and $s$ is not one of the numbers $0,-2,-4,\dots$, then $\zeta(1-s)=0$.
+\textup{(}With $\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$, the completed function
+$\Gamma_{\R}(s)\zeta(s)$ is invariant under $s\mapsto1-s$; $\Gamma_{\R}$ has no zeros, and its
+poles are the points $0,-2,-4,\dots$\textup{)} \cite[Chapters 8, 9]{Davenport}
+\end{classical}
+
+\emph{The formal versions used.} \Cl{1}(i),~(ii): the declarations of the library of
+\texttt{grh-lean} listed in \cref{ssec:further}(iii),~(iv). \Cl{1}(iii) is not in Mathlib for
+\lean{DirichletCharacter.LFunction} and is not taken from \texttt{grh-lean}; it is proved in the
+formalisation (\lean{conj_LFunction} for $\Re s>1$ from the Dirichlet series, then
+\lean{conj_entireL} by the identity theorem), so it is not an input of the formal proof.
+\Cl{1}(iv): Mathlib's \lean{DirichletCharacter.LFunction_changeLevel}. \Cl{2}: Mathlib's
+\lean{DirichletCharacter.LFunction_ne_zero_of_one_le_re} (used at $s=1$) and
+\lean{New.entireL_ne_zero}. \Cl{3}: Mathlib's \lean{Chebyshev.psi_le_const_mul_self}, with the
+constant $C_0=\log4+4$. \Cl{4}(i): Mathlib's
+\lean{DirichletCharacter.IsPrimitive.completedLFunction_one_sub} and
+\lean{DirichletCharacter.LFunction_eq_completed_div_gammaFactor}. \Cl{4}(ii): Mathlib's
+\lean{riemannZeta_zero}, \lean{riemannZeta_def_of_ne_zero}, \lean{completedRiemannZeta_one_sub}
+and \leanx{Gamma\(\mathbb{R}\)\_eq\_zero\_iff}.

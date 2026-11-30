@@ -1,0 +1,132 @@
+% preamble.tex -- geometric-v2.
+% (one counter for all statements; Imports and Hypotheses numbered separately).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=29mm,right=33mm,top=27mm,bottom=27mm,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\tolerance=1800
+\emergencystretch=3em
+\hfuzz=0.6pt
+\allowdisplaybreaks[1]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{R}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{import}{Import}
+\renewcommand{\theimport}{J\arabic{import}}
+\newtheorem{classical}{Classical fact}
+\renewcommand{\theclassical}{C\arabic{classical}}
+\newtheorem{hypothesis}{Hypothesis}
+\renewcommand{\thehypothesis}{H\arabic{hypothesis}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\AtBeginEnvironment{lemma}{\crefalias{theorem}{lemma}}
+\AtBeginEnvironment{proposition}{\crefalias{theorem}{proposition}}
+\AtBeginEnvironment{corollary}{\crefalias{theorem}{corollary}}
+\AtBeginEnvironment{definition}{\crefalias{theorem}{definition}}
+\AtBeginEnvironment{remark}{\crefalias{theorem}{remark}}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{maintheorem}{Theorem}{Theorems}
+\crefname{import}{Import}{Imports}
+\crefname{classical}{Classical fact}{Classical facts}
+\crefname{hypothesis}{Hypothesis}{Hypotheses}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{section}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\crefname{equation}{}{}
+\crefname{item}{item}{items}
+
+% Lean names: typewriter, breakable after / . _ :
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\/\do\_\do\:\do\.}
+\makeatother
+\DeclareUrlCommand\rpath{\def\UrlFont{\normalfont\ttfamily}}
+\DeclareUrlCommand\leanurl{\def\UrlFont{\normalfont\ttfamily}}
+\newcommand{\leanmath}[1]{\text{\leanurl{#1}}}
+\DeclareRobustCommand{\lean}{\ifmmode\expandafter\leanmath\else\expandafter\leanurl\fi}
+\newcommand{\leanx}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\tsub}[1]{\textsubscript{\textnormal{\texttt{#1}}}}
+\newcommand{\grhcommit}{72fead10}
+\newcommand{\Imp}[1]{\hyperref[imp:J#1]{Import~J#1}}
+\newcommand{\Imps}[2]{\hyperref[imp:J#1]{Imports~J#1}--\hyperref[imp:J#2]{J#2}}
+\newcommand{\Cl}[1]{\hyperref[cl:C#1]{Classical fact~C#1}}
+
+% mathematics
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\gE}{\gamma_{\mathrm{E}}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\Span}{\operatorname{span}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_{+}}
+% objects of grh-lean (notation of the reader's edition)
+\newcommand{\chid}{\chi_{d}}                         % Legendre symbol mod d
+\newcommand{\lam}[1][q]{\lambda_{d,#1}}              % weights
+\newcommand{\Rq}[1][q]{R_{d,#1}}                     % remainder
+\newcommand{\cq}[1][q]{c_{d,#1}}                     % constant
+\newcommand{\Gq}[1][q]{\cG_{d,#1}}                   % logDerivMean
+\newcommand{\gq}[1][q]{g_{d,#1}}                     % ladder response
+\newcommand{\muq}[1][q]{\mu_{d,#1}}                  % ladder measure
+\newcommand{\Lent}{L^{\circ}}                        % entire L
+\newcommand{\qz}{q_{0}}
+\newcommand{\xone}{x_{1}}
+\newcommand{\Lb}{\ell}                               % log b
+\newcommand{\Phia}{\Phi_{a}}
+\newcommand{\Phib}{\Phi_{b}}
+\newcommand{\PhiE}{\Phi}
+\newcommand{\hmain}{h_{\mathrm{main}}}
+\newcommand{\remn}{\mathrm{rem}}
+\newcommand{\dimT}{d_{T}}
+\newcommand{\dram}{d_{\mathrm{ram}}}
+\newcommand{\errunit}{u}
+\newcommand{\loss}{\mathrm{loss}}
+\newcommand{\nP}[1]{\mathfrak{p}_{#1}}
+\newcommand{\Gbar}{\overline{G}}
+\newcommand{\Th}[1]{\Theta_{#1}}
+\newcommand{\nsq}[2]{\norm{#1}_{#2}^{2}}
+\newcommand{\sfin}{s_{\mathrm{fin}}}
+\newcommand{\smain}{s_{\mathrm{main}}}
+\newcommand{\wt}{\kappa}
+\newcommand{\figinput}[1]{\InputIfFileExists{figures/#1}{}{\fbox{figure #1 missing}}}

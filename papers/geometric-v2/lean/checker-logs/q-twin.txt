@@ -1,0 +1,7 @@
+twin-leanchecker-TwinLadder|64|24|/work/twin|lake env leanchecker TwinLadder
+twin-paranoid-TwinLadder|64|24|/work/twin|lake env leanchecker-paranoid TwinLadder
+twin-nanoda|64|24|/work/twin|nanoda_bin /checkers/cfg/nanoda-twin.json
+twin-conleche|64|24|/work/twin|con-leche --verified --jobs=24 --progress=20000 /checkers/exports/twin.ndjson
+twin-conron|64|16|/work/twin|con-ron --verified --jobs=16 --progress=20000 /checkers/exports/twin.ndjson
+twin-leanchecker-fromexport|64|24|/work/twin|leanchecker --from-export /checkers/exports/twin.ndjson
+twin-lean4lean-TwinLadder|64|24|/work/twin|lake env lean4lean TwinLadder

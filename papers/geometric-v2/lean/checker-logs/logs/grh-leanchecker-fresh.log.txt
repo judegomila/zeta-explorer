@@ -1,0 +1,16 @@
+LABEL grh-leanchecker-fresh
+CWD /work/grh-lean/grh
+CMD lake env leanchecker --fresh -v Main
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T04:35:17Z
+----- output
+replaying Main with --fresh
+----- end
+EXIT 0
+END 2026-11-30T05:17:10Z
+WALL_SECONDS 2512.7
+CGROUP_MEMORY_PEAK_BYTES 3146620928
+CGROUP_FINAL_anon 1196032
+CGROUP_FINAL_file 36110336
+CPU_USAGE usage_usec 2496461631
+UNIT rh-grh-leanchecker-fresh-1130043517 systemd_MemoryPeak=18141184

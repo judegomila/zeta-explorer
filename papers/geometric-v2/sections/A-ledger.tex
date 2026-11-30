@@ -1,0 +1,24 @@
+The entries below are the Lean text of the Imports, of the definitions they use, and of the
+declarations replaced by handwritten proofs, at commit \texttt{\grhcommit} of
+\texttt{grh-lean}. They were produced by the script \rpath{checks/make_ledger.py} from the
+Lean files, and compared again with the files by the independent script
+\rpath{checks/verify_ledger.py} ($38$ entries, no difference). The text is transliterated to
+ASCII: \texttt{C}, \texttt{R}, \texttt{N}, \texttt{Z} for the number systems; \texttt{<=},
+\texttt{>=}, \texttt{!=}; \texttt{forall}, \texttt{exists}, \texttt{in}; \texttt{/\textbackslash}
+and \texttt{\textbackslash/} for ``and'' and ``or''; \texttt{->}; \texttt{|->} for the arrow of
+a function; Greek letters by name; subscripts as \texttt{\_0}, \texttt{\_1}; \texttt{forall\^{}f}
+for ``eventually''; \texttt{\textasciitilde=+*} for a ring isomorphism; \texttt{==} with
+\texttt{[MOD q]} for a congruence; \texttt{\textasciicircum+} for the positive part;
+\texttt{sum}, \texttt{sup}, \texttt{int}; \texttt{top} for the whole space. A backslash at the
+end of a line marks a line broken for the page. Ambient \texttt{variable} declarations are not
+shown: in the namespace \texttt{New.Data} they are \texttt{\{P : Parameters\} (D : Data P)}; in
+the files of the folder \texttt{Zeros} a prime \texttt{d} (as \texttt{[Fact d.Prime]}) and a
+natural number \texttt{q}, with \texttt{[NeZero q]} where the remainder occurs; in
+\texttt{TwistedLattice} a twisted lattice \texttt{L} on \texttt{V} with twists \texttt{T} and
+a finite index type \texttt{S}. In proofs of the development, text after \texttt{:=} is
+omitted.
+
+\medskip
+{\small
+\input{sections/A-ledger-entries}
+}

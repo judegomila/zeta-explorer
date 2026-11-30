@@ -1,0 +1,85 @@
+\section{Comparison with the earlier draft}\label{sec:comparison}
+
+The earlier draft \cite{earlierdraft} reduced the Riemann Hypothesis to Imports I1--I5 and Hypothesis~H1, all
+propositions of Alp\"oge's release \cite{AlpogeRelease}. Version~2 is built against
+\texttt{grh-lean}. \Cref{tab:inputs-compare} lists what became of each input.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+earlier draft (against the release)&this version (against \texttt{grh-lean})\\
+\midrule
+I1: Galois representations attached to polarized regular algebraic cuspidal representations
+over CM fields&not an Import. By the reader's edition, Galois representations attached to
+eigenforms enter the proof of Theorem~C as an input of the library; they are inside J4.\\
+I2: bounds for locally trivial cohomology on windows of scales&not an Import. By the
+reader's edition, one bound for odd classes over cyclotomic fields enters the proof of
+Theorem~C; inside J4.\\
+I3: host fields with twist bounds on a set of scales (among them: no zero of the host
+characters in a box; a bound for the twisted sums at one scale)&replaced by J7 (a prime $d$ in
+a residue class with no zero of the twists $L(s,\psi\chid)$ in a box) and J6 (a prime number
+theorem for the fixed modulus $\qz d$). No bound of the form $x^{1/2+\varepsilon}$ for a
+twisted sum is among the Imports.\\
+I4: side conditions of the class of families&no counterpart.\\
+I5: the window inequality for the family statistic&not an Import: its counterpart, the
+one-sided bound, is \cref{thm:onesided}, proved here from J1--J6 and J8.\\
+\textbf{H1}: the proposition \lean{UpperTheory.Top.TopG} (tied families on windows), a
+definition for which the release has no proving declaration&\textbf{does not occur.} See
+below.\\
+handwritten: the passage from the window bound to the zeros of $\zeta$ (two rails, windows,
+gamma localisation)&handwritten: \cref{sec:onesided,sec:zeros}; the passage to the zeros is
+\cref{thm:tworail}, with a step for real points and without localisation; machine-checked
+(\cref{sec:formal}).\\
+conclusion: $\zeta(s)\ne0$ for $\Re s>1/2$&conclusion: $L(s,\chi)\ne0$ for $\Re s>1/2$, all
+Dirichlet characters.\\
+replaced: $31$ files, $2{,}467$ lines of $17{,}374{,}215$; $103$ to $129$ of $1{,}265{,}247$
+declarations&replaced: $816$ lines of $191{,}998$; $26$ of $9{,}190$ declarations; and one
+library file of $261$ lines (machine-checked). With \cref{sec:subladder} (text only):
+$1{,}058$ lines, $38$ declarations.\\
+\bottomrule
+\end{tabularx}
+\caption{The inputs of the earlier draft and their counterparts.}\label{tab:inputs-compare}
+\end{table}
+
+\subsection{Hypothesis H1 of the earlier draft}\label{ssec:H1}
+\emph{Statement in the earlier draft.} H1 was the proposition \lean{UpperTheory.Top.TopG} of the
+release: for every $\lambda>1$ and every requirement, if hosts exist on windows
+(\lean{HostExW}) and the cohomology bound \lean{HypV} holds for the families of a class, then
+the class contains families that satisfy \lean{ChainTied} on windows. It was a Hypothesis and
+not an Import because the release has no declaration and no closed term of that type; the
+release forms a term of that type from two hypotheses that it discharges three declarations
+higher, where I1 enters.
+
+\emph{In version~2.} The proposition \lean{TopG} is not a statement of \texttt{grh-lean}: a
+text search of its folder \texttt{src} finds none of the names \lean{TopG}, \lean{ChainTied},
+\lean{HostExW}. So H1 is not discharged by a declaration of \texttt{grh-lean} in the literal
+sense: no theorem of \texttt{grh-lean} has the statement of H1, and we do not claim that H1
+follows from the Imports of this version. What is true is that H1 is no longer needed. Its
+role in the chain of the earlier draft was the upper bound along the chain of theta lifts, on
+windows. In \texttt{grh-lean} that role is taken by Theorem~A, which consists of two
+declarations with proofs:
+\begin{itemize}[leftmargin=1.6em]
+\item \lean{New.Data.span_short_integralRamified_eq_top} (\Imp{1}): for all data $D$, the
+ramified source forms are spanned by the $\phi\in V^{\mathrm{int}}_{\mathrm{ram}}$ with
+$\nsq{\Th{1}(\nP{\gamma}\phi)}{\sigma}\le\exp(\hmain-m\,\remn+f\,a\,\Lb^{4})$ for all
+$\gamma\in\Gbar$ and all $\sigma$;
+\item \lean{New.Data.indexLe_normalizedPoincare} (\Imp{2}): a finite family of images
+$\nP{\gamma}\phi$, $\gamma\in\mathcal G$, $\phi\in V^{\mathrm{int}}_{\mathrm{ram}}$, has index at
+most $\#\mathcal G\cdot\dram\cdot2\errunit$ in the target lattice.
+\end{itemize}
+Both hold for all data, at one scale $x$; windows do not occur. The exact Lean text is in
+\cref{app:ledger}. Consequently version~2 has no Hypothesis: all of its inputs are statements
+of declarations with proofs.
+
+\subsection{What did not change}\label{ssec:same}
+The structure of the document is the same: Imports quoted from a Lean source, a handwritten
+passage from a one-sided bound for a prime sum to a zero-free half-plane, and the statement
+that the handwritten part adds no logical content to the source. The handwritten part is
+again the top of the source's argument. New in the present form of version~2: that part is
+formalised in Lean and compiled against the source (\cref{sec:formal}); for the earlier draft no such
+check was made. The share replaced is larger in relative terms only
+because the source is $90$ times shorter; in absolute terms it is smaller ($816$ lines, or
+$1{,}058$ with the statements of \cref{sec:subladder}, against $2{,}467$). The kernel factorisation of the earlier draft (its Theorem~A(iii)) is not
+repeated; it is a statement about $\zeta$ that holds under \cref{cor:zeta}.

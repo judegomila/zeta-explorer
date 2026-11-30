@@ -1,0 +1,18 @@
+LABEL twin-export
+CWD /work/twin
+CMD lake env leanexport TwinLadder -- TwinLadder.riemannHypothesis TwinLadder.riemannZeta_eq_zero_re TwinLadder.LFunction_ne_zero_of_half_lt_re TwinLadder.LFunction_eq_zero_re TwinLadder.LFunction_eq_zero_re_of_isPrimitive > /checkers/exports/twin.ndjson && ls -l /checkers/exports/twin.ndjson && sha256sum /checkers/exports/twin.ndjson && wc -l /checkers/exports/twin.ndjson
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T03:08:08Z
+----- output
+-rw-r--r-- 1 root root 4489428589 Nov 30 03:10 /checkers/exports/twin.ndjson
+e07cc6d6547eb21ff9f8ff80fb2721d1262175beb50442461e703cbcd961805a  /checkers/exports/twin.ndjson
+82393476 /checkers/exports/twin.ndjson
+----- end
+EXIT 0
+END 2026-11-30T03:10:43Z
+WALL_SECONDS 154.8
+CGROUP_MEMORY_PEAK_BYTES 13074141184
+CGROUP_FINAL_anon 1191936
+CGROUP_FINAL_file 8161071104
+CPU_USAGE usage_usec 145462561
+UNIT rh-twin-export-1130030808 systemd_MemoryPeak=18890752

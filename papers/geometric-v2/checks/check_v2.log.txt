@@ -1,0 +1,21 @@
+PASS G_q(1) is real: |diff| = 0.0 (tol 1e-18)
+PASS D(s) = G_q(s) + s/(phi (s-1)) at s=3.0 (tolerance = tail of the series): |diff| = 2.4809e-11 (tol 1.1000000000000001e-10)
+PASS transform M(s), two forms, at s=3.0 (same tolerance): |diff| = 4.1348e-12 (tol 1.1000000000000001e-10)
+PASS D(s) = G_q(s) + s/(phi (s-1)) at s=(2.5 + 1.7j) (tolerance = tail of the series): |diff| = 6.9193e-9 (tol 4.638007234913623e-08)
+PASS transform M(s), two forms, at s=(2.5 + 1.7j) (same tolerance): |diff| = 1.0095e-9 (tol 4.638007234913623e-08)
+PASS R_{7,3}(1e5) is small (|R| <= 0.01): |diff| = 5.9568e-5 (tol 0.01)
+PASS R_{7,1}(1e5) is small (|R| <= 0.01): |diff| = 0.00010524 (tol 0.01)
+   values: R_{7,3}(1e5) = 5.95684e-5  R_{7,1}(1e5) = 0.000105243  c_3 = -1.20742416159  c_1 = -1.56157997491
+PASS ramp identity (primeRemainder_eq_sum): |diff| = 7.1746e-43 (tol 1e-20)
+PASS ladder form x R(x) = E*mu - x log x/phi - c x: |diff| = 5.8014e-43 (tol 1e-20)
+PASS remainder identity on a toy system (#Phi_a=9, #Phi_b=4, f=18): |diff| = 9.2828e-45 (tol 1e-20)
+PASS f = #Phi_a * phi(q0) on the toy system: |diff| = 0.0 (tol 0)
+PASS Lambda_K(p^e) = 2 v(pi_p)[e in I_p] log p: |diff| = 0.0 (tol 1e-25)
+PASS zero of L(s,chi_3) found on Re = 1/2: |diff| = 0.0 (tol 1e-15)
+PASS residue of M at rho = (ord psi - ord psi chi_K)/(phi rho (1-rho)): |diff| = 1.3567e-9 (tol 1e-06)
+PASS M regular at s=1 (finite difference of G_q(s)/s - c at 1): |diff| = 1.6102e-8 (tol 1e-06)
+PASS earlier-draft G(X) = X * (remainder form): |diff| = 3.8466e-42 (tol 1e-20)
+PASS size inequality at L = 128 (ratio <= 1): |diff| = 0 (tol 0)
+   ratio at L=128: 0.68919225
+PASS Hadamard: 0 <= det <= prod diag (slack >= 0): |diff| = 0 (tol 0)
+ALL PASS

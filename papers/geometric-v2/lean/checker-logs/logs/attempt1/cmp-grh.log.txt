@@ -1,0 +1,16 @@
+LABEL cmp-grh
+CWD /work/grh-lean/grh
+CMD lake env bash -c "LEAN_PATH=\$LEAN_PATH:/checkers/build lean --run /checkers/stmtcompare.lean Challenge Main -"
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T03:11:12Z
+----- output
+/checkers/stmtcompare.lean:90:8: error: mutable variable `axs` cannot be shadowed
+----- end
+EXIT 1
+END 2026-11-30T03:11:13Z
+WALL_SECONDS 1.4
+CGROUP_MEMORY_PEAK_BYTES 315138048
+CGROUP_FINAL_anon 1191936
+CGROUP_FINAL_file 45973504
+CPU_USAGE usage_usec 1256849
+UNIT rh-cmp-grh-1130031112 systemd_MemoryPeak=262144

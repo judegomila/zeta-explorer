@@ -1,0 +1,9 @@
+grh-leanchecker-Main|64|24|/work/grh-lean/grh|lake env leanchecker Main
+grh-leanchecker-all|64|24|/work/grh-lean/grh|lake env leanchecker Statements Lib New Main
+grh-paranoid-Main|64|24|/work/grh-lean/grh|lake env leanchecker-paranoid Main
+grh-nanoda|64|24|/work/grh-lean/grh|nanoda_bin /checkers/cfg/nanoda-grh.json
+grh-conleche|64|24|/work/grh-lean/grh|con-leche --verified --jobs=24 --progress=20000 /checkers/exports/grh.ndjson
+grh-conron|64|16|/work/grh-lean/grh|con-ron --verified --jobs=16 --progress=20000 /checkers/exports/grh.ndjson
+grh-leanchecker-fromexport|64|24|/work/grh-lean/grh|leanchecker --from-export /checkers/exports/grh.ndjson
+grh-lean4lean-Main|64|24|/work/grh-lean/grh|lake env lean4lean Main
+grh-leanchecker-fresh|64|4|/work/grh-lean/grh|lake env leanchecker --fresh -v Main

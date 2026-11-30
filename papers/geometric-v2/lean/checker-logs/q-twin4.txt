@@ -1,0 +1,2 @@
+twin-census|16|2|/work/twin|bash /checkers/census.sh /checkers/exports/twin.ndjson
+twin-lean4lean-import|64|8|/work/twin|lean4lean --verbose --import /checkers/exports/twin.ndjson

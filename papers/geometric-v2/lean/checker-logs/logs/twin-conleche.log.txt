@@ -1,0 +1,41 @@
+LABEL twin-conleche
+CWD /work/twin
+CMD con-leche --verified --jobs=24 --progress=20000 /checkers/exports/twin.ndjson
+ENV LEAN_NUM_THREADS=24 stack=8192
+START 2026-11-30T03:42:00Z
+----- output
+con-leche: parse done: 216644 fold records — the file's 216644, 0 built-in prelude records synthesised t=15.9s (parse 15.9s)
+con-leche: install 0/216644 inductive Eq t=15.9s
+con-leche: install 20000/216644 theorem _private.Mathlib.LinearAlgebra.LinearIndependent.Defs.0.LinearIndependent.of_subsingleton'._simp_1_1 t=18.7s
+con-leche: install 40000/216644 theorem EMetric.mem_nhdsWithin_iff t=20.1s
+con-leche: install 60000/216644 theorem Polynomial.coeff_sub t=21.4s
+con-leche: install 80000/216644 theorem New.instFieldResField._proof_7 t=23.4s
+con-leche: install 100000/216644 theorem FractionalIdeal.extended_add t=25.8s
+con-leche: install 120000/216644 theorem CategoryTheory.MorphismProperty.instCompleteBooleanAlgebra._proof_13 t=28.3s
+con-leche: install 140000/216644 def _private.Mathlib.Topology.Order.Rolle.0.exists_isLocalExtr_Ioo.match_1_1 t=31.7s
+con-leche: install 160000/216644 theorem New.Floors.IntegralPlace.IsLargeLatticeData.eventually_scaledOrbitalIntegral_mul_eq_self._simp_1_7 t=37.2s
+con-leche: install 180000/216644 def GradedMonoid.GMonoid.toGOne t=43.0s
+con-leche: install 200000/216644 theorem _private.Mathlib.RingTheory.Regular.RegularSequence.0.RingTheory.Sequence.isWeaklyRegular_iff_Fin._proof_1 t=48.9s
+con-leche: install done: 216644/216644 declarations installed, 213962 checks pending t=56.6s (install 40.7s)
+con-leche: check 20000/213962 theorem Pi.single_zero t=61.7s
+con-leche: check 40000/213962 theorem HasFTaylorSeriesUpTo.hasFTaylorSeriesUpToOn t=62.8s
+con-leche: check 60000/213962 theorem normalize_zero t=64.4s
+con-leche: check 80000/213962 definition ClosureOperator.ofCompletePred t=66.2s
+con-leche: check 100000/213962 definition NumberField.basisOfFractionalIdeal t=68.9s
+con-leche: check 120000/213962 theorem MonCat.FilteredColimits.coconeMorphism._proof_1 t=72.3s
+con-leche: check 140000/213962 theorem New.fderiv_eq_on_blockDiagAlg t=78.3s
+con-leche: check 160000/213962 theorem _private.Mathlib.NumberTheory.LSeries.ZMod.0.ZMod.completedLFunction_one_sub_of_one_lt_even._simp_1_3 t=87.5s
+con-leche: check 180000/213962 theorem CategoryTheory.Limits.Cocone.extendIso._proof_3 t=91.8s
+con-leche: check 200000/213962 theorem _private.Lib.GaloisRep.BaseChange.IwahoriEigenforms.0.New.aeval_eq_conj_diagonal_eval t=98.7s
+con-leche: check done: 213962/213962 t=120.3s (check 63.7s)
+con-leche: done: parse 15.9s, install 40.7s, check 63.7s, 24 workers t=120.3s
+con-leche: accepted 216644 declarations (--verified)
+----- end
+EXIT 0
+END 2026-11-30T03:44:01Z
+WALL_SECONDS 120.8
+CGROUP_MEMORY_PEAK_BYTES 5890125824
+CGROUP_FINAL_anon 1200128
+CGROUP_FINAL_file 4096
+CPU_USAGE usage_usec 1120586928
+UNIT rh-twin-conleche-1130034200 systemd_MemoryPeak=16756736

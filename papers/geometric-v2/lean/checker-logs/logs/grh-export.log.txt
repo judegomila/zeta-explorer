@@ -1,0 +1,18 @@
+LABEL grh-export
+CWD /work/grh-lean/grh
+CMD lake env leanexport Main -- riemannHypothesis riemannZeta_eq_zero_re LFunction_ne_zero_of_half_lt_re LFunction_eq_zero_re LFunction_eq_zero_re_of_isPrimitive > /checkers/exports/grh.ndjson && ls -l /checkers/exports/grh.ndjson && sha256sum /checkers/exports/grh.ndjson && wc -l /checkers/exports/grh.ndjson
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T03:08:05Z
+----- output
+-rw-r--r-- 1 root root 4486595522 Nov 30 03:10 /checkers/exports/grh.ndjson
+a28b40e7e90aa8477b01294d0afce119d1756d42b582c17a009f85694493396e  /checkers/exports/grh.ndjson
+82339526 /checkers/exports/grh.ndjson
+----- end
+EXIT 0
+END 2026-11-30T03:10:43Z
+WALL_SECONDS 157.8
+CGROUP_MEMORY_PEAK_BYTES 14408491008
+CGROUP_FINAL_anon 1204224
+CGROUP_FINAL_file 9515495424
+CPU_USAGE usage_usec 144692171
+UNIT rh-grh-export-1130030805 systemd_MemoryPeak=18743296

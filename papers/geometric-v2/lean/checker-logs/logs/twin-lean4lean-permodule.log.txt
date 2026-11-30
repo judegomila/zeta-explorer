@@ -1,0 +1,53 @@
+LABEL twin-lean4lean-permodule
+CWD /work/twin
+CMD bash /checkers/permod.sh lean4lean 12 4
+ENV LEAN_NUM_THREADS=24 stack=8192
+START 2026-11-30T04:26:53Z
+----- output
+modules in /work/twin/.lake/build/lib/lean: 13
+run individually: 12; skipped (name is a prefix of more than 4 modules): 1
+TwinLadder group=13
+processes exit 0: 0; processes exit nonzero: 12
+TwinLadder.OneSided rc=1
+TwinLadder.Sizes rc=1
+TwinLadder.TwoRail rc=1
+TwinLadder.Gram rc=1
+TwinLadder.Criterion rc=1
+TwinLadder.Ladder rc=1
+TwinLadder.Setup rc=1
+TwinLadder.Transform rc=1
+TwinLadder.MainInequality rc=1
+TwinLadder.TwoRailPolar rc=1
+TwinLadder.Remainder rc=1
+TwinLadder.Final rc=1
+lines "replaying <module>" printed: 12
+other output lines:
+      1 lean4lean found a problem in TwinLadder.TwoRailPolar:
+      1 lean4lean found a problem in TwinLadder.TwoRail:
+      1 lean4lean found a problem in TwinLadder.Transform:
+      1 lean4lean found a problem in TwinLadder.Sizes:
+      1 lean4lean found a problem in TwinLadder.Setup:
+      1 lean4lean found a problem in TwinLadder.Remainder:
+      1 lean4lean found a problem in TwinLadder.OneSided:
+      1 lean4lean found a problem in TwinLadder.MainInequality:
+      1 lean4lean found a problem in TwinLadder.Ladder:
+      1 lean4lean found a problem in TwinLadder.Gram:
+      1 lean4lean found a problem in TwinLadder.Final:
+      1 lean4lean found a problem in TwinLadder.Criterion:
+      1 failed to read file '/work/twin/.lake/build/lib/lean/TwinLadder/TwoRailPolar.olean', incompatible header
+      1 failed to read file '/work/twin/.lake/build/lib/lean/TwinLadder/TwoRail.olean', incompatible header
+      1 failed to read file '/work/twin/.lake/build/lib/lean/TwinLadder/Transform.olean', incompatible header
+      1 failed to read file '/work/twin/.lake/build/lib/lean/TwinLadder/Sizes.olean', incompatible header
+      1 failed to read file '/work/twin/.lake/build/lib/lean/TwinLadder/Setup.olean', incompatible header
+      1 failed to read file '/work/twin/.lake/build/lib/lean/TwinLadder/Remainder.olean', incompatible header
+      1 failed to read file '/work/twin/.lake/build/lib/lean/TwinLadder/OneSided.olean', incompatible header
+      1 failed to read file '/work/twin/.lake/build/lib/lean/TwinLadder/MainInequality.olean', incompatible header
+----- end
+EXIT 1
+END 2026-11-30T04:26:55Z
+WALL_SECONDS 2.9
+CGROUP_MEMORY_PEAK_BYTES 633389056
+CGROUP_FINAL_anon 1196032
+CGROUP_FINAL_file 73728
+CPU_USAGE usage_usec 23619470
+UNIT rh-twin-lean4lean-permodule-1130042652 systemd_MemoryPeak=262144

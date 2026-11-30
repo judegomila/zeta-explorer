@@ -1,0 +1,243 @@
+\section{Formal verification}\label{sec:formal}
+
+The passage from the Imports to \cref{thm:R} and its corollaries has been formalised in
+Lean~4. The Lean files, the scripts and the logs are in the folder \rpath{lean/} beside this
+manuscript (\rpath{README.md}, \rpath{FINDINGS.md}, \rpath{CHECK_OUTPUT.txt},
+\rpath{COUNT_OUTPUT.txt}).
+
+\subsection{What was compiled}\label{ssec:compiled}
+The package \texttt{TwinLadder} (eleven files of proofs and a setup file, namespace
+\lean{TwinLadder}), with Lean \texttt{v4.35.0}, against \texttt{grh-lean} at commit
+\texttt{\grhcommit} \cite{grhlean} and Mathlib at the revision pinned by \texttt{grh-lean}
+(\texttt{56a00585} in its manifest). \texttt{grh-lean} was built from source, unmodified and
+offline, with Mathlib from its official build cache; the package requires it by a path, the
+build ran in a container without network, and after each run no file of \texttt{grh-lean} was
+newer than a marker. The package has no \texttt{sorry}, no \texttt{native\_decide} and no
+axiom. In it the Imports are not hypotheses: they are theorems of \texttt{grh-lean}, referenced
+by name, and the final statements have no hypothesis.
+
+\subsection{The final statements}\label{ssec:statements}
+The file \rpath{TwinLadder/Final.lean} ends with:
+{\footnotesize
+\begin{verbatim}
+theorem TwinLadder.riemannHypothesis : RiemannHypothesis
+theorem TwinLadder.riemannZeta_eq_zero_re : RiemannZetaZerosOnLine
+theorem TwinLadder.LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf
+theorem TwinLadder.LFunction_eq_zero_re : DirichletLZerosOnLine
+theorem TwinLadder.LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine
+\end{verbatim}
+}
+\noindent\lean{RiemannHypothesis} is the proposition of Mathlib; the other four are defined in
+\rpath{src/Statements.lean} of \texttt{grh-lean}, which imports Mathlib only, and the five are
+the types of the final declarations of \texttt{grh-lean}. \lean{RiemannZetaZerosOnLine} reads:
+for all $s\in\C$, if $\zeta(s)=0$, $s$ is not $-2(n+1)$ for a natural number $n$, and $s\ne1$,
+then $\Re s=1/2$; \lean{DirichletLNonvanishingRightOfHalf} is quoted in \cref{app:ledger};
+\lean{DirichletLZerosOnLine} reads: for all $N$ with \texttt{[NeZero N]}, $\chi$ modulo $N$ and
+$s$, if $0<\Re s<1$ and $L(s,\chi)=0$, then $\Re s=1/2$; the last is the same for primitive
+$\chi$. That the five declarations have these types is checked by five \texttt{example}s
+(\rpath{Check/Axioms.lean}). In the numbering of the text they are
+\cref{cor:zeta}\ref{zeta:ii} (the first two), \cref{thm:R}, \cref{cor:line}, and its restriction
+to primitive characters.
+
+\subsection{The numbered statements and their Lean declarations}\label{ssec:table}
+In \cref{tab:lean}, ``checked'' means that the declaration named has been compiled and that
+its statement is the statement of the text, in the form given; ``text only'' means proved in
+the text and not formalised.
+
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+statement&Lean declaration&status\\
+\midrule
+\cref{thm:R}&\lean{theorem_R}&checked; no hypothesis in Lean\\
+\cref{lem:ramp}&\lean{ramp_identity}&checked, as the sum over $1\le n\le A$, $A\ge y/\wt$\\
+\cref{cor:ramp}&\lean{ramp_form}&checked\\
+\cref{lem:gram}\ref{gram:i}&\lean{rail_gram_det_nonneg}&checked for the two rails only; general matrix: text only\\
+\cref{lem:gram}\ref{gram:ii}&\lean{hadamard}&checked as $\abs{\det M}\le\prod_i\abs{M_{ii}}$; $0\le\det M$: text only\\
+\cref{cor:bridge}&\lean{bridge}&checked\\
+\cref{lem:hadamard}&\lean{covolumeLe_of_normSqAt_le'}&checked\\
+\cref{prop:sizes}&namespace \lean{Sizes} ($26$ declarations)&checked\\
+\cref{prop:star}&\lean{main_inequality}&checked\\
+\cref{prop:remainder}&\lean{totalRemainder_eq'}&checked\\
+\cref{prop:onedatum}&\lean{one_datum}&checked\\
+\cref{lem:floor}&\lean{floor_step}&checked, with $C_0=\log4+4$\\
+\cref{thm:onesided}&\lean{one_sided_bound}&checked\\
+\cref{lem:transform}&\lean{isPolar_centredResponse}&checked: growth $2(3+\abs{\cq})e^{2\tau}$; \eqref{eq:M} for $\Re s>2$; residues for $\Re\rho>0$. Text only: \eqref{eq:M} for $1<\Re s\le2$\\
+\cref{thm:tworail}&\lean{two_rail_function}; \lean{two_rail}; \lean{IsPolar.two_rail}&checked; the proof of the text is the Lean proof\\
+\cref{thm:criterion}&\lean{criterion}&checked\\
+\cref{cor:line}&\lean{zeros_on_line}&checked\\
+\cref{cor:zeta}&\lean{zeta_zeros_on_line}&checked; \ref{zeta:ii} is Mathlib's \lean{RiemannHypothesis}\\
+\cref{rem:tworail}&none&text only\\
+\midrule
+\cref{lem:fibre}&none&text only, numerically checked ((e); three model systems, $40$ digits)\\
+\cref{lem:rates}&none&text only, numerically checked (exact arithmetic)\\
+\cref{lem:deduction}&none&text only, numerically checked ($18$ diagrams, exact)\\
+\cref{prop:jetheight}&none&text only, numerically checked ($1.2\cdot10^{-35}$); assumes the
+statement of \lean{New.re_logDerivMean_one}\\
+\cref{cor:longrows}&none&text only, numerically checked ($7.5\cdot10^{-37}$)\\
+\bottomrule
+\end{tabularx}
+\caption{The numbered statements with proofs, and the remark, with their Lean declarations
+(namespace \lean{TwinLadder}). The last five rows are the statements of \cref{sec:subladder};
+they have no declaration in the package.}\label{tab:lean}
+\end{table}
+
+\emph{Coverage.} Of the $17$ numbered statements with proofs outside \cref{sec:subladder}
+(\cref{thm:R}, five lemmas, four
+propositions, four corollaries, three theorems), fifteen are machine-checked as stated and
+two in a narrower form, the rest of them being proved in the text only (\cref{lem:gram},
+\cref{lem:transform}); none is text only as a whole, and the parts that are text only are not
+used in the chain to \cref{thm:R}. The one remark is text only. The six definitions are
+\lean{ramp}, \lean{response}, \lean{centredResponse}, \lean{railTransform} and definitions of
+\texttt{grh-lean} used as they are; the Imports are theorems of \texttt{grh-lean}, and the
+Classical facts theorems of Mathlib and of the library of \texttt{grh-lean}
+(\cref{ssec:classical}). \Cref{ssec:lattices,sec:geometry,sec:comparison} contain no proof that
+the chain uses and are not formalised. The five statements of \cref{sec:subladder} (three
+lemmas, a proposition, a corollary) are not formalised either: no file of the package states
+or proves them, they are proved in the text only, and their support beyond the text is the
+numerical check described at the end of that section. \texttt{grh-lean} contains declarations
+with the same statements (\cref{tab:reach}); the package does not reference them, and the
+text does not use them. The chain to \cref{thm:R} does not use \cref{sec:subladder}. Eight declarations were written with the statement of
+the declaration of \texttt{grh-lean} that they replace (\lean{main_inequality},
+\lean{totalRemainder_eq'}, \lean{ramp_form}, \lean{one_datum}, \lean{one_sided_bound},
+\lean{covolumeLe_of_normSqAt_le'}, \lean{IsPolar.two_rail}, \lean{criterion}); for these the
+identity of the statements rests on transcription, not on an \texttt{example}. The Lean files
+and \rpath{FINDINGS.md} cite the text by the numbers of a draft in which \cref{sec:status} was
+not numbered: their ``Theorem~5.2'', ``Lemma~5.1'', ``Corollary~5.5'' and ``formula~(5.1)'' are
+\cref{thm:tworail}, \cref{lem:transform}, \cref{cor:zeta} and \eqref{eq:M}; their
+``Proposition~4.1'' to ``Theorem~4.6'' are \cref{prop:sizes} to \cref{thm:onesided}; their
+``Lemma~2.6'', ``Lemma~2.9'' are \cref{lem:gram,lem:hadamard}.
+
+\subsection{Build, axioms and dependency check}\label{ssec:build}
+The final run started from a removed build directory of the package. From its log
+(\rpath{CHECK_OUTPUT.txt}, 26~November 2026), verbatim:
+{\scriptsize
+\begin{verbatim}
+Build completed successfully (9859 jobs).
+'TwinLadder.riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK-DEPS: OK, no forbidden dependency
+\end{verbatim}
+}
+\noindent The log has the same axiom line for the other four final theorems and for nine
+intermediate ones. Of the jobs, $9844$ are modules of \texttt{grh-lean}, Mathlib and their
+dependencies, replayed from the existing build. An independent clean build on the same day
+printed ``\texttt{Build completed successfully (9858 jobs)}'' and the same axiom line for
+\lean{TwinLadder.riemannHypothesis}; its log is not in \rpath{lean/}, and the difference of one
+job was not traced.\label{ssec:deps}
+
+\emph{The dependency check} is a meta program of the package (\rpath{Check/DepsLib.lean}). From
+the five final theorems it collects the constants reachable through the package ($140$) and
+every constant of \texttt{grh-lean} referenced directly; a referenced theorem of
+\texttt{grh-lean} must be in a whitelist. It then computes the transitive closure
+($220{,}059$ constants, $49{,}748$ from \texttt{grh-lean}) and fails if a constant of a
+forbidden module occurs; a negative test confirms that three forbidden uses are rejected.
+Result: the modules \lean{New.Reduction.MainInequality}, \lean{New.Reduction.OneSidedBound},
+\lean{New.Reduction.Zeros.Criterion}, \lean{Lib.Analytic.Landau}, \lean{New.Main} and \lean{Main}
+are not imported, and no constant of them occurs in the closure of the final theorems; no
+declaration forbidden by name (for instance \lean{New.Data.totalRemainder_eq},
+\lean{New.isPolar_primeRemainder}) is referenced by the package. Fourteen such declarations
+occur inside the proofs of the Imports only (listed in the log), among them the development's
+own Hadamard inequality with its covolume form, and its own transform formula
+\lean{New.integral_primeRemainder} and floor step \lean{New.abs_primeRemainder_sub_le}; by
+\rpath{FINDINGS.md} the former are used inside \Imp{4} and the latter two inside \Imp{6}. The
+theorems of \texttt{grh-lean} referenced directly are these $31$ (prefix \lean{New.} omitted):
+{\footnotesize
+\Imps{1}{7}: \lean{Data.span_short_integralRamified_eq_top},
+\lean{Data.indexLe_normalizedPoincare}, \lean{Data.enough_forms}, \lean{Data.integral_forms_long},
+\lean{eventually_exists_data}, \lean{eventually_abs_primeRemainder_le},
+\lean{exists_entireL_quadTwist_ne_zero};
+\Imp{8}(a)--(i): \lean{Data.scale_inequalities}, \lean{Data.le_constantBound},
+\lean{Data.cast_a}, \lean{Data.cast_weight}, \lean{Data.card_aPlaces},
+\lean{Data.f_eq_card_aPlaces_mul}, \lean{Data.card_filter_mem_bPlaces},
+\lean{Data.mainAmount_nonneg}, \lean{Data.normSqAt_targetLattice};
+\Imp{8}(j):
+\leanx{Data.instFiniteComplexSubtypeFormERowIndexTypeKernel}\allowbreak\leanx{ParamWMemSubmodulePrincipalForms},
+\lean{Data.hasGap_signsY_paramW};
+elementary (\cref{ssec:further}(i),~(ii),~(v)): \lean{TwistedLattice.IndexLe.mono},
+\lean{lambdaKResidueClass_nonneg}, \lean{lambdaKResidueClass_le_two_mul_vonMangoldt},
+\lean{laplace_pow}, \lean{integrableOn_laplace_of_abs_le};
+classical, in the form of the library (\cref{ssec:further}(iii),~(iv)):
+\lean{chiK_eq_legendreSym}, \lean{quadTwist_apply}, \lean{quadTwist_ne_one},
+\lean{LSeriesHasSum_mul_vonMangoldt}, \lean{analyticAt_entireL}, \lean{entireL_ne_zero},
+\lean{analyticOrderNatAt_entireL_eq_zero_iff},
+\lean{tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt}.\par}
+
+\subsection{Independent checkers}\label{ssec:checkers}
+On 30~November 2026 (03:05 to 06:46 UTC) the compiled files of \texttt{grh-lean} (top module
+\lean{Main}, $803$ modules) and of the package ($13$ modules) were given to proof checkers
+other than the compiler run of \cref{ssec:build}, offline, in the same container, with no
+file of either project modified. The record, with versions, checksums of the binaries,
+commands and logs, is \rpath{lean/CHECKERS.md} with the folder \rpath{lean/checker-logs/}.
+\Cref{tab:checkers} gives the result of each tool. No tool reported a type-checking error on
+either project. Two did not complete: \texttt{lean4lean} could not read the compiled files
+and, on the exported proofs, was stopped at its memory limit of $60$~GiB after $54$ minutes
+without an error message; and the tool Comparator is not installed in the container and was
+not run. Each export contains three axiom records, \texttt{propext}, \texttt{Quot.sound} and
+\texttt{Classical.choice}, and \texttt{nanoda} was configured to stop at any other axiom. An
+acceptance is a statement about a named program on a named input: it says that the proof
+terms type-check, for the statements as they are written in Lean, and it does not replace a
+reading of the mathematics. The checkers do not see \cref{sec:subladder}, which is not in
+Lean.
+
+\begin{table}[ht]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+tool and input&\texttt{grh-lean}&\texttt{TwinLadder}\\
+\midrule
+\texttt{leanchecker} (official kernel, replay), one process for each module&accepted, $803$ of
+$803$ modules&accepted, the $12$ modules \lean{TwinLadder.*}; the root module (imports only)
+not run separately\\
+\texttt{leanchecker-paranoid}, the same&accepted, $803$ of $803$&accepted, $12$ of $12$\\
+\texttt{leanchecker -{}-fresh} on the top module (every imported constant replayed, Mathlib
+included)&accepted&accepted\\
+\texttt{nanoda\_bin} 0.4.19 on the export of the five final theorems&accepted, $222{,}117$
+declarations&accepted, $222{,}194$ declarations\\
+\texttt{con-leche -{}-verified} on the export&accepted, $216{,}567$ declarations&accepted,
+$216{,}644$ declarations\\
+\texttt{con-ron -{}-verified} on the export&accepted, $216{,}567$&accepted, $216{,}644$\\
+\texttt{leanchecker -{}-from-export} (official kernel on the export file)&accepted&accepted\\
+\midrule
+\texttt{lean4lean} on the compiled files&no verdict: files not readable by this binary
+(``incompatible header'')&no verdict: the same\\
+\texttt{lean4lean -{}-import} on the export&no verdict: stopped at $60$~GiB of memory&no
+verdict: the same\\
+\midrule
+Comparator&not run: not installed, needs network and a sandbox&not run: the same\\
+\texttt{con-leche -{}-compare}&not run: the binary has no such option&not run: the same\\
+\midrule
+comparison of the five statements with a separate file of statements, by a script written
+for this purpose (not Comparator)&accepted&accepted\\
+\bottomrule
+\end{tabularx}
+\caption{Independent checkers, runs of 30~November 2026 (\texttt{lean/CHECKERS.md}).
+``Accepted'': exit status $0$ with the accepting output quoted in that file.}\label{tab:checkers}
+\end{table}
+
+\subsection{Sizes}\label{ssec:sizes-formal}
+By the script \rpath{count.py} (\rpath{COUNT_OUTPUT.txt}; theorems, lemmas, definitions,
+abbreviations, structures, instances): the eleven proof files have $2{,}226$ lines ($1{,}755$
+without blank lines and comments) and $103$ declarations; the files and parts of files of
+\texttt{grh-lean} whose statements they prove again have $1{,}567$ lines ($1{,}009$) and $68$
+declarations. The relation to \cref{tab:replaced} is explained in \cref{ssec:measure}.
+
+\subsection{Limits}\label{ssec:limits}
+\textup{(L1)} The Imports, the further declarations of \cref{ssec:further} and Mathlib are
+accepted by the same build; the proofs of the Imports were compiled and not examined, and the
+formalisation checks nothing below the top layer in a new way. \textup{(L2)} What was run is
+\texttt{lake build} (the Lean compiler with its kernel) and \texttt{\#print axioms}, and, on
+30~November 2026, the checkers of \cref{tab:checkers}. Of these, \texttt{lean4lean} gave no
+verdict and the Comparator tool was not run, on \texttt{grh-lean} or on the package. \textup{(L3)} No human referee has read \texttt{grh-lean}, the package or this
+manuscript; the Lean files and this text were produced by an AI system under the author's
+direction. \textup{(L4)} The correspondence of \cref{tab:lean} was established by reading,
+except for the five final statements; the statements of \cref{sec:imports} are paraphrases of
+the Lean text of the Imports, and the formal proofs use the Lean text. \textup{(L5)} The
+dependency check is a program written for this purpose; it examines the package and is not an
+audit of the internal dependencies of \texttt{grh-lean}. \textup{(L6)} That the Lean kernel
+accepts \lean{TwinLadder.riemannHypothesis} from the Imports is a statement about this build.
+\textup{(L7)} \Cref{sec:subladder} is not formalised; its five statements are text only,
+numerically checked.
+This manuscript does not state in its own voice that the Riemann Hypothesis is proved.

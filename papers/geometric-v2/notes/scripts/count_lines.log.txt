@@ -1,0 +1,44 @@
+== already counted in the 33 declarations / 944 lines (working note, Prop. fibre decomposition)
+   UpperBound/Size/Estimates.lean                   posPart_div_sub_weight_eq_zero                       lines   72-  80  (9)
+   UpperBound/Size/Estimates.lean                   localPrimeSum_eq_zero                                lines   82-  88  (7)
+   UpperBound/Size/Estimates.lean                   gain_eq_zero                                         lines   90-  98  (9)
+   UpperBound/Size/Estimates.lean                   localPrimeSum_eq_tsum                                lines   53-  70  (18)
+   UpperBound/Size/Estimates.lean                   primeSum_eq_sum_localPrimeSum                        lines  100- 139  (40)
+   UpperBound/Size/ArchimedeanSize.lean             two_mul_sum_gain_mul_log                             lines  139- 167  (29)
+   UpperBound/Size/ArchimedeanSize.lean             mainAmount_sub_add_two_mul_sum_gain                  lines  169- 183  (15)
+   subtotal: 7 declarations, 127 lines
+== new, src/New: statements a ladder formulation proves by hand
+   Derivatives/Divisibility/Count.lean              summable_deductionAt                                 lines  482- 499  (18)
+   Derivatives/Divisibility/Count.lean              mul_tsum_deductionAt                                 lines  501- 539  (39)
+   UpperBound/Size/ArchimedeanSize.lean             jetSize_sub_mainPrimeSum_le                          lines   67-  95  (29)
+   UpperBound/Size/Estimates.lean                   localPrimeSumTotal_nonneg                            lines  141- 145  (5)
+   UpperBound/Size/Estimates.lean                   sum_localPrimeSumTotal_mul_log_le                    lines  147- 169  (23)
+   subtotal: 5 declarations, 114 lines
+== new, src/Lib (not part of the 191,998 lines)
+   Lib/CM/FormalGroup/PrimeNotation.lean            one_sub_chiK_pow_div_two                             lines  200- 213  (14)
+   Lib/CM/FormalGroup/PrimeNotation.lean            hasSum_gammaPrime                                    lines  215- 247  (33)
+   Lib/CM/FormalGroup/PrimeNotation.lean            hasSum_div_pow_positivePartnerExponents              lines  249- 256  (8)
+   subtotal: 3 declarations, 55 lines
+== used as stated, not replaced
+   Reduction/Zeros/PrimeError.lean                  re_logDerivMean_one_eq_add_re_logDeriv               lines  147- 162  (16)
+   Reduction/Zeros/PrimeError.lean                  re_logDerivMean_one                                  lines  164- 168  (5)
+   subtotal: 2 declarations, 21 lines
+== exponent arithmetic that can be restated with ramps but not shortened
+   UpperBound/Divisibility/JetExponent.lean         partnerTerm                                          lines   67-  77  (11)
+   UpperBound/Divisibility/JetExponent.lean         sub_le_predictedDivisibility                         lines  366- 388  (23)
+   UpperBound/Divisibility/JetExponent.lean         localPrimeSum_add_le_mul_tsum_partnerTerm_add        lines  404- 491  (88)
+   UpperBound/Divisibility/JetExponent.lean         le_divisibilityBound                                 lines  493- 560  (68)
+   Derivatives/Divisibility/Count.lean              predictedDivisibility                                lines  415- 432  (18)
+   Derivatives/Divisibility/Count.lean              mul_sum_deductionTerm_le                             lines  541- 565  (25)
+   subtotal: 6 declarations, 233 lines
+== totals (files, declarations, lines)
+   New/Derivatives/Divisibility        3     94    1695
+   New/Derivatives/Field               3    152    1878
+   New/Derivatives/FormalGroup         4     93    1914
+   New/Derivatives/Vacuum              7    184    3705
+   New/Derivatives/Sharpness           6    179    3199
+   New/Derivatives                    23    702   12391
+   New/UpperBound/Size                 4    105    2171
+   New/UpperBound/Divisibility        11    258    6038
+   New/UpperBound                     55   1870   35318
+   New                               306   9220  191998

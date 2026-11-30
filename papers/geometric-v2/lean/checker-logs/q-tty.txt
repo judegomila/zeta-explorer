@@ -1,0 +1,1 @@
+twin-lean4lean-import-tty|64|8|/work/twin|command -v script timeout; timeout 2100 script -qfec "lean4lean --verbose --import /checkers/exports/twin.ndjson" /dev/null | tail -n 40; echo "pipeline status ${PIPESTATUS[0]}"

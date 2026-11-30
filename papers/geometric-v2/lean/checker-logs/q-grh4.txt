@@ -1,0 +1,2 @@
+grh-census|16|2|/work/grh-lean/grh|bash /checkers/census.sh /checkers/exports/grh.ndjson
+grh-lean4lean-import|64|8|/work/grh-lean/grh|lean4lean --verbose --import /checkers/exports/grh.ndjson

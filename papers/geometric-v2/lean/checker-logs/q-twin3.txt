@@ -1,0 +1,11 @@
+cmp-build2|32|4|/work/grh-lean/grh|LP=$(lake env printenv LEAN_PATH); cd /checkers/challenge && for f in ChallengeTwin ChallengeNeg; do LEAN_PATH=$LP lean -o /checkers/build/$f.olean $f.lean; echo "rc $f $?"; done; ls -l /checkers/build; sha256sum /work/grh-lean/grh/Challenge.lean /checkers/challenge/*.lean /checkers/stmtcompare.lean
+cmp-grh|48|4|/work/grh-lean/grh|lake env bash -c "LEAN_PATH=\$LEAN_PATH:/checkers/build lean --run /checkers/stmtcompare.lean Challenge Main -"
+cmp-twin|48|4|/work/twin|lake env bash -c "LEAN_PATH=\$LEAN_PATH:/checkers/build lean --run /checkers/stmtcompare.lean ChallengeTwin TwinLadder TwinLadder"
+cmp-neg|48|4|/work/grh-lean/grh|lake env bash -c "LEAN_PATH=\$LEAN_PATH:/checkers/build lean --run /checkers/stmtcompare.lean ChallengeNeg Main -"
+twin-conleche|64|24|/work/twin|con-leche --verified --jobs=24 --progress=20000 /checkers/exports/twin.ndjson
+twin-conron|64|16|/work/twin|con-ron --verified --jobs=16 --progress=20000 /checkers/exports/twin.ndjson
+twin-leanchecker-fromexport|64|4|/work/twin|leanchecker --from-export /checkers/exports/twin.ndjson
+twin-leanchecker-permodule|64|24|/work/twin|bash /checkers/permod.sh leanchecker 12 4
+twin-paranoid-permodule|64|24|/work/twin|bash /checkers/permod.sh leanchecker-paranoid 12 4
+twin-lean4lean-permodule|64|24|/work/twin|bash /checkers/permod.sh lean4lean 12 4
+twin-leanchecker-fresh|64|4|/work/twin|lake env leanchecker --fresh -v TwinLadder

@@ -6,8 +6,8 @@
    "what": "Front matter: what the document is and is not, reading guide, tables of units and files, glossary, licence and attribution",
    "units": 0,
    "decl": 0,
-   "pages": 56,
-   "bytes": 381624,
+   "pages": 61,
+   "bytes": 420650,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
@@ -18,7 +18,7 @@
    "scaled_inline": 0,
    "scaled_min_factor": 1.0,
    "scaled_pages": [],
-   "bookmarks": 28
+   "bookmarks": 32
   },
   {
    "vol": 1,
@@ -27,8 +27,8 @@
    "first": "G001",
    "last": "G018",
    "what": "The argument: topic 1, Statements and final theorems; topic 2, The theorem and its reduction; topic 3, Derivatives of theta functions; topic 4, Upper bound: a composite lift",
-   "pages": 845,
-   "bytes": 4524426,
+   "pages": 844,
+   "bytes": 4518098,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
@@ -50,34 +50,34 @@
     305,
     405,
     436,
-    440,
+    441,
     443,
     459,
     465,
     471,
-    472,
-    477,
-    530,
-    535,
-    576,
-    609,
+    476,
+    529,
+    534,
+    575,
+    608,
+    610,
     611,
-    612,
-    614,
+    613,
+    619,
     620,
-    621,
-    631,
-    633,
-    635,
-    637,
+    630,
+    632,
+    634,
+    636,
+    651,
     652,
-    653,
+    717,
     718,
     719,
     720,
-    721,
-    743,
-    816,
+    742,
+    815,
+    824,
     825
    ],
    "bookmarks": 265,
@@ -91,7 +91,7 @@
    "last": "G034",
    "what": "The argument: topic 5, Spanning: a second moment",
    "pages": 862,
-   "bytes": 4768094,
+   "bytes": 4760050,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
@@ -154,7 +154,7 @@
    "last": "G045",
    "what": "The argument: topic 6, Lower bound: the determinant; topic 7, Lower bound: one lift",
    "pages": 587,
-   "bytes": 3397555,
+   "bytes": 3393055,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 1,
@@ -217,7 +217,7 @@
    "last": "G057",
    "what": "The argument: topic 8, Lower bound: congruences; topic 9, Supplement",
    "pages": 572,
-   "bytes": 3366262,
+   "bytes": 3361943,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
@@ -246,7 +246,7 @@
    "last": "G115",
    "what": "The library: theory 1, Cyclotomic: Cyclotomic fields; theory 2, Analytic: Analytic number theory; theory 3, GaloisRep: Galois representations; theory 4, PadicHodge: p-adic Hodge theory; theory 5, PadicComparison: p-adic comparison theorems",
    "pages": 807,
-   "bytes": 4627383,
+   "bytes": 4621936,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
@@ -270,7 +270,7 @@
    "last": "G129",
    "what": "The library: theory 6, Cohomology: Cohomology of schemes; theory 7, Shimura: Moduli of abelian varieties",
    "pages": 748,
-   "bytes": 4269091,
+   "bytes": 4263187,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
@@ -296,7 +296,7 @@
    "last": "G133",
    "what": "The library: theory 8, ClassField: Class field theory and Galois cohomology; theory 9, SiegelWeil: Siegel\u2013Weil and Rallis formulas",
    "pages": 549,
-   "bytes": 3093979,
+   "bytes": 3089923,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
@@ -328,7 +328,7 @@
    "last": "G143",
    "what": "The library: theory 10, Weil: The Weil representation and theta lifts",
    "pages": 526,
-   "bytes": 2872263,
+   "bytes": 2868440,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
@@ -361,13 +361,13 @@
    "last": "G093",
    "what": "The library: theory 11, Adelic: Adeles, unitary groups and automorphic forms; theory 12, DiscreteSeries: Discrete series of U(p,q)",
    "pages": 824,
-   "bytes": 4408155,
+   "bytes": 4402012,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
    "overfull_max_pt": 0.0,
    "undefined_refs": 0,
-   "glue_msgs": 6,
+   "glue_msgs": 5,
    "scaled_displays": 3,
    "scaled_inline": 0,
    "scaled_min_factor": 0.8,
@@ -386,21 +386,21 @@
    "first": "G070",
    "last": "G058",
    "what": "The library: theory 13, CM: Complex multiplication; theory 14, GLn: Polynomial representations of GL(n); theory 15, LocalGL: GL(n) over finite and local fields; theory 16, General: General lemmas; theory 17, Base settings",
-   "pages": 869,
-   "bytes": 4642417,
+   "pages": 870,
+   "bytes": 4633964,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
    "overfull_max_pt": 0.0,
    "undefined_refs": 0,
-   "glue_msgs": 5,
+   "glue_msgs": 6,
    "scaled_displays": 3,
    "scaled_inline": 0,
    "scaled_min_factor": 0.83,
    "scaled_pages": [
     108,
-    731,
-    838
+    732,
+    839
    ],
    "bookmarks": 280,
    "decl": 3209
@@ -411,8 +411,8 @@
    "what": "Errata and imprecisions, open points, docstring differences, index of declarations",
    "units": 0,
    "decl": 0,
-   "pages": 344,
-   "bytes": 1477593,
+   "pages": 343,
+   "bytes": 1474363,
    "latex_errors": 0,
    "missing_glyphs": 0,
    "overfull_over_1pt": 0,
@@ -435,138 +435,138 @@
   "declarations_equal_inventory": true,
   "index_tsv_lines": 23841,
   "declaration_set_equals_units": true,
-  "front_states_proved": false,
+  "front_states_proved": true,
   "index_entries_tested": 300,
   "index_entries_found_on_their_page": 300,
   "index_entries_not_found": [],
   "armenian_code_points_in_text_layer_of_tested_pages": 0,
-  "statement_labels_in_text_layer_of_tested_pages": 1352
+  "statement_labels_in_text_layer_of_tested_pages": 1371
  },
  "sample_pages": [
   [
    1,
-   52
+   47
   ],
   [
    1,
-   166
+   161
   ],
   [
    1,
-   546
+   541
   ],
   [
    2,
-   156
+   152
   ],
   [
    2,
-   274
+   270
   ],
   [
    2,
-   625
+   621
   ],
   [
    3,
-   56
-  ],
-  [
-   3,
-   142
-  ],
-  [
-   4,
-   165
-  ],
-  [
-   4,
-   459
-  ],
-  [
-   4,
-   468
-  ],
-  [
-   5,
-   145
-  ],
-  [
-   5,
-   191
-  ],
-  [
-   6,
-   1
-  ],
-  [
-   6,
-   728
-  ],
-  [
-   7,
-   393
-  ],
-  [
-   7,
-   428
-  ],
-  [
-   8,
    52
   ],
   [
+   3,
+   138
+  ],
+  [
+   4,
+   161
+  ],
+  [
+   4,
+   455
+  ],
+  [
+   4,
+   464
+  ],
+  [
+   5,
+   141
+  ],
+  [
+   5,
+   187
+  ],
+  [
+   5,
+   804
+  ],
+  [
+   6,
+   724
+  ],
+  [
+   7,
+   389
+  ],
+  [
+   7,
+   424
+  ],
+  [
    8,
-   165
+   48
+  ],
+  [
+   8,
+   161
   ],
   [
    9,
-   64
+   60
   ],
   [
    9,
-   117
+   113
   ],
   [
    9,
-   144
+   140
   ],
   [
    9,
-   174
+   170
   ],
   [
    9,
-   207
+   203
   ],
   [
    9,
-   328
+   324
   ],
   [
    9,
-   497
+   493
   ],
   [
    9,
-   507
+   503
   ],
   [
    10,
-   32
+   28
   ],
   [
    10,
-   240
+   236
   ],
   [
    10,
-   252
+   248
   ]
  ],
  "problems": [],
- "total_pages": 7589,
- "size_bytes_without_build_out": 118964575,
+ "total_pages": 7593,
+ "size_bytes_without_build_out": 119200083,
  "typeset_notes": 14,
  "fixes": 28
 }

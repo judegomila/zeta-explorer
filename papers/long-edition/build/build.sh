@@ -9,7 +9,9 @@ M="${MEMCAP:-}"   # optional memory-cap wrapper, for example MEMCAP="scripts/mem
 cd "$B"; mkdir -p out
 tex() { ( cd "$B/tex" && max_print_line=100000 xelatex -interaction=nonstopmode -output-directory=../out "$1.tex" > "../out/$1.stdout" 2>&1 ) || true; }
 if [ "${1:-all}" = "all" ]; then
-  $M python3 -I apply_fixes.py
+  # apply_fixes.py needs the unit files of the reading before the corrections of FIXES.md (GRH_READING); the
+  # released units/ already contain them (and those of FIXES_V2.md), so the step is skipped without GRH_READING.
+  if [ -n "${GRH_READING:-}" ]; then $M python3 -I apply_fixes.py; fi
   $M python3 -I inventory.py | tail -1
   python3 -I fontcov.py
   rm -f refine.json out/*.aux out/*.toc out/*.out

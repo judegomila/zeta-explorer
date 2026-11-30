@@ -46,31 +46,31 @@
 ],
 "G012": [
 1,
-482
+481
 ],
 "G013": [
 1,
-540
+539
 ],
 "G014": [
 1,
-600
+599
 ],
 "G015": [
 1,
-659
+658
 ],
 "G016": [
 1,
-691
+690
 ],
 "G017": [
 1,
-751
+750
 ],
 "G018": [
 1,
-809
+808
 ],
 "G019": [
 2,
@@ -518,59 +518,59 @@
 ],
 "G095": [
 10,
-203
+204
 ],
 "G110": [
 10,
-261
+262
 ],
 "G111": [
 10,
-311
+312
 ],
 "G112": [
 10,
-359
+360
 ],
 "G101": [
 10,
-393
+394
 ],
 "G102": [
 10,
-456
+457
 ],
 "G103": [
 10,
-499
+500
 ],
 "G104": [
 10,
-551
+552
 ],
 "G105": [
 10,
-609
+610
 ],
 "G106": [
 10,
-662
+663
 ],
 "G107": [
 10,
-713
+714
 ],
 "G108": [
 10,
-761
+762
 ],
 "G109": [
 10,
-822
+823
 ],
 "G058": [
 10,
-866
+867
 ]
 },
 "files": {
@@ -852,217 +852,217 @@
 "src/New/UpperBound/Objects/RowChain.lean": [
 "G011",
 1,
-467
+466
 ],
 "src/New/UpperBound/Objects/PoincareMap.lean": [
 "G011",
 1,
-474
+473
 ],
 "src/New/UpperBound/Objects/CharactersAtLevel.lean": [
 "G011",
 1,
-478
+477
 ],
 "src/New/UpperBound/Seesaw/IntegralAsCosetSum.lean": [
 "G012",
 1,
-489
+488
 ],
 "src/New/UpperBound/Seesaw/AdmissibleCombinations.lean": [
 "G012",
 1,
-494
+493
 ],
 "src/New/UpperBound/Seesaw/StandardLines.lean": [
 "G012",
 1,
-505
+504
 ],
 "src/New/UpperBound/Seesaw/GluedLevel.lean": [
 "G012",
 1,
-511
+510
 ],
 "src/New/UpperBound/Seesaw/Sandwich.lean": [
 "G012",
 1,
-513
+512
 ],
 "src/New/UpperBound/Seesaw/EdgePairEvaluation.lean": [
 "G012",
 1,
-516
+515
 ],
 "src/New/UpperBound/Seesaw/Frequency.lean": [
 "G012",
 1,
-533
+532
 ],
 "src/New/UpperBound/Seesaw/LevelIdeles.lean": [
 "G012",
 1,
-537
+536
 ],
 "src/New/UpperBound/Seesaw/NeighbourLattice.lean": [
 "G013",
 1,
-546
+545
 ],
 "src/New/UpperBound/Seesaw/NeighbourVacuum.lean": [
 "G013",
 1,
-560
+559
 ],
 "src/New/UpperBound/Seesaw/AdmissibleEvaluation.lean": [
 "G013",
 1,
-564
+563
 ],
 "src/New/UpperBound/Seesaw/GoodDatum.lean": [
 "G013",
 1,
-573
+572
 ],
 "src/New/UpperBound/Seesaw/UnfoldingStages.lean": [
 "G013",
 1,
-578
+577
 ],
 "src/New/UpperBound/Seesaw/Cut.lean": [
 "G013",
 1,
-592
+591
 ],
 "src/New/UpperBound/Seesaw/SeesawIdentity.lean": [
 "G014",
 1,
-607
+606
 ],
 "src/New/UpperBound/Divisibility/JetExponent.lean": [
 "G014",
 1,
-615
+614
 ],
 "src/New/UpperBound/Divisibility/MarkedPrimes.lean": [
 "G014",
 1,
-622
+621
 ],
 "src/New/UpperBound/Divisibility/ChainValuation.lean": [
 "G014",
 1,
-630
+629
 ],
 "src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean": [
 "G014",
 1,
-634
+633
 ],
 "src/New/UpperBound/Divisibility/HeckeEdges.lean": [
 "G014",
 1,
-645
+644
 ],
 "src/New/UpperBound/Divisibility/MarkOperator.lean": [
 "G015",
 1,
-664
+663
 ],
 "src/New/UpperBound/Divisibility/SetupAtLevel.lean": [
 "G015",
 1,
-668
+667
 ],
 "src/New/UpperBound/Divisibility/ChainDatumExpansion.lean": [
 "G015",
 1,
-672
+671
 ],
 "src/New/UpperBound/Divisibility/ValuationAtLevel.lean": [
 "G015",
 1,
-677
+676
 ],
 "src/New/UpperBound/Divisibility/ColengthAtLevel.lean": [
 "G015",
 1,
-682
+681
 ],
 "src/New/UpperBound/Divisibility/LocalDivisibility.lean": [
 "G015",
 1,
-684
+683
 ],
 "src/New/UpperBound/Size/ShortColumns.lean": [
 "G016",
 1,
-697
+696
 ],
 "src/New/UpperBound/Size/ClassCount.lean": [
 "G016",
 1,
-711
+710
 ],
 "src/New/UpperBound/Size/Estimates.lean": [
 "G016",
 1,
-712
+711
 ],
 "src/New/UpperBound/Size/ArchimedeanSize.lean": [
 "G016",
 1,
-716
+715
 ],
 "src/New/UpperBound/ElementaryDivisors/TwistingData.lean": [
 "G016",
 1,
-722
+721
 ],
 "src/New/UpperBound/ElementaryDivisors/RootLemma.lean": [
 "G016",
 1,
-729
+728
 ],
 "src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean": [
 "G017",
 1,
-755
+754
 ],
 "src/New/UpperBound/ElementaryDivisors/Edges.lean": [
 "G017",
 1,
-771
+770
 ],
 "src/New/UpperBound/ElementaryDivisors/Depth.lean": [
 "G017",
 1,
-780
+779
 ],
 "src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean": [
 "G017",
 1,
-789
+788
 ],
 "src/New/UpperBound/ElementaryDivisors/AveragingMap.lean": [
 "G017",
 1,
-799
+798
 ],
 "src/New/UpperBound/ElementaryDivisors/PieriCone.lean": [
 "G018",
 1,
-813
+812
 ],
 "src/New/UpperBound/ElementaryDivisors/DefectCount.lean": [
 "G018",
 1,
-818
+817
 ],
 "src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean": [
 "G018",
 1,
-828
+827
 ],
 "src/New/Spanning/SecondMoment/PositiveType.lean": [
 "G019",
@@ -3667,7 +3667,7 @@
 "src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean": [
 "G062",
 9,
-215
+216
 ],
 "src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean": [
 "G063",
@@ -4137,457 +4137,457 @@
 "src/Lib/GLn/SchurModule/SchurMatrix.lean": [
 "G095",
 10,
-208
+209
 ],
 "src/Lib/GLn/SchurModule/TensorModel.lean": [
 "G095",
 10,
-220
+221
 ],
 "src/Lib/GLn/SchurModule/WeylKernel.lean": [
 "G095",
 10,
-225
+226
 ],
 "src/Lib/GLn/SchurModule/GramMatrix.lean": [
 "G095",
 10,
-233
+234
 ],
 "src/Lib/GLn/SchurModule/LeadingRows.lean": [
 "G095",
 10,
-240
+241
 ],
 "src/Lib/GLn/SchurModule/SchurOrthogonality.lean": [
 "G095",
 10,
-247
+248
 ],
 "src/Lib/GLn/SchurModule/Polarisation.lean": [
 "G095",
 10,
-251
+252
 ],
 "src/Lib/GLn/SchurModule/SchurNorm.lean": [
 "G095",
 10,
-254
+255
 ],
 "src/Lib/LocalGL/SphericalChainLemma.lean": [
 "G110",
 10,
-267
+268
 ],
 "src/Lib/LocalGL/Green/HallAlgebra.lean": [
 "G110",
 10,
-274
+275
 ],
 "src/Lib/LocalGL/Green/CuspidalFunctions.lean": [
 "G110",
 10,
-288
+289
 ],
 "src/Lib/LocalGL/Green/TauFunctions.lean": [
 "G110",
 10,
-294
+295
 ],
 "src/Lib/LocalGL/Green/LabelCharacters.lean": [
 "G110",
 10,
-303
+304
 ],
 "src/Lib/LocalGL/Iwahori/ParahoricStructure.lean": [
 "G111",
 10,
-316
+317
 ],
 "src/Lib/LocalGL/Iwahori/QuadraticRelation.lean": [
 "G111",
 10,
-327
+328
 ],
 "src/Lib/LocalGL/Iwahori/HeckeDegrees.lean": [
 "G111",
 10,
-333
+334
 ],
 "src/Lib/LocalGL/Iwahori/SortedExponents.lean": [
 "G111",
 10,
-340
+341
 ],
 "src/Lib/LocalGL/Iwahori/SphericalExponents.lean": [
 "G111",
 10,
-349
+350
 ],
 "src/Lib/LocalGL/Shintani/CosetRootChoice.lean": [
 "G112",
 10,
-363
+364
 ],
 "src/Lib/LocalGL/Shintani/CosetDescent.lean": [
 "G112",
 10,
-370
+371
 ],
 "src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean": [
 "G112",
 10,
-381
+382
 ],
 "src/Lib/General/Combinatorics.lean": [
 "G101",
 10,
-398
+399
 ],
 "src/Lib/General/Topology.lean": [
 "G101",
 10,
-402
+403
 ],
 "src/Lib/General/Algebra/AbsIntegrallyClosed.lean": [
 "G101",
 10,
-405
+406
 ],
 "src/Lib/General/Algebra/AdicCompletion.lean": [
 "G101",
 10,
-407
+408
 ],
 "src/Lib/General/Algebra/SeriesCongruences.lean": [
 "G101",
 10,
-421
+422
 ],
 "src/Lib/General/Algebra/CartanMap.lean": [
 "G101",
 10,
-426
+427
 ],
 "src/Lib/General/Algebra/LongExactSequences.lean": [
 "G101",
 10,
-435
+436
 ],
 "src/Lib/General/Algebra/MultivariatePolynomials.lean": [
 "G101",
 10,
-443
+444
 ],
 "src/Lib/General/Algebra/ResidueSums.lean": [
 "G101",
 10,
-447
+448
 ],
 "src/Lib/General/Algebra/CohomologyBaseChange.lean": [
 "G101",
 10,
-448
+449
 ],
 "src/Lib/General/Algebra/IntegralPowerSeries.lean": [
 "G102",
 10,
-461
+462
 ],
 "src/Lib/General/Algebra/PerfectAlgebras.lean": [
 "G102",
 10,
-465
+466
 ],
 "src/Lib/General/Algebra/FittingIdealsAndLengths.lean": [
 "G102",
 10,
-472
+473
 ],
 "src/Lib/General/Algebra/BlockFittingBound.lean": [
 "G102",
 10,
-482
+483
 ],
 "src/Lib/General/Algebra/SeriesBounds.lean": [
 "G102",
 10,
-484
+485
 ],
 "src/Lib/General/Algebra/SharpMinors.lean": [
 "G102",
 10,
-489
+490
 ],
 "src/Lib/General/Algebra/LevelModulus.lean": [
 "G102",
 10,
-492
+493
 ],
 "src/Lib/General/Analysis/FiniteFourier.lean": [
 "G103",
 10,
-503
+504
 ],
 "src/Lib/General/Analysis/GaussianIntegral.lean": [
 "G103",
 10,
-506
+507
 ],
 "src/Lib/General/Analysis/FourierTransforms.lean": [
 "G103",
 10,
-510
+511
 ],
 "src/Lib/General/Analysis/HolomorphicIntegrals.lean": [
 "G103",
 10,
-514
+515
 ],
 "src/Lib/General/Analysis/PackingAndSobolev.lean": [
 "G103",
 10,
-523
+524
 ],
 "src/Lib/General/Analysis/MeanValueAndTaylor.lean": [
 "G103",
 10,
-526
+527
 ],
 "src/Lib/General/Geometry/LineBundles.lean": [
 "G103",
 10,
-529
+530
 ],
 "src/Lib/General/Geometry/ProjectiveSpace.lean": [
 "G104",
 10,
-557
+558
 ],
 "src/Lib/General/Geometry/DenseComplexPoints.lean": [
 "G104",
 10,
-571
+572
 ],
 "src/Lib/General/Geometry/GeometricPoints.lean": [
 "G104",
 10,
-575
+576
 ],
 "src/Lib/General/Geometry/EtaleCharts.lean": [
 "G104",
 10,
-581
+582
 ],
 "src/Lib/General/Geometry/PointsOfProperSchemes.lean": [
 "G104",
 10,
-597
+598
 ],
 "src/Lib/General/Geometry/SerreTheorem.lean": [
 "G104",
 10,
-602
+603
 ],
 "src/Lib/General/Geometry/GaloisCovers.lean": [
 "G105",
 10,
-614
+615
 ],
 "src/Lib/General/Geometry/SmoothnessCriterion.lean": [
 "G105",
 10,
-624
+625
 ],
 "src/Lib/General/Groups/CongruenceSubgroups.lean": [
 "G105",
 10,
-632
+633
 ],
 "src/Lib/General/Groups/IndexOfProduct.lean": [
 "G105",
 10,
-645
+646
 ],
 "src/Lib/General/Groups/BesselGroups.lean": [
 "G105",
 10,
-645
+646
 ],
 "src/Lib/General/Groups/ProfiniteCharacters.lean": [
 "G105",
 10,
-652
+653
 ],
 "src/Lib/General/Groups/CharacterTheory.lean": [
 "G106",
 10,
-666
+667
 ],
 "src/Lib/General/LinearAlgebra/TensorChains.lean": [
 "G106",
 10,
-679
+680
 ],
 "src/Lib/General/LinearAlgebra/Eigenvalues.lean": [
 "G106",
 10,
-684
+685
 ],
 "src/Lib/General/LinearAlgebra/HermitianMatrices.lean": [
 "G106",
 10,
-693
+694
 ],
 "src/Lib/General/LinearAlgebra/IntegralLattices.lean": [
 "G106",
 10,
-699
+700
 ],
 "src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean": [
 "G107",
 10,
-719
+720
 ],
 "src/Lib/General/LinearAlgebra/MinorProducts.lean": [
 "G107",
 10,
-726
+727
 ],
 "src/Lib/General/LinearAlgebra/GramDeterminant.lean": [
 "G107",
 10,
-732
+733
 ],
 "src/Lib/General/LinearAlgebra/MatrixPolynomials.lean": [
 "G107",
 10,
-734
+735
 ],
 "src/Lib/General/LinearAlgebra/IdempotentRadical.lean": [
 "G107",
 10,
-737
+738
 ],
 "src/Lib/General/LinearAlgebra/HermiteForm.lean": [
 "G107",
 10,
-741
+742
 ],
 "src/Lib/General/LinearAlgebra/MatrixNormBounds.lean": [
 "G107",
 10,
-743
+744
 ],
 "src/Lib/General/LinearAlgebra/PartnerAlgebra.lean": [
 "G107",
 10,
-745
+746
 ],
 "src/Lib/General/LinearAlgebra/PolarDecomposition.lean": [
 "G107",
 10,
-750
+751
 ],
 "src/Lib/General/LinearAlgebra/BlockEmbeddings.lean": [
 "G107",
 10,
-753
+754
 ],
 "src/Lib/General/Measure/FibreMeasure.lean": [
 "G108",
 10,
-766
+767
 ],
 "src/Lib/General/Measure/IdempotentKernel.lean": [
 "G108",
 10,
-769
+770
 ],
 "src/Lib/General/Measure/HaarNormalisation.lean": [
 "G108",
 10,
-773
+774
 ],
 "src/Lib/General/Measure/IntegralOperators.lean": [
 "G108",
 10,
-776
+777
 ],
 "src/Lib/General/Measure/HaarModulus.lean": [
 "G108",
 10,
-782
+783
 ],
 "src/Lib/General/Measure/QuadricDisintegration.lean": [
 "G108",
 10,
-789
+790
 ],
 "src/Lib/General/NumberTheory/FrobeniusOrbits.lean": [
 "G108",
 10,
-800
+801
 ],
 "src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean": [
 "G108",
 10,
-803
+804
 ],
 "src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean": [
 "G108",
 10,
-807
+808
 ],
 "src/Lib/General/NumberTheory/SUnitsAndClassNumber.lean": [
 "G108",
 10,
-817
+818
 ],
 "src/Lib/General/NumberTheory/CMFields.lean": [
 "G109",
 10,
-828
+829
 ],
 "src/Lib/General/NumberTheory/CoefficientRings.lean": [
 "G109",
 10,
-831
+832
 ],
 "src/Lib/General/NumberTheory/LatticeCovolumes.lean": [
 "G109",
 10,
-835
+836
 ],
 "src/Lib/General/NumberTheory/PadicLimitsValuation.lean": [
 "G109",
 10,
-845
+846
 ],
 "src/Lib/General/NumberTheory/GaussValuation.lean": [
 "G109",
 10,
-851
+852
 ],
 "src/Lib/General/NumberTheory/LargeResidueField.lean": [
 "G109",
 10,
-859
+860
 ],
 "src/Lib/General/NumberTheory/CoefficientInclusion.lean": [
 "G109",
 10,
-861
+862
 ],
 "src/Lib/Speed.lean": [
 "G058",
 10,
-868
+869
 ],
 "src/Lib/Base.lean": [
 "G058",
 10,
-868
+869
 ]
 },
 "declarations_typeset": 23841,

@@ -46,10 +46,10 @@
      "G017",
      "G018"
     ],
-    "pages_est": 536
+    "pages_est": 535
    }
   ],
-  "pages_est": 843,
+  "pages_est": 842,
   "vol": 1,
   "label": "The argument (\\texttt{src/New} and the three top files): topics 1 to 4",
   "short": "the argument, topics 1 to 4",
@@ -381,7 +381,7 @@
      "G094",
      "G095"
     ],
-    "pages_est": 118
+    "pages_est": 119
    },
    {
     "index": 15,
@@ -418,7 +418,7 @@
     "pages_est": 4
    }
   ],
-  "pages_est": 866,
+  "pages_est": 867,
   "vol": 10,
   "label": "The library (\\texttt{src/Lib}): theories 13 to 17",
   "short": "the library, theories 13 to 17",

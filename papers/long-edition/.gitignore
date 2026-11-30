@@ -1,1 +1,12 @@
 build/out/
+__pycache__/
+*.pyc
+.DS_Store
+units/
+build/tex/units/
+Long_Edition_Vol0[1-9]_*.pdf
+Long_Edition_Vol10_*.pdf
+quotecheck/results.tsv
+quotecheck/results.json
+quotecheck/proposed_fixes.json
+quotecheck/PROPOSED_FIXES.md

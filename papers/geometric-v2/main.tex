@@ -1,0 +1,98 @@
+% Twin-ladder reduction, version 2 (26 November 2026): built against grh-lean.
+% Build (from geometric-v2/):
+%   latexmk -pdf -outdir=build -jobname=Twin_Ladder_Geometric_Reduction_v2 main.tex
+% then copy build/Twin_Ladder_Geometric_Reduction_v2.pdf to geometric-v2/ and remove build/.
+\documentclass[10pt,a4paper,reqno]{amsart}
+\input{preamble}
+
+\title[Twin-ladder reduction to theorems of grh-lean]{The twin ladder: a geometric reduction of the
+Riemann Hypothesis for Dirichlet $L$-functions to stated theorems of \texttt{grh-lean}
+(after Alp\"oge)}
+\author[J.~Gomila]{Jude Gomila}
+\thanks{Version 2, 26 November 2026, revised on the same day after the formalisation in Lean
+and on 30 November 2026 (\cref{sec:subladder}, \cref{ssec:checkers}); not refereed. Use of AI: the reading of the sources, the text, the Lean formalisation, the
+numerical checks and the typesetting of this version were produced by an AI system under the
+author's direction. What was read, what was compiled and what was not checked is recorded in
+\cref{sec:status,sec:formal,sec:notchecked,app:ledger}}
+\date{26 November 2026 (version 2; revised 30 November 2026)}
+\subjclass[2020]{Primary 11M26; Secondary 11M06, 11M20, 11H06, 30D15}
+\keywords{Dirichlet $L$-functions, Landau's theorem, Gram matrix, Hadamard's inequality,
+prime sums, formal verification}
+\hypersetup{pdftitle={The twin ladder: a geometric reduction of the Riemann Hypothesis for
+Dirichlet L-functions to stated theorems of grh-lean (after Alpöge), version 2},pdfauthor={Jude Gomila}}
+
+\begin{document}
+
+\begin{abstract}
+The Lean~4 development \texttt{grh-lean} (L.~Sernau and colleagues, after L.~Alp\"oge) contains a
+declaration whose type is the statement that no Dirichlet $L$-function vanishes in the half-plane
+$\Re s>1/2$. Its authors state that it has passed machine checks only. This manuscript is a
+reduction of that statement to a list of named declarations of \texttt{grh-lean}: eight Imports,
+of which four are the three theorems of the development about automorphic forms on unitary
+groups (Theorems A(a), A(b), B, C), one is the existence of its data, one is a prime number
+theorem for a fixed modulus, one is the choice of an auxiliary prime, and one is a group of
+ten short lemmas on the data. There is no Hypothesis: every input is a declaration with a
+proof in the development. Four classical facts on Dirichlet $L$-functions are cited from
+textbooks. No Import is proved here, and the manuscript is not a proof of the statement
+independent of \texttt{grh-lean}. What is proved here is the passage from the
+Imports to the statement: the main inequality, from the three theorems, by Hadamard's
+inequality for one Gram determinant; the identity that expresses the total remainder of the
+development through a remainder $R_{d,q}$ of a weighted sum over prime powers, as the response of a
+ladder of prime powers to a ramp; the one-sided bound $R_{d,q_0}(y)\le y^{-1/2+\varepsilon}$; the
+Laplace transform of the ladder response; and the passage from the one-sided bound to the
+zeros by the two-rail argument of the earlier draft, extended to real poles. This passage has been
+formalised in Lean~4 (package \texttt{TwinLadder}, $2{,}226$ lines, $103$ declarations) and
+compiled against \texttt{grh-lean} at commit \texttt{72fead10}, built from source: the Lean
+kernel accepts the final statements, among them the one that Mathlib names
+\texttt{RiemannHypothesis}, from the Imports, with no \texttt{sorry} and with the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only, and a dependency check
+finds no reference from the formal proofs to the modules of \texttt{grh-lean} that they replace.
+The text gives the proof of the two-rail criterion in the organisation that Lean checks, and a
+table states, for each numbered statement with a proof, the Lean declaration and the parts
+that are proved in the text only. The Imports are theorems of \texttt{grh-lean} accepted by the same build;
+their proofs were not examined, and no human referee has read \texttt{grh-lean} or this
+manuscript. On 30~November 2026 independent checkers were run on \texttt{grh-lean} and on the
+package: the official replay tool, \texttt{nanoda}, \texttt{con-leche} and \texttt{con-ron}
+accepted both, \texttt{lean4lean} gave no verdict, and Comparator was not run. The steps proved
+here and checked in Lean replace $26$ of the $9{,}190$ declarations and $816$ of the
+$191{,}998$ lines of the folder \texttt{src/New} ($0.28\%$ and $0.42\%$), and the file of
+Landau's lemma in the library ($7$ declarations, $261$ lines). A further section, proved in
+the text only and checked numerically, not in Lean, restates the exponent arithmetic of the
+part of the development on derivatives of theta functions through the sub-ladders of single
+primes: the ramp weights come from three $p$-adic rates and a minimum of two costs, and the
+term that centres the ladder response equals the archimedean size $\log(y!/\Omega^{y})$ of a
+jet. With it the statements proved by hand are $38$ declarations and $1{,}058$ lines
+($0.41\%$ and $0.55\%$); no theorem of that part and no Import is replaced. The three
+theorems, which carry the arithmetic, are imported whole. The bridge kernel, the bridge energy, the passive two-rail model and the theta-kernel
+Gram factorisation of the author's earlier work meet the development by analogy only, or as
+consequences of its conclusion; the pairings are listed with the place where each analogy
+stops. Hypothesis~H1 of the earlier draft does not occur: its role is taken by Theorems~A(a) and~A(b),
+which are declarations with proofs.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{sections/00-status}
+\input{sections/01-introduction}
+\input{sections/02-framework}
+\input{sections/03-imports}
+\input{sections/04-one-sided}
+\input{sections/05-zeros}
+\input{sections/05b-formal}
+\input{sections/05c-subladder}
+\input{sections/06-geometry}
+\input{sections/07-comparison}
+\input{sections/08-notes}
+
+\appendix
+\crefalias{section}{appendix}
+\section{Import ledger: the Lean text of the Imports}\label{app:ledger}
+\input{sections/A-ledger}
+\section{Numerical checks}\label{app:checks}
+\input{sections/B-checks}
+
+\input{sections/refs}
+
+\end{document}

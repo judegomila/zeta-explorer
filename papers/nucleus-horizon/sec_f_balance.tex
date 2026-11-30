@@ -1,0 +1,218 @@
+% Vacuum energy and jitter energy of a rail (follow-up section, merged 25 November 2026).
+\section{Vacuum energy and jitter energy of a rail}\label{sec:balance}
+
+This section continues Section~\ref{sec:vacuum} in the unfolded variable. It records one elementary balance for the perfect ladder and decides how much of it the rails inherit
+once the primes are in. Nothing in it is a statement about the location of zeros: every exact statement below
+holds for arbitrary point sets, and the control functions satisfy it as the rails do
+(\S\ref{sec:balance-controls}). The label \FAL marks a statement that was tested and fails, with numbers.
+
+\subsection{The perfect ladder}
+
+For the ladder $\{1,2,3,\dots\}$ write the counting function as $N(x)=x-\tfrac12+F(x)$ with the sawtooth
+$F(x)=\tfrac12-\{x\}=\sum_{k\ge1}\sin(2\pi kx)/(\pi k)$. Two numbers are attached to it:
+\begin{align}
+\text{vacuum energy:}\quad & \lim_{\varepsilon\to0}\Bigl[\sum_{n\ge1}n\,\e^{-\varepsilon n}-\frac1{\varepsilon^2}\Bigr]
+ =\zeta(-1)=-\frac1{12},\label{eq:vac-ladder}\\
+\text{jitter energy:}\quad & \langle F^2\rangle=\int_0^1\bigl(\tfrac12-x\bigr)^2\dd x
+ =\sum_{k\ge1}\frac1{2\pi^2k^2}=\frac{\zeta(2)}{2\pi^2}=\frac1{12}.\label{eq:jit-ladder}
+\end{align}
+Their sum is zero \THM. The reason is seen by integrating by parts in \eqref{eq:vac-ladder}:
+$\sum_n g(n)-\int_0^\infty g=-\int_0^\infty g'(r)F(r)\,\dd r$ for $g(r)=r\e^{-\varepsilon r}$, and
+$\int_0^\infty g'(r)\sin(2\pi kr)\,\dd r\to1/(2\pi k)$, so the vacuum energy equals
+$-\sum_{k\ge1}1/(2\pi^2k^2)$. This is the functional equation in the form $\zeta(-1)=-\zeta(2)/(2\pi^2)$, obtained
+as Poisson summation. Both energies are the same sum over the dual ladder $\omega_k=2\pi k$ with weight
+$2/\omega_k^2$; the vacuum energy uses the Fourier coefficient $d_k=1$ of the comb once and the jitter energy
+uses $|d_k|^2=1$. For the shifted ladder $\{n+\alpha\}_{n\ge0}$, $0<\alpha\le1$, with
+$B_2(x)=x^2-x+\tfrac16$,
+\begin{equation}\label{eq:hurwitz-balance}
+\zeta(-1,\alpha)=-\tfrac12B_2(\alpha),\qquad
+\int_0^1F(x)F(x+\alpha)\,\dd x=\sum_{k\ge1}\frac{\cos2\pi k\alpha}{2\pi^2k^2}=+\tfrac12B_2(\alpha)
+\end{equation}
+\THM\ (Hurwitz's formula; checked to 30 digits at $\alpha=\tfrac1{10},\tfrac14,\tfrac12,\tfrac34,1$). For
+$\alpha\ne1$ the partner of the vacuum energy is a correlation at lag $\alpha$, not the jitter energy: the vacuum
+energy of a ladder depends on where the origin sits relative to the rungs.
+
+\subsection{The rails as displaced ladders}
+
+Let $a>\tfrac12$, $\theta_a(t)$ the gamma-factor part of $\varphi_a$, $u=\theta_a(t)/\pi$ the unfolded variable,
+and $s_a(t)=\tfrac1\pi\arg\zeta(\tfrac12+a+\ii t)$, so that $\varphi_a/\pi=u+s_a$. The zeros of $A_a$ are the
+solutions of $u+s_a=n+\tfrac12$ and those of $B_a$ with $t>0$ of $u+s_a=n$: in the variable $u$ the rails are the
+ladders $\alpha=\tfrac12$ and $\alpha=1$ with rung displacement $\delta_n=-s_a(t_n)$
+(\S\ref{sec:bridge-spectra}). Put
+\begin{equation}\label{eq:sigma-a}
+\sigma_a^2=\frac1{2\pi^2}\sum_{n\ge2}\frac{\Lambda(n)^2}{n^{1+2a}\log^2n}
+ =\frac1{2\pi^2}\sum_{p,\,r\ge1}\frac1{r^2\,p^{r(1+2a)}}
+\end{equation}
+($\sigma_1^2=0.0090819039$, $\sigma_2^2=0.0018241297$, $\sigma_3^2=0.0004204422$),
+the mean square of $s_a$ over a uniform average in $t$ \THM\ (mean value of an absolutely convergent Dirichlet
+series), which is half the saturation value of $v_a(L)$.
+
+\begin{proposition}[jitter energy]\label{prop:steiner}
+Let $F=N-u-c$ be the counting fluctuation of any locally finite point set and $F_n$ its value at mid-jump at the
+$n$-th point. For $u_0<u_1$ not in the set,
+\begin{equation}\label{eq:steiner}
+\int_{u_0}^{u_1} F^2\,\dd u=-\tfrac13\bigl[F^3\bigr]_{u_0}^{u_1}+\sum_{u_0<u_n<u_1}\bigl(\tfrac1{12}+F_n^2\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Between points $F'=-1$, so $(F^3)'=-3F^2$; at a point $F$ jumps by $1$ and
+$(F_n+\tfrac12)^3-(F_n-\tfrac12)^3=3F_n^2+\tfrac14$.
+\end{proof}
+For a rail $F_n=-\delta_n$, so the jitter energy is $J_a=\langle F^2\rangle=\tfrac1{12}+\langle\delta_n^2\rangle$
+exactly, with the mean taken over the rungs: no first-order term and no cross term between lattice and
+displacement \IDN\ (residual $2\times10^{-13}$ on windows of 8500 rungs). As the height tends to infinity
+$\langle\delta_n^2\rangle\to\sigma_a^2$, hence
+\begin{equation}\label{eq:J-rail}
+J_a=\frac1{12}+\sigma_a^2 .
+\end{equation}
+The replacement of the rung average by the uniform average is the step already flagged in
+\S\ref{sec:bridge-spectra}: the density factor $1+\dd s_a/\dd u$ changes no moment of $s_a$ (the correction is a
+total derivative), and the lattice harmonics give a correction that is observed to decay like $(t/2\pi)^{-a}$
+with opposite signs on the two rails; no error term is proved. \eqref{eq:J-rail} is therefore a \NUM: for
+$t\in[10^5,10^5+8000]$ (12\,368 zeros per rail) $J_a-\tfrac1{12}-\sigma_a^2=-3.5\times10^{-7},\,-3.7\times10^{-7}$
+($a=2$; rails $A$, $B$) and $-1.9\times10^{-6},\,-2.0\times10^{-6}$ ($a=1$); at $a=\tfrac12$, $t=10^6$ it is
+$\pm2.8\times10^{-4}$. Falsifier: a difference that does not shrink with height at fixed $a>\tfrac12$. The
+saturated rigidity $\Delta_3(\infty)$ equals $J_a$; the values $\Delta_3(30)=0.085,\,0.092$ at $a=2,\,1$ lie
+slightly below it because the fitted line absorbs part of the $p=2$ oscillation.
+
+\subsection{The balance fails for the energy measured from the origin}
+
+The only definition of a rail's vacuum energy that reduces to $-\tfrac12B_2(\alpha)$ for the perfect ladder is
+the unfolded one-point energy $V=\lim_{\varepsilon\to0}\bigl[\sum_nu_n\e^{-\varepsilon u_n}-\varepsilon^{-2}\bigr]$.
+With $q(t)=\xi(\tfrac12-a+\ii t)/\xi(\tfrac12+a+\ii t)$ ($q=1/S_a$; $|q|=1$ on the real axis and $|q|<1$ for
+$\im t<0$ when $a\ge\tfrac12$~\cite{Lagarias05}) and $G$ analytic in a sector below the positive axis with
+$G(0)=0$,
+\begin{equation}\label{eq:contour}
+\sum_{n}G(t_n)-\int_0^\infty G\,\frac{\theta_a'}{\pi}\,\dd t
+=-\frac1\pi\,\im\int_{\text{ray}}G'(t)\Bigl[\log\zeta(\tfrac12+a+\ii t)+\log\bigl(1\pm q(t)\bigr)\Bigr]\dd t,
+\qquad t=r\e^{-\ii\beta},
+\end{equation}
+with $+$ for $A_a$ and $-$ for $B_a$ \IDN\ (integration by parts of $N=\theta_a/\pi+\tfrac1\pi\im[\log\zeta+\log(1\pm q)]+\text{const}$
+and rotation of the contour; checked against direct sums over the zeros to $10^{-10}$ for $G=u\e^{-\varepsilon u}$,
+$\varepsilon=0.04,\,0.02$, $a=2,\,3$, both rails). The first term is of first order in the prime amplitudes
+$n^{-1/2-a}$. The second has the form of a Lifshitz formula with round-trip coefficient $q$ at imaginary
+frequency; for a linear phase it is $-\tfrac12B_2(\alpha)$ \ANA.
+
+``$V=-\tfrac12B_2(\alpha)-\sigma_a^2$'' is \FAL. Values at $\varepsilon=0$ from \eqref{eq:contour} (two ray
+angles agreeing to $2\times10^{-14}$):
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+$a$ & rail & $V$ & $-\tfrac12B_2(\alpha)-\sigma_a^2$ & first-order prime term & Lifshitz term (ladder value)\\
+\midrule
+2 & $B$ & $-0.1551360975$ & $-0.0851574631$ & $+0.0054064784$ & $-0.1605425759$ ($-\tfrac1{12}$)\\
+2 & $A$ & $+0.1464533896$ & $+0.0398425369$ & $+0.0054064784$ & $+0.1410469112$ ($+\tfrac1{24}$)\\
+3 & $B$ & $-0.0472462234$ & $-0.0837537756$ & $+0.0028617541$ & $-0.0501079775$ ($-\tfrac1{12}$)\\
+3 & $A$ & $+0.0044917132$ & $+0.0412462244$ & $+0.0028617541$ & $+0.0016299592$ ($+\tfrac1{24}$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The discrepancies are 38 to 87 times $\sigma_a^2$ and change sign between the rails and between $a=2$ and
+$a=3$. For $a\le1$ the limit does not exist: the local mean of the lattice sawtooth of a rail is
+$\mp\sin(\pi a/2)(t/2\pi)^{-a}/\pi$ (cf.\ \S\ref{sec:optical}), whose integral over $u$ diverges; at $a=1$ the sums
+for $\varepsilon=0.04,\,0.02,\,0.01,\,0.005$ are $0.457,\,0.700,\,1.023,\,1.435$ (rail $A$). In the ordinate
+variable (the one used in Section~\ref{sec:vacuum}, see~\eqref{eq:Delta}) $\sum_nt_n^{-s}$ has a simple pole at $s=-1$ (residues $-0.708,\,2.630,\,1.426$ for $A_a$ at
+$a=\tfrac12,1,2$), so its finite part depends on the scheme and on the unit of $t$, and there is no ladder limit.
+
+The structural reason is the following. Write the density of rungs as
+$1+\sum_{\omega\ne0}d_\omega\e^{\ii\omega u}$. The one-point energy seen from an origin $y$ and the jitter energy
+are
+\begin{equation}\label{eq:linquad}
+E(y)=-\sum_{\omega\ne0}\frac{d_\omega\,\e^{\ii\omega y}}{\omega^2},\qquad
+J=\sum_{\omega\ne0}\frac{|d_\omega|^2}{\omega^2}.
+\end{equation}
+\IDN\ (for almost periodic combs: $F=\sum d_\omega\e^{\ii\omega u}/(\ii\omega)$ and $E$ is one more
+integration). The first is linear in the coefficients and the second quadratic; they agree up to sign at the rungs only if
+$d_\omega=|d_\omega|^2$, that is for the perfect ladder. A rail has two families of lines: the carrier harmonics
+$2\pi k$, of modulus $1$ and phase-modulated by $\bigl(\zeta(s)/\zeta(\bar s)\bigr)^k$, and the prime-power lines
+$\omega=\log n/\rho$ ($\rho=\dd u/\dd t$) with $d=-\Lambda(n)n^{-1/2-a}/(2\pi\rho)<0$. A prime-power line
+contributes $P_n=\Lambda(n)/(\pi n^{1/2+a}\log^2n)$ to the one-point energy (per unit $\rho$) and
+$\sigma_n^2=\Lambda(n)^2/(2\pi^2n^{1+2a}\log^2n)=\tfrac12(P_n\log n)^2$ to the jitter energy. Both are positive.
+A sum of positions moves at first order in the displacement and a mean square at second order.
+
+\subsection{The balance holds for the energy measured from the rungs}
+
+\begin{proposition}[two-point balance]\label{prop:twopoint}
+Let $\{x_n\}$ be a locally finite set with $N(x)=x+c+F(x)$, $F$ bounded, with autocorrelation
+$C(r)=\langle F(y)F(y+r)\rangle$ whose Abel mean over $r$ is zero. Let $g(r)=r\e^{-\varepsilon r}$ and
+\begin{equation}
+E_\varepsilon(y)=\sum_{x_n>y}g(x_n-y)-\frac1{\varepsilon^2},\qquad E(y)=\lim_{\varepsilon\to0}E_\varepsilon(y).
+\end{equation}
+Then $E_\varepsilon(y)=-\int_0^\infty g'(r)F(y+r)\,\dd r$; the mean of $E$ over all origins $y$ is $0$; and the mean
+over the points of the set is
+\begin{equation}\label{eq:twopoint}
+\bigl\langle E(x_m)\bigr\rangle_m=-\langle F^2\rangle .
+\end{equation}
+For two sets $X$, $Y$ the mean over the points of $Y$ of the energy of $X$ is $-\langle F_XF_Y\rangle$.
+\end{proposition}
+\begin{proof}
+$\sum_{x_n>y}g(x_n-y)=-\int_0^\infty g'(r)\,[N(y+r)-N(y)]\,\dd r$ and $N(y+r)-N(y)=r+F(y+r)-F(y)$; the term $r$
+gives $\int g=\varepsilon^{-2}$ and the constant $F(y)$ gives $F(y)[g]_0^\infty=0$. $E_\varepsilon$ is continuous
+because $g(0)=0$, and $E_\varepsilon'(y)=F(y)+\int_0^\infty g''(r)F(y+r)\,\dd r$. Hence, on a window,
+$\sum_mE_\varepsilon(x_m)=\int E_\varepsilon\,\dd N=\int E_\varepsilon\,\dd y+[E_\varepsilon F]-\int F^2\,\dd y
+-\iint F(y)g''(r)F(y+r)\,\dd r\,\dd y$. Per unit length the first term is $-\langle F\rangle\int g'=0$, the
+boundary term vanishes, and the last is $-\int_0^\infty g''(r)C(r)\,\dd r$, an Abel mean of $C$ since
+$\int_0^\infty g''=-1$; it tends to $0$ (as $O(\varepsilon^2)$ for almost periodic $F$).
+\end{proof}
+In the notation of \eqref{eq:linquad} the proof is one line: averaging $E$ over the rungs is averaging it against
+the comb, which pairs $d_\omega$ with $d_{-\omega}$. Sampling the linear functional at the rungs makes it
+quadratic. For the perfect ladder $E(x_m)$ does not depend on $m$, and \eqref{eq:twopoint} is
+$\zeta(-1)=-\zeta(2)/(2\pi^2)$, proved without the functional equation. For a rail, \eqref{eq:twopoint} and
+\eqref{eq:J-rail} give, as the height tends to infinity,
+\begin{equation}\label{eq:rail-balance}
+\Bigl\langle\,\mathrm{FP}\sum_{n>m}(u_n-u_m)\Bigr\rangle_m
+=-\frac1{2\pi^2}\Bigl[\,\sum_{k\ge1}\frac1{k^2}+\sum_{n\ge2}\frac{\Lambda(n)^2}{n^{1+2a}\log^2n}\Bigr]
+=\zeta(-1)-\sigma_a^2 ,
+\end{equation}
+and the energy of rail $A$ seen from the rungs of rail $B$ averages to $+\tfrac1{24}-\sigma_a^2$
+(the partner of $\zeta(-1,\tfrac12)=+\tfrac1{24}$ in \eqref{eq:hurwitz-balance}). The vacuum energy of a rail,
+measured from its own rungs, is $-\tfrac1{12}$ minus the same prime correction that the jitter energy carries, and
+the two cancel. \eqref{eq:twopoint} is an \IDN; \eqref{eq:rail-balance} has the status of \eqref{eq:J-rail}.
+Measured (heat kernel, $\varepsilon=0.04,\,0.02,\,0.01$ extrapolated in $\varepsilon^2$, window terms of the proof
+included):
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+$a$, window & rail & $\langle E(u_m)\rangle_m$ & $-J$ on the window & difference & $-\tfrac1{12}-\sigma_a^2$\\
+\midrule
+2, $t\approx10^5$ & $A$ & $-0.085156644$ & $-0.085156654$ & $1\times10^{-8}$ & $-0.085157463$\\
+2, $t\approx10^5$ & $B$ & $-0.085156480$ & $-0.085156486$ & $5\times10^{-9}$ & $-0.085157463$\\
+1, $t\approx10^5$ & $A$ & $-0.092408960$ & $-0.092409015$ & $5\times10^{-8}$ & $-0.092415237$\\
+1, $t\approx10^5$ & $B$ & $-0.092408712$ & $-0.092408756$ & $4\times10^{-8}$ & $-0.092415237$\\
+3, $t\in[2000,10^4]$ & $A$ & $-0.083753806$ & $-0.083753808$ & $2\times10^{-9}$ & $-0.083753776$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Cross energy of $A$ from $B$: $0.039843438$ against $\tfrac1{24}-\sigma_2^2=0.039842537$, and $0.032590969$
+against $\tfrac1{24}-\sigma_1^2=0.032584763$.
+
+The mechanism that turns a first-order prime term into a second-order one is visible line by line. The one-point
+energy at height $t_0$ contains $(\rho/\pi)\sum_n\Lambda(n)\cos(t_0\log n)/(n^{1/2+a}\log^2n)$, with mean zero
+over $t_0$. By \eqref{eq:primesum} the same line modulates the density of rungs by
+$-\Lambda(n)\cos(t\log n)/(\pi\rho\,n^{1/2+a})$. The mean of the product is $-\sigma_n^2$.
+
+\subsection{Controls, and what is known}\label{sec:balance-controls}
+
+\eqref{eq:twopoint} holds, with the same code, for a random periodic set ($J=0.41617$; residual
+$1.6\times10^{-7}$), for a ladder with a quasi-periodic displacement ($J=0.10833$; $4\times10^{-9}$), for the
+gamma-only rail (exactly the perfect ladder in $u$) and for the two rails of the Davenport--Heilbronn function
+\cite{DavenportHeilbronn} at $a=\tfrac12$, $t\in[500,1500]$ ($J=0.09457,\,0.09043$; residuals
+$1.2\times10^{-6},\,1.3\times10^{-6}$), which has zeros off the line. The one-point balance fails for the generic
+control as for the rails. The identity therefore carries no information about zeros; the Euler product
+enters only through the content of $J$, the prime sum \eqref{eq:sigma-a}.
+
+Proposition~\ref{prop:twopoint} is the relation $\Sigma^2(\infty)=2\int_0^\infty r\,(1-R_2(r))\,\dd r$ between
+the saturated number variance and the pair density \cite{DysonMehta,Mehta} written for a regularised first
+moment; the lattice case, as an equality between a Fourier sum over the dual lattice and a heat-kernel-regularised
+lattice sum, is in Torquato and Stillinger~\cite{TorquatoStillinger} (eqs.~77, 81, 83). The first-order
+prime sum for the energy of a gas whose levels are the Riemann zeros is in Leboeuf, Monastra and Bohigas~\cite{LMB01} (eq.~3), and the second-order sum for the rigidity in Berry~\cite{Berry88}; the
+residue $-1/(48\pi)$ of $\sum\gamma^{-s}$ at $s=-1$ (Proposition~\ref{prop:hurwitz}) in Voros~\cite{Voros03}. The reading
+of \eqref{eq:vac-ladder}--\eqref{eq:jit-ladder} as a balance of energies, the form \eqref{eq:rail-balance} for the
+rails, and the split \eqref{eq:contour} were not found in a search limited to one session of general queries;
+absence from the literature is not established.
+
+Open: an error term for \eqref{eq:J-rail}; the range $0<a\le\tfrac12$, where $\sigma_a^2$ converges but
+\eqref{eq:J-rail} is not reached at $t=10^6$; the limit $a\to0$, where $\sigma_a^2\sim(2\pi^2)^{-1}\log(1/2a)$ and
+the lattice term is replaced by the random-matrix term; a renormalised unfolding that gives the one-point energy
+a finite value for $a\le1$. All numbers are double-precision or multiprecision midpoint computations without
+interval certification.

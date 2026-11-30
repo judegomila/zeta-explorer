@@ -1,0 +1,2107 @@
+% p01.tex -- Part P1: Statements, the criterion and the reduction.
+% Units G001--G004.  Files: Statements, Main, New/Main, New/Reduction/**.
+% The section heading and the label sec:p1 are set by main.tex.
+% Long Lean names: more emergency stretch inside this part; the value of the preamble (2em)
+% is restored in the last line of the file.
+\emergencystretch=12em
+
+This part states the final declarations of the development and reduces them to three
+statements about one family of automorphic forms. It covers the files
+\leanfile{Statements}, \leanfile{Main}, \leanfile{New/Main} and the seventeen files of the
+folder \leanfile{New/Reduction} (6,256 lines). It contains: the four propositions and the five
+final declarations; the remainder $\Rq$ of a weighted sum over prime powers, with the
+criterion that turns a one-sided bound for $\Rq$ into a zero-free half-plane; colength, heights
+and twisted lattices, with the product formula for a Gram determinant; the parameters, the
+data and the mechanism for their sizes; twists and prime sums; Theorems A and B, derived from
+results of Sections~\ref{sec:p4} and~\ref{sec:p5}, and the statement of Theorem~C; the main
+inequality $m\cdot\remn\le f\,a\,(\logb)^{5}$; and the passage from it to the declaration
+\leanname{grh}. It exports the definitions of all these objects and the statements listed in
+the last paragraph of the part.
+
+\medskip\noindent\emph{Taken from other parts.}
+From Section~\ref{sec:inputs}: Definition~\leanref{IsPolar} and Inputs \leanref{IsPolar.landau},
+\leanref{exists_entireL_quadTwist_ne_zero}, \leanref{eventually_abs_le_inv_pow_of_transform},
+\leanref{eventually_norm_logDeriv_entireL_le}, \leanref{exists_prime_modEq_one_log_mem},
+\leanref{gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero}, \leanref{det_gram_comp},
+\leanref{norm_det_formGram_le}, \leanref{fischer_det_inequality},
+\leanref{isAlgebraic_of_norm_complexToCp_le}.
+From Section~\ref{sec:p2}: \leanref{Parameters.vacuumBoundConst}, \leanref{Data.IsChosen},
+\leanref{Data.piM}, \leanref{Data.chiZero}, \leanref{Data.chiM}, \leanref{Data.chiMLocal}.
+From Section~\ref{sec:p3}: \leanref{Data.SourceForm}, \leanref{Data.targetForms},
+\leanref{Data.targetDim}, \leanref{Data.chosenGL}, \leanref{Data.e₀},
+\leanref{Data.isCentralProj_e₀}, \leanref{Data.lowerChain}, \leanref{Data.lowerChainAtLevel},
+\leanref{Data.IsChainDatum}, \leanref{Data.compositeLift}.
+From Section~\ref{sec:p4}: \leanref{Data.gain}, \leanref{Data.smallNonsplitPrimes},
+\leanref{Data.ramifiedSourceForms}, \leanref{IsShort}, \leanref{Data.seesaw_identity},
+\leanref{Data.exists_err_gaugeLe_compositeLift}, \leanref{Data.weylNormSq_compositeLift_le},
+\leanref{Data.span_isShort_ramifiedSourceForms_eq_top},
+\leanref{Data.le_finrank_ramifiedSourceForms}, \leanref{Data.f_div_N_sub_one_le},
+\leanref{Data.goodProjTranslate_mem_integralForms},
+\leanref{Data.normSqAt_goodProjTranslate_le}, \leanref{GaugeLe.zpow_neg_smul}.
+From Section~\ref{sec:p5}: \leanref{Data.poincare}, \leanref{Data.besselPoint},
+\leanref{Data.besselForm}, \leanref{Data.goodPoincare}, \leanref{Data.isSpread_goodPoincare},
+\leanref{IsSpread.exists_few_le_finrank_iSup_range}, \leanref{finrank_biSup_range_le},
+\leanref{Data.finrank_targetForms_ne_zero}.
+From Section~\ref{sec:p7}: \leanref{Data.Θ}, \leanref{Data.chainDeterminant},
+\leanref{Data.lowerChainAtLevel_injective}, \leanref{Data.integral_forms_long}. Each is
+named where it is used.
+
+% =====================================================================
+\subsection{The four propositions and the five theorems}\label{ssec:p1-statements}
+% Unit G001.
+
+Files \leanfile{Statements} (16 lines), \leanfile{Main} (22 lines) and \leanfile{New/Main}
+(65 lines; ``From non-vanishing in $\re s>1/2$ to zeros on the critical line'').
+The file \leanfile{Statements} imports only Mathlib. In it $\zeta$ is Mathlib's
+\leanname{riemannZeta} and $L(s,\chi)$ is Mathlib's \leanname{DirichletCharacter.LFunction};
+\notread{both are functions on all of $\C$, with a conventional value at a pole}. A modulus is
+a natural number $N$ with $N\ne0$ (the instance hypothesis \leanname{[NeZero N]}), a character
+modulo $N$ is a term of \leanname{DirichletCharacter ℂ N}, primitive or not, and $1$ is the unit
+of the group of characters modulo $N$.
+
+\begin{definition}\lean{RiemannZetaZerosOnLine}{Statements}%
+\leanalso{DirichletLNonvanishingRightOfHalf}{ibid.}%
+\leanalso{DirichletLZerosOnLine}{ibid.}%
+\leanalso{PrimitiveDirichletLZerosOnLine}{ibid.}\label{def:p1-four}
+The following four propositions have no arguments.
+\begin{enumerate}
+\item \leanname{RiemannZetaZerosOnLine}: for every $s\in\C$, if $\zeta(s)=0$, and there is no
+ natural number $n$ with $s=-2(n+1)$, and $s\ne1$, then $\re s=1/2$.
+\item \leanname{DirichletLNonvanishingRightOfHalf}: for every natural number $N\ne0$, every
+ character $\chi$ modulo $N$ and every $s\in\C$, if $1/2<\re s$ and at least one of $\chi\ne1$,
+ $s\ne1$ holds, then $L(s,\chi)\ne0$.
+\item \leanname{DirichletLZerosOnLine}: for every natural number $N\ne0$, every character $\chi$
+ modulo $N$ and every $s\in\C$, if $0<\re s$, $\re s<1$ and $L(s,\chi)=0$, then $\re s=1/2$.
+\item \leanname{PrimitiveDirichletLZerosOnLine}: for every natural number $N\ne0$ and every
+ character $\chi$ modulo $N$, if $\chi$ is primitive, then for every $s\in\C$ with $0<\re s$,
+ $\re s<1$ and $L(s,\chi)=0$: $\re s=1/2$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{riemannHypothesis}{Main}\leanalso{riemannZeta_eq_zero_re}{ibid.}%
+\leanalso{LFunction_ne_zero_of_half_lt_re}{ibid.}\leanalso{LFunction_eq_zero_re}{ibid.}%
+\leanalso{LFunction_eq_zero_re_of_isPrimitive}{ibid.}\label{thm:p1-five}
+The file \leanfile{Main} consists of five declarations, each accepted by the Lean kernel, with
+the following types.
+\begin{enumerate}
+\item \leanname{riemannHypothesis} has the type \leanname{RiemannHypothesis}, a constant of
+ Mathlib; \notread{its definition is the proposition of
+ Definition~\ref{def:p1-four}\textup{(1)}}.
+\item \leanname{riemannZeta_eq_zero_re} has the type \leanname{RiemannZetaZerosOnLine}.
+\item \leanname{LFunction_ne_zero_of_half_lt_re} has the type
+ \leanname{DirichletLNonvanishingRightOfHalf}.
+\item \leanname{LFunction_eq_zero_re} has the type \leanname{DirichletLZerosOnLine}.
+\item \leanname{LFunction_eq_zero_re_of_isPrimitive} has the type
+ \leanname{PrimitiveDirichletLZerosOnLine}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each proof is one term. Write $h$ for the declaration \leancite{grh}, whose type is the
+proposition~(2) of Definition~\ref{def:p1-four}. Then (3) is $h$; (4) is
+Lemma~\leanref{zeros_on_line} applied to $h$; (1) is Lemma~\leanref{zeta_zeros_on_line} applied
+to $h$, which has the type \leanname{RiemannZetaZerosOnLine} and is accepted at the type
+\leanname{RiemannHypothesis} without a lemma; (2) is the term (1), accepted at its type by
+unfolding; and (5) is (4) at $N$ and $\chi$, the hypothesis that $\chi$ is primitive being
+discarded.
+\end{proof}
+
+\begin{lemma}\lean{zeros_on_line}{New/Main}
+If the proposition \leanname{DirichletLNonvanishingRightOfHalf} holds, then the proposition
+\leanname{DirichletLZerosOnLine} holds.
+\end{lemma}
+
+\begin{proof}
+Let $h$ be the hypothesis, and let $N\ne0$, $\chi$ and $s$ with $0<\re s<1$ and $L(s,\chi)=0$ be
+given. Then $s\ne1$ and $1-s\ne1$. The gamma factor of $\chi$ does not vanish at $s$
+(\notread{it is $\Gamma_{\R}(s)$ or $\Gamma_{\R}(s+1)$ according to the parity of $\chi$, and
+$\Gamma_{\R}$ has no zero of positive real part}; the file closes this step by \texttt{grind}
+with Mathlib's \leanname{Gammaℝ_ne_zero_of_re_pos}). By
+Input~\leanref{gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero}, whose hypotheses $\re s\ne0$,
+$s\ne1$ and $L(s,\chi)=0$ hold, $L(1-s,\chi^{-1})=0$. If $\re s>1/2$, then $h$ at $(N,\chi,s)$
+with the disjunct $s\ne1$ contradicts $L(s,\chi)=0$; if $\re(1-s)>1/2$, then $h$ at
+$(N,\chi^{-1},1-s)$ with the disjunct $1-s\ne1$ contradicts $L(1-s,\chi^{-1})=0$. Hence
+$\re s\le1/2$ and $1-\re s\le1/2$.
+\end{proof}
+
+\begin{lemma}\lean{zeta_zeros_on_line}{New/Main}
+If the proposition \leanname{DirichletLNonvanishingRightOfHalf} holds, then the proposition
+\leanname{RiemannZetaZerosOnLine} holds.
+\end{lemma}
+
+\begin{proof}
+Let $h$ be the hypothesis and let $s$ satisfy $\zeta(s)=0$, $s\ne-2(n+1)$ for all natural $n$,
+and $s\ne1$. The proof uses five statements of Mathlib, whose content is given here as
+\notread{recalled, the Mathlib source not being part of the repository}.
+(i) $s\ne0$, since \notread{$\zeta(0)=-1/2$} (\leanname{riemannZeta_zero}).
+(ii) $\Gamma_{\R}(s)\ne0$: by \leanname{Gammaℝ_eq_zero_iff}, \notread{a zero of $\Gamma_{\R}$ is
+of the form $-2n$ with $n$ a natural number}; $n=0$ is excluded by (i) and $n\ge1$ by the
+hypothesis on $s$.
+(iii) By \leanname{riemannZeta_def_of_ne_zero}, \notread{for $s\ne0$ the value $\zeta(s)$ is the
+completed zeta function at $s$ divided by $\Gamma_{\R}(s)$}; so the completed zeta function
+vanishes at $s$, hence at $1-s$ by \leanname{completedRiemannZeta_one_sub}, and
+$\zeta(1-s)=0$ by the same formula at $1-s\ne0$.
+(iv) For every $z\ne1$ with $\zeta(z)=0$ one has $\re z\le1/2$: otherwise $h$ at $N=1$, the
+character modulo $1$ and $z$, with the disjunct $z\ne1$, gives a contradiction; the
+identification of the $L$-function of the character modulo~$1$ with $\zeta$ is closed by
+\texttt{simpa} (not reproduced here).
+(v) Apply (iv) to $z=s$ and to $z=1-s$, which is $\ne1$ by (i).
+\end{proof}
+
+\begin{remark}\label{rem:p1-docstrings}
+The docstrings of the third and fourth declaration and the head note of \leanfile{New/Main}
+speak of ``every Dirichlet character''; the Lean statements are for moduli $N\ne0$. In (2) of
+Definition~\ref{def:p1-four} nothing is stated for $\chi=1$ at $s=1$ or for $\re s\le1/2$.
+\end{remark}
+
+% =====================================================================
+\subsection{The remainder \texorpdfstring{$R_q$}{R\_q}, the criterion, and the prime number
+theorem for \texorpdfstring{$R_q$}{R\_q}}\label{ssec:p1-zeros}
+% Unit G002, entries 1--37.
+
+Files \leanfile{New/Reduction/Zeros/PrimeError} (445 lines; ``A weighted prime-counting error
+term and its poles at zeros of $L$-functions''), \leanfile{New/Reduction/Zeros/Criterion}
+(91 lines; ``The one-sided criterion for a zero-free half-plane'') and
+\leanfile{New/Reduction/Zeros/PrimeNumberTheorem} (239 lines; ``The prime number theorem for
+the remainders $R_q$'').
+
+\emph{The idea.} For a prime $d$ and a modulus $q$ one sums $\Lambda(n)(1-\chiK(n))(1/n-1/x)$
+over the prime powers $n\le x$, $n\equiv1$ modulo $q$, and subtracts the expected value. The
+Laplace transform of the resulting function $v\mapsto\Rq(e^{v})$ is meromorphic in $\re s>0$;
+at $\rho\ne1$ its residue is, up to the factor $1/(\varphi(q)\rho(1-\rho))$, the number of
+zeros at $\rho$ of the $L$-functions modulo $q$ minus that of their twists by $\chiK$. An
+input from the library provides, for a box of bounded height, a prime $d$ in a given class
+for which the twists have no zero in the box. Then the residues on the real axis to the right
+of $\beta$ are non-negative, and Landau's lemma turns an upper bound $\Rq(x)\le x^{\beta-1}$
+into the absence of poles, that is of zeros, to the right of $\beta$.
+
+Three definitions of the library are used (file
+\leanfile{Lib/General/NumberTheory/ImaginaryQuadraticField}). For a prime $d$, $\chiK$
+(\leanname{chiK d}) is the quadratic character of $\Z/d$, a Dirichlet character modulo $d$ with
+values in $\Z$. For a character $\psi$ modulo $q$, $\psi\chiK$ (\leanname{quadTwist ψ d}) is the
+product of $\psi$ and $\chiK$ raised to the modulus $qd$. For a character $\chi$,
+$\Lent(s,\chi)$ (\leanname{entireL χ}) is $L(s,\chi)$ if $\chi\ne1$ and Mathlib's
+\leanname{LFunctionTrivChar₁} if $\chi=1$, \notread{the function $s\mapsto(s-1)L(s,1)$ with
+its value at $s=1$ filled in}. For a function $g$, $\ord_\rho g$ is Mathlib's \leanname{analyticOrderNatAt},
+\notread{the order of vanishing at $\rho$ as a natural number}, and $g'/g$ is
+\leanname{logDeriv g}, with Lean's convention $z/0=0$.
+
+\begin{definition}\lean{lambdaKResidueClass}{New/Reduction/Zeros/PrimeError}%
+\leanalso{lambdaKSum}{ibid.}%
+\leanalso{logDerivMean}{ibid.}%
+\leanalso{primeRemainder}{ibid.}\label{def:p1-remainder}
+Let $d$ be a prime and $q$ a natural number.
+\begin{enumerate}
+\item For a natural number $n$, $\lamq(n)=\Lambda(n)\,(1-\chiK(n))$ if $n\equiv1$ modulo $q$,
+ and $\lamq(n)=0$ otherwise; here $\Lambda$ is the von Mangoldt function. We write
+ $\LambdaK=\lamq[1]$.
+\item For a natural number $r$ and a real $y$,
+ $S_r(y)=\bigl(\sum_{1\le n\le\floor{y}}\frac{\lamq(n)}{n}\,n^{r}\bigr)\big/y^{r}$, where
+ $\floor{y}$ is the floor as a natural number ($0$ for $y<0$).
+\item For $q\ne0$ and $s\in\C$,
+ \[\Gq(s)=\Bigl(\Bigl(\sum_{\psi}\Bigl(\frac{\Lent(\cdot,\psi\chiK)'}{\Lent(\cdot,\psi\chiK)}(s)
+ -\frac{\Lent(\cdot,\psi)'}{\Lent(\cdot,\psi)}(s)\Bigr)\Bigr)-1\Bigr)\Big/\varphi(q),\]
+ the sum over all Dirichlet characters $\psi$ modulo $q$. The term $-1$ stands outside the sum
+ and inside the division by $\varphi(q)$. We write $\cq=\re\Gq(1)$.
+\item For $q\ne0$ and a real $x$,
+ $\Rq(x)=S_0(x)-S_1(x)-\log x/\varphi(q)-\cq$, with Mathlib's real logarithm ($\log0=0$,
+ $\log x=\log\abs{x}$). For $x>0$ this is
+ $\sum_{1\le n\le x}\lamq(n)\bigl(\frac1n-\frac1x\bigr)-\frac{\log x}{\varphi(q)}-\cq$.
+\end{enumerate}
+When the prime is to be shown we write $\Rdq{d}{q}$.
+\end{definition}
+
+\begin{proposition}\lean{isPolar_primeRemainder}{New/Reduction/Zeros/PrimeError}
+Let $d$ be a prime with $d\bmod 8=7$ and $q\ne0$ a natural number coprime to $d$. Then
+\leanname{IsPolar}~$E$~$r$ \textup{(Definition~\leanref{IsPolar})} holds for $E(v)=\Rq(e^{v})$ and
+\[r(s)=\Bigl(\sum_{\psi}\bigl(\ord_s\Lent(\cdot,\psi)-\ord_s\Lent(\cdot,\psi\chiK)\bigr)\Bigr)
+\Big/\varphi(q)\Big/\bigl(s(1-s)\bigr),\]
+the sum over the characters $\psi$ modulo $q$, the difference of orders taken in $\C$. At
+$s=1$ the division is by $0$, and $r(1)=0$ by Lean's convention.
+\end{proposition}
+
+\begin{proof}
+The lemmas cited by name are in Table~\ref{tab:p1-zeros}. One has $d\ne2$. Take $C=\abs{\cq}+5$
+and $\Phi(s)=F(s)/(s-1)$ with $F(s)=\Gq(s)/s-\cq$. The growth bound
+$\abs{E(v)}\le Ce^{v}$ for $v\ge0$ is \leanname{abs_primeRemainder_exp_le}. The identity
+$\Phi(s)=\int_{v>0}E(v)e^{(1-s)v}\,dv$ for $\re s>2$ is \leanname{integral_primeRemainder}; it
+is obtained from the two expressions of the Dirichlet series $\sum_n\lamq(n)n^{-s}$ by partial
+summation with $r=0,1$ (\leanname{LSeries_lambdaKResidueClass}) and by orthogonality of
+characters (\leanname{LSeries_lambdaKResidueClass_eq_add_logDerivMean}). For the residues let
+$\re\rho>0$. If $\rho\ne1$, then $\rho\ne0$ and \leanname{tendsto_logDerivMean_residue} with
+$\kappa=\cq$ gives $(z-\rho)\Phi(z)\to r(\rho)$. If $\rho=1$, then $F$ is analytic at $1$
+(\leanname{analyticAt_logDerivMean_of_one_le_re}) and $F(1)=0$, because $\Gq(1)$ is real
+(\leanname{ofReal_re_logDerivMean_one}); so $(z-1)\Phi(z)=F(z)\to0=r(1)$. Measurability of $E$
+and meromorphy of $\Phi$ are routine.
+\end{proof}
+
+\begin{theorem}[One-sided criterion]%
+\lean{LFunction_ne_zero_of_primeRemainder_le}{New/Reduction/Zeros/Criterion}\label{thm:p1-criterion}
+Let $\qz$ be a natural number with $\qz\ne0$ and $8\mid\qz$; let $d_0$ be a natural number with
+$d_0\bmod8=7$ and $d_0$ coprime to $\qz$; let $\beta$ be a real number with $1/2<\beta$.
+Suppose that for every prime $d$ with $d\equiv d_0$ modulo $\qz$, for all sufficiently large
+real $x$,
+\[\Rdq{d}{\qz}(x)\le x^{\beta-1}\qquad\text{\textup{(a real power)}.}\]
+Then for every Dirichlet character $\psi$ modulo $\qz$ and every $\rho\in\C$ with $\rho\ne1$
+and $\beta<\re\rho$: $L(\rho,\psi)\ne0$.
+\end{theorem}
+
+\begin{proof}
+Fix $\psi$ and $\rho$.
+\begin{enumerate}
+\item A prime $d$ with $d=d_0$ in $\Z/\qz$ satisfies $d\bmod8=7$, because $8\mid\qz$, and is
+ coprime to $\qz$.
+\item Input~\leanref{exists_entireL_quadTwist_ne_zero}, with $N=\qz$, $H=\abs{\im\rho}$, the
+ unit $a=d_0$ of $\Z/\qz$, and step~1 as its hypothesis on the class, gives a prime $d$ in the
+ class of $d_0$ with $\Lent(s,\chi\chiK)\ne0$ for all $\chi$ modulo $\qz$ and all $s$ with
+ $\beta\le\re s$, $\abs{\im s}\le\abs{\im\rho}$. From here on $d$ is this prime.
+\item Put $n(s)=\sum_{\chi}\ord_s\Lent(\cdot,\chi)$. By
+ Proposition~\leanref{isPolar_primeRemainder}, $v\mapsto\Rq[\qz](e^{v})$ is polar with the
+ residue function $r$ stated there. In the box of step~2 the orders of the twists vanish
+ (\leanname{analyticOrderNatAt_entireL_eq_zero_iff},
+ \leanfile{Lib/Analytic/EntireLFunction}), so $r(s)=n(s)/\varphi(\qz)/(s(1-s))$ there.
+\item For real $x>\beta$: $\re r(x)\ge0$. If $x\le1$, then $x(1-x)\ge0$; if $x\ge1$, then
+ $n(x)=0$, since $\Lent(s,\chi)\ne0$ for $\re s\ge1$ (\leanname{entireL_ne_zero}, same file).
+\item The hypothesis at $x=e^{v}$ gives $\Rq[\qz](e^{v})\le e^{(\beta-1)v}$ for all large $v$.
+\item Input~\leanref{IsPolar.landau}, with $0<\beta$, the sign of step~4, the bound of
+ step~5 and $\beta<\re\rho$, gives $r(\rho)=0$.
+\item As $\rho\ne0$, $\rho\ne1$ and $\varphi(\qz)\ne0$, this gives $n(\rho)=0$, hence
+ $\ord_\rho\Lent(\cdot,\psi)=0$ and $\Lent(\rho,\psi)\ne0$.
+\item Unfolding $\Lent$: for $\psi\ne1$ it is $L(\rho,\psi)$; for $\psi=1$ and $\rho\ne1$ it is
+ $(\rho-1)L(\rho,1)$, and the second factor is not zero.\qedhere
+\end{enumerate}
+\end{proof}
+
+The bound is used for the prime $d$ of step~2, which depends on $\abs{\im\rho}$; this is why
+the hypothesis is for every prime of the class.
+
+\begin{lemma}\lean{abs_primeRemainder_sub_le}{New/Reduction/Zeros/PrimeNumberTheorem}
+Let $d$ be a prime, $q\ne0$ a natural number and $y,z$ reals with $1\le y\le z$. Then
+$\abs{\Rq(z)-\Rq(y)}\le13\,\bigl((z-y)/y\bigr)$.
+\end{lemma}
+
+\begin{proof}
+With $\mathcal E_q(t)=\sum_{0\le n\le\floor{t}}\lamq(n)-t/\varphi(q)$
+(\leanname{countError}), Abel summation gives
+$\Rq(y)=\int_1^{y}\mathcal E_q(t)\,t^{-2}\,dt-\cq$ for $y\ge1$
+(\leanname{primeRemainder_eq_integral_countError_sub}), so the difference is
+$\int_y^{z}\mathcal E_q(t)\,t^{-2}\,dt$. Chebyshev's bound gives
+$\abs{\mathcal E_q(t)}\le13t$ (\leanname{abs_countError_le}), and the integrand is at most
+$13/y$ in absolute value.
+\end{proof}
+
+\begin{theorem}\lean{eventually_abs_primeRemainder_le}{New/Reduction/Zeros/PrimeNumberTheorem}%
+\leanalso{tendsto_primeRemainder}{ibid.}\label{thm:p1-pnt}
+Let $d$ be a prime with $d\ne2$, $q\ne0$ a natural number coprime to $d$, and $B$ a natural
+number. Then for all sufficiently large real $y$, $\abs{\Rq(y)}\le1/(\log y)^{B}$. In
+particular $\Rq(y)\to0$ as $y\to+\infty$.
+\end{theorem}
+
+\begin{proof}
+Input~\leanref{eventually_abs_le_inv_pow_of_transform} is applied with $R(v)=\Rq(e^{v})$,
+$L=26$, $F(s)=\Gq(s)/s$ and $A=26$. Its hypotheses are: $R$ is measurable; the bound
+$\abs{R(v)-R(u)}\le26(v-u)$ for $0\le u\le v\le u+1$, which is
+\leanname{abs_primeRemainder_exp_sub_le} (from Lemma~\leanref{abs_primeRemainder_sub_le} and
+$e^{w}-1\le2w$ for $0\le w\le1$); the transform identity
+$(F(s)-F(1))/(s-1)=\int_{v>0}R(v)e^{(1-s)v}\,dv$ for $\re s>2$, which is
+\leanname{integral_primeRemainder} with $F(1)=\Gq(1)=\cq$
+(\leanname{ofReal_re_logDerivMean_one}); and the bound for $F$, which is
+\leanname{eventually_norm_logDerivMean_div_le}. The last lemma follows from
+Input~\leanref{eventually_norm_logDeriv_entireL_le} for the finitely many characters $\psi$
+and $\psi\chiK$: with $n_\psi$ the number of characters modulo $q$ and $l\ge8n_\psi+2$, the
+region with exponent $26$ lies in the region with exponent $25$, $\norm{s}\ge1/2$ there, and
+$(n_\psi\cdot4l^{25}+1)\cdot2\le l^{26}$. The conclusion $\abs{R(v)}\le1/v^{B}$ for large $v$ is
+read at $v=\log y$. The limit is the case $B=1$.
+\end{proof}
+
+Theorem~\ref{thm:p1-pnt} is for one modulus and one prime $d$; it is used in
+Subsection~\ref{ssec:p1-onesided} at the second cut-off $\xone$, with $q=\qz$ and $q=1$.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}
+  >{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\caption{Auxiliary lemmas of \leanfile{New/Reduction/Zeros/PrimeError} (first block) and
+\leanfile{New/Reduction/Zeros/PrimeNumberTheorem} (second block). Throughout $d$ is a prime
+and $q,n,r,A$ are natural numbers; ``$q\ne0$'' is the instance hypothesis
+\leanname{[NeZero q]}; $\psi$ runs over the characters modulo $q$; $\gamma$ is Euler's
+constant; three dots stand for \leanname{lambdaKResidueClass}.}\label{tab:p1-zeros}\\
+\toprule
+Lean name & statement & used in\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement & used in\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanname{one_sub_chiK_mem_Icc}, \leanname{lambdaKResidueClass_nonneg},
+\leanname{..._le_two_mul_vonMangoldt}, \leanname{..._le_two_mul},
+\leanname{..._nonneg_and_abs_le} &
+ $0\le1-\chiK(n)\le2$; $0\le\lamq(n)$; $\lamq(n)\le2\Lambda(n)$; $\lamq(n)\le2n$;
+ $0\le\lamq(n)$ and $\abs{\lamq(n)}\le2n$ & \ref{ssec:p1-twists}\\
+\leanname{sum_vonMangoldt_div_le} & $\sum_{0<n\le A}\Lambda(n)/n\le2\log A$ &
+ \ref{ssec:p1-twists}\\
+\leanname{abs_lambdaKSum_exp_le}, \leanname{abs_primeRemainder_exp_le} & for real $v$:
+ $\abs{S_r(e^{v})}\le2e^{v}$; for $q\ne0$, $v\ge0$: $\abs{\Rq(e^{v})}\le(\abs{\cq}+5)e^{v}$ &
+ \leanref{isPolar_primeRemainder}\\
+\leanname{re_logDerivMean_one_eq_add_re_logDeriv}, \leanname{re_logDerivMean_one} & for
+ $q=1$: $\cq[1]=-1-\gamma+\re\frac{g'}{g}(1)$, $g=\Lent(\cdot,1\cdot\chiK)$ for the character
+ $1$ modulo $1$; hence $\cq[1]=-1-\cCS(d)$, with $\cCS(d)$ the library's
+ \leanname{chowlaSelbergConst d} & Section~\ref{sec:p4}\\
+\leanname{analyticAt_logDerivMean_of_one_le_re} &
+ $q\ne0$: $\Gq$ is analytic at $s$ if $1\le\re s$ & \leanname{ofReal_re_logDerivMean_one},
+ \leanref{isPolar_primeRemainder}\\
+\leanname{primeRemainder_eq_sum_posPart}, \leanname{primeRemainder_eq_sum} & $q\ne0$, $z>0$
+ real: if $\floor{z}\le A$, then
+ $\Rq(z)=\sum_{n=1}^{A}\lamq(n)\pospart{\frac1n-\frac1z}-\frac{\log z}{\varphi(q)}-\cq$; if
+ $z\le A$, then
+ $\Rq(z)=\sum_{n=1}^{A}\lamq(n)\pospart{\frac An-\frac Az}/A-\frac{\log z}{\varphi(q)}-\cq$ &
+ \leanref{Data.totalRemainder_eq}\\
+\leanname{LSeries_lambdaKResidueClass} & $\re s>2$:
+ $\sum_n\lamq(n)n^{-s}=(s+r-1)\int_{v>0}S_r(e^{v})e^{(1-s)v}\,dv$ & transform\\
+\leanname{LSeries_lambdaKResidueClass_eq_add_logDerivMean} & $d\ne2$, $q\ne0$ coprime to $d$,
+ $\re s>1$: $\sum_n\lamq(n)n^{-s}=\frac{s}{\varphi(q)(s-1)}+\Gq(s)$ & transform\\
+\leanname{integral_primeRemainder}, \leanname{ofReal_re_logDerivMean_one} & $d\ne2$, $q\ne0$
+ coprime to $d$: for $\re s>2$,
+ $\int_{v>0}\Rq(e^{v})e^{(1-s)v}\,dv=\frac{\Gq(s)/s-\cq}{s-1}$; and $\Gq(1)=\cq$ in $\C$ &
+ \leanref{isPolar_primeRemainder}, \ref{thm:p1-pnt}\\
+\leanname{tendsto_sub_mul_logDerivMean}, \leanname{tendsto_logDerivMean_residue} & $q\ne0$,
+ as $z\to\rho$, $z\ne\rho$: $(z-\rho)\Gq(z)\to\bigl(\sum_\psi(\ord_\rho\Lent(\cdot,\psi\chiK)-
+ \ord_\rho\Lent(\cdot,\psi))\bigr)/\varphi(q)$; and for $\kappa\in\C$, $\rho\ne0,1$:
+ $(z-\rho)\frac{\Gq(z)/z-\kappa}{z-1}\to
+ \bigl(\sum_\psi(\ord_\rho\Lent(\cdot,\psi)-\ord_\rho\Lent(\cdot,\psi\chiK))\bigr)
+ /\varphi(q)/(\rho(1-\rho))$ & \leanref{isPolar_primeRemainder}\\
+\midrule
+\leanname{sum_Icc_vonMangoldt_le_six_mul} & real $z\ge0$:
+ $\sum_{0\le n\le\floor z}\Lambda(n)\le6z$ & next row\\
+\leanname{countError}, \leanname{abs_countError_le},
+\leanname{intervalIntegrable_countError_div_sq} &
+ $\mathcal E_q(t)=\sum_{0\le n\le\floor t}\lamq(n)-t/\varphi(q)$; for $q\ne0$, $t\ge0$:
+ $\abs{\mathcal E_q(t)}\le13t$; for $1\le y\le z$: $t\mapsto\mathcal E_q(t)/t^{2}$ is interval
+ integrable between $y$ and $z$ & \leanref{abs_primeRemainder_sub_le}\\
+\leanname{primeRemainder_eq_integral_countError_sub} & $q\ne0$, $y\ge1$:
+ $\Rq(y)=\int_1^{y}\mathcal E_q(t)/t^{2}\,dt-\cq$ & \leanref{abs_primeRemainder_sub_le}\\
+\leanname{abs_primeRemainder_exp_sub_le} & $q\ne0$, $0\le u\le v\le u+1$:
+ $\abs{\Rq(e^{v})-\Rq(e^{u})}\le26\,(v-u)$ & \ref{thm:p1-pnt}\\
+\leanname{analyticAt_logDerivMean} & $q\ne0$: $\Gq$ is analytic at $s$ if
+ $\Lent(s,\psi)\ne0$ and $\Lent(s,\psi\chiK)\ne0$ for all $\psi$ & last row\\
+\leanname{norm_logDerivMean_le} & $q\ne0$, $C$ real: if the logarithmic derivatives of
+ $\Lent(\cdot,\psi)$ and $\Lent(\cdot,\psi\chiK)$ at $s$ have norm $\le C$ for all $\psi$,
+ then $\norm{\Gq(s)}\le n_\psi\cdot(2C)+1$, $n_\psi$ the number of characters modulo $q$ &
+ next row\\
+\leanname{eventually_norm_logDerivMean_div_le} & $q\ne0$: for all sufficiently large real $l$,
+ for every $s$ with $1-1/l^{26}\le\re s$ and $\norm{s}\le e^{l}$: $z\mapsto\Gq(z)/z$ is
+ differentiable at $s$ and $\norm{\Gq(s)/s}\le l^{26}$ & \ref{thm:p1-pnt}\\
+\end{longtable}
+}
+
+% =====================================================================
+\subsection{Colength, heights, twisted lattices, and the product formula for a Gram
+determinant}\label{ssec:p1-lattices}
+% Unit G002, entries 38--101.
+
+Files \leanfile{New/Reduction/Lattices/Colength} (264 lines; ``Colength of modules, and
+endomorphisms surjective up to a bounded colength''),
+\leanfile{New/Reduction/Lattices/Heights} (234 lines; ``The height of a family over all
+places: products, monotonicity and the product formula'') and
+\leanfile{New/Reduction/Lattices/TwistedLattice} (516 lines; ``Twisted lattices''). The three
+files use nothing of the rest of this part. The auxiliary lemmas are in
+Table~\ref{tab:p1-lattices}.
+
+\subsubsection*{Colength}
+Let $O$ be a commutative ring and $U$, $V$ modules over $O$. For a submodule $M$ and $a\in O$,
+$aM$ is the submodule $\{am\}$.
+
+\begin{definition}\lean{ColengthDvd}{New/Reduction/Lattices/Colength}%
+\leanalso{IsOntoUpToColength}{ibid.}\label{def:p1-colength}
+\begin{enumerate}
+\item For submodules $M,N$ of $V$ and $z\in O$, \emph{the colength of $N$ in $M$ divides $z$}
+ (\leanname{ColengthDvd M N z}) if for every natural number $n$ and every family
+ $\Phi_0,\dots,\Phi_{n-1}$ of elements of $M$ there is an $n\times n$ matrix $u$ over $O$ with
+ $\det u\mid z$ and $\sum_k u_{ik}\Phi_k\in N$ for every $i$. No inclusion between $M$ and $N$
+ is required.
+\item For $p\in O$, a submodule $M$ of $V$, a natural number $n$, an $O$-linear endomorphism $y$
+ of $V$ and a real $c$, \leanname{IsOntoUpToColength p M n y c} is the proposition:
+ $y(M)\le M$, and there is a natural number $l$ with $l\le c$ such that the colength of
+ $y(M)+p^{n}M$ in $M$ divides $p^{l}$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Calculus of colength]\lean{ColengthDvd.of_le}{New/Reduction/Lattices/Colength}
+\label{lem:p1-colength}
+Let $M,N,P$ be submodules of $V$, $M',N'$ submodules of $U$ and $z,z',a\in O$. Write
+$\mathrm{CD}(M,N,z)$ for \leanname{ColengthDvd M N z}. The following ten statements hold; in
+\textup{(4)}--\textup{(6)} $g$ is an $O$-linear map; the names of
+\textup{(2)}--\textup{(8)} begin with \leanname{ColengthDvd}, those of \textup{(9)},
+\textup{(10)} with \leanname{IsOntoUpToColength}.
+\begin{center}\footnotesize\upshape
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{0.17\textwidth}
+  >{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\toprule
+(1) & \leanname{of_le} & if $M\le N$, then $\mathrm{CD}(M,N,z)$\\
+(2) & \leanname{of_dvd}\label{lean:ColengthDvd.of_dvd} & if $\mathrm{CD}(M,N,z)$ and
+ $z\mid z'$, then $\mathrm{CD}(M,N,z')$\\
+(3) & \leanname{trans}\label{lean:ColengthDvd.trans} & if $\mathrm{CD}(M,N,z)$ and
+ $\mathrm{CD}(N,P,a)$, then $\mathrm{CD}(M,P,za)$\\
+(4) & \leanname{comap}\label{lean:ColengthDvd.comap} & $g:U\to V$; if $\mathrm{CD}(M,N,z)$,
+ $M'\le g^{-1}(M)$, and every $x\in M'$ with $g(x)\in N$ lies in $N'$, then
+ $\mathrm{CD}(M',N',z)$\\
+(5) & \leanname{map}\label{lean:ColengthDvd.map} & $g:V\to U$; if $\mathrm{CD}(M,N,z)$,
+ $M'\le g(M)+N'$ and $g(N)\le N'$, then $\mathrm{CD}(M',N',z)$\\
+(6) & \leanname{comp}\label{lean:ColengthDvd.comp} & $g:V\to V$ with $g(M)\le M$; if
+ $\mathrm{CD}(M,g(M)+aM,z)$ and $\mathrm{CD}(M,N+aM,z')$, then $\mathrm{CD}(M,g(N)+aM,zz')$\\
+(7) & \leanname{of_det_dvd}\label{lean:ColengthDvd.of_det_dvd} & $O$ a domain and a valuation
+ ring, $I$ a finite set, $A$ an $I\times I$ matrix over $O$, $\mathcal M$ a submodule of
+ $O^{I}$; if $\det A\mid z$ and the image of $x\mapsto Ax$ lies in $\mathcal M$, then
+ $\mathrm{CD}(O^{I},\mathcal M,z)$\\
+(8) & \leanname{relLength_le}\label{lean:ColengthDvd.relLength_le} & $O$ a domain and a
+ discrete valuation ring; if $\mathrm{CD}(M,N,z)$ and $M$ is finitely generated, then the
+ length of $M/(M\cap N)$ (\leanname{relLength M N}) is at most the length of $O/zO$, both in
+ $\N\cup\{\infty\}$\\
+(9) & \leanname{prod}\label{lean:IsOntoUpToColength.prod} & $n$ natural,
+ $(T_i)_{i\in I}$ endomorphisms of $V$, $(t_i)_{i\in I}$ reals, $\mathcal L$ a list of elements
+ of $I$; if \leanname{IsOntoUpToColength z M n}~$T_i$~$t_i$ for every $i$ in $\mathcal L$, then
+ \leanname{IsOntoUpToColength z M n} holds for the product of the $T_i$ in the order of the
+ list, with the bound $\sum_{i\in\mathcal L}t_i$\\
+(10) & \leanname{exists_relLength_le}%
+\label{lean:IsOntoUpToColength.exists_relLength_le} & $O$ a domain and a discrete valuation
+ ring; if \leanname{IsOntoUpToColength p M n y c} and $M$ is finitely generated, then there
+ is a natural number $l\le c$ such that the length of $M/(M\cap(y(M)+p^{n}M))$ is at most $l$
+ times the length of $O/pO$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+(1)--(6) are formal: one multiplies, pulls back or pushes forward the matrices; (6) is (5)
+for the second hypothesis followed by (3). (7) Write $A=g\,\mathrm{diag}(d)\,g'$ with $g,g'$
+invertible (Smith normal form over a valuation ring, \leanname{IsValuationPair.smith_normal_form},
+\leanfile{Lib/General/LinearAlgebra/IntegralLattices}). For one linear form $\lambda:V\to O$
+the colength of $M\cap\lambda^{-1}(aO)$ in $M$ divides $a$
+(\leanname{colengthDvd_inf_comap_span}); induction on the coordinates of $g^{-1}x$ with (1),
+(3) gives $\mathrm{CD}(O^{I},S,\prod_jd_j)$ for
+$S=\{x:(g^{-1}x)_j\in d_jO\text{ for all }j\}\subseteq A(O^{I})$, and $\prod_jd_j$ divides
+$\det A$. (8) Choose generators $\Phi$ of $M$ and the matrix $u$ of the hypothesis; with
+$u=Q\,\mathrm{diag}(a)\,P$ and $\Psi=P\Phi$ one has $a_j\Psi_j\in N$, so the image of $M$ in
+$V/N$ lies in the image of a linear map from $\prod_jO/a_jO$, a module of length
+$v(\prod_ja_j)\le v(z)$. (9) Induction on the list with (6). (10) is (8) with $z=p^{l}$.
+\end{proof}
+
+\subsubsection*{Heights}
+
+\begin{definition}\lean{PrimePadicIso}{New/Reduction/Lattices/Heights}%
+\leanalso{HeightLe}{ibid.}\label{def:p1-height}
+\begin{enumerate}
+\item A term $\io$ of \leanname{PrimePadicIso} is a pair of a prime $l$ and a ring isomorphism
+ $\C\cong\Qlbar[l]$ (Mathlib's \leanname{PadicAlgCl}), also written $\io$; we write
+ $\io\mid l$. The pair $\iobar$ (\leanname{ι.conj}) has the same prime and the isomorphism
+ $z\mapsto\io(\bar z)$; $\Oio$ (\leanname{ι.integers}) is the valuation ring
+ $\{z\in\C:\norm{\io z}\le1\}$ of $\C$. These two abbreviations are in the file
+ \leanfile{TwistedLattice}.
+\item A family $y=(y_{\io})$ of complex numbers indexed by all $\io$ \emph{has height at most
+ $c$} (\leanname{HeightLe c y}), for a real $c$, if there exist $H\in\C$, a real $\alpha$ and
+ a function $h:\N\to\R$ with: $H\ne0$; $h(l)\ge0$ for every natural number $l$;
+ $\norm{\sigma H}\le e^{\alpha}$ for every ring automorphism $\sigma$ of $\C$;
+ $\norm{\io(H\,y_{\io})}\le l^{h(l)}$ (a real power) for every $\io\mid l$; and
+ $\alpha+\sum_{l\in T}h(l)\log l\le c$ for every finite set $T$ of prime numbers.
+\end{enumerate}
+\end{definition}
+
+Ring automorphisms of $\C$ are not assumed continuous, and the condition on sums is stated
+for every finite set of primes.
+
+\begin{lemma}[Calculus of heights]\lean{HeightLe.mono}{New/Reduction/Lattices/Heights}
+\label{lem:p1-heights}
+Let $c,c'$ be reals and $y,y'$ families indexed by the $\io$. The following eight statements
+hold; all names begin with \leanname{HeightLe}, and $\sigma$ runs over the ring automorphisms
+of $\C$, $T$ over the finite sets of primes.
+\begin{center}\footnotesize\upshape
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{0.13\textwidth}
+  >{\raggedright\arraybackslash}p{0.76\textwidth}@{}}
+\toprule
+(1) & \leanname{mono} & if $y$ has height at most $c$, $c\le c'$ and
+ $\norm{\io(y'_{\io})}\le\norm{\io(y_{\io})}$ for every $\io$, then $y'$ has height at most
+ $c'$\\
+(2) & \leanname{of_mul_le} & $H\in\C$, $\alpha\in\R$, $e:\N\to\R$; if $H\ne0$,
+ $\norm{\sigma H}\le e^{\alpha}$ for every $\sigma$, $\norm{\io(Hy_{\io})}\le\exp(e(l))$ for
+ every $\io\mid l$, and $\alpha+\sum_{l\in T}e(l)\le c$ for every $T$, then $y$ has height at
+ most $c$ (no sign condition on $e$)\\
+(3) & \leanname{of_le}\label{lean:HeightLe.of_le} & $e:\N\to\R$; if $\sum_{l\in T}e(l)\le c$
+ for every $T$ and $\norm{\io(y_{\io})}\le\exp(e(l))$ for every $\io\mid l$, then $y$ has
+ height at most $c$\\
+(4) & \leanname{inv_const}\label{lean:HeightLe.inv_const} & if $H\ne0$ and
+ $\norm{\sigma H}\le e^{c}$ for every $\sigma$, then the constant family $H^{-1}$ has height at
+ most $c$\\
+(5) & \leanname{mul}\label{lean:HeightLe.mul} & if $y$ has height at most $c$ and $y'$ has
+ height at most $c'$, then $y\cdot y'$ has height at most $c+c'$\\
+(6) & \leanname{prod}\label{lean:HeightLe.prod} & if $y_i$ has height at most $c_i$ for every
+ $i$ in a finite set $s$, then $\prod_{i\in s}y_i$ has height at most $\sum_{i\in s}c_i$\\
+(7) & \leanname{pow}\label{lean:HeightLe.pow} & if $y$ has height at most $c$ and $n$ is a
+ natural number, then $y^{n}$ has height at most $n\,c$\\
+(8) & \leanname{rpow_mul} & if $y$ has height at most $c$, $c\le c'$, $(N_{\io})$ are
+ natural numbers with $l$ coprime to $N_{\io}$ for every $\io\mid l$, and $(e_{\io})$ are
+ rational numbers, then the family $N_{\io}^{\,e_{\io}}\cdot y_{\io}$ (a real power, read in
+ $\C$) has height at most $c'$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+(1) Keep $H$, $\alpha$, $h$. (2) Take $h(l)=\pospart{e(l)}/\log l$ and apply the hypothesis on
+sums to the subset of $T$ where $e\ge0$. (3) is (2) with $H=1$, $\alpha=0$; (4) is (2) with
+the multiplier $H$, $\alpha=c$, $e=0$. (5) Multiply the multipliers and add $\alpha$ and $h$.
+(6), (7) Induction; the empty product has height at most $0$ by (3). (8) By (1) it suffices
+that $\norm{\io(N_{\io}^{e_{\io}})}=1$; a power of this number is an integral power of
+$N_{\io}$, which has norm $1$.
+\end{proof}
+
+\begin{proposition}\lean{HeightLe.nonneg_of_one}{New/Reduction/Lattices/Heights}%
+\leanalso{HeightLe.neg_le_of_norm_map_le}{ibid.}\label{prop:p1-product}
+\begin{enumerate}
+\item If the constant family $1$ has height at most $c$, then $0\le c$.
+\item Let $z\in\C$ and $c,c'\in\R$. If the constant family $z$ has height at most $c$,
+ $z\ne0$, and $\norm{\sigma z}\le e^{c'}$ for every ring automorphism $\sigma$ of $\C$, then
+ $-c\le c'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The idea is the product formula for the norm of the multiplier. Take $H$, $\alpha$, $h$
+from the hypothesis; so $\norm{\io H}\le l^{h(l)}$ for all $\io\mid l$ and
+$\norm{\sigma H}\le e^{\alpha}$ for all $\sigma$. A complex number whose images under all
+$\io\mid2$ are bounded is algebraic over $\Q$
+(Input~\leanref{isAlgebraic_of_norm_complexToCp_le}). Let $q=\Nm_{\Q(H)/\Q}(H)\ne0$ and
+$n=[\Q(H):\Q]$. Every embedding of $\Q(H)$ into an algebraically closed field $F$ of
+characteristic $0$ with the cardinality of $\C$ is the restriction of a ring isomorphism
+$\C\cong F$ (\leanname{exists_ringEquiv_extend}, \leanfile{Lib/General/Geometry/GaloisCovers});
+since the norm is the product over the embeddings, $\norm{q}_F\le e^{nb}$ whenever
+$\norm{\io H}\le e^{b}$ for all such isomorphisms (\leanname{norm_algebraMap_norm_gen_le}). With
+$F=\C$ this gives $\log\abs{q}\le n\alpha$, with $F=\Qlbar[l]$ it gives
+$\log\abs{q}_l\le n\,h(l)\log l$. The product formula for the rational number $q$
+(\leanname{log_product_formula}: $\log\abs q+\sum_{p<M}\log\abs q_p=0$ for the primes below any
+$M$ exceeding the numerator and the denominator of $q$) gives
+$0\le n\bigl(\alpha+\sum_{l<M}h(l)\log l\bigr)\le nc$.
+(2) By Lemma~\ref{lem:p1-heights}(4),(5) the constant family $z^{-1}z=1$ has height at most
+$c'+c$; apply (1).
+\end{proof}
+
+\subsubsection*{Twisted lattices}
+
+\begin{definition}\lean{PrimePadicIso.Carries}{New/Reduction/Lattices/TwistedLattice}
+Let $\io\mid l$, $S$ a finite set, $W$ an $\Oio$-module with a submodule $M$, $u$ an
+$S\times S$ matrix over $\Oio$, $y:S\to W$ a family and $a$ a real. \emph{The matrix $u$
+carries $y$ into $M$ with loss $a$} if $l^{-a}\le\norm{\io(\det u)}$ and
+$\sum_{k}u_{ik}y_k\in M$ for every $i\in S$.
+\end{definition}
+
+\begin{definition}\lean{TwistedLattice}{New/Reduction/Lattices/TwistedLattice}
+\label{def:p1-twisted}
+Let $V$ be a complex vector space and $T$ a type with a distinguished element $1$. A
+\emph{twisted lattice $L$ on $V$ with twists $T$} consists of the following fields.
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}
+  >{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
+\toprule
+field & meaning\\
+\midrule
+\leanname{Space}, with two instance fields & for each $\xi\in T$ a complex inner product space
+ $\leanname{Space}(\xi)$\\
+\leanname{lift} & for each $\xi$ a $\C$-linear map $\Th{\xi}:V\to\leanname{Space}(\xi)$\\
+\leanname{IsAllowed} & a relation ``$\xi$ is allowed at $l$'' between natural numbers $l$ and
+ elements $\xi$ of $T$\\
+\leanname{lattice} & for each $\xi$ and each $\io$ an $\Oio$-submodule
+ $\leanname{lattice}(\xi,\io)$ of $\leanname{Space}(\xi)$\\
+\leanname{norm_inner_le_one} & for $\io\mid l$ and $\xi$ allowed at $l$:
+ $\norm{\io\inner{\varphi}{\varphi'}}\le1$ for all
+ $\varphi\in\leanname{lattice}(\xi,\iobar)$, $\varphi'\in\leanname{lattice}(\xi,\io)$\\
+\leanname{Coord}, \leanname{fintypeCoord} & a finite set of coordinates\\
+\leanname{coord} & a $\C$-linear map $\leanname{Space}(1)\to\C^{\mathrm{Coord}}$\\
+\leanname{gramMatrix} & a matrix $G$ with rational entries, indexed by the coordinates\\
+\leanname{posDef_gramMatrix} & $G$, read with complex entries, is positive definite\\
+\leanname{inner_eq} & $\inner{\varphi}{\varphi'}=
+ \overline{\leanname{coord}(\varphi)}\cdot\bigl(G\,\leanname{coord}(\varphi')\bigr)$ for
+ $\varphi,\varphi'\in\leanname{Space}(1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definition}
+
+\begin{definition}\lean{TwistedLattice.integralVectors}{New/Reduction/Lattices/TwistedLattice}%
+\leanalso{TwistedLattice.IndexLe}{ibid.}%
+\leanalso{TwistedLattice.normSqAt}{ibid.}%
+\leanalso{TwistedLattice.CovolumeLe}{ibid.}%
+\leanalso{TwistedLattice.volume}{ibid.}%
+\label{lean:IndexLe}\label{lean:CovolumeLe}\label{lean:normSqAt}\label{def:p1-index}
+Let $L$ be a twisted lattice on $V$ with twists $T$, $S$ a finite set and $y:S\to V$ a family.
+\begin{enumerate}
+\item For $\io\mid l$, the \emph{vectors of $V$ integral at $\io$}
+ (\leanname{L.integralVectors ι}) form the $\Oio$-submodule of the $v\in V$ with
+ $\Th{\xi}v\in\leanname{lattice}(\xi,\io)$ for every $\xi$ allowed at $l$
+ (\leanname{mem_integralVectors}%
+ \label{lean:TwistedLattice.mem_integralVectors}).
+\item \emph{The family $y$ has index at most $\delta$} (\leanname{L.IndexLe y δ}), for a real
+ $\delta$, if there is $e:\N\to\R$ with $e(l)\ge0$ for every natural number $l$, with
+ $\sum_{l\in U}e(l)\log l\le\delta$ for every finite set $U$ of primes, and such that for
+ every $\io\mid l$ there is an $S\times S$ matrix over $\Oio$ that carries $y$ into the vectors
+ integral at $\io$ with loss $e(l)$.
+\item For $v\in V$ and a ring automorphism $\sigma$ of $\C$,
+ $\nsq{\Th{1}v}{\sigma}=\re\bigl(\overline{w}\cdot(G\,w)\bigr)$ (\leanname{L.normSqAt v σ}),
+ where $w=\sigma(\Th{1}v)$ is the coordinate vector of $\Th{1}v$ with $\sigma$ applied to each
+ coordinate.
+\item \emph{The family $y$ has covolume at most $c$} (\leanname{L.CovolumeLe y c}), for a real
+ $c$, if for every ring automorphism $\sigma$ of $\C$ the determinant of the matrix
+ $\bigl(\overline{\sigma(\Th{1}y_i)}\cdot G\,\sigma(\Th{1}y_k)\bigr)_{i,k\in S}$ has absolute
+ value at most $e^{c}$.
+\item If $V$ is a finite-dimensional complex inner product space, the \emph{determinant} of
+ $\xi\in T$ is $\Zdet{\xi}=(\leanname{normDet}\,\Th{\xi})^{2}$ (\leanname{L.volume ξ}), with
+ Mathlib's \leanname{LinearMap.normDet}.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\lean{TwistedLattice.volume_eq_det_adjoint_comp}{New/Reduction/Lattices/TwistedLattice}%
+\leanalso{TwistedLattice.volume_ne_zero}{ibid.}
+Let $V$ be a finite-dimensional complex inner product space and $L$ a twisted lattice on $V$.
+If $\leanname{Space}(\xi)$ is finite-dimensional, then
+$\Zdet{\xi}=\det(\Th{\xi}\adj\circ\Th{\xi})$. If $\Th{\xi}$ is injective, then
+$\Zdet{\xi}\ne0$.
+\end{lemma}
+
+\begin{proof}
+Both are closed by \texttt{simp} with Mathlib's \leanname{LinearMap.normDet_sq} and
+\leanname{LinearMap.normDet_eq_zero_iff_ker_ne_bot} (not reproduced here).
+\end{proof}
+
+The docstring of \leanname{volume} defines $\Zdet{\xi}$ as $\det(\Th{\xi}\adj\Th{\xi})$; the
+Lean definition is the square of \leanname{normDet}, and the equality is the lemma above with
+its hypothesis of finite dimension. \notread{By the head note of
+\leanfile{Lib/General/LinearAlgebra/GramDeterminant}, $(\leanname{normDet}\,u)^{2}=\det(u\adj
+u)$ in general}. Besides the lemma, the only property of $\Zdet{\xi}$ used below is
+Input~\leanref{det_gram_comp}.
+
+\begin{lemma}\lean{TwistedLattice.indexLe_of_colengthDvd}{New/Reduction/Lattices/TwistedLattice}%
+\leanalso{TwistedLattice.IndexLe.sumElim}{ibid.}%
+\leanalso{TwistedLattice.indexLe_card_mul}{ibid.}
+\label{lem:p1-index}
+Let $L$ be a twisted lattice on $V$.
+\begin{enumerate}
+\item Let $y_0,\dots,y_{n-1}\in V$, $\delta\in\R$ and $e:\N\to\R$. Suppose that $e(l)\ge0$ for
+ all $l$; that $\sum_{l\in U}e(l)\log l\le\delta$ for every finite set $U$ of primes; and that
+ for every $\io\mid l$ there are a natural number $j\le e(l)$ and an $\Oio$-submodule $M$ of
+ $V$ containing all $y_i$ such that the colength of the vectors integral at $\io$ in $M$
+ divides $l^{j}$ (Definition~\ref{def:p1-colength} over the ring $\Oio$). Then $y$ has index
+ at most $\delta$.
+\item If $y:S\to V$ has index at most $\delta$ and $y':S'\to V$ has index at most $\delta'$,
+ then the family $y\sqcup y'$ on $S\sqcup S'$ has index at most $\delta+\delta'$.
+\item Let $(A_\gamma)_{\gamma}$ be subsets of $V$ and $t$ a finite set of indices $\gamma$.
+ Suppose that for every $\gamma\in t$ every finite family of elements of $A_\gamma$ has index
+ at most $\delta$, and that for every $i\in S$ there is $\gamma\in t$ with $y_i\in A_\gamma$.
+ Then $y$ has index at most $\#t\cdot\delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The hypothesis on the colength, applied to the family $y$, gives a matrix $u$ over $\Oio$
+with $\det u\mid l^{j}$; divisibility in the valuation ring gives
+$l^{-e(l)}\le l^{-j}\le\norm{\io\det u}$ (\leanname{inv_pow_le_norm_of_dvd}). (2) Add the two
+functions $e$ and take block diagonal matrices (\leanname{Carries.fromBlocks}). (3) Induction
+on $t$ with (2), splitting $S$ into the indices with $y_i\in A_\gamma$ and the rest.
+\end{proof}
+
+\begin{lemma}\lean{TwistedLattice.covolumeLe_of_normSqAt_le}{New/Reduction/Lattices/TwistedLattice}%
+\leanalso{TwistedLattice.CovolumeLe.sumElim}{ibid.}
+\label{lem:p1-covolume}
+Let $L$ be a twisted lattice on $V$, $z_0,\dots,z_{n-1}\in V$ and $h\in\R$ with
+$\nsq{\Th{1}z_i}{\sigma}\le e^{h}$ for every $i$ and every ring automorphism $\sigma$ of $\C$.
+Then $z$ has covolume at most $n\,h$. If moreover $y:S\to V$ has covolume at most $c$, then the
+family $y\sqcup z$ has covolume at most $c+n\,h$.
+\end{lemma}
+
+\begin{proof}
+At each $\sigma$: Hadamard's inequality in the form of Input~\leanref{norm_det_formGram_le},
+and Input~\leanref{fischer_det_inequality} for the positive semidefinite Gram matrix of the
+union, whose diagonal blocks are those of $y$ and of $z$.
+\end{proof}
+
+\begin{lemma}\lean{TwistedLattice.heightLe_pow_mul_det_gram}{New/Reduction/Lattices/TwistedLattice}
+\label{lem:p1-twistedgram}
+Let $L$ be a twisted lattice on a complex inner product space $V$, $y_0,\dots,y_{n-1}$ and
+$z_0,\dots,z_{n'-1}$ vectors of $V$, $w=y\sqcup z$, $\delta$ a real, $(\theta_{\io})$ a family
+of elements of $T$ and $(\gamma_{\io})$ a family of complex numbers. Suppose that $y$ has
+index at most $\delta$; that $\theta_{\io}$ is allowed at $l$ for every $\io\mid l$; and that
+for every $\io$ and $i$ the vector $\gamma_{\io}\Th{\theta_{\io}}z_i$ lies in
+$\leanname{lattice}(\theta_{\io},\io)$ and in $\leanname{lattice}(\theta_{\io},\iobar)$. Then
+the family
+\[\io\longmapsto\bigl(\abs{\gamma_{\io}}^{2}\bigr)^{n'}\cdot
+\det\bigl(\inner{\Th{\theta_{\io}}w_i}{\Th{\theta_{\io}}w_k}\bigr)_{i,k}\]
+has height at most $2\delta$.
+\end{lemma}
+
+\begin{proof}
+Fix $\io\mid l$, write $\xi=\theta_{\io}$, and let $u$, $u'$ be the matrices of the index at
+$\io$ and at $\iobar$, both with loss $e(l)$. The block matrices
+$v=\mathrm{diag}(u,\gamma_{\io})$, $v'=\mathrm{diag}(u',\gamma_{\io})$ carry $\Th{\xi}w$ into
+$\leanname{lattice}(\xi,\io)$ and $\leanname{lattice}(\xi,\iobar)$. By the field
+\leanname{norm_inner_le_one} the inner products of the two transformed families have norm at
+most $1$ under $\io$, so
+$\norm{\iobar(\det v')}\cdot\norm{\io(\det\inner{\Th{\xi}w_i}{\Th{\xi}w_k})}\cdot
+\norm{\io(\det v)}\le1$ (\leanname{norm_det_mul_det_gram_le_one}). With
+$\det v=\det u\cdot\gamma_{\io}^{n'}$, $l^{-e(l)}\le\norm{\io\det u}$,
+$l^{-e(l)}\le\norm{\iobar\det u'}$ and $\abs{\gamma}^{2}=\bar\gamma\gamma$, the member at $\io$
+has norm at most $\exp(2e(l)\log l)$ under $\io$ (\leanname{norm_pow_mul_det_gram_le}).
+Conclude with Lemma~\ref{lem:p1-heights}(3).
+\end{proof}
+
+\begin{theorem}[A twist for each prime]%
+\lean{TwistedLattice.covolume_add_index_nonneg}{New/Reduction/Lattices/TwistedLattice}
+\label{thm:p1-productformula}
+Let $V$ be a finite-dimensional complex inner product space, $T$ a type with an element $1$,
+$L$ a twisted lattice on $V$ with twists $T$, $n,n'$ natural numbers, $y_0,\dots,y_{n-1}$ and
+$z_0,\dots,z_{n'-1}$ vectors of $V$, $(\theta_{\io})$ a family of elements of $T$ indexed by
+the $\io$, $\gamma:T\to\C$ a function, and $c,\delta,b_{\mathrm{volume}},b_{\mathrm{short}},
+b_{\mathrm{denom}}$ real numbers. Suppose:
+\begin{enumerate}
+\item $\Th{\xi}$ is injective for every $\xi\in T$;
+\item the family $y\sqcup z$ is linearly independent over $\C$;
+\item $\dim_{\C}V=n+n'$;
+\item $\theta_{\io}$ is allowed at $l$ for every $\io\mid l$;
+\item $y$ has covolume at most $c$;
+\item $y$ has index at most $\delta$;
+\item $\gamma(\xi)\ne0$ for every $\xi\in T$;
+\item for every $i$, every $\io\mid l$ and every $\xi$ allowed at $l$:
+ $\gamma(\xi)\,\Th{\xi}z_i\in\leanname{lattice}(\xi,\io)$;
+\item $\nsq{\Th{1}z_i}{\sigma}\le e^{b_{\mathrm{short}}}$ for every $i$ and every ring
+ automorphism $\sigma$ of $\C$;
+\item the family $\io\mapsto(\abs{\gamma(\theta_{\io})}^{2})^{-1}$ has height at most
+ $b_{\mathrm{denom}}$;
+\item the family $\io\mapsto\Zdet{1}/\Zdet{\theta_{\io}}$ has height at most
+ $b_{\mathrm{volume}}$.
+\end{enumerate}
+Then $0\le c+2\delta+n'\,(b_{\mathrm{short}}+b_{\mathrm{denom}})+b_{\mathrm{volume}}$.
+\end{theorem}
+
+\begin{proof}
+The idea: the Gram determinant of the basis $w=y\sqcup z$ under $\Th{1}$ is one nonzero
+complex number; its conjugates are bounded through the untwisted map (covolume), and at each
+$\io$ it is rewritten through the twist $\theta_{\io}$, where integrality is known; the
+product formula of Proposition~\leanref{HeightLe.nonneg_of_one} compares the two. Write
+$\Gram(\xi)=\det(\inner{\Th{\xi}w_i}{\Th{\xi}w_k})_{i,k}$.
+\begin{enumerate}
+\item By Input~\leanref{det_gram_comp} and hypothesis~(3),
+ $\Gram(\xi)=\Zdet{\xi}\cdot\det(\inner{w_i}{w_k})$ for every $\xi$.
+\item Hence, for every $\io$,
+ $\Gram(1)=\bigl(\abs{\gamma(\theta_{\io})}^{2}\bigr)^{n'}\Gram(\theta_{\io})\cdot
+ \bigl((\abs{\gamma(\theta_{\io})}^{2})^{-1}\bigr)^{n'}\cdot\Zdet{1}/\Zdet{\theta_{\io}}$,
+ using (7) and $\Zdet{\theta_{\io}}\ne0$, which follows from (1).
+\item By Lemma~\leanref{TwistedLattice.heightLe_pow_mul_det_gram}, with (4), (6) and (8) at
+ $\io$ and at $\iobar$, the first factor has height at most $2\delta$.
+\item By Lemma~\ref{lem:p1-heights}(5),(7) and (10), (11), the constant family $\Gram(1)$ has
+ height at most $2\delta+n'b_{\mathrm{denom}}+b_{\mathrm{volume}}$.
+\item $\Gram(1)\ne0$, because $\Th{1}$ is injective and $w$ is linearly independent.
+\item $\norm{\sigma\,\Gram(1)}\le\exp(c+n'b_{\mathrm{short}})$ for every ring automorphism
+ $\sigma$: by Lemma~\ref{lem:p1-covolume} and (5), (9), the family $w$ has covolume at most
+ $c+n'b_{\mathrm{short}}$, and the conjugate of the Gram determinant is bounded by the
+ covolume at $\sigma$ and at $z\mapsto\overline{\sigma(\bar z)}$, since $G$ is rational
+ (\leanname{CovolumeLe.norm_map_det_gram_le}).
+\item Proposition~\ref{prop:p1-product}(2) gives
+ $-(2\delta+n'b_{\mathrm{denom}}+b_{\mathrm{volume}})\le c+n'b_{\mathrm{short}}$.\qedhere
+\end{enumerate}
+\end{proof}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}
+  >{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\caption{Auxiliary lemmas of \leanfile{New/Reduction/Lattices/Colength},
+\leanfile{Heights} and \leanfile{TwistedLattice}. $L$ is a twisted lattice on $V$; $G$ is its
+Gram matrix; $\sigma$ is a ring automorphism of $\C$.}\label{tab:p1-lattices}\\
+\toprule
+Lean name & statement & used in\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement & used in\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanname{colengthDvd_top_smul_top}, \leanname{colengthDvd_sup_span} & $O$ a domain and a
+ valuation ring, $I$ finite: the colength of $aO^{I}$ in $O^{I}$ divides $a^{\#I}$; for a
+ finite set $s\subset V$ and a submodule $N$: the colength of $N+zV$ in $N+\Span s$ divides
+ $z^{\#s}$ & Section~\ref{sec:p4}\\
+\leanname{log_product_formula}, \leanname{norm_algebraMap_norm_gen_le} & as stated in the
+ proof of Proposition~\ref{prop:p1-product}; in the second, $F$ is a normed field,
+ algebraically closed, of characteristic $0$ and of the cardinality of $\C$, and $H$ is
+ algebraic & \ref{prop:p1-product}\\
+\leanname{inv_pow_le_norm_of_dvd} & $\io\mid l$, $x\in\Oio$, $x\mid l^{j}$ in $\Oio$:
+ $(l^{j})^{-1}\le\norm{\io x}$ & \ref{lem:p1-index}\\
+\leanname{Carries.fromBlocks} & if $u$ carries $y$ into $M$ with loss $a$ and $u'$ carries $y'$
+ into $M$ with loss $a'$, then $\mathrm{diag}(u,u')$ carries $y\sqcup y'$ into $M$ with loss
+ $a+a'$ & \ref{lem:p1-index}\\
+\leanname{IndexLe.mono}, \leanname{IndexLe.of_comp_equiv} & index at most $\delta\le\delta'$
+ gives index at most $\delta'$; the index is unchanged under a bijection of the index set &
+ \ref{lem:p1-index}, \ref{ssec:p1-main}\\
+\leanname{map_inner_lift_one}, \leanname{CovolumeLe.norm_map_det_gram_le} &
+ $\sigma\inner{\Th{1}v}{\Th{1}w}=\overline{\sigma'(\Th{1}v)}\cdot(G\,\sigma(\Th{1}w))$ with
+ $\sigma'(z)=\overline{\sigma(\bar z)}$; if $y$ has covolume at most $c$, then
+ $\norm{\sigma(\det(\inner{\Th{1}y_i}{\Th{1}y_k}))}\le e^{c}$ for every $\sigma$ &
+ \ref{thm:p1-productformula}\\
+\leanname{norm_det_mul_det_gram_le_one}, \leanname{exists_matrix_elim_mem_lattice},
+\leanname{norm_pow_mul_det_gram_le} & the three steps of the proof of
+ Lemma~\ref{lem:p1-twistedgram}, for one $\io\mid l$ and one $\xi$ allowed at $l$; the matrices $u$,
+ $u'$ are complex in the first, $u$ has entries in $\Oio$ in the second (the matrix produced
+ is complex), and $u$, $u'$ have entries in $\Oio$, $\Oio[\iobar]$ in the third & \ref{lem:p1-twistedgram}\\
+\end{longtable}
+}
+The file \leanfile{TwistedLattice} has further five abbreviations and definitions
+(\leanname{conj}, \leanname{place}, \leanname{integers}, \leanname{conjAut},
+\leanname{conjCoord}) and four lemmas closed by \texttt{rfl} or by one Mathlib lemma.
+
+% =====================================================================
+\subsection{Parameters, fields, places, the data, sizes, and the existence of data}
+\label{ssec:p1-data}
+% Unit G002, entries 102--193; unit G003, entries 1--125, 168--187.
+
+\subsubsection*{Parameters and fields}
+File \leanfile{New/Reduction/Data/FieldsAndPlaces} (526 lines; ``The parameters $q_0$ and $d$,
+the field $E=K(\zeta)$, its infinite places and its roots of unity'').
+
+\begin{definition}\lean{Parameters}{New/Reduction/Data/FieldsAndPlaces}\label{def:p1-parameters}
+A term $\Par$ of \leanname{Parameters} has five fields: natural numbers $\qz$
+(\leanname{q₀}) and $d$ (\leanname{d}); \leanname{dvd_q₀}: $18480\mid\qz$;
+\leanname{d_prime}: $d$ is prime; \leanname{q₀_dvd_and_not_dvd}: $\qz\mid2(d+1)$ and
+$\qz\nmid d+1$. For parameters $\Par$ and a natural number $s$ the file defines:
+\begin{enumerate}
+\item $\lz(s)=3^{\floor{\log_3s}+4}$ (\leanname{l₀}\label{lean:l₀}), with
+ $\floor{\log_30}=0$, and $\Tdeg(s)=3^{\floor{\log_3s}+5}\cdot2^{s}=3\,\lz(s)\,2^{s}$
+ (\leanname{towerDeg}\label{lean:towerDeg});
+\item $\qo=\qz\,\Tdeg(s)$ (\leanname{Parameters.q₁}\label{lean:Parameters.q₁}) and
+ $\qt=(\qz d)^{s+6}$ (\leanname{Parameters.q₂}\label{lean:Parameters.q₂});
+\item $\fK=\Q(i\sqrt d)\subset\C$ (\leanname{Parameters.K}\label{lean:Parameters.K}; the
+ library's \leanname{QuadField d}) and $\fE$, Mathlib's cyclotomic extension of order $\qo$
+ of $\fK$ (\leanname{Parameters.E}\label{lean:Parameters.E}), with Mathlib's chosen primitive
+ $\qo$-th root of unity $\zetaq$ (\leanname{Parameters.ζ});
+\item $\PhiE$, the set of infinite places of $\fE$
+ (\leanname{Parameters.Φ}\label{lean:Parameters.Φ}), with the structure of a commutative group
+ transported from $\Gal(\fE/\fK)$ along the bijection $g\mapsto$ (the place of
+ $\lambda\circ g$), where $\lambda:\fE\to\C$ is a chosen $\fK$-embedding;
+\item a group isomorphism $v\mapsto\sigma_v$, $\PhiE\to\Gal(\fE/\fK)$
+ (\leanname{Parameters.galOfPlace}), \notread{the inverse of the bijection of \textup{(4)}};
+ the embedding $\cmPhi{v}=\lambda\circ\sigma_v$ of $\fE$ chosen at the place $v$ (an instance
+ of the library's class \leanname{CMType}); and the isomorphism $\PhiE\to(\Z/\qo)^{\times}$
+ (\leanname{Parameters.placeMulEquiv}\label{lean:Parameters.placeMulEquiv}), the composite of
+ $v\mapsto\sigma_v$ with Mathlib's \leanname{autEquivPow}, so that
+ $\sigma_v(\zetaq)=\zetaq^{e}$ for a representative $e$ of the image of $v$
+ (\leanname{galOfPlace_zeta});
+\item for an integer $\nu$, \emph{the place named by $\nu$}
+ (\leanname{Parameters.placeOfInt}\label{lean:Parameters.placeOfInt}): the element of $\PhiE$
+ that corresponds to the class of $\nu$ if $\nu$ is a unit modulo $\qo$, and the identity of
+ $\PhiE$ otherwise;
+\item for a natural number $n\mid\qo$, the \emph{class modulo $n$}
+ (\leanname{Parameters.placeClass}\label{lean:Parameters.placeClass}), the homomorphism
+ $\PhiE\to(\Z/n)^{\times}$ obtained from \textup{(5)} by reduction;
+\item $\bigOm=\exp(\cCS(d))\cdot\bigl(2\pi/\rdE\bigr)$
+ (\leanname{Parameters.bigOmega}\label{lean:Parameters.bigOmega}), with $\cCS(d)$ the library's
+ \leanname{chowlaSelbergConst d} and $\rdE$ Mathlib's root discriminant of $\fE$.
+\end{enumerate}
+\end{definition}
+
+The congruence $d\equiv\qz/2-1$ modulo $\qz$ of the docstrings is not a field; it implies the
+fifth field (Lemma~\leanref{dvd_two_mul_succ_and_not_dvd_succ}). Two instances follow from the
+fields: $\qz\ne0$, and $d\bmod8=7$ (from $16\mid18480\mid\qz\mid2(d+1)$). The numbers $\qo$,
+$\qt$ and $\bigOm$ and the field $\fE$ depend on $s$, although the Lean names carry the
+prefix \leanname{P}. \leanfile{GUIDE.md} describes $\lz(s)$ as the least power of $3$ above
+$27s$; this holds for $s\ge1$, and $\lz(0)=81$.
+
+\begin{lemma}\lean{Parameters.sixty_four_lt_d}{New/Reduction/Data/FieldsAndPlaces}%
+\leanalso{Parameters.thirteen_le_of_chiK_ne_one}{ibid.}%
+\leanalso{Parameters.coprime_q₁_d}{ibid.}%
+\leanalso{Parameters.numInfPlaces_E}{ibid.}\label{lem:p1-fields}
+Let $\Par$ be parameters and $s$ a natural number.
+\begin{enumerate}
+\item $64<d$.
+\item If $p$ is a prime number with $\chiK(p)\ne1$, then $13\le p$.
+\item $\qo=\qz\Tdeg(s)$ is coprime to $d$.
+\item The number of infinite places of $\fE$ is $\Tdeg(s)\cdot\varphi(\qz)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $18480\le2(d+1)$. (2) A prime $p$ dividing $\qo$ divides $\qz$, since $2$ and $3$ divide
+$\qz$; then $4p\mid d+1$ and $\chiK(p)=(p/d)$ equals the Jacobi symbol $(p/(4p-1))=(4p/(4p-1))=1$
+(\leanname{chiK_eq_one_of_dvd}). A prime below $13$ divides $18480=2^{4}\cdot3\cdot5\cdot7
+\cdot11$. (3) If $d$ divided $\qo$, then $\chiK(d)=1$ by the same lemma, but $\chiK(d)=0$.
+(4) The cyclotomic polynomial of order $\qo$ is irreducible over $\fK$
+(\leanname{irreducible_cyclotomic}: by (3) the compositum with $\Q(\zeta_d)\supset\fK$ has
+degree at least $\varphi(d)\varphi(\qo)$ over $\Q$), so $\PhiE\cong(\Z/\qo)^{\times}$; and
+$\varphi(\qo)=\varphi(\qz)\Tdeg(s)$ because the primes $2$ and $3$ of $\Tdeg(s)$ divide $\qz$.
+\end{proof}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth}
+  >{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
+\caption{Further lemmas of \leanfile{New/Reduction/Data/FieldsAndPlaces}, for parameters
+$\Par$ and a natural number $s$.}\label{tab:p1-fields}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanname{mul_lt_l₀}, \leanname{l₀_le_mul} & $27s<\lz(s)$; for $s\ne0$: $\lz(s)\le81s$\\
+\leanname{chiK_eq_one_of_dvd}, \leanname{irreducible_cyclotomic} & for a prime $p\mid\qo$:
+ $\chiK(p)=1$; the cyclotomic polynomial of order $\qo$ over $\fK$ is irreducible\\
+\leanname{q₁_mul_d_dvd_q₂}, \leanname{two_pow_dvd_q₁} & $\qo\,d\mid\qt$; $2^{s+1}\mid\qo$\\
+\leanname{card_placeClass_eq_one_eq_towerDeg} & the number of $v\in\PhiE$ of class $1$ modulo
+ $\qz$ is $\Tdeg(s)$\\
+\leanname{phi_algebraMap}, \leanname{phi_mul}, \leanname{prod_phi_eq_norm} & for $x\in\fK$:
+ $\cmPhi{v}(x)=x$; for $x\in\fE$: $\cmPhi{vv'}(x)=\cmPhi{v}(\sigma_{v'}(x))$ and
+ $\prod_{v\in\PhiE}\cmPhi{v}(x)=\Nm_{\fE/\fK}(x)$\\
+\leanname{placeOfInt_pow}, \leanname{placeClass_placeOfInt},
+\leanname{placeClass_placeOfInt_eq_neg_one_iff} & the place named by $\nu^{i}$ is the $i$-th
+ power of the place named by $\nu$; for $\nu$ coprime to $\qz$ and $n\mid\qo$ the class modulo
+ $n$ of the place named by $\nu$ is the class of $\nu$; the class modulo $\qz$ of the place
+ named by $\nu$ is $-1$ if and only if $\nu=-1$ in $\Z/\qz$\\
+\leanname{d_pow_ne_neg_one}, \leanname{exists_zeta_pow_eq}, \leanname{norm_zeta_eq_one} &
+ $d^{n}\ne-1$ in $\Z/\qz$ for every natural $n$; every element of finite order of $\fE$ is
+ $\zetaq^{k}$ for some $k<\qo$; $\Nm_{\fE/\fK}(\zetaq)=1$\\
+\end{longtable}
+}
+The file has eight instances ($\qz\ne0$; $d\bmod8=7$; $\fE$ is a cyclotomic extension
+of $\fK$; $\fE/\Q$ and $\fE/\fK$ are abelian; $\fE$ is totally complex; the group structure
+on $\PhiE$; the class \leanname{CMType}) and further lemmas of bookkeeping on divisibility and
+on the cyclotomic polynomials.
+
+\subsubsection*{The data}
+File \leanfile{New/Reduction/Data/AdmissibleData} (362 lines; ``Admissible data'').
+
+\begin{definition}\lean{Parameters.constantBound}{New/Reduction/Data/AdmissibleData}%
+\leanalso{Parameters.IsSparse}{ibid.}%
+\leanalso{Parameters.logLevelMin}{ibid.}\label{def:p1-sparse}
+Let $\Par$ be parameters and $s$ a natural number.
+\begin{enumerate}
+\item $\cPar=C_{\mathrm{vac}}+(2d+6)+\bigl(\qz+\abs{\cCS(d)}+
+ \sum_{w}\bigl\lvert\log\abs{\Phi_{\qz}'(w)}\bigr\rvert\bigr)$, where $C_{\mathrm{vac}}$ is the
+ natural number of Choice~\leanref{Parameters.vacuumBoundConst}, $\Phi_{\qz}$ is the cyclotomic
+ polynomial of order $\qz$ over $\C$ (in this formula only) and $w$ runs over the primitive
+ $\qz$-th roots of unity in $\C$.
+\item A finite set $\mathcal T\subseteq\PhiE$ is \emph{sparse for the primes up to $B$}
+ (\leanname{P.IsSparse s B T}, with $T=\mathcal T$), for a natural number $B$, if for every prime $\ell\le B$ and
+ all natural numbers $i,j$ with $0<i<j<\lz(s)$ there do not exist
+ $\tau_1,\tau_2,\tau_3\in\mathcal T$ and $\varepsilon,\varepsilon'\in\{\pm1\}$ with
+ \[\tau_2/\tau_1\equiv\varepsilon\,\ell^{i}\quad\text{and}\quad
+ \tau_3/\tau_1\equiv\varepsilon'\,\ell^{j}\]
+ as classes modulo the largest divisor of $\qo$ prime to $\ell$. The three places need not be
+ distinct and the two signs are independent.
+\item For natural numbers $m$, $M$, a function $\wt:\PhiE\to\N$ and a real $\lambda$,
+ \leanname{P.logLevelMin}$(s,m,\wt,M,\lambda)$ is the real number
+ \[m\cdot\Bigl(\Bigl(\sum_{\tau\in\PhiE}\log\wt(\tau)\Bigr)\Big/\#\PhiE\Bigr)
+ +(m-1)\cdot\log\bigl(M\,\rdE/(2\pi)\bigr)-\tfrac{15}{2}\,\lambda .\]
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Data}{New/Reduction/Data/AdmissibleData}\label{def:p1-data}
+\label{lean:Data.weight}\label{lean:Data.bPlaces}\label{lean:Data.levelPrime}\label{lean:Data.N}\label{lean:Data.piN}\label{lean:Data.piMBar}\label{lean:Data.m}\label{lean:Data.r}\label{lean:Data.towerExp}\label{lean:Data.logX}\label{lean:Data.logX₁}\label{lean:Data.logB}\label{lean:Data.natX}\label{lean:Data.natX₁}\label{lean:Data.natB}%
+For parameters $\Par$, a term $\Dat$ of \leanname{Data P} (\emph{data} for $\Par$) consists of
+the $42$ fields of Table~\ref{tab:p1-datafields}. With data, $s$ is the field
+\leanname{towerExp}, and $\fE$, $\PhiE$, $\qo$, $\qt$, $\bigOm$ are formed with this $s$.
+\end{definition}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}
+  >{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\caption{The fields of the structure \leanname{Data P}
+(\leanfile{New/Reduction/Data/AdmissibleData}), in the order of the source. $\exp$ and $\log$
+are the real exponential and Mathlib's real logarithm.}\label{tab:p1-datafields}\\
+\toprule
+field(s) & content\\
+\midrule
+\endfirsthead
+\toprule
+field(s) & content\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanname{natX}, \leanname{natX₁}, \leanname{natB} & three natural numbers, the integers $x$,
+ $\xone$, $b$\\
+\leanname{logX}, \leanname{logX₁}, \leanname{logB} & three real numbers, written $\log x$,
+ $\log\xone$, $\logb$\\
+\leanname{exp_logX}, \leanname{exp_logX₁}, \leanname{exp_logB} &
+ $\exp(\leanname{logX})=\leanname{natX}$, $\exp(\leanname{logX₁})=\leanname{natX₁}$,
+ $\exp(\leanname{logB})=\leanname{natB}$\\
+\leanname{constantBound_le} & $10^{12}\cdot\cPar\le\log(\logb)$\\
+\leanname{mul_log_logB_le_logX} & $100\cdot\log(\logb)\le\log x$\\
+\leanname{logX_le_logX₁}, \leanname{logX₁_le_logB} & $10^{6}\cdot\log x\le\log\xone$;\quad
+ $10^{6}\cdot\log\xone\le\logb$\\
+\leanname{log_logX₁_le_log_logB} & $6\cdot\log(\log\xone)\le\log(\logb)$\\
+\leanname{m}, \leanname{r}, \leanname{towerExp} & three natural numbers $m$, $r$, $s$\\
+\leanname{m_mem}, \leanname{r_mem} & $\exp(\log x/2)\le m\le2\exp(\log x/2)$;\quad
+ $\exp(5\log x)\le r\le3\exp(5\log x)$\\
+\leanname{exists_m_eq_two_pow} & there is a natural number $e$ with $m=2^{e+1}$ and
+ $s=(e+1)\cdot22$\\
+\leanname{exists_r_eq_three_pow} & there is a natural number $e$ with $r=3^{e+1}$\\
+\leanname{towerExp_le} & $s\le32\,\log x$\\
+\leanname{dvd_natB} & $\qz\Tdeg(s)\cdot\leanname{natX₁}$ divides \leanname{natB}\\
+\leanname{bPlaces} & a finite set $\Phib$ of elements of $\PhiE$, the \emph{$b$-places}\\
+\leanname{placeClass_of_mem_bPlaces} & every $\tau\in\Phib$ has class $-1$ modulo $\qz$\\
+\leanname{towerDeg_le_card_bPlaces_mul} & $\Tdeg(s)\le\#\Phib\cdot\logb$\\
+\leanname{sparse} & $\Phib$ is sparse for the primes up to $(r+1-m)\cdot(5r)$, with the
+ truncated subtraction of natural numbers\\
+\leanname{weight} & a function $\wt:\PhiE\to\N$\\
+\leanname{weight_eq} & $\wt(\tau)=\leanname{natB}$ if $\tau\in\Phib$, and
+ $\wt(\tau)=\leanname{natX}\cdot\leanname{natB}/\leanname{natX₁}$ otherwise, with the division
+ of natural numbers (rounded down)\\
+\leanname{levelPrime} & a function $\{0,1\}\to\N$, $i\mapsto p_i$\\
+\leanname{levelPrime_prime}, \leanname{levelPrime_modEq_one_q₂_sq},
+\leanname{levelPrime_injective}, \leanname{levelPrime_mem} & for $i=0,1$: $p_i$ is prime;
+ $p_i\equiv1$ modulo $\qt^{2}$; $\pz\ne\po$; $\exp(\logb)^{10}\le p_i\le\exp(\logb)^{11}$\\
+\leanname{piMBar}, \leanname{piMBar_mul_star} & an element $\bar\pi_{\Mlev}$ of $\OKf$ with
+ $\bar\pi_{\Mlev}\cdot\mathrm{star}(\bar\pi_{\Mlev})=\pz\po$ in $\OKf$\\
+\leanname{N}, \leanname{N_prime}, \leanname{N_modEq_one_q₂_sq} & a natural number $\Nlev$,
+ the \emph{level}; $\Nlev$ is prime; $\Nlev\equiv1$ modulo $\qt^{2}$\\
+\leanname{log_N_mem} & $\log\Nminus\le\log\Nlev\le\log\Nminus+\sqrt{\logb}$, where
+ $\log\Nminus=\leanname{P.logLevelMin}(s,m,\wt,\pz\po,\logb)$\\
+\leanname{piN}, \leanname{piN_mul_star} & an element $\piN$ of $\OEf$ with
+ $\piN\cdot\mathrm{star}(\piN)=\Nlev$ in $\OEf$\\
+\end{longtable}
+}
+
+The docstrings of the fields give power forms (``$(\log b)^{100}\le x$'',
+``$x^{10^{6}}\le x_1$''); the fields are the inequalities between the stored logarithms shown
+in the table. The involution \leanname{star} is found by instance search; for the ring of
+integers of a CM field the library defines it from complex conjugation
+(\leanfile{Lib/Adelic/Adeles/Basic}), and \notread{which instance is used on $\OKf$ and in the
+fields \leanname{piMBar_mul_star}, \leanname{piN_mul_star} is not visible in the files of this
+part; the docstrings call $\mathrm{star}(y)$ the conjugate of $y$}. The structure has no
+field $\piM$; that element of $\OEf$ is Definition~\leanref{Data.piM}.
+
+\begin{definition}\lean{Data.x}{New/Reduction/Data/AdmissibleData}\label{def:p1-derived}
+For data $\Dat$ the file defines the following numbers and sets.
+\begin{enumerate}
+\item Reals $x=\exp(\log x)$, $\xone=\exp(\log\xone)$
+ (\leanname{Data.x₁}\label{lean:Data.x₁}), $b=\exp(\logb)$
+ (\leanname{Data.b}\label{lean:Data.b}); the field $\fE$
+ (\leanname{Data.E}\label{lean:Data.E}), its places $\PhiE$
+ (\leanname{Data.Φ}\label{lean:Data.Φ}), $\qo$ (\leanname{Data.q₁}\label{lean:Data.q₁}),
+ $f=\#\PhiE$ (\leanname{Data.f}\label{lean:Data.f}) and $\rdE$
+ (\leanname{Data.rootDisc}\label{lean:Data.rootDisc}).
+\item Natural numbers $k=r+1-m$ (\leanname{Data.k}\label{lean:Data.k}; truncated
+ subtraction), $t=5r$ (\leanname{Data.t}\label{lean:Data.t}), $\hgap=r^{8}$
+ (\leanname{Data.halfGap}\label{lean:Data.halfGap}), $\gap=2r^{8}$
+ (\leanname{Data.gap}\label{lean:Data.gap}), $a=\leanname{natX}\cdot\leanname{natB}$
+ (\leanname{Data.a}\label{lean:Data.a}), $a/\leanname{natX₁}$ with the division of natural
+ numbers (\leanname{Data.offWeight}\label{lean:Data.offWeight}),
+ $\nj{j}=k+j\,(t+1)$ for a natural number $j$ (\leanname{Data.n}\label{lean:Data.n}), and
+ $\Mlev=\pz\po$ (\leanname{Data.M}\label{lean:Data.M}).
+\item The set $\Phia$ of \emph{$a$-places}
+ (\leanname{Data.aPlaces}\label{lean:Data.aPlaces}): the $\tau\in\PhiE$ of class $1$ modulo
+ $\qz$.
+\item For natural numbers $i$, $j$ and $\tau\in\PhiE$:
+ $\wt(\tau)+(i+1)\cdot\hgap$ (\leanname{Data.shiftedWeight}\label{lean:Data.shiftedWeight})
+ and the \emph{weight of the $j$-th lift}
+ $\wtj{j}(\tau)=\wt(\tau)+(2j+1)\cdot\hgap$
+ (\leanname{Data.liftWeight}\label{lean:Data.liftWeight}).
+\item For a real $y$ and $\tau\in\PhiE$ the \emph{prime sum}
+ (\leanname{Data.primeSum}\label{lean:Data.primeSum})
+ \[\sfin(y,\tau)=\sum_{1\le\nu\le a}\LambdaK(\nu)\,
+ \pospart{\frac{y}{\nu}-\wt\bigl((-\nu)\cdot\tau\bigr)},\]
+ where $(-\nu)$ is the place named by the integer $-\nu$; for $\nu$ not prime to $\qo$ this
+ place is the identity, so that $(-\nu)\cdot\tau=\tau$.
+\item The \emph{error unit} $\errunit$
+ (\leanname{Data.errorUnit}\label{lean:Data.errorUnit}); for a natural number $j$ the
+ \emph{jet size} $\sinf(j)=\log j!+j\log(\Mlev/\bigOm)$
+ (\leanname{Data.jetSize}\label{lean:Data.jetSize}); and the \emph{direction amount}
+ $\hdir=\sum_{\tau\in\PhiE}\bigl(\sinf(\wt(\tau))-\sfin(\wt(\tau),\tau)\bigr)$
+ (\leanname{Data.directionAmount}\label{lean:Data.directionAmount}).
+\end{enumerate}
+\end{definition}
+
+By \leanname{dvd_natB} the two divisions of natural numbers are exact: as real numbers,
+$\wt(\tau)=a/x$ at the $b$-places and $\wt(\tau)=a/\xone$ elsewhere
+(\leanname{Data.cast_weight}), and $\qo\mid\wt(\tau)$ (\leanname{Data.q₁_dvd_weight}).
+
+\begin{lemma}\lean{Parameters.logLevelMin_mem_Icc}{New/Reduction/Data/AdmissibleData}
+Let $\Par$ be parameters, $s,m,M$ natural numbers, $\wt:\PhiE\to\N$ a function and $\lambda$ a
+real. If $2\le m$; $7\le\lambda$; $1\le\wt(\tau)\le e^{\lambda}$ for every $\tau\in\PhiE$;
+$(e^{\lambda})^{20}\le M\le(e^{\lambda})^{22}$; and $\qz\Tdeg(s)\cdot d\le e^{\lambda}$; then
+$m\,\lambda\le\leanname{P.logLevelMin}(s,m,\wt,M,\lambda)\le24\,m\,\lambda$.
+\end{lemma}
+
+\begin{proof}
+The mean of the $\log\wt(\tau)$ lies in $[0,\lambda]$. One has $1\le\rdE\le\qo d$, since the
+image of $\qo d$ in $\OEf$ lies in the different (\leanname{conductor_mem_differentIdeal},
+\leanfile{New/Derivatives/Field/PrimeDecomposition}) and the norm of the different is the
+absolute value of the discriminant. Hence
+$19\lambda\le\log(M\rdE/(2\pi))\le23\lambda$, and the claim follows from
+$(m-1)\cdot19\lambda-\tfrac{15}{2}\lambda\ge m\lambda$ for $m\ge2$.
+\end{proof}
+
+\subsubsection*{Sizes}
+Files \leanfile{New/Reduction/Data/Magnitudes} (612 lines; ``Logarithmic bounds for the sizes
+of the data''), \leanfile{New/Reduction/Data/Sizes} (239 lines; ``Sizes of the data'') and the
+first part of \leanfile{New/Reduction/Data/LevelAndTwists} (395 lines; ``Weight bounds, the
+level $N$, and twists and $m$-fold twists for chains of lifts'').
+
+All inequalities between numbers of the data rest on the five inequalities between
+$\log x$, $\log\xone$, $\logb$, $\log\logb$ and $\cPar$ that are fields of the data. The files
+do not carry them out by hand; they use the following device.
+
+\begin{definition}\lean{Data.HasLogBound}{New/Reduction/Data/Magnitudes}
+For data $\Dat$, a Boolean $u$ and reals $F$, $l$, the class
+\leanname{D.HasLogBound u F l} has one field: $\abs{F}\le e^{l}$ if $u$ is true, and
+$e^{l}\le F$ if $u$ is false. The number $l$ is an output parameter: instance search computes
+an exponent $l$ from the shape of the expression $F$. The proposition does not depend on
+$\Dat$.
+\end{definition}
+
+\begin{lemma}\lean{Data.le_of_hasLogBound}{New/Reduction/Data/Magnitudes}%
+\leanalso{Data.lt_of_hasLogBound}{ibid.}%
+\leanalso{Data.HasLogBound.pos}{ibid.}%
+\leanalso{Data.scale_inequalities}{ibid.}\label{lem:p1-log}
+Let $\Dat$ be data and $F,G,l,l'$ reals.
+\begin{enumerate}
+\item If $\abs{F}\le e^{l}$ and $e^{l'}\le G$ (instance hypotheses) and $l<l'$, then $F\le G$,
+ and $F<G$.
+\item If $e^{l}\le F$ (an instance hypothesis), then $0<F$.
+\item $10^{12}\cPar\le\log\logb$, and $100\log\logb\le\log x$, and
+ $10^{6}\log x\le\log\xone$, and $10^{6}\log\xone\le\logb$, and
+ $6\log\log\xone\le\log\logb$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $F\le\abs F\le e^{l}<e^{l'}\le G$. (2) $0<e^{l}$. (3) The five fields.
+\end{proof}
+
+\noindent\emph{The mark \LOG.} In (1) the hypothesis $l<l'$ is a default argument, with the
+strict sign for both conclusions: when a caller writes \leanname{D.le_of_hasLogBound} without
+it, the two exponents are found by instance search and $l<l'$ is closed by \texttt{grind}
+from (3), after all hypotheses except $\Dat$ are cleared. The exponents do not appear in the
+text. In this paper an inequality closed in this way (or by the variants for natural numbers,
+or by (2)) is written out and marked \LOG. It is a comparison of two expressions in the five
+logarithms, assembled from Table~\ref{tab:p1-sizes} by rules for products, sums, powers,
+square roots, inverses, quotients, differences, ceilings, finite sums and logarithms, which
+are instances of the same class; \leanfile{Magnitudes} has $43$ instances in all. In the rule
+for a quotient, \notread{it is not visible in the text whether the bound for the denominator
+is a hypothesis in addition to the bound for its inverse}. The docstrings of the instances
+for $m$ and $r$ give the constants $2$ and $3$ of the fields in place of $e^{2}$ and $e^{3}$,
+and the docstring of (3) gives power forms, which are Lemma~\ref{lem:p1-sizes}(1).
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}
+  >{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\caption{Instances of \leanname{HasLogBound} for the numbers of the data
+(\leanfile{New/Reduction/Data/Magnitudes}, \leanfile{LevelAndTwists}): $e^{\text{lower}}\le F$
+and $\abs F\le e^{\text{upper}}$. A dash means that no instance of that kind is
+stated.}\label{tab:p1-sizes}\\
+\toprule
+$F$ & lower exponent & upper exponent\\
+\midrule
+\endfirsthead
+\toprule
+$F$ & lower exponent & upper exponent\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$m$ & $\tfrac12\log x$ & $\tfrac12\log x+2$\\
+$r$;\quad $k$ & $5\log x$;\quad $5\log x-2$ & $5\log x+3$ (both)\\
+$t$;\quad $\nj{m}$ & $5\log x$;\quad $5.5\log x$ & $5\log x+8$;\quad $5.5\log x+12$\\
+$\hgap$;\quad $\gap$ & $40\log x$ (both) & $40\log x+25$;\quad $40\log x+27$\\
+$\Tdeg(s)$ & $11\log x$ & $11\log x+\tfrac15\log\logb$\\
+$f$ & $11\log x$ & $11\log x+\tfrac15\log\logb+\cPar$\\
+$s$;\quad $\cPar$ & --- & $\log\log\xone$;\quad $\log\logb$\\
+$\logb$;\quad $\log\xone$ & $\log\logb$;\quad $\log\log\xone$ & the same\\
+$a$;\quad \leanname{natB} & $\logb+\log x$;\quad $\logb$ & the same\\
+\leanname{offWeight} & $\logb-\log\xone+\log x$ & the same\\
+$\wt(\tau)$;\quad $\wtj{0}(\tau)$ & $\logb-\log\xone$;\quad (that of $\wt$, for every
+ $\wtj{j}$) & $\logb$;\quad $\logb+2$\\
+$p_i$;\quad $\Mlev$ & $10\logb$;\quad $20\logb$ & $11\logb$;\quad $22\logb$\\
+$\bigOm$;\quad $\pi$ & $-13\log x$;\quad $0$ & $0$;\quad $4$\\
+$\log\Nlev$ & $\tfrac12\log x+\log\logb$ & $\tfrac12\log x+\log\logb+32$\\
+$\Nlev$ & $101\logb$ & ---\\
+\end{longtable}
+}
+
+\begin{lemma}\lean{Data.x_pow_le_x₁}{New/Reduction/Data/Sizes}\label{lem:p1-sizes}
+For data $\Dat$:
+\begin{enumerate}
+\item $x^{10^{6}}\le\xone$;\quad $\xone^{10^{6}}\le b$
+ \textup{(\leanname{Data.x₁_pow_le_b}\label{lean:Data.x₁_pow_le_b})};\quad
+ $(\log\xone)^{6}\le\logb$
+ \textup{(\leanname{Data.logX₁_pow_le_logB}\label{lean:Data.logX₁_pow_le_logB})};\quad
+ $(\logb)^{100}\le x$
+ \textup{(\leanname{Data.logB_pow_le_x}\label{lean:Data.logB_pow_le_x})};
+\item $r+1=k+m$ \textup{(\leanname{Data.r_add_one}\label{lean:Data.r_add_one})};\quad
+ $k\le r$ \textup{(\leanname{Data.k_le_r}\label{lean:Data.k_le_r})};\quad $r\le2k$
+ \textup{(\leanname{Data.r_le_two_mul_k}\label{lean:Data.r_le_two_mul_k})};\quad $100\,m\le k$
+ \textup{(\leanname{Data.hundred_mul_m_le_k}\label{lean:Data.hundred_mul_m_le_k})};
+\item $b^{20}\le\Mlev\le b^{22}$
+ \textup{(\leanname{Data.M_mem_Icc}\label{lean:Data.M_mem_Icc})};\quad $m^{22}\le f\le\qo$
+ \textup{(\leanname{Data.f_mem_Icc}\label{lean:Data.f_mem_Icc})};
+\item $a/\xone\le\wt(\tau)\le a/x$ for every $\tau\in\PhiE$
+ \textup{(\leanname{Data.weight_mem_Icc}\label{lean:Data.weight_mem_Icc})};
+\item $m\,\logb\le\log\Nlev\le30\,m\,\logb$
+ \textup{(\leanname{Data.log_N_mem_Icc}\label{lean:Data.log_N_mem_Icc})};
+\item $20\,\logb\le\log(\Mlev/\bigOm)\le23\,\logb$
+ \textup{(\leanname{Data.log_M_div_bigOmega_mem_Icc}%
+ \label{lean:Data.log_M_div_bigOmega_mem_Icc})}.
+\end{enumerate}
+The declarations \leanname{r_add_one}, \leanname{k_le_r}, \leanname{hundred_mul_m_le_k} and
+\leanname{M_mem_Icc} are in the file \leanfile{New/Reduction/Data/Magnitudes};
+\leanname{weight_mem_Icc} and \leanname{log_N_mem_Icc} are in
+\leanfile{New/Reduction/Data/LevelAndTwists}; the other seven are in \leanfile{Sizes}.
+\end{lemma}
+
+\begin{proof}
+(1) The first two are exponentials of Lemma~\ref{lem:p1-log}(3); the other two are logarithms
+of it, with $\logb>0$ and $\log\xone>0$ \LOG. (2) $m\le r+1$ \LOG, so the truncated
+subtraction is exact; $k\le r$ from $10000\le m$ \LOG; $100m\le k$ \LOG\ (compare
+$m\le e^{2}\sqrt x$ with $e^{-2}x^{5}\le k$); and $r\le2k$ from the first and the last.
+(3) The field \leanname{levelPrime_mem}; and
+$m^{22}=2^{s}\le\Tdeg(s)\le\Tdeg(s)\varphi(\qz)=f\le\Tdeg(s)\,\qz=\qo$ by
+Lemma~\ref{lem:p1-fields}(4). (4) \leanname{Data.cast_weight} and $a/\xone\le a/x$ \LOG. (5) The field
+\leanname{log_N_mem} and Lemma~\leanref{Parameters.logLevelMin_mem_Icc} with $\lambda=\logb$,
+whose hypotheses $7\le\logb$, $1\le\wt(\tau)\le b$ and $\qo d\le b$ are \LOG; then
+$\sqrt{\logb}\le6\,m\,\logb$ \LOG. (6) $b^{20}\le\Mlev$ and $\bigOm\le1$ for the lower
+bound, $\Mlev/\bigOm\le b^{23}$ \LOG\ for the upper bound.
+\end{proof}
+
+The files \leanfile{Magnitudes}, \leanfile{Sizes} and \leanfile{LevelAndTwists} contain
+further lemmas of this kind (parities of $m$, $r$, $k$, $t$, $f$; $10000\le m$;
+$r+6\le t$; $k+t+1\le\hgap$; $\qo\le x^{12}$; $\qt\le x^{33\qz d}$;
+$\wtj{j}(\tau)\le\wt(\tau)+x^{42}\le2b$ for $j\le2m$; $b^{2}<p_i<\Nlev$;
+$\Nlev\equiv1$ modulo $\qo d$); parts that use one of them cite it by its Lean name.
+
+\subsubsection*{Existence of data}
+File \leanfile{New/Reduction/Data/Existence} (925 lines; ``Admissible data exist at every
+large $x$'').
+
+\begin{lemma}\lean{Parameters.exists_isSparse}{New/Reduction/Data/Existence}
+Let $\Par$ be parameters, $s,n,B$ natural numbers and $W$ a real. Suppose $0<n$, $1\le W$,
+$W\le2^{s}$, $2^{s}\le W^{n}$, $(2\,\lz(s))^{n}\le W$, $3\,\lz(s)\,n\,2^{n}\le W^{3}$ and
+$2\,\lz(s)\,(B+1)<2^{s}$. Then there is a finite set $\mathcal T\subseteq\PhiE$ such that
+every $\tau\in\mathcal T$ has class $-1$ modulo $\qz$, $\Tdeg(s)\le\#\mathcal T\cdot W^{6}$,
+and $\mathcal T$ is sparse for the primes up to $B$.
+\end{lemma}
+
+\begin{proof}
+The idea is Behrend's construction in the cyclic group generated by the place $g$ named by
+$3\lz(s)\qz+1$, whose class modulo $2^{s+\nu_2}$ ($2^{\nu_2}$ the power of $2$ in $\qz$) has
+order $2^{s}$. Mathlib's \leanname{Behrend.exists_large_sphere} gives \notread{at least
+$H^{n}/(nH^{2})$ vectors of equal length in $\{0,\dots,H-1\}^{n}$}; read in base $2\lz(s)H$
+they are exponents $e<2^{s}$ without non-trivial solution of
+$(\alpha_1+\alpha_2)e_2\equiv\alpha_1e_1+\alpha_2e_3$ modulo $2^{s}$ with
+$0<\alpha_1,\alpha_2$, $\alpha_1+\alpha_2\le2\lz(s)$ (\leanname{exists_three_term_free}). Let
+$\mathcal T$ consist of the places $(-1)\cdot g^{e}$; they have class $-1$ modulo $\qz$.
+Suppose $\tau_2/\tau_1\equiv\pm\ell^{i}$ and $\tau_3/\tau_1\equiv\pm\ell^{j}$. For $\ell=2$,
+reduction modulo $3^{\floor{\log_3s}+5}$ gives $4^{i}=1$, but $4$ has order $\lz(s)>i$ there.
+For $\ell$ odd, modulo $2^{s+\nu_2}$ the relation
+$(\tau_2/\tau_1)^{2j}=(\tau_3/\tau_1)^{2i}$ is a relation between the exponents with weights
+$2(j-i)$, $2i$; so $e_1=e_2$, and then $\ell^{2i}=1$ modulo $2^{s+1}$ forces
+$2^{s}\le(\ell+1)\cdot2i$, against the last hypothesis
+(\leanname{Parameters.exists_large_isSparse}). The size follows with $H=2^{k'}$, where
+$(2^{n})^{k'}\le2^{s}/W<(2^{n})^{k'+1}$.
+\end{proof}
+
+\begin{lemma}\lean{Parameters.exists_prime_pair_norm}{New/Reduction/Data/Existence}%
+\leanalso{Parameters.exists_mul_star_eq_prime}{ibid.}
+Let $\Par$ be parameters and $s$ a natural number.
+\begin{enumerate}
+\item Let $W,\lambda$ be reals with $0<W$ and $(2h_{\fK}+2)\,W\le\lambda$, $h_{\fK}$ the class
+ number of $\fK$. Suppose that for every real $U$ with $10\lambda\le U\le11\lambda$ there is
+ a prime number $p\equiv1$ modulo $\qt^{2}$ with $U\le\log p\le U+W$. Then there exist natural
+ numbers $\pz\ne\po$ and $\alpha\in\OKf$ such that, for $i=0,1$, $p_i$ is prime,
+ $p_i\equiv1$ modulo $\qt^{2}$ and $(e^{\lambda})^{10}\le p_i\le(e^{\lambda})^{11}$, and
+ $\alpha\cdot\mathrm{star}(\alpha)=\pz\po$ in $\OKf$.
+\item If $\Nlev$ is a prime number with $\Nlev\equiv1$ modulo $4$, then there exists
+ $y\in\OEf$ with $y\cdot\mathrm{star}(y)=\Nlev$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Take primes $p(i)$, $0\le i\le h_{\fK}$, in the disjoint windows starting at
+$10\lambda+2iW$. Each is $\equiv1$ modulo $\qo d$, hence splits in $\fK$:
+$(p(i))=I_iJ_i$ with prime ideals of norm $p(i)$. Among the $h_{\fK}+1$ classes of the $I_i$
+two agree, say for $i\ne j$; then $I_iJ_j$ is principal
+(\leanname{exists_ne_isPrincipal_mul}), and a generator $\alpha$ has norm $p(i)p(j)$.
+(2) $\Nlev=a'^{2}+b'^{2}$, and $\OEf$ contains an element $\mathrm i$ with $\mathrm i^{2}=-1$
+and $\mathrm{star}(\mathrm i)=-\mathrm i$ (\leanname{HasPrimitiveRoot5040.exists_mul_self_eq_neg_one},
+\leanfile{Lib/Adelic/Adeles/Basic}); take $y=a'+b'\mathrm i$.
+\end{proof}
+
+\begin{theorem}[Existence of data]\lean{eventually_exists_data}{New/Reduction/Data/Existence}
+\label{thm:p1-existence}
+Let $\Par$ be parameters and $\varepsilon$ a real with $0<\varepsilon<1/100$. Then for all
+sufficiently large natural numbers $x$ there exists a term $\Dat$ of \leanname{Data P} with
+all of the following:
+\begin{enumerate}
+\item $\leanname{D.natX}=x$;
+\item $\leanname{D.natX₁}=\floor{\exp(x^{\varepsilon/6})}$;
+\item \leanname{D.natB} is the least element of the set of natural numbers $b'$ with
+ $\qo\cdot\leanname{D.natX₁}\mid b'$ and $\exp(x^{\varepsilon})<b'$;
+\item \leanname{D.m} is the least element of the set of natural numbers $n$ with $n=2^{j}$ for
+ some natural $j$ and $\sqrt x\le n$;
+\item \leanname{D.r} is the least element of the set of natural numbers $n$ with $n=3^{j}$ for
+ some natural $j$ and $x^{5}\le n$;
+\item $x^{\varepsilon/6}-1\le\leanname{D.logX₁}$;
+\item $x^{\varepsilon}\le\leanname{D.logB}\le x^{\varepsilon}+1$.
+\end{enumerate}
+Here $x^{\varepsilon/6}$ and $x^{\varepsilon}$ are real powers of $x$, and $x^{5}$ is a natural
+power.
+\end{theorem}
+
+\begin{proof}
+Put $\eta=\log x$ and $W=x^{\varepsilon/6}$.
+\begin{enumerate}
+\item There is a natural number $n$ such that for all large $x$ the nine inequalities of the
+ structure \leanname{Parameters.IsLargeScale} hold: $100(6\log W+1)\le\eta$,
+ $10^{12}\cPar\le\log W$, $2\cdot10^{6}\eta\le W$, $2h_{\fK}+2\le W$, $0<n$, $n+1\le W$,
+ $99\,\qz d\,\eta\le n\log W$, $(5184\eta)^{n}\le W$ and $7776\,\eta\,n\,2^{n}\le W$.
+\item Input~\leanref{exists_prime_modEq_one_log_mem}, with modulus $\qz d$ and exponent $n+7$,
+ gives for all large $W$: for every $e>1$ with $(\qz d)^{e}\le W^{n+7}$ and every
+ $U\in[W,W^{n+7}]$ a prime $p\equiv1$ modulo $(\qz d)^{e}$ with $\log p\in[U,U+W]$.
+\item Let $m$, $r$ be as in clauses (4), (5) and $2^{s}=m^{22}$; then $s\le32\eta$ and
+ $\qt^{2}\le W^{n}$. Let $\xone=\floor{e^{W}}$ and $b$ the least multiple of $\qo\xone$ above
+ $e^{W^{6}}$; then $W^{6}\le\log b\le W^{6}+1$ and $6\log W\le\log\log b\le6\log W+1$.
+\item Lemma~\leanref{Parameters.exists_isSparse} with $B=(r+1-m)(5r)$ gives $\Phib$ with
+ $\Tdeg(s)\le\#\Phib\cdot W^{6}\le\#\Phib\cdot\log b$. Its hypotheses are derived in
+ \leanname{Parameters.exists_isSparse_of_ranks} from steps~1 and~3:
+ $1\le W\le\sqrt x\le m\le m^{22}=2^{s}$; $2^{s}\le W^{n}$, since $2^{s}$ divides $\qo d$, which divides $\qt^{2}\le W^{n}$
+ (\leanname{IsLargeScale.two_pow_le}); $\lz(s)\le81s\le2592\,\eta$
+ (\leanname{l₀_le_mul}), so that $(2\lz(s))^{n}\le(5184\eta)^{n}\le W$ and
+ $3\lz(s)\,n\,2^{n}\le7776\,\eta\,n\,2^{n}\le W\le W^{3}$; and
+ $2\lz(s)(B+1)<2^{s}$, from $\sqrt x\le m$, $r\le3x^{5}$ and $10^{6}\eta\le x$
+ (\leanname{mul_rank_lt_two_pow}).
+\item Step~2 with $e=2(s+6)$ gives primes $\equiv1$ modulo $\qt^{2}$ in every window
+ $[U,U+W]$ with $\log b\le U\le24m\log b$. Lemma~\leanref{Parameters.exists_prime_pair_norm}(1)
+ with $\lambda=\log b$ gives $\pz$, $\po$ and $\bar\pi_{\Mlev}$; the window at
+ $U=\log\Nminus\in[m\log b,24m\log b]$ (Lemma~\leanref{Parameters.logLevelMin_mem_Icc}) gives
+ $\Nlev$ with $\log\Nlev\le\log\Nminus+W\le\log\Nminus+\sqrt{\log b}$; part (2) of the same
+ lemma gives $\piN$, since $4\mid\qt^{2}$.
+\item The five scale fields follow from step~1:
+ $10^{12}\cPar\le\log W\le\log\log b$; $100\log\log b\le100(6\log W+1)\le\eta$;
+ $10^{6}\eta\le W-1\le\log\xone$; $10^{6}\log\xone\le10^{6}W\le\log b$;
+ $6\log\log\xone\le6\log W\le\log\log b$. Clauses (6), (7) are
+ $W-1\le\log\floor{e^{W}}$ and step~3 with $W^{6}=x^{\varepsilon}$.\qedhere
+\end{enumerate}
+\end{proof}
+
+The file has $40$ declarations; besides those named, three structures that collect
+hypotheses (\leanname{Parameters.IsAdmissibleData}, \leanname{Data.HasFields},
+\leanname{Parameters.IsLargeScale}) and elementary lemmas on least powers and least multiples.
+
+% =====================================================================
+\subsection{Twists and prime sums}\label{ssec:p1-twists}
+% Unit G003, entries 138--167 and 188--209.
+
+\subsubsection*{Twists}
+File \leanfile{New/Reduction/Data/LevelAndTwists}, second part. The library supplies
+(\leanfile{Lib/ClassField/HeckeCharacter/Basic}) the type \leanname{AutChar E} of automorphic
+characters of the unitary group of rank one of $\fE$, and for such a character $\mu$, a
+function $e$ from the infinite places to $\Z$ and a family $\psi=(\psi_w)$ of multiplicative
+characters of the residue fields of the finite places $w$ of $\fE$, the class
+\leanname{μ.HasWeight e ψ} (``$\mu$ has weight $e$ and tame part $\psi$''): only finitely many
+$\psi_w$ are $\ne1$, and for $u$ in the unitary adeles with integral finite part,
+$\mu(u)=\prod_vu_v^{e(v)}\cdot\prod_w\psi_w(u\bmod w)$. We write $\Nm w$ for the absolute norm
+of $w$.
+
+\begin{definition}\lean{Data.TameChar}{New/Reduction/Data/LevelAndTwists}%
+\leanalso{Data.Twist}{ibid.}%
+\leanalso{Data.MFoldTwist}{ibid.}%
+\leanalso{Data.liftChar}{ibid.}%
+\leanalso{Data.chainChar}{ibid.}%
+\label{lean:TameChar.normQ}\label{lean:TameChar.pow}\label{lean:MFoldTwist.powTwist}%
+\label{def:p1-twists}
+Let $\Dat$ be data.
+\begin{enumerate}
+\item A \emph{tame character} $\tw$ (a term of \leanname{D.TameChar}) has the fields:
+ \leanname{toAutChar}, an automorphic character, also written $\tw$; \leanname{Q}, a finite
+ set $Q$ of finite places of $\fE$; \leanname{tamePart}, a family $\psi=(\psi_w)$ as above;
+ \leanname{hasWeight}: $\tw$ has weight $0$ and tame part $\psi$; \leanname{tamePart_eq_one}:
+ $\psi_w=1$ for $w\notin Q$; \leanname{star_notMem}: $\mathrm{star}(w)\notin Q$ for $w\in Q$;
+ \leanname{coprime}: $\Mlev\Nlev$ is coprime to $\NmQ=\prod_{w\in Q}\Nm w$
+ (\leanname{Data.TameChar.normQ}\label{lean:Data.TameChar.normQ}).
+\item A \emph{twist} (\leanname{D.Twist}) is a tame character with $\psi_w\ne1$ for every
+ $w\in Q$. The twist $1$ has the character $1$ and $Q=\emptyset$.
+\item For a tame character $\tw$ and a natural number $n$, $\tw^{n}$
+ (\leanname{Data.TameChar.pow}\label{lean:Data.TameChar.pow}) is the tame character with the
+ character $\tw^{n}$, the same $Q$ and the tame part $\psi^{n}$.
+\item An \emph{$m$-fold twist} (\leanname{D.MFoldTwist}) is a twist with $\psi_w^{n}\ne1$ for
+ every natural $n$ with $1\le n\le m$ and every $w\in Q$. For such $n$, $\tw^{n}$ is a twist
+ (\leanname{Data.MFoldTwist.powTwist}\label{lean:Data.MFoldTwist.powTwist}). The $m$-fold
+ twist $1$ is the twist $1$.
+\item For a natural number $j$, $\muz{j}=\chiz\cdot(\upsilon^{-\gap}\chiM)^{j}$
+ (\leanname{Data.untwistedLiftChar}\label{lean:Data.untwistedLiftChar}), with the characters
+ $\chiz$ and $\chiM$ of Choices~\leanref{Data.chiZero}, \leanref{Data.chiM} and the library's
+ character $\upsilon$ (\leanname{upsilonU1}). For a tame character $\tw$, the \emph{character
+ of the $j$-th lift} is $\muz{j}\cdot\tw$ (\leanname{D.liftChar ϑ j}), and
+ \leanname{D.chainChar ϑ j} is $\muz{j}\,\tw^{j}$.
+\item For $v\in\PhiE$ and a natural number $i$, the \emph{target parameter}
+ (\leanname{Data.targetParameter}\label{lean:Data.targetParameter}) is the integer
+ $\tpar(v,i)=\floor{k/2}-1-i$ if $i+1<k$, and
+ $\tpar(v,i)=-\bigl(\wt(v)+(2(i+1-k)+2)\cdot\hgap\bigr)=\hgap-\wtj{i+2-k}(v)$ otherwise.
+\end{enumerate}
+\end{definition}
+
+The character $\muz{j}$ has weight $v\mapsto-\wtj{j}(v)$ and tame part $\chiMloc^{j}$, with
+$\chiMloc$ of Definition~\leanref{Data.chiMLocal} (\leanname{untwistedLiftChar_hasWeight});
+hence $\muz{j}\tw$ has weight $-\wtj{j}$ and tame part $\chiMloc^{j}\psi$
+(\leanname{hasWeight_liftChar}). In the abstract structure of
+Definition~\ref{def:p1-twisted} the twists of the target lattice will be the $m$-fold twists,
+and ``allowed at $\ell$'' will mean that $\ell$ is coprime to $\NmQ$.
+
+\subsubsection*{Prime sums}
+File \leanfile{New/Reduction/PrimeSums} (301 lines; ``Prime sums: main amount, expected value
+and total remainder''). Here $\Rq[q]=\Rdq{d}{q}$ and $\cq[q]$ are formed with the prime $d$
+of the parameters.
+
+\begin{definition}\lean{Data.mainAmount}{New/Reduction/PrimeSums}%
+\leanalso{Data.mainPrimeSum}{ibid.}%
+\leanalso{Data.totalRemainder}{ibid.}\label{def:p1-amounts}
+For data $\Dat$: the \emph{main amount} is $\hmain=m\cdot k\cdot\hdir$; the \emph{expected
+value} of a prime sum is
+$\smain=a\cdot\bigl(\log a-\bigl(\sum_{\tau\in\PhiE}\log\wt(\tau)\bigr)/f+\cq[1]\bigr)$; and
+the \emph{total remainder} is
+$\remn=\sum_{\tau\in\Phia}\bigl(\sfin(a,\tau)-\smain\bigr)$.
+\end{definition}
+
+\begin{lemma}\lean{Data.totalRemainder_eq}{New/Reduction/PrimeSums}%
+\leanalso{Data.card_aPlaces}{ibid.}%
+\leanalso{Data.f_eq_card_aPlaces_mul}{ibid.}%
+\leanalso{Data.sum_aPlaces_primeSum}{ibid.}%
+\leanalso{Data.sum_log_weight}{ibid.}\label{lem:p1-remainder}
+For data $\Dat$:
+\begin{enumerate}
+\item $\#\Phia=\Tdeg(s)$ and $f=\#\Phia\cdot\varphi(\qz)$;
+\item $\sum_{\tau\in\Phia}\sfin(a,\tau)=
+ a\bigl(\#\Phib\,(\Rq[\qz](x)-\Rq[\qz](\xone))+\#\Phia\,\Rq[1](\xone)\bigr)$\\
+ \hspace*{5em}${}+a\bigl(\#\Phia\,(\log\xone+\cq[1])+\#\Phib\,(\log x-\log\xone)/\varphi(\qz)\bigr)$;
+\item $\sum_{\tau\in\PhiE}\log\wt(\tau)=f\cdot(\log a-\log\xone)-\#\Phib\cdot(\log x-\log\xone)$;
+\item $\remn=a\bigl(\#\Phib\,(\Rq[\qz](x)-\Rq[\qz](\xone))+\#\Phia\,\Rq[1](\xone)\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) \leanname{card_placeClass_eq_one_eq_towerDeg} (Table~\ref{tab:p1-fields}) and
+Lemma~\ref{lem:p1-fields}(4).
+(2) The weight takes two values, $a/x$ on $\Phib$ and $a/\xone$ elsewhere. The class modulo
+$\qz$ is a homomorphism and the $b$-places have class $-1$; so for $\tau\in\Phia$ the place
+$(-\nu)\cdot\tau$ can be a $b$-place only if $\nu\equiv1$ modulo $\qz$, and for such $\nu$
+exactly $\#\Phib$ of the $\tau\in\Phia$ have this property
+(\leanname{card_filter_mem_bPlaces}). Hence, for every $\nu$,
+\begin{multline*}\sum_{\tau\in\Phia}\LambdaK(\nu)\pospart{\tfrac a\nu-\wt((-\nu)\tau)}=
+\#\Phia\,\LambdaK(\nu)\pospart{\tfrac a\nu-\tfrac a\xone}\\
++\#\Phib\,\lamq[\qz](\nu)
+\Bigl(\pospart{\tfrac a\nu-\tfrac ax}-\pospart{\tfrac a\nu-\tfrac a\xone}\Bigr).
+\end{multline*}
+Summing over $1\le\nu\le a$ and applying \leanname{primeRemainder_eq_sum}
+(Table~\ref{tab:p1-zeros}) with $A=a$ three times, for $(q,z)=(1,\xone)$, $(\qz,x)$ and
+$(\qz,\xone)$, gives (2); the hypothesis $z\le a$ is $\xone\le a$, $x\le a$ \LOG.
+(3) $\log\wt(\tau)=\log a-\log\xone$, less $\log x-\log\xone$ at the $b$-places.
+(4) By definition $\remn=\sum_{\tau\in\Phia}\sfin(a,\tau)-\#\Phia\,\smain$, and by (1) and (3)
+$\#\Phia\,\smain$ is the second summand of (2). The terms $\log x$, $\log\xone$ and $\cq[1]$
+cancel here.
+\end{proof}
+
+\begin{lemma}\lean{Data.jetSize_sub_primeSum_mem_Icc}{New/Reduction/PrimeSums}%
+\leanalso{Data.directionAmount_mem_Icc}{ibid.}%
+\leanalso{Data.le_mainAmount}{ibid.}%
+\leanalso{Data.mainAmount_nonneg}{ibid.}\label{lem:p1-amounts}
+For data $\Dat$:
+\begin{enumerate}
+\item $\wt(\tau)\,\logb\le\sinf(\wt(\tau))-\sfin(\wt(\tau),\tau)\le25\,\wt(\tau)\,\logb$ for
+ every $\tau\in\PhiE$;
+\item $b\cdot\#\Phia\le\hdir\le25\,f\,b\,\logb$;
+\item $x^{4}\,f\,a\le\hmain$, and $0\le\hmain$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For a real $y$ with $0\le y\le a$: $0\le\sfin(y,\tau)\le4y\log\xone\le y\,\logb$
+(\leanname{primeSum_mem_Icc}): only $\nu\le\xone$ contribute, because
+$y/\nu\le a/\xone\le\wt$ for $\nu\ge\xone$; then $\LambdaK\le2\Lambda$ and
+$\sum_{n\le A}\Lambda(n)/n\le2\log A$ (Table~\ref{tab:p1-zeros}), and $4\log\xone\le\logb$
+\LOG. For a natural number $y\le a$: $20\,y\,\logb\le\sinf(y)\le25\,y\,\logb$
+(\leanname{jetSize_mem_Icc}), from Lemma~\ref{lem:p1-sizes}(6) and
+$0\le\log y!\le2y\,\logb$, as $a\le b^{2}$ \LOG. Take $y=\wt(\tau)\le a$ \LOG.
+(2) Sum (1) over $\tau$: the upper bound with $\wt(\tau)\le b$; the lower bound from the
+$b$-places alone, $\hdir\ge\#\Phib\,b\,\logb\ge b\,\Tdeg(s)=b\,\#\Phia$, by the field
+\leanname{towerDeg_le_card_bPlaces_mul}.
+(3) $x^{4}fa\le m\,k\,b\,\Tdeg(s)$ \LOG, and (2).
+\end{proof}
+
+% =====================================================================
+\subsection{The target lattice, the normalised Poincar\'e map, Theorems A and B, and the
+statement of Theorem C}\label{ssec:p1-ABC}
+% Unit G003, entries 210--246.
+
+\subsubsection*{Objects defined in other parts}
+\emph{Source forms} (Definition~\leanref{Data.SourceForm}) form a complex vector space, of
+dimension $d_{\mathrm{src}}$, and the \emph{ramified source forms}
+(Definition~\leanref{Data.ramifiedSourceForms}) a subspace, of dimension $d_{\mathrm{ram}}$;
+at a $p$-adic place $\C\to\Cp[\ell]$ with valuation ring $\cO\subset\C$ the \emph{integral}
+source forms are an $\cO$-submodule (\leanname{D.integralSourceForms},
+\leanfile{New/UpperBound/Divisibility/MarkedPrimes}). The finite group $\Gbar$
+(Definition~\leanref{Data.chosenGL}), a product of general linear groups over the residue
+fields of the chosen places (Definition~\leanref{Data.IsChosen}), acts on the forms of
+principal level on the space $\Ysp{0}$; $\ez\in\C[\Gbar]$ (Definition~\leanref{Data.e₀}) is
+central (Lemma~\leanref{Data.isCentralProj_e₀}); the \emph{target forms}
+(Definition~\leanref{Data.targetForms}) are the range of $\ez$, of dimension $\dimT$
+(Definition~\leanref{Data.targetDim}). For a tame character $\tw$ there are linear maps from
+the forms of principal level on $\Ysp{0}$ to forms on $\Ysp{m}$
+(Definitions~\leanref{Data.lowerChain}, \leanref{Data.lowerChainAtLevel}); for an $m$-fold
+twist $\tw$, $\Th{\tw}$ is the second of them restricted to the target forms
+(Definition~\leanref{Data.Θ}) and $\Zdet{\tw}=(\leanname{normDet}\,\Th{\tw})^{2}$
+(Definition~\leanref{Data.chainDeterminant}). The \emph{Poincar\'e map} $\Poin$
+(Definition~\leanref{Data.poincare}) is a linear map from the source forms to the forms of
+principal level on $\Ysp{0}$, and
+$\leanname{D.goodPoincare}(\gamma)=\#\Gbar\cdot\ez\circ\gamma\circ\Poin$ for $\gamma\in\Gbar$
+(Definition~\leanref{Data.goodPoincare}). For a twist $\tw$, a \emph{chain datum} $\Psi$ for
+$\tw$ (Definition~\leanref{Data.IsChainDatum}) and a source form $\phi$ there is the
+\emph{composite lift} of $\phi$ (Definition~\leanref{Data.compositeLift}), a form on
+$\Ysp{m}$. The \emph{gain} $\gain[\ell]$ is Definition~\leanref{Data.gain}, and
+\leanname{D.smallNonsplitPrimes} is the set of primes $p<\ceil{\xone}$ with $\chiK(p)\ne1$
+(Definition~\leanref{Data.smallNonsplitPrimes}). For forms on $\Ysp{m}$ the library
+(\leanfile{Lib/Adelic/AutomorphicForms/PAdicGauge}) defines the forms \emph{integral} at a
+$p$-adic place, the bound \leanname{GaugeLe 1 c} for the gauge of all values of a form, and
+for a ring automorphism $\sigma$ of $\C$ the number $\nsq{\varphi}{\sigma}$
+(\leanname{LevelForm.normSqAt}), a class sum of norms of the $\sigma$-conjugates of the values.
+
+\subsubsection*{The target lattice}
+File \leanfile{New/Reduction/IntegralTargetForms} (120 lines; ``The target forms as a twisted
+lattice'').
+
+\begin{definition}\lean{Data.targetLattice}{New/Reduction/IntegralTargetForms}
+For data $\Dat$, the \emph{target lattice} is the twisted lattice on the space of target
+forms, with twists the $m$-fold twists, in which: $\leanname{Space}(\tw)$ is the space of
+forms on $\Ysp{m}$ with the level \leanname{lastResidueLevel ϑ} and the character
+\leanname{lastLevelChar ϑ}; the map of $\tw$ is $\Th{\tw}$; $\tw$ is allowed at $\ell$ if
+$\ell$ is coprime to $\NmQ$; $\leanname{lattice}(\tw,\io)$ is the module of forms integral at
+the place of $\io$, for every $\tw$; and the coordinates and the rational Gram matrix for the
+twist $1$ are the library's \leanname{valueCoord} and \leanname{valueMetric}.
+\end{definition}
+
+\begin{lemma}\lean{Data.mem_integralVectors_targetLattice}{New/Reduction/IntegralTargetForms}%
+\leanalso{Data.normSqAt_targetLattice}{ibid.}%
+\leanalso{Data.volume_targetLattice}{ibid.}%
+\leanalso{Data.injective_lift_targetLattice}{ibid.}
+\label{lem:p1-targetlattice}
+For data $\Dat$, a target form $y$, $\io\mid\ell$, a ring automorphism $\sigma$ of $\C$ and an
+$m$-fold twist $\tw$:
+\begin{enumerate}
+\item $y$ is integral at $\io$ for the target lattice if and only if $\Th{\tw'}y$ is integral
+ at the place of $\io$ for every $m$-fold twist $\tw'$ with $\ell$ coprime to $\Nm Q'$;
+\item the number $\nsq{\Th{1}y}{\sigma}$ of the target lattice
+ (Definition~\ref{def:p1-index}(3)) equals $\nsq{\Th{1}y}{\sigma}$ in the sense of
+ \leanname{LevelForm.normSqAt};
+\item the determinant of $\tw$ in the target lattice is $\Zdet{\tw}$ of
+ Definition~\leanref{Data.chainDeterminant};
+\item $\Th{\tw}$ is injective.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is Definition~\ref{def:p1-index}(1). (2) is \leanname{normSqAt_eq_re_valueCoord} of the
+library, which needs that the groups $\Gamma\cap gKg^{-1}$ for the level $K$ are trivial
+(\leanname{classAut_lastResidueLevel_eq_bot}). (3) holds by definition. (4) is
+Theorem~\leanref{Data.lowerChainAtLevel_injective}.
+\end{proof}
+
+\subsubsection*{The normalised Poincar\'e map}
+File \leanfile{New/Reduction/ShortAndEnough} (457 lines; ``Theorem A (short forms) and
+Theorem B (enough forms)'').
+
+\begin{choice}\lean{Data.divisibilityError}{New/Reduction/ShortAndEnough}%
+\leanalso{Data.seesawConst}{ibid.}\label{ch:p1-choices}
+For data $\Dat$, fix a function $\ell\mapsto\errl[\ell]$ from the natural numbers to the reals
+with the properties stated by Theorem~\leanref{Data.exists_err_gaugeLe_compositeLift}, and a
+unit $\css$ of $\C$ with the property stated by Theorem~\leanref{Data.seesaw_identity} for the
+form \leanname{D.besselForm} and the point \leanname{D.besselPoint}
+(Choices~\leanref{Data.besselForm}, \leanref{Data.besselPoint}).
+\end{choice}
+
+\begin{lemma}\lean{Data.divisibilityError_nonneg}{New/Reduction/ShortAndEnough}%
+\leanalso{Data.divisibilityError_eq_zero}{ibid.}%
+\leanalso{Data.sum_divisibilityError_mul_log_le}{ibid.}%
+\leanalso{Data.exists_colengthDvd_gaugeLe_divisibilityError}{ibid.}%
+\leanalso{Data.exists_lowerChain_poincare_eq}{ibid.}\label{lem:p1-err}
+For data $\Dat$:
+\begin{enumerate}
+\item $0\le\errl[\ell]$ for every natural number $\ell$;
+\item if $\ell\ne\Nlev$ and at least one of $\chiK(\ell)=1$, $\xone\le\ell$ holds, then
+ $\errl[\ell]=0$ \textup{(}$\ell$ any natural number\textup{)};
+\item $\sum_{\ell\in U}\errl[\ell]\log\ell\le\errunit$ for every finite set $U$ of natural
+ numbers;
+\item for every prime $\ell$ and every homomorphism $\C\to\Cp[\ell]$, with valuation ring
+ $\cO$, there exist a natural number $J$ and an $\cO$-submodule $\mathcal M$ of the source
+ forms such that $J\le\errl[\ell]\cdot d_{\mathrm{src}}$; the colength of
+ $\mathcal M$ in the module of ramified source forms integral at this place divides
+ $\ell^{J}$; and for every twist $\tw$ with $\ell$ coprime to $\NmQ$, every chain datum $\Psi$
+ for $\tw$ and every $\phi\in\mathcal M$, the composite lift of $\phi$ satisfies
+ \leanname{GaugeLe 1}~$\ell^{\errl[\ell]-\gain[\ell]}$ \textup{(a real power)};
+\item for every twist $\tw$ there is a chain datum $\Psi$ for $\tw$ such that for every
+ ramified source form $\phi$ the image of $\Poin(\css^{-1}\phi)$ under the map of
+ Definition~\leanref{Data.lowerChain} for $\tw$ is the composite lift of $\phi$ for
+ $(\tw,\Psi)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)--(4) are the clauses of the specification of the choice of $\errl$. (5) The choice of
+$\css$ gives, for every twist, a chain datum with $\css$ times the composite lift on the
+right for $\Poin(\phi)$; apply it to $\css^{-1}\phi$.
+\end{proof}
+
+\begin{definition}\lean{Data.gainExponent}{New/Reduction/ShortAndEnough}%
+\leanalso{Data.invGainFactor}{ibid.}%
+\leanalso{Data.normalizedPoincare}{ibid.}%
+\leanalso{Data.integralRamified}{ibid.}\label{def:p1-normalised}
+For data $\Dat$:
+\begin{enumerate}
+\item $\gexp[\ell]=\floor{\gain[\ell]-\errl[\ell]}\in\Z$ for a natural number $\ell$, and
+ $\cB=\prod_{\ell}\ell^{-\gexp[\ell]}$, a positive rational number, the product over
+ $\ell\in\leanname{D.smallNonsplitPrimes}\cup\{\Nlev\}$;
+\item the \emph{normalised Poincar\'e map} of $\gamma\in\Gbar$ is the $\C$-linear map from the
+ ramified source forms to the target forms
+ \[\nP{\gamma}:\ \phi\longmapsto\cB\cdot\#\Gbar\cdot\ez\,\gamma\,\Poin(\css^{-1}\phi);\]
+ it is $\cB$ times the map
+ \leanname{D.projectedPoincare γ}\label{lean:Data.projectedPoincare}, the composite of
+ \leanname{D.goodPoincare γ} with $\phi\mapsto\css^{-1}\phi$
+ (\leanname{D.scaledInclusion}\label{lean:Data.scaledInclusion});
+\item \leanname{D.integralRamified} is the set of ramified source forms that are integral at
+ the place of $\io$ for every $\io$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\lean{Data.log_invGainFactor_le}{New/Reduction/ShortAndEnough}%
+\leanalso{Data.norm_invGainFactor}{ibid.}%
+\leanalso{Data.coe_normalizedPoincare}{ibid.}%
+\leanalso{Data.normSqAt_normalizedPoincare}{ibid.}\label{lem:p1-cB}
+For data $\Dat$:
+\begin{enumerate}
+\item $\log\cB\le-\sum_{\ell\in\leanname{D.smallNonsplitPrimes}}\gain[\ell]\log\ell
+ +\errunit+b$;
+\item for every prime $\ell$: $\norm{\cB}=\norm{\ell}^{-\gexp[\ell]}$ in $\Cp[\ell]$;
+\item for $\gamma\in\Gbar$ and a ramified source form $\phi$: $\nP{\gamma}\phi$ is the image
+ of $\nP{1}\phi$ under the action of $\gamma$ on the forms of principal level on $\Ysp{0}$;
+\item for $\gamma$, $\phi$ and a ring automorphism $\sigma$ of $\C$:
+ $\nsq{\Th{1}(\nP{\gamma}\phi)}{\sigma}=\exp(2\log\cB)\cdot
+ \nsq{\Th{1}(\leanname{D.projectedPoincare}(\gamma)\phi)}{\sigma}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\gain[\Nlev]=0$ (\leanname{D.gain_eq_zero}, \leanfile{New/UpperBound/Size/Estimates},
+with $\xone\le\Nlev$ \LOG), so the sum of the gains may be taken over the union. As
+$-\gexp[\ell]\le-\gain[\ell]+\errl[\ell]+1$, the claim follows from
+Lemma~\ref{lem:p1-err}(3) and $\sum_{\ell}\log\ell\le\ceil{\xone}\,\xone+\log\Nlev\le b$ \LOG.
+(2) The factors at the primes $p\ne\ell$ are units at $\ell$. If $\ell$ is not in the index
+set, then $\ell\ne\Nlev$ and $\chiK(\ell)=1$ or $\xone\le\ell$, so $\gain[\ell]=0$,
+$\errl[\ell]=0$ by Lemma~\ref{lem:p1-err}(2), and $\gexp[\ell]=0$.
+(3) $\ez$ is central. (4) $\cB$ is a positive rational number, fixed by $\sigma$, and
+$\nsq{\cdot}{\sigma}$ is quadratic.
+\end{proof}
+
+\subsubsection*{Theorem A}
+The idea of (a): by Lemma~\ref{lem:p1-err}(5) the lift of $\nP{\gamma}\phi$ is, up to the
+projection $\ez\gamma$ and the factor $\cB$, a composite lift of $\phi$, whose conjugates
+Section~\ref{sec:p4} bounds by
+$\exp(\hmain-m\,\remn+2\sum_{\ell}\gain[\ell]\log\ell)$ up to errors; the factor $\cB^{2}$
+removes the gains. The idea of (b): at each prime $\ell$ the composite lift is divisible by
+$\ell^{\gain[\ell]-\errl[\ell]}$ on a submodule of colength dividing $\ell^{J}$, and $\cB$ has
+the $\ell$-adic absolute value of $\ell^{-\gexp[\ell]}$.
+
+\begin{theorem}[Theorem A(a)]%
+\lean{Data.span_short_integralRamified_eq_top}{New/Reduction/ShortAndEnough}\label{thm:p1-Aa}
+For data $\Dat$, the $\C$-span of the set of all $\phi\in\leanname{D.integralRamified}$ such
+that, for all $\gamma\in\Gbar$ and all ring automorphisms $\sigma$ of $\C$,
+\[\nsq{\Th{1}(\nP{\gamma}\phi)}{\sigma}\le
+\exp\bigl(\hmain-m\cdot\remn+f\,a\,(\logb)^{4}\bigr),\]
+is the whole space of ramified source forms.
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+\item By Theorem~\leanref{Data.span_isShort_ramifiedSourceForms_eq_top} the ramified source
+ forms are spanned by those that are short for the bound $\exp(\errunit)$
+ (Definition~\leanref{IsShort}). It suffices to show that each such $\phi$ lies in the set;
+ integrality at every $\io$ is the first clause of shortness.
+\item Lemma~\ref{lem:p1-err}(5) for the twist $1$ gives a chain datum $\Psi$. Put
+ $B_0=\hmain-m\,\remn+2\sum_{\ell\in\leanname{D.smallNonsplitPrimes}}\gain[\ell]\log\ell
+ +\errunit$.
+\item By Theorem~\leanref{Data.weylNormSq_compositeLift_le}, applied to $\Psi$ and to the
+ bound $\exp(\errunit)$ for the values of the conjugates of $\phi$, every value of every
+ $\sigma$-conjugate of the composite lift of $\phi$ has norm square at most
+ $\exp(\errunit+B_0)$.
+\item By Theorem~\leanref{Data.normSqAt_goodProjTranslate_le},
+ $\nsq{\Th{1}(\leanname{D.projectedPoincare}(\gamma)\phi)}{\sigma}\le
+ \exp(x^{99}+\errunit+B_0)$.
+\item By Lemma~\ref{lem:p1-cB}(4),(1) the exponent for $\nP{\gamma}\phi$ is at most
+ $2\log\cB+x^{99}+\errunit+B_0\le\hmain-m\,\remn+x^{99}+4\,\errunit+2b$: the sums
+ $\sum_{\ell}\gain[\ell]\log\ell$ cancel. Finally
+ $x^{99}+4\,\errunit+2b\le f\,a\,(\logb)^{4}$ \LOG.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}\lean{Data.finrank_sourceForm_le_two_mul}{New/Reduction/ShortAndEnough}%
+\leanalso{Data.normalizedPoincare_mem_integralVectors}{ibid.}%
+\leanalso{Data.indexLe_of_mem_image_normalizedPoincare}{ibid.}
+\label{lem:p1-Ab}
+For data $\Dat$:
+\begin{enumerate}
+\item $d_{\mathrm{src}}\le2d_{\mathrm{ram}}$;
+\item let $\io\mid\ell$, $\gamma\in\Gbar$ and $\phi$ a ramified source form; if for every
+ twist $\tw$ with $\ell$ coprime to $\NmQ$ and every chain datum $\Psi$ for $\tw$ the
+ composite lift of $\phi$ satisfies, at the place of $\io$,
+ \leanname{GaugeLe 1}~$\ell^{\errl[\ell]-\gain[\ell]}$, then $\nP{\gamma}\phi$ is integral at
+ $\io$ for the target lattice;
+\item let $\gamma\in\Gbar$ and $y_0,\dots,y_{n-1}$ target forms, each in the image of
+ \leanname{D.integralRamified} under $\nP{\gamma}$; then $y$ has index at most
+ $d_{\mathrm{ram}}\cdot(2\,\errunit)$ in the target lattice.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Lemma~\leanref{Data.le_finrank_ramifiedSourceForms} the ramified forms have dimension
+at least $(1-f/(\Nlev-1))$ times that of the source forms, and $f/(\Nlev-1)\le b^{-8}\le1/2$
+by Lemma~\leanref{Data.f_div_N_sub_one_le} and \LOG.
+(2) By Lemma~\ref{lem:p1-targetlattice}(1) let $\tw$ be an $m$-fold twist with $\ell$ coprime
+to $\NmQ$, and $\Psi$ as in Lemma~\ref{lem:p1-err}(5). Since
+$\gexp[\ell]\le\gain[\ell]-\errl[\ell]$, Lemma~\leanref{GaugeLe.zpow_neg_smul} shows that
+$\ell^{-\gexp[\ell]}$ times the composite lift satisfies \leanname{GaugeLe 1 1}; by
+Lemma~\ref{lem:p1-cB}(2) the same holds for $\cB$ times it. By
+Lemma~\leanref{Data.goodProjTranslate_mem_integralForms} the projection $\#\Gbar\,\ez\gamma$
+preserves integrality along the chain, which gives $\Th{\tw}(\nP{\gamma}\phi)$ integral.
+(3) Lemma~\ref{lem:p1-index}(1) with $e(\ell)=d_{\mathrm{src}}\cdot\errl[\ell]$:
+the sums are bounded by Lemma~\ref{lem:p1-err}(3) and by (1). At $\io\mid\ell$ take $J$ and
+$\mathcal M$ of Lemma~\ref{lem:p1-err}(4). By (2), $\nP{\gamma}$ maps $\mathcal M$ into the
+integral vectors; Lemma~\ref{lem:p1-colength}(4) then shows that the colength of
+$(\nP{\gamma})^{-1}(\text{integral vectors})$ in the module $M'$ of ramified forms integral at
+$\io$ divides $\ell^{J}$, and Lemma~\ref{lem:p1-colength}(5) transfers this to
+$\nP{\gamma}(M')$, which contains all $y_i$.
+\end{proof}
+
+\begin{theorem}[Theorem A(b)]%
+\lean{Data.indexLe_normalizedPoincare}{New/Reduction/ShortAndEnough}\label{thm:p1-Ab}
+Let $\Dat$ be data, $\mathcal G$ a finite subset of $\Gbar$, $n$ a natural number and
+$y_0,\dots,y_{n-1}$ target forms. If for every $i$ there is $\gamma\in\mathcal G$ such that
+$y_i$ lies in the image of \leanname{D.integralRamified} under $\nP{\gamma}$, then $y$ has
+index at most
+\[\#\mathcal G\cdot d_{\mathrm{ram}}\cdot\bigl(2\,\errunit\bigr)\]
+in the target lattice.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:p1-index}(3) applied to the sets
+$A_\gamma=\nP{\gamma}(\leanname{D.integralRamified})$ and Lemma~\ref{lem:p1-Ab}(3).
+\end{proof}
+
+\subsubsection*{Theorem B}
+
+\begin{theorem}[Theorem B]\lean{Data.enough_forms}{New/Reduction/ShortAndEnough}%
+\leanalso{Data.range_normalizedPoincare}{ibid.}%
+\leanalso{Data.targetDim_pos}{ibid.}%
+\leanalso{Data.exists_le_finrank_iSup_range_normalizedPoincare}{ibid.}
+\label{thm:p1-B}
+For data $\Dat$: $0<\dimT$, and there exists a finite set $\mathcal G\subseteq\Gbar$ with
+\[\#\mathcal G\cdot d_{\mathrm{ram}}\le5\,\dimT\log(1+2b^{2})
+\ \ \text{and}\ \
+(1-4/b^{2})\cdot\dimT\le\dim_{\C}\sum_{\gamma\in\mathcal G}\range(\nP{\gamma}),\]
+the sum being the supremum of the ranges as subspaces of the target forms. Moreover, for
+every $\gamma\in\Gbar$ the range of $\nP{\gamma}$ is the image of the ramified source forms
+under \leanname{D.goodPoincare γ}. \textup{(The three statements are separate declarations in
+the file; \leanname{enough_forms} is the conjunction of the first two.)}
+\end{theorem}
+
+\begin{proof}
+The scalars $\cB$ and $\css^{-1}$ are not zero, which gives the statement on ranges.
+$0<\dimT$ is Lemma~\leanref{Data.finrank_targetForms_ne_zero}. By
+Theorem~\leanref{Data.isSpread_goodPoincare} the family \leanname{D.goodPoincare} is spread
+with the constant $\tfrac32(8b^{2})^{-1}$, and
+Theorem~\leanref{IsSpread.exists_few_le_finrank_iSup_range} with
+$\varepsilon_0=(8b^{2})^{-1}$ ($0<\varepsilon_0<1/16$ \LOG) gives $\mathcal G$ with
+$\#\mathcal G\cdot d_{\mathrm{src}}\le
+\tfrac52\bigl(1+\log(16\varepsilon_0)^{-1}\bigr)\dimT$ and
+$(1-16\varepsilon_0)\dimT\le\dim\sum_{\gamma\in\mathcal G}\range(\leanname{D.goodPoincare}\,
+\gamma)$. The first bound gives the first claim, since $(16\varepsilon_0)^{-1}=b^{2}/2$ and
+$\tfrac52(1+\log(b^{2}/2))\le5\log(1+2b^{2})$
+(\leanname{five_halves_mul_one_add_log_le}). For the second, the ramified forms have
+codimension at most $b^{-8}d_{\mathrm{src}}$ (proof of Lemma~\ref{lem:p1-Ab}(1)),
+and $b^{-8}\cdot5\log(1+2b^{2})\le2/b^{2}$ \LOG; so passing to the ramified forms loses at
+most $(2/b^{2})\dimT$ dimensions (Lemma~\leanref{finrank_biSup_range_le}), and
+$1-16\varepsilon_0-2/b^{2}=1-4/b^{2}$.
+\end{proof}
+
+\begin{remark}
+Theorems~A(a) and A(b) hold trivially for forms $\phi$ with $\nP{\gamma}\phi=0$. That the
+maps $\nP{\gamma}$ have large ranges is Theorem~B, which rests on
+Theorem~\leanref{Data.isSpread_goodPoincare}; that $\Th{\tw}$ is injective is
+Lemma~\ref{lem:p1-targetlattice}(4). No value is computed for $\css$, $\cB$ or $\errl$.
+\end{remark}
+
+\subsubsection*{Theorem C (statement)}
+The lower bound is Theorem~\leanref{Data.integral_forms_long}
+(file \leanfile{New/Determinant/Twist/LongForms}), stated and derived in
+Section~\ref{sec:p7}. It reads: for data $\Dat$, a natural number $n$, target forms
+$y_0,\dots,y_{n-1}$ and reals $\delta$, $c$, if $y$ is linearly independent over $\C$,
+$(1-4/b^{2})\cdot\dimT\le n$, $y$ has index at most $\delta$ and $y$ has covolume at most $c$
+in the target lattice, then
+\[\dimT\cdot\bigl(\hmain-3\,(f\,a\,(\logb)^{4})\bigr)\le c+2\,\delta .\]
+Its derivation applies Theorem~\ref{thm:p1-productformula} to the target lattice.
+
+% =====================================================================
+\subsection{The main inequality}\label{ssec:p1-main}
+% Unit G003, entry 247.
+
+File \leanfile{New/Reduction/MainInequality} (158 lines; ``The main inequality''); it has one
+declaration.
+
+\emph{The idea.} One family $y$ of about $\dimT$ linearly independent target forms is
+measured twice. Theorems A and B bound the logarithm of its covolume by about
+$n\,(\hmain-m\,\remn)$ and its index by a small multiple of $\dimT$. Theorem C bounds covolume
+plus twice the index from below by about $\dimT\cdot\hmain$. Since $n\le\dimT$ and
+$\hmain\ge0$, the main amount cancels, and what remains is an upper bound for $m\,\remn$.
+
+\begin{theorem}[Main inequality]\lean{star_inequality}{New/Reduction/MainInequality}
+\label{thm:p1-star}
+For all parameters $\Par$ and all data $\Dat$ for $\Par$:
+\[m\cdot\remn\le f\cdot a\cdot(\logb)^{5}.\]
+\end{theorem}
+
+\begin{proof}
+Put $\mathrm{loss}=f\,a\,(\logb)^{4}$, $\nu_0=\hmain-m\,\remn+\mathrm{loss}$ and
+$\delta_0=10\log(1+2b^{2})\cdot\errunit$.
+\begin{enumerate}
+\item Theorem~\ref{thm:p1-B} gives $\dimT>0$ and a finite set $\mathcal G\subseteq\Gbar$.
+\item Let $\mathcal S$ be the set of Theorem~\ref{thm:p1-Aa}: the
+ $\phi\in\leanname{D.integralRamified}$ with
+ $\nsq{\Th{1}(\nP{\gamma}\phi)}{\sigma}\le e^{\nu_0}$ for all $\gamma$ and $\sigma$. Its span
+ is the space of ramified source forms.
+\item Hence the union over $\gamma\in\mathcal G$ of the sets $\nP{\gamma}(\mathcal S)$ spans
+ $\sum_{\gamma\in\mathcal G}\range(\nP{\gamma})$. Choose among its elements a basis
+ $y_0,\dots,y_{n-1}$ of this span (Mathlib's \leanname{exists_fun_fin_finrank_span_eq}). Then
+ $y$ is linearly independent, $(1-4/b^{2})\,\dimT\le n$ by step~1, and $n\le\dimT$.
+\item $y$ has covolume at most $n\,\nu_0$ in the target lattice: Lemma~\ref{lem:p1-covolume}
+ with Lemma~\ref{lem:p1-targetlattice}(2) and the bound of step~2.
+\item $y$ has index at most $\dimT\cdot\delta_0$: Theorem~\ref{thm:p1-Ab}, and
+ $\#\mathcal G\cdot d_{\mathrm{ram}}\cdot2\,\errunit\le
+ 5\,\dimT\log(1+2b^{2})\cdot2\,\errunit$ by step~1, with $\errunit\ge0$ \LOG.
+\item Theorem~\leanref{Data.integral_forms_long}, whose four hypotheses are steps~3 to 5, gives
+ \[\dimT\cdot(\hmain-3\,\mathrm{loss})\le n\,\nu_0+2\,\dimT\cdot\delta_0 .\]
+ Since $n\le\dimT$ and $\hmain+\mathrm{loss}\ge0$ (Lemma~\ref{lem:p1-amounts}(3);
+ $\mathrm{loss}>0$ \LOG), $n\,(\hmain+\mathrm{loss})\le\dimT\cdot(\hmain+\mathrm{loss})$. The
+ terms $\dimT\cdot\hmain$ cancel, and
+ $n\cdot m\,\remn\le\dimT\cdot\mathrm{err}$ with $\mathrm{err}=4\,\mathrm{loss}+2\,\delta_0$.
+\item $\dimT\le2n$, since $4/b^{2}\le1/2$ \LOG; in particular $n>0$.
+\item $\abs{2\,\mathrm{err}}\le f\,a\,(\logb)^{5}$ \LOG. Hence
+ $n\cdot m\,\remn\le\dimT\,\abs{\mathrm{err}}\le n\,\abs{2\,\mathrm{err}}\le
+ n\cdot f\,a\,(\logb)^{5}$; divide by $n$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{table}[h]
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\textwidth}
+  >{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+what cancels & where\\
+\midrule
+the main amount $\dimT\cdot\hmain$, between the upper and the lower bound &
+ step~6 of the proof of Theorem~\ref{thm:p1-star}\\
+the gains $\sum_{\ell}\gain[\ell]\log\ell$ in the size of the composite lift, against
+ $\log\cB$ & step~5 of the proof of Theorem~\ref{thm:p1-Aa}\\
+the terms $\log x$, $\log\xone$ and $\cq[1]$ of the prime sums, against their expected
+ value, and a term with $\varphi(\qz)$ between the two cut-offs &
+ Lemma~\ref{lem:p1-remainder}(2),(4)\\
+\notread{the constant $\cq[1]$, between the period and the expected value
+ $a(\log(a/\wtbar)+\cq[1])$ of the prime sums} &
+ \notread{\leanname{jetSize_sub_mainPrimeSum_le}}\\
+\notread{the excesses $a\log(\wtbar\,\Mlev\,\rdE/2\pi)$ of the $m$ lifts, against
+ $a\log\Nlev$, up to a multiple of $a\,\logb$; $\wtbar$ is the geometric mean of the weights} &
+ \notread{\leanname{mul_jetSize_sub_mainPrimeSum_sub_le}}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{What cancels, and where. The last two rows are taken from the head note of
+\leanfile{New/Reduction/MainInequality}; the two lemmas are in
+\leanfile{New/UpperBound/Size/ArchimedeanSize} and concern the archimedean size of the
+composite lift, which enters Theorem~A(a), not Theorem~C.}
+\label{tab:p1-cancel}
+\end{table}
+
+\noindent\emph{The errors per dimension.} The number $\mathrm{err}=4\,\mathrm{loss}+2\delta_0$
+of step~6 has three sources: $f\,a\,(\logb)^{4}$ from the size bound of Theorem~A(a);
+$20\log(1+2b^{2})\cdot\errunit$ from the index, through Theorems~A(b) and~B (the index enters
+twice, and this is the doubled amount); and $3\,f\,a\,(\logb)^{4}$ from Theorem~C. The family
+has $n\ge\dimT/2$ members, so $m\,\remn$ is at most twice the sum.
+
+% =====================================================================
+\subsection{The one-sided bound and the declaration \texorpdfstring{\texttt{grh}}{grh}}
+\label{ssec:p1-onesided}
+% Unit G004.
+
+File \leanfile{New/Reduction/OneSidedBound} (269 lines; ``The one-sided bound, and the theorem
+in half-plane form''); it has nine declarations.
+
+\emph{The idea.} By Lemma~\ref{lem:p1-remainder}(4) the main inequality bounds
+$\#\Phib\cdot\Rq[\qz](x)$ by $f\,(\logb)^{5}/m$ plus terms at the second cut-off $\xone$,
+which are small by Theorem~\ref{thm:p1-pnt} because $\log\xone$ is a power of $x$. With
+$f=\#\Phia\varphi(\qz)$, $\#\Phia\le\#\Phib\,\logb$, $\logb\le2x^{\varepsilon}$ and
+$m\ge\sqrt x$ this gives $\Rq[\qz](x)\le C\,x^{-1/2+6\varepsilon}$ at large integers $x$, then
+at large reals, and the criterion applies.
+
+\begin{lemma}\lean{Data.primeRemainder_le}{New/Reduction/OneSidedBound}\label{lem:p1-onedata}
+For parameters $\Par$ and data $\Dat$:
+\[\Rq[\qz](x)\le\frac{\varphi(\qz)\,(\logb)^{6}}{m}+\abs{\Rq[\qz](\xone)}
++\logb\cdot\abs{\Rq[1](\xone)} .\]
+\end{lemma}
+
+\begin{proof}
+The numbers $m$, $a$, $\logb$ and $\#\Phia=\Tdeg(s)$ are positive \LOG. By the field
+\leanname{towerDeg_le_card_bPlaces_mul}, $\#\Phia\le\#\Phib\cdot\logb$; so $\#\Phib>0$ and
+$\#\Phia/\#\Phib\le\logb$. By Theorem~\ref{thm:p1-star}, $\remn\le f\,a\,(\logb)^{5}/m$. By
+Lemma~\ref{lem:p1-remainder}(4),
+\[\Rq[\qz](x)=\frac{\remn}{a\,\#\Phib}+\Rq[\qz](\xone)-\frac{\#\Phia}{\#\Phib}\,\Rq[1](\xone).\]
+Insert the bound for $\remn$ and $f=\#\Phia\cdot\varphi(\qz)$
+(Lemma~\ref{lem:p1-remainder}(1)), cancel $a$, and use $\#\Phia/\#\Phib\le\logb$ twice.
+\end{proof}
+
+\begin{lemma}\lean{eventually_exists_data_scales}{New/Reduction/OneSidedBound}%
+\leanalso{eventually_abs_primeRemainder_exp_le}{ibid.}
+\label{lem:p1-scales}
+Let $\Par$ be parameters and $\varepsilon>0$ a real.
+\begin{enumerate}
+\item If $\varepsilon<1/100$, then for all sufficiently large natural numbers $x$ there exist
+ data $\Dat$ with $\exp(\leanname{D.logX})=x$, $\logb\le2\,x^{\varepsilon}$,
+ $x^{1/2}\le m$ and $x^{\varepsilon/12}\le\log\xone$.
+\item For all sufficiently large natural numbers $x$, for every real $l$ with
+ $x^{\varepsilon/12}\le l$: $\abs{\Rq[\qz](e^{l})}\le x^{-2}$ and
+ $\abs{\Rq[1](e^{l})}\le x^{-2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Theorem~\ref{thm:p1-existence}, of which clauses (1), (6) and (7) are used: the field
+\leanname{exp_logX}; $\logb\le x^{\varepsilon}+1\le2x^{\varepsilon}$; $x^{1/2}\le m$ is the
+lower end of the field \leanname{m_mem}; and with $u=x^{\varepsilon/12}\ge2$,
+$u\le u^{2}-1\le\log\xone$.
+(2) Choose a natural number $B\ge24/\varepsilon$ and apply Theorem~\ref{thm:p1-pnt} with
+$q=\qz$ and with $q=1$; its hypotheses are $d\ne2$ and the coprimality of $\qz$ and $d$
+(Lemma~\ref{lem:p1-fields}(1),(3) at $s=0$). For $l\ge x^{\varepsilon/12}$ large,
+$1/(\log e^{l})^{B}=l^{-B}\le x^{-\varepsilon B/12}\le x^{-2}$.
+\end{proof}
+
+\begin{proposition}\lean{eventually_primeRemainder_natCast_le}{New/Reduction/OneSidedBound}
+\label{prop:p1-natcast}
+Let $\Par$ be parameters and $\varepsilon$ a real with $0<\varepsilon<1/100$. Then for all
+sufficiently large natural numbers $x$,
+\[\Rq[\qz](x)\le\bigl(64\,\varphi(\qz)+3\bigr)\cdot x^{-1/2+6\varepsilon}.\]
+\end{proposition}
+
+\begin{proof}
+For large $x$ take $\Dat$ from Lemma~\ref{lem:p1-scales}(1) and apply
+Lemma~\ref{lem:p1-scales}(2) at $l=\log\xone$, so that both remainders at $\xone=e^{l}$ are at
+most $x^{-2}$ in absolute value. Lemma~\ref{lem:p1-onedata} gives
+$\Rq[\qz](x)\le\varphi(\qz)(2x^{\varepsilon})^{6}/x^{1/2}+x^{-2}+2x^{\varepsilon}x^{-2}$. The
+first term is $64\varphi(\qz)x^{-1/2+6\varepsilon}$, and $x^{-2}$, $x^{\varepsilon-2}$ are at
+most $x^{-1/2+6\varepsilon}$ for $x\ge1$.
+\end{proof}
+
+\begin{lemma}\lean{primeRemainder_sub_primeRemainder_floor_le}{New/Reduction/OneSidedBound}%
+\leanalso{natFloor_rpow_le_two_mul_rpow}{ibid.}%
+\leanalso{dvd_two_mul_succ_and_not_dvd_succ}{ibid.}\label{lem:p1-floor}
+\begin{enumerate}
+\item Let $d$ be a prime, $q\ne0$ a natural number and $y\ge2$ a real. Then
+ $\Rdq{d}{q}(y)-\Rdq{d}{q}(\floor{y})\le26/y$.
+\item Let $y,t$ be reals with $2\le y$, $-1\le t$ and $t\le0$. Then
+ $\floor{y}^{\,t}\le2\,y^{t}$ \textup{(real powers)}.
+\item Let $\qz,d$ be natural numbers with $0<\qz$, $2\mid\qz$ and $d\equiv\qz/2-1$ modulo
+ $\qz$ \textup{(}division and subtraction of natural numbers; $d$ is not assumed
+ prime\textup{)}. Then $\qz\mid2(d+1)$ and $\qz\nmid d+1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Lemma~\leanref{abs_primeRemainder_sub_le} with $\floor y\le y$,
+$y-\floor y\le1$ and $\floor y\ge y/2$. (2) $\floor y\ge y/2$ and $t\le0$ give
+$\floor y^{t}\le(y/2)^{t}=y^{t}/2^{t}\le2y^{t}$, as $2^{t}\ge2^{-1}$. (3) With $\qz=2q'$:
+$d+1\equiv q'$ modulo $2q'$, and $0<q'<2q'$.
+\end{proof}
+
+\begin{theorem}\lean{eventually_primeRemainder_le_rpow}{New/Reduction/OneSidedBound}
+\label{thm:p1-onesided}
+Let $\qz$ be a natural number with $\qz\ne0$ and $18480\mid\qz$; let $d$ be a prime with
+$d\equiv\qz/2-1$ modulo $\qz$ \textup{(}division and subtraction of natural numbers, exact
+here\textup{)}; let $\varepsilon>0$ be a real. Then for all sufficiently large real $y$,
+\[\Rdq{d}{\qz}(y)\le y^{-1/2+\varepsilon}.\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:p1-floor}(3), $(\qz,d)$ are parameters $\Par$. Put
+$\delta=\min(1/200,\varepsilon/7)$, $C=64\varphi(\qz)+3$ and $t=-1/2+6\delta\in[-1,0]$.
+Proposition~\ref{prop:p1-natcast} for $\delta$, composed with $y\mapsto\floor y$, gives
+$\Rq[\qz](\floor y)\le C\floor y^{t}$ for all large real $y$. For large $y\ge2$ also
+$2C+26\le y^{\delta}$. Then, by Lemma~\ref{lem:p1-floor}(1),(2) and $y^{-1}\le y^{t}$,
+\[\Rq[\qz](y)\le\Rq[\qz](\floor y)+26/y\le(2C+26)\,y^{t}\le y^{\delta+t}=y^{-1/2+7\delta}
+\le y^{-1/2+\varepsilon}.\qedhere\]
+\end{proof}
+
+\begin{theorem}\lean{grh}{New/Reduction/OneSidedBound}\label{thm:p1-grh}
+The declaration \leanname{grh} has the type \leanname{DirichletLNonvanishingRightOfHalf}
+\textup{(Definition~\ref{def:p1-four}(2))}: for every natural number $N\ne0$, every Dirichlet
+character $\chi$ modulo $N$ and every $s\in\C$, if $1/2<\re s$ and at least one of $\chi\ne1$,
+$s\ne1$ holds, then $L(s,\chi)\ne0$.
+\end{theorem}
+
+\begin{proof}
+The proof in the file proceeds as follows. Let $q\ne0$, $\chi$ modulo $q$ and $\rho$ with
+$\re\rho>1/2$ and ($\chi\ne1$ or $\rho\ne1$) be given.
+\begin{enumerate}
+\item If $\rho=1$, the claim is Mathlib's
+ \leanname{DirichletCharacter.LFunction_ne_zero_of_one_le_re}, \notread{non-vanishing for
+ $\re s\ge1$}.
+\item Otherwise choose a real $\beta$ with $1/2<\beta<\re\rho$, and put $\qz=18480\,q$ and
+ $d_0=9240\,q-1$. Then $8\mid\qz$, $d_0\bmod8=7$ (as $9240=8\cdot1155$), $d_0$ is coprime to
+ $\qz$, and $d_0=\qz/2-1$.
+\item For every prime $d\equiv d_0$ modulo $\qz$, Theorem~\ref{thm:p1-onesided} with
+ $\varepsilon=\beta-1/2$ gives $\Rdq{d}{\qz}(x)\le x^{\beta-1}$ for all large real $x$.
+\item Theorem~\ref{thm:p1-criterion} gives $L(\rho,\psi)\ne0$ for the character $\psi$ modulo
+ $18480\,q$ induced by $\chi$ (Mathlib's \leanname{changeLevel}).
+\item By Mathlib's \leanname{DirichletCharacter.LFunction_changeLevel}, \notread{which needs
+ $\chi\ne1$ or $\rho\ne1$, $L(\rho,\psi)$ is $L(\rho,\chi)$ times a finite product of factors
+ $1-\chi(p)p^{-\rho}$}; a product that is not zero has a first factor that is not
+ zero.\qedhere
+\end{enumerate}
+\end{proof}
+
+In step~3 the bound is needed for every prime $d$ of a class modulo $\qz$; the data, and
+with them the fields $\fE$, depend on $d$ and on $x$. The declarations of
+Theorem~\ref{thm:p1-five} are obtained from \leanname{grh} by the two lemmas of
+Subsection~\ref{ssec:p1-statements}.
+
+\medskip\noindent\emph{What this part exports.} The definitions of the parameters and their
+fields and places (Definition~\ref{def:p1-parameters}), the data
+(Definitions~\ref{def:p1-data}, \ref{def:p1-derived}), sparse sets and the level
+(Definition~\ref{def:p1-sparse}); the size mechanism (Definition~\leanref{Data.HasLogBound},
+Lemma~\ref{lem:p1-log}, the mark \LOG) and the size lemmas (Lemma~\ref{lem:p1-sizes});
+colength with its calculus (Definition~\ref{def:p1-colength}, Lemma~\ref{lem:p1-colength});
+heights with their calculus and the product formula (Definition~\ref{def:p1-height},
+Lemma~\ref{lem:p1-heights}, Proposition~\leanref{HeightLe.nonneg_of_one}); twisted lattices,
+index, covolume and determinants (Definitions~\ref{def:p1-twisted}, \ref{def:p1-index}) and
+Theorem~\leanref{TwistedLattice.covolume_add_index_nonneg}; tame characters, twists, $m$-fold
+twists and the characters of the lifts (Definition~\ref{def:p1-twists}); the prime sums and
+amounts (Definition~\ref{def:p1-amounts}) with Lemma~\leanref{Data.totalRemainder_eq} and
+Lemma~\ref{lem:p1-amounts}; the target lattice (Definition~\leanref{Data.targetLattice},
+Lemma~\ref{lem:p1-targetlattice}); and the normalised Poincar\'e map with its factors
+(Choice~\ref{ch:p1-choices}, Definition~\ref{def:p1-normalised}). Theorems A(a), A(b), B, the
+main inequality and the statements of Subsections~\ref{ssec:p1-zeros}
+and~\ref{ssec:p1-onesided} are used only inside this part.
+\par
+\emergencystretch=2em

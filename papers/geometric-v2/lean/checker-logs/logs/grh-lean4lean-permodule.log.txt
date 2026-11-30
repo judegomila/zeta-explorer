@@ -1,0 +1,90 @@
+LABEL grh-lean4lean-permodule
+CWD /work/grh-lean/grh
+CMD bash /checkers/permod.sh lean4lean 12 4
+ENV LEAN_NUM_THREADS=24 stack=8192
+START 2026-11-30T04:32:46Z
+----- output
+modules in /work/grh-lean/grh/.lake/build/lib/lean: 803
+run individually: 803; skipped (name is a prefix of more than 4 modules): 0
+processes exit 0: 0; processes exit nonzero: 803
+Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic rc=1
+Lib.Adelic.Adeles.StrongApproximation rc=1
+Lib.Adelic.AutomorphicForms.PAdicGauge rc=1
+Lib.Adelic.AutomorphicForms.BlockPeriods rc=1
+Lib.Adelic.Adeles.LocalFactors rc=1
+Lib.Adelic.Adeles.IdeleModulus rc=1
+Lib.Adelic.Adeles.Basic rc=1
+Lib.Adelic.AutomorphicForms.HeckeEigenforms rc=1
+Lib.Adelic.AutomorphicForms.Cuspidality rc=1
+Lib.Adelic.Adeles.SemilocalProducts rc=1
+Lib.Adelic.AutomorphicForms.Basic rc=1
+Lib.Adelic.Adeles.AdditiveCharacter rc=1
+Lib.Adelic.AutomorphicForms.RealConvolution rc=1
+Lib.Adelic.AutomorphicForms.UnipotentRadical rc=1
+Lib.Adelic.Landherr rc=1
+Lib.Adelic.QuotientMeasure.MovingTheQuotient rc=1
+Lib.Adelic.Hecke.ClassSums rc=1
+Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms rc=1
+Lib.Adelic.QuotientMeasure.UnfoldingInStages rc=1
+Lib.Adelic.QuotientMeasure.Basic rc=1
+Lib.Adelic.Hecke.Basic rc=1
+Lib.Adelic.QuotientMeasure.IwasawaUnfolding rc=1
+Lib.Adelic.Reduction.DefiniteClassSums rc=1
+Lib.Adelic.Reduction.FiniteVolume rc=1
+Lib.Adelic.Reduction.FirstMinimumShortBases rc=1
+Lib.Adelic.TraceFormula.ChangingSigns rc=1
+Lib.Adelic.Reduction.MinkowskiTheorems rc=1
+Lib.Adelic.TraceFormula.Convergence rc=1
+Lib.Adelic.TraceFormula.CuspidalType rc=1
+Lib.Adelic.TraceFormula.CuspidalComparison rc=1
+Lib.Adelic.TraceFormula.IsotropicStabiliser rc=1
+Lib.Adelic.TraceFormula.KernelBound rc=1
+Lib.Adelic.TraceFormula.CoprimeFactors rc=1
+Lib.Adelic.TraceFormula.FibreIntegral rc=1
+Lib.Adelic.TraceFormula.LevelAlgebra rc=1
+Lib.Adelic.TraceFormula.LevelCut rc=1
+Lib.Adelic.TraceFormula.LineCount rc=1
+Lib.Adelic.TraceFormula.LineDeterminant rc=1
+Lib.Adelic.TraceFormula.LineStabiliser rc=1
+Lib.Adelic.TraceFormula.OrbitalUnfolding rc=1
+Lib.Adelic.TraceFormula.Stretch rc=1
+Lib.Adelic.TraceFormula.TestFunction rc=1
+Lib.Adelic.TraceFormula.ReduciblePolynomials rc=1
+Lib.Adelic.TraceFormula.OffPlace rc=1
+Lib.Adelic.Unitary.ComponentsAndBlockSums rc=1
+Lib.Adelic.TraceFormula.TraceComparison rc=1
+Lib.Adelic.Unitary.CongruenceLevels rc=1
+Lib.Adelic.Unitary.Defs rc=1
+Lib.Adelic.Unitary.GramMatrix rc=1
+Lib.Adelic.Witt.IwasawaDecomposition rc=1
+lines "replaying <module>" printed: 803
+other output lines:
+      1 lean4lean found a problem in Statements:
+      1 lean4lean found a problem in New.UpperBound.Size.ShortColumns:
+      1 lean4lean found a problem in New.UpperBound.Size.Estimates:
+      1 lean4lean found a problem in New.UpperBound.Size.ClassCount:
+      1 lean4lean found a problem in New.UpperBound.Size.ArchimedeanSize:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.UnfoldingStages:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.StandardLines:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.SeesawIdentity:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.Sandwich:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.NeighbourVacuum:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.NeighbourLattice:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.LevelIdeles:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.IntegralAsCosetSum:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.GoodDatum:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.GluedLevel:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.Frequency:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.EdgePairEvaluation:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.Cut:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.AdmissibleEvaluation:
+      1 lean4lean found a problem in New.UpperBound.Seesaw.AdmissibleCombinations:
+----- end
+EXIT 1
+END 2026-11-30T04:35:14Z
+WALL_SECONDS 148.1
+CGROUP_MEMORY_PEAK_BYTES 640798720
+CGROUP_FINAL_anon 1196032
+CGROUP_FINAL_file 3657728
+CPU_USAGE usage_usec 1692241504
+UNIT rh-grh-lean4lean-permodule-1130043246 systemd_MemoryPeak=18063360

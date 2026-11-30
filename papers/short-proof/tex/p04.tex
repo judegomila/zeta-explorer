@@ -1,0 +1,2078 @@
+% p04.tex -- Part P4: Upper bound II (reading units G014--G018).
+% Files: New/UpperBound/Seesaw/SeesawIdentity, New/UpperBound/Divisibility/*,
+% New/UpperBound/Size/*, New/UpperBound/ElementaryDivisors/*.
+% The group with \sloppy (closed at the end of the file) lets lines break before long Lean names.
+\begingroup\sloppy
+This part contains the three statements about the composite lift from which Theorem~A is derived in
+Section~\ref{sec:p1}: the seesaw identity (Theorem~\ref{thm:p4-seesaw}), which writes the chain
+$Y_0\to Y_m$ applied to the Poincar\'e map at a point as a unit multiple of a composite lift; the
+divisibility of the composite lift at every prime, on a module of source forms of bounded colength
+(Theorem~\ref{thm:p4-err}); and the archimedean size of the composite lift
+(Theorem~\ref{thm:p4-size}). It defines local prime sums, gains, exceptional primes, short forms and
+ramified source forms, and it contains a subsection of commutative algebra on the elementary
+divisors of a Hecke operator attached to a Frobenius cycle (Theorem~\ref{thm:p4-eldiv}), used at the
+exceptional primes. It covers \leanfile{New/UpperBound/Seesaw/SeesawIdentity} and the folders
+\leanfile{New/UpperBound/Divisibility}, \leanfile{New/UpperBound/Size} and
+\leanfile{New/UpperBound/ElementaryDivisors} (26 files, 17{,}183 lines).
+
+\medskip\noindent\textit{Taken from other parts.}
+From Section~\ref{sec:p1}: the data $\Dat$ and its numbers, twists and tame characters
+(\leanref{Data.Twist}, \leanref{Data.TameChar}), colength (\leanref{ColengthDvd},
+\leanref{IsOntoUpToColength}) with its rules, $\sfin$, $\sinf$, $\hmain$, $\smain$, $\remn$
+(\leanref{Data.primeSum}, \leanref{Data.jetSize}, \leanref{Data.mainAmount},
+\leanref{Data.mainPrimeSum}, \leanref{Data.totalRemainder}), and the size mechanism \LOG.
+From Section~\ref{sec:p2}: \leanref{predictedDivisibility}.
+From Section~\ref{sec:p3}: source forms, chain data, weak chain data, the composite lift and the
+restricted chain (\leanref{Data.SourceForm}, \leanref{Data.IsChainDatum},
+\leanref{Data.IsWeakChainDatum}, \leanref{Data.compositeLift}, \leanref{Data.restrictedChain}),
+the chain $Y_0\to Y_m$ (\leanref{Data.lowerChain}, \leanref{Data.lowerChainAtLevel}), the
+Poincar\'e map at a point (\leanref{Data.poincareAt}, \leanref{Data.integral_mul_poincareAt}),
+$\Gbar$ and $\ez$ (\leanref{Data.chosenGL}), the submonoids
+\leanref{Kernel.raises} with \leanref{Parameters.mem_raises_predictedDivisibility}, the lift laws
+modulo $\Nlev$, and the tools of the seesaw cited in the proofs below.
+
+\medskip\noindent\textit{Conventions of this part.}
+A prime $p$ always comes with a ring homomorphism $\iota_p\colon\C\to\Cp$ (the class
+\leanname{PadicPlace p}); $\Oio[\iota_p]=\{z\in\C:\norm{\iota_p z}\le1\}$ is \leanname{embValRing}
+(\leanfile{Lib/Adelic/AutomorphicForms/PAdicGauge}). For an algebraic form $\varphi$ on an index
+set $n$, a base point $d\in\Gf(n)$ and a real number $C$ we write $\norm{\varphi}_{d}\le C$ for the
+proposition \leanname{GaugeLe d C φ} (same file): for every $g\in\Gf(n)$ the gauge
+(\leanname{weylGauge}, the sup norm in $\Cp$ after the action of $(gd)^{-1}$ through the weight
+embeddings of $\iota_p$) at $g\,d$ of $\varphi(g)$ is at most $C$; \leanname{integralFormsAt S d}
+is the $\Oio[\iota_p]$-module of the $\varphi\in S$ with $\norm{\varphi}_d\le1$.
+We write $\mathcal{S}$ for the space of source forms, $\mathcal{F}_j$ for the algebraic forms on
+$\Xsp{j}$ (\leanname{D.FormX j}), $\mathcal{H}_j$ for the space of finite data
+\leanname{(D.homX j).finitePart} of lift $j+1$, $\operatorname{cl}_{\tw,\Psi}(\varphi)$ for the
+composite lift of $\varphi$ for $(\tw,\Psi)$, $\operatorname{rc}_{\tw,\Psi}$ for the restricted
+chain of $\Psi$, $\operatorname{lc}_{\tw}$ for the chain $Y_0\to Y_m$
+(\leanname{D.lowerChain ϑ}), and $\Poin_{g,t}$ for the Poincar\'e map at the point $g$ and the
+linear form $t$. For a finite place $w$ of $\fE$, $\bar w$ is its conjugate, and $w$ is split if
+$\bar w\ne w$. Real powers $p^{r}$ are \leanname{Real.rpow}. Subtraction and division of natural
+numbers are truncated.
+
+% ---------------------------------------------------------------------
+\subsection{The seesaw identity}\label{ssec:p4-seesaw}
+
+File \leanfile{New/UpperBound/Seesaw/SeesawIdentity} (666 lines; ``The seesaw identity and the top
+of the chain'').
+
+\smallskip
+The idea: pair $\operatorname{lc}_{\tw}(\Poin_{g,t}\varphi)$ with an arbitrary form $z$ on
+$\Ysp{m}$ and move the $m$ lifts along the $\Ysp{j}$ to the side of $z$, one at a time. After each
+step the pairing is the Bessel period of an unfolded function, which Section~\ref{sec:p3}
+evaluates as a finite sum over cut points. After $m$ steps it is the pairing of $z$ with the
+restriction to $\Ysp{m}$ of a chain of double lifts $\Xsp{0}\to\Xsp{m}$ whose datum is one tensor,
+the seesaw datum, independent of $\varphi$ and $z$; its expansion in glued translates of the
+vacuum gives the chain datum $\Psi$.
+
+Throughout, $\hyp$ is the number with $m=2\hyp+2$. The space $\mathcal{G}_j$ of forms on $\Ysp{j}$
+is \leanname{D.FormY j}; a \emph{conjugate form} on $\Ysp{j}$ (\leanname{D.ConjFormY j}) is a form on
+\leanname{D.spaceY j} whose type is the complex conjugate of the type kernel of $\mathcal{G}_j$.
+For a natural number $m'$ with $m=m'$ the map
+\leanname{D.restrictToFormY}${}\colon\mathcal{F}_{m'}\to\mathcal{G}_{m'}$ is the restriction to
+$\Ysp{m}$ (\leanref{Data.restrictToY}) followed by the inverse of the isomorphism
+\leanname{toAlgForm (D.spaceY m) D.isHCParam_paramY} between $\mathcal{G}_m$ and the algebraic
+forms of weight (\leanname{D.columnsY}, \leanname{D.lastEntry m}) on \leanname{D.Y m}.
+
+\begin{lemma}\lean{Data.exists_integral_eq_mul_inner_restrictToFormY}{New/UpperBound/Seesaw/SeesawIdentity}\label{lean:exists_integral_eq_mul_inner_restrictToFormY}
+\label{lem:p4-inner}
+Let $m'$ be a natural number with $m=m'$ and let $t$ be a $\C$-linear form on the space of
+functions \leanname{WeylIndex (D.X m') D.columnCount}${}\to\C$. Write $\mathcal{Y}_0$ for the
+grading \leanname{D.lastGrading} of $\Ysp{m'}$ \textup(index set \leanname{D.InitIndex m'}, string of
+length $0$\textup). There exists $C\in\C$ such that for every $x\in\mathcal{G}_{m'}$, every
+$\psi\in\mathcal{F}_{m'}$ and every function $F$ on the adelic group
+\leanname{G D.E (D.signsY m')} with values in $\C$ the following holds. If for every $k$ in the adelic unitary group of the standard
+definite space on \leanname{D.InitIndex m'}
+\[
+  F(\mathcal{Y}_0.\mathrm{inclX}\,k)=\bigl(\text{\leanname{algFormCoeff}}\ 1\ t\ \psi\bigr)
+  \bigl(\text{\leanname{G.blockEmb}}\,(k,1)\bigr),
+\]
+then
+\[
+  \int F(g)\,\overline{x(g)}\;d\mu(g)=C\cdot\inner{x}{\text{\leanname{restrictToFormY}}\ \psi},
+\]
+where $\mu$ is the quotient measure \leanname{(D.lastGrading hM).ratBessel.quotMeasure} of the rational Bessel
+group of $\mathcal{Y}_0$, the integral is the Bochner integral \textup($0$ for a non-integrable
+integrand\textup) and the inner product is that of $\mathcal{G}_{m'}$.
+\end{lemma}
+
+Here \leanname{algFormCoeff s L} sends $\psi$ to $g\mapsto L(\rho(g_\infty^{-1})\psi(g_f))$
+(\leanfile{Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms}), and
+\notread{\leanname{G.blockEmb}\,$(k,1)$ is the point $\operatorname{diag}(k,1)$ of the group of
+$\Xsp{m'}$, and the inner product of $\mathcal{G}_{m'}$ is the Petersson product}.
+% G014.3 is INFERRED on these two glosses: they rest on the docstrings of G.blockEmb and
+% peterssonCore; V.petersson was not opened.
+
+\begin{proof}
+After substituting $m'=m$, \leanname{integral_algFormCoeff_blockEmb}
+(\leanfile{Lib/Adelic/AutomorphicForms/BlockPeriods}), applied with the spanning property of the
+branching matrix \leanname{D.branching}, gives a constant $C_0$ and an identity for the integral
+over $\Gamma\backslash G$ of an automorphic function against the coefficient
+$h\mapsto t(\psi(\operatorname{diag}(h,1)))$. The witness is
+$C=C_0\cdot\#\text{\leanname{WeylIndex (D.Y m) D.columnsY}}\cdot c$ with
+$c=\prod_\tau\cmPhi{\tau}(\overline{\piN})^{n_\tau}$, $n_\tau$ the exponent
+\leanref{Data.branchExponent}. The rational Bessel group of the last grading is the group of
+rational points of $\Ysp{m}$; the left side is $C_0$ times a class integral over $K_0$, and the
+right side is $(\#\text{\leanname{WeylIndex}})^{-1}c^{-1}$ times the same class integral, because
+of the scalar $\prod_\tau\cmPhi{\tau}(\overline{\piN})^{-n_\tau}$ in the definition of the
+restriction; $c\ne0$.
+\end{proof}
+
+The main lemmas of the unfolding are listed in Table~\ref{tab:p4-seesaw}. In it $\tw$ is a
+tame character, $t$ a linear form on the functions
+\leanname{WeylIndex (D.X 0) D.columnCount}${}\to\C$, $\varphi$ a source form, $J_j$ the level
+\leanname{levelY ϑ j} of $\Ysp{j}$, $[K_0:J]$ the index \leanname{stdLevelIndex J},
+\leanname{liftY ϑ j}${}\colon\mathcal{G}_j\to\mathcal{G}_{j+1}$ lift $j+1$ along the $\Ysp{j}$, and
+\leanname{transposedLiftY ϑ j}, from conjugate forms on $\Ysp{j+1}$ to conjugate forms on
+$\Ysp{j}$, is $[K_0:J_j]$ times \leanname{formLift} of the swapped theta kernel with the datum
+\leanname{datumY ϑ j}. A grading of $\Ysp{k+1}$ ``of the right length'' has string length
+$2\hyp+1-(k+1)$ (truncated subtraction); the docstrings of \leanname{integrable_unfoldStage_mul}
+and \leanname{integral_unfoldStageOn_mul_transposedLiftY} do not state this length.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\caption{Lemmas of \leanfile{New/UpperBound/Seesaw/SeesawIdentity} used for
+Theorem~\ref{thm:p4-seesaw} (namespace \leanname{Data}).}\label{tab:p4-seesaw}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement\\
+\midrule
+\endhead
+\leanname{unfoldedPeriod} & Definition: for families $\xi_i\in\Ginf$, $y_i\in\Gf$ of the
+$\Ysp{i}$, $k\le2\hyp+1$, a grading $\mathcal{Y}$ of $\Ysp{k+1}$ and a conjugate form $z$ on
+$\Ysp{k+1}$, the integral of \leanname{unfoldStage ϑ t φ ξ y k}${}\cdot z$ for
+\leanname{Y.ratBessel.quotMeasure}.\\
+\leanname{integral_mul_liftY_poincareAt} & For $g\in\Ginf$ of $\Ysp{0}$, a grading $\mathcal{Y}$
+of $\Ysp{1}$ with string length $2\hyp$ and a conjugate form $z$ on $\Ysp{1}$:
+$\int z\cdot\text{\leanname{liftY}}\ \tw\ 0\ (\Poin_{g,t}\varphi)$ equals
+$[K_0:\text{\leanname{D.chosenLevel}}]$ times the sum over the cut points $c$ of stage $0$ of the
+unfolded periods for $k=0$ at the families $(g,1,1,\dots)$ and $(c.\mathrm{out},1,1,\dots)$.\\
+\leanname{exists_integral_mul_lowerChainUpTo_eq_cutSum} & For $t$, $g$, $k\le2\hyp+1$, a grading
+$\mathcal{Y}$ of $\Ysp{k+1}$ of the right length and a function $a$ of families $(\xi_i)$: there is
+$c\in\C$ such that for every $\tw$, every ramified source form $\varphi$, every conjugate form $z$
+on $\Ysp{k+1}$ and every function $S$ of families of classes $c_i\in\Gf(\Ysp{i})/J_i$: if the
+unfolded period equals $a(\xi)\cdot S((y_i\bmod J_i)_i)$ for all $\xi$, $y$ with
+$y_0\in{}$\leanname{D.chosenLevel} and $y_{2\hyp+2}=1$, then
+$\int z\cdot\text{\leanname{lowerChainUpTo}}\ \tw\ (k+1)\ (\Poin_{g,t}\varphi)=c\cdot
+\text{\leanname{cutSum}}\ \tw\ (k+1)\ S$.\\
+\leanname{exists_lowerChainUpTo_poincareAt_eq} & For $t$ and $g$ there is $c_0\in\C$ such that for
+every $\tw$ and every ramified source form $\varphi$:
+\leanname{lowerChainUpTo ϑ (2ϱ+2)} of $\Poin_{g,t}\varphi$ equals $c_0$ times
+\leanname{restrictToFormY} of \leanname{chainOfTensor ϑ φ} of the seesaw datum.\\
+\leanname{exists_isAdmissibleCombination_seesawDatum} & There is $C\in\C$ such that for every
+$\tw$, with $B={}$\leanname{D.residueMatrixCount}${}=\Mlev^{f\,\nj{m}^{2}}$: the seesaw datum is an
+admissible combination \textup(\leanref{Seesaw.IsAdmissibleCombination}\textup) of the tensors
+$C\cdot{}$\leanname{D.gluedVacuum x}, $x\in{}$\leanname{admissibleTranslations}$(\NmQ)$, integral
+away from $\NmQ$ with denominator $B^{2m}$, and of size at most $B^{2\hyp+2}$ in case $Q=\emptyset$.\\
+\bottomrule
+\end{longtable}
+
+\begin{definition}\lean{Data.seesawDatum}{New/UpperBound/Seesaw/SeesawIdentity}\label{lean:seesawDatum}\label{def:p4-seesawdatum}
+For a tame character $\tw$ and a family of classes $c_i\in\Gf(\Ysp{i})/J_i$, the \emph{evaluated
+tensor} \leanname{evaluatedTensor ϑ c} is the pure tensor of the data
+\leanname{evaluatedDatum ϑ} at the chosen representatives $c_i.\mathrm{out}$, an element of
+\leanname{D.ChainTensor}. The \emph{seesaw datum} of $\tw$ is
+\[
+  \text{\leanname{seesawDatum ϑ}}=\text{\leanname{cutSum ϑ (2ϱ+2)}}\
+  (\text{\leanname{evaluatedTensor ϑ}}),
+\]
+the iterated sum over the cut points of the stages $0,\dots,2\hyp+1$, each term divided by its cut
+multiplicity \textup(\leanname{cutSum}, \leanfile{New/UpperBound/Seesaw/Cut}\textup).
+\end{definition}
+
+\begin{theorem}[Seesaw identity]\lean{Data.seesaw_identity}{New/UpperBound/Seesaw/SeesawIdentity}\label{lean:seesaw_identity}
+\label{thm:p4-seesaw}
+Let $\Par$ be parameters, $\Dat$ data for $\Par$, $t$ a $\C$-linear form on the space of functions
+\leanname{WeylIndex (D.X 0) D.columnCount}${}\to\C$, and $g\in\Ginf$ of $\Ysp{0}$
+\textup(\leanname{GInf D.E (D.signsY 0)}\textup). There exists a unit $c\in\C^{\times}$ such that
+for every twist $\tw$ there exists a finitely supported function
+$\Psi\colon{}$\leanname{D.Translations}${}\to\C$ which is a chain datum for $\tw$ and satisfies,
+for every ramified source form $\varphi$,
+\[
+  \operatorname{lc}_{\tw}\bigl(\Poin_{g,t}\,\varphi\bigr)=c\cdot\operatorname{cl}_{\tw,\Psi}(\varphi).
+\]
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+\item \emph{One step.} For $j<m$, a conjugate form $z$ on $\Ysp{j+1}$ and $f\in\mathcal{G}_j$,
+$\int z\cdot(\text{\leanname{liftY}}\ \tw\ j\ f)=\int(\text{\leanname{transposedLiftY}}\ \tw\ j\
+z)\cdot f$ \textup(\leanname{integral_mul_liftY}\textup), and the transposed lift has level $J_j$.
+For the first lift, \leanref{Data.integral_mul_poincareAt} evaluates the pairing with
+$\Poin_{g,t}\varphi$ as a sum of Bessel periods over \leanname{D.chosenLevel}$/J_0$, that is, over
+the cut points of stage $0$.
+\item \emph{Induction on the number of lifts}
+\textup(\leanname{exists_integral_mul_lowerChainUpTo_eq_cutSum}\textup). In the step,
+$z'={}$\leanname{transposedLiftY ϑ (k+1) z} replaces $z$
+\textup(\leanname{integral_mul_liftY}\textup), and the induction hypothesis is applied to $z'$, so
+that the period of stage $k$ of $z'$ has to be evaluated from the hypothesis on the periods of
+stage $k+1$ of $z$. Let $\mathcal{Y}_{k+1}$ be the standard grading \leanname{D.gradingY (k+1)} of
+$\Ysp{k+1}$, $R$ its Bessel group, and $F={}$\leanname{unfoldStage ϑ t φ ξ y k}${}\cdot z'$ on the
+group of $\Ysp{k+1}$. The theorem \leanref{Grading.exists_integral_eq_sum_over_cut} is applied to
+$\mathcal{Y}_{k+1}$ with $A=K_0$, $J=J_{k+1}$, $T$ the set of cut points of stage $k+1$, the
+function $x\mapsto a(\xi[k+1\mapsto x])$ on $\Ginf$ and
+$b(q)=S\bigl((y_i\bmod J_i)_i[k+1\mapsto q]\bigr)$; its four hypotheses hold for the following
+reasons.
+\textup{(1)} $F$ is continuous, left invariant under the rational Bessel group
+\textup(\leanname{fixesLeft_ratBessel_unfoldStage} and the automorphy of $z'$\textup) and
+integrable \textup(\leanname{integrable_unfoldStage_mul}\textup).
+\textup{(2)} The set of cut points is a stage cut \textup(\leanname{isStageCut_cutPoints}\textup),
+and a stage cut is permuted by the elements of the finite Bessel group that lie in $K_0$
+\textup(field \leanname{mem_iff_smul_mem} of \leanname{IsStageCut}\textup).
+\textup{(3)} Where $F$ is nonzero the lattice bounds of
+\leanref{Data.hasLatticeBounds_of_unfoldStage_ne_zero} hold \textup(here $\varphi$ ramified and
+$y_0\in{}$\leanname{D.chosenLevel} are used\textup), and for a stage cut they give a nonzero cover
+multiplicity \textup(field \leanname{ne_zero_of_hasBoundedOrbit}\textup).
+\textup{(4)} For every point $x=(x_\infty,x_f)$ of the group of $\Ysp{k+1}$,
+\begin{multline*}
+  \int_{R}F(r\,x)\,d\beta(r)\\
+  =[K_0:J_{k+1}]\cdot
+  a\bigl(\xi[k+1\mapsto x_\infty]\bigr)\cdot
+  S\bigl((y_i\bmod J_i)_i[k+1\mapsto x_fJ_{k+1}]\bigr).
+\end{multline*}
+Indeed $r\mapsto{}$\leanname{unfoldStage ϑ t φ ξ y k}$(r\,x)$ is the function
+\leanname{unfoldStageOn} of stage $k+1$ at the families with entry $k+1$ replaced by $x$
+\textup(\leanname{unfoldStageOn_succ}, \leanname{unfoldStage_update}\textup); by
+\leanname{integral_unfoldStageOn_mul_transposedLiftY} \textup(from
+\leanname{Data.integral_unfoldStageOn} of Section~\ref{sec:p3}\textup) the integral over the Bessel
+group of the standard grading of $\Ysp{k+1}$ of that function times
+$r\mapsto z'(r\,x)$ is $[K_0:J_{k+1}]$ times the unfolded period of stage $k+1$ of $z$ at those
+families, and the hypothesis on the periods of stage $k+1$ evaluates the latter \textup(the
+conditions $y_0\in{}$\leanname{D.chosenLevel} and $y_{2\hyp+2}=1$ are not affected, the entry
+changed being neither $0$ nor $2\hyp+2$\textup). The conclusion of the theorem writes the period of
+stage $k$ of $z'$ as a constant $a'(\xi)$ times the sum over the cut points $q$ of stage $k+1$ of
+$b(q)$ divided by the cover multiplicity, which is the hypothesis of the induction for $a'$ and
+that sum.
+\item \emph{The top} \textup(\leanname{exists_lowerChainUpTo_poincareAt_eq}\textup). By
+\leanref{Data.exists_unfoldStage_eq_algFormCoeff} the last unfolded function, on the group of
+$\Xsp{m}$, is a coefficient $\text{\leanname{algFormCoeff}}\ 1\ l(\xi)$ of the chain of $\hyp+1$
+double lifts of $\varphi$ with the evaluated data, when $y_{2\hyp+2}=1$. Lemma~\ref{lem:p4-inner}
+turns the last period into $c(l(\xi))\cdot\inner{x}{\text{\leanname{restrictToFormY}}(\cdots)}$,
+and step~(2) with $k=2\hyp+1$ gives the identity of Table~\ref{tab:p4-seesaw} after pairing with
+every $x\in\mathcal{G}_m$.
+\item \emph{The datum.} By \leanref{Data.exists_isAdmissibleCombination_gluedVacuum} and
+\leanref{Data.isAdmissibleCombination_cutSum}, composed by
+\leanname{IsAdmissibleCombination.bind}, the seesaw datum is an admissible combination as in the
+last row of the table. It is invariant \textup(\leanname{isInvariant_seesawDatum}\textup): the cut
+sum is unchanged by translating the cut variables, and
+\leanref{Seesaw.DoubleLiftData.finEval_arrowProduct_equivariant} turns that translation into the
+action on the tensor.
+\item \emph{Conclusion.} Put $d=B^{2m}$ and $u={}$\leanname{normUnit}$(c_0C/d)$
+\notread{(the inverse of $c_0C/d$ if this number is nonzero, and $1$ if it is zero)}; the witness
+is $c=u^{-1}$. Then $u\,c_0$ times the seesaw datum is an admissible combination of the
+\leanname{D.gluedVacuum x} with denominator $1$ and size
+$d\,B^{2\hyp+2}=\Mlev^{3fm\,\nj{m}^{2}}$. Each translation is replaced by one in
+\leanname{supportedTranslations}$(\Mlev\cdot\NmQ)$ with the same glued vacuum
+\textup(\leanname{exists_supported_translateDatum_eq}\textup); this gives a chain datum $\Psi$ with
+$u\,c_0\cdot{}$\leanname{seesawDatum ϑ}${}={}$\leanname{gluedTensor Ψ}, and step~(3) gives
+$\operatorname{lc}_{\tw}(u\cdot\Poin_{g,t}\varphi)=\operatorname{cl}_{\tw,\Psi}(\varphi)$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}\label{rem:p4-seesaw-nonzero}
+The quantifiers are: one $c$ for all twists; $\Psi$ depends on $\tw$ and not on $\varphi$. The
+statement does not assert that either side is nonzero; in step~(5) the case $c_0C=0$ is allowed,
+and then both sides vanish for all $\varphi$. In the words of the guide:
+\notread{``the right side is a finite combination of chains $X_0\to X_m$ restricted to $Y_m$, and
+the theorem does not say that it is nonzero''}. Non-vanishing of $\Th{\tw}$ on target forms is the
+statement \leanref{Data.lowerChainAtLevel_injective}, and the supply of forms in the image of the
+normalised Poincar\'e map is Theorem~B (\leanref{Data.enough_forms}). The constant $\css$ of
+Section~\ref{sec:p1} is the choice of $c$ for $t={}$\leanname{D.besselForm} and
+$g={}$\leanname{D.besselPoint}.
+\end{remark}
+
+% ---------------------------------------------------------------------
+\subsection{Divisibility at a non-split prime below \texorpdfstring{$x_1$}{x1}}\label{ssec:p4-nonsplit}
+
+This subsection treats one prime $p$ with $p<\xone$ and $\chiK(p)\ne1$. The numbers attached to
+$p$ are defined in Definitions~\ref{def:p4-localsums} and~\ref{def:p4-classes} below: the local
+prime sums $\locsum[p](y,\sigma)$, the gain $\gain[p]$, the set $I_p$ of partner exponents and
+$v(\pi_p)\in\{\tfrac12,1\}$, the numbers $r_p=\lceil\log_p m\rceil$, $o_0(p)$,
+$\nu_p=r_p\,f\,(\nj{m}+r_p)$, $j_p$, the loss $\operatorname{loss}(p)$, the collision sum
+$C_p(S)$, and the properties ``small non-split'' and ``exceptional''. The place $-p^{e}\tau$ is the
+product of $\tau$ with the place named by the integer $-p^{e}$.
+
+The idea: each lift $\Xsp{j}\to\Xsp{j+1}$ multiplies the gauge at $p$ by at most $p^{-\delta}$,
+$\delta$ the predicted divisibility of Section~\ref{sec:p2}, and $m\,\delta$ is $\gain[p]$ up to
+the loss and $m$ times the collision sum. At an exceptional prime the collisions cost more than
+the loss; there the first rows at half of the a-places are removed from the count, and the bound
+holds only on the image of a product of scaled Hecke operators, whose elementary divisors are
+controlled in Subsection~\ref{ssec:p4-eldiv}.
+
+\subsubsection*{The jet exponent}
+File \leanfile{New/UpperBound/Divisibility/JetExponent} (560 lines; ``A lower bound for the
+divisibility bound by the gain'').
+
+\begin{definition}\lean{Data.divisibilityBound}{New/UpperBound/Divisibility/JetExponent}
+\label{def:p4-divbound}
+For natural numbers $p$, $j$ \textup($p$ is not assumed prime\textup) and a finite set $S$ of
+infinite places of $\fE$,
+\begin{multline*}
+  \delta_p(j,S)=\text{\leanname{predictedDivisibility}}\bigl(d,p,\mathrm{pr},c^{S},\nj{j+1}\bigr)
+  +\gamma_p\,(B-B^{S})\\
+  -f\,\nj{j+1}^{3}\bigl(1+\log_p\max(B,1)\bigr)\in\R .
+\end{multline*}
+Here $\mathrm{pr}(e,\tau)=-p^{e}\tau$ \textup(\leanname{P.partner}\textup); $c$ is the column count
+\leanname{D.columnCount} and $c^{S}(\tau,h)$ is $0$ if $h=1$ and $\tau\in S$, and $c(\tau,h)$
+otherwise \textup(\leanname{eraseHeightOne}\textup);
+$B=\sum_{\tau}\sum_{h<\nj{j+1}}h\,c(\tau,h)$ \textup(\leanname{boxes}\textup) and $B^{S}$ is the
+same sum for $c^{S}$, the difference being taken in $\R$; $\log_p$ is \leanname{Real.logb p}; and
+$\gamma_p={}$\leanname{gammaPrime d p}
+\textup(\leanfile{Lib/CM/FormalGroup/PrimeNotation}\textup), for which
+$\sum_{e\in I_p}C/p^{e}=C\,\gamma_p/v(\pi_p)$ when $d$ and $p$ are prime.
+\end{definition}
+
+\begin{lemma}\lean{Data.le_divisibilityBound}{New/UpperBound/Divisibility/JetExponent}\label{lean:le_divisibilityBound}
+\label{lem:p4-le-divbound}
+Let $p$ be a prime that is small non-split \textup($p<\xone$ and $\chiK(p)\ne1$\textup), let $j<m$,
+and let $S$ be a finite set of infinite places of $\fE$. Then
+\[
+  \frac{\gain[p]}{m}-C_p(S)+v(\pi_p)\cdot\#(\Phia\cap S)\cdot\frac{a}{\xone}
+  -\frac{f\,(\logb)^{2}\,(a/p)}{m}\ \le\ \delta_p(j,S).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $c_j(\tau)=\sum_{h<\nj{j+1},\,h\ne1}c(\tau,h)$ \textup(\leanname{lowColumns}\textup),
+$\ell_j(\tau)=\sum_{h<\nj{j+1},\,h\ne1}h\,c(\tau,h)$ \textup(\leanname{lowBoxes}\textup),
+$L_S(\tau)=a$ if $\tau\in\Phia\setminus S$ and $0$ otherwise, and $u=a/(p\,m)$. With the columns
+of height $1$ erased at $S$, the predicted divisibility is at least
+$v(\pi_p)\sum_\tau\sum_{e\in I_p}\bigl((L_S(\tau)/p^{e}-L_S(\tau')-c_j(\tau'))_{+}
++(\ell_j(\tau)/p^{e}-\ell_j(\tau'))_{+}-c_j(\tau)/p^{e}\bigr)-2fu$, $\tau'=-p^{e}\tau$
+\textup(\leanname{sub_le_predictedDivisibility}; $2fu$ bounds the correction for $p=d$\textup).
+For each $\tau$ a termwise comparison of series
+\textup(\leanname{localPrimeSum_add_le_mul_tsum_partnerTerm_add}\textup) bounds
+$[\tau\in\Phia]\,\locsum[p](a,\tau)+k\,\locsum[p](\wt(\tau),\tau)+v(\pi_p)[\tau\in\Phia\cap S]\,a/\xone$
+by $v(\pi_p)$ times the sum over $e$ of the bracket, plus $v(\pi_p)$ times the collision terms
+$a/p^{e}$ at $\tau$, plus $v(\pi_p)\lceil\log_p\lceil\xone\rceil\rceil\cdot2x^{60}$, plus
+$\gamma_p\bigl(c_j(\tau)+[\tau\in\Phia\cap S]\,a\bigr)$: for $p^{e}\ge\xone$ the positive parts
+vanish because every weight is at least $a/\xone$, and for smaller $e$ one uses
+$k\,\wt(\tau)\le\ell_j(\tau)$ and $\ell_j(\tau')\le k\,\wt(\tau')+x^{60}$. Summing over $\tau$:
+the collision terms give at most $C_p(S)$; $B-B^{S}=\#(\Phia\cap S)\cdot a$; and each of
+$\gamma_p\,c_j(\tau)$, $v(\pi_p)\lceil\log_p\lceil\xone\rceil\rceil\cdot2x^{60}$ and
+$\nj{j+1}^{3}(1+\log_p\max(B,1))$ is at most $u$ \LOG. The errors are at most $5fu\le
+f(\logb)^{2}(a/p)/m$, since $5\le(\logb)^{2}$ \LOG.
+\end{proof}
+
+The file also proves $m\cdot C_p(\emptyset)\le\operatorname{loss}(p)$ for a small non-split prime
+$p$ that is not exceptional \textup(\leanname{Data.mul_collisionSum_le_loss}\textup): a collision
+$(\tau,e)$ has $o_0(p)\mid e$, and either $m\mid p\mp1$, where the factor $m$ of the loss is used,
+or $o_0(p)>r_p$ and $p^{e}\ge m\,p$.
+
+\subsubsection*{Marked primes}
+File \leanfile{New/UpperBound/Divisibility/MarkedPrimes} (560 lines; ``Marked primes above $p$,
+full marks and the scaled Hecke operator'').
+
+\begin{definition}\lean{Data.inducedPlace}{New/UpperBound/Divisibility/MarkedPrimes}\label{lean:inducedPlace}
+\leanalso{Data.IsMarked}{New/UpperBound/Divisibility/MarkedPrimes}
+\leanalso{Data.IsFullMark}{New/UpperBound/Divisibility/MarkedPrimes}\label{def:p4-marked}
+Let $p$ be a prime with $\iota_p$. For an infinite place $\sigma$ of $\fE$ the \emph{induced place}
+$w_\sigma$ is the finite place \leanname{placeOfEmb}$(\iota_p\circ\cmPhi{\sigma})$ of $\fE$, the
+prime of $\OEf$ on which $x\mapsto\norm{\iota_p\cmPhi{\sigma}(x)}$ is less than $1$. A finite set
+$\Lambda$ of finite places of $\fE$ is \emph{marked} \textup(\leanname{D.IsMarked Λ}\textup) if
+\begin{enumerate}
+\item $\bar l\notin\Lambda$ for every $l\in\Lambda$;
+\item $p$ is exceptional;
+\item every $l\in\Lambda$ is $w_\tau$ for some $\tau\in\Phia$;
+\item $p$ is small non-split.
+\end{enumerate}
+It is a \emph{full mark} \textup(\leanname{D.IsFullMark Λ}\textup) if in addition, for every
+$\tau\in\Phia$, $w_\tau\in\Lambda$ or $\overline{w_\tau}\in\Lambda$. For a set $\Lambda$ of finite
+places, $\mathrm{P}(\Lambda)=\{\sigma:w_\sigma\in\Lambda\}$ \textup(\leanname{placesInducing}\textup),
+and for a finite place $l$, $A_l=a\cdot\#\{\tau\in\Phia:w_\tau=l\}$
+\textup(\leanname{heckeScalingExponent}\textup).
+\end{definition}
+
+\begin{lemma}\lean{Data.exists_isFullMark}{New/UpperBound/Divisibility/MarkedPrimes}\label{lean:exists_isFullMark}
+\label{lem:p4-fullmark}
+Let $p$ be a prime with $\iota_p$, $p<\xone$, and suppose that $p$ is exceptional. Then there
+exists a finite set $\Lambda$ of finite places of $\fE$ that is a full mark.
+\end{lemma}
+
+\begin{proof}
+For an exceptional prime the file proves \textup(\leanname{IsExceptional.hasExceptionalOrbits}\textup):
+$o_0(p)$ is odd and $o_0(p)\le r_p\le\lz$; $m$ divides the order $o$ of the place named by $-p$;
+every $w_\tau$ has norm $p^{o}$; $w_{-p^{e}\tau}=\overline{w_\tau}\ne w_\tau$ for odd $e$; and
+$w_\sigma\in\{w_\tau,\overline{w_\tau}\}$ exactly when $\sigma$ is $\tau$ times a power of the
+place named by $-p$. Choose a linear order on the finite places and put
+$\Lambda=\{l\in w(\Phia):l<\bar l\}$. For $\tau\in\Phia$ the place $-p^{o_0(p)}\tau$ is an a-place
+\textup(\leanname{placeOfInt_mul_mem_aPlaces_iff}: for odd $e$ and $\tau\in\Phia$,
+$-p^{e}\tau\in\Phia$ if and only if $o_0(p)\mid e$\textup) and induces $\overline{w_\tau}$; so
+the smaller of $w_\tau$, $\overline{w_\tau}$ lies in $\Lambda$.
+\end{proof}
+
+\begin{definition}\lean{Data.IsMarked.scaledHeckeOperator}{New/UpperBound/Divisibility/MarkedPrimes}\label{lean:IsMarked.scaledHeckeOperator}
+\label{def:p4-scaledhecke}
+Let $p$ be a prime with $\iota_p$. The \emph{integral source forms}
+$\mathcal{M}=\mathcal{M}_{\iota_p}$ \textup(\leanname{D.integralSourceForms}\textup) are the source
+forms $\varphi$ with $\norm{\varphi}_{1}\le1$, an $\Oio[\iota_p]$-submodule of $\mathcal{S}$. For a
+marked set $\Lambda$ and $l\in\Lambda$ the \emph{scaled Hecke operator} $Y_l$ is the
+$\Oio[\iota_p]$-linear endomorphism of $\mathcal{S}$ equal to
+\[
+  Y_l=p^{A_l}\cdot T_{l,r_p},
+\]
+where $T_{l,i}$ is the restriction to $\mathcal{S}$ of \leanname{heckeSplit}
+\textup(\leanfile{Lib/Weil/Unramified/SplitHecke}\textup) for the algebraic forms on $\Xsp{0}$, the
+split place $l$ and the index $i$: the operator of the indicator function of
+\leanname{basicDoubleCoset (D.X 0) l i} for the subgroup $\GL(\cO_l)$, acting through
+\leanname{ofSplitPlace} \textup($g$ at $l$, the inverse conjugate transpose of $g$ at $\bar l$\textup).
+We write $Y_\Lambda=\prod_{l\in\Lambda}Y_l$ for the product in the order of the list
+\leanname{Λ.attach.toList}.
+\end{definition}
+
+The restriction is defined because a marked place is split and a form of level
+\leanname{D.levelX 0} is spherical at it. Two further statements of the file are used below. For a
+full mark $\Lambda$, $C_p(\mathrm{P}(\Lambda))=0$
+\textup(\leanname{IsFullMark.collisionSum_placesInducing_eq_zero}\textup).
+For a marked set $\Lambda$ and $j<m$
+\textup(\leanname{IsMarked.card_mul_transferExponent_add_sum_lowColumns_le}\textup),
+\begin{equation}\label{eq:p4-transfer}
+  \#\Lambda\cdot\nu_p+r_p\sum_{\sigma\in\mathrm{P}(\Lambda)}c_j(\sigma)\ \le\
+  \frac{\operatorname{loss}(p)}{m}+\#\bigl(\Phia\cap\mathrm{P}(\Lambda)\bigr)\cdot\frac{a}{\xone}.
+\end{equation}
+
+\subsubsection*{Chains as sums over classes}
+File \leanfile{New/UpperBound/Divisibility/ChainValuation} (456 lines; ``$p$-adic gauge bounds for
+chains of theta lifts and restrictions to $Y_m$''). For a twist $\tw$, a finitely supported $\Psi$
+on \leanname{D.Translations} and data $\Phi(x,j)\in\mathcal{H}_j$, the combination of chains is
+$\operatorname{cc}^{j}_{\tw,\Psi,\Phi}={}$\leanname{chainCombination ϑ Ψ Φ j}${}=\sum_x\Psi(x)\cdot{}$\leanname{chain (D.liftKernel ϑ) (Φ x) j};
+the restricted chain is the restriction to $\Ysp{m}$ of this for $j=m$ and the translate data
+$\Phi(x,j)={}$\leanname{D.translateDatum x j}.
+
+\begin{theorem}\lean{Data.chainCombination_eq_sum}{New/UpperBound/Divisibility/ChainValuation}\label{lean:chainCombination_eq_sum}
+\label{thm:p4-chainsum}
+Let $\tw$ be a twist, $\Psi$ a finitely supported complex function on \leanname{D.Translations},
+and $\Phi$ a function assigning to each $x$ and each $j$ an element of $\mathcal{H}_j$, such that
+\leanname{IsJointlyInvariant (D.liftKernel ϑ) m Ψ.support (x ↦ Ψ x • id) Φ} holds. Then for every
+source form $\varphi$ and every family $g_j\in\Gf(\Xsp{j})$, $j\in\N$,
+\[
+  \bigl(\operatorname{cc}^{m}_{\tw,\Psi,\Phi}\,\varphi\bigr)(g_m)
+  =\sum_{c}\ \sum_{x\in\operatorname{supp}\Psi}\Psi(x)\cdot
+  \mathrm{KP}_{x}\bigl(\varphi;\text{\leanname{classPoints}}\ c\ g\bigr),
+\]
+where $\mathrm{KP}_x(\varphi;h)$ is
+\leanname{kernelProduct (D.liftKernel ϑ) (Φ x) φ h m}, and the outer sum over all families $c=(c_j)_{j<m}$ of classes
+$c_j\in{}$\leanname{StdClasses (D.levelX j)}. Here \leanname{classPoints c g} is the family
+$c_j.\mathrm{out}$ for $j<m$ and $g_j$ for $j\ge m$, and $\mathrm{KP}_x(\varphi;h)$ is the
+composite over $j<m$ of the maps \leanname{jetMap}$\bigl(\omega_j(h_j,h_{j+1})\Phi(x,j)\bigr)$
+applied to $\varphi(h_0)$.
+\end{theorem}
+
+\begin{proof}
+For $j<m$ the stabilisers $\Gamma\cap g\,\text{\leanname{D.levelX j}}\,g^{-1}$ are trivial
+\textup(\leanname{D.classAut_eq_bot_of_le_chosenLevel}\textup), so each class sum of a lift has
+weights $1$; \leanname{IsJointlyInvariant.sum_chain_eq_sum_kernelProduct}
+\textup(\leanfile{New/UpperBound/Objects/LiftChains}\textup) then expands the $m$ class sums, using
+that $\varphi$ has level \leanname{D.levelX 0}.
+\end{proof}
+
+Table~\ref{tab:p4-gauge} lists the bounds derived from Theorem~\ref{thm:p4-chainsum}. In it $p$ is
+a prime with $\iota_p$, $\omega_j$ and \leanname{raises} belong to the kernel
+\leanname{D.liftKernel ϑ j}, and we write $\mathcal{R}_j(d,d';C)$ for
+\leanname{(D.liftKernel ϑ j).raises d d' C} \textup(\leanref{Kernel.raises}\textup).
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}@{}}
+\caption{Gauge and size bounds of \leanfile{New/UpperBound/Divisibility/ChainValuation}
+(namespace \leanname{Data}).}\label{tab:p4-gauge}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement\\
+\midrule
+\endhead
+\leanname{IsWeakChainDatum.translateDatum_mem_standardData} & For a weak chain datum $\Psi$ for
+$\tw$, $p$ prime to $\NmQ$, $p\ne\Nlev$, $x\in\operatorname{supp}\Psi$, $j\in\N$ and $\delta\in\OKf$
+with $\delta={}$\leanname{D.piMBar} or $p\nmid\Mlev$: \leanname{D.translateDatum x j} lies in
+\leanname{standardData (homX j) δ}.\\
+\leanname{IsWeakChainDatum.gaugeLe_chain} & Let $\Psi$ be a weak chain datum for $\tw$, $p$ prime
+to $\NmQ$, $t_j$ $\C$-linear endomorphisms of $\mathcal{H}_j$ with
+$\omega_j(a,b)\,t_j(v)=t_j(\omega_j(a,b)\,v)$ for $v={}$\leanname{translateDatum x j},
+$x\in\operatorname{supp}\Psi$, $a\in{}$\leanname{D.levelX j}, $b\in{}$\leanname{D.levelX (j+1)};
+let $d_j\in\Gf(\Xsp{j})$ and $r_j\in\R$ with $t_j(\text{\leanname{translateDatum x j}})\in
+\mathcal{R}_j(d_j,d_{j+1};p^{r_j})$ for $x\in\operatorname{supp}\Psi$, $j<m$; and let
+$\norm{\varphi}_{d_0}\le1$. Then the combination of chains with the data
+$t_j(\text{\leanname{translateDatum x j}})$ at $\varphi$ has $\norm{\cdot}_{d_m}\le
+p^{\sum_{j<m}r_j}$. \textup(From \leanname{gaugeLe_chainCombination}, the same for general jointly
+invariant data.\textup)\\
+\leanname{GaugeLe.restrictToY_of_diag} & Let $d\in\Gf(\Xsp{m})$ be such that for every $\tau$ its
+matrix read through the weight embedding of $\iota_p$ at $\tau$ is diagonal with entries $1$ on
+\leanname{D.InitIndex m} and, at the last index, $\Nlev$ if $\overline{w_\tau}\mid\piN$ and $1$
+otherwise. If $\norm{\varphi}_{d}\le C$ for $\varphi\in\mathcal{F}_m$, then the restriction of
+$\varphi$ to $\Ysp{m}$ has $\norm{\cdot}_{1}\le C$. For $p\ne\Nlev$ this holds with $d=1$
+\textup(\leanname{GaugeLe.restrictToY}\textup).\\
+\leanname{weylNormSq_restrictToY_le} & For every ring homomorphism $\sigma\colon\C\to\C$,
+$\varphi\in\mathcal{F}_m$ and $h\in\Gf(\Ysp{m})$: \leanname{weylNormSq} of
+$\sigma\circ(\text{\leanname{D.restrictToY}}\ \varphi)(h)$ is at most
+$\exp\bigl(x^{70}-(\sum_\tau n_\tau)\log\Nlev\bigr)$ times \leanname{weylNormSq} of
+$\sigma\circ\varphi(\text{\leanname{D.borderU}}\ h)$.\\
+\bottomrule
+\end{longtable}
+
+\noindent The second row follows from Theorem~\ref{thm:p4-chainsum}: the gauge is ultrametric and
+each kernel product is bounded factor by factor.
+
+\subsubsection*{Hecke operators moved to the data}
+File \leanfile{New/UpperBound/Divisibility/ValuationAtNonSplitPrimes} (1029 lines; ``Valuations of
+lifts at non-split primes''). For a finite set $\Lambda$ of finite places and $j\in\N$ put
+\[
+  \text{\leanname{liftLoss}}(\Lambda,j)=r_p\cdot\Bigl(\sum_{\sigma\in\mathrm{P}(\Lambda)}c_j(\sigma)\Bigr)
+  -\delta_p\bigl(j,\mathrm{P}(\Lambda)\bigr).
+\]
+
+\begin{theorem}\lean{Data.IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow}{New/UpperBound/Divisibility/ValuationAtNonSplitPrimes}\label{lean:IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow}
+\label{thm:p4-heckepow}
+Let $\tw$ be a twist and $\Psi$ a weak chain datum for $\tw$. Let $p$ be a prime with $\iota_p$,
+prime to $\NmQ$, let $\Lambda$ be a marked set, and let $v\in\mathcal{M}$ be an integral source
+form. Then
+\[
+  \norm{\operatorname{rc}_{\tw,\Psi}\bigl(Y_\Lambda^{\,m}\,v\bigr)}_{1}\ \le\
+  p^{\,\sum_{j<m}\left(\#\Lambda\cdot\nu_p+\text{\leanname{liftLoss}}(\Lambda,j)\right)} .
+\]
+\end{theorem}
+
+\begin{proof}
+The starting point is \leanname{IsMarked.ω_ofSplitPlaces_mem_raises}: for a datum
+$\phi\in\mathcal{H}_j$ in \leanname{standardData (D.homX j) 1} and elements $g_l$ of the double
+cosets of index at most $r_p$ at the places $l\in\Lambda$, the translate
+$\omega_j(1,\text{\leanname{ofSplitPlaces}}\ g)\,\phi$ lies in
+$\mathcal{R}_j\bigl(1,1;p^{\sum_{l\in\Lambda}A_l+\text{\leanname{liftLoss}}(\Lambda,j)}\bigr)$; the
+proof uses the statement on charges of Section~\ref{sec:p2}
+\textup(\leanname{norm_schurJet_jetSeries_le_of_charges}\textup) with the columns of height $1$
+erased at $\mathrm{P}(\Lambda)$.
+
+The main step, \leanname{IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator}, is an
+induction on a list $\mathcal{L}$ of distinct elements of $\Lambda$: for every $j$ there is a $\C$-linear
+endomorphism $t$ of $\mathcal{H}_j$ such that for every $x\in\operatorname{supp}\Psi$, with
+$v_x={}$\leanname{translateDatum x j} and $C_e$ the chain of $e$ lifts with the data of $x$:
+\textup(a\textup) $t$ commutes at $v_x$ with $\omega_j(a,b)$, $a\in\Gf(\Xsp{j})$, $b\in K_0$;
+\textup(b\textup) the lift with datum $t(v_x)$ of $C_j\,y$ is
+$C_{j+1}\bigl((\prod_{l\in\mathcal{L}}Y_l)\,y\bigr)$ for every source form $y$; \textup(c\textup) for $j<m$,
+after translation by elements of the double cosets of index at most $r_p$ at the places of
+$\Lambda\setminus\mathcal{L}$, $t(v_x)\in\mathcal{R}_j(1,1;p^{\beta})$ with
+$\beta=\sum_{l\in\mathcal{L}}(\nu_p-A_l)+\sum_{l\in\Lambda}A_l+\text{\leanname{liftLoss}}(\Lambda,j)$.
+For the empty list, $t=1$. The step at $l$ uses \leanname{IsWeakChainDatum.exists_hecke_transfer}: there are
+numbers $c(i)$, in $\Oio[\iota_p]$ when $j<m$, with
+$\sum_{i\le r_p}c(i)\,T_{l,i}(F\varphi)=p^{\nu_p}F(T_{l,r_p}\varphi)$ for the chain $F$ of $j+1$
+lifts and every $\varphi$ spherical at $l$; one puts
+$t=\bigl(\sum_{i\le r_p}c(i)\,p^{A_l-\nu_p}\,T_{l,i}\bigr)\circ t'$, the Hecke operators acting on
+the datum.
+
+For the theorem take $\mathcal{L}$ the list of all elements of $\Lambda$ and no translation: the two sums of
+$A_l$ cancel, and by \textup(b\textup) $\operatorname{rc}_{\tw,\Psi}(Y_\Lambda^{m}v)$ is the
+restriction of the combination of chains with the data $t_j(v_x)$ applied to $v$. The rows
+\leanname{IsWeakChainDatum.gaugeLe_chain} and \leanname{GaugeLe.restrictToY} of
+Table~\ref{tab:p4-gauge} conclude \textup($p\ne\Nlev$, since a marked set exists only for
+$p\nmid\Mlev\Nlev$\textup): the commutation hypothesis of the first row is \textup(a\textup),
+because \leanname{D.levelX (j+1)}${}\subseteq K_0$; its exponents are those of \textup(c\textup)
+with no translation, $r_j=\#\Lambda\cdot\nu_p+\text{\leanname{liftLoss}}(\Lambda,j)$; and the base
+points are $d_j=1$.
+\end{proof}
+
+\subsubsection*{One scaled Hecke operator is onto up to a bounded colength}
+Files \leanfile{New/UpperBound/Divisibility/HeckeEdges} (868 lines; ``Elementary divisor bound for
+the scaled Hecke operator via edges'') and \leanfile{New/UpperBound/Divisibility/MarkOperator}
+(416 lines; ``Elementary divisors of one scaled Hecke operator on the integral source forms'').
+The notions \emph{Frobenius cycle}, \leanname{IsLargeDegree} and the divisor constant
+$c_{\mathrm{div}}$ are those of Subsection~\ref{ssec:p4-eldiv}
+\textup(Definitions~\ref{def:p4-frobcycle} and~\ref{def:p4-edgehecke}\textup).
+
+\begin{proposition}\lean{Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle}{New/UpperBound/Divisibility/HeckeEdges}\label{lean:isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle}
+\label{prop:p4-heckeedges}
+Let $p$ be a prime with $\iota_p$, $\Lambda$ a marked set, $l\in\Lambda$, $L\ne0$ a natural number,
+$W$ the valuation subring of $\fE$ at $l$, $\theta$ a real number, $Q$ a predicate on the
+infinite places of $\fE$ and $t$ a bijection from $\Z/L$ to the set of places with $Q$. Let
+$\mathcal{T}$ be a Frobenius cycle with $L$ letters from $W$ to $\Oio[\iota_p]$ such that
+\begin{enumerate}
+\item the prime of $\mathcal{T}$ is $p$, and $p$ is not a unit of $\Oio[\iota_p]$;
+\item $Q(\sigma)$ holds if and only if $\sigma\in\Phia$ and $w_\sigma\in\{l,\bar l\}$;
+\item for all $i\in\Z/L$ and $x\in W$, the $i$-th embedding of $\mathcal{T}$ sends $x$ to
+$\cmPhi{t(i)}(x)$ if the letter $i$ is even and to $\cmPhi{t(i)}(\bar x)$ if it is odd;
+\item $A_l=a\cdot\#\{i\in\Z/L:i\text{ even}\}$;
+\item \leanname{T.IsLargeDegree}$(k,a,r_p,\theta)$ holds.
+\end{enumerate}
+Then for every natural number $j_0$ the operator $Y_l$ keeps $\mathcal{M}$ and is onto on
+$\mathcal{M}$ modulo $p^{j_0}$ up to colength:
+\leanname{IsOntoUpToColength}$\bigl(p,\mathcal{M},j_0,Y_l,
+(3\,c_{\mathrm{div}}(\mathcal{T};k,a,r_p)+\theta\,j_0)\cdot\dim_{\C}\mathcal{S}\bigr)$.
+\end{proposition}
+
+\begin{proof}
+The file writes $Y_l$ in coordinates. Representatives of the classes
+\leanname{StdClasses (D.levelX 0)}, integral above $p$, identify $\mathcal{M}$ with the families
+in $\Oio[\iota_p]$ indexed by classes and Weyl indices \textup(\leanname{range_sourceFormOfValues}\textup).
+The cosets of the Hecke operator at a class are indexed by $\GL_k(W)$ modulo the parahoric
+subgroup of the two-block labelling at $r_p$; for each such ``edge'' the structure
+\leanname{HeckeEdges} records the class of its origin, a rational element and a basis change. The
+Weyl module is \textup(\leanname{exists_weylIndex_equiv}\textup) the tensor product of the module
+of exponents of $\mathcal{T}$ \textup(the $a$-th symmetric powers at the places $t(s)$\textup)
+and a Weyl module at the places without $Q$, on which the rational elements act by matrices
+invertible over $\Oio[\iota_p]$. By hypothesis (4), $p^{A_l}$ times the matrix of a rational
+element is the transition matrix times
+$\rho_a(\text{origin change})\cdot\operatorname{diag}(p^{\operatorname{depth}})\cdot
+\rho_a(\text{terminus change})$. Hence $Y_l\circ\mathsf{f}=\mathsf{f}\circ A$ for the edge Hecke
+operator $A$ and the parametrisation $\mathsf{f}$ of $\mathcal{M}$, and
+Theorem~\ref{thm:p4-eldiv} applies; $\dim_\C\mathcal{S}$ is the number of classes times the number
+of Weyl indices.
+\end{proof}
+
+\begin{theorem}\lean{Data.IsMarked.isOntoUpToColength_scaledHeckeOperator}{New/UpperBound/Divisibility/MarkOperator}\label{lean:IsMarked.isOntoUpToColength_scaledHeckeOperator}
+\label{thm:p4-markop}
+Let $p$ be a prime with $\iota_p$, $\Lambda$ a marked set, $j_0$ a natural number and
+$l\in\Lambda$. Then $Y_l(\mathcal{M})\subseteq\mathcal{M}$, and there is a natural number
+\[
+  i\ \le\ \Bigl(\frac{12\,A_l}{m\,p}+\frac{1}{m^{2}f}\cdot j_0\Bigr)\cdot\dim_{\C}\mathcal{S}
+\]
+such that the colength of $Y_l(\mathcal{M})+p^{j_0}\mathcal{M}$ in $\mathcal{M}$ divides $p^{i}$
+\textup(that is, \leanname{IsOntoUpToColength} holds for $p$, $\mathcal{M}$, $j_0$, $Y_l$ and the
+displayed bound\textup).
+\end{theorem}
+
+\begin{proof}
+Let $L$ be the order of the $o_0(p)$-th power of the place named by $-p$, and $\tau\in\Phia$ with
+$w_\tau=l$. The orbit $t(i+1)=(-p^{o_0(p)})\,t(i)$ of $\tau$ is injective on $\Z/L$ and consists
+of the a-places inducing $l$ or $\bar l$ \textup(\leanname{exists_orbit_of_mem_aPlaces}\textup).
+\leanname{IsMarked.exists_frobeniusCycle} builds the cycle with prime $p$, exponent $o_0(p)$,
+embeddings $x\mapsto\cmPhi{t(i)}(x)$ or $\cmPhi{t(i)}(\bar x)$, the letter $i$ even when
+$w_{t(i)}=l$, and a complex square root of $p$; the residue field of $l$ has $p^{o_0(p)L}$
+elements. The size conditions with $\theta=1/(m^{2}f)$ are \leanname{isLargeDegree_of_le_card}
+\textup($13\le p<\xone$, $0<o_0(p)\le r_p$, $L\le f$, $m\le o_0(p)L$; \LOG\textup), and
+$3\,c_{\mathrm{div}}\le12A_l/(mp)$ is \leanname{three_mul_divisorConstant_le}.
+Proposition~\ref{prop:p4-heckeedges} concludes.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Divisibility at the level \texorpdfstring{$N$}{N}; the local theorem}\label{ssec:p4-local}
+
+\subsubsection*{The set-up at $p=\Nlev$}
+File \leanfile{New/UpperBound/Divisibility/SetupAtLevel} (333 lines; ``The places $\Sigma_N$ above
+$N$ and the set-up at $p=N$''). Here a homomorphism $\iota_N\colon\C\to\Cp[\Nlev]$ is fixed and
+the induced places $w_\tau$ are formed with it. Let $\Sigma_N=\{\overline{w_\tau}:\tau\}$
+\textup(\leanname{D.nonInducedPlaces}\textup); it is a split level for $\Nlev$ in the sense of
+Section~\ref{sec:p3} \textup(no two of its places are conjugate, each has norm $\Nlev$, and a
+finite place contains $\Nlev$ exactly when it or its conjugate is in $\Sigma_N$\textup). Let
+$\Pi_N$ be the set of primes dividing $\piN$ and $\fE_\Sigma=\prod_{w\in\Sigma_N}\fE_w$. For a set
+$T$ of places, \leanname{diagN n T} is the diagonal matrix over $\fE_\Sigma$ on the index set
+$n\oplus\{\ast\}$ with entries $1$ on $n$ and, at the last index $\ast$, $\Nlev$ at the places of
+$\Sigma_N\cap T$ and $1$ at the others. The base points are
+\[
+  \delta_j=\text{\leanname{embedGL}}\bigl(\text{\leanname{diagN}}\ (\text{\leanname{D.InitIndex j}})\
+  \Pi_N\bigr)\in\Gf(\Xsp{j})
+\]
+\textup(\leanname{D.diagPointN j}\textup), where \leanname{embedGL} is the homomorphism $\GL(\Xsp{j},\fE_\Sigma)\to\Gf(\Xsp{j})$ of
+\leanfile{New/UpperBound/Objects/Columns} \textup(\leanname{ofSplitPlaces} of the
+components\textup). The representation \leanname{D.formRepAtN j} of $\GL(\Xsp{j},\fE_\Sigma)$ on
+$\mathcal{F}_j$ sends $a$ to the right translation by
+$\delta_j\,\text{\leanname{embedGL}}(a)\,\delta_j^{-1}$, and
+$\mathrm{Up}={}$\leanname{upOperator (D.formRepAtN 0)} \textup(\leanref{IsSplitLevel.upOperator}\textup);
+$\mathrm{Up}$ maps source forms to source forms \textup(\leanname{upOperator_mem_sourceForm}\textup).
+
+\begin{definition}\lean{Data.upIntegralForms}{New/UpperBound/Divisibility/SetupAtLevel}
+\label{def:p4-upintegral}
+\leanname{D.upIntegralForms} is the $\Oio[\iota_N]$-submodule of $\mathcal{F}_0$ of the forms
+$\varphi$ such that $\mathrm{Up}^{\hyp+1}\varphi$ is a source form with
+$\norm{\mathrm{Up}^{\hyp+1}\varphi}_{\delta_0}\le1$ \textup(the preimage of
+\leanname{integralFormsAt D.SourceForm δ₀} under $\mathrm{Up}^{\hyp+1}$\textup).
+\end{definition}
+
+\subsubsection*{From chain data to weak chain data}
+File \leanfile{New/UpperBound/Divisibility/ChainDatumExpansion} (435 lines; ``Two invariant sums
+of translates attached to a chain datum'').
+
+\begin{lemma}\lean{Data.IsChainDatum.exists_isWeakChainDatum_compositeLift_eq}{New/UpperBound/Divisibility/ChainDatumExpansion}\label{lean:IsChainDatum.exists_isWeakChainDatum_compositeLift_eq}
+\label{lem:p4-weak}
+Let $\tw$ be a twist and $\Psi$ a chain datum for $\tw$. Then there exists a finitely supported
+$\Psi'$ on \leanname{D.Translations} such that $\Psi'$ is a weak chain datum for $\tw$ and, for
+every source form $\varphi$,
+$\operatorname{cl}_{\tw,\Psi}(\varphi)=\operatorname{rc}_{\tw,\Psi'}(\varphi)$.
+\end{lemma}
+
+\begin{proof}
+The gluing operator of a double lift is a sum $\sum_y T_{\mathrm{col}(y)}\otimes T_{\mathrm{row}(y)}$
+of Heisenberg translations by matrices with poles of order one at $\Pi_N$
+\textup(\leanname{Seesaw.doubleLiftGluing}\textup), so a glued vacuum is a sum of pure tensors of
+translated vacua over the tuples \leanname{gluingTuple}
+\textup(\leanname{gluedVacuum_eq_sum_translates}\textup). Composing the two admissible
+combinations \textup(\leanname{IsAdmissibleCombination.bind}\textup) gives coefficients $\Psi'$
+supported in \leanname{admissibleTranslations}$(\NmQ\cdot\Nlev)$, integral away from $\NmQ$, with
+$\sum_x\norm{\sigma\Psi'(x)}\le\Mlev^{3fm\,\nj{m}^{2}}\Nlev^{fm\,\nj{m}}\le\exp(x^{60})$ when
+$Q=\emptyset$ \LOG, and with \leanname{gluedTensor Ψ}${}={}$\leanname{plainTensor Ψ'}. Invariance of
+the glued tensor is invariance of the plain tensor, which gives the joint invariance required of a
+weak chain datum \textup(\leanname{isJointlyInvariant_of_plainTensor}\textup). The chain of double
+lifts of a plain tensor is the combination of chains of $2(\hyp+1)=m$ lifts with the translate
+data.
+\end{proof}
+
+The file also shows that a chain datum is a weak chain datum
+\textup(\leanname{IsChainDatum.isWeakChainDatum}\textup).
+
+\subsubsection*{The valuation at $\Nlev$}
+File \leanfile{New/UpperBound/Divisibility/ValuationAtLevel} (561 lines; ``$N$-adic valuation of
+the lifts between the $X_j$ at the level prime $N$''). Let $\tw$ be a tame character. For a
+complex function $\Psi$ of matrices over $\fE_\Sigma$ with rows $\Xsp{j+1}$ and columns $\Xsp{j}$,
+\leanname{schrodingerOpAt Ψ} is the operator on $\mathcal{H}_j$ of
+\leanfile{New/UpperBound/Objects/Columns}, and
+\[
+  \text{\leanname{schrodingerOpAtN ϑ j Ψ}}=\omega_j(\delta_j,\delta_{j+1})\circ
+  \text{\leanname{schrodingerOpAt Ψ}} .
+\]
+The \emph{direct datum} \leanname{directDatum} is the function of integral matrices modulo $\Nlev$
+that is $1$ if the last column is the last basis vector and $0$ otherwise, extended by $0$
+\textup(\leanfile{New/UpperBound/Objects/LiftLawsModuloN}\textup). $\mathrm{Pr}_j$ is the projection
+\leanname{vacuumProjFinPart (homX j) D.piNPlaces}, and $b$ is the real number \leanname{D.b}.
+
+\begin{lemma}\lean{Data.doubleLiftChain_gluedDoubleLiftDatum_eq_smul_chain}{New/UpperBound/Divisibility/ValuationAtLevel}\label{lean:doubleLiftChain_gluedDoubleLiftDatum_eq_smul_chain}
+\label{lem:p4-direct}
+For every tame character $\tw$ there exists $c\in\C$ with $\norm{\iota_N c}\le\Nlev^{mfb}$ such
+that for every family $v_j\in\mathcal{H}_j$, $j\in\N$, and every ramified source form $\varphi$:
+the chain of $\hyp+1$ double lifts \textup(\leanname{doubleLiftChain}\textup) of $\varphi$ with
+the glued data \leanname{D.gluedDoubleLiftDatum}$(j\mapsto\mathrm{Pr}_j v_j)$ equals $c$ times the
+chain of $2(\hyp+1)$ lifts with the data
+\leanname{schrodingerOpAtN ϑ j directDatum}$(v_j)$, applied to $\mathrm{Up}^{\hyp+1}\varphi$.
+\end{lemma}
+
+\begin{lemma}\lean{Data.schrodingerOpAtN_directDatum_mem_raises}{New/UpperBound/Divisibility/ValuationAtLevel}\label{lean:schrodingerOpAtN_directDatum_mem_raises}
+\label{lem:p4-direct-raises}
+For a tame character $\tw$, $x$ in \leanname{D.Translations} and $j<m$:
+\leanname{schrodingerOpAtN ϑ j directDatum}$(\text{\leanname{D.translateDatum x j}})\in
+\mathcal{R}_j(\delta_j,\delta_{j+1};\Nlev^{fb})$ at the prime $\Nlev$.
+\end{lemma}
+
+\begin{lemma}\lean{Data.gaugeLe_compositeLift_at_N}{New/UpperBound/Divisibility/ValuationAtLevel}\label{lean:gaugeLe_compositeLift_at_N}
+\label{lem:p4-atN}
+Let $\tw$ be a twist, $\Psi$ a chain datum for $\tw$, and $\varphi$ a ramified source form whose
+underlying form lies in \leanname{D.upIntegralForms}. Then, at the prime $\Nlev$,
+$\norm{\operatorname{cl}_{\tw,\Psi}(\varphi)}_{1}\le\Nlev^{2mfb}$.
+\end{lemma}
+
+\begin{proof}[Proofs]
+Lemma~\ref{lem:p4-direct}: each double lift with a glued datum is rewritten by
+\leanref{IsSplitLevel.doubleLiftGluing_eq_sum_schrodingerOpAt}, and the lift
+\leanname{D.liftAtN ϑ j v} satisfies the lift law \textup(\leanref{IsSplitLevel.LiftLaw}\textup) with
+a unit $\gamma_j$ \textup(\leanname{liftLaw_liftAtN}\textup); on forms that are ramified in the
+sense of the lift laws \textup(a ramified source form is one,
+\leanname{mem_ramified_of_mem_ramifiedSourceForms}\textup),
+\leanref{IsSplitLevel.compUpTo_gluedLift_eq_smul} gives the identity with $c$ the product over
+$i<\hyp+1$ of \leanname{gluedFactor}$(i)$, a number of primitive vectors and the units
+$\gamma_l$, $l<2i+2$. The $\gamma_l$ have $\Nlev$-adic norm at most $1$, and
+$\norm{\iota_N\,\text{\leanname{gluedFactor}}(i)}\le\Nlev^{2fb}$
+\textup(\leanname{norm_gluedFactor_le}\textup); $mfb=2fb(\hyp+1)$.
+Lemma~\ref{lem:p4-direct-raises}: the base points are moved into the datum, and
+\leanname{schrodingerOpAt_directDatum_mem_raises} gives the same bound at the base points $1$:
+choose $\delta\in\OKf$ that lies in every induced prime $w_\sigma$ above $\Nlev$ and has
+$\norm{\iota_N(\bar\delta\,d)}\ge1$ \textup(\leanname{exists_mem_inducedPlace_one_le_norm}: $\delta$
+is a generator of $\OKf$ minus a natural number, and $\Nlev\nmid d$\textup). The datum times
+$c'=\Nm(\Nlev)^{\nj{j+1}\nj{j}}$ is a combination, with coefficients integral at $\Nlev$, of
+translates that are standard data for $\delta$ in the sense of
+\leanname{standardData (D.homX j) δ} \textup(\leanname{projOn_translateDatum_mem_standardData},
+\leanname{isAdmissibleCombination_schrodingerOp_of_reduction}; the second lemma is applied with
+the element $\bar\delta$, which lies in every prime of $\Sigma_N$ because $\delta$ lies in every
+induced prime\textup). A standard datum for $\delta$ lies in $\mathcal{R}_j(1,1;C)$ with
+$C=\bigl(\norm{\iota_N c}/\norm{\iota_N(\bar\delta\,d)}\bigr)^{\beta}$, $c$ the conjugate of
+\leanname{D.piMBar} and $\beta$ the number of boxes of
+\leanname{mem_raises_of_standardData}, and $C\le1$ because
+$\norm{\iota_Nc}\le1\le\norm{\iota_N(\bar\delta\,d)}$. Dividing by $c'$ costs
+$\norm{\iota_N c'}^{-1}=\Nlev^{2f\nj{j+1}\nj{j}}$ \textup(\leanname{smul_mem_raises}\textup),
+and $2f\,\nj{j+1}\nj{j}\le fb$ \LOG.
+Lemma~\ref{lem:p4-atN}: put $\psi=\mathrm{Up}^{\hyp+1}\varphi$, a source form with
+$\norm{\psi}_{\delta_0}\le1$. By Lemma~\ref{lem:p4-direct} and linearity,
+$\operatorname{cl}_{\tw,\Psi}(\varphi)$ is the restriction to $\Ysp{m}$ of $c$ times the
+combination of chains with the data \leanname{schrodingerOpAtN ϑ j directDatum} of the translate
+data, applied to $\psi$. The row \leanname{IsWeakChainDatum.gaugeLe_chain} of
+Table~\ref{tab:p4-gauge} is applied with $p=\Nlev$, the operators
+$t_j={}$\leanname{schrodingerOpAtN ϑ j directDatum} and the base points $d_j=\delta_j$. Its
+hypotheses hold: a chain datum is a weak chain datum; $\Nlev$ is prime to $\NmQ$; the operator
+$t_j$ commutes with $\omega_j(a,b)$ on every datum, for $a\in{}$\leanname{D.levelX j} and
+$b\in{}$\leanname{D.levelX (j+1)} \textup(\leanname{omega_schrodingerOpAtN_directDatum}: in bases
+of the lattices of $\Xsp{j}$ and $\Xsp{j+1}$ the parts of $a$ and $b$ at $\Sigma_N$ are mirabolic
+modulo $\Nlev$, and the direct datum, the indicator of the integral matrices whose last column is
+the last basis vector modulo $\Nlev$, is invariant under them\textup); the exponents $r_j=fb$ are
+those of Lemma~\ref{lem:p4-direct-raises}; and $\norm{\psi}_{\delta_0}\le1$. This gives
+the gauge bound $\Nlev^{mfb}$ at $\delta_m$; the point $\delta_m$ has the diagonal form required
+by \leanname{GaugeLe.restrictToY_of_diag}; and $\norm{\iota_N c}\le\Nlev^{mfb}$.
+\end{proof}
+
+\subsubsection*{The colength at $\Nlev$}
+File \leanfile{New/UpperBound/Divisibility/ColengthAtLevel} (292 lines; ``The colength of source
+forms at $p=N$'').
+
+\begin{lemma}\lean{Data.exists_colengthDvd_upIntegralForms_pow}{New/UpperBound/Divisibility/ColengthAtLevel}\label{lean:exists_colengthDvd_upIntegralForms_pow}
+\label{lem:p4-colengthN}
+There exists a natural number $e$ with $e\le m\cdot f\cdot b\cdot\dim_{\C}\mathcal{S}$ such that
+the colength of \leanname{D.upIntegralForms} in \leanname{integralFormsAt D.SourceForm 1} divides
+$\Nlev^{e}$ \textup(in the sense of \leanref{ColengthDvd}, over $\Oio[\iota_N]$\textup).
+\end{lemma}
+
+\begin{proof}
+Let $\delta_0^\vee=\delta_0\cdot d_0(\Sigma_N)^{-1}$ with
+$d_0(\Sigma_N)={}$\leanname{embedGL}$(\text{\leanname{diagN}}\ \ldots\ \Sigma_N)$. The operator
+$\mathrm{Up}$ maps the source forms integral at $\delta_0$ into those integral at $\delta_0^\vee$
+\textup(\leanname{upOperator_mem_integralFormsAt}\textup), and the colength of the forms integral
+at $\delta_0$ in those integral at $\delta_0^\vee$ divides $\Nlev^{l}$
+\textup(\leanname{colengthDvd_integralFormsAt_diagPointN}\textup), where $l$ is
+\leanname{D.sumDegreeOf} at the last index: the sum over the classes of \leanname{D.levelX 0}, the
+Weyl indices $i$ and the places $\tau$ of \leanname{tableauWeight i τ u}, which does not depend on
+the index $u$ of $\Xsp{0}$. Write $\mathcal{A}_1$, $\mathcal{A}^{L}$, $\mathcal{A}^{\vee}$ for the
+source forms integral at $1$, $\delta_0$, $\delta_0^\vee$. By induction on $i$ the preimage of
+$\mathcal{A}^{L}$ under $\mathrm{Up}^{i}$ has colength dividing $\Nlev^{l(i+1)}$ in
+$\mathcal{A}_1$ \textup(\leanname{colengthDvd_comap_upOperator_pow}\textup). For $i=0$:
+$\mathcal{A}_1\subseteq\mathcal{A}^{\vee}$ \textup(\leanname{integralFormsAt_one_le}\textup), so
+the colength of $\mathcal{A}^{L}$ in $\mathcal{A}_1$ divides $\Nlev^{l}$, as that of
+$\mathcal{A}^{L}$ in $\mathcal{A}^{\vee}$ does \textup(\leanname{ColengthDvd.comap} along the identity\textup). For the step:
+the preimage of $\mathcal{A}^{L}$ under $\mathrm{Up}^{i}$ lies in the preimage of
+$\mathcal{A}^{\vee}$ under $\mathrm{Up}^{i+1}$, because $\mathrm{Up}$ maps $\mathcal{A}^{L}$ into
+$\mathcal{A}^{\vee}$; in it the preimage of $\mathcal{A}^{L}$ under $\mathrm{Up}^{i+1}$ has
+colength dividing $\Nlev^{l}$ \textup(\leanname{ColengthDvd.comap} along
+$\mathrm{Up}^{i+1}$\textup); and colengths multiply along the chain
+\textup(\leanname{ColengthDvd.trans}\textup). Take $i=\hyp+1$; then
+$e=l(\hyp+2)$, and $k\,l\le\dim_\C\mathcal{S}\cdot fa$ \textup(\leanname{mul_sumDegreeOf_le}\textup)
+with $(\hyp+2)\,a\le m\,b\,k$ \LOG\ gives the bound.
+\end{proof}
+
+\noindent\notread{The head note of the file says of
+\leanname{colengthDvd_span_pow_monomials} that this case ``is not used later''.}
+
+\subsubsection*{The local theorem}
+File \leanfile{New/UpperBound/Divisibility/LocalDivisibility} (528 lines; ``The divisibility of
+the composite lift at each prime''). The \emph{allowed loss} $\errl[p]^{\circ}$ at a natural number
+$p$ \textup(Definition~\ref{def:p4-allowedloss}\textup) is $2\operatorname{loss}(p)$ if $p$ is a
+prime below $\xone$ with $\chiK(p)\ne1$, is $2mfb$ if $p=\Nlev$ and the first case does not hold,
+and is $0$ otherwise.
+
+\begin{lemma}\lean{GaugeLe.zpow_neg_smul}{New/UpperBound/Divisibility/LocalDivisibility}
+\label{lem:p4-zpow}
+Let $\varphi$ be an algebraic form \textup(of any weight, on any index set, over a CM field with
+chosen embeddings\textup), $p$ a prime with $\iota_p$, $d$ a base point, $r$ a real number and
+$\beta$ an integer with $\beta\le-r$. If $\norm{\varphi}_{d}\le p^{r}$, then
+$\norm{p^{-\beta}\cdot\varphi}_{d}\le1$, where $p^{-\beta}$ is the integer power of the complex
+number $p$.
+\end{lemma}
+
+\begin{proof}
+$\norm{\iota_p(p^{-\beta})}=p^{\beta}$, the gauge is homogeneous \textup(\leanname{GaugeLe.smul}\textup),
+and $p^{\beta+r}\le1$ \textup(\leanname{GaugeLe.rpow_mono}\textup).
+\end{proof}
+
+\begin{proposition}\lean{Data.IsWeakChainDatum.gaugeLe_restrictedChain_one}{New/UpperBound/Divisibility/LocalDivisibility}\label{lean:IsWeakChainDatum.gaugeLe_restrictedChain_one}
+\leanalso{Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum}{New/UpperBound/Divisibility/LocalDivisibility}\label{lean:IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum}
+\leanalso{Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark}{New/UpperBound/Divisibility/LocalDivisibility}\label{lean:IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark}
+\label{prop:p4-threecases}
+Let $p$ be a prime with $\iota_p$, $\tw$ a twist with $p$ prime to $\NmQ$, $\Psi$ a weak chain
+datum for $\tw$, and $v\in\mathcal{M}$ an integral source form.
+\begin{enumerate}
+\item If $p\ne\Nlev$ and $p\ne d$, then $\norm{\operatorname{rc}_{\tw,\Psi}(v)}_{1}\le1$.
+\item If $p$ is small non-split, then
+$\norm{\operatorname{rc}_{\tw,\Psi}(v)}_{1}\le
+p^{\,m\cdot C_p(\emptyset)+\operatorname{loss}(p)-\gain[p]}$.
+\item If $\Lambda$ is a full mark, then
+$\norm{\operatorname{rc}_{\tw,\Psi}(Y_\Lambda^{\,m}v)}_{1}\le p^{\,2\operatorname{loss}(p)-\gain[p]}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All three use \leanname{IsWeakChainDatum.gaugeLe_restrictedChain_of_mem_raises}: for $p\ne\Nlev$,
+if the translate data of $\Psi$ lie in $\mathcal{R}_j(1,1;p^{r_j})$ for all $j$, then
+$\norm{\operatorname{rc}_{\tw,\Psi}(v)}_1\le p^{\sum_{j<m}r_j}$ \textup(from the rows
+\leanname{IsWeakChainDatum.gaugeLe_chain} and \leanname{GaugeLe.restrictToY} of
+Table~\ref{tab:p4-gauge} with $t_j=1$, for which the commutation hypothesis is empty, and
+$d_j=1$\textup).
+(1) The translate data are standard for $\delta={}$\leanname{D.piMBar}
+\textup(first row of Table~\ref{tab:p4-gauge}\textup), and
+\leanname{mem_raises_of_standardData} gives the factor
+$\bigl(\norm{\iota_p\bar\delta}/\norm{\iota_p(\bar\delta\,d)}\bigr)^{\beta}$, the scale of the
+kernel being $\bar\delta$ times the jet scale; this is $1$, so $r_j=0$, because $d$ is a unit at
+$p$.
+(2) $p\nmid\Mlev\Nlev$, the translate data are standard for $\delta=1$, and
+\leanname{mem_raises_neg_divisibilityBound} \textup(for $\chiK(p)\ne1$, a datum in
+\leanname{standardData (D.homX j) 1} lies in $\mathcal{R}_j(1,1;p^{-\delta_p(j,\emptyset)})$, by
+\leanref{Parameters.mem_raises_predictedDivisibility}\textup) gives $r_j=-\delta_p(j,\emptyset)$;
+by Lemma~\ref{lem:p4-le-divbound} with $S=\emptyset$,
+$-\delta_p(j,\emptyset)\le C_p(\emptyset)+(\operatorname{loss}(p)-\gain[p])/m$; here
+$f(\logb)^{2}(a/p)\le\operatorname{loss}(p)$ \textup(\leanname{le_loss}\textup) is used.
+(3) By Theorem~\ref{thm:p4-heckepow} the exponent is
+$\sum_{j<m}(\#\Lambda\,\nu_p+\text{\leanname{liftLoss}}(\Lambda,j))$. For each $j$,
+Lemma~\ref{lem:p4-le-divbound} with $S=\mathrm{P}(\Lambda)$, where the collision sum vanishes and
+$v(\pi_p)=1$, gives $-\delta_p(j,\mathrm{P}(\Lambda))\le-\gain[p]/m-\#(\Phia\cap\mathrm{P}(\Lambda))
+\,a/\xone+\operatorname{loss}(p)/m$ \textup(again with \leanname{le_loss}\textup), and \eqref{eq:p4-transfer} bounds the rest by
+$\operatorname{loss}(p)/m+\#(\Phia\cap\mathrm{P}(\Lambda))\,a/\xone$. The two terms with $a/\xone$
+cancel, and the summand is at most $(2\operatorname{loss}(p)-\gain[p])/m$.
+\end{proof}
+
+\begin{theorem}\lean{Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow}{New/UpperBound/Divisibility/LocalDivisibility}\label{lean:IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow}
+\label{thm:p4-prodonto}
+Let $p$ be a prime with $\iota_p$ and $\Lambda$ a marked set. Then
+\leanname{IsOntoUpToColength}$\bigl(p,\mathcal{M},j_p,Y_\Lambda^{\,m},
+\operatorname{loss}(p)\cdot\dim_\C\mathcal{S}\bigr)$ holds: $Y_\Lambda^{\,m}(\mathcal{M})\subseteq
+\mathcal{M}$, and there is a natural number $c\le\operatorname{loss}(p)\cdot\dim_\C\mathcal{S}$
+such that the colength of $Y_\Lambda^{\,m}(\mathcal{M})+p^{j_p}\mathcal{M}$ in $\mathcal{M}$ divides
+$p^{c}$. Here $j_p=\lceil m\cdot(2fa/p)\rceil$ \textup(\leanname{D.collisionExponent p}\textup).
+\end{theorem}
+
+\begin{proof}
+By \leanname{IsOntoUpToColength.prod} over the list of $m$ copies of the elements of $\Lambda$,
+with Theorem~\ref{thm:p4-markop} at $j_0=j_p$ for each factor, the costs add to
+$m\sum_{l\in\Lambda}\bigl(12A_l/(mp)+j_p/(m^{2}f)\bigr)\cdot\dim_\C\mathcal{S}$. Since
+$\sum_lA_l\le af$, $\#\Lambda\le f$ and $j_p\le2mfa/p+1$, the sum is at most
+$(14fa+p/m)/p\le f(\logb)^{2}a/p\le\operatorname{loss}(p)$ \LOG\
+\textup(\leanname{IsMarked.mul_sum_heckeScalingExponent_le_loss}\textup).
+\end{proof}
+
+\begin{lemma}\lean{Data.IsChainDatum.gaugeLe_compositeLift_of_isFullMark}{New/UpperBound/Divisibility/LocalDivisibility}\label{lean:IsChainDatum.gaugeLe_compositeLift_of_isFullMark}
+\label{lem:p4-fullmark-gauge}
+Let $p$ be a prime with $\iota_p$, $\tw$ a twist with $p$ prime to $\NmQ$, $\Psi$ a chain datum
+for $\tw$, $\Lambda$ a full mark, and $\varphi$ a source form in
+$Y_\Lambda^{\,m}(\mathcal{M})+p^{j_p}\mathcal{M}$. Then
+$\norm{\operatorname{cl}_{\tw,\Psi}(\varphi)}_{1}\le p^{\,2\operatorname{loss}(p)-\gain[p]}$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:p4-weak} replaces the composite lift by a restricted chain. Write
+$\varphi=Y_\Lambda^{m}u+p^{j_p}v$ with $u,v\in\mathcal{M}$. The first term is
+Proposition~\ref{prop:p4-threecases}(3). For the second,
+$m\,C_p(\emptyset)\le j_p$ \textup(collisions have $e\ge1$, so $C_p(\emptyset)\le2fa/p$\textup),
+and Proposition~\ref{prop:p4-threecases}(2) with the factor $\norm{\iota_p p^{j_p}}=p^{-j_p}$
+gives the exponent $\operatorname{loss}(p)-\gain[p]$; the gauge of a sum is at most the maximum
+\textup(\leanname{GaugeLe.add}\textup).
+\end{proof}
+
+\begin{theorem}\lean{Data.exists_colengthDvd_gaugeLe_compositeLift}{New/UpperBound/Divisibility/LocalDivisibility}\label{lean:exists_colengthDvd_gaugeLe_compositeLift}
+\label{thm:p4-oneprime}
+Let $p$ be a prime with $\iota_p$. There exist a natural number $l$ and an
+$\Oio[\iota_p]$-submodule $S$ of $\mathcal{S}$ such that
+\begin{enumerate}
+\item $l\le\errl[p]^{\circ}\cdot\dim_\C\mathcal{S}$;
+\item the colength of $S$ in $\mathcal{M}$ divides $p^{l}$ \textup(\leanref{ColengthDvd}\textup);
+\item for every twist $\tw$ and every finitely supported $\Psi$ on \leanname{D.Translations}: if
+$\Psi$ is a chain datum for $\tw$ and $p$ is prime to $\NmQ$, then for every $\varphi\in S$ that is
+a ramified source form, $\norm{\operatorname{cl}_{\tw,\Psi}(\varphi)}_{1}\le
+p^{\,\errl[p]^{\circ}-\gain[p]}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+There are four cases.
+\begin{enumerate}
+\item $p\ne\Nlev$, and $\chiK(p)=1$ or $\xone\le p$. Then $\errl[p]^{\circ}=0$ and $\gain[p]=0$
+\textup(\leanname{gain_eq_zero}\textup); also $p\ne d$, since $d<\xone$ \LOG\ and $\chiK(d)\ne1$.
+Take $l=0$ and $S=\mathcal{M}$; Lemma~\ref{lem:p4-weak} and
+Proposition~\ref{prop:p4-threecases}(1).
+\item $p<\xone$, $\chiK(p)\ne1$, $p$ not exceptional. Then $\errl[p]^{\circ}=2\operatorname{loss}(p)$;
+take $l=0$, $S=\mathcal{M}$; Lemma~\ref{lem:p4-weak},
+Proposition~\ref{prop:p4-threecases}(2) and $m\,C_p(\emptyset)\le\operatorname{loss}(p)$
+\textup(\leanname{mul_collisionSum_le_loss}\textup).
+\item $p<\xone$, $\chiK(p)\ne1$, $p$ exceptional. A full mark $\Lambda$ exists
+\textup(Lemma~\ref{lem:p4-fullmark}\textup). Take $S=Y_\Lambda^{\,m}(\mathcal{M})+p^{j_p}\mathcal{M}$
+and $l$ from Theorem~\ref{thm:p4-prodonto}; the gauge bound is
+Lemma~\ref{lem:p4-fullmark-gauge}.
+\item $p=\Nlev$. Then $\errl[p]^{\circ}=2mfb$ and $\gain[\Nlev]=0$, since $\xone\le\Nlev$ \LOG. Take
+$S$ the source forms whose underlying form lies in \leanname{D.upIntegralForms}, and $l=e$ from
+Lemma~\ref{lem:p4-colengthN} \textup(transported by \leanname{ColengthDvd.comap}\textup); the
+gauge bound is Lemma~\ref{lem:p4-atN}.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}\lean{Data.exists_err_gaugeLe_compositeLift}{New/UpperBound/Divisibility/LocalDivisibility}\label{lean:exists_err_gaugeLe_compositeLift}
+\label{thm:p4-err}
+Let $\Dat$ be data for the parameters $\Par$. There exists a function $\errl[]\colon\N\to\R$,
+$p\mapsto\errl[p]$, such that
+\begin{enumerate}
+\item[\textup{(a)}] $0\le\errl[p]$ for every natural number $p$;
+\item[\textup{(b)}] for every natural number $p\ne\Nlev$: if $\chiK(p)=1$ or $\xone\le p$, then
+$\errl[p]=0$;
+\item[\textup{(c)}] for every finite set $U$ of natural numbers,
+$\sum_{p\in U}\errl[p]\cdot\log p\le\errunit$;
+\item[\textup{(d)}] for every natural number $p$ that is prime and every $\iota_p\colon\C\to\Cp$,
+there exist a natural number $l$ and an $\Oio[\iota_p]$-submodule $S$ of $\mathcal{S}$ with
+\begin{enumerate}
+\item[\textup{(i)}] $l\le\errl[p]\cdot\dim_\C\mathcal{S}$;
+\item[\textup{(ii)}] $S\le\mathcal{M}_{\iota_p}\cap\mathcal{S}^{\mathrm{ram}}$, where
+$\mathcal{S}^{\mathrm{ram}}$ is the space of ramified source forms regarded as an
+$\Oio[\iota_p]$-module;
+\item[\textup{(iii)}] the colength of $S$ in $\mathcal{M}_{\iota_p}\cap\mathcal{S}^{\mathrm{ram}}$
+divides $p^{l}$ \textup(\leanref{ColengthDvd}\textup);
+\item[\textup{(iv)}] for every twist $\tw$ and every finitely supported $\Psi$ on
+\leanname{D.Translations}: if $\Psi$ is a chain datum for $\tw$ and $p$ is prime to $\NmQ$, then
+for every $\varphi\in S$,
+$\norm{\operatorname{cl}_{\tw,\Psi}(\varphi)}_{1}\le p^{\,\errl[p]-\gain[p]}$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The witness is the allowed loss, $\errl[p]=\errl[p]^{\circ}$. (a) Each case of the definition is
+non-negative. (b) Under the hypothesis $p$ is not a prime below $\xone$ with $\chiK(p)\ne1$, and
+$p\ne\Nlev$. (c) is Lemma~\ref{lem:p4-sumloss}. (d) Take $l$ and $S_0$ from
+Theorem~\ref{thm:p4-oneprime} and put
+$S=(\mathcal{M}\cap\mathcal{S}^{\mathrm{ram}})\cap S_0$; the colength statement follows from that
+of $S_0$ in $\mathcal{M}$ by \leanname{ColengthDvd.comap} along the inclusion, and (iv) holds
+because the elements of $S$ are ramified.
+\end{proof}
+
+\begin{remark}\label{rem:p4-err}
+In Section~\ref{sec:p1} the errors $\errl[p]$ are the choice \leanname{D.divisibilityError} of a
+function with the properties (a)--(d); the proof shows that the allowed loss is one such function,
+and the later text uses only (a)--(d). In (c) the sum is over an arbitrary finite set of natural
+numbers, with $\log0=0$. Statement (iv) is a bound for the gauge at the base point $1$ and for
+twists whose modulus is prime to $p$; it holds for a zero composite lift, and nothing in (d)
+asserts that $S\ne0$ beyond the colength bound (iii).
+\end{remark}
+
+% ---------------------------------------------------------------------
+\subsection{Local prime sums, short forms, class counts, the archimedean size}\label{ssec:p4-size}
+
+\subsubsection*{Prime-by-prime measures}
+File \leanfile{New/UpperBound/Size/ShortColumns} (1017 lines; ``Prime-by-prime divisibility
+measures; short forms span the ramified source forms''). In the next two definitions $p$ is any
+natural number; it is not assumed prime.
+
+\begin{definition}\lean{Data.localPrimeSum}{New/UpperBound/Size/ShortColumns}
+\leanalso{Data.localPrimeSumTotal}{New/UpperBound/Size/ShortColumns}
+\leanalso{Data.gain}{New/UpperBound/Size/ShortColumns}\label{def:p4-localsums}
+Let $v(\pi_p)=\tfrac12$ if $p=d$ and $1$ otherwise \textup(\leanname{piPrimeValuation}\textup),
+and let $I_p$ be the set of natural numbers $e>0$ such that $p=d$, or $\chiK(p)=-1$ and $e$ is
+odd \textup(\leanname{positivePartnerExponents}; both in
+\leanfile{Lib/CM/FormalGroup/PrimeNotation}\textup). For a real number $y$ and an infinite place
+$\sigma$ of $\fE$,
+\[
+  \locsum[p](y,\sigma)=v(\pi_p)\cdot\sum_{e\in\N}\ [e\in I_p]\,
+  \pospart{\frac{y}{p^{e}}-\wt(-p^{e}\sigma)},\qquad
+  \locF[p]=\sum_{\sigma}\locsum[p](\wt(\sigma),\sigma),
+\]
+\[
+  \gain[p]=m\cdot\Bigl(\sum_{\tau\in\Phia}\locsum[p](a,\tau)+k\cdot\locF[p]\Bigr).
+\]
+The sum over $e$ is an infinite sum \textup(value $0$ if not summable\textup), and
+$-p^{e}\sigma$ is the product of $\sigma$ with the place named by the integer $-p^{e}$
+\textup(the identity place if $p^{e}$ is not prime to $\qo$\textup).
+\end{definition}
+
+\begin{definition}\lean{Data.IsExceptional}{New/UpperBound/Size/ShortColumns}
+\label{def:p4-classes}
+For a natural number $p$:
+\begin{enumerate}
+\item $p$ is \emph{small non-split} \textup(\leanname{D.IsSmallNonsplit p}\textup) if $p<\xone$
+and $\chiK(p)\ne1$;
+\item $r_p={}$\leanname{Nat.clog p m} \textup(\leanname{D.ceilLogLifts p}; for $p\ge2$ the least
+$r$ with $m\le p^{r}$, and $0$ for $p\le1$\textup); $o_0(p)$ is the order of the class modulo
+$\qz$ of the place named by $-p$ \textup(\leanname{D.o₀ p}\textup);
+$\nu_p=r_p\cdot f\cdot(\nj{m}+r_p)$ \textup(\leanname{D.transferExponent p}\textup);
+$j_p=\lceil m\cdot(2fa/p)\rceil$ \textup(\leanname{D.collisionExponent p}\textup);
+\item \leanname{D.IsPlusMinusOneModLifts p} is: $m\mid p-1$ or $m\mid p+1$ \textup(with $p-1$
+truncated\textup); the \emph{loss} is $\operatorname{loss}(p)=f\,(\logb)^{2}\cdot\bigl((a/p)\cdot
+\mu_p\bigr)$ with $\mu_p=m$ if \leanname{D.IsPlusMinusOneModLifts p} and $\mu_p=1$ otherwise
+\textup(\leanname{D.loss p}\textup);
+\item $p$ is \emph{exceptional} \textup(\leanname{D.IsExceptional p}\textup) if all four of the
+following hold: $\chiK(p)=-1$; not \leanname{D.IsPlusMinusOneModLifts p}; $o_0(p)$ is odd;
+$o_0(p)\le r_p$;
+\item for a finite set $S$ of places, a \emph{collision} outside $S$ is a pair $(\tau,e)$ with
+$e\in I_p$, $\tau\in\Phia\setminus S$ and $-p^{e}\tau\in\Phia\setminus S$
+\textup(\leanname{D.IsCollision p S τ e}\textup), and the \emph{collision sum} is
+$C_p(S)=\sum_{\tau}\sum_{e\in\N}[(\tau,e)\text{ is a collision outside }S]\cdot a/p^{e}$
+\textup(\leanname{D.collisionSum p S}\textup).
+\end{enumerate}
+\end{definition}
+
+The guide describes an exceptional prime as \notread{``an inert prime $p\not\equiv\pm1$ mod $m$
+for which the place $-p^{e}$ is an a-place for some odd $e$ with $p^{e-1}<m$''} and the local
+prime sum as \notread{the part at $p$ of the prime sum divided by $2\log p$}; the Lean definitions
+are the conjunction (4), for any natural number $p$, and the formula of
+Definition~\ref{def:p4-localsums}, whose relation to $\sfin$ is Lemma~\ref{lem:p4-primesum}.
+
+\subsubsection*{Short forms and ramified source forms}
+
+\begin{definition}\lean{IsShort}{New/UpperBound/Size/ShortColumns}\label{def:p4-short}
+Let $\varphi$ be an algebraic form of weight $(c,e)$ on a finite index set $n$ over a CM field with
+chosen embeddings, and $B$ a real number. Then $\varphi$ is \emph{$B$-short}
+\textup(\leanname{IsShort B φ}\textup) if
+\begin{enumerate}
+\item for every prime $p$ and every $\iota_p$, $\norm{\varphi}_{1}\le1$; and
+\item for every ring automorphism $\sigma$ of $\C$ and every $g\in\Gf(n)$,
+\leanname{weylNormSq}$(\sigma\circ\varphi(g))\le B$.
+\end{enumerate}
+\end{definition}
+
+Here \leanname{weylNormSq ξ}${}=\re(\xi^{*}G\xi)$ for the integer Gram matrix $G$ of the Weyl module
+\textup(\leanfile{Lib/GLn/SchurModule/GramMatrix}\textup).
+
+\begin{lemma}\lean{span_isShort_eq_top}{New/UpperBound/Size/ShortColumns}\label{lem:p4-shortspan}
+Let $\fE'$ be a CM field with chosen embeddings and $f'$ infinite places, $n$ a nonempty finite
+index set, $(c,e)$ a weight, and $K$ a level of $\Gf(n)$ that is free: $\Gamma\cap gKg^{-1}=1$ for
+every $g$ \textup($\Gamma$ the rational points of the standard space\textup). Let $N_0\ne0$ be a
+natural number whose image in the ring of integers of $\fE'$ lies in the different of $\fE'$ over
+$\Z$, let $M_0$ be a natural number with $\#n\cdot f'+\sum_\tau\sum_{h<\#n}h\,c(\tau,h)\le M_0$,
+and let $B$ be a real number with $\bigl(6N_0(f'\,\#n)^{2}\bigr)^{6M_0}\le B$. Then the complex
+span of the $B$-short forms of level $K$ is the whole space of algebraic forms of weight $(c,e)$
+and level $K$.
+\end{lemma}
+
+\begin{proof}
+A form of free level is a sum of delta forms at representatives of the classes. For each $g$,
+\leanname{exists_short_basis_stdSpace}
+\textup(\leanfile{Lib/Adelic/Reduction/FirstMinimumShortBases}\textup) gives $Y(g)\in\GL_n(\fE')$
+with $g^{-1}Y(g)$ integral and all conjugates of all entries at most
+$c_0=6N_0(f'\#n)^{2}$ \textup(\leanname{shortBasisConst}\textup). Let $A$ be the action of $Y(g)$
+on the Weyl module, with the determinant factors of the weight. For a vector $y$ of roots of
+unity, the delta form at $g$ with value $A\cdot\text{\leanname{weylEval}}\,y$ is $B$-short: its
+gauge is at most $1$ at every prime because $g^{-1}Y(g)$ is integral, and its conjugates have
+squared norm at most $c_0^{6M_0}$. These vectors span the Weyl module
+\textup(\leanname{GL.ext_weylEval}\textup), and $A$ is invertible.
+\end{proof}
+
+The docstring of the lemma does not state that $n$ is nonempty; the Lean statement has the
+instance \leanname{[Nonempty n]}.
+
+\begin{choice}\lean{Data.scalingGenerator}{New/UpperBound/Size/ShortColumns}\label{ch:p4-scaling}
+For every prime $w$ dividing $\piN$ fix an element $z_w$ of the unitary group
+\leanname{unitary (𝔸f D.E)} of the finite adeles with the properties of
+\leanname{D.exists_isScalingAt_valuation_pow_iff}: $z_w$ is integral; its component at every finite
+place $u$ with $u\ne w$ and $\bar u\ne w$ is $1$; and for every natural number $i$, the component
+$(z_w)_w$ satisfies $v\bigl((z_w)_w^{\,i}-1\bigr)<1$ if and only if $\Nlev-1$ divides $i$.
+\end{choice}
+
+\begin{definition}\lean{Data.ramifiedSourceForms}{New/UpperBound/Size/ShortColumns}
+\label{def:p4-ramified}
+Let \leanname{D.centralRep} be the representation of \leanname{unitary (𝔸f D.E)} on $\mathcal{S}$
+by translation by scalar matrices. The space of \emph{ramified source forms} is
+\[
+  \mathcal{S}^{\mathrm{ram}}=\bigcap_{w\mid\piN}\ker\Bigl(\sum_{0\le i<\Nlev-1}
+  \text{\leanname{D.centralRep}}(z_w)^{i}\Bigr)\ \subseteq\ \mathcal{S}.
+\]
+\end{definition}
+
+\begin{lemma}\lean{Data.ramifiedSourceForms_eq_range}{New/UpperBound/Size/ShortColumns}\label{lean:ramifiedSourceForms_eq_range}
+\leanalso{Data.le_finrank_ramifiedSourceForms}{New/UpperBound/Size/ShortColumns}\label{lean:le_finrank_ramifiedSourceForms}
+\leanalso{Data.f_div_N_sub_one_le}{New/UpperBound/Size/ShortColumns}\label{lean:f_div_N_sub_one_le}\label{lem:p4-ramified}
+\begin{enumerate}
+\item $\mathcal{S}^{\mathrm{ram}}$ is the range of the endomorphism
+$\prod_{w\mid\piN}\bigl(1-\text{\leanname{D.centralRep}}(z_w)\bigr)$ of $\mathcal{S}$
+\textup(\leanname{D.ramifyingOp univ}\textup).
+\item $\bigl(1-f/(\Nlev-1)\bigr)\cdot\dim_\C\mathcal{S}\le\dim_\C\mathcal{S}^{\mathrm{ram}}$
+\textup(real numbers\textup).
+\item $f/(\Nlev-1)\le(b^{8})^{-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\text{\leanname{D.centralRep}}(z_w)^{\Nlev-1}=1$, because $z_w^{\Nlev-1}$ lies in the level
+\leanname{D.levelX 0}; then \leanname{iInf_ker_sum_pow_eq_range}. (2) The kernel of
+$1-\text{\leanname{D.centralRep}}(z_w)$ consists of forms of a level in which
+\leanname{D.levelX 0} has index at least $\Nlev-1$, so its dimension is at most
+$\dim\mathcal{S}/(\Nlev-1)$; there are $f$ primes dividing $\piN$, and rank--nullity gives the
+claim. (3) $f\le b$ and $b^{9}+1\le\Nlev$ \LOG.
+\end{proof}
+
+\begin{theorem}\lean{Data.span_isShort_ramifiedSourceForms_eq_top}{New/UpperBound/Size/ShortColumns}\label{lean:span_isShort_ramifiedSourceForms_eq_top}
+\label{thm:p4-shortram}
+The complex span of the set of ramified source forms $\varphi$ whose underlying form is
+$\exp(\errunit)$-short is the whole space $\mathcal{S}^{\mathrm{ram}}$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:p4-shortspan} for the index set of $\Xsp{0}$ \textup(of cardinality $k$\textup),
+the free level \leanname{D.levelX 0}, $N_0=\qo d$ \textup(in the different by
+\leanname{P.conductor_mem_differentIdeal}\textup) and $M_0=kf+fa$, the source forms that are
+$\exp(\errunit)/4^{f}$-short span $\mathcal{S}$ \textup(\leanname{Data.span_isShort_eq_top}; the
+size condition $4^{f}(6\qo d(fk)^{2})^{6(kf+fa)}\le\exp(\errunit)$ is \LOG\textup). Each factor
+$1-\text{\leanname{D.centralRep}}(z_w)$ maps $B$-short forms to $4B$-short forms
+\textup(\leanname{isShort_ramifyingOp}\textup), so the operator of
+Lemma~\ref{lem:p4-ramified}(1) maps the spanning set into the $\exp(\errunit)$-short ramified
+forms, and its range is $\mathcal{S}^{\mathrm{ram}}$.
+\end{proof}
+
+\subsubsection*{Class counts}
+File \leanfile{New/UpperBound/Size/ClassCount} (190 lines; ``Explicit bound for the number of
+classes in the genus'').
+
+\begin{theorem}\lean{Space.card_stdClasses_le}{New/UpperBound/Size/ClassCount}\label{thm:p4-classcount}
+Let $\fE'$ be a CM field with chosen embeddings and $f'$ infinite places, $N_0\ne0$ a natural
+number whose image lies in the different of $\fE'$ over $\Z$, and $n$ a finite index set. Then the
+number of classes $\Gamma\backslash\Gf(n)/K_0$ of the standard level
+\textup(\leanname{Nat.card (StdClasses (stdLevel E n))}, which is $0$ for an infinite type\textup)
+is at most
+\[
+  \bigl(1+2c_0^{3}\bigr)^{4f'(\#n)^{2}},\qquad c_0=6N_0(f'\,\#n)^{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+For a class $g$ choose $Y_g$ as in the proof of Lemma~\ref{lem:p4-shortspan}, put
+$A_g=g^{-1}Y_g$, $G_g=Y_g^{*}Y_g$, and let $X_g$ be an entrywise approximation of $A_g^{-1}$ by
+elements of $\fE'$ with conjugates at most $(2f')^{2}N_0$. The $2(\#n)^{2}$ entries of $G_g$ and
+$G_gX_g$ are algebraic integers with all conjugates at most $c_0^{3}$, and they determine the
+class \textup(\leanname{Space.stdClasses_eq_of_gram_eq}\textup); the count of algebraic integers in
+a box is \leanname{Filling.encard_le_of_isIntegral_norm_le}
+\textup(\leanfile{New/Spanning/RemainingTerms/Box}\textup).
+\end{proof}
+
+\subsubsection*{Estimates}
+File \leanfile{New/UpperBound/Size/Estimates} (399 lines; ``Numerical inequalities between the
+parameters of the data'').
+
+\begin{definition}\lean{Data.smallNonsplitPrimes}{New/UpperBound/Size/Estimates}
+\leanalso{Data.allowedLoss}{New/UpperBound/Size/Estimates}\label{def:p4-allowedloss}
+\leanname{D.smallNonsplitPrimes} is the finite set of natural numbers $p<\lceil\xone\rceil$ that
+are prime with $\chiK(p)\ne1$. The \emph{allowed loss} at a natural number $p$ is
+\[
+  \errl[p]^{\circ}=\begin{cases}
+  2\operatorname{loss}(p)&\text{if }p\in\text{\leanname{D.smallNonsplitPrimes}},\\
+  2\,m\,f\,b&\text{if }p\notin\text{\leanname{D.smallNonsplitPrimes}}\text{ and }p=\Nlev,\\
+  0&\text{otherwise.}
+  \end{cases}
+\]
+\end{definition}
+
+\begin{lemma}\lean{Data.primeSum_eq_sum_localPrimeSum}{New/UpperBound/Size/Estimates}\label{lean:primeSum_eq_sum_localPrimeSum}
+\label{lem:p4-primesum}
+Let $U$ be a natural number with $\lceil\xone\rceil\le U$, $y\le a$ a real number and $\sigma$ an
+infinite place of $\fE$. Then
+$\sfin(y,\sigma)=\sum_{p<U,\ p\text{ prime}}2\,\locsum[p](y,\sigma)\cdot\log p$.
+\end{lemma}
+
+\begin{proof}
+The summand of $\sfin$ at $\nu$ vanishes for $\nu\ge\lceil\xone\rceil$, because
+$y/\nu\le a/\xone\le\wt$, and $\lceil\xone\rceil\le a$ \LOG; so $\sfin(y,\sigma)$ is the sum over
+all $\nu$. The summand is supported on prime powers, and
+$\Lambda(p^{e})(1-\chiK(p^{e}))=2\log p\cdot v(\pi_p)\,[e\in I_p]$ for a prime $p$ and $e\ge1$
+\textup(\leanname{localPrimeSum_eq_tsum}\textup).
+\end{proof}
+
+\begin{lemma}\lean{Data.sum_allowedLoss_mul_log_le}{New/UpperBound/Size/Estimates}\label{lean:sum_allowedLoss_mul_log_le}
+\label{lem:p4-sumloss}
+For every finite set $U$ of natural numbers, $\sum_{p\in U}\errl[p]^{\circ}\cdot\log p\le\errunit$.
+\end{lemma}
+
+\begin{proof}
+Put $T_0=4fa(\logb)^{2}\log\xone$. A small non-split prime $p$ with $m\nmid p\mp1$ has
+$2\operatorname{loss}(p)\log p\le T_0/p$. If $m\mid p\mp1$, then $p=mc\mp1$ with $1\le c\le p$ and
+$m\le\lfloor2p/c\rfloor$ \textup(\leanname{exists_mul_sub_one_eq_or_mul_add_one_eq}\textup), and
+the term is at most $T_0/c$. For $\Nlev$, $2mfb\log\Nlev\le T_0$ \LOG. Each $c\le\lfloor\xone\rfloor$
+is used for at most four numbers, so the sum is at most
+$4T_0\sum_{c\le\xone}1/c\le4T_0(1+\log\xone)\le\errunit$ \LOG.
+\end{proof}
+
+The file also contains the following bounds, used below and in Sections~\ref{sec:p5}
+and~\ref{sec:p8}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.65\textwidth}@{}}
+\caption{Further statements of \leanfile{New/UpperBound/Size/Estimates} and
+\leanfile{New/UpperBound/Size/ArchimedeanSize} (namespace \leanname{Data}).}\label{tab:p4-estimates}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement\\
+\midrule
+\endhead
+\leanname{card_stdClasses_le_exp_mul_log} & For a finite index set $n$ with $\#n\le2\nj{m}$, a
+natural number $G\ne0$ and a subgroup $K$ of $\Gf(n)$ containing the principal level of $G$: the
+number of classes of $K$ is at most $\exp\bigl(x^{29}(1+\log G)\bigr)$.\\
+\leanname{card_stdClasses_le_exp} & For $\#n\le\nj{m}$ and $K$ containing the principal level of
+$\piM\piN$: the number of classes of $K$ is at most $\exp(x^{30})$.\\
+\leanname{sqrt_weylNormSq_jetMap_le} & For a ring automorphism $\sigma$ of $\C$, $x$ in
+\leanname{D.Translations}, $j<m$, $g\in\Gf(\Xsp{j})$, $g'\in\Gf(\Xsp{j+1})$ and a vector $\xi$ of the
+Weyl module of $\Xsp{j}$, for the kernel of the trivial tame character: the square root of
+\leanname{weylNormSq} of $\sigma\circ\text{\leanname{jetMap}}\bigl(\omega_j(g,g')
+\,\text{\leanname{translateDatum x j}}\bigr)\xi$ is at most
+$\exp\bigl(x^{50}+\tfrac12\text{\leanname{rowSizeSum}}(j)\bigr)$ times that of $\sigma\circ\xi$.\\
+\bottomrule
+\end{longtable}
+
+\noindent Here \leanname{rowSizeSum}$(j)=\sum_\tau\sum_{i<\nj{j}}\sinf(\lambda_{j}(\tau,i))$,
+$\lambda_j(\tau,i)=\sum_{i<h<\nj{j+1}}c(\tau,h)$ the length of row $i$ of the diagram of
+$\Xsp{j+1}$ at $\tau$. With \leanname{chainSize}${}=m\bigl(\#\Phia\,\sinf(a)+
+k\sum_\tau\sinf(\wt(\tau))\bigr)$ the file proves
+\begin{align}
+  \textstyle\sum_{j<m}\text{\leanname{rowSizeSum}}(j)&\le\text{\leanname{chainSize}}+\tfrac12\,\errunit,
+  \label{eq:p4-rowsize}\\
+  \text{\leanname{chainSize}}-\#\Phia\,a\log\Nlev&\le\hmain-m\,\remn+2\textstyle\sum_{p}\gain[p]\log p
+  +32fa\logb\label{eq:p4-chainsize}
+\end{align}
+\textup(\leanname{sum_rowSizeSum_le}, \leanname{chainSize_sub_le}; the sum over
+$p\in{}$\leanname{D.smallNonsplitPrimes}\textup). The second uses
+$\hmain-m\,\remn+2\sum_{p}\gain[p]\log p=m\,\#\Phia\,\smain+m\,k\sum_\tau\sinf(\wt(\tau))$
+\textup(\leanname{mainAmount_sub_add_two_mul_sum_gain}, from Lemma~\ref{lem:p4-primesum}\textup)
+and Lemma~\ref{lem:p4-excess}(2). Also $\gain[p]=0$ if $\chiK(p)=1$ or $\xone\le p$
+\textup(\leanname{gain_eq_zero}\textup), and the class number bounds follow from
+Theorem~\ref{thm:p4-classcount} with $N_0=\qo d$.
+% G016.95 (sqrt_weylNormSq_jetMap_le) is INFERRED in the reading on the body of D.liftKernel and
+% D.translateDatum; the row states it with the Lean names only.
+
+\subsubsection*{The archimedean size}
+File \leanfile{New/UpperBound/Size/ArchimedeanSize} (565 lines; ``Archimedean size of the composite
+lift, and passage to target forms by the good projection''). The idea: each of the $m$ lifts
+multiplies the squared norm of a conjugate by the exponential of the sum of the jet sizes of the
+rows of its diagram; these sums add up to $m\,\#\Phia\,\sinf(a)+mk\sum_\tau\sinf(\wt(\tau))$ up to
+the error unit; the restriction to $\Ysp{m}$ divides by $\Nlev^{\#\Phia\,a-fm\gap/2}$; and the
+$m$ excesses $\sinf(a)-\smain$ at each a-place are cancelled by $a\log\Nlev$.
+
+\begin{lemma}\lean{Data.jetSize_sub_mainPrimeSum_le}{New/UpperBound/Size/ArchimedeanSize}\label{lean:jetSize_sub_mainPrimeSum_le}
+\leanalso{Data.mul_jetSize_sub_mainPrimeSum_sub_le}{New/UpperBound/Size/ArchimedeanSize}\label{lean:mul_jetSize_sub_mainPrimeSum_sub_le}
+\label{lem:p4-excess}
+\begin{enumerate}
+\item $\displaystyle\sinf(a)-\smain\le a\cdot\Bigl(\frac{1}{f}\sum_{\tau}\log\wt(\tau)
++\log\frac{\Mlev\cdot\rdE}{2\pi}\Bigr)+\Bigl(1+\frac{\log a}{2}\Bigr)$.
+\item $m\cdot\bigl(\sinf(a)-\smain\bigr)-a\cdot\log\Nlev\le32\cdot(a\cdot\logb)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Stirling's bound $\log a!\le a\log a-a+1+\tfrac12\log a$, the identity
+$\log(\Mlev/\bigOm)=1+c_1+\log(\Mlev\,\rdE/2\pi)$ from the definition of $\bigOm$ and
+\leanname{re_logDerivMean_one}, and the definitions of $\sinf(a)$ and $\smain$; the constant
+$c_1$ cancels. (2) With $w_0=\frac1f\sum_\tau\log\wt(\tau)$ and
+$G_0=\log(\Mlev\,\rdE/2\pi)$, the choice of the level gives
+$\log\Nlev\ge m(w_0+G_0)-(G_0+\tfrac{15}{2}\logb)$
+\textup(\leanname{D.log_N_mem_Icc_logLevelTarget}\textup). By (1) the left side is at most
+$m(1+\tfrac12\log a)+a(G_0+\tfrac{15}{2}\logb)$; then $m(1+\tfrac12\log a)\le a\logb$ \LOG\ and
+$G_0\le23\logb$ \textup(\leanname{D.abs_log_M_mul_rootDisc_le}\textup), and $1+23+8=32$, using $\tfrac{15}{2}\le8$.
+\end{proof}
+
+\begin{theorem}\lean{Data.weylNormSq_restrictedChain_le}{New/UpperBound/Size/ArchimedeanSize}\label{lean:weylNormSq_restrictedChain_le}
+\leanalso{Data.weylNormSq_compositeLift_le}{New/UpperBound/Size/ArchimedeanSize}\label{lean:weylNormSq_compositeLift_le}
+\label{thm:p4-size}
+Let $\Psi$ be a finitely supported complex function on \leanname{D.Translations}, $\sigma$ a ring
+automorphism of $\C$, $\varphi$ a source form and $B$ a real number such that
+\leanname{weylNormSq}$(\sigma\circ\varphi(g))\le e^{B}$ for every $g\in\Gf(\Xsp{0})$. Put
+\[
+  \mathcal{B}=B+\Bigl(\hmain-m\cdot\remn+2\cdot\!\!\sum_{p\in\text{\leanname{D.smallNonsplitPrimes}}}
+  \!\!\gain[p]\cdot\log p+\errunit\Bigr).
+\]
+\begin{enumerate}
+\item If $\Psi$ is a weak chain datum for the trivial twist, then for every $y\in\Gf(\Ysp{m})$,
+\leanname{weylNormSq}$\bigl(\sigma\circ\operatorname{rc}_{1,\Psi}(\varphi)(y)\bigr)\le
+\exp(\mathcal{B})$.
+\item If $\Psi$ is a chain datum for the trivial twist, then for every $y\in\Gf(\Ysp{m})$,
+\leanname{weylNormSq}$\bigl(\sigma\circ\operatorname{cl}_{1,\Psi}(\varphi)(y)\bigr)\le
+\exp(\mathcal{B})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(2) follows from (1) by Lemma~\ref{lem:p4-weak}. For (1):
+\begin{enumerate}
+\item By Theorem~\ref{thm:p4-chainsum} the value at \leanname{D.borderU y} of the combination of
+chains is a sum, over the families of classes and over $x\in\operatorname{supp}\Psi$, of
+$\Psi(x)$ times a kernel product. The number of families of classes is at most
+$\exp(x^{30})^{m}$ \textup(Table~\ref{tab:p4-estimates}; the level \leanname{D.levelX j} contains
+the principal level of $\piM\piN$\textup), and $\sum_x\abs{\sigma\Psi(x)}\le\exp(x^{60})$; this is
+the size clause of a weak chain datum, available because the trivial twist has $Q=\emptyset$.
+\item Each kernel product has $\sqrt{\text{\leanname{weylNormSq}}}$ at most
+$\prod_{j<m}\exp(x^{50}+\tfrac12\text{\leanname{rowSizeSum}}(j))\cdot\sqrt{e^{B}}$, by the row
+\leanname{sqrt_weylNormSq_jetMap_le} of Table~\ref{tab:p4-estimates}, which rests on
+\leanref{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}.
+\item By the last row of Table~\ref{tab:p4-gauge} the restriction multiplies the squared norm by at
+most $\exp(x^{70}-(\sum_\tau n_\tau)\log\Nlev)$, and $\sum_\tau n_\tau=\#\Phia\,a-f\,m\,\gap/2$
+\textup(\leanname{sum_branchExponent}\textup).
+\item The exponent is therefore at most
+$B+x^{70}+fm\,(\gap/2)\log\Nlev+2(mx^{30}+x^{60}+mx^{50})+\sum_{j<m}\text{\leanname{rowSizeSum}}(j)
+-\#\Phia\,a\log\Nlev$. By \eqref{eq:p4-rowsize} and \eqref{eq:p4-chainsize},
+$\sum_j\text{\leanname{rowSizeSum}}(j)-\#\Phia\,a\log\Nlev$ is at most
+$\hmain-m\,\remn+2\sum_p\gain[p]\log p+32fa\logb+\tfrac12\errunit$; this is where the $m$
+excesses at each a-place cancel against $a\log\Nlev$. The remaining terms are at most
+$\tfrac12\errunit$ \LOG.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}\lean{Data.goodProjTranslate_mem_integralForms}{New/UpperBound/Size/ArchimedeanSize}\label{lean:goodProjTranslate_mem_integralForms}
+\leanalso{Data.normSqAt_goodProjTranslate_le}{New/UpperBound/Size/ArchimedeanSize}\label{lean:normSqAt_goodProjTranslate_le}
+\label{lem:p4-goodproj}
+Let $z$ be a form of principal level on $\Ysp{0}$ and $s\in\Gbar$.
+\begin{enumerate}
+\item Let $l$ be a prime with a homomorphism $\jmath\colon\C\to\Cp[l]$, $\tw$ a tame character and
+$c\in\C$. If $c\cdot\text{\leanname{lowerChainAtLevel ϑ}}\,z$ is integral at $\jmath$
+\textup(lies in \leanname{integralForms j}\textup), then so is
+$c\cdot\text{\leanname{lowerChainAtLevel ϑ}}\,(\text{\leanname{D.goodProjTranslate s}}\ z)$.
+\item Let $\sigma$ be a ring automorphism of $\C$ and $B$ a real number. If
+\leanname{weylNormSq}$\bigl(\sigma\circ(\operatorname{lc}_{1}z)(g)\bigr)\le e^{B}$ for every
+$g\in\Gf(\Ysp{m})$, then
+$\bigl(\text{\leanname{lowerChainAtLevel 1}}\,(\text{\leanname{D.goodProjTranslate s}}\ z)\bigr)
+.\text{\leanname{normSqAt}}\ \sigma\le\exp(x^{99}+B)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The file shows \textup(\leanname{lowerChain_goodProjTranslate_apply}\textup) that the value at $g$
+of the chain applied to \leanname{D.goodProjTranslate s z} is
+$\sum_{t\in\Gbar}(\#\Gbar\cdot\ez(t))\cdot(\operatorname{lc}_\tw z)\bigl(g\cdot
+\text{\leanname{firstBlockLift ϑ}}(ts)\bigr)$. (1) The numbers $\#\Gbar\cdot\ez(t)$ are algebraic
+integers \textup(\leanref{Data.isCentralProj_e₀}\textup), the gauge is ultrametric, and the gauge
+at $g$ is unchanged by right translation by an element of $K_0$. (2) $\abs{\sigma(\ez(t))}\le1$,
+so each conjugated value has $\sqrt{\text{\leanname{weylNormSq}}}$ at most
+$(\#\Gbar)^{2}\sqrt{e^{B}}$; \leanname{normSqAt} is bounded by the number of classes, at most
+$\exp(x^{30})$, times the square of this \textup(\leanname{classSum_le_card_mul_sq}\textup); and
+$x^{30}+4\log(\text{\leanname{D.chosenGroupOrder}})\le x^{99}$ \LOG, $\#\Gbar$ being a divisor of
+\leanname{D.chosenGroupOrder}.
+\end{proof}
+
+\noindent\notread{\leanname{normSqAt σ} of a form with level and character
+\textup(\leanfile{Lib/Adelic/AutomorphicForms/PAdicGauge}\textup) is a sum over the classes of the
+squared norms of the $\sigma$-conjugates of its values}; \leanname{D.goodProjTranslate}
+\textup(\leanfile{New/Spanning/Unfolding/FillingAdmissible}\textup) is the map $z\mapsto\#\Gbar\cdot
+\ez\,s\,z$ used in the normalised Poincar\'e map of Section~\ref{sec:p1}.
+
+% ---------------------------------------------------------------------
+\subsection{Elementary divisors of a Hecke operator}\label{ssec:p4-eldiv}
+
+The ten files of \leanfile{New/UpperBound/ElementaryDivisors} contain no parameters and no data:
+their statements are about commutative rings, matrices and polynomials, and the letters of this
+subsection are local. $L$ \textup(Lean \leanname{N}\textup) is a natural number, the number of
+letters, and the letters are the elements $s\in\Z/L$; $k$, $n$, $r$ are natural numbers \textup(in
+Proposition~\ref{prop:p4-heckeedges}: $k$ of the data, $n=a$, $r=r_p$\textup); $W$ is a
+commutative local ring, $R$ a commutative ring, and $[k]=\{0,\dots,k-1\}$. The result is
+Theorem~\ref{thm:p4-eldiv}. The repository cites for these files, among others: Bombieri,
+Counting points on curves over finite fields, 1973; Green, Polynomial representations of $\GL_n$,
+1980; Benson--Doty, Schur--Weyl duality over finite fields, 2009.
+
+\subsubsection*{Frobenius cycles}
+File \leanfile{New/UpperBound/ElementaryDivisors/TwistingData} (445 lines; ``Frobenius cycles, the
+twisted action of $\GL_k(W)$, depth and defect'').
+
+\begin{definition}\lean{FrobeniusCycle}{New/UpperBound/ElementaryDivisors/TwistingData}
+\label{def:p4-frobcycle}
+A \emph{Frobenius cycle} $\mathcal{T}$ with $L$ letters from $W$ to $R$
+\textup(\leanname{FrobeniusCycle L W R}\textup) consists of natural numbers $p$ and $u$
+\textup(\leanname{frobExp}\textup), ring homomorphisms $\jmath_s\colon W\to R$ for $s\in\Z/L$
+\textup(\leanname{embedding}\textup), a parity \leanname{isEven}$\,s\in\{\text{true},\text{false}\}$
+for each $s$, and an element $\varpi\in R$ \textup(\leanname{sqrtPrime}\textup), such that: $p$ is
+prime; $5\le p^{u}$; $\varpi^{2}=p$ in $R$; for all $s$ and $x\in W$, $p$ divides
+$\jmath_{s+1}(x)-\jmath_s(x)^{p^{u}}$ in $R$; the parity of $s+1$ is the negation of the parity of
+$s$; and the residue field of $W$ has $(p^{u})^{L}$ elements \textup(\leanname{Nat.card}\textup).
+We write $\mathcal{P}=p^{u}$ \textup(\leanname{T.P}\textup) and $q=\mathcal{P}^{L}$
+\textup(\leanname{T.q}\textup). A letter is \emph{even} if its parity is true, and \emph{odd}
+otherwise. For a ring homomorphism $\phi\colon R\to R'$, \leanname{T.map φ} is the cycle with
+embeddings $\phi\circ\jmath_s$ and element $\phi(\varpi)$.
+\end{definition}
+
+The polynomial ring in question is $R[x_{(b,s)}]$ with variables indexed by $[k]\times\Z/L$. An
+element $\beta$ of $\mathcal{E}=\mathcal{E}(L,k,n)$ \textup(\leanname{Exponents L k n}\textup) is a
+family of exponent vectors $\beta_s$ of degree $n$ in $k$ variables, one for each letter;
+$\hat\beta(b,s)=\beta_s(b)$ is the corresponding exponent of $R[x_{(b,s)}]$. For real weights $c$
+of the variables, $c\cdot\alpha=\sum_x\alpha(x)\,c(x)$ \textup(\leanname{Finsupp.weight}\textup).
+For $g\in\GL_k(W)$ the \emph{letter matrix} $g_s$ is $\jmath_s(g)$ \textup(entrywise\textup) if $s$
+is even and $\jmath_s({}^{t}g^{-1})$ if $s$ is odd; $g$ acts on $R[x_{(b,s)}]$ by the $R$-algebra
+map $X_{(c,s)}\mapsto\sum_b(g_s)_{bc}X_{(b,s)}$ \textup(\leanname{T.polyAction}\textup), and
+$\rho(g)=\rho_n(g)$ \textup(\leanname{T.letterRep n g}\textup) is the matrix indexed by
+$\mathcal{E}$ that is the Kronecker product over $s$ of the $n$-th symmetric powers of the $g_s$;
+it is the matrix of the action on the polynomials $\sum_\beta F_\beta\,x^{\hat\beta}$.
+
+For a labelling $\tau\colon[k]\to\N$, $\mathrm{Lev}_\tau(W)$ is the subgroup of $\GL_k(W)$ of the
+$g$ with $g_{ij}=0$ whenever $\tau(i)\ne\tau(j)$ \textup(\leanname{levi W τ}\textup), and
+$\mathrm{Par}_\tau(W)$ the subgroup of the $g$ whose entry $(i,j)$ lies in the maximal ideal
+whenever $\tau(i)<\tau(j)$ \textup(\leanname{parahoric W τ}; both in
+\leanfile{Lib/General/Groups/BesselGroups}\textup). The \emph{two-block labelling} $\tau_r$ is $0$
+on $b<r$ and $1$ on $b\ge r$ \textup(\leanname{twoBlock k r}\textup);
+$\mathcal{C}_r=\GL_k(W)/\mathrm{Par}_{\tau_r}(W)$ \textup(\leanname{ParahoricCosets W k r}\textup).
+
+\begin{definition}\lean{FrobeniusCycle.depth}{New/UpperBound/ElementaryDivisors/TwistingData}
+\leanalso{FrobeniusCycle.defectWeight}{New/UpperBound/ElementaryDivisors/TwistingData}
+\label{def:p4-depth}
+Let $\mathcal{T}$ be a Frobenius cycle.
+\begin{enumerate}
+\item The variable $(b,s)$ is \emph{deep} for $r$ if \textup($s$ is even if and only if
+$r\le b$\textup); $\delta_r(b,s)\in\{0,1\}$ is the indicator
+\textup(\leanname{T.deepIndicator}\textup). The \emph{depth} of $\beta\in\mathcal{E}$ is
+$\operatorname{depth}_r(\beta)=\delta_r\cdot\hat\beta\in\N$.
+\item For $a,a'\in[k]$ and a letter $s$, \leanname{T.rootVar a a' s} is the variable $(a',s)$ if
+$s$ is even and $(a,s)$ if $s$ is odd. For a letter $i$ the \emph{defect weight} of the variable
+$x=(b,s)$ is the real number
+\[
+  \mathrm{dw}_i^{a,a'}(x)=\frac{[x=y_s]\cdot\mathcal{P}^{\,1+\overline{s-1-i}}-[x=x_s]\cdot
+  \mathcal{P}^{\,\overline{s-i}}}{q-1},
+\]
+with $y_s={}$\leanname{rootVar}$(a,a',s)$ and $x_s={}$\leanname{rootVar}$(a',a,s)$,
+where $\overline{\,\cdot\,}$ is the representative in $\{0,\dots,L-1\}$ and $[\cdot]$ is $1$ or
+$0$. The \emph{defect} of an
+exponent $\alpha$ at $i$ along $(a,a')$ is $\mathrm{dw}_i^{a,a'}\cdot\alpha$; for
+$\beta\in\mathcal{E}$ we write $\operatorname{def}_i^{a,a'}(\beta)=\mathrm{dw}_i^{a,a'}\cdot\hat\beta$.
+\item For a labelling $\tau$, an ideal $I$ of $R$ and a set $B\subseteq\mathcal{E}$,
+\leanname{T.translatesIn n τ I B} is the $R$-module of the $F\colon\mathcal{E}\to R$ with
+$(\rho(g)F)_\beta\in I$ for all $g\in\mathrm{Lev}_\tau(W)$ and $\beta\in B$. For a real $h$,
+\leanname{T.defectConditions}$(n,a,a',I,h)$ is
+\leanname{T.translatesIn}$\bigl(n,\tau_{a'},I,\{\beta:\exists\,i,\
+h<\operatorname{def}_i^{a,a'}(\beta)\}\bigr)$,
+and \leanname{T.deepForms}$(k,n,r,d)={}$\leanname{T.translatesIn}$(n,0,0,
+\{\beta:\operatorname{depth}_r(\beta)<d\})$ \textup(constant labelling, zero ideal; all of
+$\GL_k(W)$ acts\textup).
+\item The \emph{divisor constant} is the real number
+$c_{\mathrm{div}}(\mathcal{T};k,n,r)=L\cdot n\cdot\bigl(1/\mathcal{P}^{2r}+r^{2}/(k\,\mathcal{P})\bigr)$
+\textup(\leanname{T.divisorConstant}, file \leanfile{New/UpperBound/ElementaryDivisors/Depth}\textup).
+\end{enumerate}
+\end{definition}
+
+\subsubsection*{The root lemma}
+File \leanfile{New/UpperBound/ElementaryDivisors/RootLemma} (1069 lines; ``Gauss filtrations,
+Stepanov's count and the root lemma''). For $w\in R$ and real weights $c$ of the variables, the
+\emph{Gauss filtration} of level $t\in\R$ is the additive group $\mathrm{Gauss}_c(t)$ of the
+polynomials $f$ such that for every exponent $\alpha$ the coefficient of $x^{\alpha}$ in $f$ is
+divisible by $w^{\lceil t-c\cdot\alpha\rceil_{+}}$, where $\lceil\cdot\rceil_{+}$ is the ceiling as
+a natural number \textup($0$ for a non-positive argument\textup)
+\textup(\leanname{gaussFiltration (adicFiltration w) c t}\textup). For $a,a'\in[k]$,
+\leanname{rootSL W a a'} is the subgroup of the $g\in\GL_k(W)$ of determinant $1$ whose entry
+$(i,j)$ agrees with that of the identity matrix unless both $i$ and $j$ lie in $\{a,a'\}$: only
+the four entries with both indices in $\{a,a'\}$ are free. It is the copy of $\mathrm{SL}_2(W)$ in
+the rows and columns $a,a'$, and it is trivial for $a=a'$.
+
+\begin{theorem}[Root lemma]\lean{FrobeniusCycle.defect_nonpos_of_extreme_term}{New/UpperBound/ElementaryDivisors/RootLemma}
+\label{thm:p4-root}
+Let $\mathcal{T}$ be a Frobenius cycle with $L\ne0$ letters from $W$ to $R$, $a\ne a'$ in $[k]$,
+$i$ a letter, $c$ real weights of the variables, $f\in R[x_{(b,s)}]$, $\alpha$ an exponent and
+$l$ a natural number. Suppose
+\begin{enumerate}
+\item for every letter $s$:
+$c(\text{\leanname{rootVar}}(a,a',s))-c(\text{\leanname{rootVar}}(a',a,s))\in[\tfrac12,1]$;
+\item for every $g\in{}$\leanname{rootSL W a a'}: $g\cdot f\in\mathrm{Gauss}_c(l+c\cdot\alpha)$, for
+$w=\varpi$;
+\item $\varpi^{l+1}$ does not divide the coefficient of $x^{\alpha}$ in $f$.
+\end{enumerate}
+Then $\mathrm{dw}_i^{a,a'}\cdot\alpha\le0$.
+\end{theorem}
+
+\begin{proof}
+Write $X_s={}$\leanname{rootVar}$(a',a,s)$, $Y_s={}$\leanname{rootVar}$(a,a',s)$,
+$\nu=\alpha(Y_i)\,q+\sum_{s\ne i}\alpha(Y_s)\mathcal{P}^{\overline{s-i}}$ and
+$\nu''=\sum_s\alpha(X_s)\,q\,\mathcal{P}^{\overline{s-i}}$. Then
+$\mathrm{dw}_i^{a,a'}\cdot\alpha=(\nu-\nu''/q)/(q-1)$, and it suffices to show $\nu q\le\nu''$
+\textup(\leanname{HasBoundedIncrements.weight_zeroOrder_mul_card_le}\textup). The file substitutes
+$Y_i\mapsto X_i$, $X_s\mapsto t^{q\mathcal{P}^{\overline{s-i}}}X_s$, plus cross terms, in a new
+variable $t$ and takes the coefficient at the merged exponent of $\alpha$; modulo $\varpi^{l+1}$
+this is a polynomial $\Phi_1$ in $t$. By (1) and (2) for $g=1$ its degree is at most $\nu''$, and
+its coefficient at $t^{\nu''}$ is the coefficient of $x^\alpha$ in $f$, nonzero by (3). By (2) for
+the inverses of the transvections \leanname{swapTransvection r}, $r\in W$, and the Frobenius
+congruence, $\Phi_1$ vanishes to order $\nu$ at the image of $\jmath_i(r)$. By
+\leanname{stepanov_count} \textup(a nonzero polynomial vanishing to order $E$ at the images of all
+elements of $W$ has degree at least $E$ times the order of the residue field\textup),
+$\nu\,q\le\deg\Phi_1\le\nu''$.
+\notread{The head note: the proof ``compares the degree of an auxiliary binary form with its zeros
+at the $q+1$ rational points of the projective line''.}
+\end{proof}
+
+\begin{corollary}\lean{FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three}{New/UpperBound/ElementaryDivisors/RootLemma}
+\label{cor:p4-root}
+Let $\mathcal{T}$, $a\ne a'$ and $i$ be as in Theorem~\ref{thm:p4-root}. Let $\mathrm{dp}$ be real
+weights of the variables with
+$\mathrm{dp}(\text{\leanname{rootVar}}(a,a',s))-\mathrm{dp}(\text{\leanname{rootVar}}(a',a,s))=1$
+for every letter $s$, let $v_0$ be a real number and $f$ a polynomial with
+$g\cdot f\in\mathrm{Gauss}_{\mathrm{dp}}(v_0)$ for every $g\in{}$\leanname{rootSL W a a'}. Then
+$f\in\mathrm{Gauss}_{\mathrm{dp}-\mathrm{dw}_i^{a,a'}/3}(v_0)$: for every $\alpha$ the coefficient
+of $x^\alpha$ in $f$ is divisible by
+$\varpi^{\lceil v_0-\mathrm{dp}\cdot\alpha+(\mathrm{dw}_i^{a,a'}\cdot\alpha)/3\rceil_{+}}$.
+\end{corollary}
+
+\begin{proof}
+The weights $\omega=\mathrm{dp}-\mathrm{dw}_i^{a,a'}/3$ satisfy hypothesis (1) of the theorem.
+If the claim fails, choose among the finitely many pairs $(\alpha,l)$ with $l+\omega\cdot\alpha<v_0$
+for which some translate has a coefficient at $x^\alpha$ not divisible by $\varpi^{l+1}$ one with
+$l+\omega\cdot\alpha$ least. The theorem for that translate and $\omega$ gives
+$\mathrm{dw}_i^{a,a'}\cdot\alpha\le0$, hence $l<v_0-\mathrm{dp}\cdot\alpha$, and the hypothesis
+gives divisibility by $\varpi^{l+1}$, a contradiction.
+\end{proof}
+
+\subsubsection*{An invariant average}
+File \leanfile{New/UpperBound/ElementaryDivisors/InvariantAverage} (971 lines; ``An average on
+polynomials in the entries of a matrix''). Let $O[X]$ be the polynomial ring over a ring $O$ in the
+entries $X_{ij}$ of a $k\times k$ matrix. For a ring map $\iota\colon W\to O$ and $a\in\GL_k(W)$,
+$c_a$ is the $O$-algebra map with $c_a(X_{ij})=\bigl(\iota(a^{-1})\,X\,\iota(a)\bigr)_{ij}$
+\textup(\leanname{conjSubst ι a}\textup). For $\varrho\colon[k]\to\Z$ the \emph{row weight} of an
+exponent $\alpha$ is $\mathrm{rw}_\varrho(\alpha)=\sum_{i,j}\alpha_{ij}\varrho_i$ and the
+\emph{column weight} is $\mathrm{cw}_\varrho(\alpha)=\sum_{i,j}\alpha_{ij}\varrho_j$.
+
+\begin{theorem}\lean{Average.exists_isAverage}{New/UpperBound/ElementaryDivisors/InvariantAverage}\label{lean:exists_isAverage}
+\label{thm:p4-average}
+Let $k$ be a natural number, $W$ a commutative local ring, $O$ a commutative domain of
+characteristic $0$ that is a valuation ring, $\tau\colon[k]\to\N$, $\iota\colon W\to O$ a ring
+homomorphism, $p$ a prime number whose image in $O$ is not a unit, $f$ and $D$ natural numbers
+with $D<p^{f}$ and $D+k\le\#(W/\mathfrak{m}_W)$ \textup(\leanname{Nat.card}, $0$ for an infinite
+field\textup), $\varrho\colon[k]\to\Z$ and $t\in\Z$. Then there exists an $O$-linear form $I$ on
+$O[X]$ such that \textup(\leanname{IsAverage τ ι ϱ t} $p^{k^{2}f}$ $D$ $I$\textup):
+\begin{enumerate}
+\item $I(c_a\psi)=I(\psi)$ for all $a\in\mathrm{Lev}_\tau(W)$ and all $\psi\in O[X]$;
+\item $I(x^{\alpha})=0$ for every exponent $\alpha$ with $t<\mathrm{rw}_\varrho(\alpha)$;
+\item for every ideal $J$ of $O$ and every $\psi$ of total degree at most $D$: if the coefficient
+of $x^{\alpha}$ in $c_a\psi$ lies in $J$ for all $a\in\mathrm{Lev}_\tau(W)$ and all $\alpha$ with
+$t<\mathrm{rw}_\varrho(\alpha)$, then $I(\psi)-p^{k^{2}f}\cdot\psi(1)\in J$, where $\psi(1)$ is the
+value at the identity matrix.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+There are weights $\eta(\alpha)\in O$ with $p^{k^{2}f}=\binom{\abs{\alpha}}{\alpha}\eta(\alpha)$
+for $\abs{\alpha}<p^{f}$ that make the substitutions by a matrix and by its transpose adjoint
+\textup(\leanname{exists_isAdjointWeight}\textup). For each degree $d\le D$ the file attaches to a
+polynomial $\psi$, through $\eta$, an operator $\psi^{\sharp}_d$ on $(O^{k})^{\otimes d}$ that
+keeps the submodule $U_{+}$ generated by the tensors of row weight above $t$; $I$ is the sum over
+$d\le D$ of $\tr(\psi^{\sharp}_d)-\tr(\psi^{\sharp}_d\mid U_{+})$
+\textup(\leanname{averagePart}, \leanname{largeWeightTrace}\textup). The sum of the full traces is
+$p^{k^{2}f}\psi(1)$, so $I(\psi)-p^{k^{2}f}\psi(1)$ is minus the sum of the traces on $U_{+}$. These
+lie in $J$ under the hypothesis of (3) \textup(\leanname{largeWeightTrace_mem}\textup); the proof
+uses that the operators of the elements of $\mathrm{Lev}_\tau(W)$ span when $d+k$ is at most the
+order of the residue field \textup(\leanname{eq_top_of_schurMap_eq_leviMonomialValues}\textup).
+\end{proof}
+
+\subsubsection*{Edges and deep forms}
+Files \leanfile{New/UpperBound/ElementaryDivisors/Edges} (813 lines; ``Edges, halfway lattices and
+duality'') and \leanfile{New/UpperBound/ElementaryDivisors/Depth} (799 lines; ``Few forms have only
+deep translates''). Let $\mathcal{T}$ be a Frobenius cycle from $W$ to a commutative ring $O$. Put
+$\mathsf{D}_r=\operatorname{diag}\bigl(\varpi^{\operatorname{depth}_r(\beta)}\bigr)_{\beta\in\mathcal{E}}$
+\textup(\leanname{T.depthScaling}\textup), $c_0=k^{2}\cdot(u\cdot L)$
+\textup(\leanname{T.multinomialExponent k}\textup) and $c^{*}=3kc$ for a natural number $c$
+\textup(\leanname{defectThreshold k c}\textup).
+\begin{itemize}
+\item \leanname{T.allEdgesForms}$(k,n,r)$ is the $O$-module of the $v\colon\mathcal{E}\to O$ for
+which there are $m\in\N$ and $h\colon\mathcal{E}\to O$ with $\varpi^{m}v=\mathsf{D}_rh$ and
+$\varpi^{m}\mid(\mathsf{D}_r\,\rho(g)\,h)_\beta$ for all $g\in\GL_k(W)$ and $\beta\in\mathcal{E}$.
+\item An \emph{edge pairing} is a pair $b,b'\colon\mathcal{E}\to O$ with
+$b_\beta\,\rho({}^{t}g)_{\beta\alpha}=b_\alpha\,\rho(g)_{\alpha\beta}$ for all $g$, $\alpha$,
+$\beta$, and $b_\beta b'_\beta=p^{L\,c_0}$ for all $\beta$ \textup(\leanname{T.IsEdgePairing b b'}\textup).
+\item For types $X$ \textup(origins\textup) and $E$ \textup(edges\textup), maps
+$\mathrm{src}\colon E\to X$ and $g\colon E\to\GL_k(W)$, the \emph{edge restriction} is the matrix
+with rows $E\times\mathcal{E}$ and columns $X\times\mathcal{E}$ whose entry at
+$((e,\beta),(x,\alpha))$ is $(\mathsf{D}_r\rho(g_e))_{\beta\alpha}$ if $\mathrm{src}(e)=x$ and $0$
+otherwise \textup(\leanname{T.edgeRestriction n r src g}\textup); the \emph{origin functions} are the
+$\psi\colon E\times\mathcal{E}\to O$ such that $\varpi^{m}\psi$ is in the image of the edge
+restriction for some $m$ \textup(\leanname{T.originFunctions}\textup).
+\end{itemize}
+An edge pairing exists if $O$ is a valuation domain of characteristic $0$, $p$ is not a unit of
+$O$ and $n<q$ \textup(\leanname{exists_isEdgePairing}\textup).
+
+\begin{proposition}\lean{FrobeniusCycle.exists_originFunctions_factorization_det_dvd}{New/UpperBound/ElementaryDivisors/Edges}\label{lean:exists_originFunctions_factorization_det_dvd}
+\label{prop:p4-factor}
+Let $\mathcal{T}$ be a Frobenius cycle with $L\ne0$ letters from $W$ to a commutative domain $O$
+that is a valuation ring, $X$ and $E$ finite types, $r$ a natural number,
+$\mathrm{src}\colon E\to X$ and $g\colon E\to\GL_k(W)$ such that $e\mapsto(\mathrm{src}(e),
+[g_e^{-1}])$ is a surjection onto $X\times\mathcal{C}_r$, and $x$ a natural number with
+$\operatorname{depth}_r(\beta)\le x$ for all $\beta\in\mathcal{E}$. Then there exist matrices $Q$
+\textup(rows $E\times\mathcal{E}$, columns $X\times\mathcal{E}$\textup), $R'$ \textup(rows
+$X\times\mathcal{E}$, columns $E\times\mathcal{E}$\textup) and $d$ \textup(square, indexed by
+$X\times\mathcal{E}$\textup) over $O$ such that $Q\varphi$ is an origin function for every
+$\varphi\colon X\times\mathcal{E}\to O$, $R'Q=1$, $Q\,d$ is the edge restriction, and
+\[
+  \det d\ \Big|\ \varpi^{\,\#X\cdot\sum_{\delta<x}\dim_{\kappa}
+  \text{\leanname{deepForms}}_{\bar{\mathcal{T}}}(k,n,r,\delta+1)},
+\]
+where $\kappa$ is the residue field of $O$ and $\bar{\mathcal{T}}$ is the cycle
+\leanname{T.map (residue O)} from $W$ to $\kappa$.
+\end{proposition}
+
+\begin{proof}
+Over a valuation domain the edge restriction has the form $Q\operatorname{diag}(t)P$ with $P$
+invertible and $Q$ split injective \textup(\leanname{exists_mul_inv_eq_mul_diagonal}\textup). For
+every column $i$ of $P^{-1}$, $t_i$ divides $\varpi^{\operatorname{depth}_r(\beta)}$ times the
+coefficient at $\beta$ of every translate of that column; so $t_i\mid\varpi^{x}$, and
+$d=\operatorname{diag}(t)P$. If $t_i\nmid\varpi^{\delta}$, the reduction of column $i$ lies in
+\leanname{deepForms} of $\bar{\mathcal{T}}$ for $\delta+1$; the columns of $P^{-1}$ have dual
+rows, so there are at most $\#X$ times the dimension of that space such $i$.
+\end{proof}
+
+\begin{lemma}\lean{FrobeniusCycle.IsEdgePairing.pow_dvd_pairing_letterRep}{New/UpperBound/ElementaryDivisors/Edges}\label{lean:IsEdgePairing.pow_dvd_pairing_letterRep}
+\label{lem:p4-pairingdvd}
+Let $\mathcal{T}$ be a Frobenius cycle with $L\ne0$ letters from $W$ to a commutative domain $O$ of
+characteristic $0$, $(b,b')$ an edge pairing, $a,r\in[k]$ with $a<r$,
+$v\in{}$\leanname{T.allEdgesForms}$(k,n,r)$, $g\in\mathrm{Lev}_{\tau_r}(W)$, $c$ a natural number,
+$i$ a letter and $\beta\in\mathcal{E}$ with $3kc<\operatorname{def}_i^{a,r}(\beta)$. Then
+$\varpi^{c}$ divides $v\cdot\bigl(b\,(\rho(g)\,e_\beta)\bigr)$, where $e_\beta$ is the unit vector
+at $\beta$, $b\,(\cdot)$ the entrywise product and $v\cdot(\cdot)$ the dot product.
+\end{lemma}
+
+\begin{proof}
+By adjointness the number is $b_\beta\cdot(\rho({}^{t}g)v)_\beta$, and for $v$ in
+\leanname{allEdgesForms}, $g'\in\mathrm{Lev}_{\tau_r}(W)$ and
+$3j\le\operatorname{def}_i^{a,r}(\beta)$, $\varpi^{j}$ divides $(\rho(g')v)_\beta$
+\textup(\leanname{pow_dvd_letterRep_mulVec_of_mem_allEdgesForms}, from
+Corollary~\ref{cor:p4-root}\textup); take $j=c$.
+\end{proof}
+
+\begin{proposition}\lean{FrobeniusCycle.sum_finrank_deepForms_le}{New/UpperBound/ElementaryDivisors/Depth}
+\label{prop:p4-deep}
+Let $\mathcal{T}$ be a Frobenius cycle with $L\ne0$ letters from $W$ to a field $F$ of
+characteristic $p$ \textup(the prime of $\mathcal{T}$\textup), $n$ a natural number, $r$ a natural
+number with $0<r$ and $2r\le k$, and $M$ a natural number. Then, as real numbers,
+\[
+  \sum_{d<M}\dim_F\text{\leanname{T.deepForms}}(k,n,r,d+1)\ \le\
+  c_{\mathrm{div}}(\mathcal{T};k,n,r)\cdot N_{k,n}^{\,L},
+\]
+where $N_{k,n}$ is the number of exponent vectors of degree $n$ in $k$ variables.
+\end{proposition}
+
+\begin{proof}
+A nonzero element of \leanname{deepForms}$(k,n,r,d_0)$ has a nonzero coefficient at some
+$\beta$ with $d_0\le\sum_{(b,s)}\hat\beta(b,s)\,\delta_r(b,s)/\mathcal{P}^{e(b)}$, $e(b)=2r$ if
+$2r\le b$ and $e(b)=1$ otherwise \textup(\leanname{exists_le_weight_of_mem_deepForms}: the form
+vanishes to order $d_0$ on a grid of points indexed by residues\textup). Hence
+$\dim{}$\leanname{deepForms}$(d+1)$ is at most the number of $\beta$ whose cost, the right side,
+exceeds $d$, and the sum over $d$ is at most the sum of the costs.
+\end{proof}
+
+\subsubsection*{Frobenius substitution and the averaging map}
+Files \leanfile{New/UpperBound/ElementaryDivisors/FrobeniusFactors} (821 lines; ``The substitution
+by Frobenius powers of generic matrices; weight and defect'') and
+\leanfile{New/UpperBound/ElementaryDivisors/AveragingMap} (622 lines; ``Averaging: removing the terms
+of large defect in all Levi translates at once''). Let $O[Y]$ be the polynomial ring in the
+variables $Y_{(j,b,c)}$, $j\in\Z/L$, $b,c\in[k]$, and $Y^{(j)}$ the generic matrix of the copy $j$.
+For $h\in\GL_k(W)$, a letter $s$ and $d\in\N$ put
+\[
+  \Psi^{h}_{s,d}=\jmath_s(h)\cdot\Bigl(\jmath_{s-d}(h^{-1})\,Y^{(s-d)}\,\jmath_{s-d}(h)\Bigr)^{[\mathcal{P}^{d}]}
+  \cdot\jmath_s(h^{-1})
+\]
+\textup(\leanname{T.conjFrobGenericMatrix h s d}\textup), where $M^{[e]}$ is the matrix of the $e$-th powers of the entries. For $r,\ell\in\N$ the
+\emph{substitution operator} \leanname{T.substitutionOperator r ℓ n}$(\Psi^{h})$ is the Kronecker
+product over the letters $s$ of the $n$-th symmetric powers of the matrices whose row $b$ is row
+$b$ of $\Psi^{h}_{s,m-1}\cdots\Psi^{h}_{s,0}$, $m=\ell+\delta_r(b,s)$, if $s$ is even, and of the
+transposed adjugate of that product if $s$ is odd. For $a,a'\in[k]$ let
+$\varrho_b=[b=a']-[b=a]$ \textup(\leanname{rootVector a a'}\textup), and for an exponent $\nu$ of
+$O[Y]$ with parts $\nu_j$ at the copies $j$,
+\[
+  \text{\leanname{copyWeight}}(\ell,a,a',i,\nu)=\frac{1}{\mathcal{P}^{\ell}}\Bigl(\mathrm{rw}_\varrho(\nu_i)
+  +\sum_{j\ne i}\frac{\mathcal{P}^{\overline{j-i}}}{q}\bigl(\mathrm{rw}_\varrho(\nu_j)
+  -\mathrm{cw}_\varrho(\nu_j)\bigr)\Bigr)\in\R .
+\]
+
+\begin{lemma}\lean{FrobeniusCycle.abs_defect_sub_copyWeight_le}{New/UpperBound/ElementaryDivisors/FrobeniusFactors}\label{lean:abs_defect_sub_copyWeight_le}
+\label{lem:p4-copyweight}
+Let $\mathcal{T}$ be a Frobenius cycle with $L\ne0$ letters from $W$ to a commutative ring $O$,
+$\ell$ and $n$ natural numbers, $a,a'\in[k]$ with $a+1=a'$, $i$ a letter,
+$L\cdot n\cdot k\cdot(\ell+2)\le\mathcal{P}^{\ell}$ and $\ell\le L$. Let $h\in\GL_k(W)$, $c\in\N$,
+$\beta,\gamma\in\mathcal{E}$ and $\nu$ an exponent of $O[Y]$ such that $\varpi^{c}$ does not divide
+the coefficient at $\nu$ of the entry $(\beta,\gamma)$ of
+\leanname{T.substitutionOperator a' ℓ n}$(\Psi^{h})$. Then
+\[
+  \bigl\lvert\operatorname{def}_{i+\ell}^{a,a'}(\beta)-\text{\leanname{copyWeight}}(\ell,a,a',i,\nu)
+  \bigr\rvert\le3kc .
+\]
+\end{lemma}
+
+\begin{proof}
+Give $Y_{(j,b,c')}$ the weight $\pm\tfrac12$ times \leanname{entryWeight}:
+$\varrho_b/\mathcal{P}^{\ell}$ for $j=i$ and
+$(\varrho_b-\varrho_{c'})\mathcal{P}^{\overline{j-i}}/(q\,\mathcal{P}^{\ell})$ otherwise. The
+entries of $\Psi^{h}_{s,d}$ lie in the Gauss filtration of the level given by the weight of the
+corresponding variable times $\mathcal{P}^{d}$
+\textup(\leanname{conjFrobGenericMatrix_mem_gaussFiltration}\textup), and the entry
+$(\beta,\gamma)$ of the substitution operator lies in level
+$\pm\tfrac12(1-1/q)\operatorname{def}_{i+\ell}^{a,a'}(\beta)-\tfrac12$. A coefficient not divisible
+by $\varpi^{c}$ has $\abs{(1-1/q)\operatorname{def}-\text{\leanname{copyWeight}}}\le2c+1$; also
+$\abs{\operatorname{def}}/q\le1$, and $2c+2\le3kc$.
+\end{proof}
+
+\begin{theorem}\lean{FrobeniusCycle.exists_average_mem_defectConditions_and_dvd_sub}{New/UpperBound/ElementaryDivisors/AveragingMap}\label{lean:exists_average_mem_defectConditions_and_dvd_sub}
+\label{thm:p4-avmap}
+Let $\mathcal{T}$ be a Frobenius cycle with $L\ne0$ letters from $W$ to a commutative domain $O$ of
+characteristic $0$ that is a valuation ring. Let $a,r\in[k]$ and $\ell\in\N$ be such that
+\begin{enumerate}
+\item the image of $p$ in $O$ is not a unit;
+\item $a+1=r$ \textup(as natural numbers\textup);
+\item $\ell+\ell=L$;
+\item $L\cdot k\cdot(\ell+2)\cdot n+n+k<\mathcal{P}^{\ell}$;
+\end{enumerate}
+and let $(b,b')$ be an edge pairing. Then for every natural number $c$ there exists a matrix
+$\mathrm{Av}$ over $O$ indexed by $\mathcal{E}$ such that
+\begin{enumerate}
+\item[\textup{(i)}] for every $h\colon\mathcal{E}\to O$:
+$\mathrm{Av}\,h\in{}$\leanname{T.defectConditions}$(n,a,r,(\varpi^{c}),3c^{*})$, that is,
+$\varpi^{c}\mid(\rho(g)\,\mathrm{Av}\,h)_\beta$ for all $g\in\mathrm{Lev}_{\tau_r}(W)$ and all
+$\beta$ with $9kc<\operatorname{def}_i^{a,r}(\beta)$ for some letter $i$;
+\item[\textup{(ii)}] for every $h\colon\mathcal{E}\to O$ and every
+$h'\in{}$\leanname{T.allEdgesForms}$(k,n,r)$: $\varpi^{c}$ divides
+$h'\cdot\bigl(b\,(\mathrm{Av}\,h)\bigr)-p^{L\,c_0}\cdot\bigl(h'\cdot(b\,h)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The idea is to average over the Levi subgroup, one copy of the generic matrix at a time. Put
+$D=L\,n\,k\,(\ell+2)\,\mathcal{P}^{\ell}$; then $D+k<\mathcal{P}^{L}=q$. For each letter $j$,
+Theorem~\ref{thm:p4-average} with $f=uL$, the labelling $\tau_r$, the map $\jmath_j$, the root
+vector $\varrho$ of $(a,r)$ and $t=2c^{*}\mathcal{P}^{\ell}$ gives a linear form $I_j$ with
+constant $p^{c_0}$ and degree bound $D$. For a family $l=(l_j)$ of linear forms on $O[X]$ and a
+matrix $M$ with entries in $O[Y]$, write $l(M)$ for the matrix over $O$ obtained by applying to
+every entry the form $l_j$ in the variables of the copy $j$, for all $j$. For a set $J$ of letters
+let $\mathrm{Av}_J=l(S(\Psi^{1}))$, where $S(\Psi^{h})$ is the substitution operator
+\leanname{T.substitutionOperator r ℓ n}$(\Psi^{h})$ and $l_j=I_j$ for $j\in J$,
+$l_j=p^{c_0}\cdot{}$\textup(evaluation at the identity matrix\textup) for $j\notin J$
+\textup(\leanname{T.partialAverage}, \leanname{T.frobContraction}\textup). The witness is
+$\mathrm{Av}=\mathrm{Av}_J$ with $J$ the set of all letters; it is one matrix and does not depend
+on any $g$. The element $g$ of statement (i) enters through property (1) of the averages: for
+$g\in\mathrm{Lev}_{\tau_r}(W)$ and forms $l_j$ invariant under the $c_a$,
+$a\in\mathrm{Lev}_{\tau_r}(W)$ \textup(the evaluation at the identity is invariant too\textup),
+\[
+  \rho(g)\cdot l\bigl(S(\Psi^{1})\bigr)=l\bigl(S(\Psi^{g})\bigr)\cdot\rho(g)
+\]
+\textup(\leanname{letterRep_mul_frobContraction}\textup). Hence, for a letter $j$, the entry
+$\beta$ of $\rho(g)\,l(S(\Psi^{1}))\,h$ is $l_j(\psi_\beta)$, where $\psi_\beta\in O[X]$ is the
+entry $\beta$ of $S(\Psi^{g})\,\rho(g)h$ with the forms $l_i$, $i\ne j$, applied in the other copies
+\textup(\leanname{contractOtherCopies}, \leanname{map_contractOtherCopies}\textup). If the
+coefficient of $x^{\alpha}$ in $\psi_\beta$ is not divisible by $\varpi^{c}$, then some entry
+$(\beta,\gamma)$ of $S(\Psi^{g})$ has a coefficient not divisible by $\varpi^{c}$ at an exponent
+$\nu$ with $\nu_j=\alpha$ and $l_i(x^{\nu_i})\ne0$ for $i\ne j$; an invariant form vanishes on the
+monomials whose row and column weights differ, so the copies $i\ne j$ do not contribute to
+\leanname{copyWeight}$(\ell,a,r,j,\nu)$, which is therefore
+$\mathrm{rw}_\varrho(\alpha)/\mathcal{P}^{\ell}$, and Lemma~\ref{lem:p4-copyweight} with $h=g$
+gives
+\[
+  \bigl\lvert\mathrm{rw}_\varrho(\alpha)/\mathcal{P}^{\ell}-\operatorname{def}_{j+\ell}^{a,r}(\beta)
+  \bigr\rvert\le c^{*}
+\]
+\textup(\leanname{abs_weight_div_sub_defect_le}\textup). So for such $\alpha$: if the defect of
+$\beta$ at the letter $j+\ell$ is above $3c^{*}$, then $\mathrm{rw}_\varrho(\alpha)>t$; and if
+$\mathrm{rw}_\varrho(\alpha)>t$, then that defect is above $c^{*}$
+\textup(\leanname{lt_weight_and_lt_defect_of_not_dvd_coeff_contractOtherCopies}\textup).
+
+(i) Let $g\in\mathrm{Lev}_{\tau_r}(W)$ and let $\beta$ have defect above $3c^{*}$ at a letter,
+written $j+\ell$. Then $(\rho(g)\,\mathrm{Av}\,h)_\beta=I_j(\psi_\beta)$, every monomial of
+$\psi_\beta$ whose coefficient is not divisible by $\varpi^{c}$ has row weight above $t$, and
+$I_j$ vanishes on these monomials by property (2).
+(ii) By induction along a chain of subsets from $\emptyset$ to the set of all letters, $\varpi^{c}$
+divides $h'\cdot(b\,(\mathrm{Av}_J\,h))-p^{Lc_0}\,h'\cdot(b\,h)$. For $J=\emptyset$ the matrix
+$\mathrm{Av}_\emptyset$ is $p^{Lc_0}$ times the identity, the substitution operator at identity
+matrices being the identity \textup(\leanname{partialAverage_empty}\textup). For $j\notin J$, with
+the forms $l$ of $J$ and $g=1$ put $\psi=\sum_\beta h'_\beta b_\beta\,\psi_\beta$; its total degree
+is at most $D$, and
+$h'\cdot(b\,(\mathrm{Av}_{J\cup\{j\}}h))-h'\cdot(b\,(\mathrm{Av}_Jh))=I_j(\psi)-p^{c_0}\psi(1)$.
+By property (3) of $I_j$ for the ideal $(\varpi^{c})$ it is enough that $\varpi^{c}$ divides the
+coefficient of $x^{\alpha}$ in $c_g\psi$ for every $g\in\mathrm{Lev}_{\tau_r}(W)$ and every
+$\alpha$ with $\mathrm{rw}_\varrho(\alpha)>t$. That coefficient is the sum over $\beta$ of the
+coefficient of $x^{\alpha}$ in $\psi_\beta$ \textup(formed with $g$\textup) times
+$h'\cdot\bigl(b\,(\rho(g^{-1})e_\beta)\bigr)$
+\textup(\leanname{conjSubst_contractOtherCopies_one}\textup). If the first factor is not divisible
+by $\varpi^{c}$, the defect of $\beta$ at $j+\ell$ is above $c^{*}=3kc$ by the preceding paragraph,
+and Lemma~\ref{lem:p4-pairingdvd} \textup(with $g^{-1}$\textup) shows that $\varpi^{c}$ divides the
+second factor \textup(\leanname{pow_dvd_pairing_partialAverage_insert_sub}\textup).
+\end{proof}
+
+\subsubsection*{The Pieri cone and the count of forms of bounded defect}
+Files \leanfile{New/UpperBound/ElementaryDivisors/PieriCone} (531 lines; ``The Pieri cone, the step
+map and the slab: interlacing and volume of the cone'') and
+\leanfile{New/UpperBound/ElementaryDivisors/DefectCount} (987 lines; ``The dimension of the forms of
+bounded defect''). Let $\epsilon\colon\Z/L\to\{\text{true},\text{false}\}$ and $P>1$ real. On
+$V=\R^{[k]\times\Z/L}$ the \emph{step map} \textup(\leanname{permStep ε P 1}\textup) is
+$(\mathrm{st}\,\nu)(b,j)=\pm\bigl(P\,\nu(b,j+1)-\nu(b,j)\bigr)$, the sign being $+$ if
+$\epsilon(j)$ is true and $-$ otherwise. The \emph{Pieri cone} \textup(\leanname{pieriCone ε P}\textup)
+is the set of $\nu\in V$ with $(\mathrm{st}\,\nu)(c,j)\le\nu(b,j)-\nu(b+1,j)$ for all $j$ and all
+$b$ with $b+1<k$, where $c=b+1$ if $\epsilon(j)$ is true and $c=b$ otherwise. For
+$D\colon\Z/L\to\R$ the \emph{slab} \textup(\leanname{degreeSlab k D}\textup) is the set of
+$\beta\in V$ with all entries non-negative and $D_j-1\le\sum_b\beta(b,j)\le D_j$ for every $j$.
+
+\begin{theorem}\lean{prod_mul_volume_real_inter_degreeSlab}{New/UpperBound/ElementaryDivisors/PieriCone}
+\label{thm:p4-pieri}
+Let $k$ and $L\ne0$ be natural numbers, $\epsilon\colon\Z/L\to\{\text{true},\text{false}\}$, $P>1$
+a real number, $D\colon\Z/L\to\R$, and $\Omega\subseteq V$ a set such that for all $\nu\in V$:
+$\mathrm{st}\,\nu\in\Omega$ if and only if $\nu$ lies in the Pieri cone. Then
+\[
+  \Bigl(\prod_{l<k}\frac{(P^{L})^{\,l+1}-1}{P^{L}-1}\Bigr)\cdot\vol\bigl(\Omega\cap
+  \text{\leanname{degreeSlab}}\ k\ D\bigr)=\vol\bigl(\text{\leanname{degreeSlab}}\ k\ D\bigr),
+\]
+the volumes being Lebesgue measures as real numbers \textup(\leanname{volume.real}\textup).
+\end{theorem}
+
+\begin{proof}
+The indicator of the Pieri cone is a signed sum over families of permutations of indicators of
+sets on which permuted step maps are positive \textup(\leanname{det_interlacing_indicator}\textup);
+a change of variables gives $\vol(\Omega\cap\text{slab})=c\cdot\vol(\text{slab})$ with $c$
+depending only on $k$ and $P^{L}$. The case of one letter and $P^{L}$ in place of $P$, where the
+volume is computed directly, determines $c$.
+\end{proof}
+
+\begin{proposition}\lean{FrobeniusCycle.index_mul_finrank_defectConditions_le}{New/UpperBound/ElementaryDivisors/DefectCount}
+\label{prop:p4-defectcount}
+Let $\mathcal{T}$ be a Frobenius cycle with $L\ne0$ letters from $W$ to a field $F$ of
+characteristic $p$, $a,a'\in[k]$ with $a+1=a'$, $n$ and $t$ natural numbers and $\theta$ a real
+number with $0<n$, $2(k+1)\le t$, $\theta\le1$ and
+$8\cdot L\cdot k\cdot t\cdot\mathcal{P}^{2a'}\le\theta\cdot n$. Then, as real numbers,
+with $\mathcal{D}={}$\leanname{T.defectConditions}$(n,a,a',0,3t)$ and $N_{k,n}$ as in
+Proposition~\ref{prop:p4-deep},
+\[
+  \bigl[\GL_k(W):\mathrm{Par}_{\tau_{a'}}(W)\bigr]\cdot\dim_F\mathcal{D}\ \le\ (1+\theta)\cdot
+  N_{k,n}^{\,L}.
+\]
+\end{proposition}
+
+\begin{proof}
+In characteristic $p$, $\varpi=0$, and the root lemma says that a term of least height among
+all translates by \leanname{rootSL} has defect at most $0$
+\textup(\leanname{weight_defectWeight_nonpos_of_least}\textup). Packing $m^{kL}$ coefficient
+vectors, $m$ a power of $q$, into one polynomial \textup(\leanname{powerPacking}\textup), the file
+bounds the dimension times $m^{kL}$ by an index in the Levi subgroup times the number of points of
+$m^{-1}\Z^{[k]\times\Z/L}$ in the intersection of a slab with the \emph{defect cone}
+$\{\beta:\mathrm{dw}_i^{b,b+1}\cdot\beta\le0\text{ for all }i,b\}$; letting $m$ grow gives the
+volume of the cone in a slab with $D_s\le n+E$, $E=4t\mathcal{P}^{2a'}$
+\textup(\leanname{exists_finrank_defectConditions_le_volume}\textup). The defect cone corresponds
+to the Pieri cone under the step map, so Theorem~\ref{thm:p4-pieri} applies with $P=\mathcal{P}$;
+the index of the parahoric subgroup times the index in the Levi subgroup is at most the product
+of that theorem \textup(\leanname{index_mul_relIndex_le}\textup). The volume of the slab is at most
+$(n+E)^{(k-1)L}/((k-1)!)^{L}$, $e^{L(k-1)E/n}\le1+\theta$, and
+$n^{k-1}/(k-1)!\le N_{k,n}$ \textup(\leanname{pow_div_factorial_le_card_monomials}\textup).
+\end{proof}
+
+\subsubsection*{The theorem}
+File \leanfile{New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem} (1250 lines; ``Elementary
+divisors of the edge Hecke operator'').
+
+\begin{definition}\lean{FrobeniusCycle.edgeHeckeOperator}{New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem}
+\label{lean:FrobeniusCycle.IsLargeDegree}\label{lean:EdgeCoordinates}\label{def:p4-edgehecke}
+Let $\mathcal{T}$ be a Frobenius cycle with $L$ letters from $W$ to a commutative ring $O$.
+\begin{enumerate}
+\item For a real number $\theta$, \leanname{T.IsLargeDegree}$(k,n,r,\theta)$ is the conjunction of:
+$0<r$; $2r\le k$; $0<\theta$; $\theta\le1$; $n^{4}\le q$; and
+$\bigl(L\cdot k\cdot\log q/\theta\bigr)^{5}\cdot\mathcal{P}^{3r}\le n$.
+\item For a type $X$ and a finite type $H$, an element $\mathcal{K}$ of
+\leanname{EdgeCoordinates W O k r X H} consists of maps
+\leanname{origin}${}\colon X\times\mathcal{C}_r\to X$,
+\leanname{originBasisChange}${}\colon X\times\mathcal{C}_r\to\GL_k(W)$,
+\leanname{terminusBasisChange}${}\colon\mathcal{C}_r\to\GL_k(W)$ and
+\leanname{transition}${}\colon X\times\mathcal{C}_r\to\GL_H(O)$ such that the class of
+$(\text{\leanname{terminusBasisChange}}\ \mathsf{c})^{-1}$ is $\mathsf{c}$ for every
+$\mathsf{c}\in\mathcal{C}_r$, and such that two edges $e,e'\in X\times\mathcal{C}_r$ with the same
+origin and with ${}^{t}(\text{\leanname{originBasisChange}}\ e)\cdot{}^{t}(
+\text{\leanname{originBasisChange}}\ e')^{-1}\in\mathrm{Par}_{\tau_r}(W)$ are equal.
+\item Let $\mathcal{C}_r$ be finite, $I$ a finite type and $J\colon I\simeq\mathcal{E}\times H$ a
+bijection. The \emph{edge Hecke operator} \leanname{T.edgeHeckeOperator n J}$\,\mathcal{K}$ is the $O$-linear
+endomorphism $A$ of the module of functions $\Psi\colon X\to O^{I}$ given by
+\[
+  (A\Psi)(x)=\sum_{\mathsf{c}\in\mathcal{C}_r}\Bigl({}^{t}\bigl(\rho(g_{x,\mathsf{c}})\cdot
+  \mathsf{P}_r\cdot\rho(g'_{\mathsf{c}})\bigr)\otimes\upsilon_{x,\mathsf{c}}\Bigr)^{J}\
+  \Psi\bigl(o(x,\mathsf{c})\bigr),
+\]
+with $\mathsf{P}_r=\operatorname{diag}(p^{\operatorname{depth}_r(\beta)})_{\beta}$
+\textup(\leanname{T.depthPower}\textup), $o$ the origin map, $\upsilon$ the transition,
+$g_{x,\mathsf{c}}$ the origin basis change, $g'_{\mathsf{c}}$ the terminus basis change,
+$\otimes$ the Kronecker product and $(\cdot)^{J}$ the reindexing by $J$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{FrobeniusCycle.exists_isEdgeCondition}{New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem}\label{lean:exists_isEdgeCondition}
+\label{thm:p4-edgecond}
+Let $\mathcal{T}$ be a Frobenius cycle with $L\ne0$ letters from $W$ to a commutative domain $O$ of
+characteristic $0$ that is a valuation ring, with residue field $\kappa$. Suppose that $p$ is not
+a unit of $O$, that \leanname{T.IsLargeDegree}$(k,n,r,\theta)$ holds, and that $(b,b')$ is an edge
+pairing. Put $c=5\cdot(L\cdot c_0)$ \textup(\leanname{T.congruencePrecision k}\textup). Then there
+exist a submodule $C$ of $O^{\mathcal{E}}$, a subspace $S$ of $\kappa^{\mathcal{E}}$ and a matrix
+$\mathrm{Av}$ over $O$ indexed by $\mathcal{E}$ such that
+\textup(\leanname{T.IsEdgeCondition r c θ b C S Av}\textup):
+\begin{enumerate}
+\item \leanname{T.allEdgesForms}$(k,n,r)\le C$;
+\item $\varpi^{c}\eta\in C$ for every $\eta\colon\mathcal{E}\to O$;
+\item $\mathrm{Av}\,\eta\in C$ for every $\eta$;
+\item for every $\eta$ and every $\eta'\in{}$\leanname{T.allEdgesForms}$(k,n,r)$: $\varpi^{c}$
+divides $\eta'\cdot\bigl(b\,(\mathrm{Av}\,\eta)\bigr)-p^{L\,c_0}\cdot\bigl(\eta'\cdot(b\,\eta)\bigr)$;
+\item for every $\eta$: if $\varpi^{c-1}\eta\in C$, then the reduction of $\eta$ modulo the
+maximal ideal lies in $S$;
+\item $\bigl[\GL_k(W):\mathrm{Par}_{\tau_r}(W)\bigr]\cdot\dim_\kappa S\le(1+\theta)\cdot\#\mathcal{E}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+With $a=r-1$ and $c^{*}=3kc$ take $C={}$\leanname{T.defectConditions}$(n,a,r,(\varpi^{c}),3c^{*})$
+and $S$ the space \leanname{defectConditions}$(n,a,r,0,3c^{*})$ of the reduced cycle. (3) and (4)
+are Theorem~\ref{thm:p4-avmap} with $\ell$ the number of even letters: $\ell+\ell=L$
+\textup(\leanname{card_isEven_add_self}\textup), and its hypothesis (4) follows from the size
+conditions \textup(\leanname{IsLargeDegree.mul_degree_add_lt_P_pow}\textup). (1) is
+\leanname{allEdgesForms_le_defectConditions}, a consequence of Corollary~\ref{cor:p4-root}; (2) is
+immediate; (5) holds because $\varpi$ lies in the maximal ideal; (6) is
+Proposition~\ref{prop:p4-defectcount} for the reduced cycle with $t=c^{*}$, whose size hypothesis
+follows from \leanname{IsLargeDegree}, and $\#\mathcal{E}=N_{k,n}^{L}$.
+\end{proof}
+
+\begin{theorem}\lean{FrobeniusCycle.elementary_divisors}{New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem}
+\label{thm:p4-eldiv}
+Let $L\ne0$, $k$, $n$ be natural numbers, $W$ a commutative local ring, $O$ a commutative domain
+of characteristic $0$ that is a valuation ring, and $\mathcal{T}$ a Frobenius cycle with $L$
+letters from $W$ to $O$ whose prime $p$ is not a unit of $O$. Let $X$ be a finite type, $r$ a
+natural number and $\theta$ a real number with \leanname{T.IsLargeDegree}$(k,n,r,\theta)$; $H$ and
+$I$ finite types; $\mathcal{C}_r$ finite; $J\colon I\simeq\mathcal{E}\times H$ a bijection;
+$\mathcal{K}$ an element of \leanname{EdgeCoordinates W O k r X H}; $M$ an $O$-module;
+$\mathsf{f}\colon(X\to O^{I})\to M$ an $O$-linear map and $Y$ an $O$-linear endomorphism of $M$
+with $Y\circ\mathsf{f}=\mathsf{f}\circ A$, $A$ the edge Hecke operator of $(n,J,\mathcal{K})$; and
+$m_p$ a natural number. Then
+\[
+  \text{\leanname{IsOntoUpToColength}}\Bigl(p,\ \operatorname{im}\mathsf{f},\ m_p,\ Y,\
+  \bigl(3\,c_{\mathrm{div}}(\mathcal{T};k,n,r)+\theta\cdot m_p\bigr)\cdot(\#X\cdot\#I)\Bigr):
+\]
+$Y(\operatorname{im}\mathsf{f})\subseteq\operatorname{im}\mathsf{f}$, and there is a natural number
+$l\le(3c_{\mathrm{div}}+\theta\,m_p)\cdot(\#X\cdot\#I)$ such that the colength of
+$Y(\operatorname{im}\mathsf{f})+p^{m_p}\operatorname{im}\mathsf{f}$ in $\operatorname{im}\mathsf{f}$
+divides $p^{l}$.
+\end{theorem}
+
+\begin{proof}
+Choose an edge pairing $(b,b')$ \textup($n<q$ by the size conditions\textup), and write
+$\mathcal{V}=O^{(H\times X)\times\mathcal{E}}$.
+\begin{enumerate}
+\item \textup(\leanname{IsEdgePairing.edgeHeckeOperator_regroup}\textup) On vectors multiplied
+entrywise by $b$ and regrouped by $J$, $A$ is the matrix $\Pi\cdot J_1$: $J_1$ is the edge
+restriction for the origins and the transposed origin basis changes, and
+$\Pi$ \textup(\leanname{pairingMap}\textup) is the transpose of the edge restriction $J_2$ for
+the termini, composed with the transitions and with multiplication by $b$ on each edge.
+\item By Propositions~\ref{prop:p4-factor} and~\ref{prop:p4-deep}, $J_1=Q\,d$ and $J_2=Q'd'$ with
+$Q$, $Q'$ split injective with values in \leanname{allEdgesForms}, and
+$\det d,\det d'\mid\varpi^{\#(H\times X)\cdot\lfloor c_{\mathrm{div}}\#\mathcal{E}\rfloor}$
+\textup(\leanname{IsLargeDegree.exists_basis_det_dvd}; the surjectivity hypotheses are the two
+conditions of \leanname{EdgeCoordinates}\textup).
+\item Take $C$, $S$, $\mathrm{Av}$ from Theorem~\ref{thm:p4-edgecond}. The matrix
+\leanname{nearInverse}, built from $\mathrm{Av}\cdot\operatorname{diag}(b')$, the inverse
+transitions and a left inverse of $Q'$, has columns with values in $C$, and the pairing map of
+$Q'$ times it is congruent to $p^{2Lc_0}$ modulo $\varpi^{c}$
+\textup(\leanname{IsEdgeCondition.pow_dvd_mul_sub_smul_one}\textup).
+\item By (5) and (6) of the edge condition and Nakayama's lemma there is a finite set
+$\mathcal{S}$ of vectors with $\#\mathcal{S}\le\theta\cdot\#(H\times X)\cdot\#\mathcal{E}$ and
+$p^{2Lc_0}\mathcal{V}\le\operatorname{im}(\Pi_{Q'}Q)+\operatorname{span}\mathcal{S}$
+\textup(\leanname{IsEdgeCondition.exists_finset_smul_top_le_range_sup_span}; this lemma also
+takes the equality
+$\#(H\times X\times\mathcal{C}_r)=\#(H\times X)\cdot[\GL_k(W):\mathrm{Par}_{\tau_r}(W)]$, which
+holds by the definition of $\mathcal{C}_r$\textup).
+\item \textup(\leanname{colengthDvd_mul_mul_of_smul_top_le}\textup) The matrix of step~(1) is
+${}^{t}d'\,(\Pi_{Q'}Q)\,d$, so the colength of its image plus $p^{m_p}\mathcal{V}$ in $\mathcal{V}$
+divides $p^{l}$ with $l=\#(H\times X)\lfloor c_{\mathrm{div}}\#\mathcal{E}\rfloor+
+2Lc_0\,\#(H\times X)\#\mathcal{E}+m_p\#\mathcal{S}$; and $2Lc_0\le2c_{\mathrm{div}}$.
+\item The map $\Psi\mapsto\mathsf{f}(\text{regrouping of }b\Psi)$ is onto
+$\operatorname{im}\mathsf{f}$ and carries the image of the matrix into
+$Y(\operatorname{im}\mathsf{f})$; \leanname{ColengthDvd.map} carries the colength, and
+$\#(H\times X)\cdot\#\mathcal{E}=\#X\cdot\#I$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}\lean{FrobeniusCycle.elementary_divisors_length}{New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem}
+\label{cor:p4-eldiv-length}
+Under the hypotheses of Theorem~\ref{thm:p4-eldiv}, with $O$ moreover a discrete valuation ring:
+$Y(\operatorname{im}\mathsf{f})\le\operatorname{im}\mathsf{f}$, and there exists a natural number
+$l\le(3c_{\mathrm{div}}(\mathcal{T};k,n,r)+\theta\cdot m_p)\cdot(\#X\cdot\#I)$ with
+\[
+  \rlen\bigl(\operatorname{im}\mathsf{f},\ Y(\operatorname{im}\mathsf{f})+p^{m_p}
+  \operatorname{im}\mathsf{f}\bigr)\le l\cdot\len_O\bigl(O/(p)\bigr)
+\]
+in $\N\cup\{\infty\}$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:p4-eldiv} and \leanname{IsOntoUpToColength.exists_relLength_le}; the image of
+$\mathsf{f}$ is finitely generated.
+\end{proof}
+
+\begin{remark}\label{rem:p4-eldiv}
+The docstrings of \leanname{IsLargeDegree.exists_basis_det_dvd},
+\leanname{IsEdgeCondition.pow_dvd_mul_sub_smul_one} and
+\leanname{exists_colengthDvd_range_pairingMap_mul_edgeRestriction} do not repeat that $O$ is a
+domain and a valuation ring \textup(of characteristic $0$ where it applies\textup); the Lean
+statements have these instance hypotheses.
+\end{remark}
+
+\subsection*{What this part exports}
+To Section~\ref{sec:p1}: the definitions \leancite{Data.gain}, \leancite{Data.smallNonsplitPrimes},
+\leancite{Data.ramifiedSourceForms}, \leancite{IsShort}; the seesaw identity
+\leancite{Data.seesaw_identity}; the divisibility statement
+\leancite{Data.exists_err_gaugeLe_compositeLift} with \leancite{GaugeLe.zpow_neg_smul}; the size
+bound \leancite{Data.weylNormSq_compositeLift_le}; the statements on short and ramified source
+forms \leancite{Data.span_isShort_ramifiedSourceForms_eq_top},
+\leancite{Data.le_finrank_ramifiedSourceForms}, \leancite{Data.f_div_N_sub_one_le}; and the two
+statements on the good projection \leancite{Data.goodProjTranslate_mem_integralForms},
+\leancite{Data.normSqAt_goodProjTranslate_le}. To Section~\ref{sec:p2}:
+\leancite{Data.localPrimeSum}, \leanname{Data.localPrimeSumTotal} and \leanname{Data.gain} (same
+definition). To Section~\ref{sec:p3}: the ramified source forms and
+\leancite{Data.inducedPlace}. To Section~\ref{sec:p5}: the ramified source forms and
+\leancite{Space.card_stdClasses_le}. To Section~\ref{sec:p7}: the two statements on the good
+projection and \leanname{IsShort}. To Section~\ref{sec:p8}:
+\leancite{Data.chainCombination_eq_sum} with the bounds of Table~\ref{tab:p4-gauge},
+\leanname{IsShort}, and the estimates of Table~\ref{tab:p4-estimates} and of
+\eqref{eq:p4-rowsize}, \eqref{eq:p4-chainsize}.
+\par\endgroup

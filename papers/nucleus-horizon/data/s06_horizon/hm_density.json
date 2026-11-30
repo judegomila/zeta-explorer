@@ -1,0 +1,196 @@
+{
+ "zeros": [
+  {
+   "E": 14.134725,
+   "N_smooth": 0.4497471522471309,
+   "density_per_unit_E": 0.12900283767952217,
+   "mean_spacing": 7.751767464869801,
+   "levels_per_efold_E*d": 1.8234196348196838,
+   "dlnN_dlnE": 4.054321690997024,
+   "S=ln(E*d)": 0.6007136583566485
+  },
+  {
+   "E": 80.0,
+   "N_smooth": 20.535805826956462,
+   "density_per_unit_E": 0.40491294356108326,
+   "mean_spacing": 2.4696666676182573,
+   "levels_per_efold_E*d": 32.39303548488666,
+   "dlnN_dlnE": 1.5773929573470027,
+   "S=ln(E*d)": 3.4779434455221603
+  },
+  {
+   "E": 552.0,
+   "N_smooth": 306.2249718013756,
+   "density_per_unit_E": 0.7123251383352867,
+   "mean_spacing": 1.4038533054400035,
+   "levels_per_efold_E*d": 393.20347636107823,
+   "dlnN_dlnE": 1.2840346561158928,
+   "S=ln(E*d)": 5.974327229437077
+  },
+  {
+   "E": 1000.0,
+   "N_smooth": 648.6162419444237,
+   "density_per_unit_E": 0.8068961717734056,
+   "mean_spacing": 1.2393168228846454,
+   "levels_per_efold_E*d": 806.8961717734055,
+   "dlnN_dlnE": 1.2440270834946867,
+   "S=ln(E*d)": 6.693195000480095
+  },
+  {
+   "E": 1000000.0,
+   "N_smooth": 1747145.5086321156,
+   "density_per_unit_E": 1.9062995767239976,
+   "mean_spacing": 0.5245765210306105,
+   "levels_per_efold_E*d": 1906299.5767239977,
+   "dlnN_dlnE": 1.091093768266896,
+   "S=ln(E*d)": 14.46067452646144
+  },
+  {
+   "E": 600270.0,
+   "N_smooth": 1000000.1607697582,
+   "density_per_unit_E": 1.8250707572584137,
+   "mean_spacing": 0.5479239618644599,
+   "levels_per_efold_E*d": 1095535.223459508,
+   "dlnN_dlnE": 1.0955350473306034,
+   "S=ln(E*d)": 13.906753590362024
+  },
+  {
+   "E": 1000000000000.0,
+   "N_smooth": 3945951430271.267,
+   "density_per_unit_E": 4.105106373362288,
+   "mean_spacing": 0.24359904690629247,
+   "levels_per_efold_E*d": 4105106373362.2876,
+   "dlnN_dlnE": 1.0403337308893534,
+   "S=ln(E*d)": 29.04325277161834
+  },
+  {
+   "E": 1e+22,
+   "N_smooth": 7.61062942466753e+22,
+   "density_per_unit_E": 7.769784367759426,
+   "mean_spacing": 0.12870370047198235,
+   "levels_per_efold_E*d": 7.769784367759426e+22,
+   "dlnN_dlnE": 1.0209121919109665,
+   "S=ln(E*d)": 52.707114457966355
+  }
+ ],
+ "U239_at_Sn": [
+  {
+   "model": "BSFG, a = 26.67/MeV, E1 = -0.31 MeV (von Egidy-Bucurescu 2005 as tabulated by Guttormsen et al. 2013), rigid-body spin cutoff",
+   "a_per_MeV": 26.67,
+   "U_MeV": 5.11638,
+   "sigma": 7.837930393901784,
+   "2sqrt(aU)": 23.362692875608325,
+   "T_MeV": 0.43799574194991236,
+   "rho_total_per_MeV": 6021181.344596165,
+   "mean_spacing_all_J_eV": 0.1660803657570405,
+   "D0_pred_eV": 20.572439054216964,
+   "D0_pred/21.19": 0.9708560195477567,
+   "D0_pred/20.3": 1.0134206430648751,
+   "N_cumulative~rho*T": 2637251.7904413682,
+   "levels_per_efold_U*rho": 30806651.80786493,
+   "dlnN_dlnE~U/T": 11.681346437804162
+  },
+  {
+   "model": "Bethe, a = A/8 = 29.875/MeV, no shift, Gilbert-Cameron spin cutoff",
+   "a_per_MeV": 29.875,
+   "U_MeV": 4.80638,
+   "sigma": 6.401581628068314,
+   "2sqrt(aU)": 23.965859258536923,
+   "T_MeV": 0.40110224700480207,
+   "rho_total_per_MeV": 14163066.367464522,
+   "mean_spacing_all_J_eV": 0.07060617906142173,
+   "D0_pred_eV": 5.857956032661078,
+   "D0_pred/21.19": 0.27644908129594514,
+   "D0_pred/20.3": 0.2885692626926639,
+   "N_cumulative~rho*T": 5680837.74446816,
+   "levels_per_efold_U*rho": 68073078.92725413,
+   "dlnN_dlnE~U/T": 11.982929629268462
+  },
+  {
+   "model": "Bethe, a = A/8, pairing shift 12/sqrt(A) = 0.776 MeV (odd-A convention), Gilbert-Cameron spin cutoff",
+   "a_per_MeV": 29.875,
+   "U_MeV": 4.030164527176219,
+   "sigma": 6.125809058532954,
+   "2sqrt(aU)": 21.94549295407962,
+   "T_MeV": 0.36728858500551664,
+   "rho_total_per_MeV": 2446055.7117425827,
+   "mean_spacing_all_J_eV": 0.40882143247980024,
+   "D0_pred_eV": 31.0940444635584,
+   "D0_pred/21.19": 1.4673923767606607,
+   "D0_pred/20.3": 1.5317263282541085,
+   "N_cumulative~rho*T": 898408.3412105951,
+   "levels_per_efold_U*rho": 9858006.960961737,
+   "dlnN_dlnE~U/T": 10.97274647703981
+  },
+  {
+   "model": "Bethe, a = A/10 = 23.9/MeV, no shift, Gilbert-Cameron spin cutoff",
+   "a_per_MeV": 23.9,
+   "U_MeV": 4.80638,
+   "sigma": 6.054242109094497,
+   "2sqrt(aU)": 21.435716176512507,
+   "T_MeV": 0.44844594511532443,
+   "rho_total_per_MeV": 1261203.3562345393,
+   "mean_spacing_all_J_eV": 0.7928935449280833,
+   "D0_pred_eV": 58.92352438609852,
+   "D0_pred/21.19": 2.7807231895280093,
+   "D0_pred/20.3": 2.9026366692659367,
+   "N_cumulative~rho*T": 565581.5310692171,
+   "levels_per_efold_U*rho": 6061822.587338565,
+   "dlnN_dlnE~U/T": 10.717858088256254
+  }
+ ],
+ "a_fit_to_D0_21.19_BSFG_E1=-0.31": 26.605432045908277,
+ "rho_total_from_D0_20.3_sigma_7.84 (Guttormsen Table I: 6.1(12)e6 /MeV)": 6105186.126446878,
+ "single_particle_spacing_keV = pi^2/(6a) at a=26.67": 61.67731784207823,
+ "U_in_units_of_single_particle_spacing": 82.95399636378875,
+ "black_holes": {
+  "U-238 nuclear mass": {
+   "M_kg": 3.952088253183216e-25,
+   "Mc2_eV": 221695892262.86014,
+   "r_s_m": 5.869768153167958e-52,
+   "r_s_over_lP": 3.6317091463082397e-17,
+   "S_over_kB": 4.14354435594359e-33,
+   "log10_number_of_states": 1.7995184493076644e-33,
+   "T_H_K": 3.104436417516897e+47,
+   "kT_H_eV": 2.675196320088317e+43,
+   "kT_H_over_Mc2": 1.206696386109127e+32,
+   "dlnN_dlnE=2S": 8.28708871188718e-33,
+   "log10_mean_spacing_eV ~ log10(kT_H) - S/ln10": 43.42735565835819
+  },
+  "Planck mass": {
+   "M_kg": 2.1764343420511266e-08,
+   "Mc2_eV": 1.220890128209864e+28,
+   "r_s_m": 3.2325100478571e-35,
+   "r_s_over_lP": 2.0,
+   "S_over_kB": 12.566370614359172,
+   "log10_number_of_states": 5.457505415367366,
+   "T_H_K": 5.63720506581425e+30,
+   "kT_H_eV": 4.857767471917443e+26,
+   "kT_H_over_Mc2": 0.039788735772973836,
+   "dlnN_dlnE=2S": 25.132741228718345,
+   "log10_mean_spacing_eV ~ log10(kT_H) - S/ln10": 21.228931307106674
+  },
+  "solar mass": {
+   "M_kg": 1.98841e+30,
+   "Mc2_eV": 1.115416207569081e+66,
+   "r_s_m": 2953.250268143649,
+   "r_s_over_lP": 1.827217997420563e+38,
+   "S_over_kB": 1.0488915849034758e+77,
+   "log10_number_of_states": 4.555278274383357e+76,
+   "T_H_K": 6.170260005945814e-08,
+   "kT_H_eV": 5.317118678532096e-12,
+   "kT_H_over_Mc2": 4.766936899832335e-78,
+   "dlnN_dlnE=2S": 2.0977831698069516e+77,
+   "log10_mean_spacing_eV ~ log10(kT_H) - S/ln10": -4.555278274383357e+76
+  }
+ },
+ "BH_mass_with_S_BH_equal_to_nuclear_2sqrt(aU)": {
+  "S": 23.362692875608325,
+  "M_kg": 2.9675776250983928e-08,
+  "M_over_mP": 1.363504318858373
+ },
+ "planck": {
+  "m_P_kg": 2.1764343420511266e-08,
+  "l_P_m": 1.61625502392855e-35
+ }
+}

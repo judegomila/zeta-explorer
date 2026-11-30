@@ -1,0 +1,41 @@
+LABEL grh-conleche
+CWD /work/grh-lean/grh
+CMD con-leche --verified --jobs=24 --progress=20000 /checkers/exports/grh.ndjson
+ENV LEAN_NUM_THREADS=24 stack=8192
+START 2026-11-30T03:33:22Z
+----- output
+con-leche: parse done: 216567 fold records — the file's 216567, 0 built-in prelude records synthesised t=15.9s (parse 15.9s)
+con-leche: install 0/216567 inductive Eq t=15.9s
+con-leche: install 20000/216567 theorem _private.Mathlib.LinearAlgebra.LinearIndependent.Defs.0.LinearIndependent.of_subsingleton'._simp_1_1 t=18.3s
+con-leche: install 40000/216567 theorem EMetric.mem_nhdsWithin_iff t=19.4s
+con-leche: install 60000/216567 theorem AlgHom.coe_toRingHom t=20.5s
+con-leche: install 80000/216567 theorem Nat.card_eq_two_iff' t=22.3s
+con-leche: install 100000/216567 theorem Nat.not_odd_iff t=24.5s
+con-leche: install 120000/216567 theorem CategoryTheory.MorphismProperty.instCompleteBooleanAlgebra._proof_14 t=26.5s
+con-leche: install 140000/216567 theorem exists_isLocalExtr_Ioo t=29.1s
+con-leche: install 160000/216567 theorem New.Floors.HyperbolicBasis.measurePreserving_inclMatrix_flatChart._simp_1_1 t=33.2s
+con-leche: install 180000/216567 theorem DirectSum.gMulHom._proof_2 t=37.5s
+con-leche: install 200000/216567 theorem New.Variety.semilinearOfBasis_single t=41.8s
+con-leche: install done: 216567/216567 declarations installed, 213885 checks pending t=47.4s (install 31.4s)
+con-leche: check 20000/213885 theorem LinearMap.add_apply t=51.7s
+con-leche: check 40000/213885 theorem HasFPowerSeriesWithinAt.congr t=52.6s
+con-leche: check 60000/213885 theorem SubringClass.toCommRing._proof_1 t=53.8s
+con-leche: check 80000/213885 theorem _private.Mathlib.RingTheory.DiscreteValuationRing.TFAE.0.IsDedekindDomain.isPrincipalIdealRing._proof_2 t=55.3s
+con-leche: check 100000/213885 theorem Ideal.sum_ramification_inertia_eq_card t=57.7s
+con-leche: check 120000/213885 definition AddCommGrpCat.FilteredColimits.colimitCoconeIsColimit t=60.5s
+con-leche: check 140000/213885 theorem LieModuleHom.instAddCommGroup._proof_10 t=65.6s
+con-leche: check 160000/213885 theorem _private.Mathlib.Topology.Connected.PathConnected.0.pathConnectedSpace_iff_eq._simp_1_2 t=74.4s
+con-leche: check 180000/213885 theorem CategoryTheory.Pairwise.instDecidableEqHom.decEq._proof_1 t=78.4s
+con-leche: check 200000/213885 theorem New.GaloisRep.DescendsAt.polyKillsAt t=84.8s
+con-leche: check done: 213885/213885 t=107.3s (check 59.9s)
+con-leche: done: parse 15.9s, install 31.4s, check 59.9s, 24 workers t=107.3s
+con-leche: accepted 216567 declarations (--verified)
+----- end
+EXIT 0
+END 2026-11-30T03:35:09Z
+WALL_SECONDS 107.9
+CGROUP_MEMORY_PEAK_BYTES 5907595264
+CGROUP_FINAL_anon 1187840
+CGROUP_FINAL_file 544768
+CPU_USAGE usage_usec 1091357973
+UNIT rh-grh-conleche-1130033321 systemd_MemoryPeak=17346560

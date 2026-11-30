@@ -1,0 +1,49 @@
+% main.tex -- reader's edition.  Build from this folder:
+%   latexmk -pdf main.tex      (or: pdflatex, makeindex main, pdflatex, pdflatex)
+% Every part is optional: a missing file gives a one-line placeholder.
+\documentclass[11pt]{amsart}
+\input{preamble}
+
+\title[A reader's edition of the argument of \texttt{grh-lean}]%
+      {A reader's edition of \texttt{grh-lean}, the short Lean 4 formalisation of the
+       Riemann Hypothesis for Dirichlet $L$-functions, after Alp\"oge}
+\date{26 November 2026}
+\hypersetup{pdftitle={A reader's edition of grh-lean, the short Lean 4 formalisation of the Riemann Hypothesis for Dirichlet L-functions, after Alpoge},
+  pdfauthor={Prepared from the Lean development grh-lean (L. Sernau and colleagues,
+  Anthropic, with Claude; after L. Alpoge)},
+  pdfsubject={Exposition of src/New of lsernau/grh-lean at commit 72fead10}}
+
+% \inputpart{section number}{file}{section title}
+% The section heading and the label sec:pN (sec:inputs for N = 0) are set here,
+% so the numbering does not depend on which parts are present.
+\newcommand{\inputpart}[3]{%
+  \clearpage
+  \setcounter{section}{#1}\addtocounter{section}{-1}%
+  \section{#3}\label{\ifnum#1=0 sec:inputs\else sec:p#1\fi}%
+  \IfFileExists{#2.tex}{\input{#2}}{\missingpart{#2}}}
+
+\begin{document}
+\markboth{\textsc{a reader's edition of the argument of grh-lean}}%
+         {\textsc{a reader's edition of the argument of grh-lean}}
+
+\IfFileExists{front.tex}{\input{front}}{\missingpart{front}}
+
+\inputpart{0}{inputs}{Inputs from the library}
+\inputpart{1}{p01}{Statements, the criterion and the reduction}
+\inputpart{2}{p02}{Derivatives of theta functions}
+\inputpart{3}{p03}{Upper bound I: kernels, objects and the tools of the seesaw}
+\inputpart{4}{p04}{Upper bound II: the seesaw identity, divisibility, size, elementary divisors}
+\inputpart{5}{p05}{Spanning I: the second moment and its unfolding}
+\inputpart{6}{p06}{Spanning II: the remaining terms, the main term, two frames at one place}
+\inputpart{7}{p07}{Lower bound: the determinant}
+\inputpart{8}{p08}{Lower bound: one lift}
+\inputpart{9}{p09}{Lower bound: congruences}
+\inputpart{10}{p10}{Supplement: discrete series with a large gap}
+
+\clearpage\label{sec:index}
+\renewcommand{\indexname}{Index of Lean names}
+{\footnotesize\raggedright
+\printindex
+}
+\label{sec:lastpage}
+\end{document}

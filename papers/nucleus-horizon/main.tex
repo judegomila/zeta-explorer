@@ -1,0 +1,168 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}}
+
+% ---- evidence labels -------------------------------------------------
+\newcommand{\lab}[1]{\textsf{\small[#1]}}
+\newcommand{\THM}{\lab{THEOREM}}
+\newcommand{\IDN}{\lab{IDENTITY}}
+\newcommand{\EQV}{\lab{EQUIVALENT TO RH}}
+\newcommand{\NUM}{\lab{NUMERICAL OBSERVATION}}
+\newcommand{\ANA}{\lab{ANALOGY}}
+\newcommand{\SPEC}{\lab{SPECULATION}}
+\newcommand{\NOC}{\lab{NO COUNTERPART}}
+% labels used in the follow-up sections (from Section 11 on)
+\newcommand{\FAL}{\lab{FALSE}}
+\newcommand{\CLA}{\lab{CLASS A}}
+\newcommand{\EST}{\lab{ESTIMATE}}
+\newcommand{\NONE}{\lab{NONE}}
+
+% ---- notation ---------------------------------------------------------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cp}{\mathbb{C}_+}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\gE}{\gamma_{\mathrm E}}
+\newcommand{\Ea}{E_a}
+\newcommand{\Eas}{E_a^{\#}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Msun}{M_\odot}
+\newcommand{\U}[1]{${}^{#1}$U}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\title{A heavy nucleus, a horizon, and the twin ladder:\\ the Riemann Hypothesis as passivity of a coupled system}
+\author{Jude Gomila\thanks{This paper was prepared by an AI system (Claude, Anthropic) under the author's
+direction. No person has yet checked it. It has not been refereed. All computations, proofs, literature
+statements and bibliographic flags are those of the AI system and should be read with that in mind.}}
+\date{29 November 2026 (draft; revised after two internal referee reports; Sections~\ref{sec:vacuum}--\ref{fs:strings} added, Section~\ref{sec:path} on 27 November; tables of tests and dictionary extended and the four tests of Section~\ref{sec:path-shows} run on 29 November)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This paper is a model, a set of exact dictionaries, and a set of numerical comparisons. It is not a proof of
+the Riemann Hypothesis (RH), it is not evidence for RH, and it is not a physical derivation of RH; the
+equivalences with RH that it uses are classical.
+
+The ``twin ladder with bridge'' is the pair $E_a(z)=\Xi(z+\ii a)$, $E_a^{\#}(z)=\Xi(z-\ii a)$ built from the
+Riemann $\xi$-function, split into an even rail $A_a$ and an odd rail $B_a$, with the shift $a>0$ (the
+bridge thickness) as coupling and with the prime-power ladder $\sum_n\Lambda(n)\delta_{\log n}$ entering
+through $\zeta'/\zeta$. We write this object in the language of resonance theory: $m_a=B_a/A_a$ is an
+R-function in Wigner's sense, $S_a=E_a^{\#}/E_a$ is a one-channel S-matrix, $\tau_a=2\re(\xi'/\xi)(\tfrac12+a+\ii t)$
+is a Wigner--Smith time delay, and the bridge kernel $K_a$ is a stored-energy form. At a given $a$ the
+Hermite--Biehler inequality $|E_a^{\#}|<|E_a|$ in the upper half-plane holds exactly when no zero of $\xi$ has
+displacement above $a$. When $E_a$ and $E_a^{\#}$ have no common zero in the upper half-plane it is equivalent
+to each of ``$S_a$ has no growing mode'', ``$m_a$ has real poles and positive reduced widths'' and ``$K_a$ is a
+positive kernel'', and it implies that a canonical-system Hamiltonian $H_a(t)\ge0$ exists (de Branges). These
+are theorems for $a\ge\tfrac12$; for all $a>0$ together, each of the first four is equivalent to RH. The
+diagonal form $H_a=\mathrm{diag}(1/\gamma_a,\gamma_a)$ with a positive function $\gamma_a$ is a theorem for
+$a>1$ (Suzuki) and an assumption for $a\le1$. We compute the profile $\gamma_a(t)$ for seven values of $a$ by
+two independent algorithms (agreement $7\times10^{-5}$ in $\ln\gamma$ for $t\le0.3$ at $a=2$), and show on
+control functions with off-line zeros that, in the finite windows computed, positivity fails exactly when $a$
+drops below the displacement of the zero (bracketed to $\pm10^{-5}$).
+
+The object is compared with two physical systems. Against the neutron resonances of $^{238}$U (ENDF/B-VIII.0)
+it shares the function class and the algebra of R-matrix theory in the elastic one-channel idealisation, and
+nothing else; the measured $^{238}$U${}+n$ system is not lossless in the neutron channel (radiative capture
+carries 94\,\% of the width of the 6.674~eV resonance). Nuclei are in the orthogonal symmetry class by Dyson's
+classification and the nuclear data ensemble; the $^{238}$U file is compatible with that and is not independent
+evidence for it (spacing ratio $0.509\pm0.029$ for the 114 s-wave rows in 0--2.5~keV; $0.485$ for the 91
+strong rows, which is $0.9$ standard deviations below the orthogonal value and $2.5$ below the unitary value
+when 20\,\% of the levels are missing). The zeros are in the unitary class ($0.6000\pm0.0029$ near the
+$10^{12}$-th zero). The reduced widths in the file are compatible with the Porter--Thomas law (relative
+variance about 2, partly by construction of the file); the reduced widths of $m_a$ are arithmetic and nearly
+constant (relative variance $2\times10^{-4}$ to $2\times10^{-2}$). Against a Schwarzschild horizon it shares
+exactly the archimedean factor: the even-parity S-matrix of the dilation generator equals
+$1/\chi(\tfrac12+\ii E)$, which by the functional equation is the ratio
+$\zeta(\tfrac12-\ii E)/\zeta(\tfrac12+\ii E)$, in which the nontrivial zeros cancel. The geometry does not
+supply $\zeta$ or $\xi$ as a Jost function, nor the shifted ratio $S_a$ with $a\ne0$, in which the zeros do
+not cancel; and no stationary nuclear fluid exists inside a Schwarzschild horizon. At $a=\tfrac12$ the
+S-matrix $S_a$ equals, up to a sign, one bound-state Blaschke factor and the convention $k\to-k$, the
+scattering coefficient of the Laplacian on the modular surface at $k=z/2$, an independently defined
+self-adjoint system. $\zeta(3)$ enters every thermal, nuclear or horizon quantity examined through the gamma
+factor or a Mellin integral on $\re s>1$, not through the zeros.
+
+Seven further sections treat questions that the comparison raises; none of their statements gives information
+on the location of zeros. (1) Energies of one rail: the two rails of the string hold equal energy exactly at the
+zeros of $A_aB_a$ (a virial identity), $\int A_a^2-\int B_a^2=\int\Xi^2=2.0090598\ldots$ for every $a$, and in the
+Hurwitz regularisation the zero-point sum of the zeros is $-\tfrac1{48}$, minus that of the gamma-factor ladder,
+with no contribution from the primes; the same statements hold for control functions with off-line zeros.
+(2) For the integer ladder the vacuum energy $\zeta(-1)=-\tfrac1{12}$ and the mean square of the counting
+fluctuation, $+\tfrac1{12}$, cancel. For a rail this balance fails when the energy is measured from the origin
+and holds as an identity for any point set when it is measured from the rungs; both sides then carry the prime
+sum $\sigma_a^2$ (numerical observation for the limit of large height). (3) Nuclei beyond uranium end near
+$Z\approx120$; the limit of large mass is nuclear matter and, with gravity, a neutron star. In the two-rail
+system the ratio of width to spacing is $(a/\pi)\log(t/2\pi)$; it exceeds 1 above $t=2\pi\e^{\pi/a}$, where the
+system is a nearly black absorber whose time-delay fluctuation is a fixed prime sum of variance $4V(a)$.
+(4) One path in baryon number from a single nucleus to a horizon is followed with standard physics: nuclei up
+to about 300 baryons, no bound object at nuclear density between 300 and $1.1\times10^{56}$ baryons, neutron stars
+from there to about $3\times10^{57}$ (static sequences integrated for eight equations of state; maximum masses
+$0.710\,\Msun$ for the free neutron gas, $2.05\,\Msun$ for a fit of SLy, compactness at most $0.354$ when sound is
+not faster than light), a radial mode whose squared frequency passes through zero at the maximum mass, collapse,
+and an entropy per baryon that rises by a factor of at least $10^{20}$. The two-rail system has a path in its
+overlap parameter with one smooth crossover (one peak of the time delay per zero below overlap $0.3$; about
+$0.71$ peaks per width when the resonances overlap) and no gap, no second force and no turning point: the maximum
+mass has no counterpart. The two counts are also found in windows up to $2.9\times10^{12}$ and for Dirichlet
+$L$-functions of conductor up to 1009; for products of $L$-functions the count below overlap $0.3$ is $0.85$ to $0.95$
+per zero, so the degree does not replace the height there.
+(5) The gas with one oscillator per prime has a limiting temperature at $\beta=1$, which is the thickness
+$a=\tfrac12$; RH is equivalent to passivity at every thickness between that point and half of it, which is a
+restatement, and the same abscissae hold for the Davenport--Heilbronn function. (6) The pressure of that gas
+has three different continuations below $\beta=1$; its height average has a kink at $\sigma=\tfrac12$ when the
+zeros in the window are on the line, and a finite number of off-line zeros would not change it at leading
+order; of nine candidate rows relating this fluid to a gravitating nuclear fluid three are kept as analogies,
+none of which uses the zeros, and every conditional statement about horizons is labelled speculation.
+(7) The product $E_aE_a^{\#}$ and the kernel $K_a$ are Mellin transforms of the momentum--winding sum of a
+string on a circle, with $a$ conjugate to the logarithm of the radius and T-duality acting as $a\to-a$; these
+identities hold for any even kernel.
+
+The paper states in what sense ``RH holds because the coupled system is passive'' is a reformulation, lists
+what a physical explanation would have to supply (an operator defined without the zeros whose
+self-adjointness or dissipativity is proved independently), and records 61 tests and comparisons (12 from
+the first ten sections and 49 from the later ones), all zeta computations inside the verified range of zeros, none of
+which tests RH. A machine-checked proof of RH announced on 20 November 2026
+is recorded with its reported verification status in Section~\ref{sec:alpoge-intro}; it was not examined here
+and no statement of this paper depends on it.
+\end{abstract}
+
+\tableofcontents
+
+\input{sec_a}
+\input{sec_b}
+\input{sec_c}
+\input{sec_e_vacuum}
+\input{sec_f_balance}
+\input{sec_g_heavy}
+\input{sec_k_path}
+\input{sec_j_limiting}
+\input{sec_h_fluid}
+\input{sec_i_strings}
+\input{sec_d}
+\input{refs}
+
+\end{document}

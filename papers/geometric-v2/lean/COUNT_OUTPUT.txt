@@ -1,0 +1,27 @@
+OUR DEVELOPMENT
+  TwinLadder/Criterion.lean                                         79 lines    57 code   1 decls
+  TwinLadder/Final.lean                                            139 lines    98 code   9 decls
+  TwinLadder/Gram.lean                                             159 lines   129 code   4 decls
+  TwinLadder/Ladder.lean                                           107 lines    66 code  10 decls
+  TwinLadder/MainInequality.lean                                    96 lines    75 code   1 decls
+  TwinLadder/OneSided.lean                                         272 lines   229 code   8 decls
+  TwinLadder/Remainder.lean                                         92 lines    64 code   6 decls
+  TwinLadder/Sizes.lean                                            165 lines   108 code  26 decls
+  TwinLadder/Transform.lean                                        455 lines   383 code  19 decls
+  TwinLadder/TwoRail.lean                                          457 lines   379 code  16 decls
+  TwinLadder/TwoRailPolar.lean                                     205 lines   167 code   3 decls
+  TOTAL                                                           2226 lines  1755 code 103 decls
+GRH-LEAN FILES AND PARTS REPLACED
+  New/Reduction/MainInequality.lean                                159 lines    65 code   1 decls
+  New/Reduction/OneSidedBound.lean                                 270 lines   199 code   9 decls
+  New/Reduction/Zeros/Criterion.lean                                92 lines    53 code   1 decls
+  Lib/Analytic/Landau.lean                                         262 lines   179 code   7 decls
+  New/Main.lean                                                     66 lines    32 code   2 decls
+  Main.lean                                                         23 lines     7 code   5 decls
+  Lib/Analytic/ZeroSymmetry.lean                                    83 lines    47 code   4 decls
+  New/Reduction/PrimeSums.lean (lines 36-185)                      150 lines    93 code  14 decls
+  New/Reduction/Zeros/PrimeError.lean (lines 81-445)               365 lines   273 code  18 decls
+  Lib/General/LinearAlgebra/GramDeterminant.lean (lines 95-124)     30 lines    21 code   3 decls
+  Lib/General/LinearAlgebra/MinorProducts.lean (lines 238-294)      57 lines    36 code   3 decls
+  New/Reduction/Lattices/TwistedLattice.lean (lines 311-320)        10 lines     4 code   1 decls
+  TOTAL                                                           1567 lines  1009 code  68 decls

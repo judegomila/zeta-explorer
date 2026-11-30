@@ -1,0 +1,310 @@
+\subsection{The conclusion: regular families exist}\label{ssec:p9-conclusion}
+
+File \leanfile{New/Congruences/FitTwistsExist} (535 lines), \emph{All data have regular families of
+$m$-fold twists}.
+
+\begin{convention}\label{def:p9-conv}
+Throughout the part, $\ell$ is a prime number (the instance \leanname{ThePrime ℓ}) and
+$\iota_\ell:\C\cong\Qlbar$ a fixed ring isomorphism (the instance \leanname{PadicIso ℓ}); where a
+Lean statement takes the isomorphism as an argument, the statement says ``for $\iota$''. The
+following notions of \leanfile{Lib} are glossed once.
+\begin{enumerate}
+\item $\Gamma_\fE=\Gal(\OmAlg/\fE)$. A \emph{place $A$ of\/ $\OmAlg$} is a valuation subring; it
+lies over a finite place $v$ of\/ $\fE$ if, for $x\in\OEf$, $x$ has $A$-valuation $<1$ exactly
+when $x\in v$ (\leanfile{Lib/ClassField/Places/GaloisDefs}). $I_A$ is its inertia group,
+\leanname{inertiaAbove}$(S)$ the union of the $I_A$ over the places $A$ over members of a set
+$S$ of finite places, and \leanname{tameGenerator} an element of $I_A$ defined by choice
+(\leanfile{Lib/ClassField/Local/ArtinMap}). $g\mapsto g^{c}$ is conjugation by a chosen complex
+conjugation; $\bar S$ is the set of conjugates of the places in $S$, and $\{v\mid\ell\}$ the set
+of places containing $\ell$.
+\item $\mathrm{cyc}^{-1}$ is the inverse of the $\ell$-adic cyclotomic character, with values in
+any monoid receiving $\Z_\ell^{\times}$. $v_\ell:\Qlbar\to[0,\infty]$ is \leanname{ellVal}
+($\infty$ at $0$, else $\max(0,-\log_\ell\norm{x})$); on natural numbers $v_\ell$ is also
+\leanname{padicValNat}. $\Zlbar$ is the valuation ring of\/ $\Qlbar$.
+\item A \emph{coefficient ring} $\cO$ (\leanname{CoeffRing ℓ}) is the ring of integers of a
+finite Galois extension of\/ $\Q_\ell$ inside $\Qlbar$; ``for all large $\cO$'' is the filter
+\leanname{atTop}. The \emph{normalised length} multiplies a length over $\cO$ by
+$-\log_\ell\norm{\varpi}$, $\varpi$ the chosen uniformiser.
+\item An \emph{$\ell$-adic representation} of rank $\mathsf n$ is a homomorphism
+$R:\Gamma_\fE\to\GL_{\mathsf n}(\Qlbar)$, $\mathsf n$ a finite type with decidable equality
+(\leanname{GalRep}; continuity is not included). A map $u:\Gamma_\fE\to M_{\mathsf n}(\cO)$ is a
+\emph{lattice in $R$} if one $g_0\in\GL_{\mathsf n}(\Qlbar)$ satisfies $g_0^{-1}R(g)g_0=u(g)$ for
+all $g$. The trace form of $R$ is non-degenerate (\leanname{IsTraceNondeg}) if every $x$ in the
+span of the $R(g)$ with $\tr(xR(g))=0$ for all $g$ is $0$.
+\item Local clauses at a place $A$ (\leanfile{Lib/GaloisRep/Main/LocalConditions}):
+\leanname{IsGoodAt} (trivial on $I_A$ if $\ell$ is a unit at $A$; crystalline above $\ell$),
+\leanname{IsFiniteTypeAt} (trivial near $1$ in $I_A$, respectively potentially crystalline),
+\leanname{PolyKillsAt}$(R,A,g,F)$ (``$F$ kills $g$ at $A$'': $F(R(g))=0$ off $\ell$, a condition
+\leanname{IsKilledBy} above $\ell$), and \leanname{HasJumpsAt}$(R,A,J)$ for a family $J$ of
+multisets of integers indexed by the embeddings $\fE\to\C$ (the jumps of the Hodge filtration at
+the embedding matched to $\sigma$ by $\iota_\ell$ are $J(\sigma)$). \notread{The parts above
+$\ell$ rest on the period rings of \leanfile{Lib/PadicHodge}, carried here by name.}
+\item For $\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$, a set $S$ of finite places, a set $L$ of linear
+relations (finitely supported functions on $\Gamma_\fE$) and an $\cO$-module $B$,
+\leanname{selmerModule}$(\rho,S,L,B)$ (\leanfile{Lib/GaloisRep/Main/SelmerModules}) is the module
+of locally constant $c:\Gamma_\fE\to B^{\mathsf n}$ with $c(gh)=c(g)+\rho(g)c(h)$ that vanish on
+\leanname{inertiaAbove}$(S^{c})$ and obey $L$. \leanname{divisibleSelmerLength}$(\rho,S,L)$ is its
+length for the coefficients \leanname{DivisibleQuot O}, \notread{which is
+$\mathrm{Frac}(\cO)/\cO$ by its docstring}.
+\item The natural number \leanname{D.chosenGroupOrder}, the order of\/ $\prod_w\GL_{rt}(\Fw)$
+over the chosen places, is written $\#\GL_{rt}$. $K^{\circ}$ is the level
+\leanname{D.chosenLevel} of the rank one group and $h^{\circ}$ its number of classes
+\leanname{StdClasses}.
+\end{enumerate}
+A pair of the data is written $\mathfrak p$; a descent pair is written $O$, with index types
+$\mathsf r\hookrightarrow\mathsf n$, character $\mu_O$ with tame part $\psi^{O}$, chosen places
+$w_i$, rank difference $t_O=\abs{\mathsf n}-\abs{\mathsf r}$ and space of forms
+\leanname{O.FormV}. Subtraction and division of natural numbers are truncated.
+\end{convention}
+
+The part ends with the following statement, which is the only one that Theorem~C uses.
+
+\begin{theorem}[Regular families exist]\lean{exists_isRegularFamily}{New/Congruences/FitTwistsExist}
+\label{thm:p9-regular}
+For all parameters $\Par$ and all data $\Dat$ over $\Par$ there exists a family
+$\theta=(\theta_\io)$ of $m$-fold twists, indexed by the pairs $\io=(\ell,\iota)$ of a prime and a
+ring isomorphism $\iota:\C\cong\Qlbar$ \textup{(}\leanname{PrimePadicIso}\textup{)}, such that
+\leanname{D.IsRegularFamily θ} holds \textup{(}Definition~\leanref{Data.IsRegularFamily}\textup{)}.
+Written out:
+\begin{enumerate}
+\item for every $\io=(\ell,\iota)$, $\ell$ is coprime to $\Nm Q_{\theta_\io}$;
+\item for every $1\le j\le m$, every pair $\mathfrak p$ that is ramified
+\textup{(}\leanname{IsRamified}\textup{)} and every sign $\epsilon\in\{\pm1\}$, the family
+$\io\mapsto\bigl(\mathfrak p.\mathrm{ratio}(\theta_\io^{\,j},\epsilon)\bigr)^{-1}$ has height at
+most $\xone$ \textup{(}\leanname{HeightLe}; the inverse of\/ $0$ is $0$\textup{)};
+\item for every $1\le j\le m$ there exists $\gamma:\N\to\R$ such that
+$\sum_{\ell\in T}\gamma_\ell\le\budget$ for every finite set $T$ of primes, and
+\leanname{D.HasDenominatorsLe}$(\iota,\theta_\io^{\,j},j,\gamma_\ell)$ holds for every
+$\io=(\ell,\iota)$.
+\end{enumerate}
+\end{theorem}
+
+The idea is the following. For one $\io=(\ell,\iota)$ the lifts of the data are spanned by lifts
+of finitely many Hecke eigensystems that do not depend on the twist
+(Theorem~\ref{thm:p9-span}). To each eigensystem and each $j$ a Galois representation $R$ is
+attached that is a \emph{main summand}: the representations attached to the lifted forms have, after
+normalisation, trace $\psi_\tw\tr R$ plus a string of powers of the cyclotomic character
+(Subsection~\ref{ssec:p9-hyp}). A denominator of the projection to the lifts produces, by Ribet's
+method, classes in a Selmer group of the twist of $R$ by $\psi_\tw$
+(Subsections~\ref{ssec:p9-ribet}--\ref{ssec:p9-denominator}), and a twist $\tw$ is found for which
+these Selmer groups are short for all the finitely many $R$ at once
+(Subsection~\ref{ssec:p9-twisting}). The bound for the exponent of $\ell$ in the denominator is the
+\emph{clearing bound} $\clr$ of Definition~\ref{def:p9-clearing}; the sum of $\clr\log\ell$ over
+the primes is within the budget.
+
+\begin{lemma}\lean{Selmer.DenominatorLe.clearsProjection}{New/Congruences/FitTwistsExist}\label{lean:DenominatorLe.clearsProjection}\label{lean:clearsProjection}
+Let $\ell$ be prime \textup{(}\leanname{Fact ℓ.Prime}\textup{)}, $\iota:\C\cong\Qlbar$ a ring
+isomorphism, $\tw$ a twist, $j$ a natural number and $\beta\le\beta'$ reals. Let $Z$ be the range
+of\/ \leanname{D.goodLift}$(\tw,j)$. If\/
+\leanname{Selmer.DenominatorLe}$(\iota,\Dat.\mathrm{descentPair}(\tw,j),\ez,Z,\beta)$ holds, then
+\leanname{D.ClearsProjection}$(\iota,\tw,j,\beta')$ holds.
+\end{lemma}
+\begin{proof}
+The operator $\Lambda$ of the hypothesis (Definition~\leanref{Selmer.DenominatorLe}) is kept. Its
+integrality clause is the one of \leanname{ClearsProjection}; for the determinant,
+$\exp(-\dim Z\cdot r\beta')\le\exp(-\dim Z\cdot r\beta)\le\norm{\iota\det\Lambda}$, since the row
+index type has $r$ elements.
+\end{proof}
+
+\begin{lemma}\lean{Selmer.sum_clearingBound_add_padicValNat_le}{New/Congruences/FitTwistsExist}\label{lean:sum_clearingBound_add_padicValNat_le}
+\label{lem:p9-budget}
+For data $\Dat$ and every finite set $T$ of natural numbers all of which are prime,
+\[
+\sum_{l\in T}\Bigl(\clr[l]\,\log l+v_l(h^{\circ})\,\log l\Bigr)\ \le\ \budget .
+\]
+\end{lemma}
+\begin{proof}
+By Definition~\ref{def:p9-clearing} the left side is the sum of five weighted sums: of the local
+defect bounds, of $(1+2t)$ times the twist errors, of the denominator errors, of
+$v_l(\#\GL_{rt})$ and of $v_l(h^{\circ})$. They are bounded by the lemmas of
+Table~\ref{tab:p9-negligible}, which rest on the elementary inequality
+$\sum_{l\in T}v_l(a)\log l\le\log b$ for $a\le b$ (\leanname{Selmer.sum_padicValNat_mul_log_le};
+with $\log 0=0$) and on $\sum_{l\in T}2^{-l}\log l\le2$
+(\leanname{Selmer.sum_half_pow_mul_log_le}). The result is
+\begin{multline*}
+4\cdot10^{6}e^{180}\Bigl(f\,\tfrac mk\,b\,\logb\Bigr)+(1+2t)\,x^{999}+x^{4000}
++\log(\#\GL_{rt})+x^{30}\\ \le\ \budget\qquad\LOG .
+\end{multline*}
+The first term is the one of the size of the budget $f\,a\,(\logb)^{3}/(mk)$; the others are
+powers of $x$.
+\end{proof}
+
+\begin{longtable}{@{}p{0.36\textwidth}p{0.60\textwidth}@{}}
+\caption{The six bounds for sums over primes in \leanfile{New/Congruences/FitTwistsExist}. $T$ is
+a finite set of primes; $h=\hgap$; $b_{\N}$ is \leanname{D.natB}; \leanname{IsNegligible}$(C)$ is
+Definition~\leanref{Data.IsNegligible}: the numbers are $\ge0$ and their sum over $T$ with weights
+$\log l$ is at most $x^{C}$. The numbers bounded are defined in
+Definitions~\ref{def:p9-twisterror}, \ref{def:p9-clearing} and~\ref{def:p9-defectbound}.}
+\label{tab:p9-negligible}\\
+\toprule
+Lean name (prefix \leanname{Selmer.}) & statement\\
+\midrule
+\endfirsthead
+\toprule
+Lean name (prefix \leanname{Selmer.}) & statement\\
+\midrule
+\endhead
+\leanname{sum_defectBound_mul_log_le} &
+$\sum_{l\in T}\mathrm{defectBound}(\Dat,l)\log l\le10^{6}\frac mk\bigl(b_{\N}\log\Mlev
++\log\bigl((2b_{\N})!\cdot((b_{\N}+30h^{3})^{60h^{3}})^{h^{3}}\bigr)\bigr)$\\
+\leanname{sum_localDefectBound_mul_log_le} &
+$\sum_{l\in T}\mathrm{localDefectBound}(\Dat,l)\log l\le4\cdot10^{6}\cdot e^{180}\cdot
+\bigl(f\cdot\frac mk\cdot b\cdot\logb\bigr)$\\
+\leanname{isNegligible_padicValNat_oddClassBound} &
+\leanname{IsNegligible}$(2000)$ for $l\mapsto v_l(\mathrm{oddClassBound}\,\Dat)$\\
+\leanname{isNegligible_twistError} &
+\leanname{IsNegligible}$(999)$ for $l\mapsto e^{\mathrm{tw}}_{l}$ (all natural numbers $l$)\\
+\leanname{isNegligible_denominatorError} &
+\leanname{IsNegligible}$(4000)$ for $l\mapsto\mathrm{denominatorError}(\Dat,l)$, read as a real
+number\\
+\leanname{isNegligible_padicValNat_card_stdClasses} &
+\leanname{IsNegligible}$(30)$ for $l\mapsto v_l(h^{\circ})$\\
+\bottomrule
+\end{longtable}
+
+\begin{lemma}\lean{Selmer.exists_isMainSummand_mainPair}{New/Congruences/FitTwistsExist}\label{lean:exists_isMainSummand_mainPair}
+\label{lem:p9-mainpair}
+Let $\iota$ be an isomorphism for $\ell$ \textup{(}an implicit argument\textup{)}, and let
+$(\mathfrak p,j)$ be a pair of the data and an index $1\le j\le m$ with
+\leanname{IsMainPair}$(\mathfrak p,j)$. Then there is an $\ell$-adic representation $R$ of rank one
+\textup{(}index type \leanname{Unit}\textup{)} such that \leanname{IsMainSummand} holds for the
+descent pair of\/ \leanname{𝔭.lValueData} at the trivial twist, the constant system
+$\mathbf z=1$, and $R$ \textup{(}Definition~\ref{def:p9-mainsummand}\textup{)}.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:p9-main-of-type} is applied to the lift setting of the main pair
+(\leanname{Selmer.isLiftSetting_mainPair}, Table~\ref{tab:p9-attached}), the jumps
+$J(\sigma)=\{0\}$ and the trivial representation, which is a representation of type $X-1$
+(\leanname{Selmer.isRepOfType_one}). The hypothesis on the lowered jumps is
+\leanname{Selmer.isMainSummandWeights_mainPair} of Table~\ref{tab:p9-attached} after the
+identities $\abs{\mathrm{RankOneIndex}(z)}=2z$ and $(1-(2z-1))/2=1-z$.
+\end{proof}
+
+\begin{theorem}\lean{Selmer.range_goodLift_le_span_hasLiftHeckePolynomial}{New/Congruences/FitTwistsExist}\label{lean:range_goodLift_le_span_hasLiftHeckePolynomial}
+\label{thm:p9-span}
+Let $1\le j\le m$ and let $\tw$ be a twist; put $O=\Dat.\mathrm{descentPair}(\tw,j)$ and let $Z$ be
+the range of\/ \leanname{D.goodLift}$(\tw,j)$. Then $Z$ is contained in the $\C$-span of the set
+of those $y\in Z$ for which
+\begin{enumerate}
+\item there is a family $c$ of polynomials, $c_i$ over the residue field of $w_i$, such that $y$
+is in the range of the type projection $\Pi_c$, the pair $O$ with $c$ is a lift setting for $\tw$
+\textup{(}Definition~\ref{def:p9-liftsetting}\textup{)}, and the range of\/ $\Pi_c$ is contained
+in the range of the action of\/ $\ez$ on \leanname{O.FormV}; and
+\item there is $\mathbf z:\{\text{finite places of }\fE\}\times\N\to\C$ such that the good forms on
+$\Wsp{m}$ meet the eigenpart \leanname{D.eigenPart}$(\Wsp{m},\mathbf z)$ in a non-zero space and
+\leanname{O.HasLiftHeckePolynomial}$(y,\mathbf z)$ holds.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Lemma~\leanref{range_goodLift_le} it suffices to show that the span contains
+\leanname{D.singleLift}$(\tw,j)(y)$ for every system $\mathbf z$, every good form $y$ on $\Wsp{j}$
+in the eigenpart of $\mathbf z$, and every good family $c$ with the lift in the range of $e_c$. If
+$y=0$ there is nothing to show. Otherwise the eigensystem $\mathbf z$ occurs in the good forms on
+$\Wsp{m}$ (\leanname{D.goodForms_inf_eigenPart_eq_bot_of_eq_bot},
+\leanfile{New/Spanning/Multiplicities/EqualMultiplicities}). The lift has the lift Hecke polynomial
+of $\mathbf z$ (\leanname{D.hasLiftHeckePolynomial_singleLift}), the pair is a lift setting by
+Lemma~\ref{lem:p9-liftsetting}, and the inclusion of ranges is \leanname{D.range_tupleIdem_le}.
+\end{proof}
+
+\begin{lemma}\lean{Selmer.exists_mFoldTwist_selmerLengthLe_inv_ratio_le}{New/Congruences/FitTwistsExist}\label{lean:exists_mFoldTwist_selmerLengthLe_inv_ratio_le}
+\label{lem:p9-twist-ratio}
+Let $\Dat$ be data, $\iota$ an isomorphism for $\ell$, $I$ and $I'$ finite types, $(R_i)_{i\in I}$
+$\ell$-adic representations of rank\/ \leanname{D.RowIndex} and $(R'_{i'})_{i'\in I'}$ of rank
+\leanname{Unit}. Suppose that for every $i$ there are a natural number $h$ and jumps $J$ with
+\leanname{IsMainSummandLike}$(\Dat,h,J,R_i)$, and likewise for every $R'_{i'}$. Then there exists
+an $m$-fold twist $\tau$ such that for every $1\le j\le m$, with $\tw=\tau^{j}$:
+\begin{enumerate}
+\item \leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),\,Q_\tw,\,\psi_\tw,\,
+e^{\mathrm{tw}}_\ell)$ \textup{(}Definition~\ref{def:p9-auxtwist}\textup{)};
+\item for every $i\in I$ there are $\gamma\in\Gamma_\fE$ and $\zeta$ in the valuation ring of\/
+$\Qlbar$ with
+\leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R_i,Q_\tw,\gamma,\zeta,e^{\mathrm{tw}}_\ell)$;
+\item the same for every $R'_{i'}$, $i'\in I'$;
+\item for every pair $\mathfrak p$ and sign $\epsilon$: if\/ $\mathfrak p$ is ramified, then
+$\norm{\iota\bigl(\mathfrak p.\mathrm{ratio}(\tw,\epsilon)^{-1}\bigr)}\le
+\exp(e^{\mathrm{tw}}_\ell\log\ell)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The two families are joined into one family over $I\sqcup I'$ and the twisting theorem
+(Theorem~\ref{thm:p9-twisting}) is applied; it gives (1)--(3) and
+$v_\ell(\iota(\mathfrak p.\mathrm{ratio}(\tw,\epsilon)))\le e^{\mathrm{tw}}_\ell$, which is
+converted into (4) by \leanname{norm_inv_le_exp_of_ellVal_le}.
+\end{proof}
+
+\begin{lemma}\lean{Selmer.denominatorLe_range_goodLift}{New/Congruences/FitTwistsExist}\label{lean:denominatorLe_range_goodLift}
+\leanalso{Selmer.denominatorLe_span_trivialLift}{New/Congruences/FitTwistsExist}\label{lean:denominatorLe_span_trivialLift}
+\label{lem:p9-denominators}
+Let $\iota$ be an isomorphism for $\ell$ and $\tw$ a twist with
+\leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q_\tw,\psi_\tw,e^{\mathrm{tw}}_\ell)$.
+\begin{enumerate}
+\item Let $1\le j\le m$. Suppose that for every system $\mathbf z$ for which the good forms on
+$\Wsp{m}$ meet \leanname{D.eigenPart}$(\Wsp{m},\mathbf z)$ in a non-zero space there is a
+representation $R$ of rank \leanname{D.RowIndex} with
+\leanname{IsMainSummand}$(\Dat.\mathrm{descentPair}(1,j),\mathbf z,R)$ and with $\gamma$, $\zeta$
+such that
+\leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R,Q_\tw,\gamma,\zeta,e^{\mathrm{tw}}_\ell)$. Then
+\leanname{Selmer.DenominatorLe}$(\iota,\Dat.\mathrm{descentPair}(\tw,j),\ez,Z,\clr\log\ell)$ holds
+for the range $Z$ of\/ \leanname{D.goodLift}$(\tw,j)$.
+\item Let $\mathfrak p$ be a pair and $j$ a natural number with
+\leanname{IsMainPair}$(\mathfrak p,j)$; let $Y_\tw$ and $Y_1$ be the data
+\leanname{𝔭.lValueData} at $\tw$ and at the trivial twist. Let $R$ be of rank one with
+\leanname{IsMainSummand}$(Y_1.\mathrm{descentPair},1,R)$ and suppose there are $\gamma$, $\zeta$
+with \leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R,Q_\tw,\gamma,\zeta,e^{\mathrm{tw}}_\ell)$.
+Then
+\leanname{Selmer.DenominatorLe}$(\iota,Y_\tw.\mathrm{descentPair},e,\C\cdot
+Y_\tw.\mathrm{trivialLift},\clr\log\ell)$ holds for the idempotent $e$ of the label $X-1$
+\textup{(}\leanname{tupleIdem Unit}\textup{)}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In both cases the character of the descent pair at $\tw$ is the one at the trivial twist times
+$\tw$, and Theorem~\ref{thm:p9-denominator} applies once the space is spanned by lift generators
+(Definition~\ref{def:p9-liftgenerator}). In (1) the generators are those of
+Theorem~\ref{thm:p9-span}; the main summand and its Selmer bound come from the hypothesis. In (2)
+the generator is the trivial lift, with the labels $X-1$, the lift setting
+\leanname{Selmer.isLiftSetting_mainPair}, the system $1$
+(\leanname{LValueData.hasLiftHeckePolynomial_trivialLift}) and $R$.
+\end{proof}
+
+\begin{proposition}\lean{Selmer.exists_mFoldTwist_hasDenominatorsLe}{New/Congruences/FitTwistsExist}\label{lean:exists_mFoldTwist_hasDenominatorsLe}
+\label{prop:p9-onetwist}
+Let $\Dat$ be data and $\iota$ an isomorphism for $\ell$. There exists an $m$-fold twist $\tau$
+such that
+\begin{enumerate}
+\item $\ell$ is coprime to $\Nm Q_\tau$;
+\item for every $1\le j\le m$, every pair $\mathfrak p$ and every sign $\epsilon$: if\/
+$\mathfrak p$ is ramified, then
+$\norm{\iota(\mathfrak p.\mathrm{ratio}(\tau^{j},\epsilon)^{-1})}\le
+\exp(e^{\mathrm{tw}}_\ell\log\ell)$;
+\item for every $1\le j\le m$:
+\leanname{D.HasDenominatorsLe}$\bigl(\iota,\tau^{j},j,\ \clr\log\ell+v_\ell(h^{\circ})\log\ell
+\bigr)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The set of systems $\mathbf z$ that occur in the good forms on $\Wsp{m}$ is finite
+(\leanname{D.finite_setOf_inf_eigenPart_ne_bot}). For each $(j,\mathbf z)$ choose a main summand
+$R_{j,\mathbf z}$ by Theorem~\ref{thm:p9-mainsummand-exists}, and for each main pair a main summand
+of rank one by Lemma~\ref{lem:p9-mainpair}. Lemma~\ref{lem:p9-twist-ratio} applied to these two
+finite families gives $\tau$ and (2). (1): the modulus of $\tau^{1}$ is auxiliary for
+$\mathrm{badPlaces}(\Dat,\ell)$, which contains the places above $\ell$
+(\leanname{coprime_prod_q_of_isAuxiliary}). (3): the field \leanname{clearsProjection} is
+Lemma~\leanref{Selmer.DenominatorLe.clearsProjection} applied to
+Lemma~\ref{lem:p9-denominators}(1). The field \leanname{mainPair} follows from
+Lemma~\ref{lem:p9-denominators}(2) and
+Lemma~\leanref{Selmer.DenominatorLe.norm_inner_starProjection_le}, which turns a denominator bound
+$\beta_0$ for the line of the trivial lift into the bound
+$\exp(\beta_0+v_\ell(h^{\circ})\log\ell)$ for inner products of projections of test forms when the
+stabilisers \leanname{classAut} at the level $K^{\circ}$ are trivial; they are, by
+\leanname{D.classAut_eq_bot_of_le_chosenLevel}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p9-regular}]
+For each $\io=(\ell,\iota)$ let $\theta_\io$ be a twist $\tau$ of
+Proposition~\ref{prop:p9-onetwist} (a choice). (1) is (1) there. (2): by (2) there and
+\leanname{HeightLe.of_le} it suffices that $\sum_{\ell\in T}e^{\mathrm{tw}}_\ell\log\ell\le\xone$
+for every finite set $T$ of primes; the sum is at most $x^{999}$ by
+\leanname{Selmer.isNegligible_twistError}, and $x^{999}\le\xone$ \LOG. (3): take
+$\gamma_\ell=\clr\log\ell+v_\ell(h^{\circ})\log\ell$; the sum bound is Lemma~\ref{lem:p9-budget}.
+\end{proof}

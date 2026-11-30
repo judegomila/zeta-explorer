@@ -1,0 +1,2296 @@
+% p03.tex -- Part P3 (units G009--G013): kernels, objects, tools of the seesaw.
+% Section heading and \label{sec:p3} are set by main.tex.
+% The group with \sloppy (closed at the end of the file) lets lines break before long Lean names.
+\begingroup\sloppy
+
+This part covers the folders \leanfile{New/UpperBound/Kernels} and
+\leanfile{New/UpperBound/Objects} and fourteen files of
+\leanfile{New/UpperBound/Seesaw} (29 files, 18{,}135 lines). It contains
+definitions and auxiliary statements; no statement of the part is about
+$L$-functions or prime sums. Subsection~\ref{ssec:p3-kernels} bounds theta
+kernels between definite spaces: the size of all conjugates of their jets and
+their $p$-adic gauge. Subsections~\ref{ssec:p3-combinatorics}
+and~\ref{ssec:p3-labels} contain combinatorics of parameters, the lift laws at
+the level $\Nlev$, descent pairs, labels, weights and chains of lifts.
+Subsection~\ref{ssec:p3-objects} defines the source forms, chain data, the
+composite lift, the spaces $\Ysp{j}$, the target forms, the chain
+$\Ysp{0}\to\Ysp{\,m}$ and the Poincar\'e map at a point.
+Subsection~\ref{ssec:p3-tools} collects the statements at the finite places
+that the proof of the seesaw identity
+(Theorem~\leanref{Data.seesaw_identity}) and the estimates for the composite lift use.
+The part exports the definitions and the statements listed in its last paragraph.
+
+\medskip\noindent\textbf{Taken from other parts.}
+The parameters $\Par$, the data $\Dat$ and their numbers, tame characters, twists
+and $m$-fold twists (\leanref{Data.TameChar}, \leanref{Data.Twist},
+\leanref{Data.MFoldTwist}), the characters of the lifts
+(\leanref{Data.liftChar}) and the mark \LOG{} are those of
+Section~\ref{sec:p1}. From Section~\ref{sec:p2} we use the integral vacuum
+(\leanref{Parameters.intVacuum}), the standard data (\leanref{standardData}),
+the tight frames (\leanref{exists_isTightFrame}), the statements
+\leanref{exists_isJetConjugate_translates},
+\leanref{norm_ringEquiv_intVacuum_le}, \leanref{norm_jetScale_sq},
+\leanref{norm_schurJet_jetSeries_le_of_charges}, the number
+\leanname{predictedDivisibility} (\leanref{predictedDivisibility}), the
+instance \leanname{instWeilDataE} and the chosen places and characters. From
+Section~\ref{sec:p4} we use the ramified source forms
+(\leanref{Data.ramifiedSourceForms}) and \leanname{inducedPlace}
+(\leanref{inducedPlace}). Library notions (\leanname{Kernel},
+\leanname{Kernel.lift}, \leanname{AlgForm}, \leanname{weylGauge},
+\leanname{weylNormSq}, \leanname{typeKernel}, \leanname{IsBlockRule},
+\leanname{ParamsCorrespond}, \leanname{IsEdge}, \leanname{IsArrow},
+\leanname{Grading}, \leanname{HasLatticeBounds}, \leanname{zeroTerm},
+\leanname{labelIdem}, \leanname{tupleIdem}, \leanname{hyperplaneSum}) are those
+of Section~\ref{sec:inputs}; each is glossed where it first occurs.
+
+\begin{notation}\label{not:p3-general}
+Throughout, $\fE$ is a field with a CM type (\leanname{CMType E}); $\A$, $\Af$
+and $\hat\cO$ are its adeles, finite adeles and integral finite adeles, and
+$x\mapsto\bar x$ is complex conjugation on $\fE$, on adeles and on finite places.
+For a finite index type $n$ with decidable equality and signs
+$\varepsilon:n\to\{\pm1\}$, a \emph{space} $V$ (\leanname{Space E n ε}) is a
+hermitian matrix $J$ over $\fE$ with a point $x\in\GL_n(\A)$ such that $x^{*}Jx$
+is the standard form of the signs; $I_n$ is the standard space
+(\leanname{stdSpace E n}: $J=1$, $x=1$, all signs $+1$). $\Gf(n)$ is the finite
+adelic unitary group \leanname{Gf E n}, $\Ginf$ the archimedean one, and
+$K_0=\Gf(n)\cap\GL_n(\hat\cO)$ (\leanname{stdLevel}). For spaces $V$, $V'$ on
+$n$, $n'$, $\Hom(V,V')$ is the space \leanname{V.hom V'} on the index type
+$n'\times n$. Given Weil data on $\fE$ (\leanname{WeilData E}),
+$\mathcal S(V)$ is the space of the Weil representation $\omega$ of $V$,
+$\varrho_f(x)$ the finite Heisenberg operator of $x:n\to\Af$
+(\leanname{V.finHeisenbergOp x}), $\Omega_V$ the vacuum, and $\mathcal S_f(V)$
+the span of the vectors $\varrho_f(x)\Omega_V$ (\leanname{V.finitePart}). For
+automorphic characters $a$, $b$ of $\Un(1)$ (\leanname{AutChar E}),
+$\omega_{a,b}$ is the Weil representation of the pair twisted by
+$(g,h)\mapsto a(\det h)\,b(\det g)^{-1}$ (\leanname{pairWeil}). ``$a$ has weight
+$e$ and tame part $\psi$'' is \leanname{a.HasWeight e ψ}, for
+$e:\PhiE\to\Z$ and a family $\psi$ of characters of the residue fields. A
+\emph{ring automorphism of $\C$} is any element of \leanname{ℂ ≃+* ℂ}; no
+continuity is assumed. A prime $p$ in a $p$-adic statement comes with a fixed
+ring homomorphism $\iota_p:\C\to\Cp$ (\leanname{PadicPlace p}).
+\end{notation}
+
+\subsection{Conjugates and sizes of jets; the gauge of standard data; the scale of definite kernels}
+\label{ssec:p3-kernels}
+
+\subsubsection*{Conjugation of jets}
+File \leanfile{New/UpperBound/Kernels/JetConjugatesAndBounds} (896 lines;
+``Galois conjugates of jets of theta functions and archimedean bounds for
+jets''). Here $\fE=\fE_s=\Par.E\,s$ for parameters $\Par$ and a natural number
+$s$, with the Weil data of Section~\ref{sec:p2}, $\PhiE$ is the set of
+infinite places of $\fE$, $\bigOm=\Par.\mathtt{bigOmega}\,s$,
+$\cPar=\Par.\mathtt{constantBound}$ and $c_J=\Par.\mathtt{jetScale}\,s$. For
+$f\in\mathcal S(V)$ and $t\in\C$, $J_t(f)$ is the jet series
+\leanname{V.jetSeries t f}, a power series over $\C$ in variables indexed by
+$\PhiE\times n$, and $\operatorname{jet}(Q,F)=Q(\partial)F(0)$ for a
+polynomial $Q$ and a power series $F$ (\leanname{jet}).
+
+The idea of the file is that the jets of theta functions are algebraic up to
+one transcendental scale: an automorphism $\sigma$ of $\C$ over $\fK$ sends
+the jet series of $f$ at the scale $c_J$ to the jet series of another vector
+$Lf$ at a scale $t$ of the same absolute value $\bigOm^{-1/2}$, with the
+places permuted. A bound for all conjugates of a jet then follows from one
+Gaussian estimate.
+
+\begin{definition}\lean{Parameters.IsJetConjugation}{New/UpperBound/Kernels/JetConjugatesAndBounds}
+Let $V$ be a space over $\fE_s$ on $n$ with signs $\varepsilon$,
+$\sigma\in\Gal(\C/\fK)$, $t\in\C$, $b\in\Af$ and
+$L:\mathcal S(V)\to\mathcal S(V)$ a $\sigma$-semilinear map. Then
+\leanname{IsJetConjugation V σ t b L} is the conjunction of
+\begin{enumerate}
+\item $\abs{t}^2=\bigOm^{-1}$;
+\item $L$ scales translations by $b$ (\leanname{V.ScalesTranslations σ b L}):
+$\sigma(\psi^\circ(z))=\psi^\circ(b\bar bz)$ for the self-dual additive
+character $\psi^\circ$ and all $z\in\Af$; $L$ maps $\mathcal S_f(V)$ to
+itself; and $L\,\varrho(\operatorname{fin}x)f=\varrho(\operatorname{fin}(bx))\,Lf$
+for $f\in\mathcal S_f(V)$ and $x:n\to\Af$;
+\item for every $f\in\mathcal S_f(V)$: $\sigma\bigl(J_{c_J}(f)\bigr)$ (the
+automorphism applied to the coefficients) equals $J_t(Lf)$ with each variable
+$(v,i)$ renamed to $(\pi_\sigma^{-1}v,i)$, where $\pi_\sigma$ is the
+permutation \leanname{placePerm s σ} of $\PhiE$ (left multiplication, in the
+group $\PhiE$, by the place of $\sigma\circ\cmPhi{1}$).
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{Parameters.exists_isJetConjugation}{New/UpperBound/Kernels/JetConjugatesAndBounds}
+Let $\Par$ be parameters, $s$ a natural number, $V$ a space over $\fE_s$ on a
+finite type $n$ with decidable equality that is standard
+\textup{(}\leanname{V.IsStd}: all signs are $+1$ and the point is the identity\textup{)}, and
+$\sigma\in\Gal(\C/\fK)$. Then there exist $t\in\C$, $b\in\Af$ and a
+$\sigma$-semilinear map $L:\mathcal S(V)\to\mathcal S(V)$ with
+\leanname{IsJetConjugation V σ t b L}.
+\end{theorem}
+
+\begin{proof}
+By \leanref{exists_isJetConjugate_translates} there are a function
+$\sigma\mapsto B_\sigma\in\Af$ and a vector $F$ whose translates
+$\varrho(\operatorname{fin}x)F$ span $\mathcal S_f(V)$, and for $\sigma$ a scale $t$ with
+$\abs t^2=\bigOm^{-1}$ and a vector $F'\in\mathcal S_f(V)$ such that the
+conjugation law (3) holds for each pair
+$\bigl(\varrho(\operatorname{fin}x)F,\ \varrho(\operatorname{fin}(B_\sigma x))F'\bigr)$.
+Since $t\ne0$, the map $f\mapsto J_t(f)$ with renamed variables is injective
+on $\mathcal S_f(V)$ (\leanname{eq_zero_of_jetSeries_eq_zero}); $L$ is defined
+as a chosen linear left inverse of this map composed with
+$f\mapsto\sigma(J_{c_J}f)$. Then
+$L(\varrho(\operatorname{fin}x)F)=\varrho(\operatorname{fin}(B_\sigma x))F'$. The law for
+the additive character is obtained from the rank-one space
+(\leanname{Space.map_selfDualAddChar_of_isJetConjugate}, with $c_J\ne0$). The
+commutation with translations and the conjugation law hold on the translates
+of $F$, hence on their span by induction on the span. One takes $b=B_\sigma$.
+\end{proof}
+
+\subsubsection*{Size of conjugates of jets}
+
+\begin{definition}\lean{HasConjugateGrowth}{New/UpperBound/Kernels/JetConjugatesAndBounds}
+\leanalso{Parameters.jetSizeBound}{New/UpperBound/Kernels/JetConjugatesAndBounds}
+\leanalso{Parameters.IsVacuumCombination}{New/UpperBound/Kernels/JetConjugatesAndBounds}
+\begin{enumerate}
+\item For a finite type $\iota$, a function $\sigma:\C\to\C$, a polynomial
+$Q\in\C[X_i:i\in\iota]$, a real $T$, a natural number $L$ and reals $w$, $A$:
+\leanname{HasConjugateGrowth σ Q T L w A} holds if for all $z:\iota\to\C$ and
+all real $R$,
+\[
+\sum_{i}\abs{\sigma(z_i)}^2\le T\,(2L+2)\,R
+\quad\Longrightarrow\quad
+\abs{\sigma(Q(z))}\le A\exp(w+LR).
+\]
+\item For finite types $n$, $n'$, a real $B$, a natural number $L$ and a real $w$,
+\begin{multline*}
+\Par.\mathtt{jetSizeBound}\;s\;n\;n'\;B\;L\;w\\
+= B\exp\Bigl(\cPar\,\bigl(\qo\,\#(n'\times n)+1\bigr)^2+\#(\PhiE\times n'\times n)\,\log(2L+2)+w\Bigr).
+\end{multline*}
+\item For a space $V$ over $\fE_s$ on $n$, a real $B$ and $f\in\mathcal S(V)$:
+\leanname{P.IsVacuumCombination V B f} holds if there is a finitely supported
+$r:(n\to\Af)\to\C$ with $f=\sum_{x}r_x\,\varrho_f(x)\,\vacint_V$ and
+$\sum_{x}\abs{\sigma(r_x)}\le B$ for every ring automorphism $\sigma$ of $\C$.
+Here $\vacint_V$ is the integral vacuum of $V$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\lean{Parameters.norm_jet_le_of_isVacuumCombination}{New/UpperBound/Kernels/JetConjugatesAndBounds}
+Let $n$, $n'$ be finite types with decidable equality,
+$H=\Hom(I_n,I_{n'})$ over $\fE_s$, and let $a$, $b$ be automorphic characters
+with weights $e_a,e_b:\PhiE\to\Z$ and tame parts $\psi$, $\psi'$. Let $B$ be
+real and $f\in\mathcal S(H)$ with \leanname{P.IsVacuumCombination H B f}. Let
+$\sigma$ be a ring automorphism of $\C$, $c\in\C$, $g\in\Gf(n)$,
+$h\in\Gf(n')$, $Q$ a polynomial in the variables $\PhiE\times n'\times n$,
+$L$ a natural number and $w$, $A$, $T$ reals with
+\begin{enumerate}
+\item $0\le A$;
+\item $\abs{\sigma(c)}^2/\bigOm\le T$;
+\item \leanname{HasConjugateGrowth σ Q T L w A}.
+\end{enumerate}
+Then
+\[
+\Bigl\lvert\sigma\Bigl(\operatorname{jet}\bigl(Q,\ J_{c\,c_J}\bigl(\omega_{a,b}((1,g),(1,h))\,f\bigr)\bigr)\Bigr)\Bigr\rvert
+\le \Par.\mathtt{jetSizeBound}\;s\;n\;n'\;B\;L\;w\cdot A .
+\]
+\end{proposition}
+
+\begin{proof}
+There is an automorphism $\sigma'$ of $\C$ over $\fK$ with
+$\abs{\sigma'z}=\abs{\sigma z}$ for all $z$
+(\leanname{P.exists_algEquiv_norm_eq}), so we may assume
+$\sigma\in\Gal(\C/\fK)$. For one translate,
+$\omega_{a,b}(p)\varrho_f(x)\vacint=\zeta'\,\varrho(\operatorname{fin}(kx))\,\omega(1,k)\vacint$,
+where $k$ is the finite part of the action of $p=((1,g),(1,h))$ on $H$ and
+$\zeta'$ is the value of the character at $p$ times a root of unity; all
+conjugates of $\zeta'$ have absolute value $1$
+(\leanname{norm_map_pairChar}). For such a translate the conjugate of the jet
+is bounded by
+\begin{equation}\label{eq:p3-translate}
+\exp\bigl(\cPar(\qo\#(n'\times n)+1)^2+w\bigr)\,(2L+2)^{\#(\PhiE\times n'\times n)}\,A
+\end{equation}
+(\leanname{norm_jet_translate_le}). Indeed, let $t$, $\Lambda$ be as in
+Theorem~\leanref{Parameters.exists_isJetConjugation} and $F'=\Lambda F$. The
+conjugation law of that theorem is at the scale $c_J$, while the jet here is
+at the scale $c\,c_J$; the jet along $Q$ at the scale $c\,c_J$ is the jet
+along $Q(cX)$ at the scale $c_J$ (\leanname{jet_jetSeries_mul}). Let $Q'$ be
+the polynomial $Q(cX)$ with $\sigma$ applied to the coefficients and the
+places permuted by \leanname{placePerm s σ}. Then the conjugate jet equals
+$\int Q'(t\bar y)\,e^{-\abs{y}^2/2}\,F'(y)\,d\nu(y)$ over
+$y\in\C^{\PhiE\times n'\times n}$, where $\nu$ is $\pi^{-\dim}$ times
+Lebesgue measure (\leanname{map_jet_eq_integral}). The values of $F'$ are
+bounded by $\exp(\cPar(\qo\#(n'\times n)+1)^2)$
+(\leanname{norm_map_intVacuum_le}). One has $Q'(t\bar y)=\sigma(Q(z))$ for
+$z=c\cdot\sigma^{-1}\circ(t\bar y)\circ e$, $e$ the permutation of the index
+set induced by \leanname{placePerm s σ}, and
+$\sum_i\abs{\sigma z_i}^2=\abs{\sigma c}^2\,\bigOm^{-1}\abs y^2\le T\abs y^2$
+by $\abs t^2=\bigOm^{-1}$ and hypothesis~(2); hypothesis~(3) at
+$R=\abs y^2/(2L+2)$ therefore bounds $\abs{Q'(t\bar y)}$ by
+$A\exp(w+\tfrac{L}{2L+2}\abs y^2)$. The remaining Gaussian
+$\exp(-\abs y^2/(2L+2))$ has integral $(2L+2)^{\dim}$
+(\leanname{norm_integral_normalizedVolume_le}). Linearity, the triangle
+inequality, $\sum_x\abs{\sigma r_x}\le B$ and the identity
+\leanname{jetSizeBound_eq} (the bound of
+Definition~\leanref{Parameters.jetSizeBound} is $B$ times the constant
+of~\eqref{eq:p3-translate} without $A$) give the statement.
+\end{proof}
+
+For finite types $n$, $n'$, $\kappa:\PhiE\to\N\to\N$, a natural number $L$ and a real $u$ put
+(\leanname{schurGrowthExponent n n' κ L u})
+\[
+\gamma_{\kappa}(L,u)=\tfrac12\sum_{\tau\in\PhiE}\sum_{i<\#n}\Bigl(\frac{\lambda(\tau,i)}{L}+\log\bigl(\lambda(\tau,i)!\bigr)+\lambda(\tau,i)\,u\Bigr),
+\]
+where $\lambda(\tau,i)=\sum_{i<h<\#n'}\kappa_\tau(h)$ and the division by $L$ is real division ($x/0=0$).
+A weight is given by column counts $\kappa$ ($\kappa_\tau(h)$ columns of height
+$h$ at $\tau$) and determinant exponents $e:\PhiE\to\Z$; \leanname{WeylIndex n κ}
+indexes a basis of the corresponding representation of $\prod_\tau\GL_{n}$,
+$\operatorname{wn}$ is \leanname{weylNormSq} (the real part of
+$\xi^{*}G\xi$ for the integral Gram matrix $G$ of that basis), and
+\leanname{schurJet κ F} is the matrix of the jets of $F$ along the entries of
+the Schur matrix of $\kappa$. \leanname{IsLiftWeight n n' κ e_b e} says:
+$\#n<\#n'$, $\kappa_\tau(h)=0$ for $\#n<h<\#n'$, and
+$e_\tau=e_{b,\tau}+\kappa_\tau(\#n)$.
+
+\begin{proposition}\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}{New/UpperBound/Kernels/JetConjugatesAndBounds}
+Let $n$, $n'$, $H$, $a$, $b$, $e_a$, $e_b$, $\psi$, $\psi'$, $B$, $f$ be as in
+Proposition~\leanref{Parameters.norm_jet_le_of_isVacuumCombination}. Let
+$\sigma$ be a ring automorphism of $\C$, $c\in\C$, $g\in\Gf(n)$, $h\in\Gf(n')$,
+$L$ a positive natural number, $\kappa:\PhiE\to\N\to\N$ and $e:\PhiE\to\Z$
+with \leanname{IsLiftWeight n n' κ e_b e}, and $\xi$ a complex vector on
+\leanname{WeylIndex n κ}. Then, with
+$F=J_{c\,c_J}\bigl(\omega_{a,b}((1,g),(1,h))f\bigr)$,
+\begin{multline*}
+\sqrt{\operatorname{wn}\bigl(\sigma\circ(\mathtt{schurJet}\;\kappa\;F\cdot\xi)\bigr)}\\
+\le
+\Par.\mathtt{jetSizeBound}\;s\;n\;n'\;B\;L\;\gamma_\kappa\bigl(L,\log(\abs{\sigma c}^2/\bigOm)\bigr)\cdot
+\sqrt{\operatorname{wn}(\sigma\circ\xi)} .
+\end{multline*}
+Here $\log$ is \leanname{Real.log}, which is $0$ at $0$.
+\end{proposition}
+
+\begin{proof}
+By duality (\leanname{sqrt_weylNormSq_le_of_dual}) it suffices to bound
+$\abs{\sigma(y\cdot v)}$ for covectors $y$ with
+$\abs{\sigma(y\cdot\eta)}\le\sqrt{\operatorname{wn}(\sigma\circ\eta)}$ for all
+$\eta$. The pairing of $y$ with $\mathtt{schurJet}\cdot\xi$ is the jet of $F$
+along the polynomial $y^{t}S_\kappa(X)\xi$
+(\leanname{dotProduct_schurJet_mulVec}). This polynomial satisfies
+\leanname{HasConjugateGrowth} with $T=e^{u}$, $w=\gamma_\kappa(L,u)$ and
+$A=\sqrt{\operatorname{wn}(\sigma\circ\xi)}$ for every real $u$
+(\leanname{hasConjugateGrowth_schurCoeffPoly}, from the library bound
+\leanname{weylNormSq_schur_le} for $\operatorname{wn}(S_\kappa(Z)\eta)$). Apply
+Proposition~\leanref{Parameters.norm_jet_le_of_isVacuumCombination} with
+$u=\log(\abs{\sigma c}^2/\bigOm)$; hypothesis~(2) there is
+$x\le\exp(\log x)$, valid for every real $x$.
+\end{proof}
+
+\subsubsection*{The gauge}
+File \leanfile{New/UpperBound/Kernels/ThetaLiftGauge} (562 lines; ``$p$-adic
+gauge bounds for one theta lift and data from functions modulo an ideal''). A
+kernel $k$ (\leanname{Kernel n n' κ e e_a K S}) consists of a representation
+$k.\omega$ of $\Gf(n)\times\Gf(n')$ on a complex vector space $S$, a linear
+jet map $k.\mathrm{jetMap}$ from $S$ to matrices indexed by
+$\mathtt{WeylIndex}\;n'\;\kappa\times\mathtt{WeylIndex}\;n\;\kappa$, an
+equivariance law for the rational points, and the condition that every
+datum $\Phi\in S$ has an open stabiliser (the right stabiliser of
+$g\mapsto k.\omega(g)\Phi$ is open). The level $K\le\Gf(n)$ is a parameter of
+the type and occurs in no field; it is the level at which the lift of the
+kernel is taken. The
+gauge $\gamma_{\kappa,e}(g;\xi)$ (\leanname{weylGauge κ e g ξ}) is the
+$p$-adic norm of the image under $\iota_p$ of $\xi$ moved by $g^{-1}$ in the
+representation of weight $(\kappa,e)$.
+
+\begin{definition}\lean{Kernel.raises}{New/UpperBound/Kernels/ThetaLiftGauge}
+Let $k$ be a kernel as above over $\fE_s$, $p$ a prime with $\iota_p$,
+$d\in\Gf(n)$, $d'\in\Gf(n')$ and $c$ real. Then $k.\mathtt{raises}\;d\;d'\;c$
+is the additive submonoid of $S$ of all $\Phi$ such that for all
+$g\in\Gf(n)$, $h\in\Gf(n')$ and all $\xi$ on \leanname{WeylIndex n κ}
+\[
+\gamma_{\kappa,e_a}\bigl(hd';\ k.\mathrm{jetMap}(k.\omega(g,h)\Phi)\,\xi\bigr)\le\max(c,0)\cdot\gamma_{\kappa,e}(gd;\xi).
+\]
+\end{definition}
+
+In the next two statements $n$, $n'$ are finite types with decidable
+equality, $H=\Hom(I_n,I_{n'})$, $\kappa$, $e$, $e_a$, $e_b$ satisfy
+\leanname{IsLiftWeight n n' κ e_b e}, $K$ is a subgroup of $\Gf(n)$, $a$ and
+$b$ have weights $e_a$, $e_b$ and tame parts $\psi$, $\psi'$, and, for
+$c\in\C$, $k_c$ is the theta kernel
+\leanname{thetaKernel hκ (c * P.jetScale s) ha hb K} on $\mathcal S_f(H)$:
+its action is $\omega_{a,b}$ on finite points and its jet map is
+$\Phi\mapsto\mathtt{schurJet}\;\kappa\;(J_{c\,c_J}\Phi)$. The set
+$\mathrm{Std}_p(H,\delta)$ is \leanname{standardData H δ} at the place
+$\iota_p$ (\leanref{standardData}); \leanname{boxes κ N}
+$=\sum_\tau\sum_{h<N}h\,\kappa_\tau(h)$.
+
+\begin{proposition}\lean{Parameters.mem_raises_predictedDivisibility}{New/UpperBound/Kernels/ThetaLiftGauge}\label{lean:mem_raises_predictedDivisibility}
+Let $p$ be a prime with $\iota_p$ and $\chiK(p)\ne1$, let $c\in\C$ with
+$\abs{\iota_pc}\le1$, and let $\Phi\in\mathcal S_f(H)$ lie in
+$\mathrm{Std}_p(H,1)$. Put $N_0=\#n'$ and
+$\mathcal D=\mathtt{predictedDivisibility}\;\Par.d\;p\;(\Par.\mathtt{partner}\;s\;p)\;\kappa\;N_0$. Then
+\[
+\Phi\in k_c.\mathtt{raises}\;1\;1\;\Bigl(p^{-\bigl(\mathcal D-\#\PhiE\cdot N_0^{3}\cdot(1+\log_p\max(\mathtt{boxes}\;\kappa\;N_0,\,1))\bigr)}\Bigr),
+\]
+a real power of $p$; $\log_p$ is \leanname{Real.logb p}.
+\end{proposition}
+
+\begin{proposition}\lean{Parameters.smul_mem_raises_of_dvd}{New/UpperBound/Kernels/ThetaLiftGauge}\label{lean:smul_mem_raises_of_dvd}
+Let $p$ be a prime with $\iota_p$, $c\in\C$ with $\abs{\iota_pc}\le1$, let
+$N_0\ne0$, $u$, $M_0$ be natural numbers and $f\in\mathcal S_f(H)$. If
+$u\cdot f\in\mathrm{Std}_p(H,N_0)$ and $u\cdot(N_0\cdot\Par.d)^{\mathtt{boxes}\;\kappa\;(\#n')}$ divides $M_0$, then
+$M_0\cdot f\in k_c.\mathtt{raises}\;1\;1\;1$.
+\end{proposition}
+
+\begin{proof}[Proof of both propositions]
+Both follow from \leanname{omega_mem_raises_of_schurJet_le}
+(Table~\ref{tab:p3-gauge}). In that lemma one fixes $g$, $g'$, $\xi$; weak
+approximation (\leanname{exists_mul_mem_integralAbove}) gives rational elements
+that move $g$ and $g'xd$ to points integral above $p$; the equivariance of
+the kernel and the invariance of the gauge under rational points and under
+points integral above $p$ reduce the gauge to the norm of a matrix
+$A\cdot(\iota_p\circ\eta)$, where $A$ is a diagonal matrix of products of the
+$u_\tau$ times $\iota_p$ of the Schur matrix of jets of a standard datum; its
+entries are bounded by hypothesis. For
+Proposition~\leanref{Parameters.mem_raises_predictedDivisibility} one takes
+$x=d=y=1$ and passes from entries of the Schur matrix to jets along minor
+products (\leanname{omega_mem_raises_of_jet_minorProd_le}); the bound is the
+statement \leanname{norm_jet_minorProd_jetSeries_le} of
+Section~\ref{sec:p2}, which is where $\chiK(p)\ne1$ is used. For
+Proposition~\leanref{Parameters.smul_mem_raises_of_dvd}, an entry of the
+Schur matrix is a polynomial with $p$-integral coefficients, homogeneous of
+degree $\mathtt{boxes}\;\kappa\;(\#n')$, so a datum of
+$\mathrm{Std}_p(H,\delta)$, $\delta\ne0$ an integer of $\fK$, lies in
+$\mathtt{raises}\;1\;1\;\bigl(\abs{\iota_pc}/\abs{\iota_p(\bar\delta\,\Par.d)}\bigr)^{\mathtt{boxes}}$
+(\leanname{mem_raises_of_standardData}); with $\delta=N_0$ and
+$M_0=u\,(N_0\Par.d)^{\mathtt{boxes}}q$ the factor is multiplied by
+$\abs{\iota_p((N_0\Par.d)^{\mathtt{boxes}}q)}$ and the product is at most
+$\abs{\iota_pq}\le1$.
+\end{proof}
+
+\begin{longtable}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+\caption{Supporting lemmas of \leanfile{New/UpperBound/Kernels/ThetaLiftGauge} (namespace \leanname{Parameters}); all are used in the two propositions above and in Subsection~\ref{ssec:p3-kernels}.}\label{tab:p3-gauge}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endfirsthead
+\toprule Lean name & statement\\ \midrule\endhead
+\bottomrule\endfoot
+\leanname{omega_mem_raises_of_schurJet_le} &
+Let $\Psi\in\mathcal S_f(H)\cap\mathrm{Std}_p(H,\delta)$, $\delta$ an integer of
+$\fK$; $x,d,y\in\Gf(n')$ with $x$, $y$ integral above $p$;
+$u:\PhiE\to n'\to\Cp$ such that for every $\tau$ the image of the matrix of
+$d$ under the extension of $z\mapsto\iota_p(\cmPhi{\tau}(\bar z))$ to adeles is
+$\operatorname{diag}(u_\tau)$; $B$ real with
+$\mathtt{diagonalWeight}\;e_a\;u\;i'\cdot\abs{\iota_p(\mathtt{schurJet}\;\kappa\;(J_cf))_{i',i}}\le B$
+for all $f\in\mathrm{Std}_p(H,\delta)$ and all $i'$, $i$. Then
+$k.\omega(1,xdy)\Psi\in k.\mathtt{raises}\;1\;1\;B$ for
+$k=\mathtt{thetaKernel}\;h_\kappa\;c\;h_a\;h_b\;K$.\\
+\leanname{omega_mem_raises_of_jet_minorProd_le} &
+The same with the last hypothesis replaced by a bound $B$ for
+$\mathtt{diagonalWeight}\;e_a\;u\;i'$ times the norm of the jet of
+$\iota_p(J_cf)$ along \leanname{minorProd i' w}, for all $i'$ and all families
+$w$ of elements of $\Cp$ of norm at most $1$.\\
+\leanname{mem_raises_of_standardData} &
+If $\delta\ne0$ and $\Phi\in\mathcal S_f(H)\cap\mathrm{Std}_p(H,\delta)$, then
+$\Phi\in k_c.\mathtt{raises}\;1\;1\;\bigl(\abs{\iota_pc}/\abs{\iota_p(\bar\delta\,\Par.d)}\bigr)^{\mathtt{boxes}\;\kappa\;(\#n')}$.\\
+\leanname{smul_vacuumDatum_mem_standardData} &
+For a modulus $\mathfrak m$, $\Psi:M_{n'\times n}(\cO_\fE/\mathfrak m)\to\C$,
+natural numbers $N_0$, $q$ and a prime $l$ with $\iota_l$: if
+$qN_0\in\mathfrak m$, all values of $\Psi$ are integral away from $q$ and $l$
+is coprime to $q$, then
+$N_0^{2\#\PhiE\cdot\#(n'\times n)}\,v_0^{\#(n'\times n)}\,\mathrm{vd}_{\mathfrak m}(\Psi)\in\mathrm{Std}_l(H,N_0)$.\\
+\leanname{isVacuumCombination_vacuumDatum} &
+If $\abs{\sigma(\Psi(x))}\le M_1$ for all ring automorphisms $\sigma$ and all
+$x$, then \leanname{P.IsVacuumCombination H} holds for
+$v_0^{\#(n'\times n)}\mathrm{vd}_{\mathfrak m}(\Psi)$ with the bound
+$\#\bigl(n'\times n\to\cO_\fE/\mathfrak m\bigr)\cdot M_1$.\\
+\end{longtable}
+
+\noindent In the table, $v_0=\Par.\mathtt{vacuumScale}\;s$ and
+$\mathrm{vd}_{\mathfrak m}(\Psi)$ is the vacuum datum of a function modulo
+$\mathfrak m$ (\leanname{vacuumDatum}: the Schr\"odinger operator at the places
+dividing $\mathfrak m$ of the lift of $\Psi$, applied to the vacuum). The file
+has 14 further declarations (monotonicity and scaling of \leanname{raises},
+invariance of standard data under points integral above $p$, the weight
+\leanname{diagonalWeight}).
+
+\subsubsection*{The scale of definite kernels}
+File \leanfile{New/UpperBound/Kernels/DefiniteKernelSize} (374 lines;
+``Rational equivariance, integrality and size of definite theta kernels'').
+For a modulus $\mathfrak m$, a function $\Psi$ on matrices modulo
+$\mathfrak m$ and a polynomial $Q$, write
+$\Theta_{a,b}[\Psi,Q](g,h)$ for the complex number
+\leanname{modKernelStdSpace (stdSpace E l) a b 𝔪 Ψ Q (1, g) h}: the theta
+functional applied to the vacuum datum of $\Psi$, integrated against the Fock
+vector of $Q$ and moved by $\omega_{a,b}((1,g),(1,h))$.
+
+\begin{definition}\lean{Rows.IsModKernelScale}{New/UpperBound/Kernels/DefiniteKernelSize}\label{lean:IsModKernelScale}
+Let $\mathsf l$, $\mathsf n$ be finite types with decidable equality, $\Dat$
+data, $\fE=\Dat.E$, $u$ a natural number and $c\in\C$. Then
+\leanname{IsModKernelScale l n D u c} is the conjunction of the following two
+statements, each for all automorphic characters $a$, $b$ with weights $e_a$,
+$e_b$ and tame parts $\psi$, $\psi'$, all moduli $\mathfrak m$ of $\fE$, all
+$\Psi:M_{\mathsf n\times\mathsf l}(\cO_\fE/\mathfrak m)\to\C$ and all
+polynomials $Q$ in the variables $\PhiE\times\mathsf n\times\mathsf l$ that are
+homogeneous of degree $u$.
+\begin{enumerate}
+\item \textup{(}\leanname{norm_le_one}\textup{)} Let $q$ be a natural number
+with $q\,\Mlev^2\in\mathfrak m$ such that every value of $\Psi$ is integral
+away from $q$ (Definition~\leanref{Seesaw.IsAdmissibleCombination}); let $p$
+be a prime with $\iota_p$, coprime to $q$; let $g\in\Gf(\mathsf l)$,
+$h\in\Gf(\mathsf n)$ be integral above $p$; and let $Q$ have coefficients $z$
+with $\abs{\iota_pz}\le1$. Then
+$\abs{\iota_p\bigl(c\cdot\Theta_{a,b}[\Psi,Q](g,h)\bigr)}\le1$.
+\item \textup{(}\leanname{norm_map_le}\textup{)} Let $\#\mathsf l\le\gap$,
+$\#\mathsf n\le\gap$, $u\le\Mlev$, $\Mlev^2\in\mathfrak m$; let $A$ be a
+natural number with $\abs{\tau(\Psi(x))}\le A$ for all ring automorphisms
+$\tau$ of $\C$ and all $x$; let $\sigma$ be a ring automorphism of $\C$ and
+$B$ a real with $\abs{\sigma(Q(z))}\le B$ for all $z$ with
+$\abs{\sigma(z_i)}\le\Mlev^4$ for all $i$; and let $g\in\Gf(\mathsf l)$,
+$h\in\Gf(\mathsf n)$. Then
+$\abs{\sigma\bigl(c\cdot\Theta_{a,b}[\Psi,Q](g,h)\bigr)}\le\exp(\xone)\cdot A\cdot B$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\lean{Rows.exists_ne_zero_isModKernelScale}{New/UpperBound/Kernels/DefiniteKernelSize}\label{lean:exists_ne_zero_isModKernelScale}
+For finite types $\mathsf l$, $\mathsf n$ with decidable equality, data $\Dat$
+and a natural number $u$ there exists $c\in\C$ with $c\ne0$ and
+\leanname{IsModKernelScale l n D u c}.
+\end{proposition}
+
+\begin{proof}
+Take
+$c=(\Mlev^2)^{2f\#(\mathsf n\times\mathsf l)}\cdot v_0^{\#(\mathsf n\times\mathsf l)}\cdot(\Mlev^2\,\Par.d\,c_J)^{u}$
+(\leanname{modKernelScale}), with $f=\#\PhiE$ and $v_0$, $c_J$ at
+$s=\Dat.\mathtt{towerExp}$; it is nonzero. By homogeneity,
+$s_0\,t^{u}\,\Theta_{a,b}[\Psi,Q](g,h)$ is the jet along $Q$ of
+$J_t\bigl(\omega_{a,b}((1,g),(1,h))(s_0\cdot\mathrm{vd}_{\mathfrak m}(\Psi))\bigr)$
+(\leanname{jet_jetSeries_pairWeil_vacuumDatum}). For (1), the scaled vacuum
+datum lies in $\mathrm{Std}_p(H,\Mlev^2)$ by the fourth line of
+Table~\ref{tab:p3-gauge}, standard data are stable under points integral
+above $p$, and a jet of a standard datum at this scale along a polynomial
+with $p$-integral coefficients is $p$-integral
+(\leanname{norm_jet_jetSeries_le_one}, Section~\ref{sec:p2}). For (2), the
+last line of Table~\ref{tab:p3-gauge} makes the datum a vacuum combination of
+size $\#(\mathsf n\times\mathsf l\to\cO_\fE/\mathfrak m)\cdot A$; the
+hypothesis on $Q$ gives \leanname{HasConjugateGrowth} with $w=0$ and
+$T=\abs{\sigma(\Mlev^2\Par.d)}^2/\bigOm$; $B\ge0$ follows from the hypothesis
+at $z=0$; Proposition~\leanref{Parameters.norm_jet_le_of_isVacuumCombination}
+applies, and the constants are absorbed in $\exp(\xone)$ \LOG{} (this is where
+$\#\mathsf l,\#\mathsf n\le\gap$ and $u\le\Mlev$ are used).
+\end{proof}
+
+\subsection{Combinatorics of parameters: inserting a block; lift laws modulo \texorpdfstring{$N$}{N}; descent pairs}
+\label{ssec:p3-combinatorics}
+
+\subsubsection*{Inserting a block}
+File \leanfile{New/UpperBound/Objects/InsertBlock} (336 lines; ``Inserting a
+block into a parameter''). The file is combinatorics at one infinite place. A
+doubled Harish-Chandra parameter is described as a fixed set of integers (the
+stem) together with blocks of consecutive entries around centres; passing
+from one space of a tower to the next inserts one block, and the file shows
+that the parameters before and after satisfy the block rule of the library.
+For signs $s:n\to\{\pm1\}$ a parameter is an integer vector $l:n\to\Z$
+(\leanname{HCParam s}). The predicate \leanname{IsBlockRule γ γ' l l'}
+(\leanfile{Lib/DiscreteSeries/Theta/BlockRule}), for integers $\gamma$,
+$\gamma'$ and parameters $l$ on $n$, $l'$ on $n'$, says: both vectors have the
+gap $500(\#n+\#n')^3$; if $\#n\le\#n'$, the set of the shifted entries
+$l'_i-2\gamma+\#n$ is the set of the $l_i-2\gamma'+\#n'$ together with the
+block $\{\#n'-\#n-1-2b:0\le b<\#n'-\#n\}$ (and symmetrically if
+$\#n'\le\#n$); and two indices with a common shifted entry have equal signs
+if the entry is positive and opposite signs if it is negative.
+
+\begin{definition}\lean{CentreSystem}{New/UpperBound/Objects/InsertBlock}
+A \emph{centre system} $X$ on a type $\iota$ consists of a finite set
+$X.\mathtt{centres}\subseteq\iota$, functions
+$\mathtt{centre}:\iota\to\Z$, $\mathtt{length}:\iota\to\N$,
+$\mathtt{isUp}:\iota\to\{\mathrm{true},\mathrm{false}\}$ and a finite set
+$X.\mathtt{stem}\subseteq\Z$. For $c\in\iota$ and a finite set $B\subseteq\iota$:
+the block of $c$ is
+$\{2\,\mathtt{centre}(c)+\mathtt{length}(c)-1-2b:0\le b<\mathtt{length}(c)\}$;
+$X.\mathtt{entries}\,B$ is the union of the stem and the blocks of the
+$c\in B$; $X.\mathtt{rank}\,B=\#\mathtt{stem}+\sum_{c\in B}\mathtt{length}(c)$;
+$X.\mathtt{lowering}\,B$ is $1$ if $\#\mathtt{stem}$ and $\#B$ are both odd
+and $0$ otherwise; $c$ \emph{counts for} an integer $y$ if
+$2\,\mathtt{centre}(c)<y$ when $c$ is up and $y<2\,\mathtt{centre}(c)$
+otherwise; and $X.\mathtt{sign}\,B\,y=(-1)^{\nu}$ with $\nu$ the number of
+centres outside $B$ that count for $y$.
+\begin{enumerate}
+\item \leanname{X.IsSeparated h}, for a natural number $h$: for every centre
+$c$, $\mathtt{length}(c)\equiv\#\mathtt{stem}\bmod2$; $y+\#\mathtt{stem}$ is
+odd for every $y$ in the stem; and
+$h+\mathtt{length}(c)\le\abs{y-2\,\mathtt{centre}(c)}$ for every centre $c$
+and every $y$ in the stem or in the block of another centre.
+\item \leanname{X.IsParam B σ l}, for a sign $\sigma$ and a parameter $l$ on
+$n$ with signs $s$: $\#n=X.\mathtt{rank}\,B$; the set of the
+$l_x+X.\mathtt{lowering}\,B$ is $X.\mathtt{entries}\,B$; and
+$s_x=\sigma\cdot X.\mathtt{sign}\,B\,(l_x+X.\mathtt{lowering}\,B)$ for all $x$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{CentreSystem.IsParam.isBlockRule_insert_of_down}{New/UpperBound/Objects/InsertBlock}\label{lean:IsParam.isBlockRule_insert_of_down}
+\leanalso{CentreSystem.IsParam.isBlockRule_neg_insert_of_up}{New/UpperBound/Objects/InsertBlock}\label{lean:IsParam.isBlockRule_neg_insert_of_up}
+Let $X$ be a centre system on a type $\iota$ with decidable equality, $n$,
+$n'$ finite types with signs $s$, $t$ and parameters $l$, $l'$, $\sigma$ a
+sign, $B$, $B'$ finite subsets of $\iota$, $c\in\iota$ and $h$ a natural
+number. Suppose
+\begin{enumerate}
+\item \leanname{X.IsParam B σ l} and \leanname{X.IsParam B' σ l'};
+\item $B'=B\cup\{c\}$, $B\subseteq X.\mathtt{centres}$, $c\in X.\mathtt{centres}$, $c\notin B$;
+\item \leanname{X.IsSeparated h} and $500(\#n+\#n')^3\le h$.
+\end{enumerate}
+If $c$ is not up, then
+$\mathtt{IsBlockRule}\;\bigl(\mathtt{centre}(c)+\floor{\#n/2}\bigr)\;\bigl(\mathtt{centre}(c)+\floor{\#n'/2}\bigr)\;l\;l'$.
+If $c$ is up, then
+$\mathtt{IsBlockRule}\;\bigl(-\mathtt{centre}(c)+\floor{(\#n+1)/2}\bigr)\;\bigl(-\mathtt{centre}(c)+\floor{(\#n'+1)/2}\bigr)\;(-l)\;(-l')$.
+\end{theorem}
+
+\begin{proof}
+The file first shows (\leanname{IsParam.image_eq_union_and_sign_ne_iff}) that
+under (1)--(3), with the residues $\#n\bmod2$ and $\#n'\bmod2$ in the role of
+the two lowerings, the set of the $l'_r+(\#n\bmod2)$ is the set of the
+$l_x+(\#n'\bmod2)$ together with the block of $c$ of length $\#n'-\#n$, and
+that for a common entry the signs $s_x$, $t_r$ differ exactly when $c$ counts
+for that entry. Separation gives the gap of both vectors
+(\leanname{IsParam.hasGap}).
+The library criteria \leanname{isBlockRule_iff_of_character} and
+\leanname{isBlockRule_iff_of_character_conj} reduce the block rule for
+$\#n\le\#n'$ to these three facts; for an up centre they are applied to
+$-l$, $-l'$, the gaps and the block being stable under negation.
+\end{proof}
+
+\subsubsection*{Lift laws modulo $N$}
+File \leanfile{New/UpperBound/Objects/LiftLawsModuloN} (936 lines; ``Direct
+and mirror data modulo $N$, and the operator $\mathrm{Up}$''). The setting is
+local at a prime that splits. The idea: at such a prime a pair of consecutive
+lifts with a datum glued along a sum over vectors modulo $N$ can be replaced
+by two lifts with one fixed datum (the direct datum), at the price of an
+operator $\mathrm{Up}$ on the source and an explicit scalar, provided the
+source vector is ramified.
+
+\begin{definition}\lean{IsSplitLevel}{New/UpperBound/Objects/LiftLawsModuloN}
+For a finite set $\mathcal P$ of finite places of $\fE$ and a natural number
+$N$, the class \leanname{IsSplitLevel P N} has the fields: $w\in\mathcal P$
+implies $\bar w\notin\mathcal P$; the residue field at each $w\in\mathcal P$
+has $N$ elements; $N$ is a uniformiser of $\fE_w$ for $w\in\mathcal P$; and for
+every finite place $w$: $N\in w$ if and only if $w\in\mathcal P$ or
+$\bar w\in\mathcal P$. (The class has no field saying that $N$ is prime.)
+\end{definition}
+
+Fix $\mathcal P$ and a prime $N$ with \leanname{IsSplitLevel P N} and Weil
+data on $\fE$. Write $F=\prod_{w\in\mathcal P}\fE_w$, $O$ for its ring of
+integers, $R_N=(\Z/N)^{\mathcal P}$, and $n^+=n\oplus\mathrm{Unit}$ for a
+finite type $n$ with decidable equality, with last index $*$ and last basis
+vector $e_*$. For a function $f$ on matrices over $R_N$, $\tilde f$ is the
+function on matrices over $F$ that is $f$ of the reduction on integral
+matrices and $0$ elsewhere. Put $\psi_N(y)=\psi^\circ(-y/N)$ for $y\in R_N$
+($y/N$ the adele with components $y_w/N$ at $w\in\mathcal P$, $y_w$ read in
+$[0,N)$), and $D_n=\operatorname{diag}(1,\dots,1,N^{-1})\in\GL(n^+,F)$
+(\leanname{diagNInv}). The data of the file are functions on matrices over
+$F$: \leanname{lastRowDatum}, the lift of the indicator of ``the last row is
+$e_*$''; \leanname{lastColDatum y}, the lift of the indicator of ``the last
+column is $y$''; \leanname{charDatum y}, the lift of
+$T\mapsto\psi_N(T_*\cdot y)$ with $T_*$ the last row; the \emph{direct datum}
+$\delta^{\mathrm{dir}}=\mathtt{lastColDatum}\;e_*$; and the \emph{mirror
+datum} $\mathtt{charDatum}\;e_*$. A vector $y:n\to R_N$ is \emph{primitive}
+if for every $w\in\mathcal P$ some entry $y_a(w)$ is a unit. For a
+representation $\pi$ of $\GL(n^+,F)$ on a complex vector space, a vector
+$\varphi$ is \emph{ramified} (\leanname{ramified π}) if for every
+$w\in\mathcal P$ there is a unit $x$ of $O$ with reduction $1$ at all
+$w'\in\mathcal P\setminus\{w\}$ and $\varphi$ in the range of
+$1-\pi(x\cdot1_{n^+})$.
+
+\begin{definition}\lean{IsSplitLevel.upOperator}{New/UpperBound/Objects/LiftLawsModuloN}\label{lean:upOperator}
+\leanalso{IsSplitLevel.LiftLaw}{New/UpperBound/Objects/LiftLawsModuloN}\label{lean:LiftLaw}
+\begin{enumerate}
+\item For a representation $\pi$ of $\GL(n^+,F)$,
+$\mathrm{Up}_\pi=\pi(D_n)\circ\sum_{y}\psi_N(y_*)\,\pi(g_y)$, the sum over the
+$y:n^+\to R_N$ whose last entry is a unit, where $g_y$ is an integral
+invertible matrix chosen in the file with prescribed last column and last row
+modulo $N$ (\leanname{lastRowColGL y}).
+\item For representations $\pi$ of $\GL(n^+,F)$ and $\pi'$ of $\GL(n'^+,F)$,
+a $\C$-linear map $L$ from functions on $M_{n'^+\times n^+}(F)$ to linear maps
+$\pi\to\pi'$, and $\gamma\in\C$, \leanname{LiftLaw π π' L γ} is the conjunction of:
+\textup{(a)} for all $a\in\GL(n^+,O)$, $b\in\GL(n'^+,O)$, all
+$f:M_{n'^+\times n^+}(R_N)\to\C$ and all $\varphi$:
+$\pi'(b)\bigl(L(\widetilde{f_{a,b}})(\pi(a)\varphi)\bigr)=L(\tilde f)\varphi$
+with $f_{a,b}(T)=f(\bar b\,T\,\bar a)$, bars denoting reduction;
+\textup{(b)} for all $\varphi$:
+$\pi'(D_{n'})\bigl(L(\mathtt{lastRowDatum})\varphi\bigr)=\gamma\cdot L(\delta^{\mathrm{dir}})\bigl(\pi(D_n)\varphi\bigr)$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{IsSplitLevel.compUpTo_gluedLift_eq_smul}{New/UpperBound/Objects/LiftLawsModuloN}\label{lean:compUpTo_gluedLift_eq_smul}
+Let $(X_j)_{j\in\N}$ be finite types with decidable equality, $\pi_j$ a
+representation of $\GL(X_j^+,F)$, $L_j$ a $\C$-linear map from functions on
+$M_{X_{j+1}^+\times X_j^+}(F)$ to linear maps $\pi_j\to\pi_{j+1}$, and
+$\gamma,d:\N\to\C$. For $i\in\N$ let
+\[
+\mathtt{gluedLift}_i=d_i\cdot\pi_{2i+2}(D)\circ\sum_{y}L_{2i+1}(\mathtt{charDatum}\;y)\circ L_{2i}(\mathtt{lastColDatum}\;y),
+\]
+the sum over all $y:X_{2i+1}^+\to R_N$,
+a linear map $\pi_{2i}\to\pi_{2i+2}$,
+and $\operatorname{dir}_j=L_{j-1}(\delta^{\mathrm{dir}})\circ\dots\circ L_0(\delta^{\mathrm{dir}})$.
+If \leanname{LiftLaw (π j) (π (j+1)) (L j) (γ j)} holds for every $j$ and
+$\varphi\in\pi_0$ is ramified, then for every natural number $p$
+\begin{multline*}
+\bigl(\mathtt{gluedLift}_{p-1}\circ\dots\circ\mathtt{gluedLift}_0\bigr)\varphi\\
+=\Bigl(\prod_{i<p}d_i\cdot\Bigl(\#\mathtt{primitiveVectors}(X_{2i+1}^+)\cdot\prod_{l<2i+2}\gamma_l\Bigr)\Bigr)\cdot
+\operatorname{dir}_{2p}\bigl(\mathrm{Up}_{\pi_0}^{\,p}\,\varphi\bigr).
+\end{multline*}
+\end{theorem}
+
+\begin{proof}
+Induction on $p$; the case $p=0$ is trivial. The step uses four lemmas of the
+file, all for laws $L$, $L'$ and a ramified $\varphi$.
+(i)~$L(\delta^{\mathrm{dir}})\varphi$ is ramified (\leanname{mem_ramified}),
+and so are $\mathrm{Up}^q\varphi$ and all $\operatorname{dir}_j\varphi$.
+(ii)~On a ramified vector the terms of the sum over $y$ with $y$ not
+primitive vanish, and the others are conjugate under $\GL(n'^+,O)$ to the
+term of $y=e_*$ by law~(a), so the glued pair equals
+$\#\mathtt{primitiveVectors}$ times the pair (mirror datum for $L'$, direct
+datum for $L$) (\leanname{sum_charDatum_lastColDatum}).
+(iii)~For the mirror datum $\delta^{\mathrm{mir}}=\mathtt{charDatum}\;e_*$,
+sorting by the last row and using laws (a), (b) gives
+$\pi'(D)L(\delta^{\mathrm{mir}})\varphi=\gamma\,L(\delta^{\mathrm{dir}})\mathrm{Up}_\pi\varphi$,
+and sorting by the last column gives
+$\pi'(D)L(\delta^{\mathrm{mir}})\varphi=\mathrm{Up}_{\pi'}L(\delta^{\mathrm{dir}})\varphi$
+(\leanname{mirror_eq_direct_upOperator}, \leanname{mirror_eq_upOperator_direct}).
+Together:
+$\pi''(D)\sum_yL'(\mathtt{charDatum}\,y)L(\mathtt{lastColDatum}\,y)\varphi
+=\#\mathtt{primitiveVectors}(n'^+)\,\gamma'\gamma\,L'(\delta^{\mathrm{dir}})L(\delta^{\mathrm{dir}})\mathrm{Up}_\pi\varphi$
+(\leanname{LiftLaw.glued_eq_direct_direct_upOperator}).
+(iv)~Hence $\mathrm{Up}_{\pi_j}\operatorname{dir}_j\varphi=(\prod_{l<j}\gamma_l)\operatorname{dir}_j\mathrm{Up}_{\pi_0}\varphi$
+(\leanname{upOperator_compUpTo_direct}). In the step from $q$ to $q+1$, the
+last glued lift becomes
+$d_q\,\#\mathtt{primitiveVectors}\,\gamma_{2q+1}\gamma_{2q}$ times two direct
+lifts after $\mathrm{Up}_{\pi_{2q}}$ by (iii), and (iv) moves this
+$\mathrm{Up}$ to the source at the cost $\prod_{l<2q}\gamma_l$.
+\end{proof}
+
+\subsubsection*{Descent pairs}
+File \leanfile{New/UpperBound/Objects/AuxiliaryPair} (1141 lines; ``Descent
+pairs: descent data for theta lifts to definite unitary groups''). A descent
+pair packages one theta lift from a space $W$ of rank $\#r$ to the definite
+standard space $I_n$, $\#r<\#n$, with all the data of the lift and of the map
+in the opposite direction (the descent).
+
+\begin{definition}\lean{DescentPair}{New/UpperBound/Objects/AuxiliaryPair}
+For finite types $r$, $n$ with decidable equality, a \emph{descent pair} $O$
+(\leanname{DescentPair E r n}) consists of: level places
+(\leanname{LevelPlaces E}: finite index types of \emph{chosen} and
+\emph{twist} places with two families of finite places, all distinct and none
+conjugate to another); signs $s:r\to\{\pm1\}$; a space $W$ on $r$ with these
+signs; an embedding $u:r\hookrightarrow n$; a numbering $r\to\N$; column counts
+$k^+,k^-:\PhiE\times\N\to\N$; an automorphic character $\mu$ with a weight
+$\mathtt{weight}:\PhiE\to\Z$ and a tame part $(\psi_w)_w$ such that $\mu$ has
+this weight and tame part and $\psi_w=1$ for every $w$ outside the level
+places; and the condition $\#r<\#n$.
+\end{definition}
+
+For a descent pair $O$ write $r_-$ for the number of signs $-1$,
+$\kappa_O(\tau,i)=k^+(\tau,i)+k^-(\tau,\#n-i)$ (truncated subtraction;
+\leanname{O.columnCount}), $e_O(\tau)=-\sum_{1\le i<\#n}k^-(\tau,i)$
+(\leanname{O.detExp}), and, for $i\in n$ at position $p$ of the fixed
+enumeration of $n$,
+\[
+l'_\tau(i)=2\bigl(e_O(\tau)+\textstyle\sum_{p<h<\#n}\kappa_O(\tau,h)\bigr)+\#n-1-2p
+\qquad(\leanname{O.paramV}).
+\]
+The level $K_O\le K_0\le\Gf(n)$ (\leanname{O.levelGroup}) consists of the
+elements whose reductions fix the columns of the inclusion matrix of $u$ at
+the chosen places and lie in the parabolic subgroup \leanname{rangeParabolic u}
+at the twist places; $\chi_O$ is the character of $K_O$ equal to the product
+over the twist places of $\psi_w^{-1}$ of the determinant of the block on
+$u(r)$; and \leanname{O.FormV} is the space of algebraic forms on $\Gf(n)$ of
+weight $(\kappa_O,e_O)$ on which $K_O$ acts through $\chi_O$
+(\leanname{LevelForm}). The theta kernel \leanname{O.pairThetaKernel} is that
+of the pair $(W,I_n)$ with the characters $\nu_W=\upsilon^{r_-}$ and
+$\nu_V=\mu\,\upsilon^{\floor{\#n/2}}$, $\upsilon$ the character of the Weil
+data on $\Un(1)$. The block datum $\beta_O\in\mathcal S_f(\Hom(W,I_n))$ is the
+vacuum datum, for the modulus \leanname{O.levelModulus 2}, of the function of
+matrices that is $\prod_{w\text{ twist}}\psi_w(\det(\text{rows }u(r)))$ if the
+reduction at each chosen place is the inclusion matrix of $u$, and $0$
+otherwise. For a vector $\xi$ on \leanname{WeylIndex n κ_O},
+$\mathtt{fockDatum}\,\xi$ is $\beta_O$ integrated against the Fock vector of a
+polynomial $P_\xi$ (\leanname{O.fockPoly}), and the \emph{normalized descent}
+of $\Xi\in O.\mathtt{FormV}$ is the function on the adelic unitary group of
+$W$
+\begin{multline*}
+(\mathtt{normalizedDescent}\;\Xi)(g)\\
+=\mathtt{stdClassSum}\;K_O\;\Bigl(h\mapsto\overline{\theta\bigl(\omega_{\nu_W,\nu_V}(g,(1,h))\,\mathtt{fockDatum}(\overline{\Xi(h)})\bigr)}\Bigr),
+\end{multline*}
+where \leanname{stdClassSum K F} is, \notread{by its docstring, the sum of
+$F(h_c)/\#\mathrm{Aut}(h_c)$ over representatives $h_c$ of the double cosets
+of the rational points and $K$ in $\Gf(n)$}.
+
+\begin{definition}\lean{DescentPair.FitsParams}{New/UpperBound/Objects/AuxiliaryPair}
+For a descent pair $O$ and $l:\PhiE\to r\to\Z$, \leanname{O.FitsParams l} is
+the conjunction of:
+\begin{enumerate}
+\item for every infinite place $\tau$,
+$\mathtt{IsBlockRule}\;r_-\;\bigl(\floor{\#n/2}+\mathtt{weight}(\tau)\bigr)\;l_\tau\;l'_\tau$,
+for the signs $s$ on $r$ and $1$ on $n$ (\leanname{ParamsCorrespond});
+\item for every $\tau$ and $c\in r$, the numbering of $c$ is
+$\#\{c'\in r:s_{c'}=s_c,\ s_c\,l_\tau(c)<s_c\,l_\tau(c')\}$;
+\item $k^+(\tau,i)=0$ whenever $\#\{c:s_c=1\}<i$, and $k^-(\tau,i)=0$ whenever $r_-<i$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{DescentPair.FitsParams.isEdge}{New/UpperBound/Objects/AuxiliaryPair}\label{lean:FitsParams.isEdge}
+\leanalso{DescentPair.normalizedDescent_eq_smul_star_lift_swap}{New/UpperBound/Objects/AuxiliaryPair}\label{lean:normalizedDescent_eq_smul_star_lift_swap}
+Let $O$ be a descent pair over a field $\fE$ with Weil data, and let $v^+$ be
+the vector \leanname{highestVector κ_O O.paramV}.
+\begin{enumerate}
+\item If $r$ is nonempty and \leanname{O.FitsParams l} holds, then
+\begin{multline*}
+\mathtt{IsEdge}\;\bigl(\mathtt{realPairWeil}\;(\tau\mapsto r_-)\;(\tau\mapsto\floor{\#n/2}+\mathtt{weight}(\tau))\bigr)\\
+(\mathtt{typeKernel}\;l\;s)\;(\mathtt{typeKernel}\;l'\;1)\;P_{v^+}.
+\end{multline*}
+\item For every $\Xi\in O.\mathtt{FormV}$,
+\begin{multline*}
+\mathtt{normalizedDescent}\;\Xi=\bigl(\#\mathtt{WeylIndex}\;n\;\kappa_O\cdot[K_0:K_O]\bigr)\cdot{}\\
+\overline{\mathtt{lift}\;\bigl(O.\mathtt{pairThetaKernel.swap}\bigr)\;\bigl(\mathtt{fockDatum}\;v^+\bigr)\;\bigl(\overline{\mathtt{ofAlgForm}\;l'\;1\;\Xi}\bigr)}\,,
+\end{multline*}
+an identity of functions on the adelic unitary group of $W$; the bars are
+pointwise complex conjugation, $[K_0:K_O]$ is \leanname{stdLevelIndex K_O}
+and \leanname{lift} is the adelic theta lift \leanname{Space.lift}.
+\end{enumerate}
+\end{theorem}
+
+\noindent Here \leanname{typeKernel}, \leanname{IsEdge},
+\leanname{realPairWeil}, \leanname{ofAlgForm} and the swapped kernel are
+library notions cited by name: \notread{\leanname{typeKernel l s} is the
+product over the infinite places of the discrete series kernels of the
+parameters $l_\tau$, an edge is a half edge in both directions between two
+such kernels, and \leanname{ofAlgForm l' 1 Ξ} is the function
+$g\mapsto\langle v^+,\rho(g_\infty^{-1})\Xi(g_f)\rangle$} (docstrings).
+
+\begin{proof}
+(1) The polynomial $P_{v^+}$ is a product over the infinite places of
+products of minors (\leanname{productOfMinors},
+\leanname{fockPoly_highestVector}); under \leanname{FitsParams} each factor is
+jointly harmonic for the two parameters
+(\leanname{FitsParams.exists_isJointHarmonic}; the file identifies the lowest
+types with the staircase weights of the library,
+\leanname{FitsParams.lowestKType_eq_staircaseWeight}), and
+\leanname{isEdge_of_isJointHarmonic} concludes. (2) Fix a point $y$ of the
+adelic unitary group of $W$ and put
+$\Phi(x)=\overline{\theta(\omega(y,x)\,\mathtt{fockDatum}(\overline{v^+}))}$
+for $x$ in the adelic unitary group of $I_n$. The conjugate of the lift at
+$y$ is the integral of $\Phi\cdot\mathtt{ofAlgForm}\;l'\;1\;\Xi$ over the
+automorphic quotient of $I_n$, for the measure
+\leanname{(stdSpace E n).quotMeasure}, and $\Phi$ is automorphic. Write
+$L_g(v)$ for the conjugate kernel \leanname{O.conjKernel y g v}
+($g\in\Gf(n)$, $v$ a vector on \leanname{WeylIndex n κ_O}; it is linear in
+$v$ and is the value of $\Phi$ at the finite point $g$ with $v$ in place of
+$v^+$). The archimedean step is \leanname{omega_fockDatum_star}: for a real
+point $x$ of the unitary group of $I_n$ and $k\in K_O$,
+\[
+\omega(1,(x,k))\,\mathtt{fockDatum}(\overline{\xi})
+=\chi_O(k)\,\mathtt{fockDatum}\bigl(\overline{\rho(x)\xi}\bigr),
+\]
+with $\rho=\mathtt{conjWeylRep}\;\kappa_O\;e_O$,
+where $\chi_O$ is \leanname{O.levelChar}. At $k=1$ it gives
+$\Phi(x,g)=L_g(\rho(x)v^+)$ for all real $x$ and finite $g$. This is the
+hypothesis of the library lemma \leanname{integral_mul_eq_classIntegral},
+which integrates over the compact real group first and yields
+\begin{multline*}
+\int\Phi\cdot\mathtt{ofAlgForm}\;l'\;1\;\Xi\\
+=\bigl(\#\mathtt{WeylIndex}\;n\;\kappa_O\cdot[K_0:K_O]\bigr)^{-1}\,
+\mathtt{classIntegral}\;K_O\;\bigl(g\mapsto L_g(\Xi(g))\bigr);
+\end{multline*}
+it also uses that $l'$ is the doubled Harish-Chandra parameter of
+$(\kappa_O,e_O)$ (\leanname{O.isHCParam_paramV}). The function
+$g\mapsto L_g(\Xi(g))$ is right invariant under $K_O$, by the equivariance
+of the conjugate kernel (\leanname{conjKernel_equivariant}, itself from
+\leanname{omega_fockDatum_star}) and the law of $\Xi$ under $K_O$; hence its
+class integral is the class sum (\leanname{classIntegral_eq_classSum}), which
+is the definition of the normalized descent at $y$.
+\end{proof}
+
+The file has 74 declarations; among those not mentioned above are the groups \leanname{LevelPlaces.ChosenGL}
+and \leanname{LevelPlaces.TwistGL} with their lifts to $K_0$, the Hecke
+polynomial of a lift (\leanname{HasLiftHeckePolynomial}), and counting lemmas
+(\leanname{card_GL_levelModulus}).
+
+\subsection{Labels, index types, weights, chains of lifts on a tower, parameters of the two grids}
+\label{ssec:p3-labels}
+
+From here on $\Dat$ is data for the parameters $\Par$, $\fE=\Dat.E$ with its
+Weil data, $\PhiE$ its infinite places, and $k$, $t$, $r$, $m$, $a$, $f$,
+$\gap=2r^8$, $\nj{j}=k+j(t+1)$, $\wtj{j}(\tau)$, $\tpar_\tau$, $\Mlev$,
+$\Nlev$, $\piM$, $\piN$, $\qt$ are the numbers of the data
+(Section~\ref{sec:p1}). Natural-number subtraction is truncated and
+natural-number division is rounded down, as in Lean.
+
+\subsubsection*{Labels and index types}
+File \leanfile{New/UpperBound/Objects/LabelsAndIndexTypes} (427 lines; ``Good
+labels, index types of hermitian spaces, the group $\Gbar$ and idempotent
+$\ez$''). A \emph{label} of degree $r_0$ over a finite field $\F$ is a
+polynomial with the library property \leanname{IsLabel}: monic, squarefree,
+of degree $r_0$, with nonzero constant term; the library attaches to a label $c$ an idempotent
+\leanname{labelIdem n c} of $\C[\GL_n(\F)]$ and to a tuple of labels the tensor
+\leanname{tupleIdem} of these.
+
+\begin{definition}\lean{IsPrimitivePolynomial}{New/UpperBound/Objects/LabelsAndIndexTypes}
+\label{lean:IsAllowedPolynomial}\label{lean:goodTuples}
+Let $\F$ be a finite field, $r_0$, $M_0$ natural numbers and $c\in\F[X]$.
+\begin{enumerate}
+\item $c$ is a \emph{primitive label} of degree $r_0$
+(\leanname{IsPrimitivePolynomial}) if it is a label of degree $r_0$, is
+irreducible, and has a root in the algebraic closure that is a primitive root
+of unity of order $\#\F^{\,r_0}-1$.
+\item $c$ is \emph{allowed} for $(M_0,r_0)$ (\leanname{IsAllowedPolynomial})
+if it is a label of degree $r_0$ and no $x\in\F$ with $x^{M_0}=1$ is a root of $c$.
+\item For a finite family $(\F_w)_{w\in\iota}$ of finite fields,
+\leanname{goodTuples M₀ r₀} is the finite set of tuples $(c_w)_w$ of monic
+polynomials of degree $r_0$ such that every $c_w$ is allowed for $(M_0,r_0)$
+and at least one $c_w$ is a primitive label of degree $r_0$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Data.X}{New/UpperBound/Objects/LabelsAndIndexTypes}
+\label{lean:Data.Y}\label{lean:Data.RowIndex}\label{lean:Data.paramW}\label{lean:Data.signsW}%
+\label{lean:Data.chosenGL}\label{lean:Data.goodTupleFamilies}\label{lean:Data.e₀}
+For the data $\Dat$:
+\begin{enumerate}
+\item $\hyp=m/2-1$ (\leanname{D.ϱ}); the identity $m=2\hyp+2$ is a lemma
+(\leanname{m_eq_two_mul_varrho_add_two}).
+\item \leanname{D.X j} is the type $\mathrm{Fin}(\nj{j}-1)\oplus\mathrm{Unit}$
+(with \leanname{D.InitIndex j} $=\mathrm{Fin}(\nj{j}-1)$);
+\leanname{D.RowIndex} is the type
+$\mathrm{Fin}\,\hyp\oplus((\mathtt{D.X}\,0\oplus\mathrm{Unit})\oplus\mathrm{Fin}\,\hyp)$,
+which has $r$ elements, with a fixed bijection $\beta$ onto $\mathrm{Fin}\,r$
+(\leanname{D.basisNumber});
+\leanname{D.Y j} is \leanname{D.RowIndex} with $j$ copies of $\mathrm{Fin}\,t$
+added. These are index types; the spaces are defined in
+Subsection~\ref{ssec:p3-objects}.
+\item \leanname{D.paramW τ i} $=2\,\tpar_\tau(\beta(i))$ for $i$ in
+\leanname{D.RowIndex}, and \leanname{D.signsW j i} is $-1$ if
+$k+j-1\le\beta(i)$ and $+1$ otherwise.
+\item The \emph{chosen places} are indexed by the pairs $x=(i,w)$ with
+$i\in\{0,1\}$ and $w$ a chosen place above $p_i$ (\leanname{D.chosenPlace});
+$\Gbar=\prod_x\GL_{\mathtt{D.RowIndex}}(\F_x)$ is \leanname{D.chosenGL}, $\F_x$
+the residue field.
+\item \leanname{D.goodTupleFamilies} is the set of families $(c_x)_x$,
+$c_x\in\F_x[X]$, such that for each $i\in\{0,1\}$ the tuple $(c_{(i,w)})_w$
+lies in \leanname{goodTuples q₂ r} (item~(3) of the previous definition with
+$M_0=\qt$ and $r_0=r$), and
+\[
+\ez=\sum_{c\in\mathtt{D.goodTupleFamilies}}\mathtt{tupleIdem}\;\mathtt{D.RowIndex}\;c\ \in\C[\Gbar].
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\lean{Data.isCentralProj_e₀}{New/UpperBound/Objects/LabelsAndIndexTypes}
+\leanalso{Data.hyperplaneSum_mul_e₀}{New/UpperBound/Objects/LabelsAndIndexTypes}
+\begin{enumerate}
+\item $\ez^2=\ez$ and the coefficient function of $\ez$ is a class function on
+$\Gbar$ \textup{(}\leanname{IsCentralProj}\textup{)}.
+\item Let $(y_v)_v$ be a family with $y_v\in\C[\GL_{\mathtt{D.RowIndex}}(\F_v)]$,
+$v$ one index, $\chi$ a complex multiplicative character of $\F_v$ and
+$l:\mathtt{D.RowIndex}\to\F_v$. If $\chi^{\qt}=1$, $l\ne0$ and
+$y_v=\mathtt{hyperplaneSum}\;\chi\;l$, then $(\bigotimes_vy_v)\cdot\ez=0$ in $\C[\Gbar]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is the library statement \leanname{isCentralProj_sum_tupleIdem} for an
+arbitrary finite set of tuples. (2) After expanding $\ez$ it suffices that the
+factor at $v$ vanishes:
+$\mathtt{hyperplaneSum}\;\chi\;l\cdot\mathtt{labelIdem}\;(c_v)=0$. The library
+lemma \leanname{hyperplaneSum_mul_labelIdem} gives this if $l\ne0$ and the
+unit of $\F_v$ that names $\chi$ is not a root of $c_v$; that unit has
+$\qt$-th power $1$ because $\chi^{\qt}=1$, and $c_v$ is allowed for $\qt$.
+\end{proof}
+
+The file contains six lemmas on primitive labels (stability under scaling of
+the roots by a unit $a$ with $a^{M_0}=1$ when $M_0^2\mid\#\F-1$; the product
+of the roots is a primitive root of unity of order $\#\F-1$), and 20
+definitions and instances for the index types.
+
+\subsubsection*{Weights}
+File \leanfile{New/UpperBound/Objects/Weights} (659 lines; ``Harish-Chandra
+parameters, weights and lift diagrams of the definite spaces''). The file has
+integer sequences only; the phrases ``$\Xsp{j}$'', ``$\Ysp{\,m}$'' below name
+the index types whose forms carry these weights. Write $[n]_p=n-1-2p\in\Z$
+and $a_\tau=a$ if $\tau\in\Phia$, $a_\tau=0$ otherwise.
+
+\begin{definition}\lean{Data.columnCount}{New/UpperBound/Objects/Weights}
+\label{lean:Data.lastEntry}\label{lean:Data.paramX}\label{lean:Data.weightX}%
+\label{lean:Data.columnsY}\label{lean:Data.weightY}\label{lean:Data.branchExponent}
+For $\tau\in\PhiE$ and natural numbers $h$, $j$, $p$:
+\begin{enumerate}
+\item \leanname{D.columnCount τ h} is $a_\tau$ if $h=1$; otherwise
+$\wtj{1}(\tau)-\floor{(k+t+1)/2}$ if $h=k$; otherwise $\gap-(t+1)$ if $k<h$
+and $(t+1)\mid h-k$; otherwise $0$.
+\item \leanname{D.lastEntry j τ} is the integer $0$ if $j=0$ and
+$\floor{\nj{j-1}/2}-\wtj{j}(\tau)$ otherwise.
+\item \leanname{D.keptColumns h} is $\gap/2-\floor{(t+1)/2}$ if $k\le h$ and
+$(t+1)\mid h-k$, and $0$ otherwise;
+\leanname{D.columnsY τ h} $=\mathtt{keptColumns}(h)+\bigl(\mathtt{columnCount}_\tau(h+1)-\mathtt{keptColumns}(h+1)\bigr)$.
+\item \leanname{D.paramX τ p} is $[k]_p+2a_\tau$ if $p=0<k$; $[k]_p$ if
+$0<p<k$; and $[t+1]_{(p-k)\bmod(t+1)}-2\,\wtj{\floor{(p-k)/(t+1)}+1}(\tau)$ if
+$p\ge k$. \leanname{D.weightX j τ p} $=(\mathtt{paramX}_\tau(p)-[\nj{j}]_p)/2$.
+\item \leanname{D.sortedParamY τ p} is $2\tpar_\tau(p)$ if $p+1<k$; otherwise,
+with $q=p+1-k$, it is $2\tpar_\tau(k-1+\floor{q/(t+1)})$ if $(t+1)\mid q$ and
+$[t]_{(q\bmod(t+1))-1}-2\,\wtj{\floor{q/(t+1)}+1}(\tau)$ if not.
+\leanname{D.weightY τ p} $=(\mathtt{sortedParamY}_\tau(p)-[\nj{m}-1]_p)/2$.
+\item \leanname{D.branchExponent τ} is the integer
+$n_\tau=\sum_{p<\nj{m}}\mathtt{weightX}\;m\;\tau\;p-\sum_{p<\nj{m}-1}\mathtt{weightY}\;\tau\;p$.
+\end{enumerate}
+The divisions by $2$ in (4) and (5) are Lean's integer division; they are
+exact (\leanname{two_mul_weightX}, \leanname{two_mul_weightY}).
+\end{definition}
+
+\begin{lemma}\lean{Data.branchExponent_eq}{New/UpperBound/Objects/Weights}
+For every $\tau\in\PhiE$: $n_\tau=a_\tau-m\cdot\gap/2$ in $\Z$.
+\end{lemma}
+
+\begin{proof}
+Since $\sum_{p<n}[n]_p=0$, twice $n_\tau$ is
+$\sum_{p<\nj{m}}\mathtt{paramX}_\tau(p)-\sum_{p<\nj{m}-1}\mathtt{sortedParamY}_\tau(p)$.
+By induction on $j$, block by block (\leanname{sum_paramX},
+\leanname{sum_sortedParamY}),
+\begin{align*}
+\sum_{p<\nj{j}}\mathtt{paramX}_\tau(p)&=2a_\tau-2(t+1)\sum_{i<j}\wtj{i+1}(\tau),\\
+\sum_{p<\nj{j}-1}\mathtt{sortedParamY}_\tau(p)&=-2\sum_{i<j}\bigl(\wtj{i+1}(\tau)-\gap/2\bigr)-2t\sum_{i<j}\wtj{i+1}(\tau);
+\end{align*}
+the second uses $\tpar_\tau(k-1+i)=\gap/2-\wtj{i+1}(\tau)$. At $j=m$ the
+terms with $\wtj{i+1}(\tau)$ cancel and $2a_\tau-2m\,\gap/2$ remains.
+\end{proof}
+
+\noindent The file has 48 further lemmas, among them
+\leanname{branchExponent_eq_sum_columns}
+($n_\tau=\sum_{0<u<\nj{m}}(\mathtt{columnCount}_\tau(u)-\mathtt{keptColumns}(u))+\mathtt{lastEntry}_m(\tau)$),
+\leanname{sum_branchExponent}
+($\sum_\tau n_\tau=\#\Phia\cdot a-f\cdot(m\cdot\gap/2)$ in $\R$), and the
+identification of $\mathtt{weightX}$, $\mathtt{weightY}$ with the highest
+weights of the pairs $(\mathtt{columnCount},\mathtt{lastEntry}\;j)$ and
+$(\mathtt{columnsY},\mathtt{lastEntry}\;m)$ (\leanname{weightX_eq},
+\leanname{weightY_eq}).
+
+\subsubsection*{Chains of lifts}
+File \leanfile{New/UpperBound/Objects/LiftChains} (628 lines; ``Chains of theta
+lifts, jointly invariant combinations, and free levels''). The general part
+concerns a tower: for every $j\in\N$ a finite type $\mathsf n_j$ with
+decidable equality, the group $G_j=\Gf(\mathsf n_j)$, a level
+$K_j\le G_j$ (\leanname{IsLevel}), a complex vector space $S_j$, integers
+$e_j:\PhiE\to\Z$, one family $c$ of column counts, and a kernel
+$\mathsf k_j$ of type
+\leanname{Kernel (n j) (n (j+1)) c (e j) (e (j+1)) (K j) (S j)} with action
+$\omega_j$ and jet map $\operatorname{jet}_j$. Write
+$A_j=\mathtt{AlgForm}\;\mathsf n_j\;c\;e_j$ for the algebraic forms on $G_j$
+(functions with values in $\mathcal V_j=\C^{\mathtt{WeylIndex}\;\mathsf n_j\;c}$),
+and $\mathsf k_j.\mathtt{lift}\;\Phi:A_j\to A_{j+1}$ for the lift with datum
+$\Phi\in S_j$ (\leanname{Kernel.lift}: an integral over the classes of $K_j$
+of $\operatorname{jet}_j(\omega_j(g,h)\Phi)$ applied to the form).
+
+\begin{definition}\lean{chain}{New/UpperBound/Objects/LiftChains}\label{lean:IsJointlyInvariant}
+\begin{enumerate}
+\item For a family $\Phi=(\Phi_j)$, $\Phi_j\in S_j$, \leanname{chain k Φ j}
+$:A_0\to A_j$ is the composite
+$\mathsf k_{j-1}.\mathtt{lift}\,\Phi_{j-1}\circ\dots\circ\mathsf k_0.\mathtt{lift}\,\Phi_0$
+(the identity for $j=0$). For $\Phi_i\in S_{2i}\otimes S_{2i+1}$,
+\leanname{doubleLiftChain k Φ p} $:A_0\to A_{2p}$ is the composite over $i<p$
+of the maps that are, on a pure tensor $s\otimes s'$, the lift $2i+1$ with
+datum $s'$ after the lift $2i$ with datum $s$.
+\item Let $M$ be a complex vector space, $X$ a type, $s\subseteq X$ finite,
+$L_x:\mathcal V_m\to M$ linear and $\Phi_x$ families of data. Then
+\leanname{IsJointlyInvariant k m s L Φ} says: for every family $(a_j)$ with
+$a_j\in K_j$ and $a_j=1$ for $j\ge m$, and every linear map
+$\beta:S_{m-1}\otimes\dots\otimes S_0\to\mathcal V_m$,
+\[
+\sum_{x\in s}L_x\Bigl(\beta\bigl(\textstyle\bigotimes_{j<m}\omega_j(a_j,a_{j+1})\Phi_{x,j}\bigr)\Bigr)
+=\sum_{x\in s}L_x\Bigl(\beta\bigl(\textstyle\bigotimes_{j<m}\Phi_{x,j}\bigr)\Bigr).
+\]
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{IsJointlyInvariant.sum_chain_mem_nsmul}{New/UpperBound/Objects/LiftChains}
+Assume Weil data on $\fE$. In the setting above let $M$ be an abelian group
+with structures of $\Q$-module and of $\C$-module, and let $X$, $m$, $s$, $L$,
+$\Phi$ be as in the definition, $\varphi\in A_0$, $p\in G_m$ and
+$A\subseteq M$. Let $P_j(g,v)$ be a proposition for each $j$, $g\in G_j$,
+$v\in\mathcal V_j$. Suppose
+\begin{enumerate}
+\item \leanname{IsJointlyInvariant k m s L Φ};
+\item for every $j<m$ and $g\in G_j$ the group
+\leanname{classAut stdRatPoints (K j) g} is trivial;
+\item $\varphi$ is fixed by $K_0$ under the translation action;
+\item for all $x\in s$, $j<m$, $g\in G_j$, $g'\in G_{j+1}$,
+$v\in\mathcal V_j$: $P_j(g,v)$ implies
+$P_{j+1}\bigl(g',\operatorname{jet}_j(\omega_j(g,g')\Phi_{x,j})(v)\bigr)$;
+\item $P_0(g,\varphi(g))$ for all $g\in G_0$;
+\item for every linear $\beta:S_{m-1}\otimes\dots\otimes S_0\to\mathcal V_m$,
+with $v_x=\beta(\bigotimes_{j<m}\Phi_{x,j})$: if $P_m(p,v_x)$ for all
+$x\in s$, then $\sum_{x\in s}L_x(v_x)\in A$.
+\end{enumerate}
+Then
+\[
+\sum_{x\in s}L_x\bigl((\mathtt{chain}\;\mathsf k\;\Phi_x\;m\;\varphi)(p)\bigr)\in\Bigl(\prod_{j<m}\#\mathtt{StdClasses}(K_j)\Bigr)\bullet A ,
+\]
+where $\nu\bullet A$ is Lean's multiple of a set by a natural number;
+\notread{by the head note of the file it is the set of sums of $\nu$ elements
+of $A$}, which is the reading the last step of the proof uses.
+\end{theorem}
+
+\begin{proof}
+The idea is to unfold each lift into a finite sum over the double cosets
+$\mathtt{StdClasses}(K_j)$ of the rational points and $K_j$, so that the value
+of the chain at $p$ becomes a sum, over tuples of classes, of products of jet
+maps applied to a value of $\varphi$. Precisely
+(\leanname{IsJointlyInvariant.sum_chain_eq_sum_kernelProduct}): under (1)--(3),
+for every family $(g_j)$,
+\[
+\sum_{x\in s}L_x\bigl((\mathtt{chain}\;\mathsf k\;\Phi_x\;m\;\varphi)(g_m)\bigr)
+=\sum_{\gamma}\sum_{x\in s}L_x\bigl(\mathtt{kernelProduct}\;\mathsf k\;\Phi_x\;\varphi\;q^\gamma\;m\bigr),
+\]
+the outer sum over $\gamma\in\prod_{j<m}\mathtt{StdClasses}(K_j)$, with
+$q^\gamma_j$ the chosen representative of $\gamma_j$ for $j<m$ and
+$q^\gamma_j=g_j$ otherwise, and \leanname{kernelProduct} the vector obtained
+from $\varphi(q_0)$ by applying
+$\operatorname{jet}_j(\omega_j(q_j,q_{j+1})\Phi_{x,j})$ for $j=0,\dots,m-1$.
+This is proved by induction on $m$: the last lift is a class integral of a
+function $F$ on $G_{m-1}$; joint invariance, applied to families that are
+trivial outside one slot, shows that $F$ is right invariant under $K_{m-1}$,
+so the integral is a sum over classes weighted by the inverse orders of the
+groups \leanname{classAut}, which are $1$ by (2); the family
+$L_x\circ\operatorname{jet}_{m-1}(\dots)$ is again jointly invariant at length
+$m-1$. Given this, choose $(g_j)$ with $g_m=p$. For each $\gamma$ the vectors
+$\mathtt{kernelProduct}$ are the values at the pure tensors of one linear map
+$\beta$, they satisfy $P_m(p,\cdot)$ by (4) and (5), and so the term of
+$\gamma$ lies in $A$ by (6). A sum of elements of $A$ over an index set of
+cardinality $\nu$ lies in $\nu\bullet A$.
+\end{proof}
+
+\begin{definition}\lean{Data.chosenLevel}{New/UpperBound/Objects/LiftChains}\label{lean:Data.chosenGroupOrder}
+For a finite type $\mathsf n$ with decidable equality,
+\leanname{D.chosenLevel} is the subgroup of $K_0\le\Gf(\mathsf n)$ of the
+elements with reduction $1$ at every chosen place
+(\leanname{levelOf D.chosenPlace ⊥}). \leanname{D.chosenGroupOrder} is the
+order of the group $\prod_x\GL_{rt}(\F_x)$, the product over the chosen places.
+\end{definition}
+
+\begin{lemma}\lean{Data.classAut_eq_bot_of_le_chosenLevel}{New/UpperBound/Objects/LiftChains}
+Let $\mathsf n$ be a finite type with decidable equality and
+$\#\mathsf n\le2\,\nj{m}$, and let $K$ be a subgroup of $\Gf(\mathsf n)$ with
+$K\le\mathtt{D.chosenLevel}$. Then for every $g\in\Gf(\mathsf n)$ the group
+\leanname{classAut stdRatPoints K g} is trivial.
+\end{lemma}
+
+\begin{proof}
+The chosen level is contained in the level cut out by the trivial subgroup at
+the chosen places above $p_0$ alone. For such levels and
+$\#\mathsf n\le4\nj{m}$ the file applies the library statement
+\leanname{Variety.classAut_eq_bot}, whose numerical hypothesis
+$(2\#\mathsf n)^{[\fE:\Q]}<\prod_w\#\F_w$ follows from $[\fE:\Q]=2f$,
+$\prod_w\#\F_w=p_0^{f}$ and $(2\cdot4\nj{m})^2<p_0$ \LOG{}
+(\leanname{classAut_eq_bot_of_le_levelOf_chosenPlace}).
+\end{proof}
+
+\noindent Consequently, for $K\le K_0$ and $\#\mathsf n\le2\nj{m}$ the order of
+\leanname{classAut stdRatPoints K g} divides \leanname{D.chosenGroupOrder}
+(\leanname{card_classAut_dvd_chosenGroupOrder}; it uses $2\nj{m}\le rt$ \LOG).
+
+\subsubsection*{Parameters of the grids}
+File \leanfile{New/UpperBound/Objects/Parameters} (991 lines; ``Index sets,
+signs and parameters of the grids; the parameters of every step
+correspond''). Two grids of spaces are treated together by a Boolean $z$;
+put $\zeta=1$ if $z$ is true and $\zeta=0$ otherwise. The node $(i,j)$ has
+the index type $I^z_{i,j}$ (\leanname{D.GridIndex z i j}):
+\leanname{D.RowIndex} with $\zeta$ added points (the base, numbered by
+$\mathrm{Fin}(r+\zeta)$), then $i$ copies of $\mathrm{Fin}(t+\zeta)$ (blocks
+of the first kind), then $j$ copies of $\mathrm{Fin}(t-\zeta)$ (blocks of the
+second kind). For natural numbers $o$, $i$, $j$ and $\tau\in\PhiE$:
+\begin{itemize}
+\item the signs \leanname{D.gridSigns z o i j} are $+1$ on the blocks and
+$\epsilon(o,j,n+1-k)$ at the base point number $n$, where
+$\epsilon(o+1,0,a)=-\epsilon(o,0,a)$ and
+$\epsilon(o,j,a)=(-1)^{o+a+\min(a-o,\,j)}$ in all other cases;
+\item the parameter \leanname{D.gridParam z o i j τ} is $y+1$ if $z$ is true,
+$y-1$ if $z$ is false and $i+j$ is odd, and $y$ otherwise, where $y$ is
+$2\tpar_\tau(n)$ at the base point number $n$,
+$2\wtj{l+1}(\tau)+t-1-2b$ at the entry $b$ of the $l$-th block of the first
+kind, and $t-1-2(\wtj{l+1+o}(\tau)+\zeta)-2b$ at the entry $b$ of the $l$-th
+block of the second kind;
+\item the weight \leanname{D.gridWeight c l n τ}, for a Boolean $c$, a natural
+number $l$ and a finite type $\mathsf n$, is
+$\floor{(\#\mathsf n+[c\text{ false}])/2}-\wtj{l+1}(\tau)$.
+\end{itemize}
+The signs and parameters of $\Ysp{j}$ are the case $z$ false, $o=0$, $i=0$:
+\leanname{D.signsY j} and \leanname{D.paramY j} (the types \leanname{D.Y j}
+and $I^{\mathrm{false}}_{0,j}$ agree by unfolding).
+
+\begin{theorem}\lean{Data.paramsCorrespond_grid}{New/UpperBound/Objects/Parameters}
+Let \leanname{isLeft}, $z$, $c$ be Booleans and $o$, $i$, $j$, $l$, $i'$, $j'$
+natural numbers. Suppose
+\begin{enumerate}
+\item $(c,l,i',j')=(z,i,i+1,j)$ if \leanname{isLeft} is true, and
+$(c,l,i',j')=(\lnot z,\,j+o,\,i,\,j+1)$ if it is false;
+\item $i'\le m$ and $j'+o\le m$;
+\item $o=0$ or $i'=0$.
+\end{enumerate}
+Then at every infinite place $\tau$ the block rule holds
+\textup{(}\leanname{ParamsCorrespond}\textup{)} for the weights
+$\mathtt{gridWeight}\;c\;l\;I^z_{i,j}$ and $\mathtt{gridWeight}\;c\;l\;I^z_{i',j'}$,
+the parameters $\pm\mathtt{gridParam}\;z\;o\;i\;j$ and
+$\pm\mathtt{gridParam}\;z\;o\;i'\;j'$ with the sign $-$ if \leanname{isLeft}
+is true and $+$ otherwise, and the signs $\mathtt{gridSigns}\;z\;o\;i\;j$ and
+$\mathtt{gridSigns}\;z\;o\;i'\;j'$.
+\end{theorem}
+
+\begin{proof}
+For each $\tau$ and $z$ the file defines a centre system on $\N\oplus\N$
+(\leanname{D.gridCentres}): centres $\mathrm{inl}\,l$ (up, centre
+$\wtj{l+1}(\tau)$, length $t+\zeta$) and $\mathrm{inr}\,l$ (down, centre
+$-\wtj{l+1}(\tau)$, length $t-\zeta$) for $l<m$, and stem
+$\{2\tpar_\tau(n)+\zeta:n<r+\zeta\}$. It is separated with $h=\gap-t-2$
+(\leanname{isSeparated_gridCentres}), one has
+$500(\#I^z_{i,j}+\#I^z_{i',j'})^3\le\gap-t-2$ for $i,j,i',j'\le m$
+(\leanname{mul_card_gridIndex_add_pow_three_le}; \LOG), and the grid parameter
+at the node $(i,j)$ with offset $o$ is a parameter of this system for the set
+of centres $\{\mathrm{inl}\,l:l<i\}\cup\{\mathrm{inr}\,l:o\le l<o+j\}$ and
+the common sign $(-1)^o$ (\leanname{isParam_gridParam}, which needs
+$o+j\le m$ and $o=0$ or $i=0$). A step to the right ($\mathtt{isLeft}$ false)
+inserts the down centre $\mathrm{inr}(j+o)$, and the first statement of
+Theorem~\leanref{CentreSystem.IsParam.isBlockRule_insert_of_down} gives the
+block rule for the parameters themselves with the weights
+$\mathtt{centre}+\floor{\#I/2}$ at the two nodes
+(\leanname{paramsCorrespond_grid_succ_right}). A step to the left inserts
+the up centre $\mathrm{inl}\,i$; here $i'=i+1\ne0$, so (3) forces $o=0$, and
+the second statement of that theorem gives the block rule for the negated
+parameters with the weights $-\mathtt{centre}+\floor{(\#I+1)/2}$
+(\leanname{paramsCorrespond_grid_succ_left}). In both cases these are the
+grid weights (\leanname{gridWeight_not} for the first; for $z$ true the
+cardinalities are even, so the two roundings agree).
+\end{proof}
+
+\subsection{Source forms, chain data and the composite lift; target forms; the chain \texorpdfstring{$Y_0\to Y_m$}{Y0 to Ym}; the Poincar\'e map at a point}
+\label{ssec:p3-objects}
+
+In this subsection $\tw$ is a tame character of the data
+(\leanref{Data.TameChar}) unless a twist is asked for, $Q$ its finite set of
+places and $\NmQ$ the natural number \leanname{ϑ.normQ}; $\Xsp{j}$ stands for
+the standard space $I_{\mathtt{D.X}\,j}$ of rank $\nj{j}$.
+
+\subsubsection*{Source forms, chain data, the composite lift}
+File \leanfile{New/UpperBound/Objects/Columns} (1012 lines; ``Levels of the
+chain, chain data, and the composite lift''). The first part of the file is
+local at a prime $N$ and uses the notation of
+Subsection~\ref{ssec:p3-combinatorics}. For finite types $n$, $n'$, $\mathsf m$
+and a finite set $S$ of places, the \emph{gluing operator} is the
+endomorphism of
+$\mathcal S_f(\Hom(I_{n^+},I_{n'}))\otimes\mathcal S_f(\Hom(I_{n'},I_{\mathsf m^+}))$
+\[
+\mathtt{doubleLiftGluing}\;n\;n'\;S\;N\;\mathsf m=\sum_{y}\varrho_f(\mathtt{poleColumn}\;y)\otimes\varrho_f(\mathtt{poleRow}\;y),
+\]
+the sum over all $y:n'\to S\to\Z/N$,
+where $\mathtt{poleColumn}\;y$ is the matrix with last column $-y/N$ and
+$\mathtt{poleRow}\;y$ the matrix with last row $-\overline{y/N}$, all other
+entries being $0$.
+
+\begin{lemma}\lean{IsSplitLevel.doubleLiftGluing_eq_sum_schrodingerOpAt}{New/UpperBound/Objects/Columns}\label{lean:doubleLiftGluing_eq_sum_schrodingerOpAt}
+Let $N$ be a prime, $\mathcal P$ and $S$ finite sets of finite places of $\fE$
+with \leanname{IsSplitLevel P N} and \leanname{IsSplitLevel S N}, and assume
+Weil data on $\fE$. For $v\in\mathcal S_f(\Hom(I_{n^+},I_{n'}))$ and
+$v'\in\mathcal S_f(\Hom(I_{n'},I_{\mathsf m^+}))$, with $\mathrm{pr}_S$ the
+projection \leanname{vacuumProjFinPart} (the mean of the Heisenberg operators
+of the integral vectors supported above $S\cup\bar S$),
+\begin{multline*}
+\mathtt{doubleLiftGluing}\;n\;n'\;S\;N\;\mathsf m\,\bigl(\mathrm{pr}_Sv\otimes\mathrm{pr}_Sv'\bigr)\\
+=\sum_{z:n'\to\mathcal P\to\Z/N}\mathrm{Op}\bigl(T\mapsto\mathtt{lastColDatum}\;z\;(T\,\Delta^{(n)}_S)\bigr)v\\
+\otimes
+\mathrm{Op}\bigl(R\mapsto\mathtt{charDatum}\;z\;(\Delta^{(\mathsf m)}_{\mathcal P\setminus S}R)\bigr)v' ,
+\end{multline*}
+where $\mathrm{Op}$ is \leanname{schrodingerOpAt} for the set $\mathcal P$
+\textup{(}the Schr\"odinger operator at $\mathcal P$ of a function of matrices
+over $F$\textup{)} and $\Delta_{S'}$ is the diagonal matrix
+\leanname{diagN}, equal to $\operatorname{diag}(1,\dots,1,N)$ at the places
+of $\mathcal P\cap S'$ and to $1$ at the other places of $\mathcal P$.
+\end{lemma}
+
+\begin{proof}
+As functions of $(T,R)$ the two sums of tensors agree pointwise: the sum over
+$y$ of the translated indicators is the glued datum, and
+\leanname{gluedDatum_eq_sum} of \leanfile{New/UpperBound/Objects/LiftLawsModuloN}
+expands it over $z$ (\leanname{sum_translate_eq_gluedDatum}). A separation lemma for tensors and
+the injectivity of the inclusion of the tensor product of the two finite
+parts reduce the identity of vectors to this identity of functions.
+\end{proof}
+
+\begin{definition}\lean{Data.piNPlaces}{New/UpperBound/Objects/Columns}
+\label{lean:Data.levelX}\label{lean:Data.SourceForm}\label{lean:Data.restrictToY}\label{lean:Data.liftKernel}
+\begin{enumerate}
+\item \leanname{D.piNPlaces} is the finite set of finite places $w$ of $\fE$
+with $\piN\in w$; it satisfies \leanname{IsSplitLevel D.piNPlaces N}
+(\leanname{isSplitLevel_piNPlaces}).
+\item \leanname{D.levelX j} is the subgroup of $\Gf(\mathtt{D.X}\,j)$ of the
+elements of \leanname{D.chosenLevel} such that $g$ and $g^{-1}$ have entries in
+$\hat\cO$ and every entry of the last row of $g-1$ lies in $\piN\hat\cO$.
+\item \leanname{D.FormX j} is the space of algebraic forms on
+$\Gf(\mathtt{D.X}\,j)$ of weight
+$(\mathtt{D.columnCount},\mathtt{D.lastEntry}\;j)$, and the space of
+\emph{source forms} \leanname{D.SourceForm} is the subspace of
+\leanname{D.FormX 0} fixed by \leanname{D.levelX 0}.
+\item \leanname{D.liftKernel ϑ j} is the theta kernel from $\Xsp{j}$ to
+$\Xsp{j+1}$ on
+$\mathcal S_f(\Hom(\Xsp{j},\Xsp{j+1}))$ (\leanname{D.homX j}), of type
+\leanname{Kernel (D.X j) (D.X (j+1)) D.columnCount (D.lastEntry j) (D.lastEntry (j+1)) (D.levelX j)},
+given by \leanname{thetaKernel} with the scale
+$\overline{\pi}\cdot c_J$, where $\pi$ is the integer \leanname{D.piMBar} of
+$\fK$ read in $\C$ and $c_J=\Par.\mathtt{jetScale}\;\Dat.\mathtt{towerExp}$,
+and with the characters
+$\mathtt{rankTwist}\;(\mathtt{D.chainChar}\;\tw\;(j+1))$ for the ranks of
+$\Xsp{j}$ and \notread{of $\Xsp{j+1}$} (the second index type is found by
+unification and not written in the file); here
+$\mathtt{D.chainChar}\;\tw\;(j+1)=\muz{j+1}\tw^{j+1}$.
+\item \leanname{D.restrictToY} is the linear map from \leanname{D.FormX m} to
+the algebraic forms on $\Gf(\mathtt{D.Y}\,m)$ of weight
+$(\mathtt{D.columnsY},\mathtt{D.lastEntry}\;m)$,
+\[
+\psi\longmapsto\Bigl(\prod_{\tau\in\PhiE}\cmPhi{\tau}(\overline{\piN})^{-n_\tau}\Bigr)\cdot\Bigl(h\mapsto\mathtt{D.branching}\cdot\psi(\operatorname{diag}(h,1))\Bigr),
+\]
+with $n_\tau$ the branch exponent, $\operatorname{diag}(h,1)$ read through a
+fixed bijection $\mathtt{D.Y}\,m\simeq\mathtt{D.InitIndex}\,m$
+(\leanname{D.borderU}) and \leanname{D.branching} the matrix of the following choice.
+\end{enumerate}
+\end{definition}
+
+\begin{choice}\lean{Data.branching}{New/UpperBound/Objects/Columns}
+Fix an integer matrix \leanname{D.branching} with rows indexed by
+$\mathtt{WeylIndex}\;(\mathtt{D.Y}\,m)\;\mathtt{D.columnsY}$ and columns by
+$\mathtt{WeylIndex}\;(\mathtt{D.X}\,m)\;\mathtt{D.columnCount}$ with the three
+properties of \leanname{D.IsBranchingMap}: (i) for every field $R$ of
+characteristic zero and all $g_\tau\in\GL_{\mathtt{D.Y}\,m}(R)$,
+$z_\tau\in R^\times$: the matrix intertwines the representation of weight
+$(\mathtt{columnCount},\mathtt{lastEntry}\;m)$ at
+$\operatorname{diag}(g_\tau,z_\tau)$ with
+$\prod_\tau z_\tau^{\,n_\tau}$ times the representation of weight
+$(\mathtt{columnsY},\mathtt{lastEntry}\;m)$ at $g$; (ii)
+$\operatorname{wn}(\mathtt{branching}\cdot\xi)\le\exp(x^{70})\operatorname{wn}(\xi)$
+for all complex $\xi$; (iii) the library property
+\leanname{SpansBranchingMaps}. Existence is \leanname{exists_isBranchingMap}
+(from the library statement \leanname{exists_branching_matrix}).
+\end{choice}
+
+\begin{remark}\label{rem:p3-weight}
+The weight of a source form is the pair
+$(\mathtt{D.columnCount},\mathtt{D.lastEntry}\;0)$: $a_\tau$ columns of height
+$1$, $\wtj{1}(\tau)-\floor{(k+t+1)/2}$ columns of the full height $k$ of
+$\Xsp{0}$, and determinant exponent $0$.
+\end{remark}
+
+\begin{definition}\lean{Data.Translations}{New/UpperBound/Objects/Columns}
+\label{lean:Data.gluedTensor}\label{lean:Data.IsChainDatum}\label{lean:Data.IsWeakChainDatum}%
+\label{lean:Data.restrictedChain}\label{lean:Data.compositeLift}
+\begin{enumerate}
+\item \leanname{D.Translations} is the type of families $x=(x_j)_{j\in\N}$
+with $x_j:\mathtt{D.X}(j+1)\times\mathtt{D.X}\,j\to\Af$, and
+$\mathtt{translateDatum}\;x\;j=\varrho_f(x_j)\,\vacint\in\mathcal S_f(\Hom(\Xsp{j},\Xsp{j+1}))$.
+For a natural number $q$, \leanname{D.admissibleTranslations q} is the set of
+$x$ such that every entry of every $\overline{\piM}\,x_j$ is integral at all
+places $w$ with $q\notin w$, and \leanname{D.supportedTranslations q} the set
+of $x$ whose entries vanish at all places $w$ with $q\notin w$.
+\item For $x$ in \leanname{D.Translations},
+$\mathtt{D.gluedVacuum}\;x=\bigotimes_{i\le\hyp}G_i\bigl(\mathtt{translateDatum}\;x\;(2i)\otimes\mathtt{translateDatum}\;x\;(2i+1)\bigr)$,
+where $G_i$ is the gluing operator
+$\mathtt{doubleLiftGluing}\;(\mathtt{D.InitIndex}\,(2i))\;(\mathtt{D.X}\,(2i+1))\;\mathtt{D.piNPlaces}\;\Nlev\;(\mathtt{D.InitIndex}\,(2i+2))$.
+For a finitely supported $\Psi:\mathtt{D.Translations}\to\C$,
+$\mathtt{D.gluedTensor}\;\Psi=\sum_x\Psi(x)\,\mathtt{D.gluedVacuum}\;x$.
+\item For a twist $\tw$, \leanname{D.IsChainDatum ϑ Ψ} is the conjunction of:
+every $x$ with $\Psi(x)\ne0$ lies in
+$\mathtt{admissibleTranslations}\;(\NmQ)\cap\mathtt{supportedTranslations}\;(\Mlev\cdot\NmQ)$;
+every $\Psi(x)$ is integral away from $\NmQ$; if $Q=\emptyset$ then
+$\sum_x\abs{\sigma(\Psi(x))}\le\Mlev^{\,3fm\,\nj{m}^2}$ for every ring
+automorphism $\sigma$ of $\C$; and $\mathtt{gluedTensor}\;\Psi$ is fixed by
+$\bigotimes_{i\le\hyp}\omega_{2i}(b_{2i},b_{2i+1})\otimes\omega_{2i+1}(b_{2i+1},b_{2i+2})$
+for every family $(b_j)$ with $b_j\in\mathtt{D.levelX}\,j$ and
+$b_{2\hyp+2}=1$, $\omega_j$ being the action of \leanname{D.liftKernel ϑ j}.
+\item \leanname{D.IsWeakChainDatum ϑ Ψ} is the conjunction of: every $x$ with
+$\Psi(x)\ne0$ lies in $\mathtt{admissibleTranslations}\;(\NmQ\cdot\Nlev)$;
+every $\Psi(x)$ is integral away from $\NmQ$; if $Q=\emptyset$ then
+$\sum_x\abs{\sigma(\Psi(x))}\le\exp(x^{60})$ for every ring automorphism
+$\sigma$; and
+\leanname{IsJointlyInvariant (D.liftKernel ϑ) m (supp Ψ) (x ↦ Ψ x • id) D.translateDatum}.
+\item $\mathtt{D.restrictedChain}\;\tw\;\Psi=\mathtt{D.restrictToY}\circ\sum_x\Psi(x)\,\mathtt{chain}\;(\mathtt{D.liftKernel}\;\tw)\;(\mathtt{translateDatum}\;x)\;m$,
+restricted to the source forms.
+\item The \emph{composite lift} of a source form $\varphi$ is
+\[
+\mathtt{D.compositeLift}\;\tw\;\Psi\;\varphi=\mathtt{D.restrictToY}\bigl(\Lambda_\varphi(\mathtt{D.gluedTensor}\;\Psi)\bigr),
+\]
+where $\Lambda_\varphi$ (\leanname{chainOfTensor}) is the linear map on
+tensors of length $\hyp+1$ that sends
+$\bigotimes_{i\le\hyp}(s_i\otimes s'_i)$ to the composite over $i$ of the
+lift $2i+1$ with datum $s'_i$ after the lift $2i$ with datum $s_i$, applied to
+$\varphi$; the identification of \leanname{D.FormX (2ϱ+2)} with
+\leanname{D.FormX m} uses $m=2\hyp+2$. It is defined for all tame characters
+and as a function of $\varphi$.
+\end{enumerate}
+\end{definition}
+
+\noindent ``Integral away from $q$'' is defined in
+Definition~\leanref{Seesaw.IsAdmissibleCombination}. The statements about the
+composite lift (non-vanishing is not among the statements of this part) are
+in Section~\ref{sec:p4}.
+
+\subsubsection*{Spaces $\Ysp{j}$ and $\Wsp{j}$, target forms}
+File \leanfile{New/UpperBound/Objects/Rows} (874 lines; ``Spaces $Y_j$ and
+$W_j$, the forms on them, and the target parameter'').
+\leanname{D.levelPlaces ϑ} is the term of \leanname{LevelPlaces} whose chosen places are the chosen places
+of the data and whose twist places are the places of $Q$. A \emph{grading} of
+a space $V$ over a type $X$ with a string of length $s$
+(\leanname{Grading V N X s}, library) is a bijection of
+$X\oplus\mathrm{Fin}\,s$ with the index type of $V$ under which the Gram
+matrix is \leanname{gradedGram}: the identity on $X$, and on the string the
+entry $(a,b)$ is $0$ unless $a=s-1-b$, where it is $1$, or $-N$ if also $a=b$.
+
+\begin{choice}\lean{Data.spaceY}{New/UpperBound/Objects/Rows}
+For every natural number $j$ fix a space $\Ysp{j}$ on the index type
+\leanname{D.Y j} with the signs \leanname{D.signsY j} such that
+\begin{enumerate}
+\item if $m\le j$, then $\Ysp{j}$ is standard (\leanname{isStd_spaceY_of_le});
+\item if $j<m$, the Gram matrix of $\Ysp{j}$ is the graded Gram matrix of
+$\Nlev$ for a bijection
+$\mathtt{D.X}\,j\oplus\mathrm{Fin}(2\hyp+1-j)\simeq\mathtt{D.Y}\,j$
+(\leanname{D.indexEquivY}; \leanname{spaceY_gram_eq});
+\item if $j<m$, the finite part of the point of $\Ysp{j}$ is
+\leanname{gradedLatticeBasis} (Subsection~\ref{ssec:p3-tools}) for this
+bijection, the ideles \leanname{D.ideleA}, \leanname{D.piNIdele} and the
+unitary adele \leanname{D.latticeScale j}, times an element of
+$\GL(\hat\cO)$ with reduction $1$ at every chosen place
+(\leanname{exists_spaceY_xFin_eq}).
+\end{enumerate}
+Existence is \leanname{exists_space_isStd_of_le_and_gram_eq_of_lt}.
+\end{choice}
+
+\begin{definition}\lean{Data.spaceW}{New/UpperBound/Objects/Rows}
+\label{lean:Data.principalForms}\label{lean:Data.principalRep}\label{lean:Data.goodForms}%
+\label{lean:Data.targetForms}\label{lean:Data.targetDim}\label{lean:Data.descentPair}\label{lean:Data.levelPlaces}
+\begin{enumerate}
+\item $\Wsp{j}$ (\leanname{D.spaceW j}) is the space on \leanname{D.RowIndex}
+with Gram matrix the diagonal matrix of the signs \leanname{D.signsW j}.
+\item For a space $V$ on \leanname{D.RowIndex} with signs $s$, the \emph{forms
+of principal level} \leanname{D.principalForms V} are the forms on $V$ of type
+\leanname{typeKernel D.paramW s} that are fixed by \leanname{D.chosenLevel};
+$\Gbar$ acts on them by \leanname{D.principalRep V} (translation by a chosen
+element of $K_0$ with the given reductions); the \emph{good forms}
+\leanname{D.goodForms V} are the range of $\ez$ in this representation.
+\item The \emph{target forms} are
+$\mathtt{D.targetForms}=\mathtt{D.goodForms}\;\Ysp{0}$, and
+$\dimT=\dim_\C\mathtt{D.targetForms}$ (\leanname{Module.finrank}).
+\item For a natural number $j$, \leanname{D.descentPair ϑ j} is the descent
+pair on $(r,n)=(\mathtt{D.RowIndex},\mathtt{D.RowIndex}\oplus\mathrm{Fin}\,t)$
+with level places \leanname{D.levelPlaces ϑ}, signs \leanname{D.signsW j},
+space $\Wsp{j}$, the left inclusion, the numbering $\beta(c)$ if the sign of
+$c$ is $+1$ and $r-1-\beta(c)$ otherwise, the character
+$\muz{j}\tw$ (\leanname{D.liftChar ϑ j}) of weight $-\wtj{j}$ and tame part
+\leanname{D.liftTamePart ϑ j}, and the column counts
+\begin{align*}
+k^+(\tau,g)&=\pospart{\tpar_\tau(g-1)-\max\bigl(\tpar_\tau(g),\ \floor{t/2}-\wtj{j}(\tau)\bigr)-1},\\
+k^-(\tau,g)&=\pospart{\min\bigl(\tpar_\tau(r-g-1),\ -\wtj{j}(\tau)-\floor{t/2}\bigr)-\tpar_\tau(r-g)-1},
+\end{align*}
+where $g-1$, $r-g-1$, $r-g$ are truncated and $\pospart{\cdot}$ is the
+positive part of an integer.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\lean{Data.isCuspKernel_typeKernel_paramW}{New/UpperBound/Objects/Rows}\label{lean:isCuspKernel_typeKernel_paramW}
+\leanalso{Data.isHCParam_paramY}{New/UpperBound/Objects/Rows}\label{lean:isHCParam_paramY}
+\leanalso{Data.fitsParams_descentPair}{New/UpperBound/Objects/Rows}\label{lean:fitsParams_descentPair}
+\begin{enumerate}
+\item Let $s$ be signs on \leanname{D.RowIndex} such that for every
+$\tau\in\PhiE$ the vector \leanname{D.paramW τ} has the gap $\gap$ for $s$
+(\leanname{HasGap}). Then \leanname{typeKernel D.paramW s} is a cusp kernel of
+order $\gap/2$ (\leanname{IsCuspKernel}).
+\item $\mathtt{IsHCParam}\;\mathtt{D.columnsY}\;(\mathtt{D.lastEntry}\;m)\;(\mathtt{D.paramY}\;m)$:
+at every $\tau$ the function $\mathtt{D.paramY}\;m\;\tau$ on
+\leanname{D.Y m} is injective and its values are the entries
+$\mathtt{hcParameter}\;\mathtt{D.columnsY}\;(\mathtt{D.lastEntry}\;m)$ of the
+weight.
+\item For every tame character $\tw$ and every $j$ with $1\le j\le m$:
+\leanname{(D.descentPair ϑ j).FitsParams D.paramW}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The library criterion \leanname{isCuspKernel_typeKernel} asks for a gap
+$500r^3+\gap/2$, and $500r^3\le\gap/2$ \LOG. (2) The sorted list
+\leanname{D.sortedParamY} is the list of the entries of the weight
+(\leanname{two_mul_weightY}, \leanname{weightY_eq}); the grid parameter is
+injective (\leanname{hasGap_gridParam}) and each of its entries occurs in the
+sorted list, at the position $y$ for a base point number $y<k-1$, at
+$\nj{i}-1$ for the base point $k-1+i$, and at $\nj{l}+b$ for the entry $b$ of
+block $l$. (3) The block rule (condition (1) of
+Definition~\leanref{DescentPair.FitsParams}) is
+\leanname{paramsCorrespond_descentPair}. Fix $\tau$ and put
+$u=m-j+\wtj{j}(\tau)-\floor{r/2}$. Let $X$ be the centre system
+\leanname{D.descentCentres τ j}: the system of the grid
+(\leanname{D.gridCentres τ false}) with the set of centres replaced by the
+single down centre $\mathrm{inr}(j-1)$, whose value is $-\wtj{j}(\tau)$.
+Then \leanname{D.paramW τ}, with the signs \leanname{D.signsW j}, is a
+parameter of $X$ for the empty set (\leanname{isParam_paramW}), and
+$l'_\tau-2u$, not $l'_\tau$ itself, with all signs $+$, is a parameter of $X$
+for $\{\mathrm{inr}(j-1)\}$ (\leanname{isParam_paramV}); here $l'$ is the
+parameter \leanname{paramV} of the pair. By
+Theorem~\leanref{CentreSystem.IsParam.isBlockRule_insert_of_down}
+(its separation hypothesis is $500(2r+t)^3\le\gap-t-2$, which holds \LOG)
+these two satisfy the block rule with the weights
+$-\wtj{j}(\tau)+\floor{r/2}$ and $-\wtj{j}(\tau)+\floor{(r+t)/2}$. The
+library lemma \leanname{IsBlockRule.shift} says that raising the first
+weight by $u$ and adding $2u$ to the second parameter leaves the shifted
+entries, and so the block rule, unchanged; this returns the second parameter
+to $l'_\tau$ and makes the first weight
+$-\wtj{j}(\tau)+\floor{r/2}+u=m-j=r_-$ (\leanname{negCount_signsW}). The
+second weight is not moved and is already the required
+$\floor{(r+t)/2}-\wtj{j}(\tau)$.
+Conditions (2) and (3) follow from the definition of the numbering and from
+the counts $k+j-1$ and $m-j$ of the two signs.
+\end{proof}
+
+\subsubsection*{The chain $\Ysp{0}\to\Ysp{\,m}$}
+File \leanfile{New/UpperBound/Objects/RowChain} (457 lines; ``The chain of
+theta lifts along the spaces $Y_j$: level, character and
+$\Gbar$-equivariance''). Let \leanname{FormY j} be the space of forms on
+$\Ysp{j}$ of type \leanname{typeKernel (D.paramY j) (D.signsY j)}. The datum
+of lift $j+1$ is \leanname{datumY ϑ j}$\,\in\mathcal S(\Hom(\Ysp{j},\Ysp{j+1}))$:
+the vacuum datum, for the modulus \leanname{D.twistModulus ϑ 1}, of the
+indicator of the inclusion matrix of $\mathtt{D.Y}\,j\hookrightarrow\mathtt{D.Y}\,(j+1)$
+(\leanname{pointDatumY}), integrated against the Fock vector of a harmonic
+polynomial \leanname{D.harmonicY j}. For $j<m$ it is an arrow between the two
+type kernels for the theta kernel \leanname{thetaKernelY ϑ j} of the pair
+$(\Ysp{j},\Ysp{j+1})$ with the character
+$\mathtt{D.chainChar}\;\tw\;(j+1)$ (\leanname{isArrow_datumY}; the block rule
+is the case $z$ false, $o=0$, $i=0$ of
+Theorem~\leanref{Data.paramsCorrespond_grid}).
+
+\begin{definition}\lean{Data.liftY}{New/UpperBound/Objects/RowChain}
+\label{lean:Data.lowerChain}\label{lean:Data.lowerChainAtLevel}
+\begin{enumerate}
+\item \leanname{liftY ϑ j} $:\mathtt{FormY}\,j\to\mathtt{FormY}\,(j+1)$ is
+$[K_0:\mathtt{levelY}\;\tw\;j]$ times
+\leanname{formLift (thetaKernelY ϑ j) (datumY ϑ j)}, where
+\leanname{levelY ϑ j} is the subgroup of $K_0$ with reduction $1$ at the
+chosen places and at the places of $Q$, and \notread{\leanname{formLift} is
+the map on forms induced by the theta lift with the given datum} (docstring;
+its body, built from chosen left inverses, was not read).
+\item \leanname{D.lowerChain ϑ} is the linear map from
+\leanname{D.principalForms}$\;\Ysp{0}$ to the algebraic forms on
+$\Gf(\mathtt{D.Y}\,m)$ of weight
+$(\mathtt{D.columnsY},\mathtt{D.lastEntry}\;m)$ obtained by composing
+$\mathtt{liftY}\;\tw\;(m-1)\circ\dots\circ\mathtt{liftY}\;\tw\;0$ with the
+passage \leanname{toAlgForm} from forms on the standard space $\Ysp{\,m}$ to
+algebraic forms (Proposition~\leanref{Data.isHCParam_paramY}).
+\item \leanname{lastLevel ϑ} is the subgroup of $K_0\le\Gf(\mathtt{D.Y}\,m)$
+of the elements with reduction $1$ at the chosen places and reduction in the
+parabolic subgroup \leanname{parabolic (blockNumber D.m)} of the blocks of
+$\mathtt{D.Y}\,m$ at the places of $Q$; \leanname{lastLevelChar ϑ} is the
+character
+$g\mapsto\prod_{x}\prod_{l<m}\psi_{l,x}(\det(\text{block }l+1\text{ of }g_x))$
+of its group of reductions, $x$ running over the level places and
+$\psi_l=\mathtt{D.chainTamePart}\;\tw\;l$. \leanname{D.lowerChainAtLevel ϑ}
+is \leanname{D.lowerChain ϑ} with values in
+\leanname{LevelForm} for this level and character, by (1) of the next statement.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\lean{Data.lowerChain_mem_levelSpace}{New/UpperBound/Objects/RowChain}\label{lean:lowerChain_mem_levelSpace}
+\leanalso{Data.lowerChain_principalRep}{New/UpperBound/Objects/RowChain}\label{lean:lowerChain_principalRep}
+Let $\tw$ be a tame character and $y\in\mathtt{D.principalForms}\;\Ysp{0}$.
+\begin{enumerate}
+\item Every $k\in\mathtt{lastLevel}\;\tw$ multiplies the algebraic form
+$\mathtt{lowerChain}\;\tw\;y$ by \leanname{lastLevelChar ϑ} of the reductions
+of $k$.
+\item For every $\gamma\in\Gbar$:
+$\mathtt{lowerChain}\;\tw\;(\mathtt{D.principalRep}\;\Ysp{0}\;\gamma\;y)$ is
+the translate of $\mathtt{lowerChain}\;\tw\;y$ by
+\leanname{firstBlockLift ϑ γ}, the chosen element of $K_0$ whose reduction is
+$\gamma_x$ on the first block and the identity elsewhere at each chosen place
+$x$, and $1$ at the places of $Q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Both are cases of \leanname{algFormRep_lowerChain}: for $\gamma\in\Gbar$ and
+$k\in K_0$ whose reductions are block upper triangular with first block
+$\gamma$ at the chosen places, the translate of
+$\mathtt{lowerChain}\;\tw\;y$ by $k$ is the product of the $\psi_{l,w}$ of the
+determinants of the diagonal blocks times
+$\mathtt{lowerChain}\;\tw\;(\gamma\cdot y)$. It is proved lift by lift
+(\leanname{formRep_liftY}). In (1) the first block is
+that of $1\in\Gbar$; in (2) the diagonal blocks of level $\ge1$ are $1$.
+\end{proof}
+
+\subsubsection*{The Poincar\'e map at a point}
+File \leanfile{New/UpperBound/Objects/PoincareMap} (259 lines; ``The
+Poincar\'e map''). For $j\le2\hyp+1$, \leanname{D.gradingY j} is the grading
+of $\Ysp{j}$ over $\mathtt{D.X}\,j$ of property (2) of
+Choice~\leanref{Data.spaceY}; its Bessel group $R$
+(\leanname{besselGroup}) is a subgroup of the adelic unitary group of
+$\Ysp{j}$ defined by vanishing conditions on the matrix in the rational
+coordinates of the grading. For a linear form $t$ on
+$\C^{\mathtt{WeylIndex}\;(\mathtt{D.X}\,0)\;\mathtt{D.columnCount}}$ and a
+source form $\varphi$, $\mathcal W_\varphi$ is the function
+\leanname{(D.gradingY 0).sourceFn t φ} on $R$: a unipotent character times the
+coefficient $t$ of $\varphi$ at the Levi part.
+
+\begin{definition}\lean{rieszMap}{New/UpperBound/Objects/PoincareMap}
+\label{lean:Data.besselPeriod}\label{lean:Data.poincareAt}
+For a complex inner product space $F$ of finite dimension and a linear map $B$
+from a complex vector space $M$ to the conjugate-linear forms on $F$,
+\leanname{rieszMap B} $:M\to F$ is the linear map with
+$\inner{y}{\mathtt{rieszMap}\;B\;x}=B(x)(y)$. For $g\in\Ginf$ (signs
+\leanname{D.signsY 0}) and $t$ as above, \leanname{D.besselPeriod g t} is the
+map, linear in the source form $\varphi$ and conjugate-linear in
+$y\in\mathtt{D.principalForms}\;\Ysp{0}$,
+\[
+(\varphi,y)\longmapsto\int_R\mathcal W_\varphi(r)\,\overline{y(r\cdot(g,1))}\,d\beta(r),
+\]
+$\beta$ the measure \leanname{besselMeasure}, and
+\[
+\mathtt{D.poincareAt}\;g\;t=\mathtt{rieszMap}\;(\mathtt{D.besselPeriod}\;g\;t),
+\]
+a linear map from \leanname{D.SourceForm} to $\mathtt{D.principalForms}\;\Ysp{0}$.
+\end{definition}
+
+\begin{theorem}\lean{Data.inner_poincareAt}{New/UpperBound/Objects/PoincareMap}\label{lean:inner_poincareAt}
+\leanalso{Data.integral_mul_poincareAt}{New/UpperBound/Objects/PoincareMap}\label{lean:integral_mul_poincareAt}
+Let $g\in\Ginf$ (signs \leanname{D.signsY 0}), $t$ a linear form as above and
+$\varphi$ a source form.
+\begin{enumerate}
+\item For every $y\in\mathtt{D.principalForms}\;\Ysp{0}$:
+$\inner{y}{\mathtt{D.poincareAt}\;g\;t\;\varphi}=\int_R\mathcal W_\varphi(r)\,\overline{y(r\cdot(g,1))}\,d\beta(r)$.
+\item Let $J$ be a subgroup of $\Gf(\mathtt{D.Y}\,0)$ such that the quotient
+of \leanname{D.chosenLevel} by its intersection with $J$ is finite, and $z$ a
+form on $\Ysp{0}$ of the type conjugate to
+\leanname{typeKernel (D.paramY 0) (D.signsY 0)} that is right invariant under
+$J$. Then
+\begin{multline*}
+[\mathtt{D.chosenLevel}:J\cap\mathtt{D.chosenLevel}]\cdot\!\int\! z(x)\,(\mathtt{D.poincareAt}\;g\;t\;\varphi)(x)\,d\mu(x)\\
+=\sum_{q}\int_R\mathcal W_\varphi(r)\,z\bigl(r\cdot(g,q.\mathrm{out})\bigr)\,d\beta(r),
+\end{multline*}
+the sum over the cosets $q$ of $J\cap\mathtt{D.chosenLevel}$ in
+\leanname{D.chosenLevel} with chosen representatives $q.\mathrm{out}$, and
+$\mu$ the measure \leanname{(D.spaceY 0).quotMeasure}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) is the defining property of \leanname{rieszMap}; the forms of principal
+level are finite-dimensional because the type kernel is a cusp kernel
+(Proposition~\leanref{Data.isCuspKernel_typeKernel_paramW}). (2) Let $y$ be
+the conjugate of the level trace $\sum_q z(\,\cdot\,q.\mathrm{out})$; it is a
+form of principal level. Since the Poincar\'e form is invariant under
+\leanname{D.chosenLevel}, the integral of the level trace against it is the
+index times the integral of $z$ against it
+(\leanname{Form.integral_levelTrace_mul}), and it equals
+$\inner{y}{\mathtt{D.poincareAt}\;g\;t\;\varphi}$; (1) and an exchange of the
+finite sum with the integral (each term is integrable since
+$\mathcal W_\varphi$ is equivariant, \leanname{isEquivariant_sourceFn}) give
+the right side.
+\end{proof}
+
+\subsubsection*{Characters above $\Nlev$}
+File \leanfile{New/UpperBound/Objects/CharactersAtLevel} (200 lines;
+``Characters of the lifts of the chain above the level $N$''). For
+$w\in\mathtt{D.piNPlaces}$, \leanname{D.scalingGenerator w} is a chosen
+norm-one integral finite adele with component $1$ outside $w$ and $\bar w$
+(Section~\ref{sec:p4}), and \leanname{scalarFin n z} is the scalar matrix of
+$z$ in $\Gf(n)$.
+
+\begin{theorem}\lean{Data.doubleLiftChain_eq_zero_of_ramified}{New/UpperBound/Objects/CharactersAtLevel}\label{lean:doubleLiftChain_eq_zero_of_ramified}
+Let $\tw$ be a tame character, $w\in\mathtt{D.piNPlaces}$, $(T_i)_{i\in\N}$ a
+family with
+$T_i\in\mathcal S_f(\Hom(\Xsp{2i},\Xsp{2i+1}))\otimes\mathcal S_f(\Hom(\Xsp{2i+1},\Xsp{2i+2}))$,
+and $i<p$ natural numbers such that the operator
+$\mathrm{id}\otimes\omega_{2i+1}\bigl(1,\mathtt{scalarFin}\;(\mathtt{D.X}\,(2i+2))\;(\mathtt{D.scalingGenerator}\;w)\bigr)$
+fixes $T_i$, where $\omega_{2i+1}$ is the action of
+\leanname{D.liftKernel ϑ (2i+1)}. Then for every ramified source form
+$\varphi$ (\leanref{Data.ramifiedSourceForms}):
+$\mathtt{doubleLiftChain}\;(\mathtt{D.liftKernel}\;\tw)\;T\;p\;\varphi=0$.
+\end{theorem}
+
+\begin{proof}
+A ramified source form is $\psi-z_w\psi$ for a source form $\psi$ and
+$z_w=\mathtt{D.scalingGenerator}\;w$ acting by the scalar matrix
+(\leanname{exists_eq_sub_scalingGenerator}, Section~\ref{sec:p4}). The pair of
+scalar matrices $(z_w,z_w)$ acts trivially in every kernel
+\leanname{D.liftKernel ϑ j}, because the rank twists of the characters of the
+chain are unramified at the places above $\Nlev$
+(\leanname{liftKernel_omega_scaling}); so each lift commutes with the
+translation by $z_w$. If the tensor of data is fixed by
+$\omega_j(1,z_w)$ at one factor $j$, the chain has the same value at $\psi$
+and at $z_w\psi$ (\leanname{tensorChainLift_sub_scaling_eq_zero}).
+The double chain is the
+chain of the regrouped tensor, to which this applies at the factor $2i+1<2p$.
+\end{proof}
+
+\subsection{Tools of the seesaw at the finite places}
+\label{ssec:p3-tools}
+
+The files of this subsection lie in \leanfile{New/UpperBound/Seesaw}. They
+supply what the proof of the seesaw identity
+(Theorem~\leanref{Data.seesaw_identity}) uses at the finite places: an
+integral over a quotient is a finite weighted sum over cosets; the vectors
+that occur are combinations of translates of the vacuum with controlled
+denominators and sizes (``admissible combinations''); the support of each
+unfolding step is controlled through lattices attached to the gradings of
+the spaces $\Ysp{k}$; and a pair of consecutive lifts along the $\Ysp{k}$ is
+evaluated by a pair of lifts along the $\Xsp{k}$.
+
+\subsubsection*{Integrals as coset sums}
+File \leanfile{New/UpperBound/Seesaw/IntegralAsCosetSum} (426 lines;
+``Integrals over a quotient as finite sums over cosets with controlled
+multiplicity''). For subgroups $S$, $A$, $J$ of a group $H$, a finite set $T$
+of left cosets of $J$ and a coset $t$, the \emph{cover multiplicity}
+\leanname{coverMultiplicity S A T t} is the number of classes
+$r(S\cap A)\in S/(S\cap A)$, $r\in S$, with $r^{-1}t\in T$ (and $0$ if there
+are infinitely many).
+
+\begin{lemma}\lean{Seesaw.exists_finset_coverMultiplicity_dvd_pow}{New/UpperBound/Seesaw/IntegralAsCosetSum}\label{lean:exists_finset_coverMultiplicity_dvd_pow}
+Let $S$, $A$, $J$, $B$ be subgroups of $\Gf(\iota)$ with $A$ and $J$ levels and
+$J\le A\le B$, $q$ a natural number, $D_0\subseteq\Gf(\iota)$ compact and $W$
+a predicate on $\Gf(\iota)$. Assume that every $x\in D_0$ lies in $B$ and has
+an $n\in\N$ with $(xux^{-1})^{q^n}\in A$ for all $u\in J$, and that for every
+$x$ with $W(x)$ there is $r\in S$ with $rx\in D_0$. Then there is a finite
+set $T$ of cosets of $J$ such that \textup{(a)} for $p\in S\cap A$ and every
+coset $t$: $t\in T$ if and only if $p\cdot t\in T$; \textup{(b)} every $x$
+with $xJ\in T$ lies in $B$; \textup{(c)} for every $x$ with $xJ\in T$ or
+$W(x)$ there is $j\in\N$ with
+$\mathtt{coverMultiplicity}\;S\;A\;T\;(xJ)\mid q^{j}$.
+\end{lemma}
+
+\begin{proof}
+Choose a set $C$ of representatives of the $S$-orbits meeting the image of
+$D_0$ in $\Gf/J$ and let $T=(S\cap A)\cdot C$; it is finite because it lies
+in the image of the compact set $A\cdot D_0$ modulo the open subgroup $J$.
+The multiplicity is constant on $S$-orbits, at $t=dJ$ with $d\in D_0$ it is
+the index $[Z:Z\cap A]$ of the stabiliser $Z$ of $t$ in $S$, and by the
+hypothesis on $d$ this index divides a power of $q$ (three lemmas of the file).
+\end{proof}
+
+\begin{theorem}\lean{Grading.exists_integral_eq_sum_over_cut}{New/UpperBound/Seesaw/IntegralAsCosetSum}
+Let $V$ be a space on $\iota$ with signs $\varepsilon$, $Y$ a grading of $V$,
+$G=\Ginf\times\Gf(\iota)$, $A$ a level of $\Gf(\iota)$ and $a:\Ginf\to\C$ a
+function. Write $R$ for the Bessel group of $Y$, $R_f$ for its finite part
+\textup{(}\leanname{Y.besselFin}\textup{)} and $\Gamma_R$ for its rational
+points. Then there exists $\kappa\in\C$ such that for every level $J$, every
+finite set $T$ of cosets of $J$, every $F:G\to\C$ and every
+$b:\Gf(\iota)/J\to\C$ the following holds. If
+\begin{enumerate}
+\item $F$ is continuous, left invariant under $\Gamma_R$ and integrable for
+the measure \leanname{Y.ratBessel.quotMeasure} on $G$;
+\item for every $p\in R_f\cap A$ and every coset $t$: $t\in T$ if and only if $p\cdot t\in T$;
+\item for every $g\in G$ with $F(g)\ne0$: $\mu(g_fJ)\ne0$, where
+$\mu=\mathtt{coverMultiplicity}\;R_f\;A\;T$;
+\item for every $t\in G$ with $t_fJ\in T$:
+$\int_RF(rt)\,d\beta(r)=[K_0:J]\cdot\bigl(a(t_\infty)\,b(t_fJ)\bigr)$;
+\end{enumerate}
+then
+\[
+\int_GF\,d\nu_Y=\kappa\sum_{t\in T}\mu(t)^{-1}\,b(t),
+\]
+where $\nu_Y$ is the measure \leanname{Y.ratBessel.quotMeasure} of~(1)
+(integration over the quotient by $\Gamma_R$; it is not the Haar measure of
+$G$), the integral in~(4) is over \leanname{Y.besselGroup} for
+$\beta=$ \leanname{Y.besselMeasure}, and the inverse is taken in $\C$ with
+$0^{-1}=0$.
+\end{theorem}
+
+\begin{proof}
+Let $\eta$ be the Haar measure of $R_f$ with $\eta(R_f\cap A)=1$ and $\chi_0$
+a cutoff for $R$ acting on $G$ (all orbit integrals equal to $1$). Put
+$\alpha(g)=\int_{R_f}\chi_0(g,u)\,d\eta(u)$ on $\Ginf$ and
+$\kappa=\int a\,\alpha$. The function
+$w(g)=\alpha(g_\infty)\,\mathbf 1_T(g_f)\,\mu(g_f)^{-1}$ has orbit integral
+$1$ at all $g$ with $\mu(g_fJ)\ne0$ (this is the definition of $\mu$ and
+(2)), so by (3) the integral of $F$ over the quotient by $\Gamma_R$ is the
+$w$-weighted integral of the Bessel period, which by (4) is
+$[K_0:J]\,a(t_\infty)b(t_f)$ on the support of $w$. The integral factors into
+the archimedean factor $\kappa$ and the sum over $T$ divided by $[K_0:J]$.
+\end{proof}
+
+\subsubsection*{Admissible combinations}
+File \leanfile{New/UpperBound/Seesaw/AdmissibleCombinations} (907 lines;
+``Graded lattices, integrality away from $q$ and admissible combinations of
+translates'').
+
+\begin{definition}\lean{Seesaw.IsAdmissibleCombination}{New/UpperBound/Seesaw/AdmissibleCombinations}
+\label{lean:Seesaw.integralAway}\label{lean:Seesaw.IsAdmissibleCoeffs}
+\begin{enumerate}
+\item A complex number $z$ is \emph{integral away from} a natural number $n$
+(\leanname{integralAway n}, a subring of $\C$) if $\abs{\iota(z)}\le1$ for every
+prime $l$ coprime to $n$ and every ring homomorphism $\iota:\C\to\Cp[l]$.
+\item For a set $A\subseteq\alpha$, natural numbers $n$, $d$, a proposition
+$p$, a real $B$ and a finitely supported $\rho:\alpha\to\C$,
+\leanname{IsAdmissibleCoeffs A n d p B ρ} says: the support of $\rho$ lies in
+$A$; $d\cdot\rho(x)$ is integral away from $n$ for all $x$; and if $p$ holds,
+then $\sum_x\abs{\sigma(\rho(x))}\le B$ for every ring automorphism $\sigma$ of $\C$.
+\item For a family $v:\alpha\to Z$ of vectors of a complex vector space and
+$z\in Z$, \leanname{IsAdmissibleCombination v A n d p B z} says: there is
+$\rho$ as in (2) with $z=\sum_x\rho(x)\,v(x)$. We write
+$\mathrm{AC}(v,A;n,d,p,B;z)$.
+\end{enumerate}
+\end{definition}
+
+\noindent The proposition $p$ switches the archimedean bound on; in the
+applications it is $Q=\emptyset$. Table~\ref{tab:p3-admissible} lists the
+calculus; it is used in all statements of the rest of this subsection and in
+Section~\ref{sec:p4}.
+
+\begin{longtable}{@{}p{0.25\textwidth}p{0.71\textwidth}@{}}
+\caption{Calculus of admissible combinations, file \leanfile{New/UpperBound/Seesaw/AdmissibleCombinations} (names in the namespace \leanname{Seesaw.IsAdmissibleCombination}). Throughout, $\mathrm{AC}(v,A;n,d,p,B;z)$ is assumed unless stated; ``$\sigma$-small'' for $c\in\C$ means: $p$ implies $\abs{\sigma(c)}\le1$ for all ring automorphisms $\sigma$.}\label{tab:p3-admissible}\\
+\toprule Lean name & statement\\ \midrule\endfirsthead
+\toprule Lean name & statement\\ \midrule\endhead
+\bottomrule\endfoot
+\leanname{of_sum} & (No assumption.) If $s\subseteq\alpha$ is finite, $d\,c_i$ is integral away from $n$ for $i\in s$, and $p$ implies $\sum_{i\in s}\abs{\sigma(c_i)}\le B$ for all $\sigma$, then $\mathrm{AC}(v,s;n,d,p,B;\sum_{i\in s}c_iv(i))$.\\
+\leanname{single}, \leanname{smul_single} & (No assumption.) For $x\in A$: $\mathrm{AC}(v,A;n,d,p,1;v(x))$; and $\mathrm{AC}(v,A;n,d,p,1;c\,v(x))$ if $dc$ is integral away from $n$ and $c$ is $\sigma$-small.\\
+\leanname{bind} & If $\mathrm{AC}(v',A';n,d',p,B';v(x))$ for every $x\in A$, $dd'\mid e$, and $p$ implies $B\abs{B'}\le C$, then $\mathrm{AC}(v',A';n,e,p,C;z)$. (\leanname{bind_one}: the case $d'=1$, $B'=1$.)\\
+\leanname{map} & For linear $L:Z\to Z'$: $\mathrm{AC}(L\circ v,A;n,d,p,B;L(z))$.\\
+\leanname{smul} & If $c$ is integral away from $n$ and $\sigma$-small: $\mathrm{AC}(v,A;n,d,p,B;cz)$.\\
+\leanname{smul_of_eq_zero_}\allowbreak\leanname{or_isOfFinOrder} & If $\zeta=0$ or $\zeta$ has finite multiplicative order: $\mathrm{AC}(v,A;n,d,p,B;\zeta z)$.\\
+\leanname{of_eq_isOfFinOrder_}\allowbreak\leanname{smul} & If for every $x\in A$ there are $\zeta$ of finite order and $y\in A'$ with $v(x)=\zeta v'(y)$: $\mathrm{AC}(v',A';n,d,p,B;z)$.\\
+\leanname{map_bilinear} & If also $\mathrm{AC}(v',A';n,d',p,B';z')$ and $b$ is bilinear: $\mathrm{AC}\bigl((x,y)\mapsto b(v(x),v'(y)),A\times A';n,dd',p,B\abs{B'};b(z,z')\bigr)$.\\
+\leanname{smul_mem} & If $l$ is a prime with $\iota_l$, coprime to $n$, and $M$ is a module over $\{z:\abs{\iota_lz}\le1\}$ containing $v(x)$ for $x\in A$: $d\cdot z\in M$.\\
+\leanname{normUnit_smul} & If $d\ne0$ and $\mathrm{AC}(x\mapsto Cv(x),A;n,d,p,B;z)$: $\mathrm{AC}(v,A;n,1,p,dB;\nu\,(a z))$ with $\nu=\mathtt{normUnit}(aC/d)$; \notread{by the docstring, $\nu=d/(aC)$ if $aC\ne0$ and $\nu=1$ otherwise (the definition of the library function \leanname{normUnit} was not opened)}.\\
+\leanname{pure} & For additive subgroups $A_j\le\alpha_j$, maps $v_i:\alpha_{2i}\times\alpha_{2i+1}\to F_i$ and $\mathrm{AC}(v_i,A_{2i}\times A_{2i+1};n,d,p,B;f_i)$ for $i<m$: the tensor $f_{m-1}\otimes\dots\otimes f_0$ is an admissible combination of the tensors $\bigotimes_{i<m}v_i(y_{2i},y_{2i+1})$ over the families $y$ with $y_j\in A_j$, with parameters $n$, $d^m$, $p$, $\abs B^m$.\\
+\leanname{isAdmissible}\allowbreak\leanname{Combination_}\allowbreak\leanname{schrodingerOp} (in \leanname{Seesaw}) & For $g\in\cO_\fE$, $q\in\N$, a modulus $\mathfrak m\ni gq$, $\Psi:(\cO_\fE/\mathfrak m)^n\to\C$ with values integral away from $q$ and with $\sum_x\abs{\sigma\Psi(x)}\le B$ for all $\sigma$ if $p$ holds, and $u$, $v$ with $v$ the projection \leanname{projOn} of $u$ at the places of $\mathfrak m$: the Schr\"odinger operator of the lift of $\Psi$ applied to $u$ is an admissible combination of $y\mapsto\varrho_f(y)v$ over the $y$ with $\bar g\,y$ integral at the places not dividing $q$, with parameters $q$, $\mathrm N((g))^{\#n}$, $p$, $B$.\\
+\end{longtable}
+
+\noindent The file also proves that $\omega(1,g)\varrho_f(x)\Omega$ is an
+admissible combination of translates of the vacuum
+(\leanname{isAdmissibleCombination_weil_vacElem}; the denominator is the
+index $[\hat\cO^n:\hat\cO^n\cap g^{-1}\hat\cO^n]$, the squared absolute value
+of the multiplier of $g$).
+
+\subsubsection*{Lattices of a graded space}
+Files \leanfile{New/UpperBound/Seesaw/StandardLines} (569 lines; ``The
+standard lattice of a graded space, line by line''),
+\leanfile{New/UpperBound/Seesaw/Sandwich} (267 lines; ``Bounds for the
+lattices of points on graded spaces''),
+\leanfile{New/UpperBound/Seesaw/Frequency} (346 lines; ``The shift at a
+nonzero constant term maps lattices into lattices''),
+\leanfile{New/UpperBound/Seesaw/GluedLevel} (165 lines) and
+\leanfile{New/UpperBound/Seesaw/LevelIdeles} (154 lines). Let $V$ be a space
+on $\iota$ with point $x$ and $Y$ a grading of $V$ with string of length $s$.
+For $g\in\Gf(\iota)$ the lattice $\Lambda_g$ (\leanname{V.lattice g}) is the
+$\hat\cO$-module of the $y\in\Af^{\iota}$ with $(x_fg)^{-1}y$ integral;
+$\Lambda^-_g$ is its intersection with the coordinates of the string and
+$\Lambda^+_g$ its projection to them (\leanname{latticeMinus},
+\leanname{latticePlus}); $\Lambda^\pm=\Lambda^\pm_1$. For a finite idele $q$
+and $k\in\N$, \leanname{Y.HasLatticeBounds q k g} is the pair of inclusions
+$\bar q^{\,k}\Lambda^-\le\Lambda^-_g$ and $q^{k}\Lambda^-_g\le\Lambda^-$, and
+\leanname{Y.HasBoundedOrbit q k g} asks for $r\in R_f$ with $\Lambda_{rg}$
+graded and \leanname{Y.HasLatticeBounds q k (r g)}. The lattice \emph{splits
+at} a place $w$ (\leanname{Y.LatticeSplitsAt w g}) if
+$1_{\{w\}}\Lambda^+_g\le\Lambda^-_g$. For a second graded space $(V',Y')$ with
+string of length $s-1$, $\operatorname{sh}$ is multiplication by the finite
+part of the shift \leanname{Y.stringMap Y'}, which is $0$ off the string and
+sends the string vector $b$ of $V$ to a scalar times the string vector $b$ of
+$V'$. The following two definitions are from
+\leanfile{New/UpperBound/Seesaw/AdmissibleCombinations}.
+\begin{itemize}
+\item \leanname{IsSplitSquarefree P N π}, for a finite set $P$ of finite
+places, $N\in\fE$ and a finite idele $\pi$: $N=\pi\bar\pi$ in $\Af$;
+$\abs{\pi}_w$ is the value of a uniformiser for $w\in P$ and $1$ otherwise;
+and $w\in P$ implies $\bar w\notin P$.
+\item \leanname{Y.SpansLattice a π u}, for a grading over
+$X\oplus\mathrm{Unit}$, finite ideles $a$, $\pi$ and a finite adele $u$ with
+$u\bar u=1$: $x_f$ is \leanname{gradedLatticeBasis} times an element of
+$\GL_\iota(\hat\cO)$. That matrix has, in the coordinates of the grading:
+on $X\oplus\mathrm{Unit}$ the identity if $s$ is even and
+$\operatorname{diag}(1,\dots,1,\bar\pi^{-1})$ if $s$ is odd; in the column of
+$\mathrm{Unit}$ the further entry $u(\bar\pi\pi)^{-1}$ at the string vector
+$b$ with $b=s-1-b$; and on the string the diagonal entries $u$ ($s$ odd),
+$ua^{-1}$ ($s$ even, $2b<s$) or $u\bar a$ ($s$ even, $2b\ge s$).
+\end{itemize}
+
+\begin{proposition}\lean{Grading.SpansLattice.map_stringMapFin_latticePlus}{New/UpperBound/Seesaw/StandardLines}\label{lean:map_stringMapFin_latticePlus}
+\leanalso{Grading.SpansLattice.hasLatticeBounds_or_latticeSplitsAt}{New/UpperBound/Seesaw/Sandwich}\label{lean:SpansLattice.hasLatticeBounds_or_latticeSplitsAt}
+Let $Y$ be a grading of $V$ over $X\oplus\mathrm{Unit}$ with string of length
+$s$, $a$, $\pi$ finite ideles and $P$ a finite set of finite places with
+\leanname{IsSplitSquarefree P N π}.
+\begin{enumerate}
+\item Let $Y'$ be a grading of $V'$ over $X'\oplus\mathrm{Unit}$ with string of
+length $s-1$. Suppose \leanname{Y.SpansLattice a π u₀} and
+\leanname{Y'.SpansLattice a π u₁} with
+$u_0=(a/\bar a)^{\floor{(s+2)/2}}$, $u_1=(a/\bar a)^{\floor{(s-1+2)/2}}$, that
+$Y$ and $Y'$ have the same generic constant $c$, and that
+$\abs{c}_w=\abs{a\bar a}_w$ for every finite place $w$. Then
+$\operatorname{sh}(\Lambda^+)=a\cdot\Lambda'^-$.
+\item Suppose \leanname{Y.SpansLattice a π u} for a finite adele $u$ with
+$u\bar u=1$. Let $q$ be a finite idele with $\abs{q}_w=1$ for every $w$ with
+$w\in P$ or $\bar w\in P$, $k\in\N$ and $g\in\Gf(\iota)$ with
+$\bar q^{\,k}\Lambda^-\le\Lambda^-_g$. Then \leanname{Y.HasLatticeBounds q k g}
+holds, or $s$ is odd and there is $w\in P$ with
+\leanname{Y.LatticeSplitsAt w g}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The file describes $\Lambda$, $\Lambda^-$ and $\Lambda^+$ line by line
+(\leanname{mem_lattice_iff}, \leanname{mem_latticeMinus_iff},
+\leanname{mem_latticePlus_iff}): for instance $y\in\Lambda^+$ if and only if
+$y$ lies in the string and $\nu_b\,\ell_b^{-1}y_b$ is integral for every
+string index $b$, with explicit ideles $\ell_b$ and $\nu_b=N$ on the middle
+line ($b=s-1-b$), $\nu_b=1$ otherwise; for $\Lambda^-$ the factor $\nu_b$ is
+absent. (1) An element of $\Lambda^+$ is a sum $\sum_bt_b\mathfrak e^b$ of
+multiples of the scaled string vectors; the shift sends it to the sum with
+the same coefficients in $V'$ (equal generic constants), which is $a$ times
+an element of $\Lambda'^-$ by the line descriptions; conversely, for an
+element of $\Lambda'^-$ with coefficients $t_b$ the sum with coefficients
+$at_b$ lies in $\Lambda^+$ and maps to $a$ times it. (2) The hypothesis gives
+$q^k\Lambda^+_g\le\Lambda^+$ (\leanname{star_smul_latticePlus_le}). If the
+upper bound fails, some $y\in\Lambda^-_g$ has $q^ky\in\Lambda^+\setminus\Lambda^-$;
+then $s$ is odd and there is a place $w$ with $w\in P$ or $\bar w\in P$ at
+which $q^ky$ generates, which gives the splitting at $w$
+(\leanname{latticeSplitsAt_of_generates}); a splitting at a place whose
+conjugate lies in $P$ is moved to the conjugate.
+\end{proof}
+
+\begin{proposition}\lean{Grading.smul_map_stringMapFin_latticePlus_le}{New/UpperBound/Seesaw/Frequency}\label{lean:smul_map_stringMapFin_latticePlus_le}
+Assume Weil data on $\fE$ with finite idele $\alpha$. Let $Y$, $Y'$ be
+gradings of $V$, $V'$ over index types $X$, $X'$, with $X'$ finite, and with
+strings of lengths $s$ and $s-1$, $\mu$ an assignment of an automorphic character to each finite
+type, $t$ a vector of the real Fock model of $\Hom(V,V')$,
+$f\in\mathcal S(\Hom(V,V'))$, $x$, $x'$ points of the adelic unitary groups of
+$V$, $V'$, $b$ a finite idele, and $r\in\Gf(\iota)$, $r'\in\Gf(\iota')$.
+Suppose
+\begin{enumerate}
+\item $\mathtt{Y.constTermAtStringMap}\;Y'\;\mu\;(t\otimes f)\;x\;x'\ne0$;
+\item $\varrho_f(b\,y)f=f$ for every integral $y$;
+\item $r\in R_f$ and $\Lambda_{rx_f}$ is graded; $r'\in R'_f$ and
+$\Lambda'_{r'x'_f}$ is graded.
+\end{enumerate}
+Then $(\bar b/\alpha)\cdot\operatorname{sh}\bigl(\Lambda^+_{rx_f}\bigr)\le\Lambda'^-_{r'x'_f}$.
+\end{proposition}
+
+\begin{proof}
+A lemma of the file gives, from (1) and (2), an adelic matrix $W$ that maps
+$\Lambda_{x_f}$ into $\Lambda'_{x'_f}$ and differs from
+$(\bar b/\alpha)\operatorname{sh}$ by a matrix of degree $\ge0$ for the two
+gradings (it uses \leanname{zeroTermFin_finHeisenbergOp_stringMap_ne_zero}:
+if the constant term is nonzero, the finite zero term of the datum translated
+by the shift is nonzero). Conjugating by the rational-coordinate matrices of
+$r$ and $r'$ keeps both properties, so $(\bar b/\alpha)\operatorname{sh}$ is
+the part of degree $-1$ of a matrix $W_0$ mapping $\Lambda_{rx_f}$ into
+$\Lambda'_{r'x'_f}$; since both lattices are graded, this part maps the first
+into the second, and its image lies in the string of $V'$.
+\end{proof}
+
+\noindent For the data: \leanname{(D.gradingY k).SpansLattice D.ideleA D.piNIdele (D.latticeScale k)}
+for $k\le2\hyp+1$ (\leanname{spansLattice_gradingY}, by property (3) of
+Choice~\leanref{Data.spaceY}), and \leanname{IsSplitSquarefree D.piNPlaces N D.piNIdele}.
+
+\subsubsection*{Evaluation of a pair of lifts}
+File \leanfile{New/UpperBound/Seesaw/EdgePairEvaluation} (1199 lines; ``Finite
+zero terms and the evaluation of pairs of edges in the tower of spaces
+$Y_k$''). Let $Y$, $Y'$, $Y''$ be gradings of spaces $V$, $V'$, $V''$ over
+$X$, $X'$, $X_0$ with strings of lengths $s$, $s'$, $s''$. A term $\mathcal D$
+of \leanname{DoubleLiftData X'' q Y Y' Y''} consists of: $s$ odd, $s'=s-1$,
+$s''=s'-1$ and equal generic constants of $Y$ and $Y'$
+(\leanname{HasConsecutiveStrings}); an isometric embedding of the sum of $q$
+hyperbolic planes with $I_X^-\oplus I_{X''}$ onto the part of grade $0$ of
+$V^-\oplus V''$ (\leanname{zeroPart}), with $\#\iota+\#\iota''$ even; a
+homomorphism $\mathtt{embX}$ from the unitary group of $I_{X_0}$ to that of
+$I_{X''}$ preserving determinants and compatible with the embedding; and an
+injection of $q$ into the indices of grade $1$ of $V'$ through which the
+stacked shift (\leanname{stackedStringMap}: the adjoint of the shift
+$V\to V'$ over the shift $V'\to V''$) is expressed. The fields are given in
+full in the file (26 lines).
+
+\begin{definition}\lean{Seesaw.DoubleLiftData.finEval}{New/UpperBound/Seesaw/EdgePairEvaluation}\label{lean:finEval}
+For $\mathcal D$ as above, \leanname{finEval} of $\mathcal D$ is the $\C$-linear map
+\begin{gather*}
+\mathcal S\bigl(\Hom(V',V^-\oplus V'')\bigr)\longrightarrow\mathcal S_f\bigl(\Hom(I_X,I_{X'})\bigr)\otimes\mathcal S_f\bigl(\Hom(I_{X'},I_{X''})\bigr),\\
+F\longmapsto\mathtt{arrowTensor}^{\dagger}\bigl(\mathtt{zeroTermFin}\;\mathcal D.\mathtt{splitting}\;(\varrho_f(\sigma)F)\bigr),
+\end{gather*}
+where $\sigma$ is the finite part of the stacked shift,
+\leanname{zeroTermFin} of a splitting is the zero term of the library applied
+after tensoring with a fixed archimedean vector, \leanname{arrowTensor} is the
+linear map
+$\mathcal S_f(\Hom(I_X,I_{X'}))\otimes\mathcal S_f(\Hom(I_{X'},I_{X''}))\to\mathcal S(\Hom(I_{X'},I_X^-\oplus I_{X''}))$
+induced by the bilinear map \leanname{arrowProduct}, and
+$\mathtt{arrowTensor}^{\dagger}$ is a chosen linear left inverse of it.
+\end{definition}
+
+\begin{proposition}\lean{Seesaw.DoubleLiftData.finEval_arrowProduct_equivariant}{New/UpperBound/Seesaw/EdgePairEvaluation}\label{lean:finEval_arrowProduct_equivariant}
+Assume Weil data on $\fE$. Let $\mathcal D$ be a term of
+\leanname{DoubleLiftData X'' q Y Y' Y''}, $a$, $b$ automorphic characters,
+$g\in\Gf(X)$, $g'\in\Gf(X')$, $k\in\Gf(X_0)$, $k'\in\Gf(X'')$ with
+$\mathtt{embX}(1,k)=(1,k')$, and $\Phi\in\mathcal S_f(\Hom(V,V'))$,
+$\Phi'\in\mathcal S_f(\Hom(V',V''))$. Write $\lambda_a$ for the finite Weil
+representation of a pair twisted by the rank twists of $a$
+\textup{(}\leanname{liftWeilFin a}\textup{)} and $j$, $j'$, $j''$ for the
+inclusions \leanname{inclXFin} of the unitary groups of the definite parts.
+Then
+\begin{multline*}
+\mathcal D.\mathtt{finEval}\Bigl(\mathtt{arrowProduct}\;\bigl(\lambda_a(j g,j'g')\Phi\bigr)\;\bigl(\lambda_b(j'g',j''k)\Phi'\bigr)\Bigr)\\
+=\bigl(\lambda_a(g,g')\otimes\lambda_b(g',k')\bigr)\Bigl(\mathcal D.\mathtt{finEval}\bigl(\mathtt{arrowProduct}\;\Phi\;\Phi'\bigr)\Bigr).
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+The triple Weil action at the three included points commutes with the
+archimedean vector, and the zero term of the splitting intertwines it with
+the triple action of $(g,g',k')$ on the standard spaces (compatibility field
+of $\mathcal D$ and the hypothesis on $k'$). The translation by the stacked
+shift commutes with the included points because they act trivially on the
+strings. Applying \leanname{arrowTensor} to both sides and using that it
+intertwines $\lambda_a\otimes\lambda_b$ with the triple action gives the
+identity.
+\end{proof}
+
+\noindent The file constructs two instances: \leanname{middleDoubleLift}
+($s\ne1$, one hyperbolic plane, $X''=X_0$) and \leanname{lastDoubleLift}
+($s=1$, no plane, $X''=X_0\oplus\mathrm{Unit}$, with an element $p$,
+$p\bar p=N$). For the data, \leanname{D.doubleLiftEvalY i} is
+\leanname{finEval} of the first for the gradings of
+$\Ysp{2i},\Ysp{2i+1},\Ysp{2i+2}$ (\leanname{D.gradingY}) if $i<\hyp$; of
+the second (with $p=\piN$) if $i=\hyp$, for the gradings
+\leanname{D.gradingY (2i)}, \leanname{D.gradingY (2i+1)} and, on
+$\Ysp{m}$, the grading \leanname{D.lastGrading} (index set
+\leanname{D.InitIndex m} in grade $0$ and a string of length $0$;
+\leanname{D.gradingY} is not used for the index $2\hyp+2=m$); and $0$
+otherwise; and for a family $y$, $y_k\in\Gf(\mathtt{D.Y}\,k)$,
+\begin{gather*}
+\mathtt{evaluatedDatum}\;\tw\;y\;i=\mathtt{D.doubleLiftEvalY}\;i\;\bigl(\mathtt{arrowProduct}\;P_{2i}\;P_{2i+1}\bigr),\\
+P_k=\lambda_{\mathtt{D.chainChar}\,\tw\,(k+1)}(y_k,y_{k+1})\,\mathtt{pointDatumY}\;\tw\;k .
+\end{gather*}
+
+\subsubsection*{The neighbour lattice and admissible evaluation}
+Files \leanfile{New/UpperBound/Seesaw/NeighbourLattice} (1041 lines; ``The
+neighbour lattice of a pair of edges''),
+\leanfile{New/UpperBound/Seesaw/NeighbourVacuum} (379 lines; ``The vacuum of
+the neighbour lattice''),
+\leanfile{New/UpperBound/Seesaw/AdmissibleEvaluation} (812 lines) and
+\leanfile{New/UpperBound/Seesaw/GoodDatum} (575 lines). Let $N$ be a prime,
+$P$ a finite set of finite places, $\pi$ a finite idele, and $X$, $X'$, $X''$
+finite types; put
+$\mathcal I=(X\oplus\mathrm{Unit})\oplus(X''\oplus\mathrm{Unit})$ and
+$Z_0=\Hom(I_{X'},I_{X^+}^-\oplus I_{X''^+})$, a space on $\mathcal I\times X'$.
+For $\beta\in\hat\cO$ let $d_\beta$ be $\beta$ on the first summand of a
+disjoint union and $\bar\beta$ on the second (\leanname{selfOrConj β}), and
+for a family $d$ of adeles and $n\in\N$ let $T_n(d)$ be the group of vectors
+$x$ with $d_ix_i$ integral at every place $w$ with $n\notin w$
+(\leanname{weightedTranslations n d}); $T_n(\bar\beta)$ is the case of a
+constant family. The hypothesis \leanname{IsScalingAtM N β δ κ}, for
+$\delta\in\Af$ and $\kappa:\mathcal I\to\Af$, says: $\delta\bar\delta=1$;
+$\delta_w=1$ and $\abs{\beta}_w=1$ for $w$ above $N$; each $\kappa_b$ is $1$
+or $\delta$; and $\bar\beta\kappa_b$, $d_\beta(b)\kappa_b$ are integral. Under
+\leanname{IsSplitSquarefree P N π} and this hypothesis the file defines a
+unitary adelic matrix (\leanname{latticeUnitary}) and the \emph{neighbour
+lattice}, the image of $\hat\cO^{\mathcal I\times X'}$ under it; the finite
+group $\mathcal Q$ (\leanname{AwayLatticeQuotient}) of its elements vanishing
+above $N$ modulo the integral ones; and representatives
+$\operatorname{rep}(y,q)=n(y)+\tilde q$ for $y:X'\to P\to\Z/N$,
+$q\in\mathcal Q$ (\leanname{neighbourCosetRep}), where $n(y)$ is an explicit
+translation and $\tilde q$ a chosen representative. For
+$t=(t_1,t_2)$ the \emph{glued translate} is
+$\operatorname{gl}(t)=\mathtt{doubleLiftGluing}\;X\;X'\;P\;N\;X''\bigl(\varrho_f(t_1)\Omega\otimes\varrho_f(t_2)\Omega\bigr)$
+(\leanname{gluedTranslate N P t}).
+
+\begin{theorem}\lean{Seesaw.isAdmissibleCombination_finHeisenbergOp_sum_neighbourCosetRep}{New/UpperBound/Seesaw/NeighbourVacuum}\label{lean:isAdmissibleCombination_finHeisenbergOp_sum_neighbourCosetRep}
+Let $N$ be prime and suppose \leanname{IsSplitSquarefree P N π} and
+\leanname{IsScalingAtM N β δ κ}. Let $n\in\N$, $p$ a proposition, and
+$x\in T_n\bigl(i\mapsto d_\beta(i_1)\bigr)$ a vector on $\mathcal I\times X'$
+whose components at the places of $P\cup\bar P$ vanish. Then, with
+$K=\#\mathcal Q$,
+\begin{multline*}
+\mathrm{AC}\Bigl(t\mapsto K\cdot\operatorname{gl}(t),\ T_n(\bar\beta)\times T_n(\bar\beta);\ n,\ \#\bigl(\mathcal I\times X'\to\hat\cO/(\beta)\bigr),\ p,\ 1;\\
+\mathtt{arrowTensor}^{\dagger}\Bigl(\varrho_f(x)\sum_{a}\varrho_f(\operatorname{rep}(a))\,\Omega_{Z_0}\Bigr)\Bigr),
+\end{multline*}
+the sum over $a\in(X'\to P\to\Z/N)\times\mathcal Q$, the two groups
+$T_n(\bar\beta)$ being those of vectors on $X'\times X^+$ and on $X''^+\times X'$.
+\end{theorem}
+
+\begin{proof}
+The sum over $y$ of the translations $n(y)$ of a translate of the vacuum of
+$Z_0$ is \leanname{arrowTensor} of a glued translate, up to a root of unity
+(\leanname{exists_sum_finHeisenbergOp_neighbourTranslation_eq}; this is the
+relation between the gluing operator and the last column and last row
+modulo $N$). The sum over $a$ is thus a sum over $q\in\mathcal Q$ of such
+terms; writing each with the coefficient $1/K$ and the vector
+$K\operatorname{gl}$, the coefficient times the denominator is integral away
+from $n$ because $K$ divides the stated cardinality
+(\leanname{card_awayLatticeQuotient_dvd}), and $\sum_q\abs{\sigma(1/K)}=1$.
+The rules \leanname{of_sum} and \leanname{of_eq_isOfFinOrder_smul} of
+Table~\ref{tab:p3-admissible} conclude.
+\end{proof}
+
+\begin{definition}\lean{Seesaw.IsAdmissibleEval}{New/UpperBound/Seesaw/NeighbourVacuum}
+For spaces $V$, $V'$, $V''$ on $\iota$, $\iota'$, $\iota''$, a prime $N$,
+$P$, $\beta\in\hat\cO$, a function $L$ from
+$\mathcal S(\Hom(V',V^-\oplus V''))$ to
+$\mathcal S_f(\Hom(I_{X^+},I_{X'}))\otimes\mathcal S_f(\Hom(I_{X'},I_{X''^+}))$
+and $d:\iota\oplus\iota''\to\Af$: \leanname{IsAdmissibleEval N P β L d} says
+that there is $C\in\C$ such that for every $n\in\N$ coprime to $N$, every
+proposition $p$ and every $y\in T_n(i\mapsto d(i_1))$,
+\begin{multline*}
+\mathrm{AC}\bigl(t\mapsto C\cdot\operatorname{gl}(t),\ T_n(\bar\beta)\times T_n(\bar\beta);\\ n,\ \#\bigl(\mathcal I\times X'\to\hat\cO/(\beta)\bigr),\ p,\ 1;\ L(\varrho_f(y)\Omega)\bigr).
+\end{multline*}
+\end{definition}
+
+\begin{theorem}\lean{Seesaw.isAdmissibleEval_finEval}{New/UpperBound/Seesaw/AdmissibleEvaluation}\label{lean:isAdmissibleEval_finEval}
+Assume Weil data on $\fE$. Let $N$ be a prime, $Y$, $Y'$ gradings of $V$, $V'$
+over $X\oplus\mathrm{Unit}$, $X'\oplus\mathrm{Unit}$, $Y''$ a grading of
+$V''$, $\mathcal D$ a term of
+\leanname{DoubleLiftData (X'' ⊕ Unit) q Y Y' Y''}, $a$, $\pi$ finite ideles,
+$u$, $u'$ finite adeles of norm one, $\beta\in\hat\cO$, $\delta\in\Af$ and
+$\kappa:\mathcal I\to\Af$. Suppose \leanname{IsSplitLevel P N},
+\leanname{IsSplitSquarefree P N π}, \leanname{IsScalingAtM N β δ κ},
+\leanname{Y'.SpansLattice a π u'},
+\leanname{LiftsNeighbours π u κ δ} and
+\leanname{MatchesDenominators κ β} for $\mathcal D$. Then
+\leanname{IsAdmissibleEval N P β finEval (selfOrConj β)} for the map \leanname{finEval} of $\mathcal D$ \textup{(}with
+$X'\oplus\mathrm{Unit}$ in the place of $X'$\textup{)}.
+\end{theorem}
+
+\noindent The two last hypotheses are defined in the file:
+\leanname{LiftsNeighbours} says that the lifts to $V^-\oplus V''$ of the
+vectors satisfying \leanname{IsNeighbourVector π δ c} are integral in the
+coordinates of the point, and \leanname{MatchesDenominators} that
+$\abs{d_\beta(i)}_w=\abs{d_\beta(b)\kappa_b}_w$ at all $w$ whenever the entry
+$(i,b)$ of the embedding of $\mathcal D$ is nonzero.
+
+\begin{proof}
+Write $\Omega$ for the vacuum of $\Hom(V',V^-\oplus V'')$, $\Omega_{Z_0}$
+for that of $Z_0$ (with $X'\oplus\mathrm{Unit}$ in the place of $X'$),
+$\mathrm{zt}$ for the finite zero term along the splitting of $\mathcal D$
+(\leanname{zeroTermFin D.splitting}) and $\iota$ for the inclusion
+\leanname{D.splitting.iFin} of $Z_0$ in $\Hom(V',V^-\oplus V'')$. The matrix
+\leanname{D.latticeLift P π u κ} is integral
+(\leanname{isIntMatrix_latticeLift}, from \leanname{SpansLattice} and
+\leanname{LiftsNeighbours}). The proof has four steps.
+
+\emph{The zero term of the vacuum.} Under \leanname{SpansLattice} and
+\leanname{LiftsNeighbours} the lattice of the splitting is the neighbour
+lattice (\leanname{zeroTermLattice_splitting_eq}), and there is $c\ne0$ with
+$\mathrm{zt}(\Omega)=c\sum_a\varrho_f(\operatorname{rep}(a))\,\Omega_{Z_0}$,
+the sum over $a\in(X'\oplus\mathrm{Unit}\to P\to\Z/N)\times\mathcal Q$
+(\leanname{exists_zeroTermFin_splitting_vacElem_eq_sum}). The constant of
+the statement is $C=c\cdot\#\mathcal Q$.
+
+\emph{Reduction to translations vanishing above $N$.} Let $n$ be coprime to
+$N$ and $y\in T_n(i\mapsto d_\beta(i_1))$. There are a root of unity $\xi$
+and $y'\in T_n(i\mapsto d_\beta(i_1))$ vanishing at the places of
+$P\cup\bar P$ with $\varrho_f(y)\Omega=\xi\,\varrho_f(y')\Omega$
+(\leanname{exists_finHeisenbergOp_vacElem_eq_of_coprime}).
+
+\emph{The value of \leanname{finEval} on a translate.} For such a $y'$ there
+is $\zeta$, equal to $0$ or a root of unity, with
+\[
+\mathcal D.\mathtt{finEval}\bigl(\varrho_f(y')\Omega\bigr)
+=\zeta\cdot\mathtt{arrowTensor}^{\dagger}\Bigl(\varrho_f(x)\,\mathrm{zt}(\Omega)\Bigr),
+\qquad x=\iota^{*}y'
+\]
+(\leanname{exists_finEval_finHeisenbergOp_vacElem}; $\iota^{*}y'$ is
+\leanname{D.splitting.iFinᴴ *ᵥ y'}, the orthogonal projection of $y'$ to
+$Z_0$). Thus the translation on $Z_0$ is by the projection $x$ of $y'$ and
+not by $y'$, and it is the zero term of the vacuum alone that is $c$ times
+the sum over the representatives.
+
+\emph{The projection keeps the denominators.} The vector $x$ vanishes at the
+places of $P\cup\bar P$ (\leanname{mulVec_mem_vanishingAbove}) and lies in
+$T_n(j\mapsto d_\beta(j_1))$, $j\in\mathcal I\times(X'\oplus\mathrm{Unit})$
+(\leanname{conjTranspose_iFin_mulVec_mem}). This is the one place where the
+hypothesis \leanname{MatchesDenominators κ β} is used. With $B$ the matrix
+\leanname{latticeLift}, one has $x_j=\kappa_{j_1}\,(B^{*}y')_j$ for $y'$
+vanishing above $N$
+(\leanname{latticeUnitary_mulVec_conjTranspose_latticeLift_mulVec}), and
+$B^{*}$ maps $T_n(i\mapsto d_\beta(i_1))$ into
+$T_n(j\mapsto d_\beta(j_1)\kappa_{j_1})$
+(\leanname{conjTranspose_latticeLift_mulVec_mem}): $B$ is integral, and by
+\leanname{MatchesDenominators} an entry of $B$ joining the indices $i$ and
+$j$ vanishes at the conjugate place $\bar w$ for every place $w$ at which
+$d_\beta(i_1)$ and $d_\beta(j_1)\kappa_{j_1}$ have different valuations: the
+entry of $B$ has the corresponding entry of the matrix \leanname{neighbourLift}
+as a factor, and that entry vanishes there
+(\leanname{evalAt_neighbourLift_eq_zero}).
+
+Together,
+$\mathcal D.\mathtt{finEval}(\varrho_f(y)\Omega)=\xi\,\zeta\,c\cdot\mathtt{arrowTensor}^{\dagger}\bigl(\varrho_f(x)\sum_a\varrho_f(\operatorname{rep}(a))\Omega_{Z_0}\bigr)$.
+Theorem~\leanref{Seesaw.isAdmissibleCombination_finHeisenbergOp_sum_neighbourCosetRep}
+applies to $x$ and gives an admissible combination of the vectors
+$\#\mathcal Q\cdot\operatorname{gl}(t)$; the rule \leanname{map} of
+Table~\ref{tab:p3-admissible} for multiplication by $c$ turns these into
+$C\cdot\operatorname{gl}(t)$, and the rule
+\leanname{smul_of_eq_zero_or_isOfFinOrder}, used twice, takes care of
+$\zeta$ and $\xi$.
+\end{proof}
+
+\begin{proposition}\lean{Data.exists_isAdmissibleCombination_gluedVacuum}{New/UpperBound/Seesaw/GoodDatum}\label{lean:exists_isAdmissibleCombination_gluedVacuum}
+There exists $C\in\C$ such that for every tame character $\tw$ and every
+family $(y_k)_{k\in\N}$ with $y_k\in\Gf(\mathtt{D.Y}\,k)$ integral with integral
+inverse at every place $w$ with $\NmQ\notin w$,
+\begin{multline*}
+\mathrm{AC}\Bigl(x\mapsto C\cdot\mathtt{D.gluedVacuum}\;x,\ \mathtt{D.admissibleTranslations}\;(\NmQ);\\
+\NmQ,\ \bigl(\Mlev^{f\nj{m}^2}\bigr)^{2m},\ Q=\emptyset,\ 1;\ \textstyle\bigotimes_{i\le\hyp}\mathtt{evaluatedDatum}\;\tw\;y\;i\Bigr).
+\end{multline*}
+\end{proposition}
+
+\begin{proof}
+For each $i\le\hyp$ the map \leanname{D.doubleLiftEvalY i} satisfies
+\leanname{IsAdmissibleEval} with $\beta$ the idele of $\piM$
+(\leanname{isAdmissibleEval_doubleLiftEvalY}, from
+Theorem~\leanref{Seesaw.isAdmissibleEval_finEval}; the hypotheses are checked
+for the two instances with the ideles of
+Choice~\leanref{Data.spaceY}). The translated point data are admissible
+combinations of translates of the vacuum
+(\leanname{isAdmissibleCombination_translatedPointDatumY}), so each $\mathtt{evaluatedDatum}\;\tw\;y\;i$ is an admissible combination of
+glued translates with denominator $(\Mlev^{f\nj{m}^2})^4$
+(\leanname{exists_isAdmissibleCombination_evaluatedDatum}). The rule
+\leanname{pure} tensors the $\hyp+1$ combinations; $4(\hyp+1)=2m$, and the
+glued translates of vacua are converted to glued translates of integral
+vacua, which changes the constant only.
+\end{proof}
+
+\subsubsection*{Unfolding stages}
+File \leanfile{New/UpperBound/Seesaw/UnfoldingStages} (1170 lines; ``Unfolding
+the chain of lifts: double lifts and the functions of the unfolding''). Fix a
+linear form $t$ on $\C^{\mathtt{WeylIndex}\;(\mathtt{D.X}\,0)\;\mathtt{D.columnCount}}$,
+a source form $\varphi$, and families $\xi_k\in\Ginf$ (signs
+\leanname{D.signsY k}), $y_k\in\Gf(\mathtt{D.Y}\,k)$. For $k\le2\hyp+1$ let $\mathcal Y_k$ be
+the grading \leanname{D.gradingY k} with Bessel group $R_k$ (all objects of
+this paragraph with the index $k$ are defined for $k\le2\hyp+1$ only, and
+$U_k$ for $k+1\le2\hyp+1$), and
+$\nu_{k+1}=\mathtt{rankTwist}\;(\mathtt{D.chainChar}\;\tw\;(k+1))$. The
+function $\mathcal W_k:R_k\to\C$ (\leanname{unfoldStageOn}) is
+$\mathcal W_\varphi$ for $k=0$ and
+$\gamma\mapsto U_k(\gamma\cdot(\xi_{k+1},y_{k+1}))$ for $k+1$, where, for a
+grading $Y'$ of $\Ysp{k+1}$ over any finite type,
+\begin{gather*}
+U_k^{Y'}(h)=\int_{R_k}\mathcal W_k(r)\cdot c_k(r,h)\,d\beta(r),\\
+c_k(r,h)=\mathtt{constTermAtStringMap}\;\mathcal Y_k\;Y'\;\nu_{k+1}\;\Phi_k\;r\;h,
+\end{gather*}
+with $\Phi_k=\omega_{\nu_{k+1}}((\xi_k,y_k),1)\,\mathtt{datumY}\;\tw\;k$
+(\leanname{movedDatum}),
+the function $U_k^{Y'}$ being \leanname{unfoldStage ϑ t φ ξ y k Y'}, and $U_k=U_k^{\mathcal Y_{k+1}}$.
+The twist idele is
+$q_\tw=\mathtt{generator}(\mathtt{D.twistModulus}\;\tw\;1)/\mathtt{D.chosenIdele}$
+(\leanname{twistIdele ϑ}).
+
+\begin{proposition}\lean{Data.exists_unfoldStage_eq_algFormCoeff}{New/UpperBound/Seesaw/UnfoldingStages}\label{lean:exists_unfoldStage_eq_algFormCoeff}
+\leanalso{Data.hasLatticeBounds_of_unfoldStage_ne_zero}{New/UpperBound/Seesaw/UnfoldingStages}\label{lean:hasLatticeBounds_of_unfoldStage_ne_zero}
+\begin{enumerate}
+\item Let $t$ and $\xi$ be as above, $i$ with $2i<2\hyp+1$, $Y$ a grading of
+$\Ysp{2i+2}$ over a finite type $X$, $\mathcal D$ a term of
+\leanname{DoubleLiftData (D.X (2i+2)) q} for the gradings $\mathcal Y_{2i}$, $\mathcal Y_{2i+1}$, $Y$ with
+$\mathtt{D.doubleLiftEvalY}\;i=\mathcal D.\mathtt{finEval}$, and
+$x\in\Ginf$ (signs \leanname{D.signsY (2i+2)}). Then there is a linear form
+$l$ on $\C^{\mathtt{WeylIndex}\;(\mathtt{D.X}\,(2i+2))\;\mathtt{D.columnCount}}$
+such that for all $\tw$, $\varphi$, $y$ and all $g$ in the adelic unitary
+group of $I_X$:
+\begin{multline*}
+U^{Y}_{2i+1}\bigl(\mathtt{Y.inclX}\;g\cdot(x,y_{2i+2})\bigr)\\
+=\mathtt{algFormCoeff}\;1\;l\;F\;(\mathtt{embX}\;g),\\
+F=\mathtt{doubleLiftChain}\;(\mathtt{D.liftKernel}\;\tw)\;(\mathtt{evaluatedDatum}\;\tw\;y)\;(i+1)\;\varphi .
+\end{multline*}
+\item Let $\varphi$ be a ramified source form and $y_0\in\mathtt{D.chosenLevel}$.
+Let $k+1\le2\hyp+1$, $a\in\Ginf$, $x\in\Gf(\mathtt{D.Y}\,(k+1))$ with
+$U_k(a,x)\ne0$, and $r'$ in the finite Bessel group of $\mathcal Y_{k+1}$
+with $\Lambda_{r'x}$ graded. Then
+\leanname{HasLatticeBounds (twistIdele ϑ) (k+1) (r' x)} holds for $\mathcal Y_{k+1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By induction on $i$ the function $\mathcal W_{2i}$ is the source function
+$\mathtt{sourceFn}\;l_0$ of the form
+$\mathtt{doubleLiftChain}\;\dots\;i\;\varphi$ on $\Xsp{2i}$
+(\leanname{exists_unfoldStageOn_even_eq_sourceFn}). Two consecutive
+unfolding steps are computed together: the product of the two constant terms
+is a zero term of the arrow product of the two data at the stacked shift
+(\leanname{DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq}), this
+zero term is a fixed archimedean vector tensor \leanname{arrowTensor} of the
+evaluated datum (\leanname{exists_zeroTerm_eq_integrated}), and the remaining integral over the unitary group of $\Xsp{2i+1}$ is
+a coefficient of the composite of two theta lifts
+(\leanname{integral_theta_tripleWeil_eq_lift_comp}). The linear forms depend
+on $t$, $\xi$, $x$ and not on $\tw$, $\varphi$, $y$. (2) Strong induction on
+$k$. Since $U_k(a,x)$ is an integral, there is $\gamma\in R_k$ at which
+$\mathcal W_k$ and the constant term are both nonzero. The first gives
+\leanname{HasBoundedOrbit (twistIdele ϑ) k} at the point of stage $k$ (for
+$k=0$ from $y_0\in K_0$, otherwise by the induction hypothesis). The second,
+by Proposition~\leanref{Grading.smul_map_stringMapFin_latticePlus_le} with $b$
+the generator of the twist modulus, and
+Proposition~\leanref{Grading.SpansLattice.map_stringMapFin_latticePlus}(1) for
+the data, gives the lower bound $\bar q_\tw^{\,k+1}\Lambda^-\le\Lambda^-_{r'x}$.
+By Proposition~\leanref{Grading.SpansLattice.map_stringMapFin_latticePlus}(2)
+either the bounds hold or the lattice splits at a place $w$ of
+\leanname{D.piNPlaces} with $k$ odd; in the second case $U_k$ vanishes at
+the point for ramified $\varphi$
+(\leanname{unfoldStage_eq_zero_of_latticeSplitsAt}), a contradiction.
+\end{proof}
+
+\subsubsection*{The cut}
+File \leanfile{New/UpperBound/Seesaw/Cut} (373 lines; ``The outer variables:
+finitely many classes, with weights''). Write $G_j=\Gf(\mathtt{D.Y}\,j)$,
+$L_j=\mathtt{levelY}\;\tw\;j$ and $R^f_j$ for the finite Bessel group of
+$\mathcal Y_j$.
+
+\begin{choice}\lean{Data.cutPoints}{New/UpperBound/Seesaw/Cut}\label{lean:cutPoints}
+For $j\le2\hyp+1$ fix a finite set \leanname{cutPoints ϑ j} of classes in
+$G_j/L_j$: for $j=0$ the image of \leanname{D.chosenLevel}; for $j\ge1$ a set
+$T$ with the properties of \leanname{IsStageCut} (existence:
+\leanname{exists_isStageCut}, from
+Lemma~\leanref{Seesaw.exists_finset_coverMultiplicity_dvd_pow}):
+\textup{(i)} $T$ is stable under $R^f_j\cap K_0$; \textup{(ii)} every $x$
+with class in $T$ is integral with integral inverse at the places $w$ with
+$\NmQ\notin w$; \textup{(iii)} for such $x$ the multiplicity
+$\mathtt{coverMultiplicity}\;R^f_j\;K_0\;T\;x$ divides a power of $\NmQ$;
+\textup{(iv)} the multiplicity is nonzero at every $x$ with
+\leanname{HasBoundedOrbit (twistIdele ϑ) j x} for $\mathcal Y_j$.
+The \emph{cut multiplicity} is $1$ for $j=0$ and this multiplicity for $j\ge1$.
+\end{choice}
+
+For a function $S$ from families of classes $(c_i)_{i\in\N}$,
+$c_i\in G_i/L_i$, to a complex vector space, and $k\le2\hyp+2$,
+\leanname{cutSum ϑ k S} is defined by recursion:
+$\mathtt{cutSum}\;\tw\;0\;S=S(1,1,\dots)$ and
+$\mathtt{cutSum}\;\tw\;(k+1)\;S=\mathtt{cutSum}\;\tw\;k\;S'$ with
+$S'(c)=\sum_{x\in\mathtt{cutPoints}\,\tw\,k}\mathrm{mult}_k(x)^{-1}S(c[k\mapsto x])$
+(inverse in $\C$, $0^{-1}=0$).
+
+\begin{proposition}\lean{Data.isAdmissibleCombination_cutSum}{New/UpperBound/Seesaw/Cut}\label{lean:isAdmissibleCombination_cutSum}
+Let $\tw$ be a tame character, $k\le2\hyp+2$ and $S$ as above with values in
+a complex vector space. Then
+\[
+\mathrm{AC}\Bigl(y\mapsto S\bigl(i\mapsto y_iL_i\bigr),\ \text{all }y;\ \NmQ,\ 1,\ Q=\emptyset,\ \bigl(\Mlev^{f\nj{m}^2}\bigr)^{k};\ \mathtt{cutSum}\;\tw\;k\;S\Bigr),
+\]
+where $y$ runs over the families with $y_i\in G_i$ integral with integral
+inverse at every place $w$ with $\NmQ\notin w$.
+\end{proposition}
+
+\begin{proof}
+Induction on $k$ with the rule \leanname{bind}. One step
+(\leanname{isAdmissibleCombination_cutSumAt}): the coefficients
+$1/\mathrm{mult}$ are integral away from $\NmQ$ by property (iii); if
+$Q=\emptyset$ their conjugates have absolute value at most $1$ and their
+number is at most $\Mlev^{f\nj{m}^2}$ (a bound for the number of cut points);
+and each term is a value of $S$ at a family of the required kind by property
+(ii).
+\end{proof}
+
+\noindent The file also proves that \leanname{cutSum} commutes with linear
+maps (\leanname{map_cutSum}) and is unchanged when the argument of $S$ is
+translated by included elements of the levels \leanname{D.levelX i}
+(\leanname{cutSum_comp_smul}).
+
+\medskip\noindent\textbf{What this part exports.}
+Definitions: the index types, $\Gbar$, $\ez$ (\leanref{Data.X}); the weights
+(\leanref{Data.columnCount}); descent pairs (\leanref{DescentPair},
+\leanref{Data.descentPair}); source forms, levels, chain data and the
+composite lift (\leanref{Data.SourceForm}, \leanref{Data.IsChainDatum});
+the spaces $\Ysp{j}$, $\Wsp{j}$ and the principal, good and target forms
+(\leanref{Data.spaceY}, \leanref{Data.targetForms}); the chain
+$\Ysp{0}\to\Ysp{\,m}$ (\leanref{Data.lowerChain}); the Poincar\'e map at a
+point (\leanref{Data.poincareAt}); admissible combinations
+(\leanref{Seesaw.IsAdmissibleCombination}); the finite evaluation
+(\leanref{Seesaw.DoubleLiftData.finEval}). Statements:
+\leanref{Parameters.exists_isJetConjugation},
+\leanref{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination},
+\leanref{Parameters.mem_raises_predictedDivisibility},
+\leanref{Parameters.smul_mem_raises_of_dvd},
+\leanref{Rows.exists_ne_zero_isModKernelScale},
+\leanref{IsSplitLevel.compUpTo_gluedLift_eq_smul},
+\leanref{DescentPair.FitsParams.isEdge},
+\leanref{IsJointlyInvariant.sum_chain_mem_nsmul},
+\leanref{Data.paramsCorrespond_grid},
+\leanref{IsSplitLevel.doubleLiftGluing_eq_sum_schrodingerOpAt},
+\leanref{Data.fitsParams_descentPair},
+\leanref{Data.lowerChain_mem_levelSpace}, \leanref{Data.inner_poincareAt},
+\leanref{Data.doubleLiftChain_eq_zero_of_ramified}, and the statements of
+Subsection~\ref{ssec:p3-tools}.
+\par\endgroup

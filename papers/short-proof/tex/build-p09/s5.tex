@@ -1,0 +1,296 @@
+\subsection{Trace relations, Ribet's element, the denominator bound}\label{ssec:p9-denominator}
+
+Files \leanfile{New/Congruences/FirstOrder/TraceRelations} (982 lines), \emph{Constants, trace
+relations, lattices and local defects for Ribet's method};
+\leanfile{New/Congruences/FirstOrder/RibetElement} (420 lines), \emph{Ribet's element for conjugate
+self-dual representations}; \leanfile{New/Congruences/FirstOrder/DenominatorBound} (1333 lines),
+\emph{The bound for denominators}. Theorem~\ref{thm:p9-ribetlemma} is applied to the Galois
+representations of the eigensystems of base data, and the resulting Hecke operator is turned into
+the operator $\Lambda$ of \leanname{Selmer.DenominatorLe}.
+
+\begin{definition}[Clearing bound]\lean{Selmer.clearingBound}{New/Congruences/FirstOrder/TraceRelations}\label{lean:clearingBound}
+\leanalso{Selmer.oddClassBound}{New/Congruences/FirstOrder/TraceRelations}\label{lean:oddClassBound}
+\leanalso{Selmer.localDefectBound}{New/Congruences/FirstOrder/TraceRelations}\label{lean:localDefectBound}
+\leanalso{Selmer.denominatorError}{New/Congruences/FirstOrder/TraceRelations}\label{lean:denominatorError}
+\label{def:p9-clearing}
+Let $\Dat$ be data and $\ell$ a natural number.
+\begin{enumerate}
+\item \leanname{oddClassBound}$(\Dat)$ is a natural number $X_{\mathrm{odd}}$ defined by choice
+with the properties of Input~\leanref{exists_length_shaOdd_le} for $N=\qo d$
+\textup{(}\leanname{D.cyclotomicConductor}\textup{)}, the number $t$ and the field $\fE$:
+$X_{\mathrm{odd}}\ne0$, $X_{\mathrm{odd}}\le2^{4(\qo d+t+3)^{27}}h_\fE$, and the lengths of the
+odd classes \leanname{shaOdd} of exponents $e<t$ are at most the valuation of\/ $X_{\mathrm{odd}}$.
+\item $\mathrm{localDefectBound}(\Dat,\ell)=4f\cdot\mathrm{defectBound}(\Dat,\ell)$, with the
+defect bound of Definition~\ref{def:p9-defectbound}.
+\item $\mathrm{denominatorError}(\Dat,\ell)=t\,v_\ell(X_{\mathrm{odd}})+8ft\,v_\ell(\#\GL_{rt})
++2\,v_\ell(\#\GL_{rt})+\bigl((4t+1)(\hgap)^{22}+\hgap\bigr)v_\ell(\#\GL_{rt})$, an element of
+$[0,\infty]$.
+\item The \emph{clearing bound} is the non-negative real
+\begin{multline*}
+\clr=\mathrm{localDefectBound}(\Dat,\ell)+(1+2t)\,e^{\mathrm{tw}}_\ell\\
++\mathrm{denominatorError}(\Dat,\ell)+v_\ell(\#\GL_{rt}),
+\end{multline*}
+the third term read as a real number \textup{(}it is finite\textup{)}.
+\item For a descent pair $O$ and $\mathrm{ram},\mathrm{sel}\in[0,\infty]$,
+$\mathrm{liftValuationBound}(O,\mathrm{ram},\mathrm{sel})=\mathrm{sel}+2t_O\cdot\mathrm{ram}
++\abs{\mathsf r}\cdot\mathrm{localDefectBound}(\Dat,\ell)+\mathrm{denominatorError}(\Dat,\ell)$.
+\end{enumerate}
+\end{definition}
+
+The four terms of $\clr$ have the following origins in Theorem~\ref{thm:p9-ribetlemma}: the local
+defect bound pays for the difference between Ribet cocycles and cocycles that are crystalline
+above $\ell$ (Subsection~\ref{ssec:p9-localloss}); the twist error bounds the Selmer length
+$\mathsf b_0$ and the ramification of $\psi_\tw$ at $Q_\tw$; the denominator error collects the
+odd classes ($\mathsf b_e$), the triangle of primes and the tame relations; the last term is the
+factor $\#\GL_{rt}$ of Proposition~\ref{prop:p9-baselevel}(2). The inequality used is
+\leanname{add_denominatorError_le_mul_clearingBound}: for $1\le\abs{\mathsf r}\le r$ and
+$t_O\le t$, $\mathrm{liftValuationBound}(O,e^{\mathrm{tw}}_\ell,e^{\mathrm{tw}}_\ell)
++v_\ell(\#\GL_{rt})\le\abs{\mathsf r}\,\clr$.
+
+\begin{lemma}[Ribet cocycles are Selmer cocycles]\lean{Selmer.ribetCocycles.mem_selmerModule}{New/Congruences/FirstOrder/TraceRelations}\label{lean:ribetCocycles.mem_selmerModule}\label{lean:mem_selmerModule}
+\leanalso{Selmer.length_ribetCocyclesVanishingOn_le}{New/Congruences/FirstOrder/TraceRelations}\label{lean:length_ribetCocyclesVanishingOn_le}
+\label{lem:p9-ribet-selmer}
+Let $\cO$ be a coefficient ring, $Y$ a finite type, and
+$u_x:\Gamma_\fE\to M_{\mathsf n}(\cO)$, $x\in Y$, continuous homomorphisms.
+\begin{enumerate}
+\item Let $S$ be a set of finite places with $u_x=1$ on $\mathrm{inertiaAbove}(S^{c})$ for all
+$x$, $\rho:\Gamma_\fE\to M_{\mathsf r}(\cO)$ a homomorphism, $b\in\cO$ non-zero, $z$ a Ribet
+cocycle for $(u,\rho)$ modulo $b$, and $L$ a set of relations that $z$ obeys. Then
+$z\in\mathrm{selmerModule}(\rho,S,L,\cO/b)$.
+\item Let $J$ be a type, \leanname{IsTameGeneratorFamily}$(\nu,w,\tau,\varphi)$ over $J$, $Q$ a
+finite set of finite places and $S_Q=\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat)\cup Q\cup\bar Q$.
+Suppose $u_x=1$ on $\mathrm{inertiaAbove}((S_Q\cup\{w_j\}\cup\{\bar w_j\})^{c})$ for all $x$, and
+let $T:\Gamma_\fE\to M_{\mathsf r}(\cO)$ be a homomorphism with $T=1$ on
+$\mathrm{inertiaAbove}(S_Q^{c})$. Then for every $m\in\N$ and $\gamma\in\Gamma_\fE$,
+\begin{multline*}
+\len_\cO\,\mathrm{ribetCocyclesVanishingOn}\bigl(u,T,\cO/\ell^{m},
+\{\tau_j,(\tau_j^{c})^{-1}\},\gamma\bigr)\\ \le\ \mathrm{crystallineColength}(T,u,m)
++\len_\cO\,\mathrm{selmerCocycles}(T,Q,m,\gamma),
+\end{multline*}
+where \leanname{selmerCocycles} is the Selmer module of\/ $T$ for $S_Q$ with the crystalline
+relations, modulo $\ell^{m}$, intersected with the functions vanishing at $\gamma$, and the
+crystalline colength is Definition~\ref{def:p9-crysrel}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The value $z(g)$ depends only on the family $(u_x(g)-1)_x$ modulo a power $b^{k}$
+(\leanname{ribetCocycles.exists_graph_subrepresentation}, which uses that $Y$ is finite). This
+gives the vanishing on inertia outside $S$ and, since $g\mapsto u_x(g)\bmod b^{k}$ is locally
+constant, local constancy. (2) The module on the left splits into its part obeying the
+crystalline relations of $T$ and a quotient of relative length at most the colength. The first
+part consists of Selmer cocycles for the larger set of places by (1), which are unramified at the
+$w_j$ by Lemma~\leanref{Selmer.IsTameGeneratorFamily.mem_selmerModule_of_tame_eq_zero}(1).
+\end{proof}
+
+\begin{lemma}[Local defects]\lean{Selmer.crystallineColength_le_sum_dualDefect}{New/Congruences/FirstOrder/TraceRelations}\label{lean:crystallineColength_le_sum_dualDefect}
+\leanalso{Selmer.eventually_exists_inClass_sum_dualDefect_le}{New/Congruences/FirstOrder/TraceRelations}\label{lean:eventually_exists_inClass_sum_dualDefect_le}
+\label{lem:p9-defects}
+\begin{enumerate}
+\item Let $\cO$, $Y$ finite, $u_x:\Gamma_\fE\to M_{\mathsf n}(\cO)$ and
+$\rho:\Gamma_\fE\to M_{\mathsf r}(\cO)$ be homomorphisms. For each $v\mid\ell$ let
+$\mathcal C_v=\mathrm{InClass}(F_v,C_v,U_v)$ be a class of lattices of the decomposition group at
+$v$ \textup{(}Definition~\ref{def:p9-inclass}\textup{)} that contains the local lattices of all
+$u_x$ and of $\rho$ at $v$. Then for every $M$,
+$\mathrm{crystallineColength}(\rho,u,M)\le\sum_{v\mid\ell}
+\mathrm{dualDefect}(\mathcal C_v)\bigl((\rho|_v)^{\vee}(1)\bigr)$, the defect of the Tate dual of
+the local lattice of $\rho$.
+\item Let $O$ with labels $c$ be a lift setting for a twist $\tw$, $t'\in\N$, $R$ a
+representation of rank $\mathsf r$ with \leanname{IsMainSummandLike}$(\Dat,t',J,R)$,
+$(\rho_x)_{x\in Y}$ representations of rank $\mathsf n$ with
+\leanname{IsRepOfType}$(O,t',J',(\tilde c_i(X-1)^{t'})_i,S,\rho_x)$, $\pi\in Y$, and a bijection
+between $\mathsf n$ and the disjoint union of\/ $\mathsf r$ and $t'$ points. Then for all large
+$\cO$, for all homomorphisms $T,T_0:\Gamma_\fE\to M_{\mathsf r}(\cO)$ and lattices $u_x$ in
+$\rho_x$ over $\cO$ such that $u_\pi$ is block diagonal with blocks $T$ and the powers
+$\mathrm{cyc}^{-e}$, $e<t'$ \textup{(}\leanname{summandRep}\textup{)}, $T_0$ is a lattice in $R$,
+and $T=T_0$ on the decomposition groups above $\ell$: there exist classes $\mathcal C_v$,
+$v\mid\ell$, containing the local lattices of all $u_x$ and of all blocks of $u_\pi$, such that
+the sum over the blocks and over $v\mid\ell$ of the normalised lengths of the defects of the Tate
+duals of the blocks is at most $\abs{\mathsf r}\cdot\mathrm{localDefectBound}(\Dat,\ell)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The crystalline relations are a union over $v\mid\ell$, so the colength is at most a sum of
+local relative lengths, each bounded by Theorem~\ref{thm:p9-localloss}(2). (2) At each $v\mid\ell$
+the class $\mathcal C_v$ is the one of Theorem~\ref{thm:p9-localloss}(1), with the filter and the
+tame condition depending on whether $v$ lies above $\Mlev$; the jumps of the local lattices are
+those of the type (Theorem~\ref{thm:p9-localloss}(3)), and the defect of each block is bounded by
+Theorem~\ref{thm:p9-localloss}(1), with the weights \leanname{IsMainSummandWeights} of $R$. The sum
+over $v\mid\ell$ of the indices of the local Galois groups is at most $2f$, and the blocks
+contribute $\abs{\mathsf r}+t'/t\le2\abs{\mathsf r}$ defect bounds
+(\leanname{sum_index_mul_defectBound_le}), which gives
+$2f\cdot2\abs{\mathsf r}\cdot\mathrm{defectBound}=\abs{\mathsf r}\cdot\mathrm{localDefectBound}$.
+\end{proof}
+
+\begin{theorem}[Ribet's element]\lean{Selmer.ribet_columns}{New/Congruences/FirstOrder/RibetElement}\label{lean:ribet_columns}
+\label{thm:p9-ribetcolumns}
+Let $\Dat$ be data, $Y$ a finite type, $J$ a finite linearly ordered type, $\nu\in\N$,
+$w:J\to\{\text{finite places}\}$, $\tau,\varphi:J\to\Gamma_\fE$. Suppose:
+\begin{enumerate}
+\item $O$ with labels $c$ is a lift setting for a twist $\tw$; write $t'=t_O$;
+\item $\psi:\Gamma_\fE\to\Qlbar$ is a homomorphism, $Q$ a finite set of finite places and
+$\mathrm{ram}\in[0,\infty]$ with
+\leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q,\psi,\mathrm{ram})$;
+\item $\mathrm{ty}:J\to\{e<t':0<e\}$ is monotone, $g_0\in\Gamma_\fE$, $h\le v_\ell(\#\GL_{rt})$,
+and \leanname{IsPrimeTriangle}$(\nu,w,\tau,\varphi,g_0,t',\mathrm{ty},\hgap\cdot h,
+(\hgap)^{22}\cdot h)$;
+\item $u_x$, $x\in Y$, are representations of rank $\mathsf n$ with
+\leanname{IsRepOfType}$\bigl(O,t',J',(\tilde c_i(X-1)^{t'})_i,
+Q\cup\bar Q\cup\{w_j\}\cup\{\bar w_j\},u_x\bigr)$, and
+$(u_x(g)-\psi(g))(u_x(g)-1)=0$ for all $x$ and $g\in\mathrm{inertiaAbove}(Q\cup\bar Q)$;
+\item $\mathcal X\subseteq Y$, and for $x\in\mathcal X$: a representation $R_x$ of rank
+$\mathsf r$ with \leanname{IsMainSummandLike}$(\Dat,t',J_x,R_x)$ and
+$\tr u_x(g)=\psi(g)\tr R_x(g)+\sum_{e<t'}\mathrm{cyc}^{-1}(g)^{e}$ for all $g$; and
+$\gamma_x\in\Gamma_\fE$, $\zeta_x\in\Zlbar$ such that for all large $\cO$ a twisted lattice
+\textup{(}Definition~\ref{def:p9-selmerlength}(1)\textup{)} for
+$(\psi,R_x,\gamma_x,\zeta_x)$ exists \textup{(}\leanname{HasTwistedLattice}\textup{)};
+\item $S$ is a $\Zlbar$-subalgebra of the functions $Y\to\Qlbar[X_j:j\in J]$, $\mathcal J$ an
+$S$-submodule and $H:J\to\Zlbar[X]$ with $H_j(1)=1$ such that $\mathcal J$ is a trace ideal for
+$(u,\ell^{\nu},\tau,\varphi,H)$;
+\item $\pi\in\mathcal X$ and $\mathrm{sel}\ne\infty$ such that
+\leanname{HasDivisibleSelmerLengthLe} holds for
+$(\psi,R_\pi,Q,\gamma_\pi,\zeta_\pi,\mathrm{sel})$.
+\end{enumerate}
+Then there exists $d\in\Qlbar$ that is a common Ribet element for $\mathcal J$, $\pi$ and the
+family $\beta_g(x)=\det(1-u_x(g))$, $g\in\Gamma_\fE$, with
+\begin{multline*}
+v_\ell(d)+2\,v_\ell(\#\GL_{rt})\\ \le\ \mathrm{sel}+2t'\cdot\mathrm{ram}
++\abs{\mathsf r}\cdot\mathrm{localDefectBound}(\Dat,\ell)+\mathrm{denominatorError}(\Dat,\ell).
+\end{multline*}
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item One coefficient ring $\cO$ is chosen at which the finitely many conditions that hold for
+all large $\cO$ hold together: lattices $u'_x$ in the $u_x$ which for $x\in\mathcal X$ are block
+diagonal with blocks $T_x=\psi'R_{0,x}$ and $\mathrm{cyc}^{-e}$
+(\leanname{exists_blockDiagonal_lattices}, from the trace identity (5) and the uniqueness of
+lattices of a main summand); a twisted lattice at $\pi$ with normalised Selmer length at most
+$\mathrm{sel}$; the bound for the odd classes; polynomials $H'$ over $\cO$; the classes of
+Lemma~\ref{lem:p9-defects}(2).
+\item Theorem~\ref{thm:p9-ribetlemma} is applied over $\cO$ with $G=\Gamma_\fE$, the family $u'$,
+the characters $\xi_e=\mathrm{cyc}^{-e}$, $p=\ell^{\nu}$, the doubled families
+$\tau_{(j,\pm)}$, $\varphi_{(j,\pm)}$ (the elements and their conjugate inverses;
+\leanname{isTraceIdeal_withConjInv}, \leanname{IsTraceIdeal.of_isLatticeIn}), $a=g_0$ and
+$C=\ell^{\hgap\cdot h}$. Hypothesis (2) there is the twisted lattice: $\gamma_x$ acts on $T_x$ by
+the scalar $\zeta'$ with $\zeta'-1$ a unit and is in inertia off $\ell$, where the cyclotomic
+character is trivial. Hypothesis (4) is field (c) of the triangle.
+\item Hypothesis (5): by Lemma~\ref{lem:p9-ribet-selmer}(2) and Lemma~\ref{lem:p9-defects}(1),
+$\mathsf b_0=\mathrm{loss}_T+\mathrm{crystallineSelmerLength}$
+(\leanname{exists_length_le_loss_add_crystallineSelmerLength}).
+\item Hypothesis (6): tame relations at the places of\/ $Q$, where $(X-\psi)(X-1)$ kills inertia by
+(4), and above $\Mlev$, where a power dividing $\#\GL_{rt}$ does
+(\leanname{exists_tame_relations}); this is where $2t'\cdot\mathrm{ram}$ enters, through
+$v(o_w(1))$.
+\item Hypothesis (7): by Proposition~\ref{prop:p9-trianglecost}, with cost
+$\mathsf b_e=\mathrm{crystallineColength}(\cO(-e),u',\nu)+\len\,\mathrm{shaOdd}$
+(\leanname{hasTriangleCost_of_isCharacterCocycle}); the detecting set is $g_0$, the test points of
+the triangle and the $\tau_{(j,\pm)}$, of cardinality at most $2(\#J+\#s+1)$.
+\item The bound of Theorem~\ref{thm:p9-ribetlemma} is converted to normalised lengths: $\mathsf
+b_0$ and the colengths of the $\cO(-e)$ sum to at most
+$\mathrm{sel}+\abs{\mathsf r}\,\mathrm{localDefectBound}$ by step 3 and
+Lemma~\ref{lem:p9-defects}(2); the odd classes give $t\,v_\ell(X_{\mathrm{odd}})$; the terms with
+$v(C)$ are bounded through $(\#J+\#s+1)\hgap\, h\le(\hgap)^{22}h$ and $h\le v_\ell(\#\GL_{rt})$
+(\leanname{mul_padicValNat_add_le_add_denominatorError}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{definition}\lean{Selmer.IsLiftGenerator}{New/Congruences/FirstOrder/DenominatorBound}\label{lean:IsLiftGenerator}
+\label{def:p9-liftgenerator}
+Let $\tw$ be a twist, $O$ a descent pair, $e$ an element of the group algebra of\/
+\leanname{O.ChosenGL}, $Z$ a subspace of\/ \leanname{O.FormV}, $\mathrm{sel}\in[0,\infty]$ and
+$y$ in \leanname{O.FormV}. Then $y$ is a \emph{lift generator} if: $y\in Z$; there are labels $c$
+such that $y$ is in the range of\/ $\Pi_c$, $O$ with $c$ is a lift setting for $\tw$, and the
+range of\/ $\Pi_c$ is contained in the range of the action of $e$; and there is a system
+$\mathbf z$ with \leanname{O.HasLiftHeckePolynomial}$(y,\mathbf z)$ for which there exist a
+representation $R$ of rank $\mathsf r$ and a descent pair $V$ with the same index types such that
+\leanname{IsMainSummand}$(V,\mathbf z,R)$, $\mu_O=\mu_V\cdot\tw$, and there are $\gamma$, $\zeta$
+with \leanname{HasDivisibleSelmerLengthLe}$(\psi_\tw,R,Q_\tw,\gamma,\zeta,\mathrm{sel})$.
+\end{definition}
+
+\begin{theorem}\lean{Selmer.exists_operator_ellVal_le_liftValuationBound}{New/Congruences/FirstOrder/DenominatorBound}\label{lean:exists_operator_ellVal_le_liftValuationBound}
+\label{thm:p9-operator}
+Let $\tw$ be a twist and $\mathrm{ram},\mathrm{sel}\in[0,\infty]$ with
+\leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q_\tw,\psi_\tw,\mathrm{ram})$ and
+$\mathrm{sel}\ne\infty$. Let $O$ be a descent pair, $e$ an element of the group algebra of\/
+\leanname{O.ChosenGL} and $Z$ a subspace of\/ \leanname{O.FormV} contained in the span of the lift
+generators for $(\tw,O,e,Z,\mathrm{sel})$. Then there exists $\Lambda\in\End_\C(Z)$ such that:
+$\Lambda$ preserves the Hecke eigenspaces \textup{(}\leanname{PreservesHeckeEigenspaces}\textup{)};
+every eigenvalue $\mu$ of\/ $\Lambda$ satisfies
+$v_\ell(\iota_\ell\mu)\le\mathrm{liftValuationBound}(O,\mathrm{ram},\mathrm{sel})$; and for every
+form $y$ that is integral at $\iota_\ell$ and orthogonal to the false lifts for $(e,Z^{\perp})$
+\textup{(}\leanname{O.IsOrthogonalToFalseLifts}\textup{)}, $\Lambda(\mathrm{pr}_Zy)$ is integral at
+$\iota_\ell$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item Choose a basis $(\omega_k)$ of $Z$ consisting of lift generators. For each $k$ an operator
+$G_k$ on forms is constructed that acts by a scalar on every lift generator, with scalar of
+valuation at most the bound on $\omega_k$, and that maps the projections $\mathrm{pr}_Zy$ of the
+forms $y$ of the statement to integral forms
+(\leanname{exists_linearMap_eq_smul_mem_integralForms}).
+\item Construction of $G_k$. Let $c$ be labels of $\omega_k$ and $x_0$ its eigensystem.
+Proposition~\ref{prop:p9-baselevel} gives base data $B$ containing the range of $\Pi_c$, with all
+representations $\eta_O\cdot x.\mathrm{galRep}$ of a type and quadratic on inertia above $Q_\tw$.
+An element $g_1$ generating the image of the cyclotomic character with
+$\mathrm{cyc}(g_1)^{a}-1\mid\ell^{h}$, $h\le v_\ell(\#\GL_{rt})$, is taken
+(\leanname{exists_cyclotomicChar_pow_sub_one_dvd}); Theorem~\ref{thm:p9-triangle} with
+$y=\hgap$ and $N=\qo d$, applied to the set $W$ of Frobenius data at which the root chains of
+Proposition~\ref{prop:p9-rootchain} exist, gives for each $\nu$ Taylor--Wiles places in a triangle,
+off the level, with root chains for the eigensystems that are congruent to $x_0$ and are
+\emph{weak lifts} ($1$ is a root of every characteristic polynomial)
+(\leanname{exists_taylorWilesPlaces_hasRootChain}). For the eigensystems of the empty level that
+are not weak lifts, finitely many elements $g_k$ and values $\lambda_k$ separate them:
+$\prod_k(\lambda_k-\det(1-N_x(g_k)))=0$
+(\leanname{exists_prod_sub_det_one_sub_eq_zero}). With $\nu$ large,
+Theorem~\ref{thm:p9-topcoeff}(2) applies, its Ribet hypothesis being
+Theorem~\ref{thm:p9-ribetcolumns} (through \leanname{exists_isCommonRibetElement_ellVal_le}, with
+$m=(\#\GL_{rt})^{2}$), and gives a function $s$ on eigensystems
+(\leanname{exists_ellVal_le_and_diagOp_mem_ellIntegralForms}). $G_k$ is $(\#\GL_{rt})^{2}$ times the diagonal operator
+of $s$ composed with $\Pi_c$. The forms $l=\Pi_cy$ and $y'=\mathrm{pr}_Zy$ satisfy conditions (a) and
+(b) of Theorem~\ref{thm:p9-topcoeff}(2): their difference is a combination of forms that are not
+lifts, because $y$ is orthogonal to the false lifts
+(\leanname{typeProjection_sub_starProjection_mem_of_isOrthogonalToFalseLifts}), and the forms in
+the span of the generators belong to the systems of $\mathcal X$.
+\item The set of operators on $Z$ with the integrality property is a module over the valuation
+ring. An integral combination of the diagonal operators of the $G_k$ in the basis $(\omega_k)$ is
+found whose $k$-th diagonal entry has norm at least that of the entry of $G_k$
+(\leanname{Selmer.exists_diagonal_mem_norm_ge}); this is $\Lambda$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Denominator bound]\lean{Selmer.exists_operator_det_clearingBound}{New/Congruences/FirstOrder/DenominatorBound}\label{lean:exists_operator_det_clearingBound}
+\leanalso{Selmer.denominatorLe_clearingBound}{New/Congruences/FirstOrder/DenominatorBound}\label{lean:denominatorLe_clearingBound}
+\label{thm:p9-denominator}
+Let $\tw$ be a twist with
+\leanname{IsAuxTwist}$(\mathrm{badPlaces}(\Dat,\ell),Q_\tw,\psi_\tw,e^{\mathrm{tw}}_\ell)$, $O$ a
+descent pair, $e$ an element of the group algebra of\/ \leanname{O.ChosenGL}, and $Z$ a subspace
+of\/ \leanname{O.FormV} contained in the span of the lift generators for
+$(\tw,O,e,Z,e^{\mathrm{tw}}_\ell)$.
+\begin{enumerate}
+\item There exists $\Lambda\in\End_\C(Z)$ such that
+$\exp\bigl(-\dim_\C Z\cdot(\abs{\mathsf r}\cdot(\clr\log\ell))\bigr)\le
+\norm{\iota_\ell\det\Lambda}$; for every $y'$ integral at $\iota_\ell$ and orthogonal to the false
+lifts for $(e,Z^{\perp})$, $\Lambda(\mathrm{pr}_Zy')$ is integral at $\iota_\ell$; and for such
+$y'$ and every $y$ that is integral at every homomorphism $\C\to\C_\ell$
+\textup{(}every \leanname{PadicPlace ℓ}\textup{)},
+$\norm{\iota_\ell\inner{y}{\Lambda(\mathrm{pr}_Zy')}}\le1$.
+\item For $\iota$ an isomorphism for $\ell$ given as an explicit argument:
+\leanname{Selmer.DenominatorLe}$(\iota,O,e,Z,\clr\log\ell)$ holds. \notread{By the docstring,
+$\psi_\tw$ in the hypotheses is the avatar formed with this $\iota$.}
+% G049.80 is marked INFERRED: the binder (ι : PadicIso ℓ) is explicit and the instance used by
+% ϑ.invAvatar and IsLiftGenerator is found by elaboration; the Lean text was reopened
+% (DenominatorBound.lean:1321) and shows only the explicit binder.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) If all generators vanish, $Z=0$ and $\Lambda=1$. Otherwise a generator gives a lift setting, so
+$1\le\abs{\mathsf r}\le r$ and $t_O\le t$. Let $\Lambda_0$ be the operator of
+Theorem~\ref{thm:p9-operator} for $\mathrm{ram}=\mathrm{sel}=e^{\mathrm{tw}}_\ell$ and
+$\Lambda=\#\GL_{rt}\cdot\Lambda_0$. Each eigenvalue of $\Lambda$ has valuation at most
+$v_\ell(\#\GL_{rt})+\mathrm{liftValuationBound}\le\abs{\mathsf r}\clr$, and $\Lambda_0$ is
+diagonalisable on $Z$, which gives the determinant
+(\leanname{exp_le_norm_det_smul_of_ellVal_le}). The pairing: the Petersson product of two forms
+integral at all places above $\ell$ becomes integral after multiplication by the orders of the
+stabilisers, which divide $\#\GL_{rt}$ (\leanname{D.card_classAut_dvd_chosenGroupOrder}); this is
+the reason for the factor. (2) The three conclusions of (1) are the three parts of
+Definition~\leanref{Selmer.DenominatorLe}.
+\end{proof}

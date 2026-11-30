@@ -1,0 +1,19 @@
+\subsection*{What the part exports}
+To the determinant (Theorem~C): Theorem~\leanref{exists_isRegularFamily}, and nothing else. To the
+heights of twisted values in the part on one lift: the predicates of
+Definitions~\ref{def:p9-twisterror}--\ref{def:p9-mainsummand}
+(\leanname{Selmer.IsConjSelfDual}, \leanname{Selmer.IsMainSummandLike},
+\leanname{Selmer.IsMainSummand}, \leanname{Selmer.IsLiftSetting}, \leanname{Selmer.HasLiftTrace},
+\leanname{Selmer.IsRepOfType}, \leanname{Selmer.HasDivisibleSelmerLengthLe}) and the numbers
+$e^{\mathrm{tw}}_\ell$ and $\clr$. Inside the part, Subsections
+\ref{ssec:p9-conclusion}--\ref{ssec:p9-denominator} use from
+Subsections~\ref{ssec:p9-twisting}--\ref{ssec:p9-lifting} the twisting theorem
+(Theorem~\ref{thm:p9-twisting}), the local loss (Theorem~\ref{thm:p9-localloss},
+Proposition~\ref{prop:p9-cryscount}) and, through these, the descent
+(Theorem~\ref{thm:p9-descent}) and the cup exponents (Theorem~\ref{thm:p9-cupbounds}). The inputs
+from the library on which the part rests are the Galois representations attached to eigenforms
+with their local compatibility in the form of Input~\leanref{GaloisRep.sphericalCompat_std}, the
+bound for the odd classes of Input~\leanref{exists_length_shaOdd_le}, Chebotarev's theorem and the
+Artin map, the relation settings of \leanfile{Lib/ClassField/GreenbergWiles}, crystalline local
+duality, and the Kisin modules over a Kummer chart.
+\par\endgroup

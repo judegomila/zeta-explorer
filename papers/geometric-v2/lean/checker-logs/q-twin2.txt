@@ -1,0 +1,12 @@
+cmp-build|32|4|/work/grh-lean/grh|mkdir -p /checkers/build && lake env lean -o /checkers/build/Challenge.olean Challenge.lean; echo "rc Challenge $?"; lake env lean -o /checkers/build/ChallengeTwin.olean /checkers/challenge/ChallengeTwin.lean; echo "rc ChallengeTwin $?"; lake env lean -o /checkers/build/ChallengeNeg.olean /checkers/challenge/ChallengeNeg.lean; echo "rc ChallengeNeg $?"; ls -l /checkers/build
+cmp-grh|48|4|/work/grh-lean/grh|lake env bash -c "LEAN_PATH=\$LEAN_PATH:/checkers/build lean --run /checkers/stmtcompare.lean Challenge Main -"
+cmp-twin|48|4|/work/twin|lake env bash -c "LEAN_PATH=\$LEAN_PATH:/checkers/build lean --run /checkers/stmtcompare.lean ChallengeTwin TwinLadder TwinLadder"
+cmp-neg|48|4|/work/grh-lean/grh|lake env bash -c "LEAN_PATH=\$LEAN_PATH:/checkers/build lean --run /checkers/stmtcompare.lean ChallengeNeg Main -"
+twin-leanchecker-TwinLadder|64|24|/work/twin|lake env leanchecker TwinLadder
+twin-paranoid-TwinLadder|64|24|/work/twin|lake env leanchecker-paranoid TwinLadder
+twin-nanoda|64|24|/work/twin|nanoda_bin /checkers/cfg/nanoda-twin.json
+twin-conleche|64|24|/work/twin|con-leche --verified --jobs=24 --progress=20000 /checkers/exports/twin.ndjson
+twin-conron|64|16|/work/twin|con-ron --verified --jobs=16 --progress=20000 /checkers/exports/twin.ndjson
+twin-leanchecker-fromexport|64|24|/work/twin|leanchecker --from-export /checkers/exports/twin.ndjson
+twin-lean4lean-TwinLadder|64|24|/work/twin|lake env lean4lean TwinLadder
+twin-leanchecker-fresh|64|4|/work/twin|lake env leanchecker --fresh -v TwinLadder

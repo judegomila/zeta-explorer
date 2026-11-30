@@ -1,0 +1,1 @@
+twin-identify|16|2|/work/twin|bash /checkers/identify.sh /checkers/exports/twin.ndjson

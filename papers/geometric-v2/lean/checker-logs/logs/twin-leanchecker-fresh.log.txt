@@ -1,0 +1,16 @@
+LABEL twin-leanchecker-fresh
+CWD /work/twin
+CMD lake env leanchecker --fresh -v TwinLadder
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T04:26:58Z
+----- output
+replaying TwinLadder with --fresh
+----- end
+EXIT 0
+END 2026-11-30T05:10:33Z
+WALL_SECONDS 2615.4
+CGROUP_MEMORY_PEAK_BYTES 3149197312
+CGROUP_FINAL_anon 1196032
+CGROUP_FINAL_file 7213056
+CPU_USAGE usage_usec 2602782618
+UNIT rh-twin-leanchecker-fresh-1130042657 systemd_MemoryPeak=16162816

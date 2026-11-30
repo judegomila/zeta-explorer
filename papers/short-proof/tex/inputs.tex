@@ -1,0 +1,798 @@
+% inputs.tex -- Section 0: Inputs from the library (folder src/Lib).
+% The section heading and the label sec:inputs are set by main.tex.
+% Every statement below was transcribed from the Lean file named with it; sentences taken from
+% GUIDE.md, INDEX.md, head notes or docstrings stand inside \notread.
+\emergencystretch=10em
+
+The folder \leanfile{Lib} of the development (495 files; 285,088 lines, of which 177,492 are
+neither blank nor comment) holds results
+that the repository classes as known in the literature and missing from Mathlib; it imports
+nothing from the folder \leanfile{New}. This document does not expound that folder. The
+present section lists what the argument of Sections~\ref{sec:p1}--\ref{sec:p10} takes from it:
+first the statements that are cited by number in those sections, each in the form that the
+Lean declaration has, then a table of the theories by folder.
+
+Three conventions hold in this section.
+\begin{enumerate}
+\item A statement is headed ``Input'' or ``Definition'' and carries its Lean name and file. It
+ is stated as the Lean declaration reads. The form is often weaker than, or differently
+ phrased from, the theorem of the literature that carries the same name; no comparison of a
+ Lean statement with a published theorem is asserted here.
+\item A source is given as ``cited by the repository'': it is the entry of the file
+ \leanfile{INDEX.md} or of the head note of the Lean file. The repository's file
+ \leanfile{REFERENCES.md} records which citations its authors compared with the sources.
+\item The library uses its own definitions of the objects involved (its own cohomology
+ groups, Galois representations, automorphic forms as functions on adelic points, Weil
+ representation). Whether such a definition agrees with the standard object is a separate
+ question for each definition, and this document does not answer it. What the Lean kernel
+ certifies is that the statements below, as formulated, suffice where the folder
+ \leanfile{New} consumes them.
+\end{enumerate}
+The following Mathlib declarations are cited by name in proofs of later sections; the Mathlib
+source is not part of the repository, and where their content is described the description is
+marked: \leanname{RiemannHypothesis}, \leanname{DirichletCharacter.LFunction_ne_zero_of_one_le_re},
+\leanname{DirichletCharacter.LFunction_changeLevel}, \leanname{riemannZeta_def_of_ne_zero},
+\leanname{completedRiemannZeta_one_sub}, \leanname{Gammaℝ_eq_zero_iff},
+\leanname{LinearMap.normDet}, \leanname{LinearMap.normDet_sq}, \leanname{rootDiscr},
+\leanname{PadicAlgCl}.
+
+% =====================================================================
+\subsection{Analytic number theory}\label{ssec:p0-analytic}
+
+Folder \leanfile{Lib/Analytic} (10 files, 3,545 lines), with the characters of
+\leanfile{Lib/General/NumberTheory/ImaginaryQuadraticField}. For a prime $d$, $\chiK$
+(\leanname{chiK d}) is the quadratic character of $\Z/d$; for a Dirichlet character $\xi$
+modulo $N$, \leanname{quadTwist ξ d} is the product of $\xi$ and $\chiK$ as a character modulo
+$N\cdot d$; and $\Lent(s,\chi)$ (\leanname{entireL χ}) is $L(s,\chi)$ for $\chi\ne1$ and
+Mathlib's \leanname{LFunctionTrivChar₁} for $\chi=1$.
+
+\begin{definition}\lean{IsPolar}{Lib/Analytic/EntireLFunction}\label{def:p0-polar}
+Let $E\colon\R\to\R$ and $r\colon\C\to\C$. The pair is \emph{polar} (\leanname{IsPolar E r}) if
+$E$ is measurable and there exist a real $C$ and a function $\Phi\colon\C\to\C$, meromorphic in
+the sense of Mathlib's \leanname{Meromorphic}, such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\abs{E(v)}\le C\,e^{v}$ for all real $v\ge0$;
+\item $\Phi(s)=\int_{v>0}E(v)\,e^{(1-s)v}\,dv$ for all $s$ with $2<\re s$;
+\item for every $\rho\in\C$ with $0<\re\rho$: $(z-\rho)\,\Phi(z)\to r(\rho)$ as $z\to\rho$,
+ $z\ne\rho$.
+\end{enumerate}
+\end{definition}
+
+\begin{libinput}[Landau's lemma for polar functions]\lean{IsPolar.landau}{Lib/Analytic/Landau}
+Let $E$, $r$ be polar, and let $\beta$ be a real number with $0<\beta$. Suppose that
+$0\le\re r(x)$ for every real $x>\beta$, and that $E(v)\le e^{(\beta-1)v}$ for all sufficiently
+large real $v$. Then $r(\rho)=0$ for every $\rho\in\C$ with $\beta<\re\rho$.
+\end{libinput}
+
+\noindent Cited by the repository: Montgomery and Vaughan, \emph{Multiplicative Number Theory
+I} (2007), Lemma~15.1; Widder, \emph{The Laplace Transform} (1941), II Theorem~5b.
+
+\begin{libinput}[Choice of the prime]%
+\lean{exists_entireL_quadTwist_ne_zero}{Lib/Analytic/QuadraticTwist}
+Let $N\ne0$ be a natural number, $\beta$ and $H$ real numbers with $1/2<\beta$, and $a$ a unit
+of $\Z/N$. Suppose that every prime $d$ with $d=a$ in $\Z/N$ satisfies $d\bmod8=7$ and is
+coprime to $N$. Then there exists a prime $d$ with $d=a$ in $\Z/N$ such that for every
+Dirichlet character $\xi$ modulo $N$ and every $s\in\C$ with $\beta\le\re s$ and
+$\abs{\im s}\le H$:
+\[\Lent\bigl(s,\ \text{\leanname{quadTwist ξ d}}\bigr)\ne0 .\]
+\end{libinput}
+
+\noindent \notread{The guide calls this ``the choice of $d$, a zero-density count from
+P\'olya--Vinogradov''; the index describes the form proved as ``a weak density bound for the
+twists of the characters of a fixed modulus, by a smoothed mean square of Jacobi symbol
+sums''; by the docstring the bound on bad primes is played against the divergence of
+$\sum\log p/p$ over the class.} Cited by the repository: Jutila, Acta Arith.~27 (1975);
+Heath-Brown, Acta Arith.~72 (1995).
+
+\begin{libinput}[Tauberian theorem]%
+\lean{eventually_abs_le_inv_pow_of_transform}{Lib/Analytic/PrimeNumberTheorem/Tauberian}
+Let $R\colon\R\to\R$, $F\colon\C\to\C$, $L\in\R$ and $A\in\N$. Suppose:
+\begin{enumerate}
+\item $R$ is measurable;
+\item $\abs{R(v)-R(u)}\le L\cdot(v-u)$ for all real $u,v$ with $0\le u\le v\le u+1$;
+\item $(F(s)-F(1))/(s-1)=\int_{v>0}R(v)\,e^{(1-s)v}\,dv$ for all $s$ with $2<\re s$;
+\item for all sufficiently large real $l$ and all $s\in\C$ with $1-1/l^{A}\le\re s$ and
+ $\norm{s}\le e^{l}$: $F$ is complex differentiable at $s$ and $\norm{F(s)}\le l^{A}$.
+\end{enumerate}
+Then for every natural number $B$: $\abs{R(u)}\le1/u^{B}$ for all sufficiently large real $u$.
+\end{libinput}
+
+\begin{libinput}[Zero-free region for a fixed character]%
+\lean{eventually_norm_logDeriv_entireL_le}{Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion}
+Let $N\ne0$ and $\chi$ a Dirichlet character modulo $N$. For all sufficiently large real $l$
+and all $s\in\C$ with $1-1/l^{25}\le\re s$ and $\norm{s}\le e^{l}$:
+\[\Lent(s,\chi)\ne0\qquad\text{and}\qquad
+\Bigl\lVert\frac{\Lent(\cdot,\chi)'}{\Lent(\cdot,\chi)}(s)\Bigr\rVert\le2\,l^{25}.\]
+\end{libinput}
+
+\noindent The modulus is fixed and the region has the shape $\re s\ge1-(\log\abs{s})^{-25}$.
+Cited by the repository: Montgomery and Vaughan, loc.\ cit., Section~6.2 for the first of the
+last two inputs and Chapter~11 for the second; \notread{the index calls the region ``the crude form with a power
+of the logarithm that the 3-4-1 inequality gives directly''.}
+
+\begin{libinput}[Primes in a progression with logarithm in a window]%
+\lean{exists_prime_modEq_one_log_mem}{Lib/Analytic/Primes}
+Let $M\ne0$ and $A$ be natural numbers with $4\mid M$. For all sufficiently large real $W$,
+for every natural number $k$ with $1<k$ and $M^{k}\le W^{A}$, and for every real
+$U\in[W,W^{A}]$, there exists a prime $p\equiv1$ modulo $M^{k}$ with $\log p\in[U,U+W]$.
+\end{libinput}
+
+\noindent \notread{By the docstring this is a consequence of the Siegel--Walfisz theorem,
+proved in the file directly by Newman's contour method.} Cited by the repository: Montgomery
+and Vaughan, loc.\ cit., Corollary~11.19.
+
+\begin{libinput}[Symmetry of the zeros]%
+\lean{gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero}{Lib/Analytic/ZeroSymmetry}
+Let $N\ne0$, $\chi$ a Dirichlet character modulo $N$ and $s\in\C$ with $\re s\ne0$, $s\ne1$
+and $L(s,\chi)=0$. Then Mathlib's \leanname{χ.gammaFactor} vanishes at $s$, or
+$L(1-s,\chi^{-1})=0$.
+\end{libinput}
+
+\noindent The character need not be primitive. \notread{By the docstring the statement
+follows from the functional equation of the primitive character inducing $\chi$, and Mathlib
+gives the gamma factor the value $0$ at its poles.} Cited by the repository: Montgomery and
+Vaughan, loc.\ cit., Corollaries~10.3 and~10.8.
+
+% =====================================================================
+\subsection{Linear algebra and algebraic numbers}\label{ssec:p0-linear}
+
+Folder \leanfile{Lib/General} (28,299 lines). The files
+\leanfile{Lib/General/LinearAlgebra/GramDeterminant} and
+\leanfile{Lib/General/LinearAlgebra/MinorProducts} give three statements on Gram
+determinants.
+
+\begin{libinput}\lean{det_gram_comp}{Lib/General/LinearAlgebra/GramDeterminant}%
+\leanalso{norm_det_formGram_le}{ibid.}%
+\leanalso{fischer_det_inequality}{Lib/General/LinearAlgebra/MinorProducts}
+\begin{enumerate}
+\item Let $W$ and $H$ be complex inner product spaces, $W$ finite-dimensional, $S$ a finite
+ type, $u\colon W\to H$ a $\C$-linear map and $x\colon S\to W$ a family with
+ $\dim_\C W=\#S$. Then
+ $\det\Gram(u\circ x)=(\text{\leanname{normDet}}\,u)^{2}\cdot\det\Gram(x)$, where $\Gram$ is
+ Mathlib's Gram matrix and \leanname{normDet} is Mathlib's
+ \leanname{LinearMap.normDet}, \notread{the square root of $\det(u^{*}u)$}.
+\item Let $I$ be a finite type, $G$ a positive semidefinite complex $I\times I$ matrix, $n$ a
+ natural number, $v_0,\dots,v_{n-1}\in\C^{I}$ and $h$ a real number with
+ $\re(\bar v_i\cdot G\,v_i)\le e^{h}$ for every $i$. Then the matrix
+ $\text{\leanname{formGram}}\ G\ v=(\bar v_i\cdot G\,v_k)_{i,k}$ satisfies
+ $\norm{\det(\text{\leanname{formGram}}\ G\ v)}\le e^{n\cdot h}$.
+\item Let $\mathsf m$, $\mathsf n$ be finite types and $z$ a positive semidefinite complex
+ matrix on $\mathsf m\oplus\mathsf n$ with diagonal blocks $z_{11}$, $z_{22}$. Then
+ $\norm{\det z}\le\norm{\det z_{11}}\cdot\norm{\det z_{22}}$.
+\end{enumerate}
+\end{libinput}
+
+\noindent (2) is Hadamard's inequality and (3) Fischer's inequality in the wording of the
+docstrings.
+
+\begin{libinput}\lean{isAlgebraic_of_norm_complexToCp_le}%
+{Lib/General/NumberTheory/PadicLimitsValuation}
+Let $\ell$ be a prime, $x\in\C$ and $c\in\R$. If
+$\norm{\io(x)}\le c$ in $\Cp[\ell]$ for every ring isomorphism $\io\colon\C\cong\Qlbar$
+\textup{(}Mathlib's \leanname{PadicAlgCl}; the norm is that of the image under
+\leanname{complexToCp}\textup{)}, then $x$ is algebraic over $\Q$.
+\end{libinput}
+
+% =====================================================================
+\subsection{Elliptic curves with complex multiplication}\label{ssec:p0-cm}
+
+Folder \leanfile{Lib/CM} (8,818 lines): sigma and theta functions, the formal group,
+integrality, conjugate curves, and a formula of Chowla--Selberg type.
+
+\begin{definition}\lean{CMLattice}{Lib/CM/Sigma/Basic}%
+\leanalso{CMLattice.θ}{ibid.}
+\begin{enumerate}
+\item For a natural number $d$, a \emph{CM lattice for $d$} is a term $C$ of the structure
+ \leanname{CMLattice d}: a period pair with lattice $\Lambda\subset\C$, a point $t\in\C$ and a
+ number $a_1\in\C$ with: $g_2=12\,\wp(t)^{2}-4$; $2t\in\Lambda$; $t\notin\Lambda$;
+ $a_1^{2}=12\,\wp(t)$; and, if $d\ne0$, $\Lambda$ is stable under multiplication by the image
+ in $\C$ of the ring of integers of $\Q(\sqrt{-d})$ \textup{(}\leanname{quadInt d}\textup{)},
+ and neither $\omega t$ nor $\bar\omega t$ lies in $\Lambda$, where $\omega=(1+i\sqrt d)/2$.
+\item $\theta_C(z)=(T_t\sigma)(z)/(T_t\sigma)(0)$, where $\sigma$ is the sigma function of the
+ lattice and $T_t$ is \leanname{C.twistedTranslate 1 C.t}, \notread{the translation by $t$
+ twisted by the factor $\exp(-\pi(z\bar t+\abs{t}^{2}/2)/A)$, $A$ the area of $\Lambda$.}
+\end{enumerate}
+\end{definition}
+
+\begin{libinput}[Chowla--Selberg, with a unit]%
+\lean{CMLattice.chowla_selberg}{Lib/CM/ChowlaSelberg}
+Let $d$ be a prime with $d\bmod8=7$ \textup{(}class \leanname{PrimeSevenModEight d}\textup{)}
+and $C$ a CM lattice for $d$. There exists $u\in\C$ such that
+\begin{enumerate}
+\item $\norm{\io_p(u)}=1$ for every prime $p$ and every $p$-adic place $\io_p\colon\C\to\Cp$
+ \textup{(}class \leanname{PadicPlace p}\textup{)}; and
+\item for every automorphism $\sigma$ of $\C$ over the field \leanname{QuadField d},
+ \[\area\bigl(C^{\sigma}\bigr)\cdot\norm{\sigma u}^{2}=\pi\cdot e^{\cCS}\cdot\frac{2\pi}{\sqrt d},\]
+ where $C^{\sigma}$ is \leanname{C.galConjugate σ} and
+ $\cCS=\text{\leanname{chowlaSelbergConst d}}=\gamma-\re\bigl(\Lent(\cdot,\chi_0)'/
+ \Lent(\cdot,\chi_0)\bigr)(1)$ with $\gamma$ Euler's constant and
+ $\chi_0=\text{\leanname{quadTwist 1 d}}$ formed at the modulus $1$.
+\end{enumerate}
+\end{libinput}
+
+\noindent The lattice $C^{\sigma}$ is a chosen CM lattice attached to $\sigma$; its
+properties are lemmas of \leanfile{Lib/CM/ConjugateCurve}. Cited by the repository: Selberg
+and Chowla, J.~reine angew.\ Math.~227 (1967); Gross, \emph{On the periods of abelian
+varieties} (2020).
+
+% =====================================================================
+\subsection{Jets}\label{ssec:p0-jets}
+
+Folder \leanfile{Lib/GLn} (8,353 lines): Schur modules, jets and branching for polynomial
+representations of $\GL_n$.
+
+\begin{definition}\lean{jet}{Lib/GLn/SchurModule/Basic}%
+\leanalso{schurJet}{Lib/Weil/Construction/ThetaJets}
+\begin{enumerate}
+\item For a commutative ring $R$ and a type $\sigma$ of variables, \leanname{jet} is the
+ $R$-bilinear pairing of polynomials with formal power series in the variables $\sigma$
+ determined by
+ $\text{\leanname{jet}}(x^{\mathsf d},F)=\bigl(\prod_{j}\mathsf d_j!\bigr)\cdot
+ (\text{coefficient of }x^{\mathsf d}\text{ in }F)$ on monomials; that is,
+ $\text{\leanname{jet}}(P,F)=P(\partial)F(0)$.
+\item For a finite type $\Phi$, a commutative ring $R$, finite types $\mathsf n'$,
+ $\mathsf n$ and $\kappa\colon\Phi\to\N\to\N$, \leanname{schurJet κ} is the $R$-linear map
+ from power series in the variables $\Phi\times\mathsf n'\times\mathsf n$ to matrices indexed
+ by \leanname{WeylIndexFamily} for $\mathsf n'$ and for $\mathsf n$, which sends $F$ to the
+ matrix of the jets $\text{\leanname{jet}}(P,F)$, $P$ running through the entries of the
+ matrix \leanname{schur κ} at the matrices of variables.
+\end{enumerate}
+\end{definition}
+
+\noindent Here $\kappa(\tau,h)$ is the number of columns of height $h$ at $\tau$, in the
+wording of the file.
+
+% =====================================================================
+\subsection{The Weil representation}\label{ssec:p0-weil}
+
+Folder \leanfile{Lib/Weil} (34,175 lines): the Weil representation of the library, theta
+kernels and lifts, Fock and mixed models, periods along a grading, vanishing of descents. The
+field $\fE$ is a CM field with a chosen CM type (class \leanname{CMType E}); a hermitian
+space is a term $V$ of \leanname{Space E n s} with index type $\mathsf n$ and signs $s$;
+$\mathcal S(V)$ is the library's space of data.
+
+\begin{definition}\lean{WeilData}{Lib/Weil/Construction/WeilData}
+\emph{Weil data} on $\fE$ (class \leanname{WeilData E}) consist of:
+\begin{enumerate}
+\item a primitive root of unity of order $5040$ in $\fE$ \textup{(}class
+ \leanname{HasPrimitiveRoot5040 E}\textup{)};
+\item a splitting character \textup{(}class \leanname{SplittingChar E}\textup{)}: a Hecke
+ character $\upsilon$ of $\fE$ with $\upsilon(\bar x)=\upsilon(x)^{-1}$ for all ideles $x$ and
+ $\upsilon(x)=\prod_{w\mid\infty}x_w/\abs{x_w}$ whenever the finite part of $x$ is a unit of
+ the ring of integral finite adeles;
+\item an element $\jmath\in\fE$ with $\bar\jmath=-\jmath$ and $\im\cmPhi{w}(\jmath)>0$ at
+ every infinite place $w$, such that $(1-\jmath^{-1})/2$ is integral over $\Z$;
+\item a finite idele $\alpha$ such that at every finite place $w$ the valuation of
+ $\jmath\alpha\bar\alpha$ is the one prescribed by the multiplicity of $w$ in the different
+ of $\fE$ over $\Q$ \textup{(field \leanname{self_dual})};
+\item $\upsilon=-1$ on the chosen uniformiser of every finite place $w$ with $\bar w=w$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Space.vacElem}{Lib/Weil/Construction/AdelicRepresentation}%
+\leanalso{finHeisenbergOp}{ibid.}%
+\leanalso{IsThetaFunction}{Lib/Weil/Construction/ThetaDictionary}
+Let $V$ be a hermitian space over $\fE$ with Weil data.
+\begin{enumerate}
+\item The \emph{vacuum} $\mathrm{vac}_V\in\mathcal S(V)$ is \leanname{V.vacElem}, the element
+ \leanname{IsVacuum.vacElem} of the model; \notread{the Gaussian times the indicator of the
+ twisted lattice.}
+\item For a finite adelic vector $x\colon\mathsf n\to\Af$ the operator
+ \leanname{finHeisenbergOp x} on $\mathcal S(V)$ is
+ $\text{\leanname{stdLattice.semichar}}(x)\cdot\varrho_V(\mathrm{fin}(x))$, where $\varrho_V$
+ is the Heisenberg representation of the library and $\mathrm{fin}(x)$ is
+ \leanname{finVec x}.
+\item For a subgroup $Y$ of $\fE^{\mathsf n}$, a function
+ $F\colon\C^{\{w\mid\infty\}\times\mathsf n}\to\C$ is a \emph{theta function for $Y$}
+ \textup{(}\leanname{IsThetaFunction Y F}\textup{)} if $F$ is complex differentiable
+ everywhere and \leanname{signedShift γ F}${}=F$ for every $\gamma\in Y$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{DescentsVanish}{Lib/Weil/Periods/DescentVanishing}
+Let $W$, $V$ be hermitian spaces over $\fE$, $a$ a character \textup{(}a term of
+\leanname{AutChar E}\textup{)}, $A$ a set of finite places and $Y$ a complex function on the
+adelic group of $V$. Then \leanname{DescentsVanish W V a A Y} holds if for every datum
+$f\in\mathcal S(\Hom(W,V))$ with $\text{\leanname{projOn}}\ A\ f=f$ the lift of $Y$ by the
+swapped kernel \leanname{(pairThetaKer W V a 1).swap} with the datum $f$ is zero.
+\end{definition}
+
+% =====================================================================
+\subsection{Siegel--Weil and Rallis formulas}\label{ssec:p0-siegelweil}
+
+Folder \leanfile{Lib/SiegelWeil} (14,943 lines). In this subsection $\mathsf S$ and
+$\mathsf T$ are hermitian spaces over $\fE$ with index types $\mathsf n$ and $\mathsf m$ and
+signs $s$ and $t$, $\fE$ carries Weil data, and $L^{A}(\nu,\cdot)$ is \leanname{ν.L A}.
+
+\begin{definition}\lean{lValueProd}{Lib/SiegelWeil/Tower/FiniteTateIntegral}
+For a set $A$ of finite places of $\fE$, a character $\nu$ and a natural number $e$,
+\[\text{\leanname{lValueProd}}\ A\ \nu\ e=\Bigl(\prod_{w\in A}q_w\Bigr)^{e^{2}}\cdot
+\prod_{z=1}^{e}\norm{L^{A}(\nu,z)}^{2}\in\R ,\]
+where $q_w$ is the cardinality of the residue field and the first product is Mathlib's
+finite product \textup{(}equal to $1$ if $A$ is infinite\textup{)}.
+\end{definition}
+
+\begin{libinput}[Rallis inner product formula, sum over cosets]%
+\lean{rallis_inner_product_cosetTerm}{Lib/SiegelWeil/RallisInner/SharpData}
+Let $\gamma,\gamma'\colon\{w\mid\infty\}\to\Z$, let $v$ be a vector of the Fock model of the
+pair, and let $e$, $e'$ be functions on the real points of the two groups such that $v$ is an
+edge from $e$ to $e'$ for the real Weil representation of weights $\gamma$, $\gamma'$
+\textup{(}\leanname{IsEdge (realPairWeil γ γ') e e' v}\textup{)}. Suppose
+$2\,\#\mathsf n<\#\mathsf m$. Then there exists $A\in\C$, $A\ne0$, such that for all
+characters $a$, $b$ of weights $\gamma$, $\gamma'$, every set $S_0$ of finite places, every
+subgroup $J$ of the finite adelic group of $\mathsf S$, every datum
+$F\in\mathcal S(\Hom(\mathsf S,\mathsf T))$ and every $c\in\C$ with \leanname{IsSharp b S₀ F J c},
+and every form $y$ of type $e$ on $\mathsf S$ of level $J$, the lift
+\[L=\text{\leanname{formLift}}\ (\text{\leanname{pairThetaKer}}\ \mathsf S\ \mathsf T\ a\ b)\
+ e\ e'\ (v\otimes F)\]
+from forms of type $e$ on $\mathsf S$ to forms of type $e'$ on $\mathsf T$ satisfies:
+\begin{enumerate}
+\item if $L\,y=0$ then $y=0$;
+\item for every form $y'$ of type $e$ on $\mathsf S$, the family
+ $q\mapsto A\cdot c\cdot\text{\leanname{cosetTerm}}(\#\mathsf m,b,S_0^{\mathrm c};y',y;q)$,
+ indexed by the cosets $q$ of the finite adelic group modulo
+ \leanname{localLevel n S₀ᶜ}, is summable with sum the Petersson product
+ $\inner{L\,y'}{L\,y}$ on $\mathsf T$.
+\end{enumerate}
+Here
+$\text{\leanname{cosetTerm}}(M,b,A';y',y;q)=\text{\leanname{vacuumCoeff}}\ M\ b\ (g_q)\cdot
+\inner{y'}{g_q\cdot y}$ with $g_q$ the representative \leanname{cosetRep q}.
+\end{libinput}
+
+\begin{libinput}[Inner product formula for sharp data]%
+\lean{IsSharp.petersson_lift_eq_integral}{Lib/SiegelWeil/RallisInner/SharpData}
+Let $S_0$ be a set of finite places, $F\in\mathcal S(\Hom(\mathsf S,\mathsf T))$, $J$ a
+subgroup of the finite adelic group of $\mathsf S$ and $c\in\C$ with
+\leanname{IsSharp b S₀ F J c}, where $b$ is a character of weight $\gamma'$. Suppose
+$2\,\#\mathsf n<\#\mathsf m$. Let $a$ be a character, $\gamma\colon\{w\mid\infty\}\to\Z$, $v$
+a vector of the Fock model, and $y$, $y'$ functions in \leanname{S.rapidFunctions} with $y$ of
+level $J$. Write $\Theta$ for the lift by the kernel \leanname{pairThetaKer S T a b} with the
+datum $v\otimes F$, and $z=\text{\leanname{rallisSeries}}\ (\#\mathsf m)\ b\ S_0^{\mathrm c}\ y$.
+Then the function
+$x\mapsto\inner{v}{\Omega(x)v}\cdot\inner{y'}{R(x)z}$ on the real points of the group of
+$\mathsf S$ is integrable, where $\Omega(x)=\text{\leanname{realPairWeil γ γ'}}(x,1)$ and $R$
+is right translation, and
+\[\inner{\Theta y'}{\Theta y}=\vol\cdot c\cdot\int\inner{v}{\Omega(x)v}\cdot\inner{y'}{R(x)z}\,dx,\]
+with $\vol$ the total mass of the quotient measure \leanname{T.quotMeasure}.
+\end{libinput}
+
+\begin{libinput}[Euler product in rank one]%
+\lean{vacuumSum_eq_L_div_eulerProd}{Lib/SiegelWeil/RallisInner/SharpData}
+Let $\nu$ be a character of weight $l$ and tame part $\psi$, $A$ a set of finite places with
+$\psi_w=1$ for all $w\notin A$, and $k$ a natural number with $\#\mathsf m=2k$ and $1<k$. Let
+$D$ be the union of $A$ and its conjugate. Then
+\[\text{\leanname{vacuumSum Unit}}\ (\#\mathsf m)\ (\nu\cdot\upsilon_{1}^{\,k})\ D^{\mathrm c}
+=\frac{L^{A}(\nu^{-1},k)}{\text{\leanname{eulerProd}}\ (\mathbf 1_{D^{\mathrm c}}\cdot
+\text{\leanname{placeSign}})\ k},\]
+where $\upsilon_1$ is \leanname{upsilonU1}, the splitting character on $\Un(1)$, and the first
+argument \leanname{Unit} is the index type of the source space, which has rank one.
+\end{libinput}
+
+\begin{libinput}[Reproducing formula]%
+\lean{reproducing_formula_modKernel}{Lib/SiegelWeil/Reproduction}
+Let $\mathsf S$ be a hermitian space over $\fE$ with index type $\mathsf n$ and signs $s$,
+$O\colon\mathsf n\to\Z$ an order with \leanname{IsPosFirstOrder s O}, $\mathsf n'$ a finite
+type with an embedding $e\colon\mathsf n\hookrightarrow\mathsf n'$, $\mathfrak m$ a modulus
+and $N\ne0$ an integer of $\fE$. Let $c$, $b$ be characters, $\gamma',\gamma$ their weights,
+$u\colon\{w\mid\infty\}\to\mathsf n\to\Z$, $Q_0$ a polynomial in the variables
+$\{w\mid\infty\}\times\mathsf n'\times\mathsf n$, $\iota$ a finite type and $Q$ a family of
+such polynomials indexed by the classes $p$ of the principal level $N$ of the standard
+definite space of rank $\#\mathsf n'$ and by $\iota$. Suppose:
+\begin{enumerate}
+\item $\mathfrak m$ has ideal $(N)$ and at least one place;
+\item $c$ has weight $\gamma'$ and $b$ has weight $\gamma$, both with trivial tame part;
+\item $u(w)$ is $K$-dominant for $O$ at every $w$, and the function
+ \leanname{holMinorsPi s u} is integrable;
+\item $2\,\#\mathsf n<\#\mathsf n'$;
+\item $Q_0\ne0$ and its Fock vector lies in
+ \leanname{holomorphicData s 1 O u γ' γ};
+\item for every class $p$ and every real point $y$ of the definite group, the translate by
+ $(1,y)$ under \leanname{realPairWeil γ' 0} of the Fock vector of $Q_0$ lies in the span of
+ the Fock vectors of the $Q(p,i)$, $i\in\iota$.
+\end{enumerate}
+Then for every point $x$ of the adelic group of $\mathsf S$ there is a family of complex
+numbers $a(p,i)$ such that for every $\psi$ in \leanname{rapidOfLevel S N}:
+\begin{multline*}\int\psi\bigl(x\cdot(h,1)\bigr)\,\text{\leanname{holMinorsPi}}\ s\ u\ (h)\,dh\\
+=\sum_{(p,i)}a(p,i)\int\psi(g)\cdot\text{\leanname{modKernelStdSpace}}\ \mathsf S\ c\ b\
+\mathfrak m\ (\mathbf 1_{e})\ (Q(p,i))\ (g,\dot p)\,dg,\end{multline*}
+the left integral over the real points $h$, the right integrals over the adelic group against
+\leanname{S.quotMeasure}; $\mathbf 1_e$ is the indicator of the matrix of $e$ modulo
+$\mathfrak m$ and $\dot p$ the chosen representative of $p$.
+\end{libinput}
+
+\noindent Cited by the repository for this subsection: Rallis, Compositio Math.~52 (1984);
+J.-S.~Li, J.~reine angew.\ Math.~428 (1992); Shimura, Ann.\ of Math.~102 (1975); T.~Yang,
+J.~reine angew.\ Math.~485 (1997); Harris, Li and Skinner (2005); B\"ocherer, Math.~Z.~183
+(1983).
+
+% =====================================================================
+\subsection{A trace comparison; peaks of holomorphic forms}\label{ssec:p0-adelic}
+
+Folders \leanfile{Lib/Adelic} (54 files, 27,345 lines) and \leanfile{Lib/DiscreteSeries}
+(24,620 lines).
+
+\begin{libinput}[Comparison of traces]%
+\lean{trace_eq_of_isCuspidalAt}{Lib/Adelic/TraceFormula/CuspidalComparison}
+Let $\fE$ be a CM field with a CM type, containing a primitive root of unity of order $5040$,
+with an even number of infinite places. Let $\mathsf n$ be a finite type with
+$2\le\#\mathsf n$, let $s,s'\colon\mathsf n\to\{\pm1\}$, and let $V$, $V'$ be hermitian spaces
+over $\fE$ with signs $s$, $s'$. Let $l\colon\{v\mid\infty\}\to\mathsf n\to\Z$ be such that
+for every infinite place $v$ both \leanname{toHCParam s (l v)} and
+\leanname{toHCParam s' (l v)} satisfy \leanname{HasLargeGap} with the argument
+$10\,(\#\mathsf n)^{5}$. Let $K$ be a level \textup{(}\leanname{IsLevel K}\textup{)},
+$\mathsf a$ an element of the group algebra of the finite adelic group lying in
+\leanname{universalLevelAlgebra K}, and $w$ a split finite place such that the function
+\leanname{convIndicator} of $\mathsf a$ and $K$ is cuspidal at $w$
+\textup{(}\leanname{IsCuspidalAt}\textup{)}. Let $T$ be an endomorphism of the space of forms
+of parameter $l$ and level $K$ on $V$ that acts as $\mathsf a$, and $T'$ the same on $V'$.
+Then $\tr T=\tr T'$.
+\end{libinput}
+
+\noindent The spaces of forms are \leanname{levelSpace (V.formRep (typeKernel l s)) K} and
+its analogue for $V'$, $s'$. \notread{By the docstring, \leanname{HasLargeGap A} means gap
+$500N^{3}+A$ with $N=\#\mathsf n$, and the gap makes \leanname{typeKernel} a cusp kernel. The
+guide calls the theory ``a simple trace formula''.} Cited by the repository: Labesse,
+\emph{Changement de base CM et s\'eries discr\`etes} (2011), Theorems~5.4, 5.5; Arthur and
+Clozel (1989), Chapter~1.
+
+\begin{libinput}[Peaks lie away from the cusp]%
+\lean[IsPeak.le_firstMinimum]{Rows.IsPeak.le_firstMinimum}%
+{Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp}
+Let $\fE$ be a field with a CM type, $\mathsf n$ a nonempty finite type,
+$s\colon\mathsf n\to\{\pm1\}$, $V$ a hermitian space with signs $s$, $o\colon\mathsf n\to\Z$
+with \leanname{IsPosFirstOrder s o}, $u\colon\{w\mid\infty\}\to\mathsf n\to\Z$, $F$ a complex
+function on the adelic group, $g$ a point with \leanname{IsPeak F g}, $A\ge2$ and $A'\ge1$
+reals and $p$ an integer of $\fE$. Suppose:
+\begin{enumerate}
+\item \leanname{HasHolGap s (u w) 1} for every infinite place $w$;
+\item $\abs{u(w)_i}\le A$ for all $w$ and $i$;
+\item $\bar p=-p$ and $\im\cmPhi{w}(p)\in(0,A']$ for every $w$;
+\item $F(\gamma x)=F(x)$ for all $\gamma$ in \leanname{V.Γ} and all $x$;
+\item $F(x\cdot(1,k))=F(x)$ for all $k$ in \leanname{principalLevel n p} and all $x$;
+\item \leanname{IsAdelicHol o u F}.
+\end{enumerate}
+Then $(\sqrt{A\cdot A'})^{-1}\le\text{\leanname{(V.move g).firstMinimum}}$.
+\end{libinput}
+
+\noindent \notread{By the docstring, a peak is a point where $\abs{F}$ exceeds half its
+supremum, and the first minimum is the length of the shortest nonzero vector of the base
+lattice in the norm of \leanname{archCoords}, cut off at $1$.} Cited by the repository: Poor
+and Yuen, Math.\ Ann.~318 (2000), Theorem~1.3.
+
+% =====================================================================
+\subsection{Class field theory}\label{ssec:p0-cft}
+
+Folder \leanfile{Lib/ClassField} (23,657 lines). Here $\OmAlg$ is the algebraic closure of
+$\Q$ fixed by the library (\leanname{New.Omega}), a place of $\OmAlg$ is a valuation subring,
+and for a number field $K$ inside $\OmAlg$, $\Gamma=\Gal(\OmAlg/K)$.
+
+\begin{libinput}[Chebotarev, existence form]%
+\lean{chebotarev}{Lib/ClassField/Global/Chebotarev}
+Let $K$ be a number field with an embedding into $\OmAlg$, $W$ a nonempty open subset of
+$\Gal(\OmAlg/K)$ and $S$ a finite set of finite places of $K$. Then there exist a finite
+place $v\notin S$ of $K$ whose residue cardinality $q_v$ is a prime number, a place
+$\mathfrak A$ of $\OmAlg$ over $v$, and $\sigma\in W$ with
+\leanname{IsFrob 𝔄 q_v σ}, such that every $\tau\in\Gal(\OmAlg/K)$ with
+\leanname{IsFrob 𝔄 q_v τ} lies in $W$.
+\end{libinput}
+
+\begin{libinput}\lean{artinMap_surjective}{Lib/ClassField/Global/NormTheorems}
+Let $K$ be a number field inside $\OmAlg$ and $\Gamma$ a group with a topology that acts on
+$\OmAlg$ by ring automorphisms \textup{(}\leanname{MulSemiringAction Γ Ω}\textup{)} with
+\leanname{IsProGalois Γ K Ω}. Then the map \leanname{artinMap Γ} from the finite ideles of $K$
+to the topological abelianisation of $\Gamma$ is surjective. The case $\Gamma=\Gal(\OmAlg/K)$
+of the convention above is a special case.
+\end{libinput}
+
+\noindent No density is asserted in the first input. In the second, \leanname{artinMap}
+(\leanfile{Lib/ClassField/Local/ArtinMap}) is defined by a choice principle as a homomorphism
+$f$ such that for every continuous character $\chi$ of $\Gamma$ the value of $\chi$ at $f(a)$
+is the product over the finite places of the values of $\chi$ at the local Artin symbols of
+the components of $a$; \notread{by its docstring, the existence of such an $f$ is not proved
+in that file.} The overview theorem that the guide
+names for this theory is \leanname{artin_reciprocity}
+(\leanfile{Lib/ClassField/Global/ArtinReciprocity}): for a character $\xi$ of $\Gamma$ with
+values in $\Q/\Z$, $x\in K^{\times}$ and an open subgroup $U$ of $\Gamma$ containing the
+complex conjugations, if the restriction to $U$ of the cyclic class of $(\xi,x)$ in $H^{2}$
+vanishes, then the lift of $\xi$ is $1$ on the Artin image of the principal finite idele of
+$x$. Cited by the repository: Milne, \emph{Class Field Theory} (2020), VII~4--9, VIII~4 and
+VIII~7.4; Tate in Cassels--Fr\"ohlich (1967), Chapter~VII.
+
+% =====================================================================
+\subsection{Odd classes over cyclotomic fields}\label{ssec:p0-cyclotomic}
+
+Folder \leanfile{Lib/Cyclotomic} (3,760 lines).
+
+\begin{libinput}[A bound for the odd classes]%
+\lean{exists_length_shaOdd_le}{Lib/Cyclotomic/OddSha}
+Let $N\ne0$ and $t$ be natural numbers and $\fE$ a CM field with an embedding into $\OmAlg$
+whose image lies in \leanname{cycloField N}. Then there exists a natural number $X\ne0$ with
+\[X\le2^{\,4\,(N+t+3)^{27}}\cdot h_{\fE},\]
+$h_{\fE}$ the class number, such that for every prime $l$ \textup{(}class
+\leanname{ThePrime l}\textup{)}, every commutative ring $O$ with
+\leanname{PadicIntegerRing O l} and
+\leanname{HasEnoughRootsOfUnity O} for the exponent of $(\Z/N)^{\times}$, every natural number
+$e<t$ and every natural number $n$:
+\[\len_O\bigl(\text{\leanname{shaOdd l E O e n}}\bigr)\le v_O(X),\]
+with $v_O$ the valuation \leanname{addVal O}.
+\end{libinput}
+
+\noindent \notread{By the docstring, for $e\ne0$ the module \leanname{shaOdd} consists of
+continuous cocycles $\Gal(\OmAlg/\fE)\to O/l^{n}(-e)$, not taken modulo coboundaries, that are
+unramified off $l$, vanish on \leanname{shaLocalSet l E e} and are odd; for $e=0$ it consists
+of the everywhere unramified continuous homomorphisms. The head note of the file says that
+the module is ``modelled on the odd part of'' the Tate--Shafarevich group of $O/l^{n}(-e)$
+and that ``no comparison with'' that group ``is proved''. The docstring: for large $l$ a bound of this kind
+follows from the main conjecture of Mazur and Wiles; only an upper bound for the length at
+finite level, by an integer of explicit size, is proved.} Cited by the repository: Mazur and
+Wiles, Invent.\ Math.~76 (1984); Greither, Ann.\ Inst.\ Fourier~42 (1992), Theorem~3.2.
+
+% =====================================================================
+\subsection{Galois representations of eigenforms}\label{ssec:p0-galois}
+
+Folder \leanfile{Lib/GaloisRep} (19,133 lines). A prime $\ell$ with an isomorphism
+$\io_\ell\colon\C\cong\Qlbar$ is fixed by classes (\leanname{ThePrime ℓ}, \leanname{PadicIso ℓ});
+\leanname{GalRep ℓ E n} is the type of homomorphisms
+$\Gal(\OmAlg/\fE)\to\GL_{\mathsf n}(\Qlbar)$.
+
+\begin{definition}\lean[GaloisRep.Attached]{Attached}%
+{Lib/GaloisRep/Main/AttachedRepresentations}%
+\leanalso{IsCompatibleAt}{ibid.}%
+\leanalso{SphericalCompat}{ibid.}\label{def:p0-attached}
+Let $P$ be a family of complex polynomials indexed by the finite places of $\fE$.
+\begin{enumerate}
+\item Let $H$ be a group with a topology \textup{(}no compatibility of the two is
+ required\textup{)}, $\rho\colon H\to\GL_{\mathsf n}(\Qlbar)$ a homomorphism
+ and $j\colon H\to\Gal(\OmAlg/\fE)$ a map \textup{(}by default $H$ is the Galois group and $j$
+ the identity\textup{)}. Then $\rho$ is \emph{attached to $P$}
+ \textup{(}\leanname{Attached P ρ j}\textup{)} if: $\rho$ is continuous; its trace form is
+ non-degenerate \textup{(}\leanname{IsTraceNondeg}\textup{)}; $j$ is an open map; and for
+ every real $\eta>0$, for most Frobenius data $y$ \textup{(}eventually in the filter
+ \leanname{mostFrobenii E}\textup{)} and all $x\in H$ with $j(x)=\text{\leanname{y.frob}}$,
+ every coefficient of the difference of the characteristic polynomial of $\rho(x)$ and
+ $\io_\ell(P(\text{\leanname{y.place}}))$ has norm at most $\eta$.
+\item Let $f$ be a function of weight $\kappa$ on the finite adelic group, $N$ a natural
+ number, $w$ a finite place, $r$ a term of \leanname{GalRep ℓ E n} and $\mathfrak A$ a place
+ of $\OmAlg$. Then \leanname{IsCompatibleAt f N w r 𝔄} is the conjunction of:
+ \leanname{IsGoodAt r 𝔄}; \leanname{HasJumpsAt r 𝔄 (jumps κ N)}; and, if $\bar w\ne w$ and $f$
+ has the Hecke polynomial $Q$ at $w$ \textup{(}\leanname{HasHeckePolyAt}\textup{)}, then for
+ every $\sigma$ with \leanname{IsFrob 𝔄 q_w σ⁻¹}:
+ \leanname{PolyKillsAt r 𝔄 σ} for the polynomial $\io_\ell(Q)$.
+\item \leanname{SphericalCompat E n N w}: for all $P$, every weight $\kappa$ and every
+ function $f$ in the forms of weight $\kappa$ on the standard space
+ \textup{(}\leanname{(stdSpace E n).forms κ}\textup{)} with \leanname{IsEigenform f P}, there
+ exists $r$ attached to $P$; and for every $r$ attached to $P$, if $f$ is spherical at $w$,
+ then \leanname{IsCompatibleAt f N w r 𝔄} for every place $\mathfrak A$ of $\OmAlg$ over $w$.
+\end{enumerate}
+\end{definition}
+
+\begin{libinput}\lean{GaloisRep.sphericalCompat_std}{Lib/GaloisRep/Main/AllRanks}%
+\leanalso{Isotypic.attached_galRep}{ibid.}
+Let $\fE$ be a number field embedded in $\OmAlg$ with a CM type and Weil data, and
+$\mathsf n$ a nonempty finite type.
+\begin{enumerate}
+\item For every finite place $w$ of $\fE$:
+ \leanname{SphericalCompat E n (card n) w}.
+\item Let $V$ be a hermitian space with \leanname{V.IsStd}, $x$ an isotypic space of forms on
+ $V$ and $f\in x$ with $f\ne0$. Then the chosen representation \leanname{x.galRep} is attached
+ to the Hecke polynomials \leanname{x.heckePolyAt}.
+\end{enumerate}
+\end{libinput}
+
+\noindent \notread{The guide: Galois representations ``match the Hecke polynomials for most
+Frobenii only, up to each $\eta>0$ [\,\dots], local polynomials only kill and need not be
+characteristic, and no Weil--Deligne representation is built''; by its glossary, a property
+that holds for most Frobenius data holds on a dense set.} \leanname{IsGoodAt r 𝔄}
+(\leanfile{Lib/GaloisRep/Main/LocalConditions}) is the conjunction of two conditions: if
+$\ell$ is a unit at $\mathfrak A$ \textup{(}\leanname{𝔄.valuation ℓ = 1}\textup{)}, then $r$
+is trivial on the inertia group of $\mathfrak A$; and, for every local datum
+\leanname{PadicPlaceEmbedding E 𝔄 ℓ}, the restriction of $r$ to the decomposition group of
+$\mathfrak A$ is crystalline \textup{(}\leanname{IsCrystalline}\textup{)}. \notread{The
+docstring of the first input calls it a weak
+analogue of the Galois representations attached to conjugate self-dual cohomological
+cuspidal representations of $\GL_n$.} Cited by the repository: Shin; Chenevier and Harris;
+Barnet-Lamb, Gee, Geraghty and Taylor. The proof of the first input rests on the folders
+\leanfile{Lib/Cohomology} (20,590 lines), \leanfile{Lib/PadicComparison} (11,766 lines) and
+\leanfile{Lib/Shimura} (29,422 lines), which the folder \leanfile{New} does not cite directly
+except for a few auxiliary declarations (Table~\ref{tab:p0-theories}).
+
+% =====================================================================
+\subsection{\texorpdfstring{$p$}{p}-adic Hodge theory}\label{ssec:p0-hodge}
+
+Folder \leanfile{Lib/PadicHodge} (17,003 lines). In the two files of the next input a prime
+$p$ is fixed, $\Gamma$ is a group with a homomorphism \leanname{toGp} to the absolute Galois
+group of $\Q_p$ whose image is open (class \leanname{OverGp Γ p}, with the two fields
+\leanname{toGp} and \leanname{isOpen_range}), $R$ is a commutative $\Z_p$-algebra, $T$ an
+$R$-module with compatible $\Z_p$-structure and $\rho$ a representation of $\Gamma$ on $T$
+over $R$.
+
+\begin{libinput}%
+\lean{IsPotentiallyCrystalline.exists_hasJumps}{Lib/PadicHodge/Crystalline/HodgeTateJumps}%
+\leanalso{crysCocycles.finrank_eq}{Lib/PadicHodge/BlochKato}
+Suppose $\rho$ is potentially crystalline \textup{(}\leanname{IsPotentiallyCrystalline ρ}\textup{)}.
+\begin{enumerate}
+\item If $R$ is algebraic over $\Z_p$ \textup{(}a standing hypothesis of that section of the
+ file\textup{)} and $T$ is finite and free over $R$, then for every $\Z_p$-algebra homomorphism
+ $\gamma\colon R\to\Cp$ there is a multiset $J$ of integers with $\#J=\rk_R T$ and
+ \leanname{HasJumps ρ γ J}.
+\item If $T$ is finite and free over $\Z_p$ and $J$ is a multiset of integers with
+ \leanname{HasJumps (overZp ρ) γ₀ J} for the structure map $\gamma_0\colon\Z_p\to\Cp$, then the
+ module \leanname{crysCocycles ρ} is finitely generated over $\Z_p$ and
+ \[\rk_{\Z_p}\text{\leanname{crysCocycles ρ}}=\rk_{\Z_p}T+[\,G_{\Q_p}:
+ \operatorname{im}(\text{\leanname{toGp}})\,]\cdot\#\{j\in J:\ j<0\},\]
+ the last count with multiplicity.
+\end{enumerate}
+\end{libinput}
+
+\noindent \leanname{crysCocycles ρ} is the $R$-module of functions $c\colon\Gamma\to T$ for
+which some $y$ in $B_{\max}\otimes_{\Z_p}T$ satisfies
+$1\otimes c(g)=(g\otimes\rho(g))\,y-y$ for all $g$, and \leanname{IsPotentiallyCrystalline ρ} abbreviates
+\leanname{IsAdmissible ρ (nearOne Γ)}. Cited by the
+repository: Bloch and Kato (1990), Proposition~3.8; Brinon and Conrad.
+
+\begin{libinput}[Frame theorem]%
+\lean[frame_theorem]{Lift.KummerChart.JumpLattice.frame_theorem}{Lib/PadicHodge/Kisin/FrameTheorem}
+For a lattice $L$ \textup{(}a term of \leanname{JumpLattice O}\textup{)} over a Kummer chart
+$k$ with ring $S=\text{\leanname{k.S}}$, element $E=\text{\leanname{k.E}}$ and
+$a=\text{\leanname{L.jumpBound}}$, the proposition \leanname{FrameProperties L} holds. Its
+nine fields are:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every $S$-linear map $f\colon A_{\inf}\to S$, every finite family $v_i$ in
+ \leanname{L.valueFieldPoints L.fracSpan} and $c_i\in A_{\inf}$: if $\sum_ic_iv_i=0$ then
+ $\sum_if(c_i)v_i=0$;
+\item for natural numbers $l,A,\delta$ with $3e\le p^{l}$ and $e\,A\le p^{l}\delta$
+ \textup{(}$e=\text{\leanname{k.e}}$\textup{)} and every $x$ in
+ \leanname{L.valueFieldPoints (L.frobKisinAinf l)}: $p^{4\delta}x$ lies in the $S$-span of
+ the $y$ in that set with $g\cdot\mu(y)-\mu(y)\in\text{\leanname{hodgeFil}}\,A$ for every
+ $\mu\in\text{\leanname{L.forms}}$ and every $g$ in the subgroup of $k$;
+\item \leanname{L.kisinAinf} is the $A_{\inf}$-span of the Kisin module
+ \leanname{L.kisinModule};
+\item for every $\mu\in\text{\leanname{L.crysForms}}$ and $y$ in the Kisin module,
+ $E^{a}\cdot\mu(y)$ is the image in $B_{\mathrm{dR}}$ of an element of
+ \leanname{k.bicommutant};
+\item for $d\in A_{\inf}$ such that $d\mid r$ in $A_{\inf}$ whenever the image of $d$ divides
+ the image of $E^{m}r$ in $B^{+}$: if $x\in\text{\leanname{L.kisinAinf}}$ and, for one $n$,
+ $E^{n}\mu(x)\in B^{+}\cdot d$ for every crystalline form $\mu$, then
+ $x\in d\cdot\text{\leanname{L.kisinAinf}}$;
+\item $\tau^{a}$ maps \leanname{L.kisinAinf} into \leanname{L.ainfLattice};
+\item $\tau^{a}$ maps \leanname{L.ainfLattice} into \leanname{L.kisinAinf};
+\item $\varepsilon^{a}\cdot\varphi$ maps the Kisin module into itself, where $\varepsilon$ is
+ the unit \leanname{k.frobEUnit 0};
+\item there are vectors $v_i$, indexed by a basis of $L$ over $\Z_p$, that span the Kisin
+ module over $S$, span \leanname{L.kisinAinf} over $A_{\inf}$ and are linearly independent
+ over $A_{\inf}$.
+\end{enumerate}
+\end{libinput}
+
+\noindent \notread{By the docstring this gives part of Kisin's theorem: it shows
+$E^{a}\varphi N\subseteq N$ but not the finite-height inclusion
+$E^{n}N\subseteq S\varphi N$.} The overview theorem that the guide names for the folder is
+\leanname{GaloisRep.local_clauses_of_trace_limit}, which the sections below do not cite by
+number. Cited by the repository: Kisin; Berger, Compositio Math.~140 (2004); Wach, Bull.\
+SMF~124 (1996).
+
+% =====================================================================
+\subsection{The theories by folder}\label{ssec:p0-table}
+
+Table~\ref{tab:p0-theories} lists the folders of \leanfile{Lib} with the declarations that the
+sections below cite by name. Line counts are of all lines of the folder, comments and blank
+lines included; the sixteen figures sum to 284,994, and with the files \leanfile{Lib/Base} (17
+lines) and \leanfile{Lib/Speed} (77 lines) to 285,088. The column ``weaker form'' reports the
+guide, the index or a head note of the repository; words in quotation marks are quoted, the
+other entries are summaries made for this table. These entries were not compared with Lean
+statements beyond the inputs stated above. A name stands in the row of the folder that
+defines it. ``Used in'' is by section number.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.205\textwidth}
+  >{\raggedright\arraybackslash}p{0.21\textwidth}
+  >{\raggedright\arraybackslash}p{0.34\textwidth}
+  >{\raggedright\arraybackslash}p{0.135\textwidth}@{}}
+\caption{The theories of the folder \leanfile{Lib} and their use.}\label{tab:p0-theories}\\
+\toprule
+folder, lines & weaker form or overview (guide, index) & declarations cited by name & used in\\
+\midrule
+\endfirsthead
+\toprule
+folder, lines & weaker form or overview (guide, index) & declarations cited by name & used in\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leanfile{Lib/Analytic}, 3,545 &
+ \notread{prime number theorem for a fixed modulus; a weak density bound for the choice of $d$} &
+ Definition~\leanref{IsPolar}, Inputs~\leanref{IsPolar.landau}--%
+ \leanref{gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero}; \leanname{entireL_ne_zero},
+ \leanname{analyticOrderNatAt_entireL_eq_zero_iff}, \leanname{le_totient_mul_log} &
+ \ref{sec:p1}, \ref{sec:p6}\\
+\leanfile{Lib/General}, 28,299 & (summary of this table, not of the guide:) definitions of
+ characters and lengths &
+ Inputs~\leanref{det_gram_comp}, \leanref{isAlgebraic_of_norm_complexToCp_le};
+ \leanname{chiK}, \leanname{quadTwist}, \leanname{entireL}, \leanname{chowlaSelbergConst},
+ \leanname{QuadField}, \leanname{relLength}, \leanname{formGram},
+ \leanname{exists_extend_basis_of_span_eq_top}, \leanname{TensorChain},
+ \leanname{AreMatched}, \leanname{IsTraceNondeg} & all\\
+\leanfile{Lib/Adelic}, 27,345 &
+ \notread{automorphic forms as functions on adelic points; ``a simple trace formula''} &
+ Input~\leanref{trace_eq_of_isCuspidalAt}; \leanname{Space}, \leanname{G}, \leanname{Gf},
+ \leanname{GInf}, \leanname{stdLevel}, \leanname{AlgForm}, \leanname{LevelForm},
+ \leanname{GaugeLe}, \leanname{weylGauge}, \leanname{classSum}, \leanname{typeKernel},
+ \leanname{Space.IsForm}, \leanname{IsCuspKernel}, \leanname{Space.IsRapid},
+ \leanname{HasPrimitiveRoot5040}, \leanname{integral_mul_eq_classIntegral} &
+ \ref{sec:p3}--\ref{sec:p9}\\
+\leanfile{Lib/Weil}, 34,175 & (summary of this table:) the library's definition of the Weil
+ representation &
+ Definitions~\leanref{WeilData}--\leanref{DescentsVanish}; \leanname{Kernel},
+ \leanname{Kernel.lift}, \leanname{Space.lift}, \leanname{Modulus},
+ \leanname{IsEdge}, \leanname{IsArrow}, \leanname{ParamsCorrespond}, \leanname{modKernel},
+ \leanname{Grading}, \leanname{IsThetaLift} &
+ \ref{sec:p2}--\ref{sec:p4}, \ref{sec:p7}, \ref{sec:p8}\\
+\leanfile{Lib/SiegelWeil}, 14,943 & &
+ Definition~\leanref{lValueProd}, Inputs~\leanref{rallis_inner_product_cosetTerm}--%
+ \leanref{reproducing_formula_modKernel}; \leanname{lValueProdInt}, \leanname{IsSharp},
+ \leanname{centreCoeff_eq_zero_of_unimodular}, \leanname{IntegralPlace} & \ref{sec:p6}--\ref{sec:p9}\\
+\leanfile{Lib/DiscreteSeries}, 24,620 & &
+ Input~\leanref{IsPeak.le_firstMinimum}; \leanname{HCParam}, \leanname{HasGap},
+ \leanname{HasLargeGap}, \leanname{dsCoeff}, \leanname{IsBlockRule},
+ \leanname{IsBlockRule.shift}, \leanname{holMinorsPi}, \leanname{Shape.Form.floorGroup},
+ \leanname{cayleyChart}, \leanname{norm_dsCoeff_le_pow} &
+ \ref{sec:p3}, \ref{sec:p5}, \ref{sec:p6}, \ref{sec:p8}, \ref{sec:p10}\\
+\leanfile{Lib/GLn}, 8,353 & &
+ Definition~\leanref{jet}; \leanname{WeylIndex}, \leanname{weylRep}, \leanname{weylNormSq},
+ \leanname{exists_branching_matrix}, \leanname{fockPairing} &
+ \ref{sec:p2}--\ref{sec:p4}, \ref{sec:p7}, \ref{sec:p8}\\
+\leanfile{Lib/LocalGL}, 9,565 & \notread{Green's characters through labels} &
+ \leanname{IsLabel}, \leanname{labelIdem}, \leanname{tupleIdem}, \leanname{hyperplaneSum},
+ \leanname{isCentralProj_sum_tupleIdem}, \leanname{labelChar_degree_bounds} &
+ \ref{sec:p3}, \ref{sec:p4}, \ref{sec:p6}, \ref{sec:p8}, \ref{sec:p9}\\
+\leanfile{Lib/CM}, 8,818 & \notread{the guide names no overview theorem; it says ``a
+ Chowla--Selberg formula in \leanfile{Lib/CM/ChowlaSelberg}''} &
+ Definition~\leanref{CMLattice}, Input~\leanref{CMLattice.chowla_selberg};
+ \leanname{galConjugate}, \leanname{integralSeriesRing},
+ \leanname{exists_rescale_twistedTranslate_eq_theta_pow_mul},
+ \leanname{hasIntegralValues_monomialSection} & \ref{sec:p2}\\
+\leanfile{Lib/ClassField}, 23,657 & overview: \leanname{artin_reciprocity};
+ \notread{own definitions} &
+ Inputs~\leanref{chebotarev}, \leanref{artinMap_surjective}; \leanname{AutChar},
+ \leanname{AutChar.HasWeight}, \leanname{AutChar.L}, \leanname{eulerProd},
+ \leanname{Exchange.IsTameFor}, \leanname{cyclotomicChar}, \leanname{IsTameGeneratorFor},
+ \leanname{GalLattice} &
+ \ref{sec:p1}, \ref{sec:p3}, \ref{sec:p7}--\ref{sec:p9}\\
+\leanfile{Lib/Cyclotomic}, 3,760 & overview: \leanname{exists_length_shaOdd_le};
+ \notread{head note of \leanfile{Lib/Cyclotomic/OddSha}: ``a model of the odd part of''
+ the Tate--Shafarevich group; ``No equality of characteristic ideals (the main conjecture of
+ Mazur and Wiles) is proved''} &
+ Input~\leanref{exists_length_shaOdd_le};
+ \leanname{OddPart.exists_detecting_points_mem_ker} & \ref{sec:p9}\\
+\leanfile{Lib/GaloisRep}, 19,133 & overview: \leanname{GaloisRep.sphericalCompat_std};
+ \notread{most Frobenii only, up to each $\eta>0$; local polynomials only kill} &
+ Definition~\leanref{GaloisRep.Attached}, Input~\leanref{GaloisRep.sphericalCompat_std};
+ \leanname{mostFrobenii}, \leanname{GalRep}, \leanname{HasJumpsAt}, \leanname{IsGoodAt},
+ \leanname{PolyKillsAt}, \leanname{IsLatticeIn},
+ \leanname{TaylorWilesPlaces}, \leanname{IsFromU1}, \leanname{selmerModule},
+ \leanname{shaOdd} & \ref{sec:p8}, \ref{sec:p9}\\
+\leanfile{Lib/PadicHodge}, 17,003 & overview:
+ \leanname{GaloisRep.local_clauses_of_trace_limit}; Kisin modules:
+ \leanname{frame_theorem} &
+ Inputs~\leanref{IsPotentiallyCrystalline.exists_hasJumps}, \leanref{frame_theorem};
+ \leanname{crysCocycles}, \leanname{hodgeFil}, \leanname{JumpLattice},
+ \leanname{KummerChart} & \ref{sec:p9}\\
+\leanfile{Lib/Cohomology}, 20,590; \leanfile{Lib/PadicComparison}, 11,766;
+\leanfile{Lib/Shimura}, 29,422 &
+ overview: \leanname{Variety.ellAdicCohom.woods_hole},
+ \leanname{Variety.ellAdicCohom.isCrystalline_and_linearFrob_rel},
+ \leanname{Variety.Model.exists_galois_rep}; \notread{index: ``Half of the holomorphic Lefschetz (Woods Hole) formula for h-forms and
+ correspondences''; the library's definitions of \'etale cohomology} &
+ \leanname{Variety.classAut_eq_bot}, \leanname{ThetaTori.normalizedShift},
+ \leanname{classLattice}, \leanname{torsionClass_eq_zero}; otherwise through
+ Input~\leanref{GaloisRep.sphericalCompat_std} &
+ \ref{sec:p2}, \ref{sec:p3}, \ref{sec:p5}; \ref{sec:p9}\\
+\end{longtable}
+}
+
+\noindent The file \leanfile{Lib/Speed}, imported by every file through
+\leanfile{Lib/Base}, holds settings for instance search and for the simplifier; \notread{by
+the guide they add no axiom and cannot change the types of the five final declarations, which
+are constants of Mathlib and of \leanfile{Statements}.}
+\par
+\emergencystretch=2em

@@ -1,0 +1,226 @@
+\section{The framework: ladder, ramp, rails, Gram form}\label{sec:framework}
+
+This section defines the objects of the twin-ladder language and proves the three lemmas that
+the reduction uses: the ramp identity (\cref{lem:ramp}), positivity of a Gram matrix in its two
+forms (\cref{lem:gram}), and the bridge inequality (\cref{cor:bridge}). Nothing in this section
+depends on an Import. The Lean names given after the statements are declarations of the
+package \texttt{TwinLadder} (\cref{sec:formal}), in the namespace of the same name.
+
+\subsection{Ladder and ramp}\label{ssec:ladder}
+
+\begin{definition}[ladder]\label{def:ladder}
+A \emph{ladder} is a measure $\nu=\sum_{n\ge1}w(n)\,\delta_{\log n}$ on the line with coordinate
+$\tau=\log X$, with weights $w(n)\ge0$; the atoms $\log n$ with $w(n)>0$ are its \emph{rungs}.
+The \emph{ramp} is $E(\tau)=\pos{e^{\tau}-1}$, and the \emph{response} of the ladder is the
+function
+\[(E*\nu)(\tau)=\sum_{n}w(n)\,E(\tau-\log n)=\sum_{n\le e^{\tau}}w(n)\Bigl(\frac{e^{\tau}}{n}-1\Bigr),\]
+a finite sum for every real $\tau$.
+\end{definition}
+
+With $D=\dd/\dd\tau$ one has $(D^{2}-D)E=\delta_{0}$ in the sense of distributions, so
+$(D^{2}-D)(E*\nu)=\nu$: the function $E$ is the causal fundamental solution of $D^{2}-D$
+\cite[measure identity]{earlierdraft}. This differential form is not used below; the following algebraic form
+is.
+
+\begin{lemma}[ramp identity]\label{lem:ramp}
+Let $\nu=\sum_nw(n)\delta_{\log n}$ be a ladder, $y>0$ and $\wt>0$ real numbers. Then
+\[\sum_{n\ge1}w(n)\,\pos{\frac{y}{n}-\wt}=\wt\cdot(E*\nu)\bigl(\log(y/\wt)\bigr).\]
+The terms with $n\ge y/\wt$ vanish; in particular, for a natural number $A\ge y/\wt$ the sum
+over $1\le n\le A$ has the same value.
+\end{lemma}
+
+\begin{proof}
+For $n\ge1$, $\pos{y/n-\wt}=\wt\,\pos{(y/\wt)/n-1}=\wt\,\pos{e^{\log(y/\wt)-\log n}-1}
+=\wt\,E(\log(y/\wt)-\log n)$, and this is $0$ when $n\ge y/\wt$.
+\end{proof}
+
+\emph{Lean:} \lean{ramp}, \lean{response} (the finite sum over $1\le n\le\floor{e^{\tau}}$) and
+\lean{ramp_identity}, which is the last assertion of the lemma: for a natural number
+$A\ge y/\wt$, $\sum_{1\le n\le A}w(n)\pos{y/n-\wt}=\wt\cdot(E*\nu)(\log(y/\wt))$. The Lean
+statement does not assume $w\ge0$.
+
+In words: a sum over prime powers $\nu$ with weights $\pos{y/\nu-\wt}$ is $\wt$ times the
+response of the ladder at the point $\log y-\log\wt$. A change of the weight $\wt$ at fixed $y$
+is a translation of the point of evaluation.
+
+\begin{definition}[the ladders of the development]\label{def:remainder}
+Let $d$ be a prime, $\chid$ the Legendre symbol modulo $d$ (a Dirichlet character modulo $d$
+with values in $\{0,1,-1\}$), and $q\ge1$ a natural number.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item For a natural number $n$: $\lam(n)=\Lambda(n)\,(1-\chid(n))$ if $n\equiv1$ modulo $q$, and
+$\lam(n)=0$ otherwise, where $\Lambda$ is the von Mangoldt function. Thus $0\le\lam(n)\le2\Lambda(n)$.
+The ladder $\muq=\sum_n\lam(n)\delta_{\log n}$ has its rungs at the logarithms of the prime powers
+$n=p^{e}\equiv1$ modulo $q$ with $\chid(n)\ne1$: $p=d$, or $p$ a non-residue modulo $d$ and $e$
+odd.
+\item For a Dirichlet character $\chi$, $\Lent(s,\chi)$ is $L(s,\chi)$ if $\chi$ is not
+principal and $(s-1)L(s,\chi)$ if $\chi$ is principal; it is an entire function (\Cl{1}). For
+$s\in\C$,
+\[\Gq(s)=\frac{1}{\varphi(q)}\Bigl(\sum_{\psi\bmod q}\Bigl(\frac{\Lent(\cdot,\psi\chid)'}{\Lent(\cdot,\psi\chid)}(s)
+-\frac{\Lent(\cdot,\psi)'}{\Lent(\cdot,\psi)}(s)\Bigr)-1\Bigr),\]
+the sum over all Dirichlet characters $\psi$ modulo $q$, where $\psi\chid$ is the product
+character modulo $qd$; and $\cq=\Re\Gq(1)$.
+\item For real $x>0$ the \emph{remainder} is
+\[\Rq(x)=\sum_{1\le n\le x}\lam(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q)}-\cq ,\]
+and the \emph{centred response} is $\gq(\tau)=e^{\tau}\Rq(e^{\tau})$, $\tau\in\R$.
+\end{enumerate}
+\end{definition}
+
+These are the definitions \lean{lambdaKResidueClass}, \lean{logDerivMean} and
+\lean{primeRemainder} of the file \rpath{New/Reduction/Zeros/PrimeError.lean}
+(\cref{app:ledger}); the Lean function $\Gq$ is defined for all $s$ with the convention
+$z/0=0$, and is used here only at points where the denominators are not zero. By
+\cref{def:ladder},
+\begin{equation}\label{eq:g-ladder}
+\gq(\tau)=(E*\muq)(\tau)-\frac{\tau e^{\tau}}{\varphi(q)}-\cq\,e^{\tau},\qquad
+(E*\muq)(\log z)=z\Bigl(\Rq(z)+\frac{\log z}{\varphi(q)}+\cq\Bigr)\quad(z>0).
+\end{equation}
+The function $G$ of the earlier draft \cite{earlierdraft} is the centred response of the ladder with
+weights $\Lambda(n)$ (all prime powers): $G(X)=X\cdot\bigl(\sum_{n\le X}\Lambda(n)(1/n-1/X)-\log
+X+1+\gE\bigr)$. It is not one of the functions $\gq$, because the weights
+$\Lambda(n)(1-\chid(n))$ never reduce to $\Lambda(n)$; both are instances of
+\cref{def:ladder}.
+
+\begin{corollary}[ramp form of the remainder]\label{cor:ramp}
+Let $d$ be a prime, $q\ge1$, $A$ a natural number and $z$ real with $0<z\le A$. Then
+\[\sum_{1\le n\le A}\lam(n)\,\pos{\frac An-\frac Az}=A\Bigl(\Rq(z)+\frac{\log z}{\varphi(q)}+\cq\Bigr).\]
+\end{corollary}
+
+\begin{proof}
+\Cref{lem:ramp} with $y=A$ and $\wt=A/z$ (so $y/\wt=z\le A$) gives the value
+$(A/z)\,(E*\muq)(\log z)$; apply \eqref{eq:g-ladder}.
+\end{proof}
+
+\Cref{cor:ramp} is the statement of the declaration \lean{primeRemainder_eq_sum} of
+\texttt{grh-lean}; it is proved here and not imported. \emph{Lean:} \lean{ramp_form}; the two
+identities of \eqref{eq:g-ladder} are \lean{centredResponse_eq} and \lean{response_log_eq}. The
+bounds $0\le\lam\le2\Lambda$ of \cref{def:remainder}(i) are immediate from the definition; the
+Lean proofs take them from the declarations \lean{New.lambdaKResidueClass_nonneg} and
+\lean{New.lambdaKResidueClass_le_two_mul_vonMangoldt} of \texttt{grh-lean}
+(\cref{ssec:further}).
+
+\subsection{Gram form: the two inequalities}\label{ssec:gram}
+
+\begin{lemma}[Gram positivity]\label{lem:gram}
+Let $M=(M_{ik})_{1\le i,k\le n}$ be a positive semidefinite Hermitian matrix.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item\label{gram:i} $\abs{M_{ik}}^{2}\le M_{ii}M_{kk}$ for all $i,k$.
+\item\label{gram:ii} $0\le\det M\le\prod_{i=1}^{n}M_{ii}$ \textup{(Hadamard's inequality)}.
+\end{enumerate}
+\textup{Machine-checked: part \ref{gram:ii} in the form
+$\abs{\det M}\le\prod_i\abs{M_{ii}}$ (\lean{hadamard}), which is the form used in
+\cref{lem:hadamard}; part \ref{gram:i} for the Gram matrix of the two rails only
+(\cref{cor:bridge}). Part \ref{gram:i} for a general matrix and the inequality $0\le\det M$
+are proved in the text only; the chain of \cref{thm:R} does not use them.}
+\end{lemma}
+
+\begin{proof}
+\ref{gram:i} The principal $2\times2$ submatrix on the indices $i\ne k$ is positive
+semidefinite, so its determinant $M_{ii}M_{kk}-\abs{M_{ik}}^{2}$ is non-negative; for $i=k$ the
+claim is an equality.
+\ref{gram:ii} The eigenvalues of $M$ are non-negative, so $\det M\ge0$; and $M_{ii}=\overline{e_i}^{\,t}Me_i\ge0$
+for the unit vectors $e_i$. If
+some $M_{ii}=0$, then $M_{ik}=0$ for all $k$ by \ref{gram:i}, a row vanishes and $\det M=0$.
+Otherwise let $\Delta$ be the diagonal matrix with entries $M_{ii}^{-1/2}$. The matrix
+$\Delta M\Delta$ is positive semidefinite with diagonal entries $1$; its eigenvalues
+$\lambda_1,\dots,\lambda_n\ge0$ have sum $n$, so by the inequality of the arithmetic and
+geometric means $\det(\Delta M\Delta)=\prod\lambda_i\le1$, that is
+$\det M\le\prod_iM_{ii}$.
+\end{proof}
+
+The Lean proof of \lean{hadamard} follows the proof of \ref{gram:ii} with one change: if
+$M_{ii}=0$, it does not use part \ref{gram:i} but the fact that $\overline{v}^{\,t}Mv=0$
+implies $Mv=0$ for a positive semidefinite matrix (Mathlib's
+\lean{PosSemidef.dotProduct_mulVec_zero_iff}), applied to $v=e_i$; so a column vanishes.
+
+\begin{definition}[rails]\label{def:rails}
+For a positive finite Borel measure $\nu$ on an interval $I\subseteq\R$ and a real number
+$\omega$, the \emph{rails} are the two vectors $1$ and $e^{-i\omega\tau}$ of $L^{2}(I,\nu)$.
+Their Gram matrix is
+\[\begin{pmatrix}\nu(I)&\widehat\nu(\omega)\\ \overline{\widehat\nu(\omega)}&\nu(I)\end{pmatrix},
+\qquad\widehat\nu(\omega)=\int_Ie^{-i\omega\tau}\dd\nu(\tau).\]
+\end{definition}
+
+\begin{corollary}[bridge inequality]\label{cor:bridge}
+For $\nu$, $I$, $\omega$ as in \cref{def:rails}: $\abs{\widehat\nu(\omega)}\le\nu(I)$.
+\end{corollary}
+
+\begin{proof}
+$\abs{\widehat\nu(\omega)}\le\int_I\abs{e^{-i\omega\tau}}\dd\nu(\tau)=\nu(I)$, the triangle
+inequality for the positive measure $\nu$. Equivalently: the Gram matrix of two vectors of a
+Hilbert space is positive semidefinite, and \cref{lem:gram}\ref{gram:i} applies.
+\end{proof}
+
+\emph{Lean:} \lean{railTransform} is $\widehat\nu(\omega)$, for a finite measure $\nu$ on $\R$;
+\lean{bridge} is \cref{cor:bridge}, proved by the triangle inequality; and
+\lean{rail_gram_det_nonneg} is the statement $0\le\nu(I)^{2}-\abs{\widehat\nu(\omega)}^{2}$ that
+the determinant of the Gram matrix of the rails is non-negative, which is
+\cref{lem:gram}\ref{gram:i} for this matrix.
+
+The two parts of \cref{lem:gram} are used at the two ends of the reduction: part \ref{gram:i},
+for the $2\times2$ Gram matrix of the rails, in the passage from the one-sided bound to the
+zeros (\cref{thm:tworail}); part \ref{gram:ii}, for a Gram matrix of automorphic forms of large
+size, in the main inequality (\cref{lem:hadamard,prop:star}). The two Gram matrices are
+different objects; the lemma is what they share (\cref{ssec:analogies}, pairing~(b)).
+
+\subsection{Twisted lattices, covolume and index}\label{ssec:lattices}
+The following definitions are those of the file
+\rpath{New/Reduction/Lattices/TwistedLattice.lean} of \texttt{grh-lean}, in the wording of the
+reader's edition \cite[\S1.3]{readers}. They are needed to state \Imps{1}{4}.
+
+\begin{definition}\label{def:twisted}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $\iota$ runs over the pairs of a prime $l$ and a ring isomorphism
+$\C\cong\overline{\Q}_{l}$ (written $\iota\mid l$); $\cO_\iota=\{z\in\C:\norm{\iota z}\le1\}$.
+\item A \emph{twisted lattice} $\mathsf L$ on a complex vector space $V$ with a set of twists
+$T\ni1$ consists of: for each $\xi\in T$ a complex inner product space $\mathrm{Space}(\xi)$ and
+a linear map $\Th{\xi}\colon V\to\mathrm{Space}(\xi)$; a relation ``$\xi$ is allowed at $l$'';
+for each $\xi$ and $\iota$ an $\cO_\iota$-submodule $\mathrm{lattice}(\xi,\iota)$ of
+$\mathrm{Space}(\xi)$, with a compatibility with the inner product that is not used here; a
+finite set of coordinates with a linear map
+$\mathrm{coord}\colon\mathrm{Space}(1)\to\C^{\mathrm{Coord}}$; and a symmetric positive definite matrix
+$\Gamma$ with rational entries, indexed by the coordinates, with
+$\langle\varphi,\varphi'\rangle=\overline{\mathrm{coord}(\varphi)}^{\,t}\,\Gamma\,
+\mathrm{coord}(\varphi')$ on $\mathrm{Space}(1)$.
+\item For $v\in V$ and a ring automorphism $\sigma$ of $\C$ (not assumed continuous) put
+$v^{\sigma}=\sigma\circ\mathrm{coord}(\Th{1}v)\in\C^{\mathrm{Coord}}$ and
+$\nsq{\Th{1}v}{\sigma}=\Re\bigl(\overline{v^{\sigma}}^{\,t}\,\Gamma\,v^{\sigma}\bigr)$.
+\item A finite family $y=(y_i)_{i\in S}$ of vectors of $V$ \emph{has covolume at most $c$} if
+for every $\sigma$ the determinant of the matrix
+$\bigl(\overline{y_i^{\sigma}}^{\,t}\,\Gamma\,y_k^{\sigma}\bigr)_{i,k\in S}$ has absolute value at
+most $e^{c}$.
+\item A vector $v\in V$ is \emph{integral at $\iota\mid l$} if
+$\Th{\xi}v\in\mathrm{lattice}(\xi,\iota)$ for every $\xi$ allowed at $l$. The family $y$
+\emph{has index at most $\delta$} if there is $e\colon\N\to\R_{\ge0}$ with
+$\sum_{l\in U}e(l)\log l\le\delta$ for every finite set $U$ of primes, such that for every
+$\iota\mid l$ there is an $S\times S$ matrix $u$ over $\cO_\iota$ with
+$l^{-e(l)}\le\norm{\iota(\det u)}$ and $\sum_ku_{ik}y_k$ integral at $\iota$ for every $i$.
+\end{enumerate}
+\end{definition}
+
+If $y$ has index at most $\delta$ and $\delta\le\delta'$, then $y$ has index at most $\delta'$
+(the same $e$ and $u$ serve). In Lean this is the declaration
+\lean{New.TwistedLattice.IndexLe.mono} of \texttt{grh-lean}, which the formal proof of
+\cref{prop:star} references (\cref{ssec:further}).
+
+\begin{lemma}[Hadamard's inequality for the covolume]\label{lem:hadamard}
+Let $\mathsf L$ be a twisted lattice on $V$, $z_1,\dots,z_n\in V$ and $h\in\R$ with
+$\nsq{\Th{1}z_i}{\sigma}\le e^{h}$ for every $i$ and every ring automorphism $\sigma$ of $\C$.
+Then $z$ has covolume at most $n\,h$.
+\end{lemma}
+
+\begin{proof}
+Fix $\sigma$ and put $M_{ik}=\overline{z_i^{\sigma}}^{\,t}\,\Gamma\,z_k^{\sigma}$. The matrix
+$\Gamma$ is real symmetric and positive definite, so $M$ is Hermitian, and for
+$c\in\C^{n}$ and $w=\sum_kc_kz_k^{\sigma}$ one has
+$\sum_{i,k}\overline{c_i}c_kM_{ik}=\overline{w}^{\,t}\Gamma w\ge0$. Hence $M$ is positive
+semidefinite, its diagonal entries are the real numbers $\nsq{\Th{1}z_i}{\sigma}\le e^{h}$, and
+\cref{lem:gram}\ref{gram:ii} gives $0\le\det M\le e^{nh}$.
+\end{proof}
+
+\Cref{lem:hadamard} is the statement of the declaration
+\lean{TwistedLattice.covolumeLe_of_normSqAt_le}; it is proved here and not imported.
+\emph{Lean:} \lean{covolumeLe_of_normSqAt_le'}, with the same statement, proved from
+\lean{hadamard}; the library lemma \lean{New.hadamard_det_inequality} of the development is not
+used. (The development uses its own declaration and its own Hadamard inequality again inside
+the proof of Theorem~C; that use is part of \Imp{4}, and the dependency check of
+\cref{ssec:deps} reports it.)

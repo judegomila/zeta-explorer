@@ -1,0 +1,41 @@
+LABEL grh-conron
+CWD /work/grh-lean/grh
+CMD con-ron --verified --jobs=16 --progress=20000 /checkers/exports/grh.ndjson
+ENV LEAN_NUM_THREADS=16 stack=8192
+START 2026-11-30T03:35:12Z
+----- output
+con-ron: parse done: 216567 fold records — the file's 216567, 0 built-in prelude records synthesised; store 80683970 expression, 13101 level, 1425897 name nodes t=26.807s (parse 26.807s)
+con-ron: install 0/216567 inductive Eq t=26.832s
+con-ron: install 20000/216567 theorem _private.Mathlib.LinearAlgebra.LinearIndependent.Defs.0.LinearIndependent.of_subsingleton'._simp_1_1 t=27.557s
+con-ron: install 40000/216567 theorem EMetric.mem_nhdsWithin_iff t=28.313s
+con-ron: install 60000/216567 theorem AlgHom.coe_toRingHom t=29.036s
+con-ron: install 80000/216567 theorem Nat.card_eq_two_iff' t=30.067s
+con-ron: install 100000/216567 theorem Nat.not_odd_iff t=31.457s
+con-ron: install 120000/216567 theorem CategoryTheory.MorphismProperty.instCompleteBooleanAlgebra._proof_14 t=32.632s
+con-ron: install 140000/216567 theorem exists_isLocalExtr_Ioo t=34.116s
+con-ron: install 160000/216567 theorem New.Floors.HyperbolicBasis.measurePreserving_inclMatrix_flatChart._simp_1_1 t=36.299s
+con-ron: install 180000/216567 theorem DirectSum.gMulHom._proof_2 t=38.425s
+con-ron: install 200000/216567 theorem New.Variety.semilinearOfBasis_single t=40.684s
+con-ron: install done: 216567/216567 declarations installed, 213885 checks pending; store 82754827 expression (82754827 persistent), 17285 level, 1430975 name nodes t=44.312s (install 17.505s)
+con-ron: check 20000/213885 definition Module.End.instOne t=44.601s
+con-ron: check 40000/213885 theorem _private.Mathlib.Analysis.Calculus.ContDiff.Defs.0.contDiff_iff_contDiffAt._simp_1_1 t=45.199s
+con-ron: check 60000/213885 theorem LinearMap.separatingLeft_congr_iff t=46.084s
+con-ron: check 80000/213885 theorem IsDedekindDomain.HeightOneSpectrum.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegers._proof_8 t=47.221s
+con-ron: check 100000/213885 theorem IsFractionRing.instAtPrimeFractionRing t=49.242s
+con-ron: check 120000/213885 theorem CategoryTheory.Limits.colimit.smul._proof_2 t=51.453s
+con-ron: check 140000/213885 theorem LieModuleHom.instModule._proof_2 t=55.310s
+con-ron: check 160000/213885 theorem _private.Mathlib.NumberTheory.LSeries.ZMod.0.ZMod.LFunction_stdAddChar_eq_expZeta._simp_1_2 t=61.758s
+con-ron: check 180000/213885 definition CategoryTheory.instFintypePairwise.match_3 t=64.906s
+con-ron: check 200000/213885 theorem New.IsIwahoriEigen.antitone_norm._simp_1_3 t=69.777s
+con-ron: check done: 213885/213885 t=77.769s (check 33.457s)
+con-ron: done: parse 26.807s, install 17.505s, check 33.457s, 16 workers t=77.769s
+con-ron: accepted 216567 declarations (--verified)
+----- end
+EXIT 0
+END 2026-11-30T03:36:30Z
+WALL_SECONDS 77.8
+CGROUP_MEMORY_PEAK_BYTES 7547928576
+CGROUP_FINAL_anon 1196032
+CGROUP_FINAL_file 1552384
+CPU_USAGE usage_usec 561329825
+UNIT rh-grh-conron-1130033512 systemd_MemoryPeak=16121856

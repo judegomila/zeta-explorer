@@ -47,6 +47,8 @@ CC BY 4.0 to the extent that they are protected at all.
 | `observatory/dist/vendor/` (`three.core.js`, `three.module.js`, `OrbitControls.js`) | three.js 0.180.0 | MIT, see `observatory/dist/vendor/THREE-LICENSE.txt` |
 | `public/portraits/*.jpg` | portraits of mathematicians | per image, see `public/portraits/CREDITS.json` (source and licence recorded for each file) |
 | `formalization/review-packet/` | review packet prepared for Lean/Mathlib reviewers | Apache-2.0, see `formalization/review-packet/LICENSE` |
+| `papers/short-proof/`, `papers/long-edition/` (quoted material) | Lean declarations, names and sentences quoted from the Lean development `grh-lean` (Copyright 2026 Anthropic, PBC), reproduced with its `NOTICE` and a statement of changes; the new prose is CC BY 4.0 as for `papers/` above | Apache-2.0, see `third-party/grh-lean/` in each folder (`LICENSE`, `NOTICE`, `ATTRIBUTION.md`) |
+| `grh-lean` (dependency of `papers/geometric-v2/lean/`) | not included; the package `TwinLadder` requires it by a path. The package's own Lean files are MIT as code | Apache-2.0, see `papers/geometric-v2/lean/third-party/grh-lean/` |
 | `src/data/zeros-to-1e6.js` and other tables of zeta zeros | derived from A. Odlyzko's public tables of zeros of the Riemann zeta function | factual data; cite the source |
 | npm, Cargo, pip and Lake dependencies | not vendored; installed from their registries | their own licences (`package-lock.json`, `Cargo.toml`, `lake-manifest.json`) |
 

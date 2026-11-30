@@ -1,0 +1,307 @@
+% preamble.tex -- shared preamble of the short edition.
+% Loaded by main.tex after \documentclass[11pt]{amsart}.  Engine: pdfLaTeX.
+% Parts (p01.tex ... p10.tex, front.tex, inputs.tex) must not load packages
+% or define macros; requests for a new macro go to the editor of this file.
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,array,longtable}
+\usepackage{newunicodechar}
+\usepackage[strings]{underscore}% "_" prints as an underscore in text (Lean names)
+\usepackage{microtype}
+\makeindex% amsart provides \printindex
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
+            pdfusetitle,bookmarksnumbered]{hyperref}
+
+\setlist[enumerate,1]{label=\textup{(\arabic*)},leftmargin=*}
+\setlist[enumerate,2]{label=\textup{(\alph*)},leftmargin=*}
+\setlist[itemize]{leftmargin=*}
+\emergencystretch=2em
+
+% ---------------------------------------------------------------------
+% Theorem environments: one counter, numbered within sections.
+% Section N is part PN (Section 0 is the part "Inputs").
+% ---------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{libinput}[theorem]{Input}% a statement taken from src/Lib
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{choice}[theorem]{Choice}% an object defined in Lean by choice
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+
+% ---------------------------------------------------------------------
+% Lean references.
+%   \lean{name}{file}        inside a numbered statement, directly after
+%                            \begin{...}[...]: sets the label lean:<name>
+%                            and prints "(Lean: name; file)".
+%   \lean[key]{name}{file}   the same with the label lean:<key>.
+%   \leanname{name}          a Lean name in running text (no label).
+%   \leanfile{file}          a file, path under src/ without .lean.
+%   \leanref{name}           the number of the statement labelled lean:<name>.
+%   \leancite{name}          "name (number)", for the first citation in a proof.
+%   \leanalso{name}{file}    a further Lean declaration covered by the same
+%                            numbered statement (sets lean:<name> as well).
+% Names are written as in Lean (Unicode subscripts and Greek letters allowed),
+% without the leading "New.".  Do not use these macros inside the argument of
+% another macro that writes to the table of contents (section titles).
+% ---------------------------------------------------------------------
+\ExplSyntaxOn
+\NewDocumentCommand{\leanname}{m}
+  {
+    \group_begin:
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \tl_replace_all:Nnn \l_tmpa_tl {.} {.\allowbreak}
+    \tl_replace_all:Nnn \l_tmpa_tl {/} {/\allowbreak}
+    \regex_replace_all:nnN { \_ } { \c{textunderscore}\c{allowbreak} } \l_tmpa_tl
+    \texttt{\l_tmpa_tl}
+    \group_end:
+  }
+\ExplSyntaxOff
+\newcommand{\leanfile}[1]{\leanname{#1}}
+% Each \lean and \leanalso also writes an entry to the index of Lean names
+% (sort key: the name; printed form: \leanname{name}).
+\newcommand{\leanindex}[1]{\index{#1@\leanname{#1}}}
+\NewDocumentCommand{\lean}{o m m}{%
+  \IfNoValueTF{#1}{\label{lean:#2}}{\label{lean:#1}}\leanindex{#2}%
+  {\normalfont\footnotesize(\textsc{Lean}: \leanname{#2}; \leanfile{#3})}\ }
+\NewDocumentCommand{\leanalso}{o m m}{%
+  \IfNoValueTF{#1}{\label{lean:#2}}{\label{lean:#1}}\leanindex{#2}%
+  {\normalfont\footnotesize(also \leanname{#2}; \leanfile{#3})}\ }
+\newcommand{\leanref}[1]{\ref{lean:#1}}
+\newcommand{\leancite}[1]{\leanname{#1}~(\ref{lean:#1})}
+\newcommand{\unit}[2]{G#1.#2}% entry #2 of the reading of unit G#1 (editor's notes only)
+
+% Text stated from a head note, a docstring or GUIDE.md and not from a Lean
+% statement that was read: set between two small circles.
+\newcommand{\notread}[1]{\textsuperscript{$\circ$}#1\textsuperscript{$\circ$}}
+% Size inequalities between the numbers of the data that Lean closes by
+% Data.le_of_hasLogBound (STYLE.md 5.4).
+\newcommand{\LOG}{\textup{[LOG]}}
+% Placeholder printed by main.tex for a part that is not yet written.
+\newcommand{\missingpart}[1]{\par\medskip\noindent\textit{The file \texttt{#1.tex} is not yet part of this draft.}\par\medskip}
+
+% ---------------------------------------------------------------------
+% Unicode characters that occur in Lean names and in quoted Lean text.
+% ---------------------------------------------------------------------
+\newunicodechar{₀}{\ensuremath{{}_{0}}}\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{α}{\ensuremath{\alpha}}\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}\newunicodechar{ζ}{\ensuremath{\zeta}}
+\newunicodechar{η}{\ensuremath{\eta}}\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{ϑ}{\ensuremath{\vartheta}}\newunicodechar{ι}{\ensuremath{\iota}}
+\newunicodechar{κ}{\ensuremath{\kappa}}\newunicodechar{ϰ}{\ensuremath{\varkappa}}
+\newunicodechar{λ}{\ensuremath{\lambda}}\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{ν}{\ensuremath{\nu}}\newunicodechar{ξ}{\ensuremath{\xi}}
+\newunicodechar{π}{\ensuremath{\pi}}\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{ϱ}{\ensuremath{\varrho}}\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{τ}{\ensuremath{\tau}}\newunicodechar{υ}{\ensuremath{\upsilon}}
+\newunicodechar{φ}{\ensuremath{\varphi}}\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{ψ}{\ensuremath{\psi}}\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{Γ}{\ensuremath{\Gamma}}\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{Θ}{\ensuremath{\Theta}}\newunicodechar{Λ}{\ensuremath{\Lambda}}
+\newunicodechar{Ξ}{\ensuremath{\Xi}}\newunicodechar{Π}{\ensuremath{\Pi}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}\newunicodechar{Υ}{\ensuremath{\Upsilon}}
+\newunicodechar{Φ}{\ensuremath{\Phi}}\newunicodechar{Ψ}{\ensuremath{\Psi}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}\newunicodechar{ℤ}{\ensuremath{\mathbb{Z}}}
+\newunicodechar{ℚ}{\ensuremath{\mathbb{Q}}}\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{ℂ}{\ensuremath{\mathbb{C}}}\newunicodechar{𝔸}{\ensuremath{\mathbb{A}}}
+\newunicodechar{𝔪}{\ensuremath{\mathfrak{m}}}\newunicodechar{𝔰}{\ensuremath{\mathfrak{s}}}
+\newunicodechar{𝓞}{\ensuremath{\mathcal{O}}}\newunicodechar{𝒮}{\ensuremath{\mathcal{S}}}
+\newunicodechar{≤}{\ensuremath{\le}}\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{≠}{\ensuremath{\ne}}\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{↦}{\ensuremath{\mapsto}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}\newunicodechar{≃}{\ensuremath{\simeq}}
+\newunicodechar{∀}{\ensuremath{\forall}}\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∈}{\ensuremath{\in}}\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{∧}{\ensuremath{\wedge}}\newunicodechar{∨}{\ensuremath{\vee}}
+\newunicodechar{¬}{\ensuremath{\neg}}\newunicodechar{∣}{\ensuremath{\mid}}
+\newunicodechar{∑}{\ensuremath{\sum}}\newunicodechar{∏}{\ensuremath{\prod}}
+\newunicodechar{∫}{\ensuremath{\int}}\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{⊤}{\ensuremath{\top}}\newunicodechar{⊥}{\ensuremath{\bot}}
+\newunicodechar{⊓}{\ensuremath{\sqcap}}\newunicodechar{⊔}{\ensuremath{\sqcup}}
+\newunicodechar{⨆}{\ensuremath{\bigsqcup}}\newunicodechar{⨅}{\ensuremath{\bigsqcap}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}\newunicodechar{⊗}{\ensuremath{\otimes}}
+\newunicodechar{∘}{\ensuremath{\circ}}\newunicodechar{•}{\ensuremath{\bullet}}
+\newunicodechar{·}{\ensuremath{\cdot}}\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{‖}{\ensuremath{\Vert}}\newunicodechar{⟪}{\ensuremath{\langle\!\langle}}
+\newunicodechar{⟫}{\ensuremath{\rangle\!\rangle}}\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}\newunicodechar{⌈}{\ensuremath{\lceil}}
+\newunicodechar{⌉}{\ensuremath{\rceil}}\newunicodechar{₊}{\ensuremath{{}_{+}}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{ˣ}{\ensuremath{{}^{\times}}}\newunicodechar{ᶠ}{\ensuremath{{}^{f}}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{\mathsf{H}}}}\newunicodechar{ᵥ}{\ensuremath{{}_{v}}}
+\newunicodechar{ₗ}{\ensuremath{{}_{l}}}\newunicodechar{ₚ}{\ensuremath{{}_{p}}}
+\newunicodechar{⬝}{\ensuremath{\cdot}}\newunicodechar{♭}{\ensuremath{\flat}}
+\newunicodechar{′}{\ensuremath{'}}\newunicodechar{…}{\ldots}
+\newunicodechar{𝓝}{\ensuremath{\mathcal{N}}}\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{𝔭}{\ensuremath{\mathfrak{p}}}\newunicodechar{𝔠}{\ensuremath{\mathfrak{c}}}
+\newunicodechar{𝔄}{\ensuremath{\mathfrak{A}}}\newunicodechar{ᶜ}{\ensuremath{{}^{c}}}
+\newunicodechar{𝔟}{\ensuremath{\mathfrak{b}}}\newunicodechar{𝒱}{\ensuremath{\mathcal{V}}}
+
+% ---------------------------------------------------------------------
+% Notation.  One macro for each letter of GLOSSARY.md; parts use the macro,
+% not the letter, so that a change is made in one place.
+% ---------------------------------------------------------------------
+% General
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Af}{\mathbb{A}_{f}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\Qlbar}[1][\ell]{\overline{\Q}_{#1}}% \Qlbar, \Qlbar[p]
+\newcommand{\Cp}[1][p]{\C_{#1}}
+\newcommand{\Zlbar}[1][\ell]{\overline{\Z}_{#1}}
+\newcommand{\cO}{\mathcal{O}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Un}{U}% unitary group U(J)
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\rlen}{relLength}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\Gram}{Gram}
+\DeclareMathOperator{\area}{area}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pospart}[1]{\bigl(#1\bigr)_{+}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\adj}{^{*}}
+
+% Parameters and fields (GLOSSARY 1)
+\newcommand{\Par}{P}                         % the parameters P = (q_0, d)
+\newcommand{\qz}{q_{0}}                      % P.q0
+\newcommand{\qo}{q_{1}}                      % q_1 = q_0 T(s)
+\newcommand{\qt}{q_{2}}                      % q_2 = (q_0 d)^(s+6)
+\newcommand{\lz}{l_{0}}                      % l_0(s)
+\newcommand{\Tdeg}{T}                        % towerDeg s
+\newcommand{\fK}{K}                          % K = Q(sqrt(-d))
+\newcommand{\fE}{E}                          % E = K(zeta)
+\newcommand{\OKf}{\cO_{\fK}}                 % ring of integers of K
+\newcommand{\OEf}{\cO_{\fE}}                 % ring of integers of E
+\newcommand{\zetaq}{\zeta}                   % P.zeta s, of order q_1
+\newcommand{\PhiE}{\Phi}                     % the group of infinite places of E
+\newcommand{\Phia}{\Phi_{a}}                 % D.aPlaces
+\newcommand{\Phib}{\Phi_{b}}                 % D.bPlaces
+\newcommand{\cmPhi}[1]{\Phi_{#1}}            % the embedding chosen at the place #1 (CMType)
+\newcommand{\chiK}{\chi_{\fK}}               % chiK d
+\newcommand{\LambdaK}{\Lambda_{\fK}}         % lambdaKResidueClass d 1
+\newcommand{\lamq}[1][q]{\lambda_{#1}}       % lambdaKResidueClass d q
+\newcommand{\Rq}[1][q]{R_{#1}}               % primeRemainder d q
+\newcommand{\Rdq}[2]{R_{#1,#2}}              % primeRemainder with the prime d shown
+\newcommand{\cq}[1][q]{c_{#1}}               % Re(logDerivMean d q 1)
+\newcommand{\Gq}[1][q]{G_{#1}}               % logDerivMean d q
+\newcommand{\Lent}{L^{\mathrm{ent}}}         % entireL
+\newcommand{\bigOm}{\Omega}                  % P.bigOmega s (not the algebraic closure)
+\newcommand{\OmAlg}{\overline{\Q}^{\mathrm{alg}}}% New.Omega = AlgebraicClosure Q, in Galois theory
+\newcommand{\cCS}{c_{\mathrm{CS}}}           % chowlaSelbergConst d
+\newcommand{\cPar}{c_{\Par}}                 % P.constantBound
+\newcommand{\rdE}{\mathrm{rd}_{\fE}}         % D.rootDisc
+\newcommand{\deltaE}{\delta_{\fE}}           % generator of the different of E/Q
+
+% The data and its numbers (GLOSSARY 2, 3)
+\newcommand{\Dat}{D}                         % the data
+\newcommand{\xone}{x_{1}}                    % D.x1, the second cut-off
+\newcommand{\logb}{\log b}                   % D.logB
+\newcommand{\texp}{s}                        % D.towerExp
+\newcommand{\gap}{\Delta}                    % D.gap = 2 r^8
+\newcommand{\hgap}{\Delta/2}                 % D.halfGap = r^8
+\newcommand{\nj}[1]{n_{#1}}                  % D.n j = k + j(t+1)
+\newcommand{\Mlev}{M}                        % D.M = p_0 p_1
+\newcommand{\Nlev}{N}                        % D.N, the level
+\newcommand{\Nminus}{N_{-}}                  % exp of logLevelMin
+\newcommand{\pz}{p_{0}}
+\newcommand{\po}{p_{1}}
+\newcommand{\piM}{\pi_{\Mlev}}               % D.piM
+\newcommand{\piN}{\pi_{\Nlev}}               % D.piN
+\newcommand{\hyp}{\varrho}                   % D.rho = m/2 - 1
+\newcommand{\wt}{\kappa}                     % D.weight
+\newcommand{\wtj}[1]{\kappa_{#1}}            % D.liftWeight j
+\newcommand{\wtbar}{\bar\kappa}              % geometric mean of the weights
+\newcommand{\tpar}{\varsigma}                % D.targetParameter
+\newcommand{\errunit}{f\,a\,(\logb)^{3}}     % D.errorUnit
+\newcommand{\budget}{f\,a\,(\logb)^{3}/(m\,k)}% D.denominatorBudget
+
+% Prime sums and amounts (GLOSSARY 7)
+\newcommand{\sinf}{s_{\infty}}               % D.jetSize
+\newcommand{\sfin}{s_{\mathrm{fin}}}         % D.primeSum
+\newcommand{\smain}{s_{\mathrm{main}}}       % D.mainPrimeSum
+\newcommand{\hdir}{h_{\mathrm{dir}}}         % D.directionAmount
+\newcommand{\hmain}{h_{\mathrm{main}}}       % D.mainAmount
+\newcommand{\remn}{\mathrm{rem}}             % D.totalRemainder
+\newcommand{\locsum}[1][p]{s_{#1}}           % D.localPrimeSum
+\newcommand{\locF}[1][p]{F(#1)}              % D.localPrimeSumTotal
+\newcommand{\gain}[1][p]{\mathrm{gain}(#1)}  % D.gain
+\newcommand{\errl}[1][\ell]{\mathrm{err}_{#1}}% D.divisibilityError
+\newcommand{\gexp}[1][\ell]{g_{#1}}          % D.gainExponent
+\newcommand{\cB}{c_{B}}                      % D.invGainFactor
+\newcommand{\css}{c_{\mathrm{ss}}}           % D.seesawConst
+\newcommand{\clr}[1][\ell]{\beta_{#1}}       % Selmer.clearingBound
+
+% Heights and twisted lattices (GLOSSARY 6)
+\newcommand{\io}{\iota}                      % a pair (prime l, C = Qbar_l)
+\newcommand{\iobar}{\bar\iota}               % iota.conj
+\newcommand{\Oio}[1][\io]{\cO_{#1}}          % iota.integers
+\newcommand{\Th}[1]{\Theta_{#1}}             % L.lift xi, D.Theta theta
+\newcommand{\Zdet}[1]{Z(#1)}                 % L.volume, D.chainDeterminant
+\newcommand{\Zj}[2]{Z_{#1}(#2)}              % D.liftDeterminant theta j
+\newcommand{\nsq}[2]{\norm{#1}_{#2}^{2}}     % normSqAt: \nsq{\Th{1}y}{\sigma}
+
+% Spaces, groups, forms (GLOSSARY 8, 9)
+\newcommand{\Xsp}[1]{X_{#1}}                 % definite space of rank n_j
+\newcommand{\Ysp}[1]{Y_{#1}}                 % D.spaceY j
+\newcommand{\Wsp}[1]{W_{#1}}                 % D.spaceW j
+\newcommand{\Vsp}[1]{V_{#1}}                 % definite space of rank r + t
+\newcommand{\Gbar}{\bar G}                   % D.chosenGL
+\newcommand{\ez}{e_{0}}                      % D.e0
+\newcommand{\Gf}{G_{f}}
+\newcommand{\Ginf}{G_{\infty}}
+\newcommand{\Fw}[1][w]{\F_{#1}}              % residue field
+\newcommand{\dimT}{\dim_{\mathrm{T}}}        % D.targetDim
+\newcommand{\Poin}{\mathcal{P}}              % D.poincare
+\newcommand{\nP}[1]{#1\mathfrak{p}}          % D.normalizedPoincare s
+\newcommand{\tw}{\vartheta}                  % a twist or tame character
+\newcommand{\NmQ}{\Nm Q}                     % TameChar.normQ
+\newcommand{\muz}[1]{\mu_{#1}^{0}}           % D.untwistedLiftChar j
+\newcommand{\chiz}{\mu^{\flat}}              % D.chiZero
+\newcommand{\chiM}{\chi}                     % D.chiM
+\newcommand{\chiMloc}{\omega}                % D.chiMLocal
+\newcommand{\vacint}{\theta^{\circ}}         % intVacuum
+\newcommand{\carrier}{\varphi^{\circ}}       % carrierForm

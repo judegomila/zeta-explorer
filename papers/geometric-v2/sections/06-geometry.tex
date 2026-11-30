@@ -1,0 +1,269 @@
+\section{What the geometry does and does not do}\label{sec:geometry}
+
+\subsection{What it does}\label{ssec:does}
+The twin-ladder language carries four steps of the reduction. Each is a classical step under
+a geometric name.
+\begin{enumerate}[label=\textup{(G\arabic*)},leftmargin=2.8em]
+\item\label{G1} \emph{Ladder and ramp} (\cref{lem:ramp,cor:ramp}, \cref{prop:remainder}). The
+prime sums $\sfin$ of the development are values of the response of the ladder $\muq[1]$ to
+the ramp $E$; the remainder $\Rq$ is the centred response divided by $e^{\tau}$. The identity for
+the total remainder is the difference of the responses at the two points $\log x$ and
+$\log\xone$. Classical content: partial summation. The same ramp, prime by prime, carries the
+exponent arithmetic of the divisibility of jets (\cref{sec:subladder}); this is outside the
+chain and in the text only.
+\item\label{G2} \emph{Transform of the ladder} (\cref{lem:transform}). Each rung contributes
+$\lam(n)n^{-s}/(s(s-1))$; the poles of the transform are zeros of $L$-functions, and the
+positivity of the weights $1-\chid(n)$ appears as the sign of the residues once the twists are
+removed. Classical content: the Mellin transform of the explicit-formula sum.
+\item\label{G3} \emph{Two rails} (\cref{cor:bridge}, \cref{thm:tworail}). A one-sided bound on a
+half-line makes a weight a positive measure; the Gram matrix of the rails $1$,
+$e^{-i\omega\tau}$ is then positive semidefinite, and the Taylor coefficients of the transform
+at two centres are compared. Classical content: Landau's method; the triangle inequality.
+\item\label{G4} \emph{Gram determinant of the family of forms} (\cref{lem:hadamard},
+\cref{prop:star}). The covolume of the family is bounded by the product of its squared
+lengths. Classical content: Hadamard's inequality.
+\end{enumerate}
+
+\subsection{The measured share}\label{ssec:measure}
+The declarations of \texttt{grh-lean} whose statements are proved by hand in this manuscript,
+and which are therefore not needed as inputs, are listed in \cref{tab:replaced}. They are the
+top of the development: the files \rpath{MainInequality.lean}, \rpath{OneSidedBound.lean},
+\rpath{Zeros/Criterion.lean}, \rpath{New/Main.lean}, and parts of \rpath{PrimeSums.lean} and
+\rpath{Zeros/PrimeError.lean}. In the library, the file \rpath{Lib/Analytic/Landau.lean} is
+replaced by \cref{thm:tworail}.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+file (under \texttt{src/New})&declarations replaced&decl.&lines\\
+\midrule
+\rpath{Reduction/MainInequality.lean}&\lean{star_inequality} (\cref{prop:star})&1&158\\
+\rpath{Reduction/OneSidedBound.lean}&all nine, among them \lean{Data.primeRemainder_le},
+\lean{eventually_primeRemainder_le_rpow}, \lean{grh} (\cref{prop:onedatum,thm:onesided,thm:R})&9&269\\
+\rpath{Reduction/Zeros/Criterion.lean}&\lean{LFunction_ne_zero_of_primeRemainder_le}
+(\cref{thm:criterion})&1&91\\
+\rpath{Main.lean} (\texttt{src/New})&\lean{zeros_on_line}, \lean{zeta_zeros_on_line}
+(\cref{cor:line,cor:zeta})&2&65\\
+\rpath{Reduction/PrimeSums.lean}&\lean{lambdaKResidueClass_eq_ite},
+\lean{sum_lambdaKResidueClass_mul_posPart}, \lean{sum_aPlaces_lambdaKResidueClass_mul_posPart},
+\lean{sum_aPlaces_primeSum}, \lean{sum_log_weight}, \lean{card_aPlaces_mul_mainPrimeSum},
+\lean{totalRemainder_eq} (\cref{prop:remainder})&7&97\\
+\rpath{Reduction/Zeros/PrimeError.lean}&\lean{primeRemainder_eq_sum_posPart},
+\lean{primeRemainder_eq_sum} (\cref{cor:ramp}); \lean{abs_primeRemainder_exp_le},
+\lean{tendsto_sub_mul_logDerivMean}, \lean{tendsto_logDerivMean_residue},
+\lean{isPolar_primeRemainder} (\cref{lem:transform})&6&136\\
+\midrule
+total in \texttt{src/New}&&26&816\\
+of&&9{,}190&191{,}998\\
+share&&$0.28\%$&$0.42\%$\\
+\midrule
+\rpath{Lib/Analytic/Landau.lean} (library)&all seven, among them \lean{IsPolar.landau}
+(\cref{thm:tworail})&7&261\\
+\bottomrule
+\end{tabularx}
+\caption{Declarations of \texttt{grh-lean} replaced by handwritten proofs. Lines of whole
+files are those of the files; lines of single declarations run from the keyword of the
+declaration to the keyword of the next one. The totals $9{,}190$ declarations and $191{,}998$
+lines are those of \texttt{src/New} as given in the reader's edition and its outline
+\cite{readers} (the declaration count there includes the two files \texttt{Statements.lean}
+and \texttt{Main.lean}, 38 lines).}\label{tab:replaced}
+\end{table}
+
+\emph{How the list was determined.} For each declaration of the six files, the other files of
+\texttt{src} in which its name occurs were found by a text search. A declaration is counted as
+replaced if its name occurs, outside its own file, only in files or declarations that are
+themselves replaced, and if it is not a definition and not one of the Imports. This is a
+textual criterion, not a computation on a dependency graph of the compiled development; a
+declaration used through automation without its name appearing would be missed. The table
+was made before the formalisation and is kept as it was. The formalisation gives a check on
+the compiled development in one direction: the Lean proofs of this manuscript reference none
+of the $26$ declarations of the table and none of the seven of the library file
+(\cref{ssec:deps}). It does not check that the rest of \texttt{grh-lean} can do without them;
+for the $26$ and the seven the dependency check found no use inside the proofs of the Imports,
+and it lists $14$ other declarations of the forbidden list that are used there. Two consequences of the criterion: the file
+\rpath{Zeros/PrimeNumberTheorem.lean} and the remaining $18$ declarations of
+\rpath{Zeros/PrimeError.lean} are not counted, because \Imp{6} depends on them; and
+\lean{TwistedLattice.covolumeLe_of_normSqAt_le} is not counted, although \cref{lem:hadamard}
+proves its statement, because by the reader's edition the proof of \Imp{4} uses it (through
+\lean{TwistedLattice.covolume_add_index_nonneg}).
+
+\emph{The measure on the formalisation.} A second count compares Lean text with Lean text
+(\cref{ssec:sizes-formal}): the package \texttt{TwinLadder} has $2{,}226$ lines and $103$
+declarations; the files and parts of files of \texttt{grh-lean} whose statements it proves
+again have $1{,}567$ lines and $68$ declarations. This second count is larger than $816+261$
+lines because it takes whole files and line ranges, includes the files \rpath{Main.lean} and
+\rpath{Lib/Analytic/ZeroSymmetry.lean} and the library's Hadamard inequality, and includes
+declarations of \rpath{Zeros/PrimeError.lean} that \Imp{6} still uses inside the development.
+The formal reduction is therefore longer, in lines of Lean, than the part of the development
+it stands for; it is not a shortening.
+
+\emph{The count with the sub-ladders.} \Cref{sec:subladder} proves by hand the statements of
+twelve further declarations of \texttt{src/New}. They are not on the chain to \cref{thm:R},
+they are not formalised in the package \texttt{TwinLadder}, and the Imports use them inside
+the development as before; they are counted in \cref{tab:reach} as statements for which this
+manuscript gives a proof in the text, checked numerically.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+statements proved by hand&decl.&lines&share of lines&status of the proof\\
+\midrule
+the chain to \cref{thm:R} (\cref{tab:replaced})&26&816&$0.42\%$&machine-checked in \texttt{TwinLadder}\\
+regrouping by primes, \cref{lem:fibre}(a)--(e): seven declarations of
+\rpath{UpperBound/Size/Estimates.lean} and \rpath{ArchimedeanSize.lean}&7&128&&text only,
+numerically checked\\
+subtotal&33&944&$0.49\%$&\\
+\cref{lem:deduction}: \lean{summable_deductionAt}, \lean{mul_tsum_deductionAt}
+(\rpath{Derivatives/Divisibility/Count.lean})&2&57&&text only, numerically checked\\
+\cref{cor:longrows}: \lean{Data.jetSize_sub_mainPrimeSum_le}
+(\rpath{UpperBound/Size/ArchimedeanSize.lean})&1&29&&text only, numerically checked\\
+\cref{lem:fibre}(f): \lean{Data.localPrimeSumTotal_nonneg},
+\lean{Data.sum_localPrimeSumTotal_mul_log_le} (\rpath{UpperBound/Size/Estimates.lean})&2&28&&text only\\
+\midrule
+total in \texttt{src/New}&38&1{,}058&$0.55\%$&$816$ lines machine-checked, $242$ text only\\
+of&9{,}190&191{,}998&&\\
+share of declarations&$0.41\%$&&&\\
+\midrule
+library: \rpath{Lib/Analytic/Landau.lean}&7&261&&machine-checked\\
+library: \cref{lem:rates}(c), \eqref{eq:rung-weight}: \lean{hasSum_gammaPrime},
+\lean{one_sub_chiK_pow_div_two}, \lean{hasSum_div_pow_positivePartnerExponents}
+(\rpath{Lib/CM/FormalGroup/PrimeNotation.lean})&3&55&&text only, numerically checked\\
+\bottomrule
+\end{tabularx}
+\caption{The measured reach, with the status of each part. Lines of single declarations were
+counted by the script \texttt{notes/scripts/count\_lines.py}, from the docstring of a
+declaration to the next declaration (for the seven declarations of the second row that script
+gives $127$ lines; the figure $128$ is that of the earlier count, kept so that the subtotal
+agrees with the record of 27~November). The same script finds $9{,}220$ declarations in
+\texttt{src/New}; the shares use the $9{,}190$ of \cref{tab:replaced}. The count is a text
+scan and not a computation in Lean's environment.}\label{tab:reach}
+\end{table}
+
+The increase from $0.42\%$ to $0.55\%$ of the lines is bookkeeping: the regrouping of a sum
+over prime powers by primes, a geometric series, the identity $u-\min(u,u')=\pos{u-u'}$, and
+Stirling's bound with one constant. By directory: in \rpath{New/Derivatives} (Part~P2 of the
+reader's edition; $702$ declarations, $12{,}391$ lines) the count is $2$ declarations and $57$
+lines ($0.46\%$), and no theorem, proposition or lemma of that part of the reader's edition;
+in \rpath{New/UpperBound/Size}, $10$ of $105$ declarations and $184$ of $2{,}171$ lines; in
+\rpath{New/UpperBound/Divisibility}, none of $258$ declarations and $6{,}038$ lines. No Import
+is removed, and none of the twelve declarations can be removed from the development on the
+strength of this manuscript, since the proofs of the Imports use them. Six further
+declarations ($233$ lines; \lean{le_divisibilityBound} and five others) can be restated with
+ramps and are not shortened: they are inequalities with collisions and losses, for which the
+ladder gives no bound.
+
+\emph{Three depths of the cut.} The reduction can be stopped earlier, with fewer and larger
+Imports.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+theorem-level Imports&proved by hand&decl.&lines\\
+\midrule
+I. the one-sided bound (\lean{eventually_primeRemainder_le_rpow}), J7&\cref{lem:transform},
+\cref{thm:tworail,thm:criterion}, \cref{thm:R}, corollaries&8&292\\
+II. the main inequality (\lean{star_inequality}), \lean{totalRemainder_eq}, J5--J7, items
+(a)--(c), (e), (f) of J8&in addition \cref{prop:onedatum,thm:onesided}&16&529\\
+III. Theorems A, B, C (J1--J4), J5--J8 (this manuscript)&in addition
+\cref{prop:star,prop:remainder}, \cref{lem:hadamard}&26&816\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Cut~III is the deepest at which every step is proved here. Below it the statements to be
+proved are Theorems~A, B and~C themselves. The framework of \cref{sec:framework} has no
+contact with their proofs (\cref{ssec:analogies}, pairings (b), (c), (e)), and no part of them
+is replaced; the twelve declarations of \cref{tab:reach} are exponent arithmetic used inside
+the proof of Theorem~A, proved again in \cref{sec:subladder}, and they do not move the cut.
+
+\emph{The answer to the question of the title.} The reduction is a reformulation of the last
+steps of \texttt{grh-lean}, with the three theorems imported whole. The part replaced and
+machine-checked is $0.42\%$ of the lines and $0.28\%$ of the declarations of
+\texttt{src/New}; with the exponent arithmetic of \cref{sec:subladder}, proved in the text
+only, the statements proved by hand are $0.55\%$ of the lines and $0.41\%$ of the
+declarations ($1{,}058$ lines, $38$ declarations). It is not a shorter proof in the logical
+sense: the conclusion follows from the Imports already inside the development.
+
+\subsection{The pairings, with the place where each stops}\label{ssec:analogies}
+The author's constructions were compared with the short proof, statement against statement.
+Classes: \textsc{identical} (the same statement after a stated change of variables, proved);
+\textsc{special case}; \textsc{analogy only} (with the place where it stops);
+\textsc{no contact}. The full record is the file \rpath{MAPPING.md} of this folder.
+
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item \emph{The criterion against the ladder, the two rails and the passive model.}
+\begin{itemize}[leftmargin=1.2em]
+\item The remainder $\Rq$ against the centred ramp response: \textsc{identical}, by
+\eqref{eq:g-ladder}: $\gq(\tau)=e^{\tau}\Rq(e^{\tau})$ is the response of the ladder $\muq$,
+centred. The function $G$ of the earlier draft is the response of the ladder with weights
+$\Lambda(n)$; it is not a special case of $\Rq$, and $\Rq$ is not a special case of it.
+\item The one-sided bound against the window bound of the earlier draft: the same shape,
+$g(\tau)\le e^{\theta\tau}$, on a half-line here and on windows $[W,\tfrac32W]$ there; for
+different ladders. Neither implies the other as stated.
+\item \lean{IsPolar.landau} against the two-rail theorem: \cref{thm:tworail} contains the former
+as a special case (\cref{rem:tworail}(a)) and is proved with the two inequalities of the latter; the two-rail Gram theorem of the earlier draft
+is a \textsc{special case} of the method (no real pole, windows). In the development the step
+is a statement on the abscissa of convergence and contains no Gram matrix.
+\item The passive two-rail model (rails $A_a$, $B_a$ of $\xi(\tfrac12+a+it)$, time delay
+$\tau_a=2\Re\,\xi'/\xi$, bridge kernel $K_a\ge0$): \textsc{analogy only}. What is exact: for
+$\Re s=\sigma>1$,
+$\Re\bigl(\tfrac{L'}{L}(s,\chid)-\tfrac{\zeta'}{\zeta}(s)\bigr)
+=\int e^{-\sigma\tau}\cos(t\tau)\dd\muq[1](\tau)$, so a difference of two time delays is the
+cosine transform of the ladder $\muq[1]$ (this follows termwise from \Cl{1}(i); it is not used).
+Where it stops: positivity of the time delay, or of $K_a$, for all $a>0$ is equivalent to the
+conclusion for $\zeta$ and takes no input; the criterion takes a bound for a prime sum as input
+and proceeds by residues of a family of $L$-functions and their twists. No step of the
+criterion is a statement about $K_a$, $A_a$, $B_a$.
+\end{itemize}
+\item \emph{The lattice picture of the main inequality against the two-rail Gram form and the
+theta-kernel Gram factorisation.} \textsc{analogy only}. Shared: \cref{lem:gram}, of which the
+rails use part \ref{gram:i} for a $2\times2$ matrix and the main inequality part \ref{gram:ii}
+for a matrix of size $n\ge\dimT/2$. Where it stops: the Gram matrix of the rails is formed in
+$L^{2}$ of a measure on the logarithmic line; the Gram matrix of the main inequality is formed
+from automorphic forms on a unitary group, at every conjugate, and is compared with
+$\ell$-adic integrality through the index and a product formula (inside \Imp{4}). No map
+between the two spaces is known to us. The theta kernel $\cK$ of the earlier draft is a Gram form
+indexed by the zeros of $\zeta$, built from the Jacobi theta density of $\xi$; the theta lifts
+of the development are maps between spaces of automorphic forms. The common word is the only
+relation found.
+\item \emph{The chain of $m$ theta lifts against the ladder, and the cancellation of the main
+amount against the bridge energy.} \textsc{analogy only}. The rungs of a ladder are prime
+powers; the $m$ lifts are steps between hermitian spaces of increasing rank. The exact
+relation is a multiplicity: the exponent in \Imp{1} contains the total remainder with the
+factor $m$, the number of lifts. The number of rungs below $x$ is about $x/\log x$, the number
+of lifts about $\sqrt x$; the lifts are not indexed by rungs. The bridge energy is a difference
+$E_{+}-E_{-}$ of two non-negative quadratic forms built from $\xi$ alone; the cancellation in
+\cref{prop:star} is between an upper and a lower bound for one determinant, of size
+$\dimT\cdot\hmain$ with $\hmain$ an arithmetic quantity. No identity relates the two.
+\item \emph{The scales $x\ll\xone\ll b$ and the weights $\pos{y/\nu-\wt}$ against the bridge
+kernel.} For the bridge kernel $K_a$: \textsc{no contact}; $K_a$ is the de Branges kernel of
+$\xi(\tfrac12+a-iz)$ and contains no prime weights and no scale. For the ramp of the ladder:
+\textsc{identical}, by \cref{lem:ramp}: the prime sum with constant weight $\wt$ is
+$\wt\,(E*\muq[1])(\log(y/\wt))$, and the two weights $a/x$, $a/\xone$ are the two points
+$\log x$, $\log\xone$. The third scale $b$ does not enter the ladder; it sets the size of the
+errors.
+\item \emph{Derivatives of theta functions (Part P2 of the reader's edition).} As a formula,
+\textsc{identical}: with the local prime sums
+$s_{p}(y,\sigma)=v(\pi_p)\sum_{e\in I_p}\pos{y/p^{e}-\wt(-p^{e}\sigma)}$ of the development,
+$\Lambda(p^{e})(1-\chid(p^{e}))=2\,v(\pi_p)\,[e\in I_p]\log p$ for every prime power, so
+$\sfin(y,\sigma)=2\sum_{p}s_{p}(y,\sigma)\log p$ for $0\le y\le a$ (\cref{lem:fibre}(c); the
+definition of $s_p$ has since been read in the Lean file
+\rpath{New/UpperBound/Size/ShortColumns.lean}): the divisibility exponents of jets of
+theta functions are the responses of the sub-ladders of single primes to the ramp.
+\Cref{sec:subladder} adds the source of the ramp (three rates and a minimum of two costs,
+\cref{lem:rates,lem:deduction}) and the archimedean side (\cref{prop:jetheight}: the centring
+term of the ladder is the size $\log(y!/\Omega^{y})$ of the jet). As a
+theorem, \textsc{no contact}: that jets are divisible to this order (formal groups of height
+two), and that the order is attained, are statements inside \Imp{1} and \Imp{4}; the
+framework proves neither, and the regrouping of the height into local terms along the rungs
+fails (\cref{ssec:sub-not}\ref{not:iii}).
+\end{enumerate}
+
+\subsection{Consequences for the author's earlier statements}\label{ssec:consequences}
+Under \Imps{1}{8}, \cref{cor:zeta} holds, and with it every statement of the author's earlier
+work that is equivalent to, or implied by, the conclusion for $\zeta$: positivity of the bridge
+kernel $K_a$ for every $a>0$, positivity of the time delay, the Gram factorisation of the
+theta kernel with real ordinates \cite[Theorem A(iii)]{earlierdraft}. These are consequences of the
+conclusion; they are not used in the reduction and give no information on the Imports.

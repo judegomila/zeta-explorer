@@ -1,0 +1,8 @@
+a 0.02 t0 2e+12 W   16 kappa 0.169 zeros   67.4 maxima   68 per zero 1.0082 pred 1.0000 dev +0.0082 mean/L 1.0054 var 824.338 4V 1247.286 min/mean 0.078
+a 0.04 t0 2e+12 W   24 kappa 0.337 zeros  101.2 maxima  100 per zero 0.9884 pred 1.0000 dev -0.0116 mean/L 0.9969 var 267.773 4V 310.137 min/mean 0.156
+a 0.25 t0 2e+12 W  200 kappa 2.108 zeros  843.1 maxima  276 per zero 0.3274 pred 0.3410 dev -0.0399 mean/L 1.0000 var 7.069 4V 7.183 min/mean 0.683
+a 0.50 t0 2e+12 W  420 kappa 4.215 zeros 1770.5 maxima  309 per zero 0.1745 pred 0.1725 dev +0.0116 mean/L 0.9999 var 1.615 4V 1.610 min/mean 0.827
+a 1.00 t0 2e+12 W  400 kappa 8.431 zeros 1686.2 maxima  145 per zero 0.0860 pred 0.0863 dev -0.0030 mean/L 1.0000 var 0.321 4V 0.321 min/mean 0.930
+a 0.03 t0 3e+12 W   20 kappa 0.256 zeros   85.5 maxima   85 per zero 0.9944 pred 1.0000 dev -0.0056 mean/L 0.9968 var 452.472 4V 553.026 min/mean 0.124
+a 0.50 t0 3e+12 W  420 kappa 4.275 zeros 1795.3 maxima  299 per zero 0.1665 pred 0.1701 dev -0.0211 mean/L 1.0000 var 1.609 4V 1.610 min/mean 0.835
+a 1.00 t0 3e+12 W  400 kappa 8.549 zeros 1709.8 maxima  142 per zero 0.0830 pred 0.0851 dev -0.0236 mean/L 1.0000 var 0.321 4V 0.321 min/mean 0.935

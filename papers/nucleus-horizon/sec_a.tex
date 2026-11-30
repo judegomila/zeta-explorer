@@ -1,0 +1,640 @@
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{What this paper is}
+
+The question addressed is the following. The author has a framework for the Riemann zeta function, called
+the \emph{twin ladder with bridge}, whose central objects are a ladder measure on the logarithms of prime
+powers, a pair of functions obtained by shifting the completed zeta function off the critical line, and a
+kernel (the \emph{bridge kernel}) whose positivity is equivalent to the Riemann Hypothesis. He asks how this
+framework compares with a heavy nucleus (uranium-238) and with a black-hole horizon, how the stability of the
+coupled system relates to positive energy and to RH, whether a Hamiltonian can be attached to it, where
+$\zeta(3)$ enters, and whether the comparison yields a model that explains why RH holds.
+
+The answer given here has four parts.
+\begin{enumerate}[label=(\roman*)]
+\item A \emph{model}: the two-rail system $(A_a,B_a)$ read as a lossless one-channel scattering system with
+ R-function $m_a$, S-matrix $S_a$, time delay $\tau_a$, energy form $K_a$ and canonical-system Hamiltonian
+ $H_a(t)$ (Sections~\ref{sec:ladder}--\ref{sec:passive}). The model is this reading; it is defined from $\xi$
+ and adds no input to it.
+\item \emph{Exact dictionaries} between that system, the R-matrix theory of compound-nucleus resonances
+ (Section~\ref{sec:nucleus}) and the dilation scattering of a horizon (Section~\ref{sec:horizon}), with the
+ point at which each correspondence breaks.
+\item \emph{Numerical comparisons}: the Hamiltonian profile $\gamma_a(t)$; controls with off-line zeros; level
+ and width statistics of \U{238} resonances, zeta zeros and the zeros of the rails; level densities; a finite
+ effective Hamiltonian; the constants around $\zeta(3)$ (Section~\ref{sec:zeta3}).
+\item An assessment (Section~\ref{sec:explain}) of what the model accounts for and what it does not.
+\end{enumerate}
+
+\noindent Sections~\ref{sec:vacuum}--\ref{fs:strings} were written after Sections~\ref{sec:ladder}--\ref{sec:notdone}
+and are placed after them, before the appendices. They take up seven questions that the comparison raises:
+whether the energy of one rail equals a vacuum energy (Section~\ref{sec:vacuum}); the balance between the vacuum
+energy and the jitter energy of a ladder and of a rail (Section~\ref{sec:balance}); nuclei beyond uranium and
+the limit of infinite mass, with the corresponding limit of the two-rail system (Section~\ref{sec:heavy}); the
+single path in baryon number that leads from one nucleus through the neutron stars to a horizon, with the
+mechanics of each stage and the counterpart of each stage in the two-rail system (Section~\ref{sec:path}, added
+on 27 November 2026); the
+limiting temperature of the gas with one oscillator per prime and its place in the two-rail system
+(Section~\ref{sec:limiting}); the pressure of that gas, the Burgers fluid of the de~Bruijn flow and nuclear
+matter at a horizon (Section~\ref{fs:fluid}); and the free string (Section~\ref{fs:strings}). They use the
+definitions and theorems of Sections~\ref{sec:ladder}--\ref{sec:horizon} and the same labels.
+Sections~\ref{sec:explain}--\ref{sec:notdone} refer forward to them where their content is affected.
+
+\noindent\textbf{What this paper is not.} Nothing here is a proof of RH, evidence for RH, or a physical
+derivation of RH. No statement gives information about the location of zeta zeros beyond what is already
+known. The equivalences with RH are classical (de Branges, Lagarias, Suzuki and others); the identities used
+hold for control functions with off-line zeros as well, where the positivity statements then fail. ``Explaining
+why RH holds'' means, in this paper, exhibiting an equivalent physical principle (passivity, positivity of a
+stored energy, existence of a non-negative Hamiltonian) and saying exactly what would have to be established for
+that principle to be more than a reformulation. That is done in Section~\ref{sec:explain}; the outcome is that
+nothing in the model supplies the missing input.
+
+\subsection{Standard of evidence}
+
+Every connection stated in this paper carries one of the following labels, unless it is a theorem stated with
+a reference or proof in a theorem environment.
+\begin{description}[leftmargin=1.5em,itemsep=0.1em]
+\item[\THM] proved; the reference or the proof is given.
+\item[\IDN] an exact dictionary between two objects, verified symbolically or numerically to the stated precision.
+\item[\EQV] classical. No equivalence in this paper is new; where a proof is written out it is a rewriting
+ of a classical one.
+\item[\NUM] with data, method, precision, and what would falsify it.
+\item[\ANA] the same structure in different objects, with the dictionary and the point where it breaks.
+\item[\SPEC] marked as such, with what would make it testable.
+\item[\NOC] used in dictionary tables where one system has no object corresponding to the other's.
+\item[\FAL] (Sections~\ref{sec:vacuum}, \ref{sec:balance}) a stated equality that was tested and fails, with the
+ refuting numbers.
+\item[\CLA] (Sections~\ref{sec:path}, \ref{fs:fluid}, \ref{fs:strings}) established physics that does not involve $\zeta$, with
+ references. \lab{ESTIMATE} marks an order-of-magnitude number there, and \lab{NONE} a place where no
+ correspondence was found.
+\end{description}
+An analogy is never used as a step of an argument. Bibliographic entries carry a flag [V] (record or text
+confirmed by web search, or read, on 24 November 2026, or on 27 November 2026 for the entries of
+Section~\ref{sec:path}) or [U] (not verified); see the note at the head of the
+bibliography.
+
+\subsection{The three systems}
+
+\paragraph{The two-rail system.} With $\xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and
+$\Xi(z)=\xi(\tfrac12+\ii z)$, put $E_a(z)=\Xi(z+\ii a)$ for $a>0$. Its even and odd parts $A_a$, $B_a$ are, on
+the real axis, the real and imaginary parts of $\xi(\tfrac12+a+\ii t)$. The ratio $m_a=B_a/A_a=\tan\arg\xi$ is
+the object compared with a nuclear R-function; $S_a=E_a^{\#}/E_a$ is the object compared with an S-matrix. For
+$a\ge\tfrac12$ everything is unconditional. The regime $0<a<\tfrac12$ is the critical strip.
+
+\paragraph{The nucleus.} \U{238} (Z = 92, N = 146, $J^\pi=0^+$) has binding energy 1801.69~MeV and decays by
+$\alpha$ emission with half-life $4.468\times10^9$~y. A slow neutron forms the compound nucleus \U{239} at
+excitation $S_n=4806.38$~keV, where the $J^\pi=\tfrac12^+$ levels have the evaluated mean spacing
+$D_0=21.19\pm0.55$~eV (a value corrected for missing levels by the evaluators) and are seen as narrow
+resonances ($\Gamma/D\approx10^{-3}$); at low energy most of their width is radiative capture, not neutron
+emission. The interior Hamiltonian is a self-adjoint many-body operator given in advance; R-matrix theory
+(Wigner--Eisenbud~\cite{WignerEisenbud}, Lane--Thomas~\cite{LaneThomas}) derives from that self-adjointness a
+Herglotz R-matrix over all channels, a unitary collision matrix and a causality bound.
+
+\paragraph{The horizon.} Near a Schwarzschild horizon the generator of time translations acts on each chiral
+mode as the dilation operator $(xp+px)/2$. Its even-parity scattering phase is the Riemann--Siegel theta
+function, that is, the gamma factor of $\zeta$. The classical exterior has quasi-normal modes, all damped
+(mode stability), as a consequence of a positive conserved energy. The quantum microstates, if they exist as a
+discrete spectrum, number $\e^{S}$ with $S=1.0489\times10^{77}k_B$ for one solar mass.
+
+\subsection{Summary of findings}
+
+\begin{enumerate}
+\item \IDN\ The bridge objects of the framework are, without change, the objects of one-channel resonance
+ theory: $m_a$ (R-function), $S_a$ (collision function), $2\re\xi'/\xi$ (time delay), $1/\re(\xi'/\xi)$ at the
+ zeros of $A_a$ (reduced widths), $\pi K_a(t,t)=\tfrac12|E_a|^2\tau_a$ (stored energy)
+ (Section~\ref{sec:passive}).
+\item \THM/\EQV\ Passivity of this one-port in any of its forms is a theorem for $a\ge\tfrac12$. The
+ Hermite--Biehler form (HB) holds at a given $a$ exactly when $a\ge\Delta$ (no zero has displacement above
+ $a$); the other forms are equivalent to it when $E_a$ and $E_a^{\#}$ have no common zero in the upper
+ half-plane (Remark~\ref{rem:limits}); for all $a>0$ together each is equivalent to RH
+ (Theorems~\ref{thm:A}--\ref{thm:D}; classical).
+\item \NUM\ A Hamiltonian $H_a(t)=\mathrm{diag}(1/\gamma_a(t),\gamma_a(t))$ is computed (this diagonal form with
+ a function $\gamma_a$ is a theorem for $a>1$ and an assumption for $a\le1$); $\gamma_a$ grows faster
+ than exponentially ($\log_{10}\gamma_2=0.433,\,2.425,\,6.271,\,29.20$ at $t=0.1,\,0.3,\,0.5,\,1.0$); as $a\to0$,
+ $a\gamma_a\to\gamma_0$, the string whose Weyl function is $-\Xi'/\Xi$; the first rungs of the prime ladder are
+ visible as non-smooth points at $t=\tfrac12\ln2,\tfrac12\ln3$ (Section~\ref{sec:ham}).
+\item \NUM\ Control experiment: for functions with an off-line zero of displacement $\delta$, the construction
+ is positive at $a=\delta+10^{-5}$ and has one negative mass and one negative length at $a=\delta-10^{-5}$
+ (Section~\ref{sec:control}).
+\item \NUM\ The nucleus and the two-rail system differ in symmetry class, in width statistics, in level
+ density law and in transmission coefficient; they share the function class, and only in the elastic
+ one-channel idealisation of the nucleus: the measured \U{238}${}+n$ system loses flux to radiative capture
+ (Section~\ref{sec:nucleus}).
+\item \IDN\ The horizon supplies the archimedean factor exactly. That factor equals the ratio
+ $\zeta(\tfrac12-\ii E)/\zeta(\tfrac12+\ii E)$, in which the nontrivial zeros cancel; the geometry supplies
+ neither $\zeta$ or $\xi$ as a Jost function nor the shifted ratio $S_a$, $a\ne0$. At $a=\tfrac12$ the two-rail
+ S-matrix equals, up to a sign, one Blaschke factor and the convention $k\to-k$, the scattering coefficient of
+ the modular surface (Section~\ref{sec:horizon}).
+\item \NUM\ Two passive systems coupled by a mixing angle do not stay passive at the heights computed (mod-5
+ pencil); the admissible
+ weight of the prime rail against the archimedean rail closes onto 1 as $a\to0$ (Section~\ref{sec:coupling}).
+\item \IDN\ $\zeta(3)=\tfrac{2\pi}{3}\xi(3)$ is an exponential moment of the theta density; in all physical
+ quantities examined it enters through the gamma factor or through $\re s>1$ (Section~\ref{sec:zeta3}).
+\item \THM/\IDN\ The two rails of the string hold equal energy exactly at the zeros of $A_aB_a$
+ (Proposition~\ref{prop:virial}); their $L^2$ energies differ by $\int\Xi^2=2.00905988\ldots$ for every $a$
+ (Proposition~\ref{prop:lebesgue}); in the Hurwitz regularisation the zero-point sum of the zeros is
+ $-\tfrac1{48}$, minus that of the gamma-factor ladder, and the prime-power ladder contributes $0$
+ (Proposition~\ref{prop:hurwitz}). Seven candidate equalities between a single-rail energy and a vacuum energy
+ are \FAL. All of this holds for the control functions (Section~\ref{sec:vacuum}).
+\item \THM/\IDN/\NUM\ For the integer ladder the vacuum energy $\zeta(-1)=-\tfrac1{12}$ and the jitter energy
+ $+\tfrac1{12}$ cancel \THM. For a rail the jitter energy is $\tfrac1{12}+\sigma_a^2$ with the prime sum
+ \eqref{eq:sigma-a} \NUM; the balance with the energy measured from the origin is \FAL; the balance with the
+ energy measured from the rungs is an identity for any point set (Proposition~\ref{prop:twopoint}) and carries
+ no information on zeros (Section~\ref{sec:balance}).
+\item \ANA/\THM/\NUM\ Charged nuclei end near $Z\approx120$ and the limit of large mass is a neutron star
+ (established physics). The overlap parameter of the two-rail system is $\kappa=(a/\pi)\log(t/2\pi)$
+ \eqref{eq:kappa}; for $\kappa\gtrsim1$ the system is a nearly black absorber with transmission
+ $1-\e^{-2\pi\kappa}$ \IDN, and the time-delay fluctuation is a fixed almost periodic prime sum of variance
+ $4V(a)$ (\THM\ for $a\ge\tfrac12$; for $0<a<\tfrac12$ a \THM\ under a zero-free condition that RH implies,
+ Proposition~\ref{prop:lim-var}; in finite windows \NUM). The correspondence with the heavy-nucleus limit is an \ANA\
+ (Section~\ref{sec:heavy}).
+\item \THM/\EQV/\ANA\ The primon gas has a limiting temperature at $\beta=1$ (Proposition~\ref{prop:lim}), which
+ is the thickness $a=\tfrac12$; RH holds if and only if the two-rail system is passive at every thickness in
+ $(0,\tfrac12)$, a restatement \EQV; the second moments diverge at $a=0$ like the gas at its limiting
+ temperature; the constant $-\gE$ beside the pole is a property of the integer spectrum
+ (Section~\ref{sec:limiting}).
+\item \THM/\NUM/\ANA/\SPEC\ The pressure of the primon gas has three distinct continuations below $\sigma=1$;
+ its height average is $\max(0,\tfrac12-\sigma)$ times $2\pi$ times the density of zeros when the zeros of the
+ window are on the line (Proposition~\ref{fs:prop:kink}), and does not detect finitely many off-line zeros. Of
+ nine candidate rows between this fluid and a gravitating nuclear fluid three are adopted as \ANA; all
+ conditional statements about horizons are \SPEC\ and most are refuted by the tests given
+ (Section~\ref{fs:fluid}).
+\item \IDN\ $E_aE_a^{\#}$, $W_a$ and $K_a$ are Mellin transforms of the momentum--winding sum of a compact boson,
+ with $a$ conjugate to the logarithm of the radius and T-duality acting as $a\to-a$
+ (Proposition~\ref{fs:prop:twoarms}); the identities hold for any even kernel. The adelic four-point amplitude
+ lies on the loci $a=0$ or $z=0$ of the model, where the zeros cancel (Section~\ref{fs:strings}).
+\item \CLA/\NUM/\ANA/\NOC\ The path in baryon number from a nucleus to a horizon has seven stages
+ (Table~\ref{tab:path-master}): nuclei to $A\approx300$; a gap with no bound object at nuclear density up to
+ $A=1.1\times10^{56}$; neutron stars, with maximum masses $0.710$, $2.05$ to $2.46$ and at most $2.93\,\Msun$ for
+ the free neutron gas, four fitted equations of state and the causal limit above $2n_0$ (computed here, within
+ $1.2\,\%$ of the literature values); compactness at most $0.354$ against the Buchdahl value $\tfrac49$; a radial
+ mode with $\omega^2\to0$ at the maximum mass; a horizon at $A\approx3\times10^{57}$ with an entropy of
+ $1.5\times10^{20}k_B$ per baryon. The two-rail system has one path parameter, $\kappa$; along it the number of
+ maxima of $\tau_a$ per zero is 1 for $\kappa\lesssim0.3$ and $c(a)/\kappa$ with $c\to\sqrt5/\pi$ for
+ $\kappa\gtrsim2$ \NUM, also in 8 further windows up to $2.9\times10^{12}$ and for Dirichlet $L$-functions of
+ conductor up to 1009; for products of $L$-functions the count at small $\kappa$ is below 1, so the degree is not
+ interchangeable with the height there (test (S1); the outcomes of the four tests (S1) to (S4) are in
+ Section~\ref{sec:path-shows}). The isolated and overlapping regimes correspond to the nucleus \ANA; the gap, the onset of
+ gravity, the maximum mass, the collapse and the entropy jump have no counterpart \NOC\ (Section~\ref{sec:path}).
+\end{enumerate}
+
+\subsection{The machine-checked proof of RH announced on 20 November 2026}\label{sec:alpoge-intro}
+The following is what public sources state as of 24 November 2026 (pages retrieved on that date; this paper
+did not examine the proof or the Lean archive).
+\begin{itemize}
+\item On 20 November 2026 L.~Alp\"oge announced a proof, found with an AI system (Claude, Anthropic), of RH and
+ of the Generalized Riemann Hypothesis (GRH) for Dirichlet $L$-functions, released as a formal proof in Lean:
+ 175\,187 files, about 17 million lines~\cite{RubinsteinPage,AlpogeRemark}.
+\item M.~Rubinstein (Waterloo) reports checks dated 21 November 2026: all 175\,187 modules compile; the
+ headline theorems depend only on Lean's three standard axioms; Lean's kernel accepted a replay of all
+ modules; an independent kernel (nanoda) checked 1\,484\,729 declarations with no error~\cite{RubinsteinPage}.
+\item The Lean~4 proof (L.~Alp\"oge, with Claude) was certified as a formal statement and proof by the Lean
+ FRO and the Mathlib Initiative on 21 November 2026 (their joint statement of that date); no human referee
+ report on the mathematics has been published.
+\item \emph{Scientific American} (20 November, updated 21 November 2026) reports an independent compilation
+ by A.~Sutherland (MIT) and a question raised by K.~Buzzard on whether the Lean statement matches the intended
+ one, with a comparator run reported as completed~\cite{SciAmRH}.
+\item No complete human reading of the proof is reported. Rubinstein's human-readable guide (version 2,
+ 22 November 2026, a working draft) deduces RH from a ``main inequality'' for a weighted sum over prime powers
+ and reduces that inequality to thirteen numbered hypotheses, none of which is proved in the guide itself.
+ Journal refereeing is not reported.
+\end{itemize}
+On this evidence RH has the status of a statement with a formal proof that several independent parties have
+recompiled and kernel-checked, and whose mathematical content has not yet been read through by a person. This
+paper treats RH as not yet part of the refereed literature and keeps its conditional wording.
+Section~\ref{sec:ifproved} states what changes in this paper once the proof is accepted: every positivity
+statement in Theorem~\ref{thm:D} becomes a theorem, and no number in this paper changes.
+
+\subsection{Notation}
+$\xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$; $\Xi(z)=\xi(\tfrac12+\ii z)$ is real entire and even. Zero
+ordinates are written $g_n$ ($\Xi(g_n)=0$). A zero of $\xi$ at $\tfrac12+b+\ii g$ has \emph{displacement} $b$;
+$\Delta=\sup|b|$ over all zeros, $0\le\Delta\le\tfrac12$ (each zero has $|b|<\tfrac12$; the supremum is not known to be smaller than $\tfrac12$); RH is $\Delta=0$. $F^{\#}(z)=\overline{F(\bar z)}$.
+$\Cp$ is the open upper half-plane. $\Lambda(n)$ is the von Mangoldt function, $\gE$ Euler's constant,
+$\gamma_1,\gamma_2$ Stieltjes constants. $\gamma_a(t)$ (with argument $t$) is the Hamiltonian profile of
+Section~\ref{sec:ham}; $w_n$ are reduced widths; $\psi$ is the digamma function;
+$\chi(s)=\pi^{s-1/2}\Gamma(\tfrac{1-s}{2})/\Gamma(\tfrac s2)$; $\theta(E)=\arg\Gamma(\tfrac14+\tfrac{\ii E}{2})-\tfrac E2\log\pi$.
+The nuclear level-density parameter is written $a_{\rm LD}$ and the channel radius $a_c$, to keep them apart
+from the bridge thickness $a$.
+
+% =====================================================================
+\section{The twin ladder with bridge: definitions}\label{sec:ladder}
+
+The phrase ``twin ladder'' is used in the author's material for three different objects (the pair
+$\zeta(s),\zeta(1-s)$ joined by $\chi(s)$; a pair of vectors $1$, $\e^{-\ii\omega\tau}$ in a weighted $L^2$
+space; and a pair of diagonal operators on $\ell^2$ over prime powers). This paper fixes one reading, stated
+below, and does not use the others. No map is known from the second object to the rails $(A_a,B_a)$ used here.
+
+\subsection{The prime-power ladder}
+
+The ladder measure is
+\begin{equation}
+\mu_P=\sum_{p}\sum_{j\ge1}(\log p)\,\delta_{j\log p}=\sum_{n\ge2}\Lambda(n)\,\delta_{\log n}
+\end{equation}
+on the log line $\tau=\log X$: rungs at $j\log p$ with weight $\log p$. With $D=\dd/\dd\tau$ and the centred
+ramp sum
+\begin{equation}
+G(X)=\sum_{n\le X}\Lambda(n)\Bigl(\frac Xn-1\Bigr)-X\log X+(1+\gE)X,\qquad g(\tau)=G(\e^\tau),
+\end{equation}
+one has $(D^2-D)\,g=\mu_P-\e^{\tau}\dd\tau$ as distributions \THM\ (classical; three lines: the causal
+fundamental solution of $D(D-1)$ is $(\e^\tau-1)_+$). Its Laplace transform is
+\begin{equation}\label{eq:M}
+M(s)=\int_0^\infty g(\tau)\e^{-s\tau}\dd\tau=-\frac{\zeta'(s)}{s(s-1)\zeta(s)}-\frac1{(s-1)^2}+\frac{1+\gE}{s-1},
+\qquad \re s>1,
+\end{equation}
+holomorphic at $s=1$ with $M(1)=1+\gE+\gE^2+2\gamma_1=1.7647618977\ldots$; in $\re s>0$ its poles are the
+zeros of $\zeta$ \THM\ (classical). $G(X)=O(X^{1/2+\varepsilon})$ for every $\varepsilon>0$ is \EQV\ (Landau).
+In the half-density frame,
+\begin{equation}
+\e^{-\tau/2}(D^2-D)\,\e^{\tau/2}=-(H^2+\tfrac14),\qquad H=-\ii\,\dd/\dd\tau,
+\end{equation}
+so the ladder operator is a function of the dilation generator $H$, and the rung weights become
+$\Lambda(n)/\sqrt n$ \IDN\ (checked to $4\times10^{-31}$ on test functions).
+
+\subsection{The dual ladder and the site bridge}
+$\zeta(s)=\chi(s)\zeta(1-s)$ with $|\chi|=1$ on $\re s=\tfrac12$ \THM. This holds without RH and holds for the
+Davenport--Heilbronn function with its own gamma factor; it carries no information on the location of zeros.
+
+\subsection{The completed pair, the two rails and the bridge thickness}
+
+For $a>0$ define
+\begin{equation}\label{eq:rails}
+\begin{aligned}
+E_a(z)&=\Xi(z+\ii a)=\xi(\tfrac12+a-\ii z), & E_a^{\#}(z)&=\Xi(z-\ii a),\\
+A_a&=\tfrac12(E_a+E_a^{\#})\ \ \text{(even rail)}, & B_a&=\tfrac{\ii}{2}(E_a-E_a^{\#})\ \ \text{(odd rail)},
+\end{aligned}
+\end{equation}
+so that $E_a=A_a-\ii B_a$ and, for real $t$,
+\begin{equation}
+A_a(t)=\re\xi(\tfrac12+a+\ii t),\qquad B_a(t)=\im\xi(\tfrac12+a+\ii t)
+\end{equation}
+\IDN\ (checked to $10^{-31}$). At $a=0$ the rails collapse: $B_0=0$, $A_0=\Xi$. The gamma factor $\chi$ is
+absorbed in $\xi$, and the role of ``bridge'' passes to the shift $a$, the \emph{bridge thickness}. These are
+the functions $E^\omega,A^\omega,B^\omega$ of Suzuki~\cite{Suzuki12,Suzuki21} and $E_h$ of
+Lagarias~\cite{Lagarias05} \IDN\ (by inspection of the definitions).
+
+The dependence on $a$ is a Cauchy--Riemann flow: $\partial_aE_a=\ii\,\partial_zE_a$, hence
+$\partial_a(A_a,B_a)=(\partial_zB_a,-\partial_zA_a)$ \THM\ (elementary). With
+$e_a(t)=A_a(t)^2+B_a(t)^2=|\xi(\tfrac12+a+\ii t)|^2$ one has $\partial_ae_a=2W_a(t)$, where $W_a$ is the diagonal
+of the bridge kernel defined in \eqref{eq:W} below. ``$e_a(t)$ is non-decreasing in $a$ for every $t$ and
+$a>0$'' is \EQV\ (modulus monotonicity, Sondow--Dumitrescu~\cite{SondowDumitrescu}).
+
+\subsection{Where the prime ladder enters the rails}\label{sec:primes-enter}
+
+Write $\xi(\tfrac12+a+\ii t)=|\xi|\,\e^{\ii\varphi_a(t)}$. Then
+$\varphi_a'(t)=\re(\xi'/\xi)(\tfrac12+a+\ii t)$, and with $s=\tfrac12+a+\ii t$,
+\begin{equation}\label{eq:archfin}
+\varphi_a'=\mathrm{arch}_a+\mathrm{fin}_a,\qquad
+\mathrm{arch}_a=\re\bigl[-\tfrac12\log\pi+\tfrac12\psi(s/2)\bigr],\qquad
+\mathrm{fin}_a=\re\Bigl[\frac1s+\frac1{s-1}+\frac{\zeta'}{\zeta}(s)\Bigr],
+\end{equation}
+\begin{equation}\label{eq:primesum}
+\re\frac{\zeta'}{\zeta}(\tfrac12+a+\ii t)=-\sum_{n\ge2}\Lambda(n)\,n^{-1/2-a}\cos(t\log n)\qquad(a>\tfrac12).
+\end{equation}
+The shift $a$ damps the rung of period $\log n$ by $n^{-a}$ \IDN\ for $a>\tfrac12$. Numerical check of
+\eqref{eq:archfin}--\eqref{eq:primesum} with primes $n\le10^6$: at $a=1.5$, $t=30$ the sum of the smooth and
+prime parts differs from the exact $2\varphi_a'=1.864963343$ by $1.6\times10^{-8}$; at $a=0.75$, $t=30$ by
+$4.3\times10^{-4}$ (slower convergence nearer the abscissa $a=\tfrac12$). This decomposition is the precise
+sense in which the system is \emph{coupled}: an archimedean rail (gamma factor) and a finite rail (primes)
+contribute additively to the phase velocity of the pair $(A_a,B_a)$.
+
+% =====================================================================
+\section{The Hamiltonian}\label{sec:ham}
+
+\subsection{The canonical system}
+
+\begin{proposition}[de Branges; \THM]\label{prop:CS}
+Let $E$ be an entire function with $|E^{\#}(z)|<|E(z)|$ for $z\in\Cp$ (the Hermite--Biehler property), and let
+$A=\tfrac12(E+E^{\#})$, $B=\tfrac{\ii}{2}(E-E^{\#})$. Then there are an interval $[0,t_1)$, $0<t_1\le\infty$,
+and a Hamiltonian
+$H(t)=\bigl(\begin{smallmatrix}h_{11}&h_{12}\\ h_{12}&h_{22}\end{smallmatrix}\bigr)(t)\ge0$ on it (real
+symmetric, positive semidefinite, locally integrable) such that the solution of the canonical system
+\begin{equation}\label{eq:CSgen}
+A'=z\,(h_{12}A+h_{22}B),\qquad B'=-z\,(h_{11}A+h_{12}B),\qquad (A,B)(0,z)=(A(z),B(z)),
+\end{equation}
+has $E_t=A(t,\cdot)-\ii B(t,\cdot)$ Hermite--Biehler for every $t\in[0,t_1)$ and
+$J(t;z,z):=K_{E_t}(z,z)\to0$ as $t\to t_1$ for every $z\in\Cp$. Consequently
+\begin{equation}\label{eq:energyint}
+K_E(z,z)=\frac1\pi\int_0^{t_1}\bigl(\overline{A},\overline{B}\bigr)\,H(t)\,\bigl(A,B\bigr)^{T}(t,z)\,\dd t .
+\end{equation}
+\end{proposition}
+\noindent Reference: de Branges~\cite{deBranges}, Theorem~40, in the form quoted by Suzuki~\cite{Suzuki21}
+(Section 1) and~\cite{Suzuki12} (Section 1.1, which also quotes Theorem~41 for the recovery of $E$ from $H$);
+the theorem numbers were taken from those papers and not checked against the book.
+Formula~\eqref{eq:energyint} is the integrated form of
+$\tfrac{\dd}{\dd t}[\pi K_{E_t}(z,z)]=-(\overline A,\overline B)H(A,B)^T$, an identity of the ODE, together with
+the limit at $t_1$. The theorem does not give $\det H=1$, does not give $t_1=\infty$, and does not exclude
+intervals on which $\det H=0$ (a polynomial $E$ in the class has $\det H=0$ almost everywhere; the Bessel case
+of Appendix~\ref{app:methods} lives on $[0,1)$). $H$ is determined by $E$ up to a reparametrisation of $t$
+(de Branges' ordering theorem; statement not re-read here); fixing $\operatorname{tr}H=1$, or $\det H=1$ where
+that is possible, fixes the parametrisation. The converse (a Hamiltonian $H\ge0$ with $\det H$ not almost
+everywhere zero and $J(t;z,z)\to0$ at the right end gives Hermite--Biehler functions $E_t$) is quoted
+in~\cite{Suzuki21} from Suzuki's earlier work.
+
+\paragraph{The diagonal form.} When $E^{\#}(z)=E(-z)$ ($A$ even, $B$ odd), the pair $(A(t,-z),-B(t,-z))$ solves
+\eqref{eq:CSgen} with $h_{12}$ replaced by $-h_{12}$ and the same initial data, so by the uniqueness just
+quoted $h_{12}=0$ almost everywhere: $H$ is diagonal (the argument rests on that uniqueness statement, which
+was not re-read). If in addition $\det H>0$ almost everywhere, the parametrisation $\det H=1$ is available and
+\begin{equation}\label{eq:CS}
+H(t)=\mathrm{diag}\bigl(1/\gamma(t),\gamma(t)\bigr),\qquad
+A'=z\,\gamma\,B,\qquad B'=-\frac z\gamma A,\qquad \gamma(t)>0 .
+\end{equation}
+In Krein's language this is a string with an absolutely continuous mass distribution of density $\gamma^2$
+(Section~\ref{sec:scalar}). That the string of a given $E$ has no point masses and no massless intervals is an
+additional property, not part of de Branges' theorem; Suzuki~\cite{Suzuki12} states it as a hypothesis
+(``if $H$ is diagonal and $\alpha\gamma=1$ almost everywhere'').
+
+For $E=E_a$: a Hamiltonian $H_a(t)\ge0$ in the sense of Proposition~\ref{prop:CS} exists for $a\ge\tfrac12$
+\THM\ (Lagarias~\cite{Lagarias05} for the Hermite--Biehler property, then Proposition~\ref{prop:CS}); its
+existence for all $a>0$ follows from RH, and the converse holds under the non-degeneracy condition above
+(Theorem~\ref{thm:D}). The diagonal form \eqref{eq:CS} with a positive function $\gamma_a$ on $[0,\infty)$ is a
+\THM\ for $a>1$ (Suzuki, next paragraph). For $\tfrac12\le a\le1$ unconditionally, and for $0<a\le1$ under RH,
+it is not established for $E_a$; in this paper it is an \emph{assumption} for $a\le1$, and the profiles
+$\gamma_a(t)$ computed for $a\le1$ are to be read with it.
+
+\paragraph{Suzuki's formula.} \THM\ for $a>1$ (Suzuki~\cite{Suzuki12}, Theorem 2.3; \cite{Suzuki21},
+Theorem 2.2):
+\begin{equation}\label{eq:suzuki}
+\gamma_a(t)=\Bigl(\frac{\det(1+\mathsf K_a[t])}{\det(1-\mathsf K_a[t])}\Bigr)^{2},
+\end{equation}
+where $\mathsf K_a[t]$ is the truncated Hankel-type operator on $L^2(-\infty,t)$ with kernel $k_a(x+y)$,
+\begin{equation}\label{eq:kernel}
+k_a(u)=\e^{-u/2}\sum_{n\le \e^{u}}c_a(n)\,g_a(n\e^{-u}),\qquad c_a(n)=n^{a}\prod_{p\mid n}(1-p^{-2a}),
+\end{equation}
+and $g_a$ an explicit function on $(0,1)$ built from the gamma factor (for $a=2$:
+$g_2(x)=2\pi^2(1-x)(5x-3)$). The Fourier transform of $k_a$ is $S_a=E_a^{\#}/E_a$. Only $n\le\e^{2t}$ enter
+$\mathsf K_a[t]$. For $\tfrac12<a\le1$ the Hamiltonian exists but formula \eqref{eq:suzuki} is not proved (the
+kernel has $(u-\log n)^{a-1}$ singularities; Suzuki calls the extension plausible). For $a\le\tfrac12$ the
+kernel is not locally square-integrable; Suzuki~\cite{Suzuki21} (Theorems 2.1--2.4 and 6.1) replaces $E_a$ by a
+power $E_a^\nu$ with $\nu a>1$ and obtains an equivalent of RH with two conditions, for a sequence
+$(a_n,\nu_n)$ with $a_n\to0$ and $\nu_na_n>1$: (3) $\det(1\pm\mathsf K^{(a,\nu)}[t])\ne0$ for every $t\ge0$, and
+(4) $\lim_{t\to\infty}J^{(a,\nu)}(t;z,z)=0$ for every $z\in\Cp$. Condition (4) is proved in~\cite{Suzuki21}
+(Theorem 2.3) only under the assumption that $E_a^\nu$ is Hermite--Biehler; condition (3) alone is not shown to
+suffice, and Suzuki's closing remarks say that the role of the behaviour at $+\infty$ is not understood.
+
+\paragraph{First-order content of the kernel.} As $a\to0$, $c_a(p^k)=2a\log p+O(a^2)$ and $c_a(n)=O(a^2)$ when
+$n$ has two distinct prime factors, so
+\begin{equation}
+\frac{c_a(n)}{2a}\longrightarrow\Lambda(n)\qquad(a\to0)
+\end{equation}
+\IDN\ (elementary limit; equivalently $S_a=1-2a\,\xi'/\xi+O(a^2)$). To first order in $a$, Suzuki's kernel is
+the ladder measure $\mu_P$ plus the archimedean term, placed at $t=\tfrac12\log n$. This is the exact sense in
+which the prime-power ladder sits inside the bridge Hamiltonian. For $a\le1$ it is a statement about the kernel,
+not a proved formula for $\gamma_a$.
+
+\subsection{Scalar forms}\label{sec:scalar}
+
+When $H_a$ has the diagonal form \eqref{eq:CS} with a function $\gamma_a$ (theorem for $a>1$, assumption for
+$a\le1$), the system has the following exact rewritings \IDN\ (changes of variables).
+\begin{itemize}
+\item \emph{Krein string.} With $x=\int_0^t\dd s/\gamma_a$ and mass $M=\int_0^t\gamma_a\,\dd s$, the function
+ $\phi=B/z$ satisfies $-\phi''=z^2\rho(x)\phi$ with density $\rho=\gamma_a^2$ on a string of finite length
+ \begin{equation}\label{eq:length}
+ L_a=\int_0^{t_1}\frac{\dd t}{\gamma_a(t)}=m_a'(0)=\re\frac{\xi'}{\xi}(\tfrac12+a).
+ \end{equation}
+ Values (30 digits computed, 10 shown): $L_2=0.09183427150$, $L_1=0.04613592806$,
+ $L_{1/2}=0.02309570897=1+\gE/2-\tfrac12\log4\pi=\sum_\rho1/\rho$, $L_{0.1}=0.004620924281$;
+ $L_a/a\to\xi''(\tfrac12)/\xi(\tfrac12)=\sum2/g_n^2=0.04620998623$. The spectrum is $\{t_n^2\}$ (squared zeros of
+ $A_a$) with one end condition and the squared zeros of $B_a$ with the other.
+\item \emph{Schr\"odinger pair.} With $W_a^{\rm s}=\gamma_a'/(2\gamma_a)$, $\psi_+=\gamma_a^{-1/2}A$,
+ $\psi_-=\gamma_a^{1/2}B$: $-\psi_\pm''+((W_a^{\rm s})^2\mp (W_a^{\rm s})')\psi_\pm=z^2\psi_\pm$, a supersymmetric
+ partner pair with spectral parameter $z^2$ (potentials are distributions where $\gamma_a'$ jumps).
+\item \emph{Transmission line.} \eqref{eq:CS} is the telegrapher system of a lossless line with inductance
+ $\gamma_a(t)$ and capacitance $1/\gamma_a(t)$ per unit length (characteristic impedance $\gamma_a$); $m_a=B_a/A_a$
+ is its driving-point reactance. $H_a\ge0$ says inductance and capacitance are non-negative.
+\item \emph{Self-adjoint operators.} Multiplication by $z$ on the de Branges space $\mathcal B(E_a)$ is
+ symmetric with deficiency indices $(1,1)$; its self-adjoint extensions have spectra the zeros of
+ $\cos\omega\,A_a+\sin\omega\,B_a$. Under the Mellin transform this operator is minus the compression of the
+ Berry--Keating operator $(xp+px)/2$ to the subspace $L^2(1,\infty)\ominus\widehat{S_a}L^2(1,\infty)$ \THM\
+ (Suzuki~\cite{Suzuki12}, \S1.5, for $S_a$ inner, hence for $a\ge\tfrac12$; the statement is transcribed and was
+ neither re-derived nor checked numerically here. The mechanism: the Mellin transform carries multiplication
+ by $z$ to the dilation generator and $\mathcal B(E_a)$ to the model space of $S_a$). The subspace is defined by
+ $S_a$, i.e.\ by $\zeta$ itself, and the spectrum is the zero set of $A_a$, not of $\Xi$.
+\item \emph{Dissipative form.} When $S_a$ is inner, the compressed shift semigroup on the model space
+ $H^2(\Cp)\ominus S_aH^2(\Cp)$ has a generator whose spectrum is the zero set of $S_a$ in $\Cp$, that is, the
+ complex conjugates of the poles of $S_a$ (the resonances reflected in the real axis) \THM\
+ (Lax--Phillips~\cite{LaxPhillips67}, Sz.-Nagy--Foias~\cite{NagyFoias}; statement quoted, not re-read). A
+ finite version is the effective Hamiltonian of Section~\ref{sec:heff}.
+\end{itemize}
+
+\subsection{Numerics: two routes}\label{sec:hamnum}
+
+\paragraph{Route M (zeros to string).} The Weyl function $m_a=B_a/A_a$ is odd with poles at the zeros
+$\pm t_n$ of $A_a$ and residues determined by $w_n=1/\varphi_a'(t_n)$. In the variable $Z=z^2$,
+$m_a(z)/z=\sum_n 2w_n/(t_n^2-Z)$ is a Stieltjes function, and its continued fraction
+\[
+\frac{m_a(z)}{z}=l_0+\cfrac{1}{-m_1Z+\cfrac{1}{l_1+\cfrac1{-m_2Z+\cdots}}}
+\]
+lists the string from $x=0$ inwards as massless pieces of length $l_k$ and point masses $m_k$ \THM\ (Stieltjes;
+Krein; see~\cite{KacKrein}). All $l_k,m_k>0$ if and only if the measure $\sum2w_n\delta_{t_n^2}$ is positive.
+The poles above a truncation height $\Lambda_{\max}$ are replaced by their exact contribution to the length,
+$l_0=L_a-\sum_{n\le N}2w_n/t_n^2$. The lumped profile is $\gamma_k=\sqrt{m_k/\bar l_k}$ at
+$t_k=\sum\sqrt{m_j\bar l_j}$. Route M computes the exact Hamiltonian of the rational function obtained by
+truncating $m_a$ to its poles below $\Lambda_{\max}$; its resolution in $t$ is about $1/\Lambda_{\max}$ and it
+reaches $t\approx\tfrac12\ln(\Lambda_{\max}/2\pi)$. It uses the zeros of $A_a$ and the bridge diagonal
+$\re\xi'/\xi$ only.
+
+\paragraph{Route S (Suzuki determinant).} Formula \eqref{eq:suzuki} at $a=2$ by piecewise-polynomial collocation
+with product integration and breakpoints at the kinks of the kernel, in double precision, for $0<t\le0.70$.
+
+Implementation details, validation on closed-form cases and precision are in Appendix~\ref{app:methods}.
+
+\paragraph{Agreement of the two routes.} \NUM\ At $a=2$, $\ln\gamma_{\rm M}-\ln\gamma_{\rm S}$:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$t$ & 0.05 & 0.10 & 0.20 & 0.30 & 0.40 & 0.50 & 0.60 & 0.70\\
+\midrule
+$\Lambda_{\max}=1000$ & $+8\mathrm{e}{-5}$ & $-1\mathrm{e}{-5}$ & $-2.3\mathrm{e}{-4}$ & $-1.0\mathrm{e}{-3}$ & $-2.9\mathrm{e}{-3}$ & $-7.6\mathrm{e}{-3}$ & $-1.8\mathrm{e}{-2}$ & $-3.9\mathrm{e}{-2}$\\
+$\Lambda_{\max}=2000$ & $+2\mathrm{e}{-5}$ & $-5\mathrm{e}{-6}$ & $-6\mathrm{e}{-5}$ & $-2.4\mathrm{e}{-4}$ & $-7.3\mathrm{e}{-4}$ & $-1.9\mathrm{e}{-3}$ & $-4.3\mathrm{e}{-3}$ & $-8.9\mathrm{e}{-3}$\\
+$\Lambda_{\max}=4000$ & $+2\mathrm{e}{-6}$ & $-5\mathrm{e}{-6}$ & $-2.2\mathrm{e}{-5}$ & $-6.9\mathrm{e}{-5}$ & $-1.9\mathrm{e}{-4}$ & $-4.9\mathrm{e}{-4}$ & $-1.1\mathrm{e}{-3}$ & $-2.3\mathrm{e}{-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference falls by about 4 per doubling of $\Lambda_{\max}$. Two algorithms with no common step (zeros and
+residues of $A_2$ on one side; the Dirichlet-coefficient kernel \eqref{eq:kernel} on the other) give the same
+Hamiltonian while $\gamma_2$ runs from 1 to $3.3\times10^{12}$. \emph{Falsifier}: a disagreement that does not
+decrease with $\Lambda_{\max}$. Not tested for other $a$. Route S values:
+$\gamma_2(t)=1.365651759$, $2.707592149$, $17.33715115$, $266.0910069$, $11754.7578$, $1.86681554\times10^6$,
+$1.0515665\times10^9$, $3.3041\times10^{12}$ at $t=0.05,\,0.1,\,0.2,\,\dots,\,0.7$ (relative change under
+refinement from $3\times10^{-15}$ to $4\times10^{-5}$); the norm of $\mathsf K_2[t]$ stays below 1 on the whole
+range ($1-\|\mathsf K_2[t]\|=0.0484$ at $t=0.3$, $1.8\times10^{-11}$ at $t=0.7$), as Suzuki's Proposition 5.1
+of~\cite{Suzuki21} requires.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig1_gamma_profiles.png}
+\caption{Profile $\log_{10}\gamma_a(t)$ of the Hamiltonian $H_a(t)=\mathrm{diag}(1/\gamma_a,\gamma_a)$ (diagonal
+form: theorem for $a>1$, assumed for $a\le1$) of $E_a(z)=\Xi(z+\ii a)$ for seven values of $a$ (route M, zeros of $A_a$ up to 4000), with the route-S values
+for $a=2$ (circles). Dotted verticals: $t=\tfrac12\ln n$, $n=2,\dots,5$. \NUM}
+\label{fig:gamma}
+\end{figure}
+
+\paragraph{Profiles.} \NUM\ Table~\ref{tab:gamma} gives $\log_{10}\gamma_a(t)$ at $\Lambda_{\max}=4000$ (3474 or
+3475 zeros of $A_a$ for each $a$); Figure~\ref{fig:gamma} shows the curves. All $l_k$ and $m_k$ are positive
+in every run. The brackets are estimated truncation errors (one third of the change from $\Lambda_{\max}=2000$
+to 4000; for $a\le0.5$ the observed convergence order is between 1 and 2 at some $t$, so the bracket can
+underestimate by a factor of about 3 there). The values are numerical, not interval-certified enclosures of
+$\gamma_a$. For $a\le1$ the quantity tabulated is the lumped estimator $\sqrt{m_k/\bar l_k}$ of a string whose
+absolute continuity (the existence of a density $\gamma_a^2$) is not proved; if the true string of $E_a$ had
+point masses or massless intervals, the estimator would not converge to a function there. The tables stop at $t=1.6$ because the lumps are stored in double precision and $\gamma$ exceeds
+$10^{300}$ near $t=1.72$.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rllllll}
+\toprule
+$t$ & $a=2$ & $a=1$ & $a=0.5$ & $a=0.25$ & $a=0.01$ & $a\to0$: $\gamma_0$\\
+\midrule
+0.05 & 0.1353 (2e-6) & 0.4806 (9e-6) & 0.8347 (4e-5) & 1.1552 (9e-5) & 2.5605 (1e-4) & 0.5605 (1e-4)\\
+0.10 & 0.4326 (9e-7) & 0.9038 (1e-5) & 1.2792 (4e-5) & 1.6032 (8e-5) & 3.0094 (1e-4) & 1.0094 (1e-4)\\
+0.30 & 2.4250 (3e-5) & 3.1654 (9e-5) & 3.6411 (4e-4) & 3.9966 (7e-4) & 5.4142 (9e-4) & 3.4142 (9e-4)\\
+0.50 & 6.2709 (2e-4) & 7.2156 (3e-4) & 7.7575 (2e-4) & 8.1316 (1e-4) & 9.5556 (4e-4) & 7.5556 (4e-4)\\
+0.80 & 16.884 (2e-3) & 18.104 (1e-3) & 18.811 (4e-3) & 19.263 (7e-3) & 20.721 (9e-3) & 18.721 (9e-3)\\
+1.00 & 29.199 (9e-3) & 30.609 (1e-2) & 31.385 (1e-2) & 31.858 (1e-2) & 33.325 (1e-2) & 31.325 (1e-2)\\
+1.20 & 48.01 (4e-2) & 49.60 (4e-2) & 50.47 (4e-2) & 50.97 (4e-2) & 52.45 (4e-2) & 50.45 (4e-2)\\
+1.60 & 119.3 (0.7) & 121.3 (0.7) & 122.3 (0.7) & 122.9 (0.7) & 124.4 (0.7) & 122.4 (0.7)\\
+\bottomrule
+\end{tabular}
+\caption{$\log_{10}\gamma_a(t)$, route M, $\Lambda_{\max}=4000$, with estimated truncation error of
+$\log_{10}\gamma$ in brackets. Last column: the limit string $\gamma_0$ of Section~\ref{sec:a0}. For $a\le1$
+(columns 3 to 7) the entries are the lumped estimator of a string whose absolute continuity is not proved.
+\NUM}
+\label{tab:gamma}
+\end{table}
+
+$\gamma_a$ grows faster than exponentially in $t$. The trace-normed Hamiltonian
+$\tilde H=\mathrm{diag}(1,\gamma^2)/(1+\gamma^2)$ has smaller eigenvalue $1/(1+\gamma^2)=1.4\times10^{-5}$ at
+$t=0.3$ and $2.9\times10^{-13}$ at $t=0.5$ for $a=2$: the canonical system is close to rank one almost
+everywhere. For $a=1,\,0.75,\,0.5$ there is no independent check (no determinant formula is proved); the
+evidence is self-convergence in $\Lambda_{\max}$. For $a=0.25,\,0.1,\,0.01$ the positivity found follows from
+the verified height of the zeros (Proposition~\ref{prop:window}) and tests nothing new.
+
+\paragraph{Energy identity on the lumped string.} \NUM\ of an identity that is a theorem when $E_a$ is
+Hermite--Biehler: starting from $(A_a(z),B_a(z))/E_a(z)$, the sum of non-negative terms
+$\sum_k(l_k|A_k|^2+m_k|B_k|^2)$ reproduces $\pi K_a(z,z)/|E_a(z)|^2$ to relative $1.1\times10^{-10}$
+($a=2$, $z=3+1.5\ii$, value $0.0726584$), $3.9\times10^{-9}$ ($a=0.5$, $z=20+0.5\ii$, value $0.273039$) and
+$1.5\times10^{-8}$ ($a=0.1$, $z=20+0.5\ii$, value $0.0812682$), using about 600 to 700 lumps at
+$\Lambda_{\max}=2000$. This is the decomposition \eqref{eq:energyint} of the bridge kernel into a positive
+integral, in lumped form.
+
+\subsection{The limit \texorpdfstring{$a\to0$}{a to 0}}\label{sec:a0}
+
+As $a\to0$, $E_a=\Xi+\ii a\,\Xi'+O(a^2)$, hence
+\begin{equation}\label{eq:a0}
+\frac{m_a(z)}{a}\longrightarrow-\frac{\Xi'(z)}{\Xi(z)}=\sum_{n}\Bigl(\frac1{g_n-z}-\frac1{g_n+z}\Bigr)
+\end{equation}
+locally uniformly away from the zeros \IDN. Under the rescaling $x\to ax$, $M\to M/a$ of the string, $t$ is
+unchanged and $\gamma\to\gamma/a$. The limit string $\gamma_0$ (nodes at the zeta zeros, unit weights, length
+$0.04620998623$) was computed directly by route M.
+
+\NUM\ At $\Lambda_{\max}=4000$, the difference $\ln(a\gamma_a(t))-\ln\gamma_0(t)$ is:
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$a$ & $t=0.05$ & $t=0.3$ & $t=1.0$ & $t=1.5$\\
+\midrule
+0.5 & $-0.062$ & $-0.171$ & $-0.554$ & $-0.902$\\
+0.25 & $-0.017$ & $-0.045$ & $-0.159$ & $-0.277$\\
+0.1 & $-0.0028$ & $-0.0074$ & $-0.027$ & $-0.048$\\
+0.01 & $>-10^{-4}$ & $-1\times10^{-4}$ & $-3\times10^{-4}$ & $-5\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The deviation scales like $a^2$ for $a\le0.25$ (ratio $0.159/0.027=5.9$ against $6.25$ at $t=1$). On the
+resolved range, therefore, $H_a(t)=\mathrm{diag}(a/\gamma_0,\gamma_0/a)(1+O(a^2))$: the dependence on the bridge
+thickness is a rescaling, and the profile that carries the arithmetic is $\gamma_0$. A boundary layer at
+$t\to0$ for fixed $a<1$ is not resolved and no law for it is claimed. \emph{Falsifier}: a deviation that does
+not decrease with $a$. Whether $\gamma_0$ is the Hamiltonian of a positive string is \EQV\ (the right side of
+\eqref{eq:a0} is a Nevanlinna function if and only if all $g_n$ are real).
+
+\subsection{The ladder inside the Hamiltonian}\label{sec:rungs}
+
+\THM\ for $a>1$ (Suzuki): $\mathsf K_a[t]$ involves $n\le\e^{2t}$ only, so $\gamma_a$ is real-analytic between
+consecutive points $\tfrac12\ln n$ and can lose smoothness there. \NUM\ (roughness = r.m.s.\ residual of
+$\ln\gamma$ after a local cubic fit on $|t-t_0|<0.008$, at the threshold / at the midpoint to the next one,
+$\Lambda_{\max}=4000$): for $\gamma_0$, $4.0\times10^{-2}/2.2\times10^{-3}$ at $n=2$,
+$4.8\times10^{-2}/3.1\times10^{-3}$ at $n=3$, $2.3\times10^{-2}/7.2\times10^{-3}$ at $n=4$,
+$2.1\times10^{-2}/3.9\times10^{-3}$ at $n=5$, and no excess from $n=6$ on at this resolution. At $n=2,3$ the
+excess is a factor 15 to 150 across the profiles computed; at $n=4,5$ a factor 3 to 13
+(Figure~\ref{fig:rungs}). Not established: the type of singularity (jump, cusp or kink); whether $n=6$, not a
+prime power, is absent in the limit $a\to0$, as the first-order identity $c_a(n)/2a\to\Lambda(n)$ suggests.
+\emph{Falsifier}: the $n=2,3$ excess disappearing at larger $\Lambda_{\max}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{fig2_a_to_0_scaling.png}\hfill
+\includegraphics[width=0.49\textwidth]{fig8_threshold_zoom.png}
+\caption{Left: scaling $a\gamma_a\to\gamma_0$ as $a\to0$. Right: profiles near the thresholds
+$t=\tfrac12\ln n$, where the first rungs of the prime-power ladder appear as non-smooth features. \NUM}
+\label{fig:rungs}
+\end{figure}
+
+\subsection{The control experiment: where positivity fails}\label{sec:control}
+
+Route M does not assume positivity: for a function with off-line zeros the measure $\sum2w_n\delta_{t_n^2}$
+acquires negative or complex-conjugate weights and the continued fraction returns negative $l_k$ or $m_k$.
+Non-real zeros of $A_a$ are counted by the winding number of $A_a$ around a box and located by Newton iteration.
+
+\paragraph{Control 1: $\xi$ with a displaced pair.}
+$\Xi_{\rm ctrl}(z)=\Xi(z)\,\dfrac{(z^2-(g_0+\ii\delta)^2)(z^2-(g_0-\ii\delta)^2)}{(z^2-g_1^2)(z^2-g_2^2)}$,
+with $g_1,g_2$ the first two zeros of $\Xi$: a real even entire function of the same order whose zeros are
+those of $\Xi$ except that $\pm g_1,\pm g_2$ are replaced by the quadruple $\pm g_0\pm\ii\delta$. Window
+$\Lambda_{\max}=120$ (38 poles), $g_0=17.5$, $\delta=0.3$:
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllll}
+\toprule
+$a$ & real zeros & negative residues & non-real pole pairs & neg.\ $l_k$ / $m_k$ & $\min\varphi_a'$\\
+\midrule
+0.5 & 38 & 0 & 0 & 0 / 0 & $+0.0224$\\
+0.31 & 38 & 0 & 0 & 0 / 0 & $+0.0139$\\
+0.30001 & 38 & 0 & 0 & 0 / 0 & $+0.0134$\\
+0.29999 & 38 & 1 ($w=-3.0\times10^{-4}$) & 0 & 1 / 1 & $-1.0\times10^{5}$\\
+0.299 & 38 & 1 ($w=-0.036$) & 0 & 1 / 1 & $-1.0\times10^{3}$\\
+0.29 & 36 & 0 & 1 ($17.4485+0.0564\ii$) & 1 / 1 & $-98$\\
+0.2 & 36 & 0 & 1 ($17.4755+0.2217\ii$) & 1 / 1 & $-8.0$\\
+0.05 & 36 & 0 & 1 ($17.4985+0.2958\ii$) & 1 / 1 & $-1.1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\delta=0.05$: positive for $a=0.5,\,0.1,\,0.06,\,0.051,\,0.0501$; one negative $l_k$ and one negative $m_k$
+for $a=0.0499,\,0.049,\,0.04,\,0.01$.
+
+\paragraph{Control 2: the Davenport--Heilbronn function.}
+$f(s)=\tfrac{1-\ii\kappa}{2}L(s,\chi)+\tfrac{1+\ii\kappa}{2}L(s,\bar\chi)$, $\chi$ mod 5 with $\chi(2)=\ii$,
+$\kappa=(\sqrt{10-2\sqrt5}-2)/(\sqrt5-1)$; $\xi_{\rm DH}(s)=(5/\pi)^{s/2}\Gamma(\tfrac{s+1}{2})f(s)$ satisfies
+$\xi_{\rm DH}(s)=\xi_{\rm DH}(1-s)$ (checked to 37 digits) and has no Euler product
+\cite{DavenportHeilbronn}. Its first off-line zero is at $0.808517182456637+85.699348485377592\,\ii$
+(displacement $0.308517182$; cf.\ Spira~\cite{Spira}). Window $\Lambda_{\max}=100$ (54 poles): positive at
+$a=0.5,\,0.32,\,0.309,\,0.3086$; one negative residue ($w=-2.1\times10^{-4}$) and one negative $l_k$ and $m_k$ at
+$a=0.3085$; a non-real pole pair for $a\le0.2$.
+
+\paragraph{Reading.} \NUM\ In the finite windows computed, the construction is positive for $a>\delta$ and
+fails for $a<\delta$; the threshold is
+bracketed to $\pm10^{-5}$ ($\delta=0.3$), $\pm10^{-4}$ ($\delta=0.05$) and between $0.3085$ and $0.3086$
+(Davenport--Heilbronn, displacement $0.308517$). Just below the threshold the failure is a real pole of $m_a$
+with a small negative reduced width; further below, two real zeros of $A_a$ have left the axis. In both
+regimes exactly one length and one mass are negative (Figure~\ref{fig:control}). The negative lump appears at
+step 21 to 31 of 38, the depth of the string that corresponds to the height 17.5 of the off-line zero. Ball
+radii of the lumps in these runs are below $10^{-262}$ relative, so the signs are certain for the stored
+inputs. That the number of negative lumps equals the number of off-line quadruples with displacement above $a$
+is what Krein--Langer theory predicts; that theorem was not checked against a reference and only one quadruple
+was run. \emph{Falsifier}: a negative lump for $a$ above the displacement, or none below it with the zero inside
+the window.
+
+\paragraph{A window that does not contain the off-line zero.} For Davenport--Heilbronn with
+$\Lambda_{\max}=80$ (below the zero at 85.7) all residues, lengths and masses are positive at
+$a=0.5,\,0.2,\,0.1$, while $K_a(z,z)<0$ at $z=85.699+0.1\ii$ for $a=0.2$. For the displaced pair at height 100.3,
+the window $\Lambda_{\max}=60$ is positive at $a=0.2$ and $0.1$ and the window $\Lambda_{\max}=150$ is not. The
+finite construction detects an off-line zero only when the window of poles reaches its height. For $\xi$ this
+means that no finite run of this kind can say anything beyond the verified height.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_control_displaced.png}
+\caption{Control experiment: zeta zeros 1 and 2 replaced by the off-line quadruple $\pm17.5\pm0.3\ii$. Signed
+logarithmic plot of the lengths $l_k$ and masses $m_k$ of the lumped string of $E_a$ (zeros of $A_a$ up to 120).
+Positive at $a=0.31$; one negative length and one negative mass for $a<0.3$. \NUM}
+\label{fig:control}
+\end{figure}

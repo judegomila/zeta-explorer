@@ -1,0 +1,21 @@
+LABEL twin-paranoid-permodule
+CWD /work/twin
+CMD bash /checkers/permod.sh leanchecker-paranoid 12 4
+ENV LEAN_NUM_THREADS=24 stack=8192
+START 2026-11-30T04:26:42Z
+----- output
+modules in /work/twin/.lake/build/lib/lean: 13
+run individually: 12; skipped (name is a prefix of more than 4 modules): 1
+TwinLadder group=13
+processes exit 0: 12; processes exit nonzero: 0
+lines "replaying <module>" printed: 12
+other output lines:
+----- end
+EXIT 0
+END 2026-11-30T04:26:49Z
+WALL_SECONDS 6.8
+CGROUP_MEMORY_PEAK_BYTES 5016334336
+CGROUP_FINAL_anon 1196032
+CGROUP_FINAL_file 77824
+CPU_USAGE usage_usec 67928313
+UNIT rh-twin-paranoid-permodule-1130042642 systemd_MemoryPeak=16592896

@@ -1,0 +1,430 @@
+% The zeta fluid, the horizon, and strings, I (follow-up section, merged 25 November 2026).
+
+\section{The zeta fluid, the horizon, and strings, I: the fluid and the horizon}\label{fs:fluid}
+
+This section and the next form one part. They treat a second strand of the author's material: a thermodynamic
+reading of $\zeta$ (a gas with one oscillator per prime, with a pressure) and a hydrodynamic reading of the
+de~Bruijn heat flow (a viscous Burgers fluid with a ``critical point'' at the de~Bruijn--Newman constant). The
+questions put were: what the pressure is when it is taken outside the region where the gas is defined; what
+happens to nuclear fluid inside and just outside a black-hole horizon; and how strings enter. Nothing in this
+part is a proof of RH, evidence for RH, or information on the location of zeros. Every numerical check that
+involves zeros was made at heights where the zeros are known to lie on the critical line.
+
+Labels are those of the rest of the paper. Statements about black holes are in two classes kept apart.
+\CLA\ marks established physics (general relativity, the nuclear equation of state, string theory), with
+references; it does not involve $\zeta$. Class~(B) statements have the form ``if the dictionary row
+$X\leftrightarrow Y$ holds, then \dots''; they are \SPEC\ by definition, are confined to
+Sections~\ref{fs:classB} and~\ref{fs:classB-strings}, and are not physics. \EST\ marks an order-of-magnitude
+number. No analogy is used as a step of an argument. Reference flags are those of the bibliography; no source
+was newly searched for this part beyond those flagged [V].
+
+Notation. $s=\sigma+\ii x$; $a=\sigma-\tfrac12$ is the bridge thickness of Section~\ref{sec:ladder}; $t$ is, in this section, the
+de~Bruijn time (the height is $x$); $\kappa_{\rm g}$ is the surface gravity, to keep it apart from the overlap
+parameter $\kappa$ of~\eqref{eq:kappa}; $\mathcal P=\log Z$ is the logarithm of a partition function, called the total pressure;
+$g(s)=\log\tfrac{s(s-1)}2-\tfrac s2\log\pi+\log\Gamma(\tfrac s2)$, so that $\log\xi=g+\log\zeta$.
+
+\subsection{Two fluids on one parameter plane}\label{fs:two}
+
+\paragraph{The primon gas.} This is the gas of Section~\ref{sec:lim-gas}: one Bose oscillator per prime $p$ with
+energy $\log p$; a state is an integer
+$n=\prod p^{k_p}$ with energy $\log n$. For $\sigma>1$ \THM\ (Euler product; Julia~\cite{Julia})
+\begin{equation}\label{fs:eq:Z}
+Z(\sigma)=\sum_{n\ge1}n^{-\sigma}=\prod_p\bigl(1-p^{-\sigma}\bigr)^{-1}=\zeta(\sigma),\qquad \beta=\sigma .
+\end{equation}
+The pressure of the author's site is defined with a cutoff at the $N$-th prime,
+\begin{equation}\label{fs:eq:PN}
+P_N(\sigma)=\frac1N\sum_{k\le N}\log\frac1{1-p_k^{-\sigma}}=\frac1N\log Z_N(\sigma),\qquad
+Z_N(s)=\prod_{k\le N}\bigl(1-p_k^{-s}\bigr)^{-1}.
+\end{equation}
+For free bosons in a volume $V=N$ this is $\beta$ times the thermodynamic pressure \IDN. Since
+$P_N(\sigma)\to0$ as $N\to\infty$ at every $\sigma>0$, the quantity with a limit is the total
+$\mathcal P_N=NP_N=\log Z_N$. Responses: $U=-\partial_\sigma\mathcal P$ (energy),
+$\mathrm{Var}E=\partial_\sigma^2\mathcal P$, $C_v=\sigma^2\,\mathrm{Var}E$ (specific heat),
+$S=\mathcal P+\sigma U$ (entropy). Stability conditions: $Z>0$; $\mathcal P$ convex in $\sigma$; $U\ge0$;
+$S\ge0$; pressure decreasing in volume.
+
+\paragraph{The Burgers fluid.} With $H_t(z)=\int_0^\infty\e^{tu^2}\Phi(u)\cos(zu)\,\dd u$,
+$H_0(z)=\tfrac18\xi(\tfrac12+\tfrac{\ii z}2)$, put $H(x,t)=H_t(2x)$. Then $\partial_tH=-\tfrac14\partial_x^2H$
+\THM\ (de~Bruijn~\cite{FSdeBruijn}), and with $\nu=\tfrac14$, $\tau=-t$,
+\begin{equation}\label{fs:eq:burgers}
+w=-2\nu\,\partial_x\log H=2\nu\sum_j\frac1{z_j-x},\qquad w_\tau+w\,w_x=\nu\,w_{xx}
+\end{equation}
+\THM\ (Cole--Hopf substitution). The equation has no pressure term. A real pair of zeros of gap $g$ obeys
+$\dd(g^2)/\dd t=8\nu$ and a complex pair $c\pm\ii b$ obeys $\dd(b^2)/\dd t=-2\nu$ (exact for an isolated pair);
+such a pair is a viscous shock with strength times half-width equal to $4\nu$ \IDN. The value of $\nu$ depends on
+the choice of variables: $1$ in $(z,t)$, $\tfrac14$ in $(x,t)$, $1/N$ in Dyson time. The author's dictionary
+names $\Lambda=\inf\{t:\ H_t\text{ has only real zeros}\}$ the critical point and the fraction $\phi(t)$ of
+non-real zeros the order parameter. $\phi(0)=0$ is \EQV\ (de~Bruijn~\cite{FSdeBruijn},
+Newman~\cite{FSNewman}); $\Lambda\ge0$ is \THM\ (Rodgers--Tao~\cite{FSRodgersTao}); $\Lambda\le0.2$
+\cite{FSPolymath,FSPlattTrudgian}. At finite height $T$ the author's scaling form is
+$\phi(t;T)=\Psi(|t|/\tau_*)$, $\tau_*=2\pi^2/\log^2(T/2\pi)$, $\Psi(\theta)\sim c\,\theta^{(\beta_{\rm D}+1)/2}$
+with $\beta_{\rm D}$ the Dyson index; the exponent $\tfrac32$ for $\zeta$ is conditional on unitary small-gap
+statistics~\cite{Montgomery}, which is unproved. ``Critical point'', ``liquid'' and ``vapour'' are names: there
+is no free energy and no conjugate field, and as $T\to\infty$ the order parameter is the step
+$\mathbf 1_{t<\Lambda}$ \ANA.
+
+The two fluids are different objects on the plane $(a,t)$: the primon gas on the axis $t=0$, the Burgers fluid
+on the axis $a=0$. The critical point, the order parameter and the exponent belong to the second; the pressure
+belongs to the first. For $t\ne0$ there is no Euler product and no pressure is defined. What extends off the
+row $t=0$ is the zero-free region $a^2+t/2\ge\tfrac14$, $t\ge 0$ \THM\ (de~Bruijn), with corners at $\sigma=1$
+and at $\Lambda\le\tfrac12$.
+
+\begin{proposition}[links on the row $t=0$; \IDN]\label{fs:prop:links}
+For real $x$ and $a$, with $\sigma=\tfrac12+a$, $s=\sigma+\ii x$ and $\tau_a(x)=2\re(\xi'/\xi)(s)$ the time
+delay of Section~\ref{sec:ladder}, continue $w(\cdot,0)$ to the complex point $x+\ii a$. Then
+\begin{align}
+\im w(x+\ii a,0)&=\nu\,\tau_a(x)=2\nu\bigl(-U(\sigma,x)+\re g'(s)\bigr),\label{fs:eq:link1}\\
+\re w_x(x+\ii a,0)&=2\nu\bigl(\mathrm{Var}E(\sigma,x)+\re g''(s)\bigr),\qquad \re g''(s)=O(1/|s|),\label{fs:eq:link2}
+\end{align}
+where $U(\sigma,x)=-\partial_\sigma\log|\zeta(s)|$ and $\mathrm{Var}E(\sigma,x)=\partial_\sigma^2\log|\zeta(s)|$.
+\end{proposition}
+\begin{proof}
+$H(x+\ii a,0)=\tfrac18\xi(\tfrac12-a+\ii x)$, so $w=-2\nu\,\ii\,(\xi'/\xi)(\tfrac12-a+\ii x)$. By
+$\xi(1-s)=\xi(s)$ and reality of $\xi$ on the real axis, $(\xi'/\xi)(\tfrac12-a+\ii x)=-\overline{L(s)}$ with
+$L=\xi'/\xi$. Hence $w=2\nu(\im L+\ii\re L)$, which is~\eqref{fs:eq:link1} with $\re L=\re g'+\re\zeta'/\zeta$.
+Differentiating in $x$: $\re w_x=2\nu\,\re L'(s)$, and $\re(\log\zeta)''=\partial_\sigma^2\log|\zeta|$ because
+$\log|\zeta|$ is harmonic.
+\end{proof}
+\noindent Checked at six points to $10^{-41}$ and $8\times10^{-41}$. In words: the imaginary part of the Burgers
+velocity at height $a$ is $\nu$ times the bridge time delay, and the real velocity gradient is the specific
+heat of the continued gas divided by $2\sigma^2$, up to the gamma-factor term ($0.0089$ at $\sigma=\tfrac12$, $x=14$). Negative
+specific heat is a compressive velocity gradient. Both identities hold for any real entire function of order 1
+in place of $\xi$ and carry no information on zeros.
+
+\subsection{The equation of state and its three continuations}\label{fs:eos}
+
+\begin{proposition}[Hagedorn point; \THM]\label{fs:prop:hagedorn}
+For $\sigma=1+v$, $v\to0^+$:\quad
+$\mathcal P=-\log v+\gE v+O(v^2)$,\quad $U=\dfrac1v-\gE+O(v)$,\quad $C_vv^2=1+2v+O(v^2)$.
+All stability conditions hold on $\sigma>1$.
+\end{proposition}
+\noindent This is the leading part of the Laurent expansion~\eqref{eq:lim-U}, restated in the notation of this
+section ($\mathcal P=\log Z_{\rm B}$, $C_v=C_{\rm B}$). Measured: $U-1/v=-0.577028$ and $C_vv^2=1.002001$ at
+$v=10^{-3}$, as~\eqref{eq:lim-U} gives. That $\sigma=1$ is a limiting temperature (infinite energy is needed to
+reach it; no second phase on the real axis and no latent heat; $\lfloor\e^E\rfloor$ states with energy at most
+$E$) is Proposition~\ref{prop:lim}, and the uniqueness of the equilibrium state for $\sigma\le1$ and its
+non-uniqueness for $\sigma>1$ (Bost--Connes~\cite{BostConnes}, \THM) is stated in Section~\ref{sec:lim-beyond}.
+The number of one-particle states is $\pi(\e^E)\sim\e^E/E$.
+
+``Pressure beyond the stable region'' has three meanings below $\sigma=1$, which give different functions
+(Figure~\ref{fs:fig:eos}).
+
+\paragraph{(a) Finite cutoff (the mechanism implemented on the site).}
+\begin{proposition}[\THM, elementary]\label{fs:prop:cutoff}
+For every $N$ and every $\sigma>0$: $Z_N>0$, $\mathcal P_N$ is convex, $U_N>0$, $S_N>0$, and the pressure
+contributed by the last mode decreases with $N$. As $N\to\infty$,
+\begin{equation}\label{fs:eq:cutoff}
+\mathcal P_N(1)=\gE+\log\log p_N+o(1),\qquad
+\mathcal P_N(\sigma)\sim\frac{p_N^{\,1-\sigma}}{(1-\sigma)\log p_N}\quad(0<\sigma<1).
+\end{equation}
+\end{proposition}
+\noindent Each term of~\eqref{fs:eq:PN} is the log partition function of one harmonic mode; the first estimate
+is Mertens' theorem (as in Section~\ref{sec:lim-beyond}). No stability condition fails at any $\sigma>0$: there is no spinodal and no coexistence.
+What ends at $\sigma=1$ is the existence of the limit. ``Beyond stable'' in this mechanism means: beyond the
+abscissa of convergence, where the equation of state is a function of the cutoff.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$\sigma$ & $N=46$ & $N=1229$ & $N=78498$ & $N=664579$ & $\log\zeta(\sigma)$\\
+\midrule
+$2$ & $0.496952$ & $0.497690$ & $0.497700$ & $0.497700$ & $0.497700$\\
+$1.1$ & $1.84500$ & $2.10893$ & $2.23987$ & $2.27455$ & $2.35939$\\
+$1$ & $2.26438$ & $2.79877$ & $3.20305$ & $3.35717$ & $\infty$\\
+$0.75$ & $4.12385$ & $7.42050$ & $14.7348$ & $21.2756$ & --\\
+$0.5$ & $8.76749$ & $30.9065$ & $178.317$ & $463.665$ & --\\
+\bottomrule
+\end{tabular}\\[0.3em]
+{\footnotesize $\mathcal P_N(\sigma)$; $N=46$ (primes $\le199$) is the cutoff of the site, for which
+$P_N=\mathcal P_N/46=0.04923$ at $\sigma=1$ and $0.19060$ at $\sigma=\tfrac12$.}
+\end{center}
+
+\paragraph{(b) Continuation on the real axis.} $\mathcal P=\log|\zeta(\sigma)|$ for $0<\sigma<1$. Here
+$\zeta(\sigma)<0$ \THM\ (classical), so $Z$ is not a sum of Boltzmann weights; $\mathcal P$ remains convex
+and $C_v>0$, but $U<0$ and $S<0$ on the whole interval (at $\sigma=\tfrac12$: $\zeta=-1.46035$,
+$\mathcal P=0.37868$, $U=-2.686$ in agreement with the closed form of Section~\ref{sec:lim-beyond}, $S=-0.964$). It is not a thermodynamic state. $\mathcal P$ falls from
+$+\infty$ at $\sigma=1$ to $0.3787$ at $\sigma=\tfrac12$; mechanism~(a) rises without bound. The two agree
+nowhere below $\sigma=1$.
+
+\paragraph{(c) Continuation at height $x$.} $\mathcal P(\sigma,x)=\log|\zeta(\sigma+\ii x)|$; for $\sigma>1$,
+$\zeta(\sigma+\ii x)/\zeta(\sigma)=\langle\e^{-\ii xE}\rangle_\sigma$ is the characteristic function of the
+energy \IDN, so $\mathcal P(\sigma,x)-\mathcal P(\sigma)$ is the logarithm of a thermal return amplitude.
+\begin{enumerate}
+\item \THM\ $\mathcal P$ is harmonic away from the zeros and the pole, so
+ $\mathrm{Var}E=\partial_\sigma^2\mathcal P=-\partial_x^2\mathcal P$: the specific heat changes sign.
+\item \THM\ (expansion at a simple zero $\rho=\beta_0+\ii\gamma$):
+ $\mathrm{Var}E=\bigl((x-\gamma)^2-(\sigma-\beta_0)^2\bigr)/|s-\rho|^4+O(1)$. On the line $x=\gamma$ through a
+ zero with $\beta_0=\tfrac12$, $\mathcal P\to-\infty$ like $\log|\sigma-\tfrac12|$ and
+ $C_v=-\sigma^2/(\sigma-\tfrac12)^2$ to leading order. Measured at $\gamma_1$:
+ $\mathrm{Var}E\,(\sigma-\tfrac12)^2=-0.99941$, $-0.999994$, $-0.99999994$ at $\sigma-\tfrac12=10^{-1}$,
+ $10^{-2}$, $10^{-3}$. This is a logarithmic well, unlike cavitation of a liquid, which occurs at a finite
+ negative pressure.
+\item \NUM\ (heights $10\le x\le1000$, step $0.02$; falsifier: a change of step or window moving a fraction by
+ more than $0.01$). The fraction of heights with $C_v>0$ is $0.483$, $0.472$, $0.469$, $0.586$, $0.633$,
+ $0.730$, $0.875$, $1.000$ at $\sigma=3$, $2$, $1.5$, $1$, $0.9$, $0.75$, $0.6$, $0.5$. On $\sigma=\tfrac12$,
+ $\mathrm{Var}E>0$ at all $299{,}400$ sample points of $[6,3000]$ and changes sign at $x=5.56118$. With the
+ zeros on the line, $\mathrm{Var}E(\tfrac12,x)=\sum_\gamma(x-\gamma)^{-2}+O(1/x)$, so this follows from RH; it
+ was observed only where the zeros are known to be on the line and is not information about RH.
+\end{enumerate}
+
+\begin{proposition}[height average; \THM]\label{fs:prop:kink}
+Let $N(u;T_0,T)$ be the number of zeros with real part $>u$ and height in $(T_0,T)$. Then
+\begin{equation}\label{fs:eq:littlewood}
+\int_{T_0}^{T}\log|\zeta(\sigma+\ii x)|\,\dd x=2\pi\int_\sigma^\infty N(u;T_0,T)\,\dd u+O(\log T).
+\end{equation}
+If all zeros in the window lie on the critical line, the mean over the window is
+\begin{equation}\label{fs:eq:kink}
+\langle\mathcal P\rangle_T(\sigma)=\max\bigl(0,\tfrac12-\sigma\bigr)\,\frac{2\pi N(T)}{T-T_0}+O\!\Bigl(\frac{\log T}{T}\Bigr),
+\qquad \frac{2\pi N(T)}T\sim\log\frac T{2\pi\e}.
+\end{equation}
+\end{proposition}
+\noindent \eqref{fs:eq:littlewood} is Littlewood's lemma with the functional
+equation~\cite{Titchmarsh}. Measured on $[10,2000]$: $0.23906$ against $0.23949$ at $\sigma=0.45$;
+$1.19701$ against $1.19744$ at $0.25$; $-0.00047$ against $0$ at $0.5$; $-0.00037$ against $0$ at $1$
+(Figure~\ref{fs:fig:kink}). Reading, each item the theorem restated:
+\begin{enumerate}
+\item The mean of the direct-ladder pressure is $0$; the mean of the dual-ladder pressure
+ $\log|\chi(s)|+\mathcal P(1-s)$ is $(\tfrac12-\sigma)\log(T/2\pi\e)$. The mean continued pressure is the larger
+ of the two; they are equal at $\sigma=\tfrac12$. This is the exact content of the sentence of the author's
+ site that the pressure in the strip is ``determined by the interplay between direct and dual ladders,
+ achieving its equilibrium value at $\sigma=\tfrac12$''.
+\item $\langle\mathcal P\rangle_T$ is convex in $\sigma$ at every $T$; its curvature is $2\pi/T$ times the density of
+ the real parts of the zeros.
+\item The mean energy jumps by $2\pi N(T)/(T-T_0)$ across the critical line ($3.449$ at $T=500$, $4.790$ at
+ $T=2000$, with $T_0=10$). The zeros are the complex-temperature zeros of the gas, and this is the standard relation between
+ a latent heat and the density of such zeros (Fisher~\cite{FSFisher}), with the line of zeros parallel to
+ the imaginary axis.
+\item RH implies $\langle\mathcal P\rangle_T(\sigma)=O(\log T/T)$ for every $\sigma>\tfrac12$ and every $T$.
+ This is not an equivalence: a zero off the line with real part $b$ changes the mean at $\sigma<b$ by
+ $2\pi(b-\sigma)/T$, below the error term of~\eqref{fs:eq:littlewood}, so the height-averaged pressure cannot
+ detect a finite number of such zeros. (The vanishing of $\int_{1/2}^\infty N(u;T_0,T)\,\dd u$ for all $T$ is
+ RH restated.) Unconditionally, by zero-density estimates, the kink is sharp after division by $\log T$. The
+ leading statement therefore holds whether or not RH holds.
+\end{enumerate}
+A second exact reading of $\sigma=\tfrac12$ is Proposition~\ref{prop:lim-mean}: for $\sigma>\tfrac12$ the mean of
+$|\zeta(\sigma+\ii x)|^2$ over $x$ is $\zeta(2\sigma)$, which reaches its own pole at $\sigma=\tfrac12$. For any gas
+with non-degenerate levels the long-time mean of $|Z(\beta+\ii t)|^2$ is $Z(2\beta)$; so ``critical line
+$=$ half the limiting inverse temperature'' holds for every gas with a limiting temperature.
+
+The author's manuscript contains a further deformation, weights $\exp(-\beta E-P\psi(E))$ on the rungs
+$E=m\log p$ with a convex penalty $\psi$. For $\psi=0$, $\beta$ is the bridge thickness \IDN. No instance of the
+deformed family with $P>0$ has been computed, and nothing is claimed about it here.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fluid_fig1_eos_mechanisms.png}
+\caption{Total pressure $\mathcal P(\sigma)$: Euler product ($\sigma>1$), three finite cutoffs, the continuation
+$\log|\zeta(\sigma)|$ (dashed; $\zeta<0$ there), and the mean over heights $10$--$2000$.}\label{fs:fig:eos}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.58\textwidth]{fluid_fig3_height_mean_kink.png}
+\caption{Height-averaged continued pressure: measured points and the lines of~\eqref{fs:eq:kink}.}\label{fs:fig:kink}
+\end{figure}
+
+\subsection{Established physics: nuclear matter at a horizon (class A)}\label{fs:classA}
+
+This subsection extends Section~\ref{sec:fluid}. None of it involves $\zeta$. The saturation properties of
+nuclear matter ($n_0=0.16$~fm$^{-3}$, incompressibility $K$) are those of Section~\ref{sec:heavy-limit}; the
+stiffness scale of saturated matter used here is $Kn_0/9=4.27$~MeV\,fm$^{-3}$ with $K=240$~MeV, the upper end
+of the range quoted there; $r_s=2GM/c^2$.
+
+\paragraph{Pressure outside the stable range, in real matter.} Four distinct meanings \CLA.
+(i)~Liquid under tension: in the parabolic model $P=(Kn_0/9)\,y^2(y-1)$, $y=n/n_0$, cold symmetric matter is
+metastable for $\tfrac23<y<1$ and mechanically unstable below the spinodal $y=\tfrac23$, where
+$P=-0.63$~MeV\,fm$^{-3}$ (model numbers). The liquid--gas critical point of nuclear matter is at
+$T_c=17.9\pm0.4$~MeV, $n_c=0.06\pm0.01$~fm$^{-3}$, $P_c=0.31\pm0.07$~MeV\,fm$^{-3}$~\cite{Elliott13}.
+(ii)~End of static stars: in the Tolman--Oppenheimer--Volkoff equation~\cite{FSTOV} pressure adds to the
+source of gravity, so a maximum mass exists (about $2.0$ to $2.3\,\Msun$ from observations, Section~\ref{sec:fluid}; the neutron
+star as the realised limit of large mass number is in Section~\ref{sec:heavy-limit}); computed here from four piecewise-polytropic
+fits~\cite{FSRead}, the central pressure at the maximum mass is finite, $390$--$1100$~MeV\,fm$^{-3}$ at
+$5.5$--$7.5\,n_0$ (the sequences, their compactness and the radial mode that becomes unstable there are in
+Sections~\ref{sec:path-ns} and~\ref{sec:path-horizon}). (iii)~Buchdahl~\cite{Buchdahl} \THM\ (Section~\ref{sec:fluid}): no static isotropic fluid sphere with density
+non-increasing outwards has $R\le\tfrac98r_s$; for uniform density
+$P_c/\rho c^2=(1-q)/(3q-1)$, $q=\sqrt{1-r_s/R}$, a simple pole. (iv)~Static support at a horizon: the proper
+acceleration $GM/(r^2\sqrt{1-r_s/r})$ diverges, so a static test fluid reaching the horizon has divergent
+pressure; this concerns accelerated observers only. Between $7$ and $40\,n_0$ no equation of state is
+established; at about $40\,n_0$ perturbative QCD gives $2334$--$4284$~MeV\,fm$^{-3}$~\cite{FSKomoltsev}.
+
+\paragraph{Falling in.} For radial free fall from rest at infinity, $r^3=\tfrac92GM\tau^2$ with $\tau$ the
+remaining proper time, and the tidal gradient is $2GM/r^3=4/(9\tau^2)$, independent of $M$ \THM. Table
+\ref{fs:tab:infall} follows. Inside the horizon no static observer exists, hence no hydrostatic equilibrium
+\THM\ (Section~\ref{sec:fluid}); the matter stays cold until disruption (inference: the deformation is slow
+on nuclear time scales until then); the Hawking temperature plays no role
+for infalling matter~\cite{Unruh}.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}p{0.31\textwidth}lp{0.14\textwidth}p{0.33\textwidth}@{}}
+\toprule
+event & $\tau$ remaining & tidal stress on \U{238} over $Kn_0/9$ & state of the matter\\
+\midrule
+horizon crossing, $4\times10^6\,\Msun$ & $26.3$~s & $1.4\times10^{-47}$ & unchanged: $n_0$, $P=0$\\
+horizon crossing, $10\,\Msun$ & $65.7~\mu$s & $2.2\times10^{-36}$ & unchanged\\
+a body of neutron-star size is disrupted ($12$~km, stiffness $100$~MeV\,fm$^{-3}$, self-gravity neglected) &
+ $33~\mu$s & $8.7\times10^{-36}$ & bulk flows; nuclei intact \EST\ (a Roche estimate with self-gravity gives
+ $64~\mu$s)\\
+nucleus: tidal stress $=$ stiffness & $9.7\times10^{-23}$~s & $1.0$ & end of the self-bound drop \EST\\
+$\tau=1$~fm$/c$ & $3.3\times10^{-24}$~s & $8.5\times10^{2}$ & strain rate equals the strong-interaction rate; no
+ local equilibrium; not a fluid \EST\\
+nucleon: tidal stress $=$ its energy density & $2.2\times10^{-24}$~s & $2.0\times10^{3}$ & nucleons disrupted
+ (inference)\\
+Planck time & $5.4\times10^{-44}$~s & $3\times10^{42}$ & no description known\\
+\bottomrule
+\end{tabular}
+\caption{Nuclear matter in radial free fall into a Schwarzschild hole \CLA. All rows below the first three
+occur at the same remaining proper time for every mass.}\label{fs:tab:infall}
+\end{table}
+
+\paragraph{The matter that forms the hole.} For homogeneous collapse with $P=w\,\varepsilon$
+(Oppenheimer--Snyder~\cite{FSOppenheimerSnyder} for $w=0$, exact), $\rho=1/(6\pi G(1+w)^2\tau^2)$. Nuclear
+density is reached $54.7~\mu$s before the end for dust and $41.0~\mu$s for $w=\tfrac13$: pressure shortens the
+collapse. The density at horizon formation is $0.69\,\rho_0$ for $10\,\Msun$ and
+$4.3\times10^{-12}\rho_0$ for $4\times10^6\,\Msun$; horizon formation is not a density threshold. Rotating and
+charged holes have an inner horizon with mass inflation~\cite{FSPoissonIsrael}; not treated.
+
+\paragraph{Held just outside.} For static observers in the Hartle--Hawking state the local temperature at proper
+distance $\ell$ from the horizon is $T_{\rm loc}=\hbar c/(2\pi k_B\ell)$ and the acceleration is $c^2/\ell$,
+both independent of $M$ \THM~\cite{Unruh,Hawking75}. Marks: $\ell=256$~fm ($0.12$~MeV), where the weight
+stress across a \U{238} nucleus equals $Kn_0/9$ and a static nucleus is crushed by its own weight \EST;
+$31.4$~fm ($1$~MeV); $1.75$~fm ($17.9$~MeV, the liquid--gas critical temperature); $0.20$~fm ($156.5$~MeV, the
+QCD crossover~\cite{HotQCD19}; both temperatures are placed among the limiting and transition temperatures in
+Table~\ref{tab:lim-phys}); $\ell=2\sqrt{\alpha'}$ (bosonic string) or $\sqrt{2\alpha'}$ (type~II), where
+$T_{\rm loc}$ equals the string Hagedorn temperature (Section~\ref{fs:horizon-strings}). Freely falling matter
+sees none of these temperatures. The membrane description~\cite{Damour78,ThornePriceMacdonald} (Section~\ref{sec:fluid}) gives shear
+viscosity $c^3/16\pi G$, bulk viscosity $-c^3/16\pi G$ and $\eta/s=\hbar/4\pi k_B$~\cite{KSS}; it describes the
+exterior response.
+
+\subsection{The dictionary, row by row}\label{fs:dict}
+
+Four rows are exact and stay inside mathematics: (I1)~$a=\sigma-\tfrac12$, $\beta=\sigma$ \IDN;
+(I2)~Proposition~\ref{fs:prop:links} \IDN; (I3)~the zeros are the complex-temperature zeros of the primon gas,
+and the mean-energy jump is $2\pi$ times their density (Proposition~\ref{fs:prop:kink}) \THM; (I4)~the mean
+square of the return amplitude is $\zeta(2\sigma)$ \THM\ (Proposition~\ref{prop:lim-mean}). The candidate physical rows are in
+Table~\ref{fs:tab:dict}; each is an \ANA\ and each verdict rests on the numbers shown.
+
+{\small
+\begin{longtable}{@{}p{0.03\textwidth}p{0.15\textwidth}p{0.16\textwidth}p{0.35\textwidth}p{0.2\textwidth}@{}}
+\caption{Candidate rows zeta fluid $\leftrightarrow$ gravitating nuclear fluid. Every row is \ANA; the last
+column is the verdict.}\label{fs:tab:dict}\\
+\toprule
+\# & zeta fluid & physical object & dimensionless quantities compared & verdict\\
+\midrule
+\endfirsthead
+\toprule
+\# & zeta fluid & physical object & dimensionless quantities compared & verdict\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & $\sigma=1$ & stretched horizon, through a string gas & simple pole of $Z$; $(\beta-1)U\to1$ ($0.99425$ at
+ $v=0.01$); level-density prefactor exponents $1$ (primes), $0$ (integers). Strings with all directions
+ compact: the same~\cite{FSAbel,FSBassett}. With $D$ non-compact spacetime dimensions: exponent $(D+1)/2$
+ (that is, $d/2+1$ for $d=D-1$ non-compact space dimensions), $U$ finite for $d>2$ (Section~\ref{sec:lim-gas}) &
+ adopted, at the level of one pair of exponents; true of every Dirichlet series with a simple pole\\
+1$'$ & $\sigma=1$ & Buchdahl limit & $\mathcal P\sim\log(1/v)$ against a pole of $P_c/\rho c^2$ with residue
+ $\tfrac3{16}$ in $R/r_s-\tfrac98$ & fails\\
+2 & strip $\tfrac12<\sigma<1$ & region with no static equilibrium & width over pole position $\tfrac12$ against
+ $\tfrac19$ (Buchdahl gap); cutoff law $p_N^{1-\sigma}$ (varying exponent) against the fixed power $2$ of the
+ brick wall~\cite{FStHooftBrick} & fails as an interior\\
+3 & $\sigma=\tfrac12$ & self-dual point; transition & exact only as $\beta_H/2$; equals the T-self-dual
+ temperature for the bosonic string only (ratio $2$). The fixed point of heterotic thermal duality
+ $\beta\to2\pi^2\alpha'/\beta$ is at $(1+\sqrt2)T_H$~\cite{FSDienesLennek}; the thermal type~II ensemble has no
+ self-dual point (from memory). A thermal circle of radius $\sqrt{\alpha'}$ is at $\sqrt2\,T_H$ (type~II) and
+ $1.707\,T_H$ (heterotic). The string transition lies below $T_H$~\cite{AtickWitten}, the kink above &
+ adopted only as $\sigma=\tfrac12 \leftrightarrow\beta_H/2$\\
+4 & zeros & cavitation; microstates & logarithmic well against a finite spinodal pressure; $C/S^2\to-1$
+ against $C=-2S$ (Schwarzschild); no ramp in $|\zeta(\sigma+\ii x)|^2$ (ratio to $\zeta(2\sigma)$: $0.9991$,
+ $1.0002$, $1.0002$ on three windows at $\sigma=2$) against the ramp of black-hole
+ models~\cite{Cotler} & fails\\
+5 & $\Lambda$ & critical point of a fluid & order-parameter exponent $\tfrac32$ against $0.326$ (liquid--gas)
+ and $\tfrac12$ (mean field; charged AdS holes~\cite{FSKubiznakMann}) & fails\\
+6 & thickness $a$ & damping over surface gravity $\kappa_{\rm g}$ & the gamma factor of $\zeta$ (even sector) has poles
+ at $\ii(2n+\tfrac12)$; the two-parity factor $\Gamma(\tfrac12+\ii E)$ has poles at $\ii(n+\tfrac12)$, the
+ damping of the asymptotic quasi-normal tower~\cite{Motl,FSMotlNeitzke}, which in addition has real part
+ $\ln3/2\pi$. The lowest value $\tfrac12$ is shared; the spacing $1$ only with both parities. Least-damped
+ modes at $0.356$--$0.385$ & adopted only as ``$a$ in units of $\kappa_{\rm g}$''; a property of the gamma factor\\
+7 & $\nu=\tfrac14$ & membrane $\eta/s=1/4\pi$ & $\nu$ is fixed by a convention ($1$, $\tfrac14$, $1/N$); the
+ convention-free number is the shock Reynolds number $4$; the membrane's longitudinal viscosity
+ $\eta+\zeta_{\rm bulk}$ is $0$ & no relation\\
+8 & pair collision & collapse to $r=0$ & exponent $\tfrac12$ against $\tfrac23$ (radius) and $2$ (density) &
+ fails\\
+9 & heavy limit (Section~\ref{sec:heavy-observables}) & black absorber & transmission $1-(t/2\pi)^{-2a}$ \eqref{eq:T-kappa} against exponential approach & not adopted\\
+\end{longtable}}
+
+Tally: three adopted analogies (rows 1, 3, 6), each with one matching number that follows from ``$Z$ has a
+simple pole'' or from the gamma factor; none uses the zeros. Structural gaps common to all rows: the zeta side
+has no volume variable (the pressure is a free energy per mode); no row has an interior counterpart; every
+horizon quantity used is for accelerated observers. Section~\ref{sec:path-verdicts} adds the rows that arise
+when the physical side is followed along its whole path in baryon number; they change no verdict of
+Table~\ref{fs:tab:dict} (Section~\ref{sec:path-shows}, item 3).
+
+\subsection{Conditional statements (class B): speculation, not physics}\label{fs:classB}
+
+\emph{Every statement in this subsection is \SPEC. None is physics and none bears on RH.} The two regimes
+asked about translate as: pressure raised beyond the stable region, $\sigma<1$; pressure lowered to the
+marginal value, $\sigma\to1^+$. Under row~1 the marginal point is the stretched horizon and $\sigma<1$ is the
+layer between the stretched horizon and the event horizon, as seen by static observers, with
+$\sigma=\ell/\ell_H$ and $\ell_H$ the proper distance at which $T_{\rm loc}=T_H$. No adopted row reaches
+$r<r_s$.
+
+{\small
+\begin{longtable}{@{}p{0.04\textwidth}p{0.17\textwidth}p{0.24\textwidth}p{0.17\textwidth}p{0.27\textwidth}@{}}
+\caption{Class (B) conditional statements \SPEC, each with the quantity predicted, the refuting test and its
+outcome. Statements B10--B12 are in Section~\ref{fs:classB-strings}.}\label{fs:tab:classB}\\
+\toprule
+\# & if \dots & then (dimensionless) & test & outcome\\
+\midrule
+\endfirsthead
+\toprule
+\# & if \dots & then (dimensionless) & test & outcome\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+B1 & row 1: static matter at $\beta=\sigma\beta_H$ is a gas of primon type & $(\beta-\beta_H)U\to1$;
+ $C_v(\beta/\beta_H-1)^2\to1$; prefactor exponents $1$ and $0$; next term of $U$: $-\gE$ in units of
+ $1/\beta_H$ & free string gas near a horizon & leading terms agree with the compact string gas for a reason
+ shared by every simple-pole partition function: not discriminating. Refuted with non-compact directions.
+ The constant $-\gE$ is specific to the integer spectrum and no comparable physical constant was found
+ (Section~\ref{sec:lim-phys}); not compared\\
+B2 & row 1 and mechanism (a) & no cutoff-free equation of state for $\ell<\ell_H$; pressure $\propto$
+ (cutoff)$^{1-\ell/\ell_H}$ & brick-wall atmosphere & fixed power $2$: refuted as a law\\
+B3 & row 1 and mechanism (c), height average & first-order kink at local temperature $2T_H$; latent heat
+ $2\pi\times$ density of zeros & string thermodynamics & fixed point of thermal duality at $2T_H$ (bosonic; that ensemble is itself
+ unstable) and $2.414\,T_H$ (heterotic); none for type~II; known transition below $T_H$: refuted for
+ superstrings\\
+B4 & zeros or prime levels model horizon microstates & $C/S^2\to-1$ & Schwarzschild $C=-2S$ & refuted\\
+B5 & the primon gas is the microstate gas & no ramp in $|Z(\beta+\ii t)|^2$; plateau
+ $\zeta(2\sigma)/\zeta(\sigma)^2$ from early times & form factor of black-hole models & refuted: the
+ random-matrix statistics are on the zeros, not on the energies $\log n$\\
+B6 & row 6 & least damping exactly $\kappa_{\rm g}/2$ at the marginal point; one common width for $a<\tfrac12$ &
+ quasi-normal modes & tower offset agrees; spacing agrees only with the two-parity gamma factor; least-damped
+ modes at $0.356$--$0.385$: refuted\\
+B7 & row 5 & exponent $\tfrac32$ at a horizon-related critical point & $0.326$; $\tfrac12$ & refuted\\
+B8 & row 7 & -- & units & no prediction\\
+B9 & any row & -- & -- & no prediction for $r<r_s$: no row maps there; class (A) forbids a static interior
+ fluid; not testable from outside\\
+\end{longtable}}
+
+What remains: one number specific to $\zeta$ for which no comparison exists (the constant $-\gE$ in $U$ beside
+a simple pole; by Section~\ref{sec:lim-phys} it is a property of the integer spectrum, is not universal among
+spectra with a simple pole, and no comparable physical constant was found; its string-gas counterpart depends
+on the radii and on the zero of energy, and the computation at one specified compactification is open,
+Section~\ref{fs:new}), and
+three statements true of any gas with a limiting temperature (the simple-pole class; $\beta_H/2$ as the
+divergence point of the two-copy partition function; latent heat $=2\pi\times$ density of complex-temperature
+zeros). A physical content would require: a Hamiltonian from near-horizon dynamics or a string background with
+one-particle levels $\log p$; a volume variable, with the cutoff derived from a length and the brick-wall power
+reproduced; a meaning for the continuation below $\sigma=1$, where $Z<0$; an interior map reproducing the
+collapse exponents; and one number specific to $\zeta$ that agrees with a physical calculation. None is
+available.
+
+\subsection{Limits of this section}\label{fs:limits}
+Numerics are floating point at 30--50 digits, not interval-certified. Littlewood's lemma, the mean-square
+theorem, zero-density estimates, Fisher's relation, the brick-wall law, the form-factor ramp and the offset of
+the quasi-normal tower are quoted from memory (flags in the bibliography). The compact-space string density was
+read in a review~\cite{FSAbel}; the step from it to a simple pole ignores a constant and an infrared cutoff.
+The disruption times and the criterion $\tau=1$~fm$/c$ are order-of-magnitude estimates. The numerics of the
+Burgers dictionary are the author's (first collision below height $100$ at $t=-0.8810771225$); one value has
+an independent replay. The repository does not settle which mechanism the author intends by ``pressure beyond
+stable''; all are given.

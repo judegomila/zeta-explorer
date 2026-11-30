@@ -25,3 +25,9 @@ server.js
 # Probes / scratch
 probe-*.mjs
 zprobe*.mjs
+
+# Papers released 2026-11-30 (PDFs, sources, scripts, data): not needed by `vite build`.
+/papers/nucleus-horizon/
+/papers/geometric-v2/
+/papers/short-proof/
+/papers/long-edition/

@@ -1,0 +1,27 @@
+LABEL cmp-build
+CWD /work/grh-lean/grh
+CMD mkdir -p /checkers/build && lake env lean -o /checkers/build/Challenge.olean Challenge.lean; echo "rc Challenge $?"; lake env lean -o /checkers/build/ChallengeTwin.olean /checkers/challenge/ChallengeTwin.lean; echo "rc ChallengeTwin $?"; lake env lean -o /checkers/build/ChallengeNeg.olean /checkers/challenge/ChallengeNeg.lean; echo "rc ChallengeNeg $?"; ls -l /checkers/build
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T03:11:07Z
+----- output
+Challenge.lean:7:8: warning: declaration uses `sorry`
+Challenge.lean:10:8: warning: declaration uses `sorry`
+Challenge.lean:13:8: warning: declaration uses `sorry`
+Challenge.lean:16:8: warning: declaration uses `sorry`
+Challenge.lean:19:8: warning: declaration uses `sorry`
+rc Challenge 0
+input file '/checkers/challenge/ChallengeTwin.lean' must be contained in root directory (/work/grh-lean/grh/)
+rc ChallengeTwin 1
+input file '/checkers/challenge/ChallengeNeg.lean' must be contained in root directory (/work/grh-lean/grh/)
+rc ChallengeNeg 1
+total 16
+-rw-r--r-- 1 root root 14448 Nov 30 03:11 Challenge.olean
+----- end
+EXIT 0
+END 2026-11-30T03:11:11Z
+WALL_SECONDS 4.7
+CGROUP_MEMORY_PEAK_BYTES 963383296
+CGROUP_FINAL_anon 1208320
+CGROUP_FINAL_file 198311936
+CPU_USAGE usage_usec 4507843
+UNIT rh-cmp-build-1130031107 systemd_MemoryPeak=6070272

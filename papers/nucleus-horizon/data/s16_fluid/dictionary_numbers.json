@@ -1,0 +1,217 @@
+{
+ "buchdahl": {
+  "rows": [
+   {
+    "x_minus_9_8": "1e-1",
+    "Pc_over_rho": "2.0",
+    "times_delta": "0.2"
+   },
+   {
+    "x_minus_9_8": "1e-2",
+    "Pc_over_rho": "18.910991263",
+    "times_delta": "0.18910991263"
+   },
+   {
+    "x_minus_9_8": "1e-3",
+    "Pc_over_rho": "187.666076694",
+    "times_delta": "0.187666076694"
+   },
+   {
+    "x_minus_9_8": "1e-4",
+    "Pc_over_rho": "1875.16660743",
+    "times_delta": "0.187516660743"
+   },
+   {
+    "x_minus_9_8": "1e-6",
+    "Pc_over_rho": "187500.166666",
+    "times_delta": "0.187500166666"
+   }
+  ],
+  "residue_exact": "3/16",
+  "law": "simple pole: exponent 1",
+  "local_slope": "0.9999965258"
+ },
+ "zeta_pole": [
+  {
+   "v": "1e-1",
+   "Phi": "2.35938579789",
+   "Phi_over_log_1_over_v": "1.0246682327",
+   "vU": "0.944103638528",
+   "v_zeta": "1.0584448465"
+  },
+  {
+   "v": "1e-2",
+   "Phi": "4.61093298252",
+   "Phi_over_log_1_over_v": "1.00125137537",
+   "vU": "0.994246546433",
+   "v_zeta": "1.00577943338"
+  },
+  {
+   "v": "1e-3",
+   "Phi": "6.90833240089",
+   "Phi_over_log_1_over_v": "1.00008354695",
+   "vU": "0.99942297183",
+   "v_zeta": "1.00057728848"
+  },
+  {
+   "v": "1e-4",
+   "Phi": "9.2103980926",
+   "Phi_over_log_1_over_v": "1.00000626694",
+   "vU": "0.999942280309",
+   "v_zeta": "1.00005772229"
+  },
+  {
+   "v": "1e-6",
+   "Phi": "13.8155111352",
+   "Phi_over_log_1_over_v": "1.00000004178",
+   "vU": "0.999999422785",
+   "v_zeta": "1.00000057722"
+  }
+ ],
+ "prime_single_particle_density": [
+  {
+   "E": 6.907755278982138,
+   "pi_times_E_over_expE": 1.1605028868689993,
+   "effective_prefactor_exponent": null
+  },
+  {
+   "E": 13.815510557964275,
+   "pi_times_E_over_expE": 1.0844899477790797,
+   "effective_prefactor_exponent": 1.0977334309169293
+  },
+  {
+   "E": 20.723265836946414,
+   "pi_times_E_over_expE": 1.0537269642351712,
+   "effective_prefactor_exponent": 1.0709713667829428
+  },
+  {
+   "E": 27.63102111592855,
+   "pi_times_E_over_expE": 1.039145011095341,
+   "effective_prefactor_exponent": 1.04843923329256
+  },
+  {
+   "E": 34.53877639491069,
+   "pi_times_E_over_expE": 1.0307949444307298,
+   "effective_prefactor_exponent": 1.0361559856991056
+  },
+  {
+   "E": 41.44653167389283,
+   "pi_times_E_over_expE": 1.0253852989975123,
+   "effective_prefactor_exponent": 1.0288602837103684
+  },
+  {
+   "E": 48.354286952874965,
+   "pi_times_E_over_expE": 1.021594051257669,
+   "effective_prefactor_exponent": 1.0240299988898975
+  },
+  {
+   "E": 55.2620422318571,
+   "pi_times_E_over_expE": 1.0187888929128666,
+   "effective_prefactor_exponent": 1.020591718264465
+  }
+ ],
+ "hagedorn_class": {
+  "primon_single": "e^E/E (prime number theorem)",
+  "primon_multi": "e^E exactly; zeta(beta) ~ 1/(beta-1)",
+  "string_compact_single": "e^(beta_H eps)/eps",
+  "string_compact_multi": "Z ~ C/(beta-beta_H) (exponentiation of -log)",
+  "string_noncompact_single_D_spacetime": "e^(beta_H eps)/eps^((D+1)/2): no divergence of U for D >= 2 ... see text"
+ },
+ "microcanonical": {
+  "primes": "S = E - log E; beta = 1 - 1/E; C = -(E-1)^2; C/S^2 -> -1",
+  "schwarzschild": "S = 4 pi G M^2/(hbar c); C = -2 S (units k_B)",
+  "C_at_E": [
+   {
+    "E": 10,
+    "C": -81,
+    "S": 7.697414907005954,
+    "C_over_S": -10.523013372486425
+   },
+   {
+    "E": 100,
+    "C": -9801,
+    "S": 95.39482981401191,
+    "C_over_S": -102.74141710938297
+   },
+   {
+    "E": 1000,
+    "C": -998001,
+    "S": 993.0922447210179,
+    "C_over_S": -1004.9428996199251
+   }
+  ]
+ },
+ "stretched_horizon": {
+  "bosonic": {
+   "l_H": "2 sqrt(alpha')",
+   "l_selfdual": "sqrt(alpha')",
+   "sigma_selfdual": 0.5,
+   "dual_hagedorn_sigma": 0.25,
+   "winding_mass2_alpha_over_4": "sigma^2 - 1",
+   "zeta_factor": "s(s-1)",
+   "functional_equation_image_of_sigma_1": 0.0,
+   "tduality_image_of_sigma_1": 0.25
+  },
+  "typeII": {
+   "l_H": "sqrt(2 alpha')",
+   "sigma_selfdual": 0.7071067811865475,
+   "dual_hagedorn_sigma": 0.5
+  },
+  "heterotic": {
+   "sigma_selfdual": 0.585786437626905,
+   "dual_hagedorn_sigma": 0.3431457505076198
+  }
+ },
+ "order_parameter_exponent": {
+  "zeta_fluid_GUE": 1.5,
+  "zeta_fluid_general": "(beta_Dyson+1)/2: 0.5 Poisson, 1 GOE, 1.5 GUE, 2.5 GSE",
+  "liquid_gas_3d_Ising": 0.326,
+  "mean_field_van_der_Waals": 0.5,
+  "charged_AdS_black_hole": 0.5,
+  "note": "match only for Poisson statistics (no level repulsion); zeta zeros are not Poisson"
+ },
+ "specific_heat_exponent": {
+  "primon_at_sigma_1": 2.0,
+  "liquid_gas_3d_Ising": 0.11,
+  "mean_field": 0.0
+ },
+ "viscosity": {
+  "burgers_nu_by_convention": {
+   "x and official t": 0.25,
+   "z = 2x and official t": 1.0,
+   "x and t/4": 1.0,
+   "Dyson time": "1/N"
+  },
+  "invariant_shock_reynolds_number": "4.0",
+  "KSS_eta_over_s": 0.07957747154594767,
+  "momentum_diffusivity_times_T": 0.07957747154594767,
+  "momentum_diffusivity_times_kappa_at_T_equals_kappa_over_2pi": 0.5,
+  "membrane_eta": "1/(16 pi G)",
+  "membrane_zeta": "-1/(16 pi G)",
+  "membrane_longitudinal_viscosity_eta_plus_zeta": 0.0,
+  "ratio_nu_to_KSS": 3.141592653589793
+ },
+ "damping": {
+  "model_width_at_threshold_a": 0.5,
+  "gamma_factor_pole_tower": "n + 1/2",
+  "schwarzschild_asymptotic_tower": "n + 1/2 (Motl-Neitzke; real part ln3/(2 pi) = 0.174850)",
+  "schwarzschild_l2_fundamental_4Momega": "1.495 - 0.356 i",
+  "ratio_fundamental_damping_to_half": 0.712
+ },
+ "time_exponents": {
+  "zeta_gap": "g ~ (tau_c - tau)^(1/2)",
+  "zeta_shock_halfwidth": "b ~ (tau - tau_c)^(1/2)",
+  "zeta_shock_strength": "Delta ~ (tau - tau_c)^(-1/2)",
+  "infall_radius": "r ~ tau^(2/3)",
+  "tide": "tau^(-2)",
+  "collapse_density": "tau^(-2)",
+  "kasner": "(-1/3, 2/3, 2/3)"
+ },
+ "width_ratios": {
+  "strip_width_over_pole": 0.5,
+  "buchdahl_gap_over_limit": 0.1111111111111111,
+  "bosonic_selfdual_over_hagedorn": 0.5,
+  "typeII": 0.7071067811865475,
+  "heterotic": 0.585786437626905
+ }
+}

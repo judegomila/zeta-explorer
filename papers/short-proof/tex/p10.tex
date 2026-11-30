@@ -1,0 +1,698 @@
+% p10.tex -- P10 Supplement: discrete series with a large gap.
+% Units G056 (SteepParameters, Localization, MinorSecondOrder, Positions,
+% StationaryPosition, OneMinor, GaussianShape, Periods) and G057 (PositionGroup).
+% Label keys: the full Lean names are New.DiscreteSeries.<name> (two are
+% New.HCParam.<name>); each numbered statement also carries the short key
+% lean:<name> in the form used by the EXPORTS lists of OUTLINE.md.
+
+\emergencystretch=6em
+This part covers the nine files of \leanfile{New/Appendix/DiscreteSeries} (4,979 lines).
+They work at one real place: with the unitary group $\Un(\varepsilon)$ of a diagonal form of
+signs, with integer vectors $l$ that have a gap, and with the function $c_l$ on $\Un(\varepsilon)$
+defined in the library by Flensted-Jensen's integral. No statement of this part mentions zeros,
+primes or the data $\Dat$. The part states the size of $c_l$ away from the maximal compact
+subgroup and its shape near the identity, the linear algebra of a \emph{position} of a smaller
+group $\Un(\eta)$ in $\Un(\varepsilon)$, and lower bounds for integrals of
+$c_l\,\overline{c_k}$ over a group that maps to $\Un(\varepsilon)\times\Un(\eta)$: the measure of a
+large ball is at most a power of a number $\beta$ times the absolute value of the integral. The
+exports are Definition~\ref{def:p10-steep} and
+Theorems~\ref{thm:p10-stationary}, \ref{thm:p10-surjective} and~\ref{thm:p10-restriction}.
+
+\emph{Taken from other parts.} Nothing from \leanfile{New}. From the library, cited by
+name where used: the definitions recalled in \S\ref{ssec:p10-steep} and bounds for $c_l$
+(\leanfile{Lib/DiscreteSeries/FlenstedJensen}); covering and decay statements and the measure
+\leanname{haarU} (\leanfile{Lib/DiscreteSeries/Haar}); residue sums
+(\leanfile{Lib/General/Algebra/ResidueSums}). The letters $\mathsf n$, $\mathsf m$, $X$, $k$,
+$l$, $d$, $h$, $B$, $L$, $M$, $N$, $T$, $\beta$, $\delta$, $\mu$, $\sigma$, $\tau$, $\varphi$,
+$\theta$ are local to this part and do not have the meaning they have for the data $\Dat$.
+
+\subsection{Steep parameters and Laplace data; localization}\label{ssec:p10-steep}
+
+File \leanfile{New/Appendix/DiscreteSeries/SteepParameters} (128 lines, 6 declarations): steep
+parameters and the setting of Laplace's method. File
+\leanfile{New/Appendix/DiscreteSeries/Localization} (720 lines, 37 declarations): localizing
+products of discrete series coefficients near the compact subgroups.
+
+\emph{Notions of the library.} Let $\mathsf n$, $\mathsf m$ be finite types with decidable
+equality and $\varepsilon\colon\mathsf n\to\{\pm1\}$, $\eta\colon\mathsf m\to\{\pm1\}$ vectors
+of signs. $J_\varepsilon$ is the diagonal matrix with entries $\varepsilon_i$
+(\leanname{signMatrix}) and $\Un(\varepsilon)=\{g\in\GL_{\mathsf n}(\C): g\adj J_\varepsilon
+g=J_\varepsilon\}$ (\leanname{USign}, in
+\leanfile{Lib/General/Groups/CongruenceSubgroups}); an element is read as its matrix.
+$K_\varepsilon$ (\leanname{maxCompactU}) is the subgroup of the elements that are unitary
+matrices, with the measure $dk$ = \leanname{haarK}, defined as Mathlib's
+\leanname{Measure.haarMeasure} of the whole group \notread{(the Haar measure of total mass
+one)}. A \emph{parameter} is a vector $l\in\Z^{\mathsf n}$
+(\leanname{HCParam}~$\varepsilon$; \notread{a doubled Harish-Chandra parameter $l=2\lambda$}). For
+a relation $r$ on $\mathsf n$ put $2\rho_r(l)_i=\#\{j: r(i,j),\ l_j<l_i\}-\#\{j: r(i,j),\
+l_i<l_j\}$, and
+\[
+  \lambda^{\rho}_l(i)=\floor{\bigl(l_i+2\rho_{\top}(l)_i\bigr)/2},\qquad
+  \mu_l(i)=\lambda^{\rho}_l(i)-2\rho_{c}(l)_i ,
+\]
+where $\top$ always holds and $c$ is the relation $\varepsilon_i=\varepsilon_j$
+(\leanname{paramAddRho}, \leanname{lowestKType}; \notread{$\mu_l$ is the weight of the lowest
+$K$-type}). The same letter $\mu_l$ denotes the diagonal matrix with entries $\mu_l(i)$. The
+class \leanname{l.HasGap}~$h$ ($h\in\N$) says: $l$ is injective; $l_i+\abs{\mathsf n}-1$ is even
+for every $i$; and $2h\le\abs{l_i-l_j}$ whenever $\varepsilon_i\ne\varepsilon_j$. The
+proposition \leanname{l.HasLargeGap}~$A$ is \leanname{l.HasGap}~$(500\abs{\mathsf n}^{3}+A)$.
+For $w\in\Z^{\mathsf n}$ and a complex matrix $g$, $m_w(g)$ is the product over $t\in\Z$ of the
+principal minor of $g$ on $\{i: t\le w_i\}$, divided by $\det g$ if $t\le 0$
+(\leanname{weightMinors}; a \leanname{finprod}, equal to $1$ if infinitely many factors differ
+from $1$). The coefficient (\leanname{HCParam.dsCoeff}, \leanname{HCParam.flenstedJensen}) is
+$c_l(g)=\Xi_l(a_g,a_g^{-1}g)$ with
+\[
+  \Xi_l(g,z)=\Bigl(\int_{K_\varepsilon} \frac{m_{\mu_l}(gk)\,\overline{m_{\mu_l}(k)}}
+     {m_{-\lambda^{\rho}_l}(k\adj z k)}\,dk\Bigr)\Big/\int_{K_\varepsilon}\abs{m_{\mu_l}(k)}^{2}\,dk ,
+\]
+where $a_g$ keeps the entries $g_{ij}$ with $\varepsilon_i=\varepsilon_j$ and has $0$ elsewhere
+(\leanname{blockDiagPart}). It is defined for every complex matrix $g$; the inverse of a
+singular matrix is $0$ and division by $0$ is $0$. The matrix $y(g)=g-a_g$ is the
+\emph{noncompact part} (\leanname{noncompactPart}). Two matrix norms occur, the Frobenius norm
+$\norm{\cdot}_{F}$ and the $\ell^{2}$ operator norm $\norm{\cdot}_{\mathrm{op}}$; each statement
+names its norm.
+
+\begin{definition}\lean{DiscreteSeries.IsSteep}{New/Appendix/DiscreteSeries/SteepParameters}\label{lean:IsSteep}\label{def:p10-steep}
+Let $X$ be a type, $M\in\N$, $e\colon X\sqcup\{0,\dots,M-1\}\to\mathsf n$ a bijection,
+$l\in\Z^{\mathsf n}$ and $B\in\R$ \textup{(}so $X$ is finite; where Lean needs finiteness or
+decidable equality of $X$ as instance arguments, the statements below say so\textup{)}. The parameter $l$ is \emph{steep} for $(B,e)$ if:
+\textup{(1)} $\varepsilon_{e(x)}=1$ for all $x\in X$;
+\textup{(2)} $\varepsilon_{e(i)}=(-1)^{i}$ for all $i<M$;
+\textup{(3)} $\mu_l(e(x))=0$ for all $x\in X$;
+\textup{(4)} $i\mapsto\mu_l(e(i))$ is strictly decreasing on $\{0,\dots,M-1\}$;
+\textup{(5)} $-3B\le\mu_l(e(i))\le -B$ for all $i<M$.
+\end{definition}
+
+\begin{definition}\lean{HCParam.laplaceIntegrand}{New/Appendix/DiscreteSeries/SteepParameters}\label{lean:laplaceIntegrand}\label{def:p10-integrand}
+\leanalso{HCParam.phase}{New/Appendix/DiscreteSeries/SteepParameters}
+Let $l\in\Z^{\mathsf n}$, $k\in\Z^{\mathsf m}$, $S$ a group, $j\colon S\to
+\Un(\varepsilon)\times\Un(\eta)$ a homomorphism, written $j(s)=(g_s,g'_s)$, and
+$\varphi\colon S\to\C$ a function. For a pair $(Y,Y')$ of an $\mathsf n\times\mathsf n$ and an
+$\mathsf m\times\mathsf m$ complex matrix the \emph{phase} is
+$\tr(\mu_l Y)-\tr(\mu_k Y')$. The \emph{Laplace integrand} is the function on $S$
+\[
+  \theta(s)=c_l(g_s)\cdot\overline{c_k(g'_s)}\cdot\exp(-\varphi(s)).
+\]
+No relation between $\varphi$ and $j$ is part of the definition.
+\end{definition}
+
+\begin{definition}\lean{DiscreteSeries.IsLaplaceDatum}{New/Appendix/DiscreteSeries/SteepParameters}\label{lean:IsLaplaceDatum}\label{def:p10-datum}
+In the setting of Definitions~\ref{def:p10-steep} and~\ref{def:p10-integrand} let $X$ have
+decidable equality and let $\tau\colon X\to\mathsf m$ be a map. The tuple $(l,k,j,\tau,B,e,\varphi)$
+is a \emph{Laplace datum} if $l$ is steep for $(B,e)$ and
+\begin{enumerate}[nosep]
+\item $\tr\bigl(\mu_l(g_s-1)\bigr)-\tr\bigl(\mu_k(g'_s-1)\bigr)=\varphi(s)$ for all $s\in S$;
+\item $\tr(g_s-1)=\tr(g'_s-1)$ for all $s\in S$;
+\item $\varphi(st)=\varphi(s)+\varphi(t)$ for all $s,t\in S$;
+\item $\re\varphi(s)=0$ for all $s\in S$;
+\item $\eta_{\tau(x)}=1$ and $\mu_k(\tau(x))=0$ for all $x\in X$;
+\item for all $i,i'\in\mathsf m$: $0\le\mu_k(i)$, and if $\eta_i\ne\eta_{i'}$ then $\mu_k(i)\le 3B$;
+\item for every unitary $X\times X$ matrix $u$ there is $s\in S$ with
+ $g_s-1=Q(u-1)Q\adj$ and $g'_s-1=Q'(u-1)Q'{}\adj$, where $Q$ is the $\mathsf n\times X$ matrix whose
+ column $x$ is the standard basis vector at $e(x)$ and $Q'$ the $\mathsf m\times X$ matrix whose
+ column $x$ is the standard basis vector at $\tau(x)$ \textup{(\leanname{inclMatrix})}.
+\end{enumerate}
+\end{definition}
+
+The first result bounds $c_l$ in terms of the noncompact part; the second moves a point with
+small noncompact parts to a point near the identity without changing $\theta$. Together they
+reduce the study of $\theta$ to a neighbourhood of $1$.
+
+\begin{lemma}\lean{DiscreteSeries.norm_dsCoeff_pow_four_le}{New/Appendix/DiscreteSeries/Localization}\label{lean:norm_dsCoeff_pow_four_le}\label{lem:p10-decay}
+Let $h\in\N$ and let \leanname{l.HasLargeGap}~$h$ hold. Then for every $g\in\Un(\varepsilon)$
+\[
+  \abs{c_l(g)}^{4}\le\Bigl(\bigl(1+\norm{y(g)}_{F}^{2}\bigr)^{-1}\Bigr)^{h}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $g\in\Un(\varepsilon)$ and $y=y(g)$ one has $a_g\adj a_g=1+y\adj y$, and
+$1+\norm{y}_F^{2}\le\abs{\det(1+y\adj y)}$ (sum against product of $1+x_i$ over the eigenvalues
+$x_i\ge0$ of $y\adj y$); so $1+\norm{y}_F^2\le\abs{\det a_g}^{2}$. The library statement
+\leanname{norm_dsCoeff_sq_mul_det_pow_le_one} (for gap $h'$ and $c\le h'$:
+$\abs{c_l(g)}^{2}\abs{\det a_g}^{c}\le1$), with $h'=500\abs{\mathsf n}^{3}+h$ and $c=h$, gives
+$\abs{c_l(g)}^{2}\le\abs{\det a_g}^{-h}$. Square.
+\end{proof}
+
+\begin{proposition}[Localization]\lean{DiscreteSeries.IsLaplaceDatum.exists_laplaceIntegrand_eq_and_norm_subOnePair_le}{New/Appendix/DiscreteSeries/Localization}\label{lean:IsLaplaceDatum.exists_laplaceIntegrand_eq_and_norm_subOnePair_le}\label{prop:p10-local}
+Let $(l,k,j,\tau,B,e,\varphi)$ be a Laplace datum with $1\le B$, let $r$ be real with
+$0<r\le 1/6$, and let $s\in S$ satisfy
+$\norm{y(g_s)}_{F}^{2}+\norm{y(g'_s)}_{F}^{2}\le r^{2}$. Then there exists $t\in S$ with
+\[
+  \theta(s)=\theta(t),\qquad \norm{g_t-1}_{F}\le 4r,\qquad \norm{g'_t-1}_{F}\le 4r .
+\]
+\end{proposition}
+
+\begin{proof}
+(a) For $g\in\Un(\varepsilon)$ the diagonal of $gJ_\varepsilon g\adj J_\varepsilon=1$ gives
+$2\re(g-1)_{ii}=2\sum_j\abs{y(g)_{ij}}^{2}-\sum_j\abs{(g-1)_{ij}}^{2}$. Weighted by $-\mu_l(i)$
+for $g_s$ and by $\mu_k(i)$ for $g'_s$ and summed, this gives, with conditions (1), (4), (6),
+steepness and $1\le B$, the bound
+$\norm{E(g_s-1)}_F^{2}\le 6(\norm{y(g_s)}_F^{2}+\norm{y(g'_s)}_F^{2})\le6r^{2}$, where $E$ is
+the diagonal projection on the coordinates outside $e(X)$
+(\leanname{IsLaplaceDatum.norm_intDiagonal_mul_subOnePair_sq_le}); at $s^{-1}$ it gives the
+same for $(g_s-1)E$.
+(b) Let $a$ be the block of $g_s$ on $e(X)$. Then $\norm{a\adj a-1}_F\le\norm{E(g_s-1)}_F^{2}\le
+r<1$, so $a=k_1z_1$ with $k_1$ unitary, $z_1$ positive semidefinite and $\norm{z_1-1}_F\le r$.
+(c) Condition~(7) for $u=k_1\adj$ gives $s_0$; put $t=s_0s$. Since $\mu_l$, $\mu_k$ vanish on
+$e(X)$, $\tau(X)$, one has $\varphi(s_0)=0$, and left multiplication by $g_{s_0}$, $g'_{s_0}$
+does not change $c_l$, $c_k$ (\leanname{dsCoeff_mul_eq_of_sub_one_eq_inclMatrix}); with (3),
+$\theta(t)=\theta(s)$. The noncompact parts keep their norms and the block of $g_t$ on $e(X)$ is
+$z_1$.
+(d) Rows outside $e(X)$, columns outside $e(X)$ and the block give
+$\norm{g_t-1}_F^{2}\le13r^{2}$; condition~(2) and
+$\norm{g-1}_F^{2}=2\norm{y(g)}_F^{2}-2\re\tr(g-1)$ give $\norm{g'_t-1}_F^{2}\le15r^{2}$. Both are at most $(4r)^{2}$.
+\end{proof}
+
+Two further lemmas of \leanfile{Localization} are used below.
+\leanname{IsLaplaceDatum.phase_logOneAdd}: for a Laplace datum and $s$ with
+$\norm{g_s-1}_F\le\frac12$, $\norm{g'_s-1}_F\le\frac12$ one has
+$\tr(\mu_l\log g_s)-\tr(\mu_k\log g'_s)=\varphi(s)$, where
+$\log g=\int_0^1(1+u(g-1))^{-1}(g-1)\,du$ (\leanname{logOneAdd}).
+\leanname{exists_unitary_sub_one_eq_inclMatrix}: if $u\adj u=1$ ($X\times X$),
+$f\colon X\sqcup Y\to\mathsf n$ is a bijection ($Y$ finite) and $\varepsilon_{f(x)}=1$ on $X$, some
+$s\in\Un(\varepsilon)$ has $s-1=Q(u-1)Q\adj$, $Q$ the inclusion matrix of $f|_X$.
+
+\subsection{One minor to second order; the Gaussian shape}\label{ssec:p10-minor}
+
+Files \leanfile{New/Appendix/DiscreteSeries/MinorSecondOrder} (585 lines, 37 declarations): one
+minor of a product of three exponentials, to second order;
+\leanfile{New/Appendix/DiscreteSeries/OneMinor} (628 lines, 34 declarations): one minor near the
+identity; \leanfile{New/Appendix/DiscreteSeries/GaussianShape} (392 lines, 15 declarations): the
+Gaussian shape of the coefficient. In the numbered statements of this subsection all matrices are
+$\mathsf n\times\mathsf n$ complex and all matrix norms are Frobenius norms. Write
+$[Q,A]=QA-AQ$, $\mathrm{ct}_Q(A,B)=\tr(QA(1-Q)B)$ and
+$\mathrm{cts}_Q(A_1,A_2,A_3)=\tfrac12\sum_{i}\mathrm{ct}_Q(A_i,A_i)+\sum_{i<j}\mathrm{ct}_Q(A_i,A_j)$
+(\leanname{crossTrace}, \leanname{crossTraceSum}).
+
+\begin{theorem}\lean{DiscreteSeries.exists_det_one_add_proj_mul_eq_exp}{New/Appendix/DiscreteSeries/MinorSecondOrder}\label{lean:exists_det_one_add_proj_mul_eq_exp}\label{thm:p10-second}
+Let $Q$ satisfy $Q^{2}=Q=Q\adj$, let $\delta,\zeta\in\R$ with $\delta\le 1/20$, and let
+$A_1,A_2,A_3$ satisfy $\norm{A_i}_F\le\delta$ and $\norm{[Q,A_i]}_F\le\zeta$ for $i=1,2,3$. Then
+there exists $r\in\C$ with $\abs{r}\le 10^{4}\,\delta\,\zeta^{2}$ and
+\[
+  \det\bigl(1+Q(e^{A_1}e^{A_2}e^{A_3}-1)\bigr)
+   =\exp\bigl(\tr(Q(A_1+A_2+A_3))+\mathrm{cts}_Q(A_1,A_2,A_3)+r\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+The idea: a bound of third order for $r$ is routine; the gain from $\delta^{3}$ to
+$\delta\zeta^{2}$ comes from the facts that $r$ vanishes when the $A_i$ commute with $Q$ and is
+even in the parts of the $A_i$ that do not.
+
+(1) For $\norm{A_i}_F\le\rho\le\frac1{10}$ the identity holds with $\abs r\le216\rho^{3}$
+(\leanname{exists_expMinor_eq_cexp}): expand $e^{A}-1=A+\frac12A^{2}+AR$,
+$\norm{R}_F\le\norm{A}_F^{2}$, multiply the three expansions (\leanname{IsExpansion.mul}), and
+use $\det(1+M)=\exp\tr\log(1+M)$ with
+$\abs{\tr\log(1+M)-\tr M+\frac12\tr M^{2}}\le2\norm{M}_F^{3}$. Here $r$ is the principal
+logarithm of the quotient (\leanname{logMinorRemainder}).
+
+(2) For $\tau\in\C$ let $A_i(\tau)=A_i+(\tau-1)C_i$ with $C_i=QA_i(1-Q)+(1-Q)A_iQ$
+(\leanname{scaleCross}), and let $f(\tau)$ be the remainder for the $A_i(\tau)$. Then $f(0)=0$,
+as the $A_i(0)$ commute with $Q$; $f(-\tau)=f(\tau)$, as $A_i(-\tau)$ is the conjugate of
+$A_i(\tau)$ by $2Q-1$; and for $0<\zeta<\delta$, on the disc $\abs\tau<\delta/\zeta$,
+$\norm{A_i(\tau)}_F\le2\delta$ (since $\norm{C_i}_F=\norm{[Q,A_i]}_F$), $f$ is holomorphic and
+$\abs f\le216(2\delta)^{3}$ by (1).
+
+(3) A Schwarz lemma for even functions vanishing at $0$ (\leanname{norm_le_mul_sq_of_even},
+from Mathlib's \leanname{dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO}) gives
+$\abs r=\abs{f(1)}\le216(2\delta)^{3}(\zeta/\delta)^{2}$. The cases $\delta\le\zeta$ (step~1)
+and $\zeta=0$ (then $r=0$) are treated apart.
+\end{proof}
+
+For a decidable predicate $p$ on $\mathsf n$ let $P_p$ be the diagonal matrix with entry $1$ at
+$i$ if $p(i)$ and $0$ otherwise (\leanname{coordProj}). For $o\colon\mathsf n\to\Z$ let
+$\Lambda_o(Z)$ keep the entries $Z_{ij}$ with $o_j<o_i$ and $\varepsilon_i=\varepsilon_j$ and
+put $0$ elsewhere (\leanname{lowerMask}), and put
+$\hat g_{o}(Z)=e^{-\Lambda_{-o}(Z)}\,e^{Z}\,e^{-\Lambda_{o}(Z)}$ (\leanname{reducedExp}).
+
+\begin{theorem}\lean{DiscreteSeries.exists_principalMinor_conj_reducedExp_eq_cexp}{New/Appendix/DiscreteSeries/OneMinor}\label{lean:exists_principalMinor_conj_reducedExp_eq_cexp}\label{thm:p10-oneminor}
+Let $p$ be a decidable predicate on $\mathsf n$ and $o\colon\mathsf n\to\Z$ injective with
+$o_i<o_j$ whenever $p(i)$ holds and $p(j)$ does not. Let $Z$ satisfy $Z\adj
+J_\varepsilon+J_\varepsilon Z=0$, let $\delta\le1/20$ and $\norm{Z}_F\le\delta$, and let $k$ be a
+matrix with $k\adj k=1$ that commutes with $J_\varepsilon$. Then there exists $r\in\C$ such that
+the principal minor of $k\adj\,\hat g_o(Z)\,k$ on $\{i:p(i)\}$ equals
+\[
+  \exp\Bigl(\tr(P_pZ)+\tfrac14\norm{[P_p,Z]}_F^{2}+r\Bigr),\qquad
+  \abs{r}\le 10^{5}\,\delta\,\bigl(\norm{[P_p,Z]}_F^{2}+\norm{[P_p,k]}_F^{2}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $P=P_p$, $Q=kPk\adj$, $x=\norm{[P,Z]}_F$, $\kappa=\norm{[P,k]}_F=\norm{Q-P}_F$,
+$A_1=-\Lambda_{-o}(Z)$, $A_3=-\Lambda_o(Z)$. The minor is $\det(1+Q(e^{A_1}e^{Z}e^{A_3}-1))$.
+The three exponents have norm at most $\delta$ and commutators with $Q$ of norm at most
+$\zeta=x+2\delta\kappa$, so Theorem~\ref{thm:p10-second} applies with error
+$10^{4}\delta\zeta^{2}$. Its main terms are compared with their values at $P$:
+$\abs{\tr(Q(A_1+Z+A_3))-\tr(PZ)}\le\delta\kappa^{2}$, because $Q$ is block diagonal and, $o$
+being injective, $A_1+Z+A_3$ has no off-diagonal entries inside the blocks
+(\leanname{norm_trace_conj_coordProj_mul_sub_le}); $\mathrm{cts}_Q$ and $\mathrm{cts}_P$ differ
+by at most $18\delta\kappa\zeta$; and $\mathrm{cts}_P(A_1,Z,A_3)=x^{2}/4$, an entrywise
+computation with $Z_{ij}=\mp\overline{Z_{ji}}$ for $\varepsilon_i=\pm\varepsilon_j$ and the
+hypothesis on $o$ (\leanname{crossTraceSum_coordProj_eq}). The three errors sum to at most
+$10^{5}\delta(x^{2}+\kappa^{2})$.
+\end{proof}
+
+\begin{proposition}[Gaussian shape]\lean{DiscreteSeries.exists_norm_dsCoeff_div_cexp_sub_le}{New/Appendix/DiscreteSeries/GaussianShape}\label{lean:exists_norm_dsCoeff_div_cexp_sub_le}\label{prop:p10-gauss}
+Let $\mathsf n$ be nonempty, $A,L\in\N$, and $l\in\Z^{\mathsf n}$ with
+\leanname{l.HasLargeGap}~$A$ and $\abs{l_i}\le L$ for all $i$. Let $g\in\Un(\varepsilon)$ and
+$\delta,T\in\R$ with
+$\norm{g-1}_F\le\delta$, $1\le T$, $\abs{\mathsf n}^{2}\le T$,
+$\abs{\mathsf n}^{2}\log(\abs{\mathsf n}+L+1)\le T$ and $\delta\,T\le 10^{-12}$.
+Then there exists $\varrho\in[0,1]$ with
+\[
+  \Bigl\lvert\frac{c_l(g)}{\exp\tr(\mu_l\log g)}-\varrho\Bigr\rvert\le\frac{\varrho}{10}+\exp(-100\,T),
+\]
+where $\log g=\int_0^1(1+u(g-1))^{-1}(g-1)\,du$.
+\end{proposition}
+
+\begin{proof}
+Let $Z=\log g$; then $Z\adj J_\varepsilon+J_\varepsilon Z=0$, $e^{Z}=g$, $\norm{Z}_F\le2\delta$.
+Put $Q_w(Y)=\sum_{i,j}\abs{w_i-w_j}\abs{Y_{ij}}^{2}$ (\leanname{gapWeightedNormSq}),
+$q=\frac14Q_{-\lambda^\rho_l}(Z)$ and $\varrho=e^{-q}$. First,
+$c_l(g)=\Xi_l(1,\hat g_l(Z))$: the triangular factors of $\hat g_l(Z)$ do not change $\Xi_l$
+(\leanname{flenstedJensen_reducedExp}; library:
+\leanname{flenstedJensen_triangular_mul_mul_triangular}, \leanname{dsCoeff_eq_flenstedJensen}).
+The denominator of $\Xi_l$ is a product of principal minors. For $k\in K_\varepsilon$, the
+product over $t$ of Theorem~\ref{thm:p10-oneminor} for the predicates $t\le w_i$,
+$w=-\lambda^\rho_l$, $o=l$, with $\sum_t\norm{[P_t,Y]}_F^{2}=Q_w(Y)$ and
+$\abs{\lambda^\rho_l(i)-\mu_l(i)}\le\abs{\mathsf n}$, gives
+$m_{-\lambda^\rho_l}(k\adj\hat g_l(Z)k)=\exp(q-\tr(\mu_lZ)-r(k))$ with
+$\abs{r(k)}\le 10^{6}\delta(q+Q_{\mu_l}(k)+\abs{\mathsf n}^{2})$
+(\leanname{exists_weightMinors_neg_paramAddRho_eq_cexp}). Hence $c_l(g)e^{-\tr(\mu_lZ)}-\varrho$
+is the integral over $K_\varepsilon$ of $\abs{m_{\mu_l}(k)}^{2}\varrho\,(e^{r(k)}-1)$ divided by
+$\int_{K_\varepsilon}\abs{m_{\mu_l}}^{2}$. Since
+$\abs{m_{\mu_l}(k)}^{2}\le\exp(-Q_{\mu_l}(k)/2)$ (\leanname{norm_weightMinors_sq_le_exp}), an
+elementary estimate in two cases (\leanname{mul_norm_exp_sub_one_le}; here $\delta T\le10^{-12}$
+is used) bounds the integrand by $\frac{\varrho}{10}\abs{m_{\mu_l}(k)}^{2}+e^{-5100T}$. Finally
+$\int_{K_\varepsilon}\abs{m_{\mu_l}}^{2}\ge e^{-5000T}$ (\leanname{exp_neg_le_kTypeNormSq}, from
+the library statement \leanname{measure_ball_le_integral_dsCoeff} on $K_\varepsilon$; here
+$\mathsf n\ne\emptyset$ and the lower bounds for $T$ are used).
+\end{proof}
+
+\subsection{Positions and stationary positions}\label{ssec:p10-positions}
+
+Files \leanfile{New/Appendix/DiscreteSeries/Positions} (484 lines, 35 declarations): positions of
+a smaller unitary group, and the two traces;
+\leanfile{New/Appendix/DiscreteSeries/StationaryPosition} (751 lines, 46 declarations): the
+stationary position. No analysis occurs. For an $\mathsf n\times\mathsf m$ complex matrix $A$
+write $A^{\dagger}=J_\eta A\adj J_\varepsilon$ (\leanname{formAdjoint}; for a square matrix both
+sign vectors are $\varepsilon$). For $d\in\N$ and an $\mathsf n\times(d+1)$ complex matrix $v$
+with columns $v_0,\dots,v_d$, $v_{<}$ is the matrix of the columns $v_0,\dots,v_{d-1}$
+(\leanname{initCols}).
+
+\begin{definition}\lean{DiscreteSeries.IsPosition}{New/Appendix/DiscreteSeries/Positions}\label{lean:IsPosition}\label{def:p10-position}
+\leanalso{DiscreteSeries.LowersFlag}{New/Appendix/DiscreteSeries/Positions}
+\leanalso{DiscreteSeries.InducesOn}{New/Appendix/DiscreteSeries/Positions}
+\leanalso{DiscreteSeries.IsStationary}{New/Appendix/DiscreteSeries/Positions}
+Let $v$ be an $\mathsf n\times(d+1)$ and $i_0$ an $\mathsf n\times\mathsf m$ complex matrix.
+\begin{enumerate}[nosep]
+\item $(v,i_0)$ is a \emph{position} of $\Un(\eta)$ in $\Un(\varepsilon)$ if:
+ $\abs{\mathsf n}=\abs{\mathsf m}+2d+1$; the columns of $v$ are linearly independent;
+ $(v\adj J_\varepsilon v)_{ab}=0$ unless $a=b=d$; $(v\adj J_\varepsilon v)_{dd}\in\{1,-1\}$;
+ $i_0\adj J_\varepsilon i_0=J_\eta$; and $i_0\adj J_\varepsilon v=0$.
+\item An $\mathsf n\times\mathsf n$ matrix $Y$ \emph{lowers the flag of $v$ with sum
+ $\sigma\in\C$} if there is a $d\times(d+1)$ matrix $N$ with $N_{ab}=0$ for $b\le a$,
+ $Yv=v_{<}N$ and $\sum_{a<d}N_{a,a+1}=\sigma$. \textup{(}So $Yv_b=\sum_{a<b}N_{ab}v_a$; for $d=0$
+ the condition is $Yv=0$ and $\sigma=0$.\textup{)}
+\item $Y$ \emph{induces} the $\mathsf m\times\mathsf m$ matrix $Y'$ \emph{on $i_0$} if there is a
+ $d\times\mathsf m$ matrix $C$ with $Yi_0=i_0Y'+v_{<}C$.
+\item Let $l\in\Z^{\mathsf n}$, $k\in\Z^{\mathsf m}$, $X$ a type, $L,L'\in\N$ and
+ $e\colon X\sqcup\{0,\dots,L-1\}\to\mathsf n$, $e'\colon X\sqcup\{0,\dots,L'-1\}\to\mathsf m$
+ bijections. A position $(v,i_0)$ is \emph{stationary} for $(l,k,e,e')$ if $\mu_lv_a=v_{a+1}$
+ for $a<d$; $i_0^{\dagger}\mu_l\,i_0=\mu_k$; and for $i\in\mathsf n$, $x\in X$ the entry
+ $(i_0)_{i,e'(x)}$ is $1$ if $i=e(x)$ and $0$ otherwise.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\lean{DiscreteSeries.IsStationary.trace_eq_and_phase_eq}{New/Appendix/DiscreteSeries/Positions}\label{lean:IsStationary.trace_eq_and_phase_eq}\label{thm:p10-traces}
+Let $(v,i_0)$ be a stationary position for $(l,k,e,e')$, let $Y$ be an $\mathsf n\times\mathsf n$
+and $Y'$ an $\mathsf m\times\mathsf m$ complex matrix and $\sigma,\sigma'\in\C$ such that $Y$
+lowers the flag of $v$ with sum $\sigma$, $Y$ induces $Y'$ on $i_0$, and $Y^{\dagger}$ lowers the
+flag of $v$ with sum $\sigma'$. Then
+\[
+  \tr Y=\tr Y'\qquad\text{and}\qquad \tr(\mu_lY)-\tr(\mu_kY')=\sigma+\overline{\sigma'} .
+\]
+\end{theorem}
+
+\begin{proof}
+Both identities are cases of one lemma for a position
+(\leanname{IsPosition.trace_mul_eq_trace_add_sum_of_inducesOn}): if $\mu^{\dagger}=\mu$,
+$\mu v_a=v_{t(a)}$ for $a<d$ and a map $t$, $Yv=v_{<}N$, $Y^{\dagger}v=v_{<}N'$ and $Y$ induces
+$Y'$, then
+$\tr(\mu Y)=\tr(i_0^{\dagger}\mu\,i_0Y')+\sum_aN_{a,t(a)}+\overline{\sum_aN'_{a,t(a)}}$.
+Its proof takes $Z$ with $Zi_0=0$, $Zv_{<}=1$, puts $\mu_1=\mu v_{<}Z$ and splits
+$\mu=(\mu-\mu_1-\mu_1^{\dagger})+\mu_1+\mu_1^{\dagger}$. The first summand kills $v_{<}$ and is
+orthogonal to it, so only its compression to the image of $i_0$ contributes: by a dimension count
+with $\abs{\mathsf n}=\abs{\mathsf m}+2d+1$ the orthogonal complement of the columns of $v_{<}$
+is spanned by the columns of $i_0$ and $v$ (\leanname{IsPosition.exists_eq_of_orthogonal}). The
+other two summands give the two sums. For the first identity take $\mu=1$, $t(a)=a$; the sums
+vanish as $N_{aa}=N'_{aa}=0$. For the second take $\mu=\mu_l$, $t(a)=a+1$ and use
+$i_0^{\dagger}\mu_l\,i_0=\mu_k$.
+\end{proof}
+
+\begin{theorem}[Existence of a stationary position]\lean{DiscreteSeries.IsSteep.exists_isStationary}{New/Appendix/DiscreteSeries/StationaryPosition}\label{lean:IsSteep.exists_isStationary}\label{thm:p10-stationary}
+Let $X$ be a finite type with decidable equality, $l\in\Z^{\mathsf n}$, $k\in\Z^{\mathsf m}$,
+$L,L',d\in\N$, $e\colon X\sqcup\{0,\dots,L-1\}\to\mathsf n$ and
+$e'\colon X\sqcup\{0,\dots,L'-1\}\to\mathsf m$ bijections, and $B,B'\in\R$. Assume:
+\begin{enumerate}[nosep]
+\item $l$ is steep for $(B,e)$, and $1\le B$;
+\item $L=L'+2d+1$;
+\item $\eta_{e'(x)}=1$ and $\mu_k(e'(x))=0$ for all $x\in X$;
+\item $\eta_{e'(j)}=(-1)^{j}$ for all $j<L'$;
+\item $j\mapsto\mu_k(e'(j))$ is strictly increasing on $\{0,\dots,L'-1\}$;
+\item $0\le B'$, and $0\le\mu_k(e'(j))\le B'$ for all $j<L'$.
+\end{enumerate}
+Then there exist an $\mathsf n\times(d+1)$ complex matrix $v$ and an $\mathsf n\times\mathsf m$
+complex matrix $i_0$ such that $(v,i_0)$ is a stationary position for $(l,k,e,e')$;
+$(v\adj J_\varepsilon v)_{dd}=(-1)^{L'}$; $\abs{v_{ia}}\le(3B+B')^{L}$ and
+$\abs{(i_0)_{ij}}\le(3B+B')^{L}$ for all indices; and for every $a\in\N$ with $a\le2d$ every entry
+of the vector $\mu_l^{a}v_0$ has absolute value at most $(3B+B')^{L}$.
+\end{theorem}
+
+\begin{proof}
+The construction is by Lagrange interpolation. Put $\nu_i=\mu_l(e(i))$, $\nu'_j=\mu_k(e'(j))$;
+then $\nu$ decreases, $\nu'$ increases and $\nu_i\le-B<0\le\nu'_j$. Let $p=\prod_i(t-\nu_i)$,
+$q=\prod_j(t-\nu'_j)$, $q_j=q/(t-\nu'_j)$, and $[F]_i=F(\nu_i)/\sqrt{\abs{p'(\nu_i)q(\nu_i)}}$
+for a real polynomial $F$ (\leanname{polyVec}). The matrix $v$ has zero rows on $e(X)$ and entry
+$[t^{a}q]_i$ at $(e(i),a)$; $i_0$ is the identity between $e'(X)$ and $e(X)$ and has entry
+$s_j[q_j]_i$ at $(e(i),e'(j))$, $s_j=\sqrt{\abs{p(\nu'_j)/q'(\nu'_j)}}$
+(\leanname{positionVec}, \leanname{positionIsometry}). On the rows $e(i)$ the form
+$J_\varepsilon$ has the signs $(-1)^{i}$, which are the signs of $(-1)^{L'}p'(\nu_i)q(\nu_i)$;
+so the pairing of $[F_1]$ and $[F_2]$ is $(-1)^{L'}\sum_i(F_1F_2)(\nu_i)/(p'(\nu_i)q(\nu_i))$.
+The Gram matrices are then residue sums (library): for monic $F$ of degree less than $L$,
+$\sum_iF(\nu_i)/p'(\nu_i)$ is $1$ if $\deg F=L-1$ and $0$ otherwise, which with $L=L'+2d+1$ gives
+$(v\adj J_\varepsilon v)_{ab}=(-1)^{L'}$ if $a+b=2d$ and $0$ otherwise, and
+$i_0\adj J_\varepsilon v=0$; and $\sum_iF(\nu_i)/((\nu_i-c)p'(\nu_i))=-F(c)/p(c)$ gives
+$i_0\adj J_\varepsilon i_0=J_\eta$ on the rows $e'(j)$, by the choice of $s_j$ and
+hypothesis~(4) (\leanname{IsSteep.isPosition}). The columns of $v$ are independent by a
+Vandermonde argument. The relation $\mu_lv_a=v_{a+1}$ is $\nu_i[F]_i=[tF]_i$, and
+$(t-\nu'_j)q_j=q$ gives $\mu_li_0=i_0\mu_k+vC$, hence $i_0^{\dagger}\mu_li_0=\mu_k$. For the
+bounds: distinct integers differ by at least $1$, so $\abs{p'(\nu_i)},\abs{q'(\nu'_j)}\ge1$,
+while all differences and all $\abs{\nu_i}$ are at most $D=3B+B'$; hence
+$\abs{[t^{a}q]_i}\le D^{L}$ for $a\le2d$ and $\abs{s_j[q_j]_i}\le D^{L}$.
+\end{proof}
+
+\subsection{Laplace's method; the position group; the two period bounds}\label{ssec:p10-laplace}
+
+Files \leanfile{New/Appendix/DiscreteSeries/Periods} (548 lines, 22 declarations): lower bounds
+for periods by Laplace's method; \leanfile{New/Appendix/DiscreteSeries/PositionGroup} (743 lines,
+32 declarations): the group of a position. Cited by the repository for \leanfile{Periods}:
+Nelson--Venkatesh, The orbit method and analysis of automorphic forms, 2021; H.~He, On the
+Gan--Gross--Prasad conjecture for $\Un(p,q)$, 2017; B.~Sun, Matrix coefficients of
+cohomologically induced representations, 2007. In this subsection the norms of the numbered
+statements are operator norms. The topology and the Borel structure on $\Un(\varepsilon)$ are
+those found by instance search; the library states that the map to matrices is a closed
+embedding (\leanname{isClosedEmbedding_U}).
+
+\begin{theorem}[Laplace's method]\lean{DiscreteSeries.IsLaplaceDatum.laplace_method}{New/Appendix/DiscreteSeries/Periods}\label{lean:IsLaplaceDatum.laplace_method}\label{thm:p10-laplace}
+Let $\mathsf n$, $\mathsf m$ be nonempty and $X$ a finite type with decidable equality. Let $S$
+be a group with a topology and a measurable structure such that $S$ is a Borel space and
+multiplication is measurable, and $\nu$ a measure on $S$ that is invariant under right
+translations and finite on compact sets. Let $(l,k,j,\tau,B,e,\varphi)$ be as in
+Definition~\ref{def:p10-datum}, $L,h\in\N$ and $\beta\in\R$. Assume:
+\begin{enumerate}[nosep]
+\item $(l,k,j,\tau,B,e,\varphi)$ is a Laplace datum;
+\item $s\mapsto g_s$ is a proper map $S\to\Un(\varepsilon)$ and $s\mapsto g'_s$ is continuous;
+\item \leanname{l.HasLargeGap}~$h$ and \leanname{k.HasLargeGap}~$h$;
+\item $1\le B$;
+\item $\abs{l_a}\le L$ for all $a\in\mathsf n$ and $\abs{k_a}\le L$ for all $a\in\mathsf m$;
+\item $10^{12}\le\beta$ and $\abs{\mathsf n}+\abs{\mathsf m}+L\le\beta$;
+\item $10^{30}\cdot\bigl((\abs{\mathsf n}+\abs{\mathsf m})^{2}\log\beta\bigr)^{3}\le h$.
+\end{enumerate}
+Then $\theta$ is $\nu$-integrable, and
+\[
+  \nu\bigl\{s\in S:\ \norm{g_s}_{\mathrm{op}}\le\beta+1\ \text{and}\
+     \norm{g'_s}_{\mathrm{op}}\le\beta+1\bigr\}
+  \ \le\ \beta^{\,20(\abs{\mathsf n}+\abs{\mathsf m})^{2}}\cdot\Bigl\lvert\int_S\theta\,d\nu\Bigr\rvert ,
+\]
+the right side read in $[0,\infty]$ \textup{(}\leanname{ENNReal.ofReal}\textup{)}.
+\end{theorem}
+
+\begin{proof}
+The idea: up to a small error $\theta$ takes its values in a cone about the positive real axis,
+and $\abs\theta\ge\frac14$ near the identity; so the integral cannot cancel. Put
+$N=(\abs{\mathsf n}+\abs{\mathsf m})^{2}$, $T=N\log\beta$, let $J(s)$ be the block sum of $g_s$
+and $g'_s$ in $\Un(\varepsilon\sqcup\eta)$, and $G(s)=(2/\norm{J(s)}_{\mathrm{op}})^{9N}$. By
+condition~(4) of Definition~\ref{def:p10-datum}, $\abs{\theta(s)}=\abs{c_l(g_s)}\abs{c_k(g'_s)}$.
+
+(1) \emph{Cone:} $\abs{\theta(s)}\le2\re\theta(s)+12e^{-100T}$ for all $s$
+(\leanname{IsLaplaceDatum.norm_laplaceIntegrand_le_mul_re_add}). Let $\rho=10^{-13}/T$. If
+$\norm{y(g_s)}_F^{2}+\norm{y(g'_s)}_F^{2}\ge\rho^{2}$, Lemma~\ref{lem:p10-decay} for $l$ and $k$
+gives $\abs{\theta(s)}^{4}\le(1+\rho^{2})^{-h}\le e^{-400T}$; here hypothesis~(7) enters.
+Otherwise Proposition~\ref{prop:p10-local} gives $t$ with $\theta(t)=\theta(s)$ and both
+components within $4\rho$ of $1$. By \leanname{IsLaplaceDatum.phase_logOneAdd} and
+$c_{-k}=\overline{c_k}$ (library, \leanname{dsCoeff_neg}), $\theta(t)=R_lR_{-k}$ with
+$R_l=c_l(g_t)/\exp\tr(\mu_l\log g_t)$ and $R_{-k}$ the same quotient for $-k$ and $g'_t$.
+Proposition~\ref{prop:p10-gauss} with $\delta=4\rho$ gives $a,c\in[0,1]$ with
+$\abs{R_l-a}\le\frac a{10}+e^{-100T}$, $\abs{R_{-k}-c}\le\frac c{10}+e^{-100T}$; hence
+$\abs{\theta(t)-ac}\le0.21\,ac+4e^{-100T}$, which implies the cone inequality.
+
+(2) \emph{Decay:} for $c\in\N$, $c\le h$, $\abs{\theta(s)}\le(2/\norm{J(s)}_{\mathrm{op}})^{c}$,
+by the library bound $\abs{c_l(g)}\le(2/\norm{g}_{\mathrm{op}})^{c}$
+(\leanname{DiscreteSeries.norm_dsCoeff_le_pow}) for the component of larger norm. As $18N\le h$,
+$\abs\theta\le G$ and $\abs\theta\le G^{2}$; with (1) and $e^{-100T}=(\beta^{-50N})^{2}$ an
+elementary lemma gives $\abs\theta\le2\re\theta+6\beta^{-50N}G$.
+
+(3) \emph{Integrability:} $J$ is proper by hypothesis~(2). The library statement
+\leanname{integral_decay_le}, with exponent $9N>8N$, gives that $G$ is integrable with
+$\int G\,d\nu\le16^{9N}\nu\{\norm{J-1}_{\mathrm{op}}\le1\}$; $\theta$ is continuous and dominated
+by $G$.
+
+(4) \emph{Small ball:} on $\mathrm{Sm}=\{\norm{J-1}_{\mathrm{op}}\le(200\beta^{5})^{-1}\}$,
+$\abs\theta\ge\frac14$ (library, \leanname{half_le_norm_dsCoeff}; uses (5), (6) and
+$\mathsf n,\mathsf m\ne\emptyset$). By Markov's inequality and (2),
+$\frac14\nu(\mathrm{Sm})\le2\abs{\int\theta}+6\beta^{-50N}\int G$.
+
+(5) \emph{Covering:} for $\mathrm{La}=\{\norm{J}_{\mathrm{op}}\le\beta+1\}$, the set of the
+statement, the library statement \leanname{measure_ball_le_covering} gives
+$\nu(\mathrm{La})\le\beta^{16N}\nu(\mathrm{Sm})$, and
+$\{\norm{J-1}_{\mathrm{op}}\le1\}\subseteq\mathrm{La}$. With $V=\nu(\mathrm{La})$,
+$W=\nu(\mathrm{Sm})$, $I=\abs{\int\theta}$: $V\le\beta^{16N}W$ and
+$\frac W4\le2I+6\beta^{-50N}16^{9N}V$. As $\beta\ge16$, the term with $V$ is absorbed and
+$V\le\beta^{20N}I$.
+\end{proof}
+
+\begin{definition}\lean{DiscreteSeries.positionGroup}{New/Appendix/DiscreteSeries/PositionGroup}\label{lean:positionGroup}\label{def:p10-group}
+For an $\mathsf n\times(d+1)$ complex matrix $v$, the \emph{position group} $R_v$ is the
+subgroup of $\Un(\varepsilon)$ of the $g$ for which $g-1$ lowers the flag of $v$ with some sum
+$\sigma\in\C$. No hypothesis on $v$ is made.
+\end{definition}
+
+\begin{choice}\lean{DiscreteSeries.positionSum}{New/Appendix/DiscreteSeries/PositionGroup}\label{lean:positionSum}\label{ch:p10-sum}
+For $g\in R_v$ fix $\sigma(g)\in\C$ such that $g-1$ lowers the flag of $v$ with sum
+$\sigma(g)$ \textup{(\leanname{lowersFlag_positionSum})}. If $(v,i_0)$ is a position, the sum is
+determined by $g$ \textup{(\leanname{IsPosition.lowersFlag_unique})} and
+$\sigma(g_1g_2)=\sigma(g_1)+\sigma(g_2)$ \textup{(\leanname{IsPosition.positionSum_mul})}.
+\end{choice}
+
+\begin{definition}\lean{DiscreteSeries.IsPosition.inducedHom}{New/Appendix/DiscreteSeries/PositionGroup}\label{lean:inducedHom}\label{def:p10-induced}
+\leanalso{DiscreteSeries.IsPosition.periodIntegrand}{New/Appendix/DiscreteSeries/PositionGroup}
+Let $(v,i_0)$ be a position of $\Un(\eta)$ in $\Un(\varepsilon)$. The \emph{induced
+homomorphism} $R_v\to\Un(\eta)$ sends $g$ to the element $g'$ with matrix $i_0^{\dagger}g\,i_0$.
+For $l\in\Z^{\mathsf n}$, $k\in\Z^{\mathsf m}$ the \emph{period integrand} is the function on
+$R_v$
+\[
+  g\ \longmapsto\ c_l(g)\cdot\overline{c_k(g')}\cdot\exp\bigl(\overline{\sigma(g)}-\sigma(g)\bigr).
+\]
+\end{definition}
+
+That $i_0^{\dagger}gi_0$ lies in $\Un(\eta)$ and that the map is multiplicative are the lemmas
+\leanname{IsPosition.isometry_formAdjoint_conj} and \leanname{IsPosition.formAdjoint_conj_mul};
+both rest on \leanname{IsPosition.inducesOn}: for $g\in R_v$, $g-1$ induces $g'-1$ on $i_0$.
+Further, $R_v$ is closed in $\Un(\varepsilon)$ (\leanname{IsPosition.isClosed_positionGroup}), and
+every $y\in\Un(\eta)$ is the image of the element $g\in R_v$ with $g-1=i_0(y-1)i_0^{\dagger}$
+(\leanname{IsPosition.exists_inducedHom_eq}).
+
+\begin{theorem}\lean{DiscreteSeries.IsStationary.isLaplaceDatum}{New/Appendix/DiscreteSeries/PositionGroup}\label{lean:IsStationary.isLaplaceDatum}\label{thm:p10-isdatum}
+Let $X$ be a finite type with decidable equality, $M,M'\in\N$,
+$e\colon X\sqcup\{0,\dots,M-1\}\to\mathsf n$ and $e'\colon X\sqcup\{0,\dots,M'-1\}\to\mathsf m$
+bijections, $l\in\Z^{\mathsf n}$, $k\in\Z^{\mathsf m}$, $B\in\R$, and $v$, $i_0$ as in
+Definition~\ref{def:p10-position}. Assume:
+\begin{enumerate}[nosep]
+\item $(v,i_0)$ is a stationary position for $(l,k,e,e')$;
+\item $l$ is steep for $(B,e)$;
+\item $\eta_{e'(x)}=1$ and $\mu_k(e'(x))=0$ for all $x\in X$;
+\item $0\le\mu_k(i)$ for all $i\in\mathsf m$;
+\item $\mu_k(i)\le3B$ for all $i,i'\in\mathsf m$ with $\eta_i\ne\eta_{i'}$.
+\end{enumerate}
+Then $(l,k,j,\tau,B,e,\varphi)$ is a Laplace datum for $S=R_v$, $j(g)=(g,g')$,
+$\tau=e'|_X$ and $\varphi(g)=\sigma(g)-\overline{\sigma(g)}$.
+\end{theorem}
+
+\begin{proof}
+Since $\sigma$ is additive, $\sigma(g^{-1})=-\sigma(g)$; and $(g-1)^{\dagger}=g^{-1}-1$, so
+$(g-1)^{\dagger}$ lowers the flag with sum $-\sigma(g)$. Theorem~\ref{thm:p10-traces} for
+$Y=g-1$, $Y'=g'-1$ then gives conditions (1) and (2) of Definition~\ref{def:p10-datum}, with
+phase $\sigma(g)+\overline{-\sigma(g)}=\varphi(g)$. Conditions (3) and (4) hold by the form of
+$\varphi$, and (5), (6) are hypotheses (3)--(5). For (7), given a unitary $u$ on $X$ take
+$y\in\Un(\eta)$ with $y-1=Q'(u-1)Q'{}\adj$ (\S\ref{ssec:p10-steep}) and $g\in R_v$ with
+$g-1=i_0(y-1)i_0^{\dagger}$; the last condition of a stationary position gives $i_0Q'=Q$ and
+$Q'{}\adj i_0^{\dagger}=Q\adj$, hence $g-1=Q(u-1)Q\adj$ and $g'=y$.
+\end{proof}
+
+\begin{theorem}\lean{DiscreteSeries.IsStationary.integrable_periodIntegrand_and_measure_le}{New/Appendix/DiscreteSeries/PositionGroup}\label{lean:IsStationary.integrable_periodIntegrand_and_measure_le}\label{thm:p10-period}
+Let $\mathsf n$, $\mathsf m$ be nonempty, and let $X$, $M$, $M'$, $e$, $e'$, $l$, $k$, $B$, $v$,
+$i_0$ satisfy hypotheses \textup{(1)--(5)} of Theorem~\ref{thm:p10-isdatum}. Let $L,h\in\N$ and
+$\beta\in\R$ and assume further:
+\begin{enumerate}[nosep,start=6]
+\item $1\le B$;
+\item \leanname{l.HasLargeGap}~$h$ and \leanname{k.HasLargeGap}~$h$;
+\item $\abs{l_a}\le L$ for all $a\in\mathsf n$ and $\abs{k_a}\le L$ for all $a\in\mathsf m$;
+\item $10^{12}\le\beta$, $\abs{\mathsf n}+\abs{\mathsf m}+L\le\beta$, and
+ $10^{30}\cdot\bigl((\abs{\mathsf n}+\abs{\mathsf m})^{2}\log\beta\bigr)^{3}\le h$.
+\end{enumerate}
+Let $\nu$ be a measure on $R_v$ that is invariant under right translations and finite on compact
+sets. Then the period integrand $\theta$ of Definition~\ref{def:p10-induced} is $\nu$-integrable,
+and
+\[
+  \nu\bigl\{g\in R_v:\ \norm{g}_{\mathrm{op}}\le\beta+1\ \text{and}\
+  \norm{g'}_{\mathrm{op}}\le\beta+1\bigr\}\ \le\
+  \beta^{\,20(\abs{\mathsf n}+\abs{\mathsf m})^{2}}\cdot\Bigl\lvert\int_{R_v}\theta\,d\nu\Bigr\rvert ,
+\]
+the right side read in $[0,\infty]$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:p10-laplace} applied to the datum of Theorem~\ref{thm:p10-isdatum}; the
+period integrand is its Laplace integrand. The first component of $j$ is the inclusion of a
+closed subgroup, hence proper; the second is $g\mapsto i_0^{\dagger}gi_0$ on matrices, hence
+continuous. The topological and measurable structure of the subgroup is found by instance
+search (not reproduced here).
+\end{proof}
+
+\begin{theorem}\lean{DiscreteSeries.IsStationary.period_lower_bound_of_surjective}{New/Appendix/DiscreteSeries/PositionGroup}\label{lean:IsStationary.period_lower_bound_of_surjective}\label{thm:p10-surjective}
+Let $\mathsf n$, $\mathsf m$ be nonempty and assume hypotheses \textup{(1)--(9)} of
+Theorem~\ref{thm:p10-period}. Let $S$ be a group with a topology and a measurable structure such
+that $S$ is a Borel space and multiplication is measurable; $\nu$ a measure on $S$, invariant
+under right translations and finite on compact sets;
+$j\colon S\to\Un(\varepsilon)\times\Un(\eta)$ a homomorphism, $j(s)=(g_s,g'_s)$; and
+$\varsigma\colon S\to\C$ a function. Assume:
+\begin{enumerate}[nosep,label=\textup{(\alph*)}]
+\item $s\mapsto g_s$ is a proper map $S\to\Un(\varepsilon)$;
+\item for every $g\in R_v$ there is $s\in S$ with $g_s=g$;
+\item for every $s$, $g_s-1$ lowers the flag of $v$ with sum $\varsigma(s)$;
+\item for every $s$, $g_s-1$ induces $g'_s-1$ on $i_0$.
+\end{enumerate}
+Then
+\begin{multline*}
+  \nu\bigl\{s:\ \norm{g_s}_{\mathrm{op}}\le\beta+1\ \text{and}\
+  \norm{g'_s}_{\mathrm{op}}\le\beta+1\bigr\}\\ \le\
+  \beta^{\,20(\abs{\mathsf n}+\abs{\mathsf m})^{2}}\cdot
+  \Bigl\lvert\int_S c_l(g_s)\,\overline{c_k(g'_s)}\,
+   \exp\bigl(-(\varsigma(s)-\overline{\varsigma(s)})\bigr)\,d\nu(s)\Bigr\rvert ,
+\end{multline*}
+the right side read in $[0,\infty]$. The statement does not assert integrability; the integral
+is Mathlib's Bochner integral, which is $0$ for a function that is not integrable.
+\end{theorem}
+
+\begin{proof}
+By (c), $f\colon s\mapsto g_s$ is a homomorphism $S\to R_v$; it is continuous by (a), hence
+measurable. The image measure $f_*\nu$ is invariant under right translations, because by (b)
+every element of $R_v$ is some $f(t)$ and $f(s)f(t)=f(st)$; it is finite on compact sets, because
+$f$ is proper. Theorem~\ref{thm:p10-period} applies to $f_*\nu$. For the position $(v,i_0)$,
+$f(s)'=g'_s$ by (d) (\leanname{IsPosition.inducedHom_eq}) and $\sigma(f(s))=\varsigma(s)$ by (c)
+and uniqueness of the sum, so the period integrand composed with $f$ is the integrand of the
+statement. The integral over $f_*\nu$ is rewritten by the change of variables formula, and the
+$\nu$-measure of the preimage of a set is at most its $f_*\nu$-measure.
+\end{proof}
+
+The last statement is the case $d=0$, with the larger group $\Un(\hat\varepsilon)$ on
+$\hat{\mathsf n}=\mathsf n\sqcup\{\ast\}$, $\hat\varepsilon=(\varepsilon,1)$, and the smaller
+group $\Un(\varepsilon)$, embedded by $\iota(g)=\mathrm{diag}(g,1)$ (\leanname{U.inl}). The
+measure \leanname{volume} on $\Un(\varepsilon)$ is the library's \leanname{haarU}, defined by a
+Cayley chart; \notread{a Haar measure}.
+
+\begin{theorem}[Restriction to $\Un(\varepsilon)$]\lean{DiscreteSeries.IsSteep.exists_volume_le_mul_norm_integral_dsCoeff}{New/Appendix/DiscreteSeries/PositionGroup}\label{lean:IsSteep.exists_volume_le_mul_norm_integral_dsCoeff}\label{thm:p10-restriction}
+Let $\mathsf n$ be nonempty, $X$ a finite type, $M,L,h\in\N$, $B,\beta\in\R$,
+$l\in\Z^{\mathsf n}$, $l'\in\Z^{\hat{\mathsf n}}$ \textup{(}a parameter for
+$\hat\varepsilon$\textup{)}, and $e\colon X\sqcup\{0,\dots,M-1\}\to\mathsf n$,
+$e'\colon X\sqcup\{0,\dots,M\}\to\hat{\mathsf n}$ bijections. Assume:
+\begin{enumerate}[nosep]
+\item $M$ is even;
+\item $l$ is steep for $(B,e)$, and $-l'$ is steep for $(B,e')$ \textup{(}signs
+ $\hat\varepsilon$\textup{)};
+\item $1\le B$;
+\item \leanname{l.HasLargeGap}~$h$ and \leanname{l'.HasLargeGap}~$h$ \textup{(}the latter with
+ $\abs{\hat{\mathsf n}}$ and $\hat\varepsilon$\textup{)};
+\item $\abs{l_a}\le L$ for all $a\in\mathsf n$ and $\abs{l'_a}\le L$ for all
+ $a\in\hat{\mathsf n}$;
+\item $10^{12}\le\beta$;
+\item $\abs{\hat{\mathsf n}}+\abs{\mathsf n}+L\le\beta$;
+\item $\abs{\hat{\mathsf n}}^{4}\cdot(6B)^{2M+2}\le\beta$;
+\item $10^{30}\cdot\bigl((\abs{\hat{\mathsf n}}+\abs{\mathsf n})^{2}\log\beta\bigr)^{3}\le h$.
+\end{enumerate}
+Then there exists $y\in\Un(\hat\varepsilon)$ such that $\norm{y}_{\mathrm{op}}^{2}\le\beta$ and
+\[
+  \vol\bigl\{g\in\Un(\varepsilon):\ \norm{g-1}_{\mathrm{op}}\le1\bigr\}\ \le\
+  \beta^{\,20(\abs{\hat{\mathsf n}}+\abs{\mathsf n})^{2}}\cdot
+  \Bigl\lvert\int_{\Un(\varepsilon)}c_l(g)\,\overline{c_{l'}\bigl(y^{-1}\iota(g)\,y\bigr)}\,dg\Bigr\rvert ,
+\]
+an inequality of real numbers: the left side is \leanname{volume.real} \textup{(}$0$ if the
+measure is infinite\textup{)} and the integral is the Bochner integral for \leanname{volume}.
+\end{theorem}
+
+\begin{proof}
+(1) By hypotheses (2) and (4), $\mu_{-l}=-\mu_l$ has values in $[0,3B]$, vanishes on $e(X)$ and
+increases strictly on the other coordinates. Theorem~\ref{thm:p10-stationary} for $-l'$ and
+$k=-l$, with $d=0$, $L=M+1$, $L'=M$, $B'=3B$, gives a stationary position $(v,i_0)$ of
+$\Un(\varepsilon)$ in $\Un(\hat\varepsilon)$ for $(-l',-l,e',e)$ with
+$v\adj J_{\hat\varepsilon}v=(-1)^{M}=1$ and entries of absolute value at most $(6B)^{M+1}$.
+(2) The matrix $w$ with the columns of $i_0$ followed by $v$ lies in $\Un(\hat\varepsilon)$
+(\leanname{IsPosition.gram_fromCols}), and
+$\norm{w}_{\mathrm{op}}^{2}\le\abs{\hat{\mathsf n}}^{4}(6B)^{2M+2}\le\beta$ by hypothesis~(8).
+(3) Theorem~\ref{thm:p10-surjective} is applied with $\Un(\hat\varepsilon)$, $-l'$, $e'$ in the
+first place and $\Un(\varepsilon)$, $-l$, $e$ in the second, $S=\Un(\varepsilon)$ with
+\leanname{volume}, $j(g)=(w\iota(g)w^{-1},g)$ and $\varsigma=0$. The gaps and bounds of $-l'$,
+$-l$ are those of $l'$, $l$; (a) holds since $\iota$ is proper; (b) is
+\leanname{IsPosition.exists_conj_inl_eq}, $R_v=w\,\iota(\Un(\varepsilon))\,w^{-1}$; (c), (d) hold
+with $N=0$, $C=0$, since $(w\iota(g)w^{-1}-1)w=w\,\mathrm{diag}(g-1,0)$. The properties of
+\leanname{volume} are found by instance search (not reproduced here).
+(4) By \leanname{dsCoeff_neg} for $l$ and $l'$ the integrand of Theorem~\ref{thm:p10-surjective}
+is $c_l(g)\overline{c_{l'}(w\iota(g)w^{-1})}$. The ball $\{\norm{g-1}_{\mathrm{op}}\le1\}$ lies in
+the set of that theorem: $\norm{g}_{\mathrm{op}}\le2$ and
+$\norm{w\iota(g)w^{-1}}_{\mathrm{op}}\le1+\norm{w}_{\mathrm{op}}^{2}\le\beta+1$. Take $y=w^{-1}$;
+$\norm{y}_{\mathrm{op}}=\norm{w}_{\mathrm{op}}$.
+\end{proof}
+
+{\small
+\begin{longtable}{@{}p{0.27\textwidth}p{0.69\textwidth}@{}}
+\caption{Supporting declarations by file, with their number
+(\leanfile{SteepParameters} has two: \leanname{subOnePair},
+\leanname{exists_unitary_mul_posSemidef}).}\label{tab:p10-files}\\
+\toprule
+file & supporting family (serving the numbered statements of the same file)\\
+\midrule
+\endfirsthead
+\toprule
+file & supporting family\\
+\midrule
+\endhead
+\leanfile{Localization} & 35: row identities for $g\in\Un(\varepsilon)$; blocks on $e(X)$;
+invariance of $m_w$ and $c_l$ under the copy of $\Un(X)$; additivity of the phase on powers.\\
+\leanfile{MinorSecondOrder} & 36: \leanname{IsExpansion} and its calculus (6); the definitions
+\leanname{expMinor}, \leanname{logMinorQuadratic}, \leanname{logMinorRemainder},
+\leanname{crossPart}, \leanname{scaleCross}; differentiability and parity in $\tau$.\\
+\leanfile{OneMinor} & 33: the bound
+$\abs{\text{minor}}^{2}\le\exp(-\norm{[P_p,k]}_F^{2}/2)$ for $k\adj k=1$
+(\leanname{norm_principalMinor_sq_le_exp}); the triangular factors; comparison of
+$\mathrm{ct}_Q$ and $\mathrm{ct}_P$.\\
+\leanfile{GaussianShape} & 14: sums over $t$ of traces and commutators with $P_t$; the lower
+bound for $\int_{K_\varepsilon}\abs{m_{\mu_l}}^{2}$.\\
+\leanfile{Positions} & 30: rules for $A^{\dagger}$ (10); consequences of the conditions of a
+position; uniqueness and additivity of flag sums.\\
+\leanfile{StationaryPosition} & 45: \leanname{AreOppositeNodes}, \leanname{AreSeparatedNodes};
+pairings of the vectors $[F]$ as residue sums; entries of $v$ and $i_0$.\\
+\leanfile{Periods} & 21: six numerical lemmas; the cone, decay and small-ball bounds for
+$\theta$; Markov's inequality; comparison of a large and a small ball.\\
+\leanfile{PositionGroup} & 24: inverses in $R_v$ (\leanname{LowersFlag.inv}); $g-1$ induces
+$g'-1$; for $d=0$, conjugation of $\iota(\Un(\varepsilon))$ by $w$.\\
+\bottomrule
+\end{longtable}}
+
+
+\emph{Exports.} Definition~\ref{def:p10-steep} and
+Theorems~\ref{thm:p10-stationary}, \ref{thm:p10-surjective}, \ref{thm:p10-restriction}. Each
+period bound has the form ``measure of a ball $\le$ power of $\beta$ times the absolute value of
+an integral''; none states that the ball has positive measure.
+\emergencystretch=2em

@@ -1,0 +1,401 @@
+\subsection{Hypotheses on Galois representations}\label{ssec:p9-hyp}
+
+Files \leanfile{New/Congruences/GaloisRepresentations/SelmerHypotheses} (739 lines), \emph{Bad
+places, $\ell$-adic avatars and hypotheses on conjugate self-dual representations};
+\leanfile{New/Congruences/GaloisRepresentations/AttachedRepresentations} (704 lines), \emph{Lift
+settings and conjugate self-duality of attached Galois representations};
+\leanfile{New/Congruences/GaloisRepresentations/RowsAndColumnsFromLabels} (762 lines), \emph{Main
+summands and conjugate self-dual representations from type polynomials};
+\leanfile{New/Congruences/GaloisRepresentations/BaseLevelOfLabel} (663 lines), \emph{Base data whose
+forms contain those with given labels in a lift setting};
+\leanfile{New/Congruences/GaloisRepresentations/RowsFromEigensystems} (564 lines), \emph{Main summand
+conditions on Hodge--Tate jumps and existence of main summands for Hecke eigensystems}. The first
+file defines the predicates under which all Selmer bounds of the part are stated; the other four
+show that the representations attached to the forms of the data satisfy them.
+
+\begin{definition}\lean{Selmer.twistError}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:twistError}
+\leanalso{Selmer.badPlaces}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:badPlaces}
+\leanalso{Data.TameChar.invAvatar}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:TameChar.invAvatar}\label{lean:invAvatar}
+\label{def:p9-twisterror}
+Let $\Dat$ be data and $\ell$ a natural number.
+\begin{enumerate}
+\item The \emph{twist error} is the non-negative real
+$e^{\mathrm{tw}}_\ell=(4f+3)\cdot r\cdot v_\ell(\#\GL_{rt})+(1/2)^{\ell}$.
+\item \leanname{placesAboveM}$(\Dat)$ is the set of finite places $v$ of $\fE$ with $\pz\in v$ or
+$\po\in v$. \leanname{badPlaces}$(\Dat,\ell)$ is the finite set of finite places $w$ with
+$\ell\,\Mlev\Nlev\in w$.
+\item For $\ell$ the prime in scope and a tame character $\tw$ of\/ $\Dat$, $\psi_\tw$
+\textup{(}\leanname{ϑ.invAvatar}\textup{)} is the homomorphism $\Gamma_\fE\to\Qlbar$ given by the
+$\ell$-adic avatar of the algebraic Hecke character of infinity type $0$ built from $\tw^{-1}$
+\textup{(}\leanname{toAlgebraic} with parameters $0,0$\textup{)}. The avatar is defined by choice
+\textup{(}\leanname{AlgHeckeChar.avatar}, \leanfile{Lib/PadicHodge/Characters}\textup{)};
+\notread{by its docstring it is the character $\mu$ with
+$\mu(\mathrm{Art}\,x)=\iota_\ell(\theta(x))\prod_\sigma(\iota_\ell\sigma)(x)^{n_\sigma}$}.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.IsConjSelfDual}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsConjSelfDual}
+\leanalso{Selmer.IsConjSelfDualOfLevel}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsConjSelfDualOfLevel}
+\label{def:p9-csd}
+Let $R$ be an $\ell$-adic representation of rank $\mathsf n$, $h$ a natural number, $J$ a family
+of multisets of integers indexed by the embeddings $\fE\to\C$ \textup{(}``jumps''\textup{)} and $S$
+a set of finite places.
+\begin{enumerate}
+\item \leanname{IsConjSelfDual}$(h,R)$: $R$ is continuous; its trace form is non-degenerate; and
+$\tr R(g^{c})=\mathrm{cyc}^{-1}(g)^{h-1}\cdot\tr R(g^{-1})$ for every $g\in\Gamma_\fE$
+\textup{(}truncated subtraction: $h=0$ gives the exponent $0$\textup{)}.
+\item \leanname{IsConjSelfDualOfLevel}$(\Dat,h,J,S,R)$: \leanname{IsConjSelfDual}$(h,R)$, and for
+every finite place $v$ that is not in
+$S\setminus(\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat))$ and every place $A$ of\/ $\OmAlg$ over
+$v$: \leanname{IsFiniteTypeAt}$(R,A)$, \leanname{HasJumpsAt}$(R,A,J)$, and, if
+$v\notin\mathrm{placesAboveM}(\Dat)$, \leanname{IsGoodAt}$(R,A)$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.HasDivisibleSelmerLengthLe}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:HasDivisibleSelmerLengthLe}
+\label{def:p9-selmerlength}
+Let $\psi:\Gamma_\fE\to\Qlbar$ be a monoid homomorphism, $R$ an $\ell$-adic representation of rank
+$\mathsf n$, $Q$ a finite set of finite places, $\gamma\in\Gamma_\fE$, $\zeta$ in the valuation
+ring of\/ $\Qlbar$ and $\mathrm{sel}\in[0,\infty]$.
+\begin{enumerate}
+\item For a coefficient ring $\cO$, maps $u:\Gamma_\fE\to M_{\mathsf n}(\cO)$,
+$\psi':\Gamma_\fE\to\cO$ and $\zeta'\in\cO$, the predicate
+\leanname{IsTwistedLattice}$(\psi,R,\gamma,\zeta,u,\psi',\zeta')$ says: $\zeta'=\zeta$ and
+$\psi'=\psi$ in $\Qlbar$; $u$ is a lattice in $R$; $\psi'(\gamma)u(\gamma)=\zeta'\cdot1$;
+$\zeta'-1$ is a unit of\/ $\cO$; and $\gamma\in\mathrm{inertiaAbove}(\{v:\ell\notin v\})$.
+\item For $\rho:\Gamma_\fE\to M_{\mathsf n}(\cO)$,
+\leanname{crystallineSelmerLength}$(\rho,Q,\gamma)$ is
+\leanname{divisibleSelmerLength}$(\rho,S,L)$ with
+$S=\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat)\cup Q\cup\bar Q$ and
+$L=\mathrm{crysRelations}(\rho)\cup\{\text{evaluation at }\gamma\}$, where
+\leanname{crysRelations}$(\rho)$ is the set of linear relations that hold on the crystalline
+cocycles at the places above $\ell$ \textup{(}Definition~\ref{def:p9-crysrel}\textup{)}.
+\item \leanname{HasDivisibleSelmerLengthLe}$(\psi,R,Q,\gamma,\zeta,\mathrm{sel})$: for all large
+$\cO$ there are $u,\psi',\zeta'$ over $\cO$ with
+\leanname{IsTwistedLattice}$(\psi,R,\gamma,\zeta,u,\psi',\zeta')$ such that the normalised length
+of\/ \leanname{crystallineSelmerLength}$(\mathrm{twistRep}(\mathrm{id},\psi',u),Q,\gamma)$ is at
+most $\mathrm{sel}$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.IsMainSummandLike}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsMainSummandLike}
+\label{def:p9-msl}
+Let $h$, $J$, $R$ be as in Definition~\ref{def:p9-csd}, $R$ of rank $\mathsf n$. For natural
+numbers $\rho_0,t_0$ the predicate \leanname{IsMainSummandWeights}$(\Dat,\rho_0,t_0,J)$
+\textup{(}\leanfile{New/Congruences/LocalLoss/Basic}\textup{)} has the fields: $1\le\rho_0\le r$;
+$t_0\le t$; there is $j\le m$ such that for every $\sigma$ and every $u\in J(\sigma)$ at least one
+of\/ \textup{(}$\gap\le4\abs u$ and $\abs u\le2m\gap$\textup{)},
+$\abs{\varepsilon_\sigma u+\wtj{j}(\abs\sigma)}\le t$ holds, where $\varepsilon_\sigma=1$ if
+$\sigma$ is the embedding of the CM type at its place $\abs\sigma$ and $-1$ otherwise
+\textup{(}\leanname{cmSign}\textup{)};
+$\#\{u\in J(\sigma):\abs u\le2(\hgap)^{2}\}\cdot k\le\rho_0m$; and
+$\#\{u\in J(\sigma):u<0\}+\#\{u\in J(\bar\sigma):u<0\}\le\rho_0$.
+
+\leanname{IsMainSummandLike}$(\Dat,h,J,R)$ \textup{(}``$R$ is a main summand''\textup{)} consists
+of\/ \leanname{IsConjSelfDualOfLevel}$(\Dat,h,J,\emptyset,R)$, of\/
+\leanname{IsMainSummandWeights}$(\Dat,\abs{\mathsf n},h,J)$, and of:
+\begin{enumerate}
+\item for every $v\in\mathrm{placesAboveM}(\Dat)$ with $\ell\notin v$ and every $A$ over $v$ there
+exist $\gamma\in I_A$ and a natural number $N'$ such that: if $v$ is a chosen place then $\gamma$
+is the tame generator at $A$; the $A$-valuation of $N'$ is $1$; $R(g^{N'})=1$ for all $g\in I_A$;
+$v_\ell(\det(R(\gamma)-1))\le\abs{\mathsf n}\,v_\ell(\#\GL_{rt})$; and
+$v_\ell(\det(R((\gamma^{c})^{-1})-1))\le\abs{\mathsf n}\,v_\ell(\#\GL_{rt})$;
+\item for all large $\cO$ and every lattice $u$ in $R$ over $\cO$, the $\cO$-span of the image of
+$u$ is $M_{\mathsf n}(\cO)$;
+\item for all large $\cO$ and every lattice $u$ in $R$ over $\cO$ there exist $g\in\Gamma_\fE$,
+$i\in\{0,1\}$ and $\alpha\in\cO$ such that the cyclotomic character of $g$ is
+$p_i^{\abs{\mathsf n}}$ and $u(g)=\alpha\cdot1$;
+\item there exist
+$\gamma\in\mathrm{inertiaAbove}(\mathrm{placesAboveM}(\Dat)\setminus\{v\mid\ell\})$ and
+$y\in\Qlbar$ with $R(\gamma)=y\cdot1$ and $\norm{y^{\ell^{a}j}-1}=1$ for all natural numbers $a$
+and all $1\le j\le4\abs{\mathsf n}+2$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.IsLiftSetting}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsLiftSetting}
+\label{def:p9-liftsetting}
+Let $O$ be a descent pair over $\fE$, $c=(c_i)$ a family of polynomials, $c_i$ over the residue
+field of the chosen place $w_i$, and $\tw$ a twist. The \emph{scaled polynomial} $\tilde c_i$
+\textup{(}\leanname{scaledTypePoly}\textup{)} is $c_i$ with its roots multiplied by the element of\/
+$\F_{w_i}^{\times}$ that names the character $(\psi^{O}_{w_i})^{-1}$ under the isomorphism
+\leanname{charName} of the chosen faithful character. The \emph{type projection} $\Pi_c$
+\textup{(}\leanname{typeProjection}\textup{)} is the action on \leanname{O.FormV} of the idempotent
+$e_c$ \textup{(}\leanname{tupleIdem}\textup{)}. The pair $O$ with the labels $c$ is a \emph{lift
+setting for $\tw$} if:
+\begin{enumerate}
+\item the level places of\/ $O$ are \leanname{D.levelPlaces}$(\tw)$;
+\item there is $1\le j\le m$ with $\psi^{O}=\chiMloc^{\,j}\cdot\psi^{\tw}$;
+\item $\abs{\mathsf r}$ and $t_O$ are odd, $\abs{\mathsf r}\le r$ and $t_O\le t$;
+\item every $c_i$ is a label of degree $\abs{\mathsf r}$;
+\item for each $k\in\{0,1\}$ there is $i$ with $p_k\in w_i$ and at least one of\/
+\textup{(}$\abs{\mathsf r}=r$ and $c_i$ is a primitive polynomial of degree
+$\abs{\mathsf r}$\textup{)}, \textup{(}$\abs{\mathsf r}=1$ and $c_i=X-1$\textup{)};
+\item for every $i$, $1$ is not a root of\/ $\tilde c_i$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Selmer.HasLiftTrace}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:HasLiftTrace}
+\leanalso{Selmer.IsMainSummand}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsMainSummand}
+\leanalso{Selmer.IsRepOfType}{New/Congruences/GaloisRepresentations/SelmerHypotheses}\label{lean:IsRepOfType}
+\label{def:p9-mainsummand}
+\begin{enumerate}
+\item For a monoid homomorphism $\psi:\Gamma_\fE\to\Qlbar$, representations $R$ of rank
+$\mathsf m$ and $u$ of rank $\mathsf n$ and a natural number $t_0$,
+\leanname{HasLiftTrace}$(\psi,R,t_0,u)$ says: for every $g\in\Gamma_\fE$,
+$\tr u(g)=\psi(g)\tr R(g)+\sum_{e<t_0}\mathrm{cyc}^{-1}(g)^{e}$.
+\item For a descent pair $O$, a system
+$\mathbf z:\{\text{finite places}\}\to\N\to\C$ and $R$ of rank $\mathsf r$,
+\leanname{IsMainSummand}$(O,\mathbf z,R)$ is the conjunction of:
+\textup{(a)} there are jumps $J$ with \leanname{IsMainSummandLike}$(\Dat,t_O,J,R)$;
+\textup{(b)} for every tame character $\tw$, every descent pair $V$ with the same index types,
+every $y$ in \leanname{V.FormV}, every system $H$ of complex polynomials and every representation
+$S$ of rank $\mathsf n$: if $\mu_V=\mu_O\cdot\tw$, \leanname{V.HasLiftHeckePolynomial}$(y,\mathbf z)$,
+$y$ is an eigenform for $H$ \textup{(}\leanname{IsEigenform}\textup{)} and $S$ is attached to $H$
+\textup{(}Definition~\leanref{GaloisRep.Attached}\textup{)}, then
+\leanname{HasLiftTrace}$(\psi_\tw,R,t_V,\eta_V\cdot S)$, where $\eta_V$
+\textup{(}\leanname{normalizingAvatar}\textup{)} is the avatar of the algebraic character built from
+\leanname{V.charW}$^{-1}$ with parameters $-\abs{\mathsf r},0$ and $\eta_V\cdot S$ is
+\leanname{normalisedRep}.
+\item For a descent pair $O$, a natural number $h$, jumps $J$, a family $c$ as in
+Definition~\ref{def:p9-liftsetting}, a set $S$ of finite places and $R$ of rank $\mathsf m$,
+\leanname{IsRepOfType}$(O,h,J,c,S,R)$ consists of\/
+\leanname{IsConjSelfDualOfLevel}$(\Dat,h,J,S,R)$ and: for every $i$ and every place $A$ of\/
+$\OmAlg$, whenever $g$ has tame exponent $a$ of level $\abs{\mathsf r}!$ at $A$ over $w_i$
+\textup{(}\leanname{IsTameExponent}\textup{)}, the polynomial
+$\prod_x(X-\iota_\ell(\mathsf T_{w_i}^{a}(x)))$, the product over the roots $x$ of $c_i$ in
+$\overline{\F}_{w_i}$ with multiplicity and $\mathsf T_{w_i}$ the chosen faithful character, kills
+$g$ at $A$ for $R$ \textup{(}\leanname{IsLabelledAt},
+\leanfile{Lib/GaloisRep/LocalGlobal/LabelCompatibility}\textup{)}.
+\end{enumerate}
+\end{definition}
+
+In (2)(b) the representation $R$ does not depend on $\tw$: one main summand serves all twists of
+the pair. The two cases used are $O=\Dat.\mathrm{descentPair}(1,j)$ with
+$\mathsf r={}$\leanname{D.RowIndex}, and the rank one pair of a main pair.
+
+\begin{lemma}\lean{Selmer.isLiftSetting_descentPair}{New/Congruences/GaloisRepresentations/AttachedRepresentations}\label{lean:isLiftSetting_descentPair}
+\label{lem:p9-liftsetting}
+Let $\tw$ be a twist, $1\le j\le m$, and $c$ a family of polynomials over the residue fields of the
+chosen places of the data. If $c\in{}$\leanname{D.goodTupleFamilies}, then
+$\Dat.\mathrm{descentPair}(\tw,j)$ with $c$ is a lift setting for $\tw$.
+\end{lemma}
+\begin{proof}
+Fields (1) and (2) hold by definition, with the same $j$; (3) is $r$ odd, $t$ odd; (4) and (5)
+come from the definition of a good family (every member allowed, one member primitive at each of
+$\pz,\po$). For (6): $\psi^{\tw}$ is trivial at the chosen places, so the element $x$ naming
+$\psi^{O}_{w}$ satisfies $x^{\qt}=1$, and an allowed polynomial has no such root; the scaling by
+$x^{-1}$ translates this into (6) (\leanname{not_isRoot_one_scaleRoots_inv}).
+\end{proof}
+
+\begin{proposition}\lean{Selmer.isConjSelfDual_of_attached}{New/Congruences/GaloisRepresentations/AttachedRepresentations}\label{lean:isConjSelfDual_of_attached}
+\label{prop:p9-csd-attached}
+Let $\mathsf n$ be a finite type with decidable equality, $f$ a function on $\Gf(\fE,\mathsf n)$
+with values in the complex functions on a type, $H$ a system of complex polynomials and $\rho$ an
+$\ell$-adic representation of rank $\mathsf n$. If $f$ is an eigenform for $H$ and $\rho$ is
+attached to $H$, then \leanname{IsConjSelfDual}$(\abs{\mathsf n},\rho)$.
+\end{proposition}
+\begin{proof}
+Continuity and non-degeneracy are fields of \leanname{Attached}. Let $\abs{\mathsf n}=k_0+1$ (for
+$\abs{\mathsf n}=0$ both traces vanish). Read through $g\mapsto g^{c}$, $\rho$ is attached to the
+system $w\mapsto H_{\bar w}$. For almost all $w$ the Hecke polynomials of $f$ at $w$ and $\bar w$
+are related (\leanname{Selmer.coeff_zero_mul_coeff_star}), which gives for most Frobenii
+$\iota_\ell(\mathrm{coeff}_0H_w)\,\iota_\ell(\mathrm{coeff}_{k_0}H_{\bar w})
+=\mathrm{cyc}^{-1}(g)^{k_0}\,\iota_\ell(\mathrm{coeff}_1H_w)$. Passing to the limit along the
+filter of most Frobenii at $g$ (\leanname{Attached.tendsto_charpoly_coeff}) gives the same relation
+for the characteristic polynomials of $\rho(g)$ and $\rho(g^{c})$; the three coefficients are
+$\pm\det\rho(g)$, $-\tr\rho(g^{c})$ and $\mp\det\rho(g)\tr\rho(g^{-1})$, and $\det\rho(g)$ cancels.
+\end{proof}
+
+\begin{proposition}\lean{Selmer.isRepOfType_of_hasProductLabel}{New/Congruences/GaloisRepresentations/AttachedRepresentations}\label{lean:isRepOfType_of_hasProductLabel}
+Let $O$ be a descent pair with index types $\mathsf r,\mathsf n$, $\tw$ a twist, $c,c'$ families of
+polynomials over the residue fields of the chosen places, $R$ an $\ell$-adic representation of
+non-empty rank $\mathsf m$, $S$ a set of finite places, $\varkappa$ a weight of\/ $\fE$, $f$ a
+function on $\Gf(\fE,\mathsf m)$ with values in $\C^{\mathrm{WeylIndex}(\mathsf m,\varkappa_1)}$,
+$H$ a system of complex polynomials, $s'$ a natural number and $(t_l)_{l<s'}$ natural numbers.
+Suppose:
+\begin{enumerate}
+\item $O$ with $c'$ is a lift setting for $\tw$;
+\item $f$ is a form of weight $\varkappa$ on the standard space of rank $\mathsf m$, $f$ is an
+eigenform for $H$, and $R$ is attached to $H$;
+\item for every finite place $v\notin S\setminus(\{v\mid\ell\}\cup\mathrm{placesAboveM}(\Dat))$
+that is neither a chosen place of\/ $O$ nor conjugate to one, $f$ is spherical at $v$;
+\item for every $i$, \leanname{HasProductLabel} holds for $f$ at $w_i$ with the label $c_i$ of
+degree $\abs{\mathsf r}$, further blocks of sizes $t_l$ and the trivial character on each.
+\end{enumerate}
+Then \leanname{IsRepOfType}$\bigl(O,\abs{\mathsf m},\mathrm{jumps}(\varkappa,\abs{\mathsf m}),
+c^{+},S,R\bigr)$ with $c^{+}_i=c_i\cdot(X-1)^{\abs{\mathsf m}-\abs{\mathsf r}}$.
+\end{proposition}
+\begin{proof}
+Conjugate self-duality is Proposition~\ref{prop:p9-csd-attached}. At a place $A$ over a chosen place
+$w_i$, \leanname{Attached.isLabelledAt}
+(\leanfile{Lib/GaloisRep/LocalGlobal/LabelCompatibility}) gives finite type, the jumps of
+$\varkappa$ and the label $c_i\prod_l(X-1)^{t_l}$; $\sum_lt_l=\abs{\mathsf m}-\abs{\mathsf r}$. At
+a place over the conjugate of a chosen place the clauses are transported by
+\leanname{Selmer.isFiniteTypeAt_and_hasJumpsAt_of_conjPlace} (Table~\ref{tab:p9-attached}). At the
+remaining places $f$ is spherical and Input~\leanref{GaloisRep.sphericalCompat_std} gives
+\leanname{IsGoodAt} and the jumps.
+\end{proof}
+
+\begin{proposition}\lean{Selmer.IsRepOfType.isMainSummandLike}{New/Congruences/GaloisRepresentations/RowsAndColumnsFromLabels}\label{lean:IsRepOfType.isMainSummandLike}\label{lean:isMainSummandLike}
+\label{prop:p9-type-msl}
+Let $O$ with $c$ be a lift setting for $\tw$, $R$ a representation of rank $\mathsf r$, $h$ a
+natural number and $J$ jumps. If\/
+\leanname{IsRepOfType}$(O,h,J,\tilde c,\emptyset,R)$ and
+\leanname{IsMainSummandWeights}$(\Dat,\abs{\mathsf r},h,J)$ hold, then
+\leanname{IsMainSummandLike}$(\Dat,h,J,R)$.
+\end{proposition}
+\begin{proof}
+The conjugate self-duality of level $\emptyset$ and the conditions on the jumps are hypotheses. The
+four fields of Definition~\ref{def:p9-msl} come from the label at one chosen place. Take
+$l\in\{0,1\}$ with $p_l\ne\ell$ and a chosen place $w$ above $p_l$ whose label is primitive or
+$X-1$ (field (5) of the lift setting). The label determines the eigenvalues of $R$ on a tame
+generator $\gamma$ at $w$: they are the values $\tau(\xi)^{q_w^{a}}$, $a<\abs{\mathsf r}$, of an
+injective character at the conjugates of one root $\xi$
+(\leanname{IsRepOfType.exists_inertia_isRoot_charpoly}), pairwise at distance $1$ in $\Qlbar$.
+Field (1) is \leanname{IsRepOfType.exists_map_pow_eq_one_and_ellVal_det_le}; with $N'=p_l^{\abs{\mathsf r}!}-1$; the determinant bound
+uses \leanname{levelPrime_pow_sub_one_dvd_chosenGroupOrder}. Fields (2) and (3): a
+representation with $\abs{\mathsf r}$ distinct eigenvalues modulo the maximal ideal on $\gamma$,
+permuted cyclically by a Frobenius element, has lattices spanning the full matrix algebra, and the
+power $q_w^{\abs{\mathsf r}}$ of Frobenius acts as a scalar
+(\leanname{eventually_span_eq_top_and_exists_scalar_of_tame_pair}). Field (4): a power
+$\gamma^{e_1}$ acts as the scalar $\tau(y)$ for a common root power $(e_1,y)$
+(\leanname{IsLiftSetting.exists_isCommonRootPower}), and $\norm{\tau(y)^{\ell^{a}j}-1}=1$ for
+$1\le j\le4\abs{\mathsf r}+2$ because the order of $y$ does not divide $\ell^{a}j$
+(\leanname{not_q₂_dvd_mul_pow_mul}).
+\end{proof}
+
+\begin{proposition}\lean{Selmer.exists_baseLevel}{New/Congruences/GaloisRepresentations/BaseLevelOfLabel}\label{lean:exists_baseLevel}
+\label{prop:p9-baselevel}
+Let $O$ be a descent pair with $\mathsf n$ non-empty, $\tw$ a twist and $c$ labels such that $O$
+with $c$ is a lift setting for $\tw$ and $Q_\tw$ is auxiliary for $\mathrm{badPlaces}(\Dat,\ell)$
+\textup{(}Definition~\ref{def:p9-auxtwist}\textup{)}. Then there exist jumps $J$ and base data $B$
+\textup{(}\leanname{BaseLevel}, \leanfile{Lib/GaloisRep/TaylorWiles}\textup{)} on the standard space
+of rank $\mathsf n$, of the weight of\/ $O$ and with the bound $\#\GL_{rt}$ for the orders of the
+stabilisers, such that:
+\begin{enumerate}
+\item every $y$ in the range of\/ $\Pi_c$ is, as a smooth form, in the forms of\/ $B$ of level the
+empty family of places;
+\item for every $y$ in \leanname{O.FormV} that is $\ell$-integral
+\textup{(}\leanname{BaseLevel.ellIntegralForms}\textup{)}, $\#\GL_{rt}\cdot\Pi_cy$ is
+$\ell$-integral;
+\item for every finite type $\mathcal K$, every family $(U_k)_{k\in\mathcal K}$ of finite places
+outside $\mathrm{badPlaces}(\Dat,\ell)$ and every eigensystem $x$ of\/ $B$ of level $U$, with
+$R=\eta_O\cdot x.\mathrm{galRep}$:
+\leanname{IsRepOfType}$\bigl(O,t_O,J,(\tilde c_i(X-1)^{t_O})_i,\,
+Q_\tw\cup\bar Q_\tw\cup U\cup\bar U,\,R\bigr)$ holds, and
+$(R(g)-\psi_\tw(g))(R(g)-1)=0$ for every
+$g\in\mathrm{inertiaAbove}(Q_\tw\cup\bar Q_\tw)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$B$ has the places of $O$, and its forms are the image of the part of the level space of $O$ fixed
+by the action of $e_c$ through the chosen places; an operator commuting with the translations by
+$K_0$ at these places preserves it. The bound for the stabilisers is
+\leanname{D.card_classAut_dvd_chosenGroupOrder}. (1) and (2) follow from the compatibility of
+$\Pi_c$ with the inclusion into smooth forms; the factor $\#\GL_{rt}$ in (2) clears the
+denominator of $e_c$. For (3), a non-zero form of the eigensystem is an eigenform to which
+$x.\mathrm{galRep}$ is attached (Input~\leanref{Isotypic.attached_galRep}); at the chosen places it
+has the product label of $c$ with one further block of size $t_O$
+(\leanname{hasProductLabel_of_tupleIdem_apply_ne_zero}), so
+Proposition~\leanref{Selmer.isRepOfType_of_hasProductLabel} and the twist by $\eta_O$
+(\leanname{IsRepOfType.twist_avatar}) give the type; the quadratic relation above $Q_\tw$ is
+\leanname{normalisedRep_quadratic_on_inertia}, from the parahoric type of the form at the twist
+places.
+\end{proof}
+
+\begin{lemma}\lean{Selmer.exists_isMainSummand_of_isRepOfType}{New/Congruences/GaloisRepresentations/RowsFromEigensystems}\label{lean:exists_isMainSummand_of_isRepOfType}
+\label{lem:p9-main-of-type}
+Let $\iota$ be an isomorphism for $\ell$, $O$ a descent pair, $c$ labels such that $O$ with $c$ is a
+lift setting for the trivial twist, $\mathbf z$ a system, $J$ jumps and $R$ a representation of
+rank $\mathsf r$. Suppose: \leanname{IsRepOfType}$(O,\abs{\mathsf r},J,c,\emptyset,R)$; for every
+$g\in\Gamma_\fE$, $\iota(\mathbf z(w,1))$ tends to $\tr R(g)$ along the filter of most Frobenii at
+$g$ \textup{(}$w$ the place of the Frobenius datum\textup{)}; and
+\leanname{IsMainSummandWeights}$(\Dat,\abs{\mathsf r},t_O,J^{-})$, where $J^{-}(\sigma)$ is the
+image of $J(\sigma)$ under
+$u\mapsto u-\bigl((\abs{\mathsf r}-t_O)/2-\varepsilon_\sigma\cdot O.\mathrm{weight}(\abs\sigma)\bigr)$
+\textup{(}division of integers\textup{)}. Then there exists $R'$ of rank $\mathsf r$ with
+\leanname{IsMainSummand}$(O,\mathbf z,R')$.
+\end{lemma}
+\begin{proof}
+$\abs{\mathsf r}-t_O=2a_0$ since both are odd. $R'$ is the twist of $R$ by the avatar of the
+algebraic character built from $\mu_O^{-1}$ with parameters $0,a_0$. Part (a) is
+\leanname{IsRepOfType.isMainSummandLike_twistByChar}, which combines
+\leanname{IsRepOfType.twist_avatar} with Proposition~\ref{prop:p9-type-msl}. Part (b): for $V$, $y$,
+$H$, $S$ as in the definition, the lift Hecke polynomial of $y$ expresses the trace coefficient of
+$H_w$ through $\mathbf z(w,1)$ and a geometric sum of powers of $q_w$
+(\leanname{eventually_trace_frob_eq_of_hasLiftHeckePolynomial}); along most Frobenii at $g$ the two
+sides tend to $\tr(\eta_V S)(g)$ and to
+$\psi_\tw(g)\tr R'(g)+\sum_{e<t_V}\mathrm{cyc}^{-1}(g)^{e}$, and limits are unique.
+\end{proof}
+
+\begin{theorem}\lean{Selmer.exists_isMainSummand_descentPair}{New/Congruences/GaloisRepresentations/RowsFromEigensystems}\label{lean:exists_isMainSummand_descentPair}
+\label{thm:p9-mainsummand-exists}
+Let $\iota$ be an isomorphism for $\ell$, $\mathbf z$ a system on
+$\{\text{finite places}\}\times\N$ such that the good forms on $\Wsp{m}$ meet
+\leanname{D.eigenPart}$(\Wsp{m},\mathbf z)$ in a non-zero space, and $1\le j\le m$. Then there
+exists an $\ell$-adic representation $R'$ of rank \leanname{D.RowIndex} with
+\leanname{IsMainSummand}$(\Dat.\mathrm{descentPair}(1,j),\mathbf z,R')$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item Take a non-zero good form $z_0$ on $\Wsp{m}$ in the eigenpart, and read it as an algebraic
+form $Lz_0$ on the finite adelic group, of a weight $(d,\varkappa_2)$ matching the parameter of
+$\Wsp{m}$ (\leanname{Exchange.exists_isHCParam_of_hasGap}).
+\item $\ez$ fixes $z_0$ and is the sum of the $e_c$ over the good families, so $e_cz_0\ne0$ for
+some good family $c$; by Lemma~\ref{lem:p9-liftsetting}, $O=\Dat.\mathrm{descentPair}(1,j)$ with
+$c$ is a lift setting for the trivial twist.
+\item $Lz_0$ is an eigenform for the Hecke polynomials formed from $\mathbf z$
+(\leanname{Data.isEigenform_of_hasHeckePolyAt}), and
+Input~\leanref{GaloisRep.sphericalCompat_std} gives a representation $R$ attached to it.
+\item At each chosen place $Lz_0$ has a parahoric type with one block, hence the product label
+$c_i$ scaled, with no further block; Proposition~\leanref{Selmer.isRepOfType_of_hasProductLabel}
+gives \leanname{IsRepOfType} of level $\emptyset$.
+\item Lemma~\ref{lem:p9-main-of-type} applies: the limit of the traces is the limit of the
+coefficients of the characteristic polynomials; the lowered jumps are the multiset
+$\{\floor{t/2}-\varepsilon_\sigma(\tpar_{\abs\sigma}(i)+\wtj{j}(\abs\sigma)):i<r\}$
+(\leanname{map_jumps_sub_eq_map_targetParameter}), which satisfies
+\leanname{IsMainSummandWeights}$(\Dat,r,t,\cdot)$ by
+\leanname{Selmer.isMainSummandWeights_descentPair}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{longtable}{@{}p{0.40\textwidth}p{0.56\textwidth}@{}}
+\caption{Supporting statements of the files of
+\leanfile{New/Congruences/GaloisRepresentations} (names in the namespace
+\leanname{Selmer}).}\label{tab:p9-attached}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endfirsthead
+\toprule
+Lean name & statement\\
+\midrule
+\endhead
+\leanname{isLiftSetting_mainPair} & if \leanname{IsMainPair}$(\mathfrak p,j)$, the descent pair
+of \leanname{𝔭.lValueData} at $\tw$ with the labels $c_i=X-1$ is a lift setting for $\tw$\\
+\leanname{isRepOfType_one} & the trivial representation of rank one is of type
+$(O,1,\{0\},X-1,\emptyset)$ for every descent pair $O$ with $\mathsf r={}$\leanname{Unit}\\
+\leanname{isFiniteTypeAt_and_hasJumpsAt_of_conjPlace} & if \leanname{IsConjSelfDual}$(h,R)$ and
+$R$ is of finite type at $\bar A$, then $R$ is of finite type at $A$; jumps
+$\mathrm{jumps}(\varkappa,h)$ at $\bar A$ give the same at $A$; if $F$ kills $g\in I_{\bar A}$ at
+$\bar A$ then $F$ kills $(g^{-1})^{c}$ at $A$\\
+\leanname{IsRepOfType.twist_avatar} & twisting a representation of a type by the avatar of an
+algebraic character with tame part trivial off the chosen places keeps the type, with the jumps
+shifted by the infinity type, the labels scaled, and $h$ changed by $(h'-1)+(2j'-k')=h-1$\\
+\leanname{isFiniteTypeAt_and_polyKillsAt_of_mem_conjClosure} & under the hypotheses of
+Proposition~\ref{prop:p9-baselevel}, for an eigenform $f$ of the weight of $O$ with
+\leanname{HasTwistParahoricType} at every twist place and $R$ attached: at $A$ over
+$w\in Q_\tw\cup\bar Q_\tw$, $R$ is of finite type and $(X-\psi_\tw(g))(X-1)$ kills every
+$g\in I_A$\\
+\leanname{isMainSummandWeights_descentPair} & \leanname{IsMainSummandWeights}$(\Dat,r,t,J)$ for
+$J(\sigma)=\{\floor{t/2}-\varepsilon_\sigma(\tpar_{\abs\sigma}(i)+\wtj{j}(\abs\sigma)):i<r\}$,
+$1\le j\le m$\\
+\leanname{isMainSummandWeights_mainPair} & if \leanname{IsMainPair}$(\mathfrak p,j)$, with
+$\mathfrak p=(\nu,z)$, $\nu$ of weight $-c$: \leanname{IsMainSummandWeights}$(\Dat,1,2z-1,J)$ for
+$J(\sigma)=\{z-1-\varepsilon_\sigma c(\abs\sigma)\}$\\
+\leanname{IsMainSummandLike.eventually_lattice_unique} & if $R$ is a main summand, then for
+all large $\cO$: two matrices $g_0,g_0'\in\GL_{\mathsf n}(\Qlbar)$ that conjugate $R$ into lattices
+over $\cO$ satisfy $g_0'=\alpha\,g_0k_0$ with $\alpha\in\Qlbar^{\times}$ and
+$k_0\in\GL_{\mathsf n}(\cO)$\\
+\bottomrule
+\end{longtable}

@@ -1,0 +1,888 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./build-p05/wrap.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amscls/amsart.cls
+Document Class: amsart 2020/05/29 v2.20.6
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(./preamble.tex (/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty)
+ (/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/lmodern.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/enumitem/enumitem.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/array.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/newunicodechar/newunicodechar.sty
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/underscore/underscore.sty)
+==> First Aid for underscore.sty applied!
+(/usr/local/texlive/2026/texmf-dist/tex/latex/firstaid/underscore-ltx.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty (/usr/local/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/url/url.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/local/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/local/texlive/2026/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/usr/local/texlive/2026/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+)))
+
+Package newunicodechar Warning: Redefining Unicode character on input line 127.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 132.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 139.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 140.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 140.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 141.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 142.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 143.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 146.
+
+
+
+Package newunicodechar Warning: Redefining Unicode character on input line 151.
+
+
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmr.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+(build-p05/wrap.aux) (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd
+) (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omllmm.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omslmsy.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omxlmex.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
+(/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)))
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/color.sty
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(build-p05/wrap.out) (build-p05/wrap.out) (./p05.tex
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd)
+
+LaTeX Warning: Reference `ssec:p5-momentbounds' on page 1 undefined on input li
+ne 13.
+
+
+LaTeX Warning: Reference `ssec:p5-tools' on page 1 undefined on input line 14.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+
+LaTeX Warning: Reference `lean:Data.poincareAt' on page 1 undefined on input li
+ne 20.
+
+
+LaTeX Warning: Reference `lean:inner_poincareAt' on page 1 undefined on input l
+ine 21.
+
+
+LaTeX Warning: Reference `lean:Data.principalForms' on page 1 undefined on inpu
+t line 22.
+
+
+LaTeX Warning: Reference `lean:Data.goodForms' on page 1 undefined on input lin
+e 22.
+
+
+LaTeX Warning: Reference `lean:Data.targetForms' on page 1 undefined on input l
+ine 23.
+
+
+LaTeX Warning: Reference `lean:Data.spaceW' on page 1 undefined on input line 2
+3.
+
+
+LaTeX Warning: Reference `lean:Data.paramW' on page 1 undefined on input line 2
+4.
+
+
+LaTeX Warning: Reference `lean:Data.isCentralProj_e₀' on page 1 undefined on 
+input line 24.
+
+
+LaTeX Warning: Reference `lean:secondMoment_remainingTerms_le' on page 1 undefi
+ned on input line 25.
+
+
+LaTeX Warning: Reference `lean:linkSecondMoment_le_of_le_meetNorm' on page 1 un
+defined on input line 25.
+
+
+LaTeX Warning: Reference `lean:linkSecondMoment_isOpenElement_le' on page 1 und
+efined on input line 26.
+
+
+LaTeX Warning: Reference `lean:re_coeff_one_sub_sum_tupleIdem_le' on page 1 und
+efined on input line 26.
+
+
+LaTeX Warning: Reference `lean:exists_hasLocalBounds_of_isCutBessel' on page 1 
+undefined on input line 27.
+
+
+LaTeX Warning: Reference `lean:SieveSystem' on page 1 undefined on input line 2
+7.
+
+
+LaTeX Warning: Reference `lean:Data.singleLift' on page 1 undefined on input li
+ne 28.
+
+
+LaTeX Warning: Reference `lean:Data.exists_isSteep' on page 1 undefined on inpu
+t line 28.
+
+
+LaTeX Warning: Reference `lean:IsSteep' on page 1 undefined on input line 29.
+
+
+LaTeX Warning: Reference `lean:IsSteep.exists_isStationary' on page 1 undefined
+ on input line 29.
+
+
+LaTeX Warning: Reference `lean:trace_eq_of_isCuspidalAt' on page 1 undefined on
+ input line 30.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ot1lmss.fd) [1{/usr/local/texl
+ive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2026/
+texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/2026/texmf-dist/fon
+ts/enc/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvi
+ps/lm/lm-mathit.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-r
+m.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+Underfull \hbox (badness 4120) in paragraph at lines 81--85
+[][]\T1/lmr/bx/n/10.95 (+20) Definition 5.2. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/s
+c/9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 hilbertSchmidtNorm\T1/lmr/m/
+n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/SecondMoment/
+[2]
+Underfull \hbox (badness 4621) in paragraph at lines 142--149
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.4. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9
+ (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 IsSpread.exists_-few_-le_-finra
+nk_-iSup_-range\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+Underfull \hbox (badness 2452) in paragraph at lines 171--175
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.5. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 (
++20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 finrank_-biSup_-range_-le\T1/lmr/
+m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/SecondMoment/
+
+Underfull \hbox (badness 4096) in paragraph at lines 184--193
+[]\T1/lmr/m/n/10.95 (+20) Four fur-ther lem-mas of \T1/lmtt/m/n/10.95 FewTransl
+ates \T1/lmr/m/n/10.95 (+20) are cited later. (a)
+[3]
+
+LaTeX Warning: Reference `def:p5-poincare' on page 4 undefined on input line 20
+1.
+
+
+LaTeX Warning: Reference `ssec:p5-momentbounds' on page 4 undefined on input li
+ne 202.
+
+
+LaTeX Warning: Reference `ssec:p5-momentbounds' on page 4 undefined on input li
+ne 205.
+
+
+Underfull \hbox (badness 6461) in paragraph at lines 243--250
+[][]\T1/lmr/bx/n/10.95 (+20) Definition 5.7. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/s
+c/9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.goodPoincare\T1/lmr/m/n
+/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/SecondMoment/
+
+Overfull \hbox (2.30109pt too wide) in paragraph at lines 243--250
+\T1/lmtt/m/n/9 SpanningTheorem\T1/lmr/m/n/9 (-20) )  []\T1/lmr/m/n/10.95 (-20) 
+For the data $\OML/lmm/m/it/10.95 D$ \T1/lmr/m/n/10.95 (-20) and $\OML/lmm/m/it
+/10.95 ^^M \OMS/lmsy/m/n/10.95 2 []$\T1/lmr/m/n/10.95 (-20) , the lin-ear map $
+\OML/lmm/m/it/10.95 D:[]\OT1/lmr/m/n/10.95 (-20) (\OML/lmm/m/it/10.95 ^^M\OT1/l
+mr/m/n/10.95 (-20) )$
+[4]
+
+LaTeX Warning: Reference `ssec:p5-momentbounds' on page 5 undefined on input li
+ne 258.
+
+
+LaTeX Warning: Reference `def:p5-blocks' on page 5 undefined on input line 266.
+
+
+
+Underfull \hbox (badness 1122) in paragraph at lines 262--268
+\T1/lmtt/m/n/9 New/Spanning/SecondMoment/SpanningTheorem\T1/lmr/m/n/9 (+20) ) [
+][] \T1/lmr/m/it/10.95 (+20) For the data $\OML/lmm/m/it/10.95 D$\T1/lmr/m/it/1
+0.95 (+20) , the scaled
+
+LaTeX Warning: Reference `thm:p5-seriesperiod' on page 5 undefined on input lin
+e 276.
+
+
+LaTeX Warning: Reference `lem:p5-fits' on page 5 undefined on input line 277.
+
+
+LaTeX Warning: Reference `thm:p5-petersson' on page 5 undefined on input line 2
+78.
+
+
+Underfull \hbox (badness 4621) in paragraph at lines 286--294
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.9. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9
+ (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.bad_-types_-rare\T1/lmr/m/
+n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/SecondMoment/
+
+Underfull \hbox (badness 5939) in paragraph at lines 286--294
+\T1/lmtt/m/n/9 SpanningTheorem\T1/lmr/m/n/9 (+20) ) [][] \T1/lmr/m/it/10.95 (+2
+0) For the data $\OML/lmm/m/it/10.95 D$ \T1/lmr/m/it/10.95 (+20) and $\OML/lmm/
+m/it/10.95 i \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 (+20) 0\OML/lmm/m/it/10.
+95 ; \OT1/lmr/m/n/10.95 (+20) 1\OMS/lmsy/m/n/10.95 g$ \T1/lmr/m/it/10.95 (+20) 
+let $\OML/lmm/m/it/10.95 g[]$ \T1/lmr/m/it/10.95 (+20) (\T1/lmtt/m/it/10.95 D.
+
+Underfull \hbox (badness 4416) in paragraph at lines 286--294
+\T1/lmtt/m/it/10.95 goodIdempotentAbove i\T1/lmr/m/it/10.95 (+20) ) be the el-e
+-ment of the group al-ge-bra of
+
+LaTeX Warning: Reference `lean:re_coeff_one_sub_sum_tupleIdem_le' on page 5 und
+efined on input line 306.
+
+
+Underfull \hbox (badness 3460) in paragraph at lines 303--312
+[]\T1/lmr/m/n/10.95 (+20) (1) is \T1/lmtt/m/n/10.95 isCentralProj_-sum_-tupleId
+em\T1/lmr/m/n/10.95 (+20) ; (2) is the lemma \T1/lmtt/m/n/10.95 D.
+
+Underfull \hbox (badness 1442) in paragraph at lines 303--312
+\T1/lmtt/m/n/10.95 levelRepresentation_-goodIdempotentAbove_-eq \T1/lmr/m/n/10.
+95 (+20) of the file. (3) (\T1/lmtt/m/n/10.95 D.
+[5]
+Underfull \hbox (badness 1286) in paragraph at lines 316--323
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.10. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.isNearIsometry_-e$[][]$_-
+comp_-scaledPoincare\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+Underfull \hbox (badness 10000) in paragraph at lines 316--323
+\T1/lmtt/m/n/9 Spanning/SecondMoment/SpanningTheorem\T1/lmr/m/n/9 (+20) ) [][](
+also \T1/lmtt/m/n/9 Data.sum_-hilbertSchmidtNorm_-
+
+Underfull \hbox (badness 1783) in paragraph at lines 316--323
+\T1/lmtt/m/n/9 scaledPoincare_-sq_-le\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/S
+panning/SecondMoment/SpanningTheorem\T1/lmr/m/n/9 (+20) ) [][] \T1/lmr/m/it/10.
+95 (+20) For the
+
+LaTeX Warning: Reference `thm:p5-blocks-iso' on page 6 undefined on input line 
+332.
+
+
+LaTeX Warning: Reference `thm:p5-blocks-sum' on page 6 undefined on input line 
+333.
+
+
+Underfull \hbox (badness 5563) in paragraph at lines 337--341
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.11. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.finrank_-targetForms_-ne_-z
+ero\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+
+Underfull \hbox (badness 1221) in paragraph at lines 337--341
+\T1/lmtt/m/n/9 SecondMoment/SpanningTheorem\T1/lmr/m/n/9 (+20) ) [][] \T1/lmr/m
+/it/10.95 (+20) For the data $\OML/lmm/m/it/10.95 D$\T1/lmr/m/it/10.95 (+20) , 
+the di-men-sion of the
+
+Overfull \hbox (1.13881pt too wide) in paragraph at lines 349--357
+[][]\T1/lmr/bx/n/10.95 (-20) Theorem 5.12. []\T1/lmr/m/n/9 (-20) (\T1/lmr/m/sc/
+9 (-20) Lean\T1/lmr/m/n/9 (-20) : \T1/lmtt/m/n/9 Data.isSpread_-goodPoincare\T1
+/lmr/m/n/9 (-20) ; \T1/lmtt/m/n/9 New/Spanning/SecondMoment/
+
+LaTeX Warning: Reference `lean:Data.isCentralProj_e₀' on page 6 undefined on 
+input line 363.
+
+
+LaTeX Warning: Reference `lean:trace_eq_of_isCuspidalAt' on page 6 undefined on
+ input line 387.
+
+[6]
+Underfull \hbox (badness 10000) in paragraph at lines 428--434
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.14. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.trace_-mul_-tupleIdem_-eq\T
+1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+
+Underfull \hbox (badness 1132) in paragraph at lines 428--434
+\T1/lmtt/m/n/9 Multiplicities/EqualMultiplicities\T1/lmr/m/n/9 (+20) ) [][] \T1
+/lmr/m/it/10.95 (+20) Let $\OML/lmm/m/it/10.95 V$\T1/lmr/m/it/10.95 (+20) , $\O
+ML/lmm/m/it/10.95 V[]$ \T1/lmr/m/it/10.95 (+20) have signs $\OML/lmm/m/it/10.95
+ ^^O$\T1/lmr/m/it/10.95 (+20) , $\OML/lmm/m/it/10.95 ^^O[]$\T1/lmr/m/it/10.95 (
++20) , with
+[7]
+
+LaTeX Warning: Reference `lean:trace_eq_of_isCuspidalAt' on page 8 undefined on
+ input line 446.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 452--460
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.15. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.trace_-heckeOnGood_-eq\T1
+/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+
+Underfull \hbox (badness 10000) in paragraph at lines 452--460
+\T1/lmtt/m/n/9 Multiplicities/EqualMultiplicities\T1/lmr/m/n/9 (+20) ) [][](als
+o \T1/lmtt/m/n/9 Data.finrank_-goodForms_-inf_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 452--460
+\T1/lmtt/m/n/9 eigenPart_-eq\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/M
+ultiplicities/EqualMultiplicities\T1/lmr/m/n/9 (+20) ) [][] \T1/lmr/m/it/10.95 
+(+20) Let $\OML/lmm/m/it/10.95 V$\T1/lmr/m/it/10.95 (+20) ,
+
+Underfull \hbox (badness 1275) in paragraph at lines 472--485
+[]\T1/lmr/m/n/10.95 (+20) (1) Since $\OML/lmm/m/it/10.95 ^^Z[]\OT1/lmr/m/n/10.9
+5 (+20) (\OML/lmm/m/it/10.95 e[]\OT1/lmr/m/n/10.95 (+20) )$ \T1/lmr/m/n/10.95 (
++20) is an idem-po-tent whose range is the good
+
+Underfull \hbox (badness 1571) in paragraph at lines 487--491
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.16. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.targetDim_-eq_-finrank_-g
+oodForms_-spaceW\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+[8] (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/ueuf.fd)
+(/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-euf.cfg) [9]
+
+LaTeX Warning: Reference `lean:SieveSystem' on page 10 undefined on input line 
+601.
+
+[10] [11]
+Overfull \hbox (4.4464pt too wide) in paragraph at lines 669--678
+[][]\T1/lmr/bx/n/10.95 (-20) Theorem 5.21 \T1/lmr/m/n/10.95 (-20) (Open cell bo
+und)\T1/lmr/bx/n/10.95 (-20) . []\T1/lmr/m/n/9 (-20) (\T1/lmr/m/sc/9 (-20) Lean
+\T1/lmr/m/n/9 (-20) : \T1/lmtt/m/n/9 BesselSystem.exists_-isOpenCellBound\T1/lm
+r/m/n/9 (-20) ;
+
+Underfull \hbox (badness 4608) in paragraph at lines 709--720
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.22 \T1/lmr/m/n/10.95 (+20) (One pair-ing
+)\T1/lmr/bx/n/10.95 (+20) . []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 (+20) Lean\T1
+/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 BesselSystem.enorm_-integral_-
+[12]
+
+LaTeX Warning: Reference `lean:IsSteep' on page 13 undefined on input line 772.
+
+
+[13]
+
+LaTeX Warning: Reference `lean:IsSteep.exists_isStationary' on page 14 undefine
+d on input line 797.
+
+
+LaTeX Warning: Reference `lean:IsStationary.period_lower_bound_of_surjective' o
+n page 14 undefined on input line 802.
+
+
+Underfull \hbox (badness 1371) in paragraph at lines 851--861
+[]$\OML/lmm/m/it/10.95 W$ \T1/lmr/m/n/10.95 (+20) is a Bessel func-tion with $\
+OML/lmm/m/it/10.95 W \OMS/lmsy/m/n/10.95 ^^C \OT1/lmr/m/n/10.95 (+20) (\OML/lmm
+/m/it/10.95 d[]c[]\OT1/lmr/m/n/10.95 (+20) ) = \OML/lmm/m/it/10.95 W$ \T1/lmr/m
+/n/10.95 (+20) (\T1/lmtt/m/n/10.95 convolve_-
+[14]
+Underfull \hbox (badness 10000) in paragraph at lines 874--883
+\T1/lmr/m/n/10.95 (+20) bound \T1/lmtt/m/n/10.95 IsBoundedMeasurable.lintegral_
+-sq_-convolve_-convolve_-le
+
+LaTeX Warning: Reference `ssec:p5-momentbounds' on page 15 undefined on input l
+ine 896.
+
+
+LaTeX Warning: Reference `ssec:p5-tools' on page 15 undefined on input line 897
+.
+
+
+Underfull \hbox (badness 1019) in paragraph at lines 907--907
+[]\T1/lmr/m/n/10.95 (+20) Table 5.1: The fields of \T1/lmtt/m/n/10.95 Filling E
+ $\U/euf/m/n/10.95 s$ \T1/lmr/m/n/10.95 (+20) (\T1/lmtt/m/n/10.95 New/Spanning/
+
+
+Underfull \hbox (badness 3000) in paragraph at lines 930--930
+[]|\T1/lmtt/m/n/10.95 piN_-mul_-star\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/10.9
+5 N_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 930--930
+\T1/lmtt/m/n/10.95 prime\T1/lmr/m/n/10.95 (+20) , \T1/lmtt/m/n/10.95 N_-split\T
+1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 933--933
+[]|\T1/lmtt/m/n/10.95 levelPrime_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 933--933
+\T1/lmtt/m/n/10.95 prime_-and_-ne\T1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 933--933
+\T1/lmtt/m/n/10.95 le_-levelPrime\T1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 935--936
+[]|\T1/lmtt/m/n/10.95 chosenPlaces_-q\T1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 935--936
+\T1/lmtt/m/n/10.95 chosenPlaces_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 935--936
+\T1/lmtt/m/n/10.95 injective\T1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 935--936
+\T1/lmtt/m/n/10.95 star_-notMem_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 935--936
+\T1/lmtt/m/n/10.95 chosenPlaces\T1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 935--936
+\T1/lmtt/m/n/10.95 card_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 942--942
+[]|\T1/lmtt/m/n/10.95 star_-deltaE\T1/lmr/m/n/10.95 (+20) ,
+[15] [16] [17]
+Underfull \hbox (badness 2600) in paragraph at lines 1015--1022
+[]$[] \OMS/lmsy/m/n/10.95 ^^T [] ^^A [][][][]$\T1/lmr/m/n/10.95 (+20) ,
+
+Underfull \hbox (badness 10000) in paragraph at lines 1041--1047
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.29. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.exists_-besselSystem\T1/lmr
+/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/Bessel/
+
+LaTeX Warning: Reference `lean:Data.exists_isSteep' on page 18 undefined on inp
+ut line 1053.
+
+
+LaTeX Warning: Reference `lean:exists_hasLocalBounds_of_isCutBessel' on page 18
+ undefined on input line 1059.
+
+[18]
+Underfull \hbox (badness 5563) in paragraph at lines 1079--1083
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.31. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.levelX_-zero_-eq_-comap\T1/
+lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/Bessel/
+[19]
+Underfull \hbox (badness 1436) in paragraph at lines 1143--1146
+\T1/lmr/m/n/10.95 (+20) with $\OML/lmm/m/it/10.95 h[] [] h[] \OMS/lmsy/m/n/10.9
+5 2 \OML/lmm/m/it/10.95 K\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 M\OT1/lm
+r/m/n/10.95 (+20) )$\T1/lmr/m/n/10.95 (+20) , and $\OT1/lmss/m/n/10.95 (+20) U[
+]\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 M\OT1/lmr/m/n/10.95 (+20) ) = \O
+T1/lmss/m/n/10.95 (+20) U[]\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 M\OT1/
+lmr/m/n/10.95 (+20) ) \OMS/lmsy/m/n/10.95 \ \OT1/lmss/m/n/10.95 (+20) U[]$
+[20]
+Underfull \hbox (badness 10000) in paragraph at lines 1193--1198
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.36. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.mem_-reducedImage_-bes
+selU_-iff_-exists_-
+
+Underfull \hbox (badness 3895) in paragraph at lines 1211--1217
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.37. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.termDisc_-pos_-or_-eq_
+-zero\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+
+Underfull \hbox (badness 1377) in paragraph at lines 1211--1217
+\T1/lmtt/m/n/9 Unfolding/Terms\T1/lmr/m/n/9 (+20) ) [][](also \T1/lmtt/m/n/9 Fi
+lling.termDisc_-eq_-zero_-iff\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+Unfolding/
+
+Underfull \hbox (badness 3471) in paragraph at lines 1243--1251
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.38. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.mem_-link_-iff_-linkIsom
+etry\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+[21]
+Underfull \hbox (badness 10000) in paragraph at lines 1287--1295
+[]\T1/lmr/m/n/10.95 (+20) By \T1/lmtt/m/n/10.95 IsResidueDomain.exists_-mul_-me
+m_-reducedPoints_-iff_-
+[22]
+Underfull \hbox (badness 3919) in paragraph at lines 1355--1363
+\T1/lmtt/m/n/9 New/Spanning/Unfolding/AmplitudeSums\T1/lmr/m/n/9 (+20) ) [][](a
+lso \T1/lmtt/m/n/9 Filling.hasSum_-amplitudeSum_-of_-
+
+LaTeX Warning: Reference `thm:p5-packing' on page 23 undefined on input line 13
+84.
+
+
+LaTeX Warning: Reference `thm:p5-covolume' on page 23 undefined on input line 1
+385.
+
+[23]
+Underfull \hbox (badness 6141) in paragraph at lines 1395--1400
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.43. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.amplitudeSum_-besselS_
+-one_-eq_-ite\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+LaTeX Warning: Reference `thm:p5-changecutoff' on page 24 undefined on input li
+ne 1404.
+
+
+LaTeX Warning: Reference `thm:p5-covolume' on page 24 undefined on input line 1
+407.
+
+
+LaTeX Warning: Reference `lean:Filling.secondMoment' on page 24 undefined on in
+put line 1430.
+
+
+LaTeX Warning: Reference `thm:p5-identityblock' on page 24 undefined on input l
+ine 1435.
+
+[24]
+Overfull \hbox (2.0613pt too wide) in paragraph at lines 1440--1450
+[][]\T1/lmr/m/n/9 (-20) (also \T1/lmtt/m/n/9 Filling.fixer\T1/lmr/m/n/9 (-20) ;
+ \T1/lmtt/m/n/9 New/Spanning/Unfolding/Climbing\T1/lmr/m/n/9 (-20) )  [](also \
+T1/lmtt/m/n/9 Filling.IsOpenElement\T1/lmr/m/n/9 (-20) ;
+
+LaTeX Warning: Reference `thm:p5-changecutoff' on page 25 undefined on input li
+ne 1480.
+
+
+Underfull \hbox (badness 5563) in paragraph at lines 1487--1500
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.46. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.meetNorm_-le_-genIndex_-
+det\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+
+Underfull \vbox (badness 1902) has occurred while \output is active [25]
+Underfull \hbox (badness 1571) in paragraph at lines 1508--1513
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.47. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.card_-reducedImage_-be
+sselS\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+
+Underfull \hbox (badness 1226) in paragraph at lines 1516--1521
+\T1/lmr/m/n/10.95 (+20) (\T1/lmtt/m/n/10.95 mem_-reducedImage_-besselU\T1/lmr/m
+/n/10.95 (+20) ) and has $\OML/lmm/m/it/10.95 M[]$ \T1/lmr/m/n/10.95 (+20) el-e
+-ments (\T1/lmtt/m/n/10.95 card_-
+
+Underfull \hbox (badness 2990) in paragraph at lines 1534--1543
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.49 \T1/lmr/m/n/10.95 (+20) (Ex-pan-sion 
+of the squares)\T1/lmr/bx/n/10.95 (+20) . []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9
+ (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.sqrt_-
+
+LaTeX Warning: Reference `lem:p5-notagree' on page 26 undefined on input line 1
+552.
+
+
+LaTeX Warning: Reference `thm:p5-changecutoff' on page 26 undefined on input li
+ne 1555.
+
+
+LaTeX Warning: Reference `lean:secondMoment_remainingTerms_le' on page 26 undef
+ined on input line 1556.
+
+
+Underfull \hbox (badness 1142) in paragraph at lines 1550--1559
+\T1/lmr/m/n/10.95 (+20) (\T1/lmtt/m/n/10.95 AvoidsScalarCosets.amplitudeSum_-co
+mpl_-besselS_-eq\T1/lmr/m/n/10.95 (+20) ; the terms at
+
+LaTeX Warning: Reference `lean:linkSecondMoment_le_of_le_meetNorm' on page 26 u
+ndefined on input line 1573.
+
+
+LaTeX Warning: Reference `thm:p5-squares' on page 26 undefined on input line 15
+78.
+
+[26]
+
+LaTeX Warning: Reference `lean:linkSecondMoment_isOpenElement_le' on page 27 un
+defined on input line 1607.
+
+
+Underfull \hbox (badness 2253) in paragraph at lines 1621--1629
+\T1/lmtt/m/n/9 one_-sq_-le\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/Unf
+olding/Moments\T1/lmr/m/n/9 (+20) ) [][](also \T1/lmtt/m/n/9 Filling.HasAmplitu
+deBlocks.
+
+LaTeX Warning: Reference `thm:p5-nearbessel' on page 27 undefined on input line
+ 1646.
+
+
+LaTeX Warning: Reference `thm:p5-summoment' on page 27 undefined on input line 
+1649.
+
+
+Underfull \hbox (badness 2359) in paragraph at lines 1638--1650
+\OML/lmm/m/it/10.95 P[] \OT1/lmr/m/n/10.95 (+20) = \OML/lmm/m/it/10.95 P[]r[]\O
+T1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 t\OT1/lmr/m/n/10.95 (+20) )$ \T1/lm
+r/m/n/10.95 (+20) (\T1/lmtt/m/n/10.95 HasAmplitudeBlocks.adjoint_-comp_-rep_-mu
+l_-right\T1/lmr/m/n/10.95 (+20) );
+[27]
+Underfull \hbox (badness 10000) in paragraph at lines 1652--1659
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.54. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.sum_-norm_-reducedChar
+Mean_-sq_-le\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+LaTeX Warning: Reference `thm:p5-blocks-sum' on page 28 undefined on input line
+ 1674.
+
+
+Underfull \hbox (badness 1147) in paragraph at lines 1670--1681
+\T1/lmr/m/n/10.95 (+20) and \T1/lmtt/m/n/10.95 isNearIsometry_-of_-hilbertSchmi
+dtNorm_-le\T1/lmr/m/n/10.95 (+20) , $\OML/lmm/m/it/10.95 P$ \T1/lmr/m/n/10.95 (
++20) is a near isom-
+
+Underfull \hbox (badness 1509) in paragraph at lines 1701--1709
+\T1/lmr/m/n/10.95 (+20) age of $\OML/lmm/m/it/10.95 g[]$ \T1/lmr/m/n/10.95 (+20
+) in $\OML/lmm/m/it/10.95 G[]$ \T1/lmr/m/n/10.95 (+20) (\T1/lmtt/m/n/10.95 X.re
+alHomeomorph\T1/lmr/m/n/10.95 (+20) ), if $\OML/lmm/m/it/10.95 g[]$ \T1/lmr/m/n
+/10.95 (+20) lies in the coset of
+
+Underfull \hbox (badness 2351) in paragraph at lines 1701--1709
+\T1/lmr/m/n/10.95 (+20) the prin-ci-pal level $\OML/lmm/m/it/10.95 J$ \T1/lmr/m
+/n/10.95 (+20) of $\OML/lmm/m/it/10.95 V$ \T1/lmr/m/n/10.95 (+20) (\T1/lmtt/m/n
+/10.95 S.stdPrincipalLevel\T1/lmr/m/n/10.95 (+20) ) de-ter-mined by
+[28]
+Underfull \hbox (badness 1590) in paragraph at lines 1722--1727
+\T1/lmr/m/n/10.95 (+20) The li-brary state-ment \T1/lmtt/m/n/10.95 integral_-qu
+otMeasure_-tsum_-eq \T1/lmr/m/n/10.95 (+20) (\T1/lmtt/m/n/10.95 Lib/Adelic/
+
+LaTeX Warning: Reference `thm:p5-unfoldseries' on page 29 undefined on input li
+ne 1752.
+
+
+Underfull \hbox (badness 3895) in paragraph at lines 1760--1765
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.58. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.Fits.exists_-besselFn_
+-eq_-integral\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+[29]
+Underfull \hbox (badness 10000) in paragraph at lines 1784--1790
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.59. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.filling_-fits\T1/lmr/m/n/9 
+(+20) ; \T1/lmtt/m/n/9 New/Spanning/Unfolding/
+
+Underfull \hbox (badness 1077) in paragraph at lines 1784--1790
+\T1/lmtt/m/n/9 FillingAdmissible\T1/lmr/m/n/9 (+20) ) [][] \T1/lmr/m/it/10.95 (
++20) For the data $\OML/lmm/m/it/10.95 D$\T1/lmr/m/it/10.95 (+20) , the fill-in
+g $\OML/lmm/m/it/10.95 D:[]$ \T1/lmr/m/it/10.95 (+20) fits $\OML/lmm/m/it/10.95
+ Y[]$\T1/lmr/m/it/10.95 (+20) , the
+
+Underfull \hbox (badness 1152) in paragraph at lines 1801--1807
+[]\T1/lmr/m/n/10.95 (+20) For a fit $\OML/lmm/m/it/10.95 X$ \T1/lmr/m/n/10.95 (
++20) the file \T1/lmtt/m/n/10.95 PoincareSeries \T1/lmr/m/n/10.95 (+20) de-fine
+s the iso-mor-phism \T1/lmtt/m/n/10.95 X.
+
+Underfull \hbox (badness 2088) in paragraph at lines 1808--1819
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.60. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.Fits.exists_-integral_
+-poincareSeries_-eq_-
+[30]
+
+LaTeX Warning: Reference `thm:p5-besselformula' on page 31 undefined on input l
+ine 1829.
+
+
+LaTeX Warning: Reference `thm:p5-seriesperiod' on page 31 undefined on input li
+ne 1843.
+
+
+LaTeX Warning: Reference `lean:Data.poincareAt' on page 31 undefined on input l
+ine 1850.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1854--1858
+[][]\T1/lmr/bx/n/10.95 (+20) Theorem 5.63. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/
+9 (+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Data.poincare_-eq_-poincareMap
+_-comp\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+Underfull \hbox (badness 10000) in paragraph at lines 1854--1858
+\T1/lmtt/m/n/9 Spanning/Unfolding/SeriesPeriod\T1/lmr/m/n/9 (+20) ) [][] \T1/lm
+r/m/it/10.95 (+20) For the data $\OML/lmm/m/it/10.95 D$\T1/lmr/m/it/10.95 (+20)
+ : $\OMS/lmsy/m/n/10.95 P \OT1/lmr/m/n/10.95 (+20) =
+
+LaTeX Warning: Reference `ch:p5-besselpoint' on page 31 undefined on input line
+ 1861.
+
+
+LaTeX Warning: Reference `thm:p5-period' on page 31 undefined on input line 186
+2.
+
+
+LaTeX Warning: Reference `lem:p5-fits' on page 31 undefined on input line 1863.
+
+
+
+LaTeX Warning: Reference `lean:inner_poincareAt' on page 31 undefined on input 
+line 1865.
+
+
+LaTeX Warning: Reference `thm:p5-period' on page 31 undefined on input line 186
+6.
+
+
+LaTeX Warning: Reference `lem:p5-linklattice' on page 31 undefined on input lin
+e 1889.
+
+
+LaTeX Warning: Reference `lem:p5-orbit' on page 31 undefined on input line 1892
+.
+
+
+LaTeX Warning: Reference `lem:p5-onereal' on page 31 undefined on input line 18
+93.
+
+
+Underfull \hbox (badness 1226) in paragraph at lines 1875--1894
+ \T1/lmr/m/n/10.95 (+20) 5.8.\T1/lmr/bx/n/10.95 (+20) First tools for the re-ma
+in-ing terms.[][] \T1/lmr/m/n/10.95 (+20) Twelve files of \T1/lmtt/m/n/10.95 Ne
+w/
+
+Underfull \hbox (badness 1028) in paragraph at lines 1875--1894
+\T1/lmtt/m/n/10.95 Spanning/RemainingTerms \T1/lmr/m/n/10.95 (+20) pre-pare the
+ bound of Part 6 for the re-
+[31]
+Underfull \hbox (badness 10000) in paragraph at lines 1895--1905
+\T1/lmtt/m/n/9 RemainingTerms/SiegelLemma\T1/lmr/m/n/9 (+20) ) [][](also \T1/lm
+tt/m/n/9 Filling.tsum_-sublatticeDiscriminant_-inv_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 1929--1934
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.66. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.HasCellRank.maxGauge_-eq
+\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+[32]
+Underfull \hbox (badness 3919) in paragraph at lines 1986--1995
+\T1/lmtt/m/n/9 Spanning/RemainingTerms/SchurTest\T1/lmr/m/n/9 (+20) ) [][](also
+ \T1/lmtt/m/n/9 Filling.lintegral_-boxCutoff_-le_-of_-
+
+Underfull \hbox (badness 10000) in paragraph at lines 1995--2000
+[]\OT1/lmr/m/n/10.95 (+20) (\OML/lmm/m/it/10.95 c[]; c; ^^M[]; q\OT1/lmr/m/n/10
+.95 (+20) )$\T1/lmr/m/it/10.95 (+20) , where $[]\OT1/lmr/m/n/10.95 (+20) (\OML/
+lmm/m/it/10.95 c; c[]; ^^M; q\OT1/lmr/m/n/10.95 (+20) ) =
+[33]
+
+LaTeX Warning: Reference `lem:p5-gauge' on page 34 undefined on input line 2026
+.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2021--2028
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.72. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.prod_-pairingBoundSq_-le
+\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/Spanning/
+
+Underfull \hbox (badness 3471) in paragraph at lines 2034--2045
+[][]\T1/lmr/bx/n/10.95 (+20) Lemma 5.73. []\T1/lmr/m/n/9 (+20) (\T1/lmr/m/sc/9 
+(+20) Lean\T1/lmr/m/n/9 (+20) : \T1/lmtt/m/n/9 Filling.exists_-hasLevelLifts_-l
+inkDiscSq_-le\T1/lmr/m/n/9 (+20) ; \T1/lmtt/m/n/9 New/
+
+LaTeX Warning: Reference `lem:p5-schurtest' on page 34 undefined on input line 
+2049.
+
+
+LaTeX Warning: Reference `thm:p5-covolume' on page 34 undefined on input line 2
+050.
+
+
+LaTeX Warning: Reference `lem:p5-linklattice' on page 34 undefined on input lin
+e 2050.
+
+
+LaTeX Warning: Reference `def:p5-poincare' on page 34 undefined on input line 2
+054.
+
+
+LaTeX Warning: Reference `ch:p5-besselpoint' on page 34 undefined on input line
+ 2054.
+
+
+LaTeX Warning: Reference `def:p5-climbing' on page 34 undefined on input line 2
+059.
+
+
+LaTeX Warning: Reference `def:p5-remaining' on page 34 undefined on input line 
+2059.
+
+
+LaTeX Warning: Reference `thm:p5-changecutoff' on page 34 undefined on input li
+ne 2060.
+
+
+LaTeX Warning: Reference `lean:Filling.mem_reducedImage_besselU_iff_exists_term
+sOver' on page 34 undefined on input line 2061.
+
+
+LaTeX Warning: Reference `ssec:p5-tools' on page 34 undefined on input line 206
+2.
+
+) [34] (build-p05/wrap.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `wrap.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)</usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/amsfonts/euler/eufm10.pfb></usr/local/texlive/2026/
+texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2026/texmf-dist
+/fonts/type1/public/lm/lmbx8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type
+1/public/lm/lmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
+lm/lmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.
+pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi6.pfb></usr/l
+ocal/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/local/texliv
+e/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texm
+f-dist/fonts/type1/public/lm/lmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts
+/type1/public/lm/lmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
+c/lm/lmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmri10.
+pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmss10.pfb></usr/
+local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmss8.pfb></usr/local/texli
+ve/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2026/te
+xmf-dist/fonts/type1/public/lm/lmsy6.pfb></usr/local/texlive/2026/texmf-dist/fo
+nts/type1/public/lm/lmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/p
+ublic/lm/lmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/l
+mtt8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></
+usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtti10.pfb></usr/local
+/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/l
+ocal/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></u
+sr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb>
+
+Output written on build-p05/wrap.pdf (34 pages, 644729 bytes).
+Transcript written on build-p05/wrap.log.

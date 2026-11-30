@@ -1,0 +1,16 @@
+LABEL grh-leanchecker-fromexport
+CWD /work/grh-lean/grh
+CMD leanchecker --from-export /checkers/exports/grh.ndjson
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T03:36:32Z
+----- output
+Lean default kernel accepts the solution
+----- end
+EXIT 0
+END 2026-11-30T04:16:55Z
+WALL_SECONDS 2422.6
+CGROUP_MEMORY_PEAK_BYTES 6632685568
+CGROUP_FINAL_anon 1204224
+CGROUP_FINAL_file 188416
+CPU_USAGE usage_usec 2412319432
+UNIT rh-grh-leanchecker-fromexport-1130033632 systemd_MemoryPeak=16707584

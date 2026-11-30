@@ -1,0 +1,26 @@
+A1   gamma_p = eps_p sum_{e in I_p} p^-e  (4 d, primes < 60, exact)               ok
+A2   rho_p = sum_e (1+chi(p^e))/2 p^-e    (same range, exact)                     ok
+A3   Lambda - Lambda_K/2 = eps_p [e in I_p] log p  (e <= 8, exact)                ok
+B    eps sum_{e in I0} sum_tau ded = gamma_p B - pd  (18 random diagrams, exact, tail<7.8e-15  ok
+     truncation e <= 40; last sample: pd = 7619.4872, gamma_p B = 8499.6786)
+C    model exp(c Gamma_e): v(jet) = gamma_p B - eps_p min(y/p^e, kappa) + O(digit sums) max dev 2.000  ok
+D    d=7: L(1,chi)=pi h/sqrt d; L'/L(1,chi)=0.0156356899937; c_1=-1.56157997491 diff-quot 2.0e-13, R_1(2e5)=0.000139  ok
+D    d=23: L(1,chi)=pi h/sqrt d; L'/L(1,chi)=-0.422120948038; c_1=-1.99933661294 diff-quot 2.2e-13, R_1(2e5)=0.000309  ok
+D    d=31: L(1,chi)=pi h/sqrt d; L'/L(1,chi)=-0.451157152122; c_1=-2.02837281702 diff-quot 4.8e-13, R_1(2e5)=-0.00105  ok
+E    jetSize(y) - s_fin(y;kappa) = -kappa g(log(y/kappa)) + y log(kappa M rd/2pi) + mu(y) max|diff| 1.2e-35  ok
+     d=7 y=3000 kappa=30: height 58330.2985076, ladder term -kappa g = -21.646033, mu(y) = 4.9221501
+     d=7 y=20000 kappa=7: height 506880.779449, ladder term -kappa g = -27.700443, mu(y) = 5.8706865
+     d=7 y=20000 kappa=2500: height 350919.659845, ladder term -kappa g = -4321.1527, mu(y) = 5.8706865
+     d=7 y=517 kappa=517: height 3998.22471398, ladder term -kappa g = -807.33685, mu(y) = 4.0431212
+F    d=7 y=3000 kappa=30: sum_p h_p log p + y log(M/Omega) = jetSize - s_fin    diff 7.52e-37  ok
+     local terms h_p < 0 at 8 of 430 primes (least: h_3 = -604.22); non-split part 2571.7793, split part 9299.8289, y log(1/Omega) = 4946.5307
+F    d=23 y=20000 kappa=7: sum_p h_p log p + y log(M/Omega) = jetSize - s_fin   diff 0.0  ok
+     local terms h_p < 0 at 118 of 2262 primes (least: h_5 = -3293.00); non-split part -29969.431, split part 88757.814, y log(1/Omega) = 24221.739
+G    d=7 q1=24 f=8 #Phi_a=2 #Phi_b=2: (H); excess equality; ladder form of sum s_fin(kappa_tau,tau) 0.0 4.7e-38 0.0  ok
+     Arch = 36579.69215, Fin = 2718.233375, Arch - Fin = 33861.45878
+G    d=23 q1=120 f=32 #Phi_a=8 #Phi_b=4: (H); excess equality; ladder form of sum s_fin(kappa_tau,tau) 7.5e-37 2.4e-38 3.7e-40  ok
+     Arch = 46920.52165, Fin = 3667.266967, Arch - Fin = 43253.25468
+G    d=31 q1=48 f=16 #Phi_a=2 #Phi_b=2: (H); excess equality; ladder form of sum s_fin(kappa_tau,tau) 0.0 0.0 0.0  ok
+     Arch = 51323.52145, Fin = 3302.541389, Arch - Fin = 48020.98006
+
+14 checks, 0 failed

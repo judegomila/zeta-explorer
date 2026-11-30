@@ -1,0 +1,2336 @@
+% p07.tex -- Part P7, Lower bound: the determinant.
+% Units G035-G040 (folder New/Determinant, 33 files, 21,707 lines).
+% Labels: sec:p7 is set by main.tex; own labels begin with <type>:p7-.
+\begingroup\sloppy % long Lean names: no overfull lines; the group ends at the end of the file
+
+This part covers the folder \leanfile{New/Determinant} (33 files, 21{,}707 lines). It states
+Theorem~C (\leanname{Data.integral_forms_long}) and gives its derivation from four inputs: a
+family of twists with small ratios for which the quotients of the lift determinants have a bounded
+height (taken from P8 and P9), auxiliary forms that span the target forms
+(Subsection~\ref{ssec:p7-aux}), the factorization of the chain determinant $\Zdet{\tw}/\Zdet{1}$
+into the quotients $\Zj{j}{\tw}/\Zj{j}{1}$ and ratios of Hecke values
+(Subsection~\ref{ssec:p7-chain}), and the inequality for twisted lattices of P1. The tools are the
+lift of a descent pair with its adjoint (Subsection~\ref{ssec:p7-lift}), an exchange identity for
+theta integrals of complementary rank (Subsection~\ref{ssec:p7-exchange}) and its finite forms
+(Subsection~\ref{ssec:p7-square}). The part exports the definitions of regular families, of the
+lift $\Wsp{j}\to\Vsp{j}$ and of the two determinants, the map $\Th{\tw}$, the injectivity of the
+chain, the exchange identity and Theorem~C.
+
+\medskip\noindent\textit{Taken from other parts.} From P1: heights (\leanref{HeightLe}) with the
+rules \leanref{HeightLe.mul}, \leanref{HeightLe.prod}, \leanref{HeightLe.pow},
+\leanref{HeightLe.mono}; the inequality \leanref{TwistedLattice.covolume_add_index_nonneg}; the
+target lattice \leanref{Data.targetLattice}; the amounts $\hmain$, $\hdir$; the size
+mechanism~\LOG. From P2: pairs (\leanref{Data.CriticalPair}), chosen places. From P3: descent pairs
+(\leanref{DescentPair}, \leanref{Data.descentPair}), the spaces $\Ysp{j}$, $\Wsp{j}$, forms of
+principal level, good forms, target forms, the chain \leanref{Data.lowerChainAtLevel}. From P4:
+\leanref{Data.goodProjTranslate_mem_integralForms}, \leanref{Data.normSqAt_goodProjTranslate_le},
+short forms (\leanref{IsShort}). From P5: the eigen-parts of the Hecke operators away from the
+level. From P8: \leanref{Data.heightLe_liftDeterminant_ratio}. From P9:
+\leanref{exists_isRegularFamily}. From P10:
+\leanref{DiscreteSeries.IsSteep.exists_volume_le_mul_norm_integral_dsCoeff}. From the inputs:
+\leanref{rallis_inner_product_cosetTerm} and the notions of \leanfile{Lib} glossed where they
+occur.
+
+\medskip\noindent\textit{Conventions.} $\Dat$ is the data, $\fE$ its field, $m,k,r,t,f,a$ its
+natural numbers ($t=5r$), $x,\xone,b$ its real numbers, $\dimT$ the dimension of the target forms.
+A twist is written $\tw$; an $m$-fold twist has the set of places $Q$ and the norm $\NmQ$
+(\leanname{normQ}), and $\tw^{n}$ is \leanname{ϑ.pow n} (character and tame part raised to the
+power $n$, the same $Q$). A family of $m$-fold twists is a map $\theta\colon\io\mapsto\theta_\io$
+on the pairs $\io=(\ell,\C\simeq\Qlbar)$ (\leanname{PrimePadicIso}). $S$ is the set of chosen
+places of $\fE$, $\upsilon$ the restriction \leanname{upsilonU1} of the splitting character of
+the Weil data to the norm-one ideles, $\muz{j}$ the untwisted character of the $j$-th lift,
+$\chiMloc$ the local character \leanname{D.chiMLocal}. Inner products are conjugate-linear in the
+first argument. Natural-number subtraction is truncated, $1/0=0$, and a Bochner integral of a
+non-integrable function is $0$; these conventions are repeated only where they change a statement.
+
+% ---------------------------------------------------------------------
+\subsection{Pairs, ratios, regular families; Theorem C}\label{ssec:p7-twist}
+% ---------------------------------------------------------------------
+
+File \leanfile{New/Determinant/Twist/FitTwists} (235 lines): the ratio of twisted to untwisted
+Hecke $L$-values, main pairs and regular families of twists. File
+\leanfile{New/Determinant/Twist/LongForms} (250 lines): Theorem~C.
+
+A pair $\mathfrak p=(\nu,z)$ of $\Dat$ (\leanref{Data.CriticalPair}) has a character $\nu$ of
+$\Un(1)(\A)$ of weight $-c$, $c\colon\PhiE\to\N$ (\leanname{negWeight}), a tame part, and a natural
+number $1\le z\le t$. For a character $\mu$ and a set $A$ of finite places, $L^{A}(\mu,\cdot)\colon
+\R\to\C$ is \leanname{μ.L A} (\leanfile{Lib/ClassField/Avatar/HeckeBaseChange}); \notread{it is
+the Euler product of the Hecke character $u\mapsto\mu(u/\bar u)$ without the factors at $A$ and at
+the conjugates of $A$.}
+
+\begin{definition}\lean{Data.CriticalPair.ratio}{New/Determinant/Twist/FitTwists}\label{lean:CriticalPair.ratio}\label{def:p7-ratio}
+\leanalso{Data.CriticalPair.IsRamified}{New/Determinant/Twist/FitTwists}\label{lean:CriticalPair.IsRamified}
+\leanalso{Data.CriticalPair.IsMainPair}{New/Determinant/Twist/FitTwists}\label{lean:CriticalPair.IsMainPair}
+Let $\mathfrak p=(\nu,z)$ be a pair of $\Dat$.
+\begin{enumerate}
+\item For a tame character $\tw$ with set of places $Q$ and a sign $s\in\{\pm1\}$ (default $s=1$),
+\[
+  \text{\leanname{𝔭.ratio}}\,\tw\,s
+  =\frac{\norm{L^{S\cup Q}\bigl((\nu\,\tw^{s})^{-1},z\bigr)}}{\norm{L^{S}\bigl(\nu^{-1},z\bigr)}}\in\C ,
+\]
+the quotient of two real numbers, cast to $\C$; it is $0$ if the denominator is $0$.
+\item $\mathfrak p$ is \emph{ramified} if for every finite place $w$ of $\fE$ the tame part of
+$\mathfrak p$ at $w$ is nontrivial if and only if $w$ is a chosen place.
+\item $\mathfrak p$ is a \emph{main pair for} $j\in\N$ if: (i) the type
+$(\mathrm{Fin}\,12\oplus\mathrm{Fin}\,4\oplus\mathrm{Fin}\,4)\oplus\mathrm{Fin}(2z-20)$ has $2z$
+elements and $2\le z$ (with the truncated subtraction the first clause holds exactly when
+$z\ge10$); (ii) $m<z\le r$; (iii) $1\le j\le m$; (iv) the tame part of $\mathfrak p$ is
+$\chiMloc^{\,j}$; (v) $c(v)\le\wtj{j}(v)$ and (vi) $\wtj{j}(v)+r\le c(v)+t$ for every $v\in\PhiE$.
+\end{enumerate}
+\end{definition}
+
+A main pair for $j$ is ramified (\leanname{CriticalPair.IsMainPair.isRamified}; by (iii), (iv)
+and the fact that $\chiMloc^{\,n}$ is nontrivial exactly at the chosen places for
+$0<\abs{n}\le 8m$).
+
+\begin{definition}\lean{Data.goodLift}{New/Determinant/Twist/FitTwists}\label{lean:goodLift}\label{def:p7-budget}
+\leanalso{Data.denominatorBudget}{New/Determinant/Twist/FitTwists}
+For a tame character $\tw$ and $j\in\N$, \leanname{D.goodLift ϑ j} is the composite of the
+inclusion of the good forms on $\Wsp{j}$ into the forms of principal level with the lift
+\leanname{D.singleLift ϑ j} of Definition~\ref{lean:Data.singleLift}; it is a linear map from the
+good forms on $\Wsp{j}$ to \leanname{(D.descentPair ϑ j).FormV}, and it is $0$ unless $1\le j\le m$.
+The \emph{denominator budget} is the real number $\budget$.
+\end{definition}
+
+\begin{definition}\lean{Data.ClearsProjection}{New/Determinant/Twist/FitTwists}\label{def:p7-denominators}
+\leanalso{Data.HasDenominatorsLe}{New/Determinant/Twist/FitTwists}
+\leanalso{Data.IsDenominatorBound}{New/Determinant/Twist/FitTwists}
+\leanalso{Data.IsNegligible}{New/Determinant/Twist/FitTwists}
+Let $\ell$ be a prime, $\io\colon\C\simeq\Qlbar$ a ring isomorphism with its $\ell$-adic place,
+$\tw$ a twist, $j\in\N$ and $\beta\in\R$. Write $R$ for the range of \leanname{D.goodLift ϑ j}
+and $\mathrm{pr}_R$ for the orthogonal projection onto $R$.
+\begin{enumerate}
+\item \leanname{D.ClearsProjection ι ϑ j β}: there is a $\C$-linear endomorphism $\Lambda$ of $R$
+with $\exp\bigl(-\dim_\C R\cdot(r\beta)\bigr)\le\norm{\io(\det\Lambda)}$ such that for every form
+$y$ of \leanname{(D.descentPair ϑ j).FormV} that is integral at the place of $\io$ and orthogonal
+to the false lifts in the sense \leanname{IsOrthogonalToFalseLifts D.e₀} $R^{\perp}$ $y$
+(\leanfile{New/OneLift/TestedForms}), the form $\Lambda(\mathrm{pr}_R\,y)$ is integral at that
+place.
+\item \leanname{D.HasDenominatorsLe ι ϑ j β}: (i) \leanname{D.ClearsProjection ι ϑ j β}; and (ii) for
+every main pair $\mathfrak p$ for $j$, with $X$ the data \leanname{𝔭.lValueData} of
+$\mathfrak p$ and $\tw$ (P8), $\Lambda_X$ the line spanned by \leanname{X.trivialLift} and
+$\mathrm{pr}$ the orthogonal projection onto it, and for all $\Xi,\Xi'$ with
+\leanname{X.descentPair.IsTestForm ℓ}: $\norm{\io\inner{\mathrm{pr}\,\Xi}{\mathrm{pr}\,\Xi'}}\le e^{\beta}$.
+\item For a family $\theta$ of $m$-fold twists, $1\le j\le m$ and $\beta\colon\N\to\R$,
+\leanname{D.IsDenominatorBound θ j β}: (i) $\sum_{\ell\in T}\beta_\ell\le\budget$ for every finite
+set $T$ of primes; (ii) for every $\io$ with prime $\ell$, \leanname{D.HasDenominatorsLe} holds for
+$\io$, the twist $\theta_\io^{\,j}$ (\leanname{powTwist}), $j$ and $\beta_\ell$. No sign
+condition is put on $\beta$.
+\item For $C\in\N$ and $e\colon\N\to\R$, \leanname{D.IsNegligible C e}: $0\le e_\ell$ for every natural
+number $\ell$, and $\sum_{\ell\in T}e_\ell\log\ell\le x^{C}$ for every finite set $T$ of primes.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\lean{Data.HasSmallRatios}{New/Determinant/Twist/FitTwists}\label{def:p7-regular}
+\leanalso{Data.IsRegularFamily}{New/Determinant/Twist/FitTwists}
+A family $\theta$ of $m$-fold twists \emph{has small ratios} if
+\begin{enumerate}
+\item for every $\io$, the prime of $\io$ is coprime to $\NmQ(\theta_\io)$; and
+\item for every $1\le j\le m$, every ramified pair $\mathfrak p$ and every sign $s\in\{\pm1\}$,
+the family $\io\mapsto\bigl(\text{\leanname{𝔭.ratio}}\,(\theta_\io^{\,j})\,s\bigr)^{-1}$ has height
+at most $\xone$.
+\end{enumerate}
+The family is \emph{regular} if it has small ratios and for every $1\le j\le m$ there exists
+$\beta\colon\N\to\R$ with \leanname{D.IsDenominatorBound θ j β}.
+\end{definition}
+
+\begin{remark}
+The head note of the file speaks of ``ratios of $L$-values of small height''. The Lean field
+bounds the height of the \emph{inverses} of the ratios, for both signs, and only for ramified
+pairs.
+\end{remark}
+
+\begin{definition}\lean{Data.IsAuxiliaryForm}{New/Determinant/Twist/LongForms}\label{def:p7-auxform}
+Let $\gamma$ be a function from the $m$-fold twists to $\C$ and $y$ a target form. Then $y$ is
+an \emph{auxiliary form for} $\gamma$ if
+\begin{enumerate}
+\item for every $\io$ and every $m$-fold twist $\tw$ such that the prime of $\io$ is coprime to
+$\NmQ(\tw)$, the form $\gamma_\tw\cdot\Th{\tw}y$ is integral at the place of $\io$; and
+\item for every ring automorphism $\sigma$ of $\C$, $\nsq{\Th{1}y}{\sigma}\le\exp(2\xone^{2}b^{2})$.
+\end{enumerate}
+\end{definition}
+
+Here $\Th{\tw}$ is the chain restricted to the target forms (Definition~\ref{lean:Data.Θ}). The
+ratios $\text{\leanname{D.turnRatio}}\ i\ j\ \tw$ and $q_{i,j}(\tw)=\text{\leanname{D.quotientRatio}}\
+i\ j\ \tw$ are those of Definition~\ref{def:p7-moduli}; they are nonnegative real numbers, equal to
+$1$ at the trivial twist.
+
+\begin{proposition}\lean{Data.exists_span_isAuxiliaryForm_eq_top}{New/Determinant/Twist/LongForms}\label{prop:p7-aux-span}
+There exist an integer $e$ and a function $\gamma$ from the $m$-fold twists to $\C$ such that
+\textup{(i)} $\gamma_\tw\ne0$ for all $\tw$; \textup{(ii)} $\gamma_1=1$; \textup{(iii)} for all
+$\tw$,
+\[
+  \norm{\gamma_\tw}=\NmQ(\tw)^{e/2}\cdot\prod_{i=0}^{m-1}\prod_{j=0}^{m-1}\text{\leanname{D.turnRatio}}\ i\ j\ \tw
+\]
+(a real power with the real exponent $e/2$); \textup{(iv)} the target forms that are auxiliary for
+$\gamma$ span the space of target forms over $\C$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lean:Data.exists_span_short_lifts_eq_top} gives $c$ from the $m$-fold twists to
+$\C^{\times}$, with absolute value $F=\prod_{i<m}\prod_{j<m}\text{\leanname{turnRatio}}\ i\ j$ up to
+a norm power (Definition~\ref{def:p7-moduli}), and a spanning set of forms of principal level on
+$\Ysp{0}$. Since $F(1)=1$ and $F\ge0$ (\leanname{IsRamifiedRatio.apply_one},
+\leanname{IsRamifiedRatio.nonneg}, Table~\ref{tab:p7-moduli}),
+\leanname{HasAbsUpToNormPower.exists_norm_div_eq} gives $e$ with
+$\norm{c_\tw/c_1}=\NmQ^{e/2}F(\tw)$. Put $\gamma_\tw=c_\tw/c_1$; (i) and (ii) are immediate. For
+(iv), the operator \leanname{D.goodProjTranslate 1} ($\abs{\Gbar}$ times the projection $\ez$)
+maps the forms of principal level on $\Ysp{0}$ onto the target forms, so it maps the spanning set
+to a spanning set. Each image is auxiliary: integrality by
+Theorem~\leanref{Data.goodProjTranslate_mem_integralForms}, and the norm by
+Theorem~\leanref{Data.normSqAt_goodProjTranslate_le}, which gives the bound
+$\exp(x^{99}+x^{202}b^{2})$, together with $x^{99}+x^{202}b^{2}\le2\xone^{2}b^{2}$ \LOG.
+\end{proof}
+
+\begin{lemma}\lean{Data.HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio}{New/Determinant/Twist/LongForms}\label{lem:p7-turn-height}
+Let $\theta$ be a family of $m$-fold twists with small ratios and $e$ an integer. Then the family
+$\io\mapsto\bigl(\NmQ(\theta_\io)^{e/2}\prod_{i<m}\prod_{j<m}\text{\leanname{D.turnRatio}}\ i\ j\
+\theta_\io\bigr)^{-1}$ (a real number cast to $\C$, then inverted) has height at most
+$m\cdot m\cdot(t\cdot\xone)$.
+\end{lemma}
+
+\begin{proof}
+Theorem~\ref{lean:Data.HasSmallRatios.heightLe_inv_rpow_mul_prod} for the index set
+$\{0,\dots,m-1\}^{2}$; each \leanname{turnRatio i j} is a ramified ratio
+(\leanname{isRamifiedRatio_turnRatio_of_mem}, \leanfile{New/Determinant/AuxiliaryForms/Turns}).
+\end{proof}
+
+\begin{lemma}\lean{Data.mul_completion_cost_le}{New/Determinant/Twist/LongForms}\label{lem:p7-completion}
+Let $n,n'\in\N$ with $(1-4/b^{2})\cdot\dimT\le n$ and $\dimT=n+n'$. Then
+$n'\,(2\xone^{2}b^{2}+b)\le\dimT\cdot b$.
+\end{lemma}
+
+\begin{proof}
+The hypotheses give $n'\le(4/b^{2})\dimT$; hence
+$n'(2\xone^{2}b^{2}+b)\le\dimT\cdot4(2\xone^{2}+b^{-1})\le\dimT\cdot b$, since
+$4(2\xone^{2}+b^{-1})\le b$ \LOG{} (by the scale inequality between $\xone$ and $b$).
+\end{proof}
+
+\begin{theorem}\lean{Data.exists_hasSmallRatios_heightLe_liftDeterminant_div}{New/Determinant/Twist/LongForms}\label{thm:p7-single-height}
+There exists a family $\theta$ of $m$-fold twists with small ratios such that for every
+$1\le j\le m$ the family $\io\mapsto\Zj{j}{1}/\Zj{j}{\theta_\io}$ has height at most
+\[
+  \dimT\cdot\Bigl(\frac{f\,a\,(\logb)^{4}}{m}-k\,\hdir\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~\leanref{exists_isRegularFamily} gives a regular family; it has small ratios by
+Definition~\ref{def:p7-regular}. Theorem~\leanref{Data.heightLe_liftDeterminant_ratio} bounds the
+height of $\io\mapsto\Zj{j}{1}/\Zj{j}{\theta_\io}$ for a regular family by
+$\dimT\cdot\bigl(k\cdot(\logb\cdot\beta_0-\hdir)\bigr)$ with $\beta_0$ the denominator budget, and
+$k\cdot\logb\cdot\beta_0=f\,a\,(\logb)^{4}/m$ because $k\ne0$.
+\end{proof}
+
+\begin{lemma}\lean{Data.exists_chainDeterminant_one_div_eq}{New/Determinant/Twist/LongForms}\label{lem:p7-chain-height}
+\leanalso{Data.heightLe_chainDeterminant_one_div}{New/Determinant/Twist/LongForms}
+\begin{enumerate}
+\item There exists an integer $e$ such that for every $m$-fold twist $\tw$, in $\C$,
+\[
+  \frac{\Zdet{1}}{\Zdet{\tw}}
+  =\Bigl(\Bigl(\NmQ(\tw)^{e/2}\prod_{0<i\le m}\ \prod_{i<j\le m}q_{i,j}(\tw)\Bigr)^{-1}\Bigr)^{\dimT}
+   \cdot\prod_{j=1}^{m}\frac{\Zj{j}{1}}{\Zj{j}{\tw}} .
+\]
+\item Let $\theta$ have small ratios and suppose that for every $1\le j\le m$ the family
+$\io\mapsto\Zj{j}{1}/\Zj{j}{\theta_\io}$ has height at most
+$\dimT\cdot(f\,a\,(\logb)^{4}/m-k\,\hdir)$. Then $\io\mapsto\Zdet{1}/\Zdet{\theta_\io}$ has height
+at most $\dimT\cdot(b+f\,a\,(\logb)^{4}-\hmain)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is the inverse of the third clause of
+Theorem~\ref{lean:Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq}. (2) By
+Lemma~\ref{lean:Data.HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio} the inverse of the
+scalar has height at most $m\cdot m\cdot(t\,\xone)\le b$ \LOG. The product over $j$ of the $m$
+families has height at most the sum of the bounds (\leanref{HeightLe.prod}), which is
+$\dimT\cdot(f\,a\,(\logb)^{4}-\hmain)$ because $\hmain=m\,k\,\hdir$ and $m\ne0$. The rules
+\leanref{HeightLe.pow} and \leanref{HeightLe.mul} give the sum of
+$\dimT\cdot b$ and this number, and (1) identifies the family.
+\end{proof}
+
+The idea of Theorem~C is a product formula. A family $y$ of target forms of small covolume and
+small index is completed to a basis by auxiliary forms. The Gram determinant of the images under
+$\Th{1}$ is then a number of $\C$ all of whose conjugates are bounded, and for each $\io$ it is,
+up to bounded factors, the Gram determinant of the images under $\Th{\theta_\io}$, which is
+$\ell$-adically small, times $\Zdet{1}/\Zdet{\theta_\io}$, whose height is at most about
+$-\dimT\cdot\hmain$. A nonzero number cannot be small at all places; this bounds $\hmain$.
+
+\begin{theorem}[Theorem C]\lean{Data.integral_forms_long}{New/Determinant/Twist/LongForms}\label{thm:p7-C}
+Let $n\in\N$, let $y\colon\mathrm{Fin}\,n\to\text{\leanname{D.targetForms}}$ be a family of target
+forms and $\delta,c\in\R$. Suppose that
+\begin{enumerate}
+\item $y$ is linearly independent over $\C$;
+\item $(1-4/b^{2})\cdot\dimT\le n$;
+\item $y$ has index at most $\delta$ in the target lattice (\leanname{D.targetLattice.IndexLe y δ});
+\item $y$ has covolume at most $c$ (\leanname{D.targetLattice.CovolumeLe y c}).
+\end{enumerate}
+Then
+\[
+  \dimT\cdot\bigl(\hmain-3\,(f\,a\,(\logb)^{4})\bigr)\le c+2\delta .
+\]
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+\item Theorem~\ref{thm:p7-single-height} gives $\theta$ with small ratios and the heights of the
+quotients $\Zj{j}{1}/\Zj{j}{\theta_\io}$. Proposition~\ref{prop:p7-aux-span} gives $e$ and $\gamma$.
+\item Since the auxiliary forms span, \leanname{exists_extend_basis_of_span_eq_top}
+(\leanfile{Lib/General/LinearAlgebra/GramDeterminant}) gives $n'$ and auxiliary forms
+$z_1,\dots,z_{n'}$ such that $y$ and $z$ together are linearly independent and $\dimT=n+n'$.
+\item The forms $\gamma_\tw\Th{\tw}z_i$ are integral at $\io$ when the prime of $\io$ is coprime to
+$\NmQ(\tw)$, and the $z_i$ have $\nsq{\cdot}{\sigma}\le\exp(2\xone^{2}b^{2})$ in the target lattice
+(Definition~\ref{def:p7-auxform} and \leanname{normSqAt_targetLattice}).
+\item The family $\io\mapsto(\norm{\gamma_{\theta_\io}}^{2})^{-1}$ has height at most $b$: the
+square of Lemma~\ref{lem:p7-turn-height} (\leanref{HeightLe.pow}) and
+$2\,m\,m\,(t\,\xone)\le b$ \LOG.
+\item The family $\io\mapsto\Zdet{1}/\Zdet{\theta_\io}$ has height at most
+$\dimT\cdot(b+f\,a\,(\logb)^{4}-\hmain)$ by Lemma~\ref{lem:p7-chain-height}; the volume of the
+target lattice at $\tw$ is $\Zdet{\tw}$ by definition (\leanname{volume_targetLattice}).
+\item Theorem~\leanref{TwistedLattice.covolume_add_index_nonneg} is applied to the target lattice,
+with the injectivity of every $\Th{\tw}$ (\leanname{injective_lift_targetLattice}, from
+Theorem~\ref{lean:Data.lowerChainAtLevel_injective}), the family $\theta$, which is allowed at
+every $\io$ by the first clause of Definition~\ref{def:p7-regular}, hypotheses (3) and (4), and
+steps 2 to 5. It gives
+\[
+  0\le c+2\delta+n'\,(2\xone^{2}b^{2}+b)+\dimT\cdot\bigl(b+f\,a\,(\logb)^{4}-\hmain\bigr).
+\]
+\item By Lemma~\ref{lem:p7-completion} and hypothesis (2), $n'(2\xone^{2}b^{2}+b)\le\dimT\cdot b$,
+and $b\le f\,a\,(\logb)^{4}$ \LOG. Hence
+$0\le c+2\delta+3\,\dimT\cdot f\,a\,(\logb)^{4}-\dimT\cdot\hmain$.\qedhere
+\end{enumerate}
+\end{proof}
+
+In the inequality of step 6 the main amount $\hmain$ enters only through the height of
+$\Zdet{1}/\Zdet{\theta_\io}$; the three error terms come from the completion (step 7), from the
+ratios $q_{i,j}$ and from the denominator budget of Theorem~\ref{thm:p7-single-height}.
+
+% ---------------------------------------------------------------------
+\subsection{The lift of a descent pair, its adjoint and its norm}\label{ssec:p7-lift}
+% ---------------------------------------------------------------------
+
+File \leanfile{New/Determinant/Norms/VectorKernel} (173 lines): the theta kernel of a descent pair
+with values in the weight representation. File \leanfile{New/Determinant/Norms/AdjointThetaLift}
+(1080 lines): the lift $\Theta_W$, its adjoint and its norm.
+
+Let $\fE$ be a field with a CM type and Weil data, and $O$ a descent pair
+(\leanref{DescentPair}) with index types $\mathsf r\hookrightarrow\mathsf n$, space $W=O.W$ on
+$\mathsf r$ with signs \leanname{O.signs}, and $V$ the standard positive definite space on
+$\mathsf n$. The pair carries the space of forms \leanname{O.FormV} on $V$ (algebraic forms of the
+weight $(\text{\leanname{O.columnCount}},\text{\leanname{O.detExp}})$ on which the level group of
+$O$ acts by its level character, with the inner product of \leanname{LevelForm}), the datum
+\leanname{O.fockDatum}, the kernel \leanname{O.pairThetaKernel}, the parameter \leanname{O.paramV}
+and the class-sum descent \leanname{O.normalizedDescent} (P3). The first file writes the descent
+as an inner product against a kernel $\theta_W(g,h)$ with values in the weight representation
+(\leanname{vectorKernel}, \leanname{normalizedDescent_eq_inner_vectorKernelForm}).
+
+\begin{definition}\lean{DescentPair.thetaLift}{New/Determinant/Norms/AdjointThetaLift}\label{def:p7-thetaLift}
+Let $\mathsf r$ be nonempty and let $l$ be a parameter on $\mathsf r$ with
+\leanname{O.FitsParams l}. The lift $\Theta_W$ is the linear map from the forms on $W$ of type
+\leanname{typeKernel l O.signs} to \leanname{O.FormV} obtained from \leanname{formLift} for the
+kernel \leanname{O.pairThetaKernel}, the types \leanname{typeKernel l O.signs} and
+\leanname{typeKernel O.paramV 1} and the datum \leanname{O.fockDatum} of the highest vector,
+followed by the equivalence \leanname{toAlgForm} of the standard space, with codomain restricted
+to \leanname{O.FormV}.
+\end{definition}
+
+The definition contains the proof that the values satisfy the level condition of
+\leanname{O.FormV}. The docstrings of this definition and of ten lemmas on it do not mention the
+instance hypothesis that $\mathsf r$ is nonempty.
+
+\begin{definition}\lean{Data.singleLift}{New/Determinant/Norms/AdjointThetaLift}
+For the data $\Dat$, a tame character $\tw$ and $j\in\N$, \leanname{D.singleLift ϑ j} is the linear
+map from the forms of principal level on $\Wsp{j}$ to \leanname{(D.descentPair ϑ j).FormV} that is
+the restriction of the lift $\Theta_W$ of the descent pair \leanname{D.descentPair ϑ j} (with the
+parameter \leanname{D.paramW}, which fits by \leanname{fitsParams_descentPair}) if $1\le j\le m$,
+and $0$ otherwise.
+\end{definition}
+
+Write $\Theta_j=\text{\leanname{D.singleLift ϑ j}}$ and $O_j=\text{\leanname{D.descentPair ϑ j}}$.
+Table~\ref{tab:p7-lift} lists the statements on the adjoint and on equivariance; in all of them
+$1\le j\le m$.
+
+\begin{small}
+\begin{longtable}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+\caption{Lemmas of \leanfile{New/Determinant/Norms/AdjointThetaLift} on $\Theta_j$ (namespace
+\leanname{Data}).}\label{tab:p7-lift}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endhead
+\leanname{inner_singleLift} & $\inner{\Theta_jy}{\Xi}$ is the Petersson product on $\Wsp{j}$ of
+$y$ with \leanname{O_j.normalizedDescent Ξ}, for $y$ of principal level and $\Xi\in O_j.\mathrm{FormV}$\\
+\leanname{coe_adjoint_singleLift} & the function underlying $\Theta_j\adj\Xi$ is
+\leanname{O_j.normalizedDescent Ξ}\\
+\leanname{normalizedDescent_eq_zero_iff} & the descent of $\Xi$ is $0$ if and only if
+$\inner{\Theta_jy}{\Xi}=0$ for all $y$ of principal level\\
+\leanname{hasSum_inner_rallisOperator} & for $x,y$ of principal level on a space $V'$ on
+\leanname{D.RowIndex}: the family $\gamma\mapsto\text{\leanname{cosetTerm}}\
+(\#\text{\leanname{D.Y 1}})\ (O_j.\text{\leanname{charV}})\ A_\tw\ x\ y\ \gamma$ has sum
+$\inner{x}{R\,y}$, $R$ the operator of Choice~\ref{lean:Data.rallisOperator}\\
+\leanname{heckePolyOnForms_liftHeckeRoot_singleLift_eq_zero} & for $w\ne\bar w$ off the conjugate
+closure of the places of $O_j$: the Hecke polynomial of $O_j$ at $w$, evaluated at
+\leanname{O_j.liftHeckeRoot w}, annihilates $\Theta_jy$\\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\begin{proposition}\lean{Data.singleLift_principalRep}{New/Determinant/Norms/AdjointThetaLift}\label{prop:p7-lift-equivariant}
+\leanalso{Data.hasLiftHeckePolynomial_singleLift}{New/Determinant/Norms/AdjointThetaLift}
+Let $\tw$ be a tame character, $1\le j\le m$ and $y$ a form of principal level on $\Wsp{j}$.
+\begin{enumerate}
+\item For $\gamma\in\Gbar$: $\Theta_j\bigl(\text{\leanname{D.principalRep}}\ \Wsp{j}\ \gamma\
+y\bigr)=\text{\leanname{O_j.formAction}}\ \gamma\ (\Theta_jy)$.
+\item If $y$ lies in the eigen-part \leanname{D.eigenPart} of $\Wsp{j}$ for a function $p$ on
+pairs (finite place, natural number), then \leanname{O_j.HasLiftHeckePolynomial} holds for
+$\Theta_jy$ and $(w,i)\mapsto p(w,i)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The lift commutes with right translation by an element of the standard level whose reduction
+at the chosen places is $\gamma$ (\leanname{DescentPair.thetaLift_formRep}); such an element is
+chosen by \leanname{liftResidue}. (2) By \leanname{DescentPair.hasHeckePolynomial_thetaLift} and
+\leanname{hasHeckePolynomial_of_mem_eigenPart} (P5).
+\end{proof}
+
+\begin{theorem}\lean{Data.singleLift_injective}{New/Determinant/Norms/AdjointThetaLift}\label{lean:singleLift_injective}
+For every tame character $\tw$ and every $1\le j\le m$, the linear map
+\leanname{D.singleLift ϑ j} is injective.
+\end{theorem}
+
+\begin{proof}
+Let $L$ be the \leanname{formLift} underlying $\Theta_j$ (\leanname{ofAlgForm_singleLift}).
+Input~\leanref{rallis_inner_product_cosetTerm}, applied to the edge
+\leanname{(fitsParams_descentPair ϑ j).isEdge}, the rank inequality $2\,\#\mathsf r<\#\mathsf n$
+(\leanname{two_mul_card_rowIndex_lt}), the characters \leanname{O_j.charW}, \leanname{O_j.charV}
+and the sharp datum \leanname{isSharp_blockDatum}, gives that $Ly=0$ implies $y=0$ for every $y$
+of the level principal at the chosen places. If $\Theta_jy=0$ then $Ly=0$.
+\end{proof}
+
+For a descent pair $O$ with places of the twist $Q$, residue cardinalities $q_w$ and
+$d=\#\mathsf n-\#\mathsf r$ (\leanname{O.rankDiff}), the \emph{twist factor}
+(\leanname{DescentPair.twistFactor}) is
+\[
+  c_Q(O)=\Bigl(\prod_{w\in Q}q_w\Bigr)^{\#\mathsf r\cdot d}\cdot
+  \prod_{w\in Q}\ \prod_{i=d+1}^{d+\#\mathsf r}\bigl(1-(q_w^{-1})^{i}\bigr)\in\C .
+\]
+Write $A_\tw$ for the complement of the conjugate closure of the places of
+\leanname{D.twistModulus ϑ 1}, and \leanname{cosetTerm M b A y' y γ} for the term
+\leanname{vacuumCoeff M b g}$\,\cdot\inner{y'}{g\cdot y}$ at a representative $g$ of the coset
+$\gamma\in\Gf/\text{\leanname{localLevel}}(A)$ (\leanfile{Lib/SiegelWeil/RallisInner/Doubling}).
+
+\begin{choice}\lean{Data.rallisOperator}{New/Determinant/Norms/AdjointThetaLift}
+For a tame character $\tw$, $j\in\N$ and a space $V'$ on \leanname{D.RowIndex}, fix an
+endomorphism \leanname{D.rallisOperator ϑ j V'} of the forms of principal level on $V'$ with the
+property \leanname{hasSum_inner_rallisOperator} of Table~\ref{tab:p7-lift}
+(\leanname{exists_end_eq_liftSeries}).
+\end{choice}
+
+\begin{theorem}\lean{Data.exists_hasSum_inner_singleLift}{New/Determinant/Norms/AdjointThetaLift}\label{thm:p7-lift-norm}
+\leanalso{Data.exists_adjoint_singleLift_comp_eq}{New/Determinant/Norms/AdjointThetaLift}\label{lean:exists_adjoint_singleLift_comp_eq}
+Let $1\le j\le m$.
+\begin{enumerate}
+\item There exists $c\in\C$, $c\ne0$, such that for every tame character $\tw$ and all forms $x,y$
+of principal level on $\Wsp{j}$, the family
+\[
+  \gamma\longmapsto c\cdot c_Q(O_j)\cdot\text{\leanname{cosetTerm}}\ (\#\text{\leanname{D.Y 1}})\
+  (O_j.\text{\leanname{charV}})\ A_\tw\ x\ y\ \gamma
+\]
+over the cosets $\gamma\in\Gf/\text{\leanname{localLevel}}(A_\tw)$
+has sum $\inner{\Theta_jx}{\Theta_jy}$.
+\item There exists $c\in\C$, $c\ne0$, such that for every tame character $\tw$,
+$\Theta_j\adj\circ\Theta_j=\bigl(c\cdot c_Q(O_j)\bigr)\cdot
+\text{\leanname{D.rallisOperator ϑ j}}\ \Wsp{j}$ as endomorphisms of the forms of principal level
+on $\Wsp{j}$.
+\end{enumerate}
+In both statements $c$ is found before $\tw$.
+\end{theorem}
+
+\begin{proof}
+(1) Input~\leanref{rallis_inner_product_cosetTerm} is applied once, to the edge of the trivial
+tame character (the real data do not involve $\tw$), and gives a constant $C\ne0$; with
+$A=C\cdot\#\text{\leanname{WeylIndex}}$ its second conclusion, for the sharp datum with mass
+\leanname{O_j.blockMass}, gives the sum $A\cdot\text{\leanname{gramFactor}}\cdot
+\text{\leanname{rallisTerm}}$ (\leanname{exists_hasSum_rallisTerm_inner_singleLift}). The identity
+\leanname{DescentPair.gramFactor_div_card} writes the Gram factor divided by a number of matrices
+as \leanname{chosenFactor}$\,\cdot\,c_Q$; the chosen factor does not depend on $\tw$ and is nonzero
+(\leanname{chosenFactor_ne_zero}), and $c=A\cdot\text{\leanname{chosenFactor}}$. (2) With the $c$ of (1): for all $x,y$
+the numbers $\inner{x}{\Theta_j\adj\Theta_jy}$ and $\inner{x}{c\,c_Q\,R\,y}$ are sums of the same
+family, by (1) and \leanname{hasSum_inner_rallisOperator}; sums are unique.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{The exchange identity}\label{ssec:p7-exchange}
+% ---------------------------------------------------------------------
+
+The subject of this subsection is one identity between two theta integrals. For hermitian spaces
+$W$, $V$, $V'$ of ranks $\#W=\#V+\#V'$, the theta lift of the constant function from $V$ to $W$
+and the theta lift from $V'$ to $W$ (in the other direction of the dual pair) agree on matched
+data at the ramified places, up to a factor $c$ of which only $\norm{c}^{2}$ is stated: a fixed
+positive number times a product of residue cardinalities and squared partial $L$-values. The
+ten files are listed in Table~\ref{tab:p7-exchange-files}.
+
+\begin{small}
+\begin{longtable}{@{}p{0.30\textwidth}rp{0.56\textwidth}@{}}
+\caption{The files of \leanfile{New/Determinant/Exchange} used for the exchange
+identity.}\label{tab:p7-exchange-files}\\
+\toprule
+file & lines & content\\
+\midrule
+\endhead
+\leanname{NegativeIndices} & 514 & theta coefficients vanish off negative forms\\
+\leanname{MatchingPartners} & 641 & matched functions, sections over cosets, same-section pairs\\
+\leanname{EquivariantDifference} & 351 & the difference of the two sides as an equivariant lift\\
+\leanname{StableSpaces}\-\leanname{StandardData} & 848 & vanishing of an equivariant lift from its standard datum\\
+\leanname{ConeImage} & 475 & the image of the cone integral\\
+\leanname{LargeTriple} & 1185 & parabolic theta terms, equal ranks, the identity for the large triple\\
+\leanname{RealVectors} & 788 & a smooth local form of Witt's theorem; the real vectors\\
+\leanname{RemovingPlanes} & 685 & descent of the identity by removing hyperbolic planes\\
+\leanname{VanishingDescends} & 185 & vanishing of theta integrals descends along hyperbolic planes\\
+\leanname{TheoremForPartners} & 1109 & matched functions, data modulo an ideal, the theorem\\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\noindent\textit{Setting and notation of the library.} $\fE$ is a field with a CM type and Weil
+data (the element $\mathsf j$ with $\bar{\mathsf j}=-\mathsf j$, the character $\upsilon$).
+Index types $\mathsf n,\mathsf a,\mathsf b,\mathsf m,\mathsf p$ are finite with decidable
+equality; a sign vector on $\mathsf n$ is a map $s\colon\mathsf n\to\{\pm1\}$, and
+$\mathrm{neg}(s)$ is the number of its values $-1$ (\leanname{negCount}). A space $W$ with signs
+$s$ (\leanname{Space E n s}) is a hermitian matrix over $\fE$ with an adelic point;
+$G(s)=G_\infty(s)\times\Gf(\mathsf n)$ is its adelic unitary group, and $\int_{[W]}$ is the
+integral for \leanname{W.quotMeasure}. $\mathcal F(s,t)$ is the Fock space \leanname{PairFock E s
+t} of the pair of sign vectors; a \emph{Schwartz vector} is a vector all of whose moments are
+finite (\leanname{IsSchwartzVector}). For spaces $S$ (signs $s$, index $\mathsf n$) and $T$ and
+characters $a,b$ of $\Un(1)(\A)$, $\theta^{S,T}_{a,b}(f)(g,h)$ is \leanname{pairTheta S T a b f
+(g, h)} for $f$ in the adelic model $\mathcal S(\Hom(S,T))$, and
+$I^{S,T}_{a,b}(f)(g)=\int_{[T]}\theta^{S,T}_{a,b}(f)(g,h)\,dh$ is \leanname{thetaIntegral}.
+\leanname{rankTwist a n} is $a\,\upsilon^{\floor{\#\mathsf n/2}}$, and \leanname{a.spaceChar k} is
+the Hecke character $u\mapsto a(u/\bar u)\cdot\upsilon(u)^{-k}$.
+
+A \emph{split tame character} $\mathfrak c$ of weight $\mu\colon\PhiE\to\Z$
+(\leanname{SplitTameChar E μ}) has a character $\nu$ of weight $\mu$ with all $\mu_\tau>0$, a
+finite nonempty set $S_{\mathfrak c}$ of ramified places disjoint from its conjugate, at which and
+only at which the tame part is nontrivial; $\fE_{\mathfrak c}=\prod_{w\in S_{\mathfrak c}}\fE_w$
+with its ring of integers $\cO$, and $\chi_{\mathfrak c}$ is the character
+\leanname{𝔠.semilocalChar} of $\fE_{\mathfrak c}$. For a Fock vector $v$ and a function $\Phi$ on
+matrices over $\fE_{\mathfrak c}$, $v\otimes\Phi$ denotes \leanname{localDatum S T v Φ 𝔠.readsAt}.
+The two theta integrals are
+\begin{align*}
+  \Theta^{\mathrm L}_{S,T}(\mathfrak c;v,\Phi)&=I^{S,T}_{\varrho,\varrho}(v\otimes\Phi),
+  &\varrho&=\text{\leanname{rankTwist}}\ \nu^{-1}\ \mathsf n,\\
+  \Theta^{\mathrm S}_{W,V}(\mathfrak c;v,\Psi)&=I^{W,V}_{\varrho',\,\upsilon^{\#\mathsf a}}
+  \bigl(v\otimes(y\mapsto\Psi(y^{\mathsf T}))\bigr),
+  &\varrho'&=\text{\leanname{rankTwist}}\ \nu\ \mathsf n
+\end{align*}
+(\leanname{thetaLarge} and \leanname{Exchange.thetaSmall}),
+the second with the datum read at the conjugates of the places of $S_{\mathfrak c}$
+(\leanname{𝔠.readsAt.star}); \leanname{thetaSmall} is defined in
+\leanfile{New/Determinant/Exchange/EquivariantDifference}, with $\mathsf a$ the index type of $V$
+and $\Psi$ on $\mathsf n\times\mathsf a$ matrices. For a subring $\cO$ of a ring $R$, a bijection
+$\sigma\colon\mathsf b\oplus\mathsf a\simeq\mathsf n$, a character $\chi$ of $R$, $\Phi$ on
+$\mathsf a\times\mathsf n$ and $\Psi$ on $\mathsf n\times\mathsf b$ matrices over $R$, the functions
+are \emph{matched} (\leanname{AreMatched O σ χ Φ Ψ}) if $\Phi$ is supported on the matrices formed
+by the rows $\mathsf a$ of $k^{-1}$, $\Psi$ on those formed by the columns $\mathsf b$ of $k$, for
+$k\in\GL_{\mathsf n}(\cO)$, and $\Phi(\text{rows $\mathsf a$ of }k^{-1})=\chi(\det k)\,
+\Psi(\text{columns $\mathsf b$ of }k)$ for all such $k$. The \emph{standard data} are
+$\text{\leanname{stdColDatum}}\ \chi\ z\ (y)=\chi(\det(zy))^{-1}$ if $y$ is integral and $\det(zy)$
+is an integral unit, and $0$ otherwise, and \leanname{stdRowDatum σ χ z}, the same function of the
+square matrix with rows $z$ and $x$ ordered by $\sigma$; they are matched when $z$ has entries
+in $\cO$ (\leanname{areMatched_stdRowDatum_stdColDatum}). Finally, for a set $A$
+of places, a character $\nu$ and $e\in\N$,
+\[
+  \text{\leanname{lValueProd}}\ A\ \nu\ e=\Bigl(\prod_{w\in A}q_w\Bigr)^{e^{2}}\cdot
+  \prod_{z=1}^{e}\norm{L^{A}(\nu,z)}^{2},
+\]
+and for an integer $e$, $L_{*}(\mathfrak c,e)=\text{\leanname{lValueProdInt}}\ \mathfrak c\ e$ is
+the quotient of the values of \leanname{lValueProd} for $S_{\mathfrak c}$, $\nu$ at the natural
+numbers $\max(e,0)$ and $\max(-e,0)$. Integer expressions such as $\#\mathsf a-\floor{\#\mathsf
+m/2}$ are formed in $\Z$.
+
+\subsubsection*{Vanishing off negative indices; the difference as an equivariant lift}
+
+\begin{lemma}\lean{Exchange.centreCoeff_eq_zero_of_not_representedBy}{New/Determinant/Exchange/NegativeIndices}\label{lem:p7-negative}
+Let $X$, $Y$, $Z$ be spaces on $\mathsf m$, $\mathsf n$, $\mathsf a$ with signs $s_X$, $s$, $t$;
+$\mathsf D$ a splitting of $X$ over $Z$ with frames indexed by $\mathsf b$
+(\leanname{X.Splitting Z b}); $\nu,\delta$ characters, $\nu$ of weight $\mu$ (for some tame part);
+$f\in\mathcal S(\Hom(X,Y))$, $g\in G(s_X)$, $T$ a $\mathsf b\times\mathsf b$ matrix over $\fE$ and
+$i\in\mathsf n$. Suppose
+\begin{enumerate}
+\item $\mu_\tau<\mathrm{neg}(-t)$ for every infinite place $\tau$;
+\item $s_i=1$, and $\#\mathsf b+\mathrm{neg}(t)=\mathrm{neg}(s)$;
+\item $\delta=\nu\cdot\upsilon^{\#\mathsf b}$;
+\item $T$ is invertible and is not represented by the negative definite form: not
+\leanname{RepresentedBy (-1) T} (at some infinite place $T$ is not of the form
+$c\adj\,\mathrm{diag}(-1)\,c$);
+\item \leanname{D.HasIntegrableTerms Y δ δ f g}.
+\end{enumerate}
+Then the Fourier coefficient
+$\text{\leanname{D.centreCoeff}}\ (\mathsf j\cdot T)\ \bigl(I^{X,Y}_{\delta,\delta}(f)\bigr)\ g$
+is $0$.
+\end{lemma}
+
+\begin{proof}
+The coefficient is a sum over the rational $x$ with Gram matrix $T$
+(\leanname{centreCoeff_integral_eq_tsum}), and for such an $x$ the integral of one term modulo the
+rational stabilizer of $x$ (\leanname{centreCoeff_eq_integral_ratStabilizer}). By (4) the Gram
+matrix is not negative at some infinite place $\tau$; by (1), (2) there is a compact subgroup of
+the stabilizer at $\tau$ whose mean annihilates the term
+(\leanname{integral_theta_pairWeil_stabilizer_eq_zero}), and the integral is $0$
+(\leanname{integral_quotMeasure_eq_zero_of_mean}).
+\end{proof}
+
+An \emph{equivariant lift} \leanname{IsEquivariantLift}, with arguments $\mathfrak c$, $X$, $M$, $\mathcal D$
+(\leanfile{Lib/SiegelWeil/SingularForms/CentreCoefficients}) is a linear map $\mathcal D$ from
+functions on $\mathsf m\times\mathsf b$ matrices over $\fE_{\mathfrak c}$ to functions on $G(s_X)$
+and a subspace $M$ of Schwartz--Bruhat functions with left inverses in their support, stable under
+translation by the finite points supported on $S_{\mathfrak c}$, on which $\mathcal D$ takes
+automorphic functions, is equivariant for these translations up to a character, and is invariant
+under the standard level off $S_{\mathfrak c}$.
+
+\begin{lemma}\lean{Exchange.exists_isEquivariantLift_eq_thetaLarge_sub_smul}{New/Determinant/Exchange/EquivariantDifference}\label{lem:p7-difference}
+Let $W$, $V$, $V'$ be spaces on $\mathsf n$, $\mathsf a$, $\mathsf b$ with signs $s,t,t'$,
+$\mathfrak c$ a split tame character, $\sigma\colon\mathsf b\oplus\mathsf a\simeq\mathsf n$,
+$2\mid\#\mathsf n$, $v\in\mathcal F(s,t)$ and $v'\in\mathcal F(s,t')$ Schwartz vectors and
+$c\in\C$. Then there exist a subspace $M$ of the functions on $\mathsf n\times\mathsf b$ matrices
+over $\fE_{\mathfrak c}$ and a linear map $\mathcal D$ from these functions to functions on $G(s)$
+such that
+\begin{enumerate}
+\item \leanname{IsEquivariantLift} holds for $\mathfrak c$, $W$, $M$, $\mathcal D$; and
+\item for all $\Phi$, $\Psi$ with $\Psi$ locally constant and \leanname{AreMatched O σ
+χ_𝔠 Φ Ψ}: $\Psi\in M$ and
+$\mathcal D\Psi=\Theta^{\mathrm L}_{W,V}(\mathfrak c;v,\Phi)-c\cdot\Theta^{\mathrm S}_{W,V'}(\mathfrak
+c;v',\Psi)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The file \leanname{MatchingPartners} attaches to $\Psi$ a function \leanname{localSection} and
+defines the \emph{same-section pairs} $(\Phi,\Psi)$; they form a subspace on which each of the two
+theta integrals is linear in $\Psi$ (\leanname{exists_linear_thetaLarge},
+\leanname{exists_linear_thetaSmall}), with linear maps $T$, $T'$. Take $M$ the image of the
+same-section pairs under the second projection and $\mathcal D=T-cT'$. The four fields of
+\leanname{IsEquivariantLift} follow from the translation laws of the two integrals, which have the
+same factor (\leanname{thetaLarge_translate_mul}, \leanname{thetaSmall_translate_mul}), and from
+their invariance under the standard level. A locally constant $\Psi$ with a matched $\Phi$ gives a
+same-section pair (\leanname{mem_sameSectionPairs}).
+\end{proof}
+
+\begin{theorem}\lean{Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched}{New/Determinant/Exchange/StableSpacesStandardData}\label{thm:p7-lift-vanishes}
+Let $X$, $W_1$, $W$ be spaces on $\mathsf m$, $\mathsf n$, $\mathsf a$; $\mathfrak c$ a split tame
+character; $M$, $\mathcal D$ an equivariant lift for $\mathfrak c$ and $X$ (\leanname{IsEquivariantLift}); $\mathsf D$ a splitting of
+$X$ over $W_1$ with frames indexed by $\mathsf b$ and $\mathsf D_1$ a splitting of $W_1$ over $W$
+along a line, both adapted (\leanname{IsBaseAdapted}); $V'$ a space on $\mathsf b$. Write $\Psi_0$
+for the standard datum \leanname{stdColDatum χ_𝔠 l}, $l$ the block \leanname{dualL} of the adapted
+frame of $\mathsf D$ at $\mathfrak c$. Suppose that $\Psi_0\in M$ and that $\mathcal D\Psi_0$
+vanishes at self-dual lattices (\leanname{VanishesAtSelfDual}, for $\mathsf D$, $V'$ and $\mathcal D\Psi_0$): for all $T$, $c$, $z$,
+$q$, $g$ with \leanname{IsSelfDualTestPair V' T q}, the coefficient
+\leanname{D.centreCoeff} at $\mathsf j\cdot T$ of $\mathcal D\Psi_0$ at $n_{\mathsf D}(c,z)\,m_{\mathsf D}(q,g)$
+is $0$. Let $\mathsf p$ be a finite type, $\sigma\colon\mathsf b\oplus\mathsf p\simeq\mathsf m$,
+and $\Phi$, $\Psi$ with $\Psi$ locally constant and \leanname{AreMatched O σ χ_𝔠 Φ Ψ}. Then
+$\mathcal D\Psi=0$.
+\end{theorem}
+
+\begin{proof}
+By \leanname{IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero} it suffices that the
+coefficients of $f=\mathcal D\Psi_0$ at skew-hermitian $T$ that are primitive at $S_{\mathfrak c}$
+vanish at points trivial on $S_{\mathfrak c}$. The splitting $\mathsf D$ composed with $\mathsf D_1$
+gives an adapted line, under whose two shears $f$ is invariant
+(\leanname{shearInvariant_stdColDatum}); then \leanname{centreCoeff_eq_zero_of_unimodular}
+(\leanfile{Lib/SiegelWeil/SingularForms/UnimodularCoefficients}) reduces to points at which the
+form of $T$ is unimodular over $\hat\cO$. Such a form has an orthonormal basis
+(\leanname{exists_orthonormal_Ô}), so the point is a test pair of the first kind and the
+hypothesis applies (\leanname{Splitting.centreCoeff_eq_zero_of_orthonormal}).
+\end{proof}
+
+\subsubsection*{Equal ranks; the identity for a large triple}
+
+\begin{theorem}\lean{Exchange.thetaLarge_eq_apply_one_of_even_rank}{New/Determinant/Exchange/LargeTriple}\label{thm:p7-equal-rank}
+Let $W_1$ be a space on $\mathsf n$ with signs $s$, $W$ a space, $\mathsf D_1$ an adapted
+splitting of $W_1$ over $W$ along a line, $\mathfrak c$ a split tame character, $2\mid\#\mathsf n$
+and $v\in\mathcal F(s,s)$ a Schwartz vector. Then for every $g\in G(s)$,
+$\Theta^{\mathrm L}_{W_1,W_1}(\mathfrak c;v,\text{\leanname{stdColDatum χ_𝔠 1}})(g)
+=\Theta^{\mathrm L}_{W_1,W_1}(\mathfrak c;v,\text{\leanname{stdColDatum χ_𝔠 1}})(1)$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:p7-difference} with an empty third space and $c=0$ presents the function $F$ of the
+statement as a value of an equivariant lift; so $F$ is automorphic, invariant under the finite
+points supported on $S_{\mathfrak c}$ and under the standard level off $S_{\mathfrak c}$. Its
+constant term along $\mathsf D_1$ does not depend on the torus variable
+(\leanname{exists_planeConstantTerm_eq_thetaLarge_cone}, case of equal ranks), and
+\leanname{IsAutFunction.apply_eq_apply_one} (strong approximation,
+\leanfile{Lib/SiegelWeil/Formula/StrongApproximation}) gives $F(g)=F(1)$.
+\end{proof}
+
+For a space $X$ on $\mathsf m$ with signs $r$ and $v\in\mathcal F(r,r)$ put
+$\text{\leanname{equalRankThetaRatio}}\ X\ \mathfrak c\ v=\norm{\Theta^{\mathrm L}_{X,X}(\mathfrak
+c;v,\text{\leanname{stdColDatum χ_𝔠 1}})(1)}^{2}/L_{*}(\mathfrak c,\floor{\#\mathsf m/2})$.
+
+\begin{definition}\lean{Exchange.RowColExchangeIdentity}{New/Determinant/Exchange/LargeTriple}\label{def:p7-rowcol}
+Let $X$, $V$, $V'$ be spaces on $\mathsf m$, $\mathsf a$, $\mathsf b$ with signs $r,t,t'$,
+$\mu\colon\PhiE\to\Z$, $\sigma\colon\mathsf b\oplus\mathsf a\simeq\mathsf m$, $v\in\mathcal F(r,t)$,
+$y\in\mathcal F(r,t')$ and $\lambda$ a real function on the split tame characters of weight
+$\mu$. The proposition \leanname{RowColExchangeIdentity X V V' μ σ v y λ} is: $v$ and $y$ are
+Schwartz vectors, and there exists $C\in\R$ such that for every split tame character $\mathfrak c$
+of weight $\mu$ there exists $c\in\C$ with
+\begin{enumerate}
+\item $C\,\norm{c}^{2}=L_{*}\bigl(\mathfrak c,\#\mathsf a-\floor{\#\mathsf m/2}\bigr)\cdot\lambda(\mathfrak c)$, and
+\item for every $\mathsf b\times\mathsf m$ matrix $z$ over $\fE_{\mathfrak c}$ with entries in
+$\cO$: $\Theta^{\mathrm L}_{X,V}(\mathfrak c;v,\text{\leanname{stdRowDatum σ χ_𝔠 z}})
+=c\cdot\Theta^{\mathrm S}_{X,V'}(\mathfrak c;y,\text{\leanname{stdColDatum χ_𝔠 z}})$ as functions
+on $G(r)$.
+\end{enumerate}
+No sign condition is put on $C$.
+\end{definition}
+
+The file \leanname{LargeTriple} unfolds the theta kernel of $(X,V)$ along an adapted splitting
+$\mathsf D$ of $X$ over $W_1$ and computes its terms at points of the parabolic subgroup for
+standard data. The outcome is a reduction of the identity for the triple $(X,V'\oplus W_1,V')$ to
+an identity of periods over $[W_1]$, the proposition \leanname{IsPeriodIdentity X D V' 𝔠 v v' ρ
+I₀} (\leanfile{New/Determinant/Exchange/LargeTriple}, line 774), in outline: for every $h\in G_\infty(t'\oplus
+s)$ there is a point $p$ such that the integral over $[W_1]$ of the theta functional of the slice
+of $v$ on $V'\oplus W_1$ equals $\rho(h)\,I_0$, divided by a value of the base change of $\nu$ and
+a power of an idele norm, times the theta functional of the slice of $v'$ on $V'$.
+\leanname{SlicesVanishOutside D V t' v} says that the slice \leanname{realSlice D V x v} is $0$
+unless $x\adj\,\mathrm{diag}(t)\,x$ is represented by $t'$.
+
+\begin{lemma}\lean{Exchange.rowColExchangeIdentity_of_periods}{New/Determinant/Exchange/LargeTriple}\label{lem:p7-periods}
+Let $X$, $W_1$, $W$, $V'$ be spaces with signs $r$ (on $\mathsf m$), $s$ (on $\mathsf n$), $t$,
+$t'$ (on $\mathsf b$); $\mathsf D$ an adapted splitting of $X$ over $W_1$ with frames indexed by
+$\mathsf b$ and $\mathsf D_1$ an adapted splitting of $W_1$ over $W$ along a line;
+$\sigma'\colon\mathsf b\oplus\mathsf b\oplus\mathsf n\simeq\mathsf m$; $\mu\colon\PhiE\to\Z$;
+$v\in\mathcal F(r,t'\oplus s)$ and $v'\in\mathcal F(r,t')$ Schwartz vectors; a function
+\leanname{period} from the split tame characters of weight $\mu$ to $\C$; $2\mid\#\mathsf n$; and
+$\rho\colon G_\infty(t'\oplus s)\to\R$ with $0\le\rho$ and $\rho(h)\ne0$ for all $h$ in a
+neighbourhood of $1$ in $G_\infty(t'\oplus s)$. Suppose that
+\leanname{IsPeriodIdentity X D V' 𝔠 v v' ρ (period 𝔠)} holds for every $\mathfrak c$, and that
+\leanname{SlicesVanishOutside D (V' ⊕ W₁) t' v} holds or ($t'=-1$, some $s_i=1$, and
+$2\,\mathrm{neg}(s)\le\#\mathsf n$). Then
+\leanname{RowColExchangeIdentity X (V' ⊕ W₁) V' μ σ' v v' λ} holds with
+$\lambda(\mathfrak c)=\norm{\text{\leanname{period}}\ \mathfrak
+c}^{2}/L_{*}(\mathfrak c,\floor{\#\mathsf n/2})$.
+\end{lemma}
+
+\begin{proof}
+Both sides of Definition~\ref{def:p7-rowcol}(2) are functions on $G(r)$, and their difference is
+an equivariant lift (Lemma~\ref{lem:p7-difference}); by Theorem~\ref{thm:p7-lift-vanishes} it
+suffices that the coefficients of the difference at the standard datum vanish at self-dual test
+pairs. \leanname{exists_centreCoeff_eq_mul_of_isPeriodIdentity} gives a real $K>0$, the same for
+all $\mathfrak c$, and for each $\mathfrak c$ a number $C(\mathfrak c)$ with
+$\norm{C(\mathfrak c)}=K\,\norm{\text{\leanname{period}}\ \mathfrak c}$ for which the two
+coefficients agree: at a test pair of the first kind by unfolding both coefficients in stages
+(\leanname{exists_integral_stages_eq_mul}) and the period identity; at a test pair of the second
+kind both vanish, the large one by the first alternative or by Lemma~\ref{lem:p7-negative}. The
+constant of Definition~\ref{def:p7-rowcol} is $K^{-2}$, with
+$\#(\mathsf b\oplus\mathsf n)-\floor{\#\mathsf m/2}=\floor{\#\mathsf n/2}$ and $L_{*}>0$.
+\end{proof}
+
+\begin{theorem}\lean{Exchange.exists_rowColExchangeIdentity_sum}{New/Determinant/Exchange/RealVectors}\label{thm:p7-real-vectors}
+Let $X$ (signs $r$ on $\mathsf m$) and $W_1$ (signs $s$ on $\mathsf n$) be spaces, $\mathsf D$ an
+adapted splitting of $X$ over $W_1$ with frames indexed by $\mathsf b$, $W$ a space and
+$\mathsf D_1$ an adapted splitting of $W_1$ over $W$ along a line, $V'$ a space with signs $t'$ on
+$\mathsf b$, $e\colon\mathsf b\oplus\mathsf b\oplus\mathsf n\simeq\mathsf m$, $2\mid\#\mathsf n$,
+$\mu\colon\PhiE\to\Z$, and $v\in\mathcal F(s,t')$, $v_1\in\mathcal F(s,s)$ Schwartz vectors. Then
+there exist $\Phi\in\mathcal F(r,t'\oplus s)$ and $\Lambda\in\mathcal F(r,t')$ with
+$\text{\leanname{realSlice D.symm V' 0}}\ \Lambda=v$ and
+\leanname{RowColExchangeIdentity X (V' ⊕ W₁) V' μ e Φ Λ λ}, where
+$\lambda(\mathfrak c)=\text{\leanname{equalRankThetaRatio}}\ W_1\ \mathfrak c\ v_1$.
+\end{theorem}
+
+\begin{proof}
+A smooth local form of Witt's theorem (\leanname{exists_contDiff_witt}) gives, near the frame
+$(1;0)$, a smooth family of unitary matrices moving a frame to the standard one, with a bump
+function (\leanname{IsWittBump}). The mixed model (\leanfile{Lib/Weil/MixedModel}) provides
+$\Lambda$ with the slice $v$ and $\Phi$ whose slices are the bump times the transport of
+$v\boxtimes v_1$ by the family (\leanname{exchangeSection},
+\leanname{exists_isSchwartzVector_exchangeSection}). The slices vanish off the represented
+matrices, the period identity holds with the period
+$\Theta^{\mathrm L}_{W_1,W_1}(\mathfrak c;v_1,\cdot)(1)$ and $\rho$ the bump at the frame of
+$h^{-1}(1;0)$ (\leanname{IsWittBump.isPeriodIdentity}), and Lemma~\ref{lem:p7-periods} concludes.
+\end{proof}
+
+\begin{lemma}\lean{Exchange.exists_rowColExchangeIdentity_removing_planes}{New/Determinant/Exchange/RemovingPlanes}\label{lem:p7-planes}
+Let $W$, $W'$ be spaces with signs $s$, $s'$ on $\mathsf n$, $\mathsf n'$; $U$ a space with signs
+$u$ on $\mathsf b$; $V'$ a space with signs $t'$ on $\mathsf r'$; $\mathsf A$ an adapted splitting
+of $W'$ over $W$ with frames indexed by a nonempty type $\mathsf p$; $V$ a space with signs $t$ on
+$\mathsf r$; $\sigma\colon\mathsf b\oplus\mathsf r\simeq\mathsf n$,
+$\sigma'\colon\mathsf b\oplus\mathsf r'\simeq\mathsf n'$; $\mathrm{neg}(t')=\#\mathsf
+p+\mathrm{neg}(t)$; $2\mid\#\mathsf n$; and $x\in\mathcal F(s',t')$, $y\in\mathcal F(s',u)$ with
+\leanname{RowColExchangeIdentity W' V' U μ σ' x y λ}. Then there exists $x_0\in\mathcal F(s,t)$
+with \leanname{RowColExchangeIdentity W V U μ σ x₀ (realSlice A U 0 y) λ}.
+\end{lemma}
+
+\begin{proof}
+Strong induction on $\#\mathsf p$. For one plane, both sides of the identity are replaced by their
+constant terms along the plane: the constant term of the large integral is the large integral of
+a cone integral of the vector (\leanname{RowColExchangeIdentity.cone}, \leanname{.dualCone}, with
+\leanname{exists_thetaLarge_cone_eq} of the file \leanname{ConeImage}), and that of the small one
+is the small integral of the zero slice (\leanname{integral_thetaSmall_lineRadical_eq_mul_thetaSmall}).
+For more planes the splitting is factored through $H\oplus W$ and the induction hypothesis is used
+twice.
+\end{proof}
+
+\subsubsection*{Matched functions, the constant, and data modulo an ideal}
+
+\begin{lemma}\lean{Exchange.exchange_of_matches}{New/Determinant/Exchange/TheoremForPartners}\label{lem:p7-matches}
+Let $W$, $U$, $V$ be spaces with signs $s$ (on $\mathsf n$), $u$ (on $\mathsf b$), $t$ (on
+$\mathsf r$); $\mu\colon\PhiE\to\Z$; $\sigma\colon\mathsf b\oplus\mathsf r\simeq\mathsf n$; $H$
+the hyperbolic plane with signs $h$; $z\in\mathcal F(h\oplus s,h\oplus s)$ and $y\in\mathcal
+F(u,s)$ Schwartz vectors; $\mathrm{neg}(s)=\mathrm{neg}(t)+\mathrm{neg}(u)$ and $2\mid\#\mathsf n$.
+Then there exist $C\in\R$ and a Schwartz vector $v\in\mathcal F(s,t)$ such that for every split
+tame character $\mathfrak c$ of weight $\mu$, with $\gamma=\text{\leanname{rankTwist}}\ \nu^{-1}\
+\mathsf n$, there exists $c\in\C$ with
+\begin{enumerate}
+\item $C\,\norm{c}^{2}=L_{*}\bigl(\mathfrak c,\#\mathsf r-\floor{\#\mathsf n/2}\bigr)\cdot
+\text{\leanname{equalRankThetaRatio}}\ (H\oplus W)\ \mathfrak c\ z$, and
+\item for all $\Phi$, $\Psi$ with $\Psi$ locally constant and \leanname{AreMatched O σ χ_𝔠 Φ Ψ},
+and all $g\in G(s)$:
+\[
+  I^{W,V}_{\gamma,1}(v\otimes\Phi)(g)=c\cdot\int_{[U]}\theta^{U,W}_{\gamma,\gamma}(y\otimes\Psi)(h,g)\,dh .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $U^{-}$ be the opposite space of $U$ and $W_0=H\oplus W$. Theorem~\ref{thm:p7-real-vectors}
+for $X=H^{\mathsf b}\oplus W_0$ over $W_1=W_0$ and the space $U^{-}$, with the vector $z$ and a
+vector with zero term the adjoint vector of $y$, followed by Lemma~\ref{lem:p7-planes} for
+$\#\mathsf b+1$ planes, gives the identity on standard data for $(W,V,U^{-})$
+(\leanname{exists_rowColExchangeIdentity_of_even_rank}). Lemma~\ref{lem:p7-difference} and the
+criterion \leanname{match_mem_of_stdColDatum} of the file \leanname{StableSpacesStandardData}
+extend it from standard data to matched functions (\leanname{thetaLarge_eq_smul_of_areMatched}):
+the standard datum lies in $M\cap\ker\mathcal D$, hence so does every locally constant $\Psi$
+with a matched function. The small integral over $[U^{-}]$ of the pair $(W,U^{-})$ is
+rewritten as the integral over $[U]$ of the kernel of $(U,W)$ at an adjoint vector, up to a number
+of absolute value $1$ (\leanname{adjointDatum},
+\leanname{exists_mul_thetaSmall_adjointDatum_eq_mul_integral}).
+\end{proof}
+
+\begin{lemma}\lean{Exchange.exists_equalRankThetaRatio_eq_const}{New/Determinant/Exchange/TheoremForPartners}\label{lem:p7-ratio-const}
+Let $W$ be a space with signs $s$ on $\mathsf n$, $\mu\colon\PhiE\to\Z$ and $k\in\N$ with
+$\#\mathsf n=2k+2\,\mathrm{neg}(s)$ and $k\le\mu_w$ for every $w$. Then there exist a Schwartz
+vector $v\in\mathcal F(h\oplus s,h\oplus s)$ and a real $C\ne0$ such that for every split tame
+character $\mathfrak c$ of weight $\mu$:
+$\text{\leanname{equalRankThetaRatio}}\ (H\oplus W)\ \mathfrak c\ v=C$.
+\end{lemma}
+
+\begin{proof}
+Induction on $\mathrm{neg}(s)$. For a definite standard space there is a vector whose ratio is
+not $0$ at one $\mathfrak c_0$ (\leanname{exists_equalRankThetaRatio_ne_zero}: otherwise the
+vanishing would descend along hyperbolic planes, \leanname{ThetaLargeVanishes.of_add_planes}, to
+the pair of the standard space and the empty space, where the integral at the vacuum is a nonzero
+mass), and the square of the ratio does not depend on $\mathfrak c$
+(\leanname{exists_equalRankThetaRatio_sq_eq}); the ratio is nonnegative, hence constant
+(\leanname{exists_equalRankThetaRatio_const_ne_zero}; if there is no split tame character of
+weight $\mu$ the vacuum and $C=1$ serve). The step adds a hyperbolic plane
+(\leanname{exists_equalRankThetaRatio_add_plane}, by Theorem~\ref{thm:p7-equal-rank} and the
+constant term along the plane), and the ratio is transported between spaces with the same signs
+(\leanname{equalRankThetaRatio_eq_of_signs_eq}).
+\end{proof}
+
+A \emph{modulus} $\mathfrak m$ of $\fE$ (\leanname{Modulus}) is a nonzero ideal of $\OEf$ that
+is not contained in both $w$ and $\bar w$ for any prime $w$; $R_{\mathfrak m}=\OEf/\mathfrak m$, and
+$\text{\leanname{𝔪.places}}$ is the set of primes dividing $\mathfrak m$. The relation
+\leanname{IsTameFor 𝔪 ν μ χ} says: $\mathfrak m$ has a place, and $\nu$ has weight $\mu$ and a
+tame part $\psi$ that is nontrivial exactly at the places of $\mathfrak m$, with
+$\chi=\prod_{w\mid\mathfrak m}\psi_w(\cdot\bmod w)$ on $R_{\mathfrak m}$. For a function $\Phi$ on
+matrices over $R_{\mathfrak m}$ and a Fock vector $v$, \leanname{modDatum S T 𝔪 Φ v} is the
+element of $\mathcal S(\Hom(S,T))$ built from $v$ and the lift of $\Phi$ to the integral adelic
+matrices at the places of $\mathfrak m$. Matching over $R_{\mathfrak m}$ is taken with $\cO=\top$.
+
+\begin{theorem}\lean{Exchange.exchange_identity}{New/Determinant/Exchange/TheoremForPartners}\label{thm:p7-exchange}
+\leanalso{Exchange.exchange_theorem}{New/Determinant/Exchange/TheoremForPartners}
+Let $\fE$ be a field with a CM type and Weil data, and $W$, $V$, $V'$ spaces with signs $s$, $t$,
+$t'$ on finite types $\mathsf n$, $\mathsf a$, $\mathsf b$. Suppose
+\begin{enumerate}
+\item $\sigma\colon\mathsf b\oplus\mathsf a\simeq\mathsf n$ is a bijection;
+\item $\mathrm{neg}(s)=\mathrm{neg}(t)+\mathrm{neg}(t')$;
+\item $e\in\N$ and $\#\mathsf a=\#\mathsf b+2e$;
+\item $2\,\mathrm{neg}(s)+2\le\#\mathsf n$;
+\item $\mu\colon\PhiE\to\Z$ and $\#\mathsf n\le2\mu_\tau+2\,\mathrm{neg}(s)$ for every infinite
+place $\tau$;
+\item $v\in\mathcal F(t',s)$ is a Schwartz vector.
+\end{enumerate}
+Then there exists a real $C>0$, and there exists a Schwartz vector $x\in\mathcal F(s,t)$, such
+that for every modulus $\mathfrak m$, every character $\nu$ of $\Un(1)(\A)$ and every
+multiplicative character $\chi$ of $R_{\mathfrak m}$ with \leanname{IsTameFor 𝔪 ν μ χ} there
+exists $c\in\C$ with
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\norm{c}^{2}=C\cdot\text{\leanname{lValueProd}}\ \text{\leanname{𝔪.places}}\ \nu\ e$;
+\item $C\cdot\text{\leanname{lValueProd}}\ \text{\leanname{𝔪.places}}\ \nu\ e\ne0$;
+\item for all characters $\alpha,\alpha'$ with
+$\alpha.\text{\leanname{spaceChar}}(\#\mathsf a)\cdot\alpha'.\text{\leanname{spaceChar}}(\#\mathsf
+b)=(\nu.\text{\leanname{baseChange}})^{-1}$, all $\Phi$ on $\mathsf a\times\mathsf n$ and $\Psi$ on
+$\mathsf n\times\mathsf b$ matrices over $R_{\mathfrak m}$ with \leanname{AreMatched ⊤ σ χ Φ Ψ},
+and all $g\in G(s)$, with $\gamma=\text{\leanname{rankTwist}}\ \nu^{-1}\ \mathsf n$:
+\begin{multline*}
+  I^{W,V}_{\gamma,\alpha}\bigl(\text{\leanname{modDatum W V 𝔪 Φ x}}\bigr)(g)\\
+  =c\cdot\int_{[V']}\theta^{V',W}_{\alpha',\gamma}\bigl(\text{\leanname{modDatum V' W 𝔪 Ψ v}}\bigr)(h,g)\,dh .
+\end{multline*}
+\end{enumerate}
+The order of the quantifiers is: $\exists C>0$, $\exists x$, $\forall(\mathfrak m,\nu,\chi)$,
+$\exists c$, $\forall(\alpha,\alpha',\Phi,\Psi,g)$. The lemma \leanname{exchange_theorem} has the
+same hypotheses and the conclusion: there exist $C\in\R$ and a Schwartz vector $x$ such that for
+all $(\mathfrak m,\nu,\chi)$ as above there exists $c\ne0$ with \textup{(a)} and with the identity
+of \textup{(c)} for $\alpha=1$, $\alpha'=\gamma$.
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+\item With $k=\floor{\#\mathsf n/2}-\mathrm{neg}(s)$, hypotheses (3) to (5) give
+$\#\mathsf n=2k+2\,\mathrm{neg}(s)$ and $k\le\mu_w$. Lemma~\ref{lem:p7-ratio-const} gives a
+Schwartz vector $z$ and $C_0\ne0$; Lemma~\ref{lem:p7-matches} for $(W,V',V)$ with $z$ and $v$
+gives $C_1$ and $x$. Put $C=C_0/C_1$.
+\item A triple with \leanname{IsTameFor} defines a split tame character $\mathfrak c$ with
+character $\nu$ and ramified places those of $\mathfrak m$; its weights are positive by (4), (5).
+Lemma~\ref{lem:p7-matches} at $\mathfrak c$ gives $c$ with
+$C_1\norm{c}^{2}=L_{*}(\mathfrak c,e)\cdot C_0$, since $\#\mathsf a-\floor{\#\mathsf n/2}=e$, and
+$L_{*}(\mathfrak c,e)=\text{\leanname{lValueProd}}\ \text{\leanname{𝔪.places}}\ \nu\ e$. The right
+side is not $0$; hence $C_1\ne0$, $c\ne0$ and (a) holds.
+\item Matched functions over $R_{\mathfrak m}$ are replaced by matched functions over
+$\fE_{\mathfrak c}$ with the same data, the second locally constant
+(\leanname{exists_areMatched_modDatum_eq}). This is \leanname{exchange_theorem}.
+\item If $C\le0$, then $\norm{c}^{2}=C\cdot\text{\leanname{lValueProd}}\le0$ with $c\ne0$ is
+impossible, so no triple with \leanname{IsTameFor} exists and the statement holds with the
+constant $1$. If $C>0$, (b) is $\norm{c}^{2}\ne0$. For $\alpha,\alpha'$ as in (c), the relation
+between the two space characters is equivalent to $\alpha\alpha'=\gamma$
+(\leanname{spaceChar_mul_spaceChar_eq_iff}, with $\#\mathsf n=\#\mathsf a+\#\mathsf b$ even), and
+\leanname{pairTheta_twist} multiplies both sides of the identity for $(1,\gamma)$ by
+$\alpha(\det g)^{-1}$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{remark}
+\notread{The head note of \leanname{TheoremForPartners} relates the statement to identities of
+Siegel--Weil type and cites Snitz (2007), Erez (2024) and Gan--Qiu--Takeda (2014).} The constant
+$C$ is not computed in the file.
+\end{remark}
+
+% ---------------------------------------------------------------------
+\subsection{One square; explicit matching; the square law; triangles; moduli}\label{ssec:p7-square}
+% ---------------------------------------------------------------------
+
+\subsubsection*{One square}
+
+File \leanfile{New/Determinant/Exchange/OneSquare} (1042 lines): one square, up then down against
+down then up. The exchange identity for $W=U_1\oplus U_2$ is read as a statement on maps from
+forms on $U_1$ to forms on $U_2$: the lift $U_1\to A$ followed by the transposed lift $A\to U_2$,
+against the transposed lift $U_1\to A'$ followed by the lift $A'\to U_2$.
+
+Let $A'$, $A$, $U_1$, $U_2$ be spaces on $\mathsf n$, $\mathsf n'$, $\mathsf n_1$, $\mathsf n_2$
+with signs $s$, $s'$, $s_1$, $s_2$. For spaces $S$, $T$, characters $a$, $b$, a polynomial $P$ in
+the variables (infinite place, index of $T$, index of $S$), a modulus $\mathfrak m$, a function
+$\Psi$ on matrices over $R_{\mathfrak m}$ and types $e$, $e'$ of forms, the \emph{lift}
+\leanname{pairLift S T a b P Ψ e e'} is the map \leanname{formLift} of the theta kernel of
+$(S,T)$ with the characters $(a,b)$ and the datum \leanname{modDatum S T 𝔪 Ψ} of the Fock vector
+of $P$, from forms on $S$ of type $e$ to forms on $T$ of type $e'$; the \emph{transposed lift}
+\leanname{pairTransposedLift S T a b P Ψ e' e} is the same for the kernel with the two groups
+exchanged, from forms on $T$ to forms on $S$ (\leanfile{Lib/Weil/Seesaw}). \leanname{modLift} and
+\leanname{modTransposedLift} are the same maps for a family $a$ of characters indexed by finite
+types, with the characters $a(\mathsf n)$, $a(\mathsf n')$ of the two index types. $\delta_x$ is
+the indicator function of the matrix $x$; a matrix $x$ with columns $\mathsf n_1\oplus\mathsf
+n_2$ has the blocks $x_1,x_2$ of columns, and a matrix $y$ with rows $\mathsf n_1\oplus\mathsf
+n_2$ the blocks $y_1,y_2$ of rows.
+
+\begin{definition}\lean{Exchange.IsSquare}{New/Determinant/Exchange/OneSquare}\label{def:p7-issquare}
+Let $I$ be a type; $e,e',e_1,e_2$ functions on $G_\infty(s')$, $G_\infty(s)$, $G_\infty(s_1)$,
+$G_\infty(s_2)$; $a_1,a_2,b_1,b_2,a_1',a_2',b_1',b_2'$ families of characters indexed by $I$;
+polynomials $P_1,P_2$ (variables $(\tau,\mathsf n',\mathsf n_j)$) and $P_1',P_2'$ (variables
+$(\tau,\mathsf n_j,\mathsf n)$); $t_0\in\N$; $\mu\colon\PhiE\to\Z$; and for $i\in I$ a modulus
+$\mathfrak m_i$, a character $\nu_i$ and a character $\chi_i$ of $R_{\mathfrak m_i}$. These data
+form a \emph{square} if
+\begin{enumerate}
+\item $\mathrm{neg}(s_1\oplus s_2)=\mathrm{neg}(s')+\mathrm{neg}(s)$, and $\#\mathsf n'=\#\mathsf n+2t_0$;
+\item $2\,\mathrm{neg}(s_1\oplus s_2)+2\le\#(\mathsf n_1\oplus\mathsf n_2)$, and
+$\#(\mathsf n_1\oplus\mathsf n_2)\le2\mu_\tau+2\,\mathrm{neg}(s_1\oplus s_2)$ for every $\tau$;
+\item \leanname{IsTameFor} $\mathfrak m_i$ $\nu_i$ $\mu$ $\chi_i$ for every $i$;
+\item \leanname{IsPairEdge a₁ b₁ e₁ e P₁}, \leanname{IsPairEdge a₂ b₂ (star e₂) (star e) P₂},
+\leanname{IsPairEdge b₁' a₁' (star e') (star e₁) P₁'} and \leanname{IsPairEdge b₂' a₂' e' e₂ P₂'};
+\item for every $i$, with $\alpha[k]=\alpha.\text{\leanname{spaceChar}}\ k$ and $\tilde\nu_i$ the
+base change of $\nu_i$: $a_1(i)[\#\mathsf n_1]\cdot a_2(i)[\#\mathsf n_2]$,
+$a_1'(i)[\#\mathsf n_1]\cdot a_2'(i)[\#\mathsf n_2]$, $b_1(i)[\#\mathsf n']\cdot b_1'(i)[\#\mathsf n]$
+and $b_2(i)[\#\mathsf n']\cdot b_2'(i)[\#\mathsf n]$ are all equal to $\tilde\nu_i^{-1}$.
+\end{enumerate}
+\end{definition}
+
+Here \leanname{IsPairEdge a b e e' P} (\leanfile{Lib/Weil/Seesaw}) says that the characters of the
+two families have weights $\gamma$, $\gamma'$ independent of $i$ and that the Fock vector of $P$ is
+an edge (\leanname{IsEdge}) from $e$ to $e'$ for the real Weil representation with these weights.
+
+\begin{theorem}\lean{Exchange.exists_sum_pairLift_comp_pairTransposedLift_eq_smul}{New/Determinant/Exchange/OneSquare}\label{thm:p7-one-square}
+Let the data of Definition~\ref{def:p7-issquare} form a square and let
+$\sigma\colon\mathsf n\oplus\mathsf n'\simeq\mathsf n_1\oplus\mathsf n_2$. For $i\in I$, a matrix
+$x$ with rows $\mathsf n'$ and columns $\mathsf n_1\oplus\mathsf n_2$ over $R_{\mathfrak m_i}$ and
+a matrix $y$ with rows $\mathsf n_1\oplus\mathsf n_2$ and columns $\mathsf n$, define the linear
+maps from forms on $U_1$ of type $e_1$ to forms on $U_2$ of type $e_2$
+\begin{align*}
+  \Theta_i(x)&=\text{\leanname{pairTransposedLift}}\ U_2\ A\ a_2(i)\ b_2(i)\ P_2\ \delta_{x_2}\ e\ e_2\\
+   &\qquad\circ\text{\leanname{pairLift}}\ U_1\ A\ a_1(i)\ b_1(i)\ P_1\ \delta_{x_1}\ e_1\ e ,\\
+  \Theta_i'(y)&=\text{\leanname{pairLift}}\ A'\ U_2\ b_2'(i)\ a_2'(i)\ P_2'\ \delta_{y_2}\ e'\ e_2\\
+   &\qquad\circ\text{\leanname{pairTransposedLift}}\ A'\ U_1\ b_1'(i)\ a_1'(i)\ P_1'\ \delta_{y_1}\ e_1\ e' .
+\end{align*}
+Then there exists a real $C>0$ and there exists $\kappa\in\C$ such that for every $i\in I$ there
+exists $c\in\C$ with
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\norm{c}^{2}=C\cdot\text{\leanname{lValueProd}}\ \text{\leanname{(𝔪 i).places}}\ \nu_i\ t_0$,
+and this number is not $0$;
+\item for all $\Psi$, $\Psi'$ with \leanname{AreMatched ⊤ σ} $\chi_i$ $\Psi$ $\Psi'$:
+$\ \sum_{y}\Psi'(y)\,\Theta_i'(y)=(\kappa/c)\cdot\sum_{x}\Psi(x)\,\Theta_i(x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}
+\item By \leanname{spaceChar_mul_spaceChar_eq_iff} condition (5) reads
+$a_1a_2=a_1'a_2'=\text{\leanname{rankTwist}}\ \nu_i^{-1}\ (\mathsf n_1\oplus\mathsf n_2)$ and
+$b_1b_1'=b_2b_2'$.
+\item Theorem~\ref{thm:p7-exchange} for $W=U_1\oplus U_2$, $V=A$, $V'=A'$ and the Fock vector $v$
+of the product of $P_1'$ and $P_2'$ gives $C>0$ and a Schwartz vector $w$, before $i$. A number
+$\kappa$ is attached to $w$ (\leanname{exists_integral_upIntegrand_eq_mul_integral_lift}): for a
+polynomial vector the integral over $[U_1]\times[U_2]\times[A]$ of the kernel against forms
+$f_1$, $f_2$ is a multiple of the pairing of $f_2$ with $\Theta_i(x)f_1$, with a factor that does
+not depend on $(i,x,f_1,f_2)$ (lifts along an edge are real convolutions); a Schwartz vector is a
+limit of polynomial vectors in all moments, and the multiples of a fixed family form a closed set
+(\leanname{exists_eq_mul_of_forall_polyVector}).
+\item At $i$ the theorem gives $c$ with (a) and the identity of theta integrals at the points
+$g_1\oplus g_2$ of $G(s_1\oplus s_2)$, for matched $\Psi$, $\Psi'$.
+\item To compare the two maps it suffices to compare inner products with a form $z$ on $U_2$.
+Integrating the identity of step 3 against a form on $U_1$ and the conjugate of $z$, the left side
+becomes $\kappa\sum_x\Psi(x)\inner{z}{\Theta_i(x)f}$ and the right side
+$c\sum_y\Psi'(y)\inner{z}{\Theta_i'(y)f}$ (exchanges of integrals, justified by the bounds
+\leanname{exists_integrable_kernel_bound}, \leanname{integrable_upIntegrand},
+\leanname{integrable_downIntegrand}). Division by $c\ne0$ gives (b).\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}\lean{Exchange.one_square_identity_of_isEdgeFamily}{New/Determinant/Exchange/OneSquare}\label{thm:p7-one-square-family}
+Let $A'$, $A$, $U_1$, $U_2$ be as above; $I$ a type; $k_1,k_2,k,k'$ maps from the Booleans to
+functions on $G_\infty(s_1)$, $G_\infty(s_2)$, $G_\infty(s')$, $G_\infty(s)$; $\mathsf d$ a
+Boolean; polynomials $\Phi_1,\Phi_2$ (variables $(\tau,\mathsf n',\mathsf n_j)$) and
+$\Phi_1',\Phi_2'$ (variables $(\tau,\mathsf n_j,\mathsf n)$); $a,b$ families, indexed by $I$, of
+families of characters indexed by finite types; and $\nu_i$, $\mathfrak m_i$, $\chi_i$ as before.
+Suppose
+\begin{enumerate}
+\item \leanname{IsEdgeFamily b k₂ k d Φ₂}, \leanname{IsEdgeFamily a k₁ k (!d) Φ₁},
+\leanname{IsEdgeFamily a k' k₂ (!d) Φ₂'} and \leanname{IsEdgeFamily b k' k₁ d Φ₁'};
+\item $\sigma\colon\mathsf n\oplus\mathsf n'\simeq\mathsf n_1\oplus\mathsf n_2$, and conditions
+\textup{(1)} to \textup{(3)} of Definition~\ref{def:p7-issquare} for a natural number $t_0$ and a
+weight $\mu$;
+\item for all $i$ and all finite types $\mathsf p,\mathsf q$ with $\#\mathsf p+\#\mathsf q=\#\mathsf
+n_1+\#\mathsf n_2$: $a_i(\mathsf p)\cdot b_i(\mathsf q)=\text{\leanname{rankTwist}}\ \nu_i^{-1}\
+(\mathsf n_1\oplus\mathsf n_2)$.
+\end{enumerate}
+Put $\Theta_i(x)=\text{\leanname{modTransposedLift}}\ U_2\ A\ b_i\ \Phi_2\ \delta_{x_2}\ k(\lnot\mathsf
+d)\ k_2(\lnot\mathsf d)\circ\text{\leanname{modLift}}\ U_1\ A\ a_i\ \Phi_1\ \delta_{x_1}\
+k_1(\lnot\mathsf d)\ k(\lnot\mathsf d)$ and
+$\Theta_i'(y)=\text{\leanname{modLift}}\ A'\ U_2\ a_i\ \Phi_2'\ \delta_{y_2}\ k'(\lnot\mathsf d)\
+k_2(\lnot\mathsf d)\circ\text{\leanname{modTransposedLift}}\ A'\ U_1\ b_i\ \Phi_1'\ \delta_{y_1}\
+k_1(\lnot\mathsf d)\ k'(\lnot\mathsf d)$. Then there exist $C\in\R$ and $\kappa\in\C$ such that for
+every $i$ there exists $c\in\C$ with $c\ne0$,
+$\norm{c}^{2}=C\cdot\text{\leanname{lValueProd}}\ \text{\leanname{(𝔪 i).places}}\ \nu_i\ t_0$, and
+for every form $f$ on $U_1$ of type $k_1(\lnot\mathsf d)$ and every linear functional $l$ on the
+forms on $U_2$ of type $k_2(\lnot\mathsf d)$: the square law
+\leanname{SquareLaw} $\chi_i$ $\sigma$ $(\kappa/c)$ $\bigl(x\mapsto l(\Theta_i(x)f)\bigr)$
+$\bigl(y\mapsto l(\Theta_i'(y)f)\bigr)$ of Definition~\ref{def:p7-squarelaw}.
+\end{theorem}
+
+\begin{proof}
+The edge families give the four conditions \leanname{IsPairEdge} of a square
+(\leanname{IsEdgeFamily.isPairEdge}, \leanname{.isPairEdge_star}), and (3) gives its condition (5).
+The third field of the square law is Theorem~\ref{thm:p7-one-square}(b) evaluated at $f$ and
+composed with $l$; the two transformation laws under $\GL$ of the residue ring are
+\leanname{equivariant_and_exists_sum_eq_of_areMatched}. The positivity of $C$ is not kept.
+\end{proof}
+
+\begin{remark}
+The number $\kappa$ does not depend on $i$, on the forms or on the matched functions. The
+statements do not give its value and do not state that $\kappa\ne0$; where $\kappa=0$ the law says
+that the sum on the side of $\Theta'$ vanishes. In the file \leanname{Turns} the docstring of
+Proposition~\ref{lean:Data.exists_squareLaw_grid_hasAbsUpToNormPower} says that the constant may
+be $0$. Non-vanishing of the composites that are used is supplied separately, by
+Theorem~\ref{lean:Data.exists_hasSum_inner_triangleFirstLift} and
+Theorem~\ref{lean:Data.lowerChainAtLevel_injective}.
+\end{remark}
+
+\subsubsection*{Explicit matching for a definite space}
+
+File \leanfile{New/Determinant/Exchange/ExplicitMatching} (939 lines): the exchange identity for
+the standard definite space $I_{\mathsf a}$ with explicit real data. For bijections
+$f\colon\mathsf p\oplus\mathsf l\simeq\mathsf b$, $j\colon\mathsf m\oplus\mathsf l\simeq\mathsf n$,
+$e\colon\mathsf p\oplus\mathsf a\simeq\mathsf m$, \leanname{blockSigns f} is the sign vector that
+is $+1$ on the first block and $-1$ on the second; for a family $\eta$ of complex $\mathsf
+p\times\mathsf m$ matrices indexed by pairs of an infinite place $\tau$ and an element of a finite
+type $\mathcal I_\tau$, \leanname{stackedDetProd e η} is a product of determinants of stacked
+matrices (P8) and \leanname{matchedPoly f j η} the polynomial defined in this file.
+\leanname{modKernel S T a b 𝔪 Ψ P} is the function $(g,h)\mapsto\theta^{S,T}_{a,b}$ of the datum
+of $\Psi$ and $P$, and \leanname{modKernelStdSpace} its restriction to $h\in\Gf$ for $T$ standard;
+\leanname{stdClassSum K} is the weighted sum over the classes of the standard space modulo a
+level $K$.
+
+\begin{lemma}\lean{Rows.exists_mul_stdClassSum_eq_integral_modKernel}{New/Determinant/Exchange/ExplicitMatching}\label{lean:exists_mul_stdClassSum_eq_integral_modKernel}
+Let $W$ be a space on $\mathsf n$ with signs $s$, $f\colon\mathsf p\oplus\mathsf l\simeq\mathsf
+b$, $V'$ a space on $\mathsf b$ with signs \leanname{blockSigns f},
+$\sigma\colon\mathsf b\oplus\mathsf a\simeq\mathsf n$, $e\colon\mathsf p\oplus\mathsf a\simeq\mathsf
+m$, $j\colon\mathsf m\oplus\mathsf l\simeq\mathsf n$ with $s=\text{\leanname{blockSigns j}}$,
+$d_0\in\N$ with $\#\mathsf a=\#\mathsf b+2d_0$, $2\,\#\mathsf l+2\le\#\mathsf n$, and finite types
+$\mathcal I_\tau$. Then there exists $C\in\R$ such that for all $\mathfrak m$, $\alpha$, $\chi$
+with \leanname{IsTameFor} $\mathfrak m$ $\alpha$ $(\tau\mapsto\#\mathsf l-\#\mathcal I_\tau)$
+$\chi$ (the weight is an integer) there exists $c\in\C$ with
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\norm{c}^{2}=C\,/\,\text{\leanname{lValueProd}}\ \text{\leanname{𝔪.places}}\
+(\alpha^{-1}\upsilon^{\#\mathsf b+d_0})\ d_0$ (division in $\R$);
+\item for all $\eta$, all $\Phi$, $\Psi$ with \leanname{AreMatched ⊤ σ} $\chi^{-1}$ $\Phi$ $\Psi$,
+all characters $\beta$ and all $g\in G(s)$, with $Q_\eta$ the polynomial
+\leanname{stackedDetProd e η} with its columns renamed along $j$:
+\begin{multline*}
+  c\cdot\text{\leanname{stdClassSum}}\ K_0(\mathsf a)\ \bigl(h\mapsto
+  \text{\leanname{modKernelStdSpace W α β 𝔪 Φ}}\ Q_\eta\ g\ h\bigr)\\
+  =\int_{[V']}\text{\leanname{modKernel V' W (α/β) α 𝔪 Ψ}}\ (\text{\leanname{matchedPoly f j η}})\ x\ g\ dx .
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Theorem~\ref{thm:p7-exchange} is applied to $W$, $V=I_{\mathsf a}$ and $V'$ with $e=d_0$ and
+weights $\#\mathcal I_\tau+s_0$, where $\#\mathsf b+d_0=s_0+\#\mathsf l$. The real vector that the
+theorem provides on the side of $I_{\mathsf a}$ is compared with the vector of the determinant
+polynomial by an archimedean computation in Fock space
+(\leanname{exists_mul_apply_eq_apply_matchedPoly}), which gives a factor $c'$ independent of the
+character; the integral over the compact group of $I_{\mathsf a}$ is a class sum
+(\leanname{exists_stdClassSum_eq_of_exchange}). This is
+\leanname{exists_stdClassSum_eq_mul_integral_modKernel}, with a constant $C_0>0$ and $c_0\ne0$;
+the lemma takes $C=\norm{c'}^{2}/C_0$ and $c=c'/c_0$ and moves the characters by
+\leanname{modKernel_twist}.
+\end{proof}
+
+The docstring says that the denominator in (a) is not $0$; the Lean statement does not state
+this.
+
+\subsubsection*{The finite square law}
+
+File \leanfile{New/Determinant/Chain/SquareLaw} (511 lines): linear algebra over a finite
+commutative ring $R$.
+
+\begin{definition}\lean{Exchange.SquareLaw}{New/Determinant/Chain/SquareLaw}\label{def:p7-squarelaw}
+Let $R$ be a finite commutative ring, $\chi$ a multiplicative character of $R$ with complex
+values, $\sigma\colon\mathsf b\oplus\mathsf a\simeq\mathsf n$, $c\in\C$, $L$ a complex function on
+$\mathsf a\times\mathsf n$ matrices and $L'$ on $\mathsf n\times\mathsf b$ matrices over $R$. The
+structure \leanname{SquareLaw χ σ c L L'} has three fields (their docstrings are omitted here):
+\begin{enumerate}
+\item $L(kx)=\chi(\det k)\,L(x)$ for $k\in\GL_{\mathsf a}(R)$ and all $x$;
+\item $L'(yk)=\chi(\det k)\,L'(y)$ for $k\in\GL_{\mathsf b}(R)$ and all $y$;
+\item for all $\Phi$, $\Psi$ with \leanname{AreMatched ⊤ σ χ Φ Ψ}:
+$\sum_{y}\Psi(y)L'(y)=c\sum_{x}\Phi(x)L(x)$.
+\end{enumerate}
+\end{definition}
+
+For $p$ on $\mathsf n\times\mathsf a$ matrices, \leanname{nextDatum p} is the function on
+$(\mathsf n\oplus\mathsf b)\times(\mathsf a\oplus\mathsf b)$ matrices $y=(y_{ik})$ in block form
+with value $p(-y_{11})/\#M_{\mathsf n\times\mathsf b}(R)$ if $y_{22}=1$ and $y_{21}=0$, and $0$
+otherwise; \leanname{pointDatum} is the indicator function of the inclusion matrix
+$\iota=\binom10$; $\widehat p$ is the transform \leanname{matrixFourier ψ} for an additive
+character $\psi$, $\widehat p(\rho)=\sum_vp(v)\psi(\tr(\rho v))$, and $\bar p$ the pointwise
+conjugate.
+
+\begin{lemma}\lean{Exchange.SquareLaw.sum_eq_nextDatum}{New/Determinant/Chain/SquareLaw}\label{lem:p7-next}
+\leanalso{Exchange.SquareLaw.exists_sum_matrixFourier_eq_sum_nextDatum}{New/Determinant/Chain/SquareLaw}
+Let $R$ be a finite commutative ring with decidable equality.
+\begin{enumerate}
+\item Let $L$ be a function on $(\mathsf n\oplus\mathsf b)\times(\mathsf n\oplus\mathsf
+a\oplus\mathsf b)$ matrices and $L'$ on $(\mathsf n\oplus\mathsf a\oplus\mathsf b)\times\mathsf a$
+matrices with \leanname{SquareLaw χ swapFirstTwo c L L'}, where \leanname{swapFirstTwo} is the
+bijection $\mathsf a\oplus\mathsf n\oplus\mathsf b\simeq\mathsf n\oplus\mathsf a\oplus\mathsf b$.
+Then for every $p$ on $\mathsf n\times\mathsf a$ matrices
+\[
+  \#\GL_{\mathsf a}(R)\cdot\sum_{y}p(y)\,L'\tbinom{y}{\iota}
+  =c\cdot\#\GL_{\mathsf n\oplus\mathsf b}(R)\cdot\sum_{x}\text{\leanname{nextDatum}}\ p\ (x)\ L(\iota'\ x),
+\]
+$y$ over $\mathsf n\times\mathsf a$ matrices, $x$ over $(\mathsf n\oplus\mathsf
+b)\times(\mathsf a\oplus\mathsf b)$ matrices, $\iota$ and $\iota'$ the inclusion matrices of
+$\mathsf a$ in $\mathsf a\oplus\mathsf b$ and of $\mathsf n$ in $\mathsf n\oplus\mathsf b$.
+\item Let $\mathsf N$, $\mathsf T$ be finite types, $\psi$ a primitive additive character and
+$\chi$ a multiplicative character with \leanname{IsPrimitiveMulChar χ}. Then there exists
+$\gamma\in\C$ with $\norm{\gamma}^{2}\cdot(\#R)^{\#\mathsf T(\#\mathsf T+2\#\mathsf N)}=1$ such that
+for all $c$, $L$, $L'$ with \leanname{SquareLaw χ swapFirstTwo c L L'} for $\mathsf a=\mathsf
+N\oplus\mathsf T$, $\mathsf b=\mathsf T$, $\mathsf n=\mathsf N$, and all $p$ on $(\mathsf
+N\oplus\mathsf T)\times\mathsf N$ matrices:
+$\ \sum_{y}\widehat{\bar p}(y)\,L'\tbinom{y}{\iota}=\gamma\,c\sum_{x}\widehat{\overline{\text{\leanname{nextDatum}}\
+p}}(x)\,L(\iota'\ x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The pair of the indicator function of $\binom{-\eta}{\iota}$ and its partner
+(\leanname{matchOf}) is matched; the third field of the law, the first field for a unipotent
+matrix and an average over the block $s$ of $x$ give the identity
+(\leanname{SquareLaw.card_mul_apply_fromRows_eq}). (2) By (1) for $q=\widehat{\bar p}$, the two
+groups having the same order, and by \leanname{exists_sum_matrixFourier_nextDatum_eq}: the
+Fourier transform of a function on $\mathsf T\times\mathsf T$ matrices that transforms by
+$\chi\circ\det$ is a Gauss sum $G$ with $\norm{G}^{2}=(\#R)^{\#\mathsf T^{2}}$ times
+$\chi^{-1}\circ\det$ times its value at $1$ (\leanname{exists_matrixFourier_eq_mul_inv_det}).
+\end{proof}
+
+\subsubsection*{Triangles of inner product spaces}
+
+File \leanfile{New/Determinant/Chain/TriangleNorms} (498 lines): orders of block triangular
+groups and Gram forms of chains in triangles. The data are: a type $I$ of parameters; complex
+inner product spaces $F_{i,n}$ ($i,n\in\N$) and $V$; a size $m_\triangle\in\N$; weights
+$w\colon I\to\N\to\N$; linear maps $a_{\tau,i,n}\colon F_{i,n}\to F_{i,n+1}$ (arrows) and
+$d_{\tau,i,n}\colon F_{i,n+1}\to F_{i+1,n}$ (descents) for $\tau\in I$; linear isometries
+$j_i\colon V\to F_{i,0}$; a relation $\mathsf M$ between functions $I\to\C$ and $I\to\R$ and
+moduli $\mathsf L\colon\N\to\N\to I\to\R$. The \emph{weighted chain} is
+$X_{\tau,i,n}=(w_{\tau,n-1}a_{\tau,i,n-1})\circ\dots\circ(w_{\tau,0}a_{\tau,i,0})\colon F_{i,0}\to
+F_{i,n}$ (\leanname{weightedChain}).
+
+\begin{definition}\lean{Exchange.IsTriangle}{New/Determinant/Chain/TriangleNorms}\label{def:p7-triangle}
+\begin{enumerate}
+\item \leanname{SquareCommutes w a d i n β}, for $\beta\colon I\to\C$: for all $\tau$ and $y\in
+F_{i,n+1}$,
+$w_{\tau,n}\cdot a_{\tau,i+1,n}(d_{\tau,i,n}\,y)=\bigl(w_{\tau,n+2}/\overline{\beta(\tau)}\bigr)\cdot
+d_{\tau,i,n+1}(a_{\tau,i,n+1}\,y)$ (the quotient is $0$ where $\beta(\tau)=0$).
+\item \leanname{SquareAdjoint a d i n κ}, for $\kappa\colon I\to\C$: for all $\tau$ and $z\in
+F_{i,n+2}$ there is $x\in F_{i,n+1}$ with $\inner{a_{\tau,i,n+1}y}{z}=\inner{y}{x}$ for all $y\in
+F_{i,n+1}$ and $\inner{d_{\tau,i,n}x}{y}=\kappa(\tau)\inner{d_{\tau,i,n+1}z}{a_{\tau,i+1,n}y}$ for
+all $y\in F_{i+1,n}$.
+\item \leanname{IsTriangle m w a d j}: (i) for $i+(n+1)<m_\triangle$ there is $\beta$ with
+\leanname{SquareCommutes w a d i n β}; and for $i<m_\triangle$, $\tau\in I$, $y\in V$: (ii)
+$\inner{z}{a_{\tau,i,0}(j_iy)}=\inner{d_{\tau,i,0}z}{j_{i+1}y}$ for $z\in F_{i,1}$; (iii)
+$d_{\tau,i,0}(a_{\tau,i,0}(j_iy))$ lies in the range of $j_{i+1}$; (iv) if
+$d_{\tau,i,0}(a_{\tau,i,0}(j_iy))=0$ then $y=0$.
+\item \leanname{HasSquareModuli m w M L a d}: (i) $\mathsf M(1,1)$; (ii) $\mathsf M(c,f)$ and
+$\mathsf M(c',f')$ imply $\mathsf M(cc',ff')$; and for $i+(n+1)<m_\triangle$: (iii) there is
+$\beta$ with $\mathsf M\bigl(\beta,\mathsf L(i+1,\,i+1+n+1)\bigr)$ and
+\leanname{SquareCommutes w a d i n β}; (iv) there is $\kappa$ with $\mathsf M(\kappa,1)$ and
+\leanname{SquareAdjoint a d i n κ}.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}\lean{Exchange.IsTriangle.eq_zero_of_weightedChain_eq_zero}{New/Determinant/Chain/TriangleNorms}\label{prop:p7-triangle}
+\leanalso{Exchange.IsTriangle.exists_inner_weightedChain_eq}{New/Determinant/Chain/TriangleNorms}
+Suppose that all $w_{\tau,n}\ne0$ and \leanname{IsTriangle m w a d j}.
+\begin{enumerate}
+\item For $\tau\in I$, $i+n\le m_\triangle$ and $y\in V$: if $X_{\tau,i,n}(j_iy)=0$ then $y=0$.
+\item Suppose also \leanname{HasSquareModuli m w M L a d}. Let $U$ be a complex vector space,
+$s\colon U\to V$ a map, $S_{\tau,i}$ linear endomorphisms of $U$ and $C_i\colon I\to\C$ with
+$\mathsf M(C_i,1)$ for all $i$, such that for all $i<m_\triangle$, $\tau$, $x\in V$, $y\in U$:
+$w_{\tau,0}\inner{a_{\tau,i,0}(j_ix)}{a_{\tau,i,0}(j_i(s\,y))}=C_i(\tau)\inner{x}{s(S_{\tau,i}\,y)}$.
+Then for all $n,i$ with $i+n=m_\triangle$ there exists $\kappa\colon I\to\C$ with
+$\mathsf M\bigl(\kappa,\prod_{i<r\le m_\triangle}\prod_{r<k\le m_\triangle}\mathsf L(r,k)\bigr)$
+such that for all $\tau$, $x\in V$, $y\in U$:
+\[
+  \inner{X_{\tau,i,n}(j_ix)}{X_{\tau,i,n}(j_i(s\,y))}
+  =\kappa(\tau)\,\frac{w_{\tau,0}\,w_{\tau,1}^{\,n}}{w_{\tau,n}}\,
+  \inner{x}{s\bigl(S_{\tau,i}S_{\tau,i+1}\cdots S_{\tau,i+n-1}\,y\bigr)} .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The idea is to move the first arrow of a chain to the end. Iterating the commuting squares gives,
+for $i+(n+1)\le m_\triangle$, a relation
+$X_{\tau,i+1,n}\,d\,a\,y=(\text{scalar})\cdot d\,X_{\tau,i,n+1}\,y$
+(\leanname{IsTriangle.exists_chainCommutes}). (1) Induction on $n$: if $X_{\tau,i,n+1}(j_iy)=0$ then
+with $j_{i+1}x=d\,a\,j_iy$ (field (iii)) the chain of row $i+1$ vanishes at $x$, so $x=0$ by
+induction and $y=0$ by field (iv). (2) Induction on $n$: the adjoint squares give
+$\inner{z}{a\,X_{\tau,i,n}j_iy}=\kappa'\inner{d\,z}{X_{\tau,i+1,n}j_{i+1}y}$
+(\leanname{IsTriangle.exists_chainAdjoint}), so the Gram form of the chain of length $n+1$ in row
+$i$ is a scalar times the Gram form of the chain of length $n$ in row $i+1$ at $x'$ with
+$j_{i+1}x'=d\,a\,j_ix$; field (ii) and the hypothesis on $S_{\tau,i}$ compute
+$w_{\tau,0}\inner{x'}{s(Ty)}=C_i\inner{x}{s(S_{\tau,i}Ty)}$. The moduli multiply by fields (i),
+(ii) of \leanname{HasSquareModuli}; the factor for $r=i+1$ splits off the double product.
+\end{proof}
+
+\subsubsection*{Ratios of Hecke values}
+
+File \leanfile{New/Determinant/Chain/Moduli} (430 lines): ratios of Hecke values and heights of
+functions of the twist.
+
+\begin{definition}\lean{Data.lRatioProd}{New/Determinant/Chain/Moduli}\label{lean:lRatioProd}\label{def:p7-moduli}
+\leanalso{Data.HasAbsUpToNormPower}{New/Determinant/Chain/Moduli}
+\begin{enumerate}
+\item For a character $\nu$ of $\Un(1)(\A)$, $s\in\N$ and a tame character $\tw$ with set of
+places $Q$,
+$\ \text{\leanname{D.lRatioProd ν s ϑ}}=\prod_{z=1}^{s}\norm{L^{S\cup Q}((\nu\tw)^{-1},z)}\big/
+\norm{L^{S}(\nu^{-1},z)}\in\R$ (a quotient with denominator $0$ is $0$).
+\item For $c$ from the $m$-fold twists to $\C$ and $F$ from the $m$-fold twists to $\R$,
+\emph{$c$ has absolute value $F$ up to a norm power} (\leanname{D.HasAbsUpToNormPower c F}) if
+there exist $C\in\R$ and $k\in\Z$ with $\norm{c(\tw)}^{2}=C\cdot\NmQ(\tw)^{k}\cdot F(\tw)^{2}$ for
+all $\tw$.
+\item $F$ is a \emph{ramified ratio} (\leanname{D.IsRamifiedRatio F}) if there are a ramified pair
+$\mathfrak p=(\nu,z_0)$ and $1\le n\le m$ with $F(\tw)=\text{\leanname{lRatioProd}}\ \nu\ z_0\
+(\tw^{n})$ for all $\tw$.
+\item For $1\le n\le m$, \leanname{D.quotientPair n} is the pair with character
+$(\upsilon^{-\gap}\chiM)^{n}$, \leanname{negWeight} constant equal to $n\gap$, tame part
+$\chiMloc^{\,n}$ and $z=t$. For $i,j\in\N$,
+$q_{i,j}(\tw)=\text{\leanname{D.quotientRatio i j ϑ}}=\text{\leanname{lRatioProd}}\
+(\muz{j}/\muz{i})\ t\ (\tw^{\,j-i})$ (truncated subtraction), and
+$\text{\leanname{D.turnRatio i j ϑ}}=\text{\leanname{lRatioProd}}\ (\muz{i+1}\,\muz{j+1})\ t\
+(\tw^{\,j+1})$ (\leanfile{New/Determinant/AuxiliaryForms/Turns}).
+\end{enumerate}
+\end{definition}
+
+\begin{small}
+\begin{longtable}{@{}p{0.40\textwidth}p{0.56\textwidth}@{}}
+\caption{Lemmas of \leanfile{New/Determinant/Chain/Moduli} (namespace
+\leanname{Data}).}\label{tab:p7-moduli}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endhead
+\leanname{IsRamifiedRatio.nonneg}, \leanname{.apply_one} & a ramified ratio $G$ has $G\ge0$ and
+$G(1)=1$\\
+\leanname{HasAbsUpToNormPower.one}, \leanname{.const}, \leanname{.mul}, \leanname{.inv},
+\leanname{.prod} & the relation holds for $(1,1)$ and for constants, and is stable under products,
+inverses and finite products\\
+\leanname{HasAbsUpToNormPower.exists_norm_div_eq} & if $c$ has absolute value $F$ up to a norm
+power, $F(1)=1$, $F\ge0$ and $c(1)\ne0$, there is $e\in\Z$ with
+$\norm{c(\tw)/c(1)}=\NmQ(\tw)^{e/2}F(\tw)$ for all $\tw$\\
+\leanname{isRamifiedRatio_quotientRatio} & for $i<j\le m$, $q_{i,j}$ is a ramified ratio (for the
+pair \leanname{quotientPair (j-i)})\\
+\leanname{CriticalPair.isTameFor_mul_and_lValueProd_eq} & for a ramified pair $(\nu,z_0)$, a twist
+$\tw$ and $e\ne0$, with $\mathfrak m=\text{\leanname{D.twistModulus ϑ e}}$: $\nu\tw$ and
+$(\nu\tw)^{-1}$ are tame for $\mathfrak m$ (weights $-c$ and $c$), and for both signs $\epsilon$,
+$\text{\leanname{lValueProd}}\ \text{\leanname{𝔪.places}}\ (\nu\tw)^{\epsilon}\ z_0
+=\text{\leanname{lValueProd}}\ S\ \nu\ z_0\cdot\NmQ^{z_0^{2}}\cdot\bigl(\text{\leanname{lRatioProd}}\ \nu\
+z_0\ \tw\bigr)^{2}$\\
+\leanname{CriticalPair.hasAbsUpToNormPower_of_norm_sq_eq_lValueProd} & converts a family $c$ with
+$\norm{c(\tw)}^{2}$ a constant times such a value of \leanname{lValueProd} into ``absolute value
+\leanname{lRatioProd} up to a norm power'' (used in Theorems~\ref{thm:p7-comm} and
+Proposition~\ref{lean:Data.exists_squareLaw_grid_hasAbsUpToNormPower})\\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\begin{theorem}\lean{Data.HasSmallRatios.heightLe_inv_rpow_mul_prod}{New/Determinant/Chain/Moduli}\label{thm:p7-ratio-height}
+Let $A$ be a type, $s$ a finite subset of $A$, $F_a$ ($a\in A$) functions from the $m$-fold twists
+to $\R$ such that $F_a$ is a ramified ratio for every $a\in s$, $\theta$ a family of $m$-fold
+twists with small ratios and $e\in\Z$. Then the family
+$\io\mapsto\bigl(\NmQ(\theta_\io)^{e/2}\cdot\prod_{a\in s}F_a(\theta_\io)\bigr)^{-1}$ (a real
+number read in $\C$, then inverted) has height at most $\#s\cdot(t\cdot\xone)$.
+\end{theorem}
+
+\begin{proof}
+For $a\in s$ with pair $(\nu,z_0)$ and index $n$, $F_a(\theta_\io)^{-1}$ is the product over
+$1\le z\le z_0$ of the inverse ratios of the pairs obtained from $\mathfrak p$ by lowering the
+point to $z$, at $\theta_\io^{\,n}$ and the sign $1$; each has height at most $\xone$ by
+Definition~\ref{def:p7-regular}, so the product has height at most $z_0\xone\le t\,\xone$
+(\leanref{HeightLe.prod}, \leanref{HeightLe.mono}). The product over $a\in s$ has height at most
+$\#s\cdot(t\,\xone)$. Multiplication by $\NmQ(\theta_\io)^{-e/2}$ does not change the bound,
+because $\NmQ(\theta_\io)$ is prime to the prime of $\io$ (\leanname{HeightLe.rpow_mul}).
+\end{proof}
+
+\subsubsection*{The two grids and the triangle of lifts}
+
+File \leanfile{New/Determinant/Chain/TriangleLifts} (658 lines): theta lifts as a triangle of
+arrows. The spaces are those of two grids, defined in
+\leanfile{New/Determinant/AuxiliaryForms/PathData}. A Boolean $z$ (read as $0$ or $1$ in
+arithmetic) selects the grid. $I^{z}_{a,b}=\text{\leanname{D.GridIndex z a b}}$ is an index type
+with $r+z+a(t+z)+b(t-z)$ elements; \leanname{D.gridSigns z o a b} is a sign vector and
+\leanname{D.gridParam z o a b} a doubled parameter on it, for an offset $o\in\N$ (P3). $\piM$ is
+the element \leanname{D.piM}, $\text{\leanname{D.gridLevelGen}}=\piM^{\,b}$ (with $b$ read as the
+natural number \leanname{D.natB}), $\mathfrak m(\tw)=\text{\leanname{gridModulus ϑ}}$ the modulus
+(product of the chosen places)$^{b}\cdot\prod_{w\in Q}w$ with residue ring $R(\tw)$, and
+$\mathfrak m_z(\tw)=\text{\leanname{triangleModulus z ϑ}}$ the modulus (product of the chosen
+places)$\cdot\prod_{w\in Q}w$ for $z$ false and (product of the chosen places)$^{b}$ for $z$ true,
+with residue ring $R_z(\tw)$.
+
+\begin{definition}\lean{Data.gridSpace}{New/Determinant/AuxiliaryForms/PathData}\label{def:p7-gridspace}
+For an offset $o$, a Boolean $z$ and $i,j\in\N$, \leanname{D.gridSpace o z i j} is the space on
+$I^{z}_{i,j}$ with signs \leanname{D.gridSigns z o i j} defined by cases, in this order: for
+$o=0$, $z$ true and $i=j=0$, the sum of $\Ysp{0}$ and the standard line of sign $+1$; for $o=0$,
+$z$ false and $i=0$, the space $\Ysp{j}$; for the offset $o+1$ and $i=j=0$, the opposite space of
+\leanname{D.gridSpace o z 0 0}; in all other cases the standard space of the given signs.
+\end{definition}
+
+Write $Y^{z}_{a,b}=\text{\leanname{D.gridSpace 0 z a b}}$ and $F^{z}_{a,b}=\text{\leanname{D.GridForm
+z a b}}$ for the forms on $Y^{z}_{a,b}$ of the type kernel of minus the parameter. The triangle
+$z$ has at the position $(o,n)$ the space \leanname{D.gridSpace o z 0 n} and the forms
+$T^{z}_{o,n}=\text{\leanname{D.TriangleForm z o n}}$ of the type kernel of
+\leanname{D.gridParam z o 0 n}. The arrows are the lifts $a_{o,n}=\text{\leanname{D.triangleLift z
+ϑ o n}}\colon T^{z}_{o,n}\to T^{z}_{o,n+1}$ (\leanname{modLift} with the characters
+\leanname{gridChar ϑ (!z) (n+o)}, the polynomial \leanname{gridHarmonic} and the finite datum
+\leanname{pointDatum} over $R_z(\tw)$); the weights are the orders
+$N^{z}_n(\tw)=\#\GL(I^{z}_{0,n},R_z(\tw))$ (\leanname{triangleGLCard}); the base is the subspace
+$\mathcal B^{z}=\text{\leanname{D.triangleBase z}}$ of $T^{z}_{0,0}$ fixed by the level
+\leanname{D.chosenLevel} ($z$ false) or by the principal level of $\piM^{\,b}$ ($z$ true); the
+isometries $\mathcal B^{z}\to T^{z}_{i,0}$ are the restrictions of the composites
+\leanname{triangleNegEquiv z i} of $i$ maps to opposite spaces; and
+$\Lambda_i=\text{\leanname{D.triangleFirstLift z ϑ i}}=a_{i,0}\circ\text{\leanname{triangleNegEquiv
+z i}}$ on $T^{z}_{0,0}$.
+
+\begin{theorem}\lean{Data.exists_hasSum_inner_triangleFirstLift}{New/Determinant/Chain/TriangleLifts}\label{thm:p7-first-lift}
+Let $z$ be a Boolean and $i<m$. There exists $C\in\C$ such that for every $m$-fold twist $\tw$ and
+every $y\in\mathcal B^{z}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every $v\in T^{z}_{0,0}$ with $\inner{v}{x}=\inner{\Lambda_iy}{\Lambda_ix}$ for all
+$x\in T^{z}_{0,0}$: $v\in\mathcal B^{z}$, and $v=0$ implies $y=0$;
+\item for every $x\in T^{z}_{0,0}$, the family
+$\gamma\mapsto C\cdot\text{\leanname{D.triangleRallisTerm z ϑ i x y}}\ \gamma$ over the cosets
+\leanname{D.TriangleCoset z ϑ} has sum $N^{z}_{0}(\tw)\cdot\inner{\Lambda_ix}{\Lambda_iy}$.
+\end{enumerate}
+Here \leanname{triangleRallisTerm} is the term \leanname{cosetTerm} for
+$M=\#I^{z}_{0,1}$, the character \leanname{gridChar ϑ (!z) i} of $I^{z}_{0,1}$ and the complement
+of the conjugate closure of the places of $\mathfrak m_z(\tw)$, divided by the number of matrices
+$I^{z}_{0,1}\times I^{z}_{0,0}$ over $R_z(\tw)$.
+\end{theorem}
+
+\begin{proof}
+(b) is Input~\leanref{rallis_inner_product_cosetTerm} for the sharp datum
+\leanname{isSharp_pointDatum}, with the rank inequality \leanname{two_mul_card_gridIndex_zero_lt}
+(\leanname{exists_hasSum_triangleRallisTerm}). (a): membership in the base by
+\leanname{mem_triangleBase_of_inner_eq_inner_triangleFirstLift}; if $v=0$ then
+$\inner{\Lambda_iy}{\Lambda_iy}=\inner{v}{y}=0$, and $\Lambda_iy=0$ implies $y=0$ by the injectivity
+clause of the same input (\leanname{eq_zero_of_triangleFirstLift_eq_zero}).
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{The norm of a chain}\label{ssec:p7-chain}
+% ---------------------------------------------------------------------
+
+File \leanfile{New/Determinant/Chain/ChainNorms} (807 lines): norms along the chain of theta lifts
+and injectivity of the chain. File \leanfile{New/Determinant/Chain/NormOfChain} (528 lines): the
+volume of the chain on the target forms as a product of volumes of theta lifts.
+
+The idea: the chain $\Ysp{0}\to\Ysp{m}$ is the top row of the triangle $z=\text{false}$. The square
+identity of Theorem~\ref{thm:p7-one-square-family}, applied to each square of the triangle, shows
+that the conditions of Definition~\ref{def:p7-triangle} hold with the moduli $q_{i,j}$, and
+Proposition~\ref{prop:p7-triangle} then writes the Gram form of the chain as a product of the Gram
+forms of the first lifts of the rows; these are the Gram forms of the single lifts
+$\Wsp{j}\to\Vsp{j}$ of Subsection~\ref{ssec:p7-lift}.
+
+For polynomials $\phi$ and finite data $\Psi$ on an edge, the \emph{descent}
+$d_{i,n}[\phi,\Psi]=\text{\leanname{D.triangleTransposedLift z ϑ i n φ Ψ}}\colon T^{z}_{i,n+1}\to
+T^{z}_{i+1,n}$ is the transposed lift between the positions $(i+1,n)$ and $(i,n+1)$ with the
+characters \leanname{leftPairChar z ϑ i}; \leanname{IsLeftPair z i n φ} says that $\phi$ gives an
+edge family for these characters and the kernels of the two positions
+(\leanfile{New/Determinant/Chain/TriangleLifts}).
+
+\begin{theorem}\lean{Data.exists_triangleLift_triangleTransposedLift_comm}{New/Determinant/Chain/ChainNorms}\label{thm:p7-comm}
+\leanalso{Data.exists_triangleTransposedLift_adjoint_comm}{New/Determinant/Chain/ChainNorms}
+Let $i,n\in\N$ with $i+(n+1)<m$.
+\begin{enumerate}
+\item Let $z$ be a Boolean and $\phi_0$, $\phi_1$ polynomials with \leanname{IsLeftPair z i n φ₀}
+and \leanname{IsLeftPair z i (n+1) φ₁}. Then there exists a function $\beta$ from the $m$-fold
+twists to $\C$ such that for all $\tw$, all finite data $\Psi$ on the edge $(n,n+1)$, all $y\in
+T^{z}_{i,n+1}$ and $x\in T^{z}_{i+1,n+1}$,
+\begin{multline*}
+  N^{z}_{n}(\tw)\,\inner{x}{a_{i+1,n}\,d_{i,n}[\phi_0,\Psi]\,y}\\
+  =\overline{\beta(\tw)^{-1}}\;N^{z}_{n+2}(\tw)\,\inner{x}{d_{i,n+1}[\phi_1,\text{\leanname{nextDatum}}\
+  \Psi]\,a_{i,n+1}\,y}
+\end{multline*}
+(with $0^{-1}=0$); and if $z$ is false, $\beta$ has absolute value $q_{i+1,\,i+1+n+1}$ up to a norm
+power.
+\item Let $z$ be false and $\phi_0$, $\phi_1$ as in \textup{(1)}. Then there exists $\kappa$ from
+the $m$-fold twists to $\C$, of absolute value $1$ up to a norm power, such that for all $\tw$,
+$\Psi$, $x\in T^{z}_{i,n+2}$ and $x'\in T^{z}_{i,n+1}$: if $\inner{a_{i,n+1}y}{x}=\inner{y}{x'}$ for
+all $y\in T^{z}_{i,n+1}$, then for all $y\in T^{z}_{i+1,n}$,
+$\inner{d_{i,n}[\phi_0,\Psi]\,x'}{y}=\kappa(\tw)\,\inner{d_{i,n+1}[\phi_1,\text{\leanname{nextDatum}}\
+\Psi]\,x}{a_{i+1,n}\,y}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Theorem~\ref{thm:p7-one-square-family} is applied to the four spaces of the square, with the
+pair \leanname{D.quotientPair (n+1)}, whose twisted character is tame for the modulus of the
+triangle (\leanname{CriticalPair.isTameFor_inv_mul_pow}); it gives $C$, $\kappa_0$ and
+$c(\tw)\ne0$ (\leanname{exists_squareLaw_triangleTransposedLift}). Put
+$\beta(\tw)=\overline{c(\tw)/\kappa_0}$. Lemma~\ref{lem:p7-next}(1), applied to the law for $y$
+and the functional $\inner{x}{\cdot}$ and to $p=\Psi$, is the identity; the transposed lifts are
+sums over point data (\leanname{triangleTransposedLift_eq_sum}). The absolute value of $\beta$
+follows from $\norm{\beta}^{2}=\norm{c}^{2}/\norm{\kappa_0}^{2}$ and
+Table~\ref{tab:p7-moduli}. (2) The descent is, up to a constant, the adjoint of the reversed lift
+(\leanname{exists_inner_triangleTransposedLift_eq},
+\leanname{exists_inner_triangleReversedLift_eq}), and the lift commutes with the reversed lift
+around the square up to a constant of absolute value $1$ up to a norm power, by the Fourier
+form Lemma~\ref{lem:p7-next}(2) of the square law
+(\leanname{exists_triangleLift_triangleReversedLift_comm}); $\kappa$ is the product of the four
+constants.
+\end{proof}
+
+\begin{theorem}\lean{Data.exists_isTriangle}{New/Determinant/Chain/ChainNorms}\label{thm:p7-istriangle}
+For every Boolean $z$ there exists a family of linear maps $d_{\tw,i,n}\colon T^{z}_{i,n+1}\to
+T^{z}_{i+1,n}$ ($\tw$ an $m$-fold twist, $i,n\in\N$) such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \leanname{IsTriangle} holds for the size $m$, the parameters $\tw$, the weights
+$N^{z}_n(\tw)$, the arrows \leanname{D.triangleLift z}, the maps $d$ and the isometries
+\leanname{D.triangleEmbedding z}; and
+\item if $z$ is false, \leanname{HasSquareModuli} holds for the size $m$, the same weights, the
+relation \leanname{D.HasAbsUpToNormPower}, the moduli \leanname{D.quotientRatio}, the arrows
+\leanname{D.triangleLift false} and $d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose left pairs $\phi_{i,n}$ for $i+n<m$ (\leanname{exists_isLeftPair}). For $i<m$ and each
+$\tw$ the lift $a_{i,0}$ is the adjoint of a descent with some datum $\Psi_0$
+(\leanname{IsEdgeFamily.exists_inner_modLift_eq_inner_modTransposedLift}). Define data by
+$e_{\tw,i,0}=\Psi_0$, $e_{\tw,i,n+1}=\text{\leanname{nextDatum}}\ e_{\tw,i,n}$ and put
+$d_{\tw,i,n}=d_{i,n}[\phi_{i,n},e_{\tw,i,n}]$. The squares commute by
+Theorem~\ref{thm:p7-comm}(1), with the modulus $q_{i+1,i+1+n+1}$ for $z$ false; field (ii) is the
+choice of $\Psi_0$; fields (iii) and (iv) are Theorem~\ref{thm:p7-first-lift}(a) applied to the
+vector $v$ whose copy in row $i+1$ is $d\,a\,j_iy$. For (b), Theorem~\ref{thm:p7-comm}(2) gives the
+adjoint law, the adjoint vector being supplied by \leanname{exists_inner_triangleLift_eq}.
+\end{proof}
+
+\begin{theorem}\lean{Data.inner_lowerChainAtLevel}{New/Determinant/Chain/ChainNorms}\label{thm:p7-injective}
+\leanalso{Data.lowerChainAtLevel_injective}{New/Determinant/Chain/ChainNorms}
+Let $\tw$ be an $m$-fold twist and $\iota_\tw=\text{\leanname{D.lowerChainAtLevel ϑ}}$.
+\begin{enumerate}
+\item For forms $x,y$ of principal level on $\Ysp{0}$, with $u$ the weighted chain
+$X_{\tw,0,m}\colon T^{\mathrm{false}}_{0,0}\to T^{\mathrm{false}}_{0,m}$ of the triangle $z$ false:
+$\ \inner{\iota_\tw x}{\iota_\tw y}=\text{\leanname{stdLevelIndex}}(\text{\leanname{D.lastLevel
+ϑ}})\cdot\#\text{\leanname{WeylIndex}}(\text{\leanname{D.Y m}},\text{\leanname{D.columnsY}})\cdot
+\inner{u\,x}{u\,y}$.
+\item The linear map $\iota_\tw$, from the forms of principal level on $\Ysp{0}$ to the forms on
+$\Ysp{m}$ of the last level and character of $\tw$, is injective.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The inner product of level forms is the index times the dimension of the weight
+representation times the Petersson product (\leanname{LevelForm.inner_eq_petersson}), and the
+function of $\iota_\tw v$ is the function of $u\,v$ by unfolding. (2) If $\iota_\tw y=0$ then
+$\inner{u\,y}{u\,y}=0$ by (1), the index being nonzero, so $u\,y=0$; by
+Theorem~\ref{thm:p7-istriangle}(a) and Proposition~\ref{prop:p7-triangle}(1) with $n=m$, $i=0$,
+$y=0$.
+\end{proof}
+
+\begin{definition}\lean{Data.liftDeterminant}{New/Determinant/Chain/NormOfChain}\label{def:p7-determinants}
+\leanalso{Data.Θ}{New/Determinant/Chain/NormOfChain}
+\leanalso{Data.chainDeterminant}{New/Determinant/Chain/NormOfChain}
+Let $\tw$ be an $m$-fold twist.
+\begin{enumerate}
+\item For $j\in\N$, $\Zj{j}{\tw}=\text{\leanname{D.liftDeterminant ϑ j}}$ is the complex number
+$(\text{\leanname{normDet}}\ (\text{\leanname{D.goodLift}}\ (\tw^{j})\ j))^{2}$.
+\item $\Th{\tw}=\text{\leanname{D.Θ ϑ}}$ is the composite of the inclusion of the target forms
+into the forms of principal level on $\Ysp{0}$ with \leanname{D.lowerChainAtLevel ϑ}; its values
+are level forms on $\Ysp{m}$ for the level places of $\tw$, the residue level
+\leanname{lastResidueLevel}, the character \leanname{lastLevelChar}, the column counts
+\leanname{D.columnsY} and the determinant exponent \leanname{D.lastEntry m}.
+\item $\Zdet{\tw}=\text{\leanname{D.chainDeterminant ϑ}}=(\text{\leanname{normDet}}\ \Th{\tw})^{2}$.
+\end{enumerate}
+\end{definition}
+
+\notread{\leanname{LinearMap.normDet} is a notion of the standard library; by the docstrings and
+by \leanname{LinearMap.normDet_sq}, used in the file, its square is $\det(u\adj u)$.} The numbers
+$\Zdet{\tw}$ and $\Zj{j}{\tw}$, $1\le j\le m$, are real and positive
+(\leanname{chainDeterminant_pos}, \leanname{liftDeterminant_pos}): \leanname{normDet} vanishes
+exactly when the kernel is nonzero, and the maps are injective by
+Theorems~\ref{thm:p7-injective} and~\ref{lean:Data.singleLift_injective}. Write
+$R_j(\tw)$ for the restriction of \leanname{D.rallisOperator} $\tw^{j}$ $j$ $\Ysp{0}$ to the good
+forms (\leanname{D.rallisOnGood}, P5) and
+$\text{\leanname{D.rallisProduct ϑ}}=R_1(\tw)\cdots R_m(\tw)$, an endomorphism of the target forms.
+
+\begin{theorem}\lean{Data.exists_inner_chain_eq}{New/Determinant/Chain/NormOfChain}\label{thm:p7-gram}
+\leanalso{Data.exists_adjoint_chain_comp_eq_smul_rallisProduct}{New/Determinant/Chain/NormOfChain}
+\begin{enumerate}
+\item There exists $c$ from the $m$-fold twists to $\C$, of absolute value
+$\prod_{0<i\le m}\prod_{i<j\le m}q_{i,j}$ up to a norm power, such that for all $\tw$ and all target
+forms $x,y$:
+$\ \inner{\Th{\tw}x}{\Th{\tw}y}=c(\tw)\cdot c_Q(O_1)^{m}\cdot\inner{x}{\text{\leanname{D.rallisProduct
+ϑ}}\ y}$, with $c_Q(O_1)$ the twist factor of \leanname{D.descentPair ϑ 1}.
+\item There exist a real $C>0$, an integer $e$ and a function $c$ from the $m$-fold twists to $\C$
+such that for all $\tw$:
+$\norm{c(\tw)}=C\cdot\bigl(\NmQ(\tw)^{e/2}\prod_{0<i\le m}\prod_{i<j\le m}q_{i,j}(\tw)\bigr)$ and
+$\Th{\tw}\adj\circ\Th{\tw}=\bigl(c(\tw)\cdot c_Q(O_1)^{m}\bigr)\cdot\text{\leanname{D.rallisProduct ϑ}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Proposition~\ref{prop:p7-triangle}(2) is applied to the triangle of
+Theorem~\ref{thm:p7-istriangle} with $U$ the target forms, $s$ the inclusion, $S_{\tw,i}$ equal to $R_{i+1}(\tw)$ divided by the
+number of matrices indexed by $\text{\leanname{D.Y 1}}\times\text{\leanname{D.RowIndex}}$ over the
+residue ring of \leanname{D.twistModulus ϑ 1} (\leanname{matrixCard} in the proof)
+and the hypothesis on the first lifts supplied by Theorem~\ref{thm:p7-first-lift}(b) and
+\leanname{hasSum_inner_rallisOperator} of Table~\ref{tab:p7-lift}, two series with the same terms
+(\leanname{exists_inner_weightedChain_eq}); this gives
+$\kappa$ with the stated modulus. Theorem~\ref{thm:p7-injective}(1) passes from the weighted chain
+to $\Th{\tw}$; the index of the last level is a fixed number times a power of the norm of the
+modulus, times a quotient of the orders $N_n$ and the $m$-th power of the Gram factor
+(\leanname{exists_stdLevelIndex_lastLevel_eq}), and \leanname{DescentPair.gramFactor_div_card}
+turns the Gram factor into the twist factor. The orders $N_n$ cancel. (2) If $c(1)\ne0$,
+\leanname{HasAbsUpToNormPower.exists_norm_div_eq} gives $e$, and $C=\norm{c(1)}$; the operator
+identity is the Gram identity. If $c(1)=0$, then $\inner{\Th{1}y}{\Th{1}y}=0$ and $\Th{1}$ is
+injective, so there is no nonzero target form and any function $c$ serves; the file takes $C=1$,
+$e=0$ and $c=\prod\prod q_{i,j}$.
+\end{proof}
+
+\begin{theorem}\lean{Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq}{New/Determinant/Chain/NormOfChain}\label{thm:p7-factorization}
+There exists an integer $e$ such that for every $m$-fold twist $\tw$: $0<\Zdet{\tw}$;
+$0<\Zj{j}{\tw}$ for all $1\le j\le m$ (both in the order of $\C$: the numbers are real and
+positive); and
+\[
+  \frac{\Zdet{\tw}}{\Zdet{1}}
+  =\Bigl(\NmQ(\tw)^{e/2}\prod_{0<i\le m}\ \prod_{i<j\le m}q_{i,j}(\tw)\Bigr)^{\dimT}
+   \cdot\prod_{j=1}^{m}\frac{\Zj{j}{\tw}}{\Zj{j}{1}} ,
+\]
+where the bracket is a real number (a real power with exponent $e/2$) cast to $\C$.
+\end{theorem}
+
+\begin{proof}
+If $\inner{u\,x}{u\,y}=a\inner{x}{S\,y}$ for an endomorphism $S$ of a space of dimension $d$, then
+$(\text{\leanname{normDet}}\ u)^{2}=a^{d}\det S$ (\leanname{normDet_sq_eq_pow_mul_det}). Apply this
+to $\Th{\tw}$ with Theorem~\ref{thm:p7-gram}(2) and to each lift on the good forms with
+Theorem~\ref{thm:p7-lift-norm}(2), which gives
+$\Zj{j}{\tw}=(A_j\,c_Q)^{\dimT}\det R_j(\tw)$ with $A_j\ne0$ independent of $\tw$
+(\leanname{exists_normDet_goodLift_sq_eq}; the good forms on $\Wsp{j}$ have dimension $\dimT$
+and the Rallis operators on $\Wsp{j}$ and on $\Ysp{0}$ have the same determinant on the good
+forms, P5; all powers of $\tw$ have the same $Q$). The determinant of \leanname{rallisProduct} is
+the product of the determinants of the $R_j$, so the twist factors cancel; both sides being
+positive real numbers, one obtains, with a new constant $C>0$,
+$\Zdet{\tw}=\bigl(C\cdot\NmQ^{e/2}\prod\prod q_{i,j}(\tw)\bigr)^{\dimT}\prod_j\Zj{j}{\tw}$
+(\leanname{exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant}). At $\tw=1$ the bracket is
+$C$; dividing gives the identity. Positivity was noted after
+Definition~\ref{def:p7-determinants}.
+\end{proof}
+
+\begin{lemma}\lean{Data.HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio}{New/Determinant/Chain/NormOfChain}\label{lem:p7-quotient-height}
+Let $\theta$ be a family of $m$-fold twists with small ratios and $e\in\Z$. Then the family
+$\io\mapsto\bigl(\NmQ(\theta_\io)^{e/2}\prod_{0<i\le m}\prod_{i<j\le m}q_{i,j}(\theta_\io)\bigr)^{-1}$
+has height at most $m\cdot m\cdot(t\cdot\xone)$.
+\end{lemma}
+
+\begin{proof}
+Theorem~\ref{thm:p7-ratio-height} for the set of pairs $0<i<j\le m$, each $q_{i,j}$ being a
+ramified ratio (Table~\ref{tab:p7-moduli}); there are at most $m^{2}$ pairs
+(\leanref{HeightLe.mono}).
+\end{proof}
+
+\begin{lemma}\lean{Data.range_goodLift_le}{New/Determinant/Chain/NormOfChain}\label{lean:range_goodLift_le}
+Let $\tw$ be a tame character, $1\le j\le m$ and $N$ a subspace of
+\leanname{(D.descentPair ϑ j).FormV}. Suppose that for every function $p$ on pairs (finite place,
+natural number), every good form $y$ on $\Wsp{j}$ in the eigen-part of $p$ and every good family
+$c\in\text{\leanname{D.goodTupleFamilies}}$: if $\Theta_jy$ lies in the range of the action of
+the idempotent \leanname{tupleIdem D.RowIndex c} on \leanname{FormV}, then $\Theta_jy\in N$. Then
+the range of \leanname{D.goodLift ϑ j} is contained in $N$.
+\end{lemma}
+
+\begin{proof}
+Good forms are the values of $\ez$, which is the sum of the idempotents of the good families; the
+eigen-parts span the forms of principal level (\leanname{iSup_eigenPart_eq_top}, P5); the piece of
+an eigenform at $c$ is a good eigenform, and its lift lies in the range of the idempotent of $c$
+by Proposition~\ref{prop:p7-lift-equivariant}(1) (\leanname{singleLift_asAlgebraHom}).
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Auxiliary forms}\label{ssec:p7-aux}
+% ---------------------------------------------------------------------
+
+The aim is Lemma~\ref{lean:Data.exists_span_short_lifts_eq_top}: forms $y$ on $\Ysp{0}$ that span,
+whose chains $\iota_\tw y$ are integral for all twists after multiplication by one scalar
+$c(\tw)/c(1)$, and whose untwisted chain has bounded conjugates. The idea is to read the values of
+the chain as periods. The pairing of a form $y'$ on $\Ysp{m}$ with the chain of $y$ is a period
+on the \emph{first path} of two grids of spaces (the first columns). On the \emph{last path} (the
+last rows) all lifts are lifts between definite standard spaces with integral data, so periods
+there are finite sums of products of integral vectors. The square law of
+Subsection~\ref{ssec:p7-square} moves a path across one square at the cost of one turn ratio, and
+$m^{2}$ turns carry the first path to the last.
+
+\subsubsection*{Paths and turns}
+
+File \leanfile{New/Determinant/AuxiliaryForms/GridPaths} (368 lines): monotone paths through two
+square grids, and their turns. A \emph{grid path} from $(a_0,b_0)$ to $(a,b)$ (\leanname{GridPath
+a₀ b₀ a b}) is a sequence of steps \emph{down} (the second index drops by $1$) and \emph{right}
+(the first index grows by $1$). A \emph{two-grid path} (\leanname{TwoGridPath m}) has a diagonal
+index $l$ and two halves, one for each Boolean, each a grid path from $(0,m)$ to $(l,l)$. The
+\emph{first} path has $l=0$ and both halves the column from $(0,m)$ to $(0,0)$; the \emph{last}
+path has $l=m$ and both halves the row from $(0,m)$ to $(m,m)$. The relation \leanname{Turn Γ s Γ'}
+has two constructors: an \emph{inner} turn replaces, in the half $z$ of $\Gamma$, a step down
+followed by a step right through the corner $(a,b)$ by a step right followed by a step down, with
+$s=(b,a)$ if $z$ is true and $s=(a,b)$ otherwise; a \emph{diagonal} turn replaces the last steps
+down of both halves, ending at $(j,j)$, by steps right, ending at $(j+1,j+1)$, with $s=(j,j)$.
+
+\begin{lemma}\lean{TwoGridPath.turn_induction}{New/Determinant/AuxiliaryForms/GridPaths}\label{lem:p7-turn-induction}
+Let $m\in\N$ and let $\mathcal M$ be a property of a two-grid path and a finite set of pairs of
+natural numbers. Suppose that $\mathcal M(\text{last},\emptyset)$ holds, and that for all
+$\Gamma$, $s$, $\Gamma'$, $T$ with \leanname{Turn Γ s Γ'}, $s\notin T$ and $\mathcal M(\Gamma',T)$
+one has $\mathcal M(\Gamma,T\cup\{s\})$. Then $\mathcal
+M(\text{first},\{0,\dots,m-1\}^{2})$.
+\end{lemma}
+
+\begin{proof}
+A path has a set of squares below it (\leanname{TwoGridPath.squares}); a turn at $s$ adds exactly
+$s$ (\leanname{Turn.squares_eq}), every path other than the last admits a turn
+(\leanname{exists_turn}), the first path has no square and the last has all. Strong induction on
+the number of squares not below $\Gamma$ proves $\mathcal M(\Gamma,\{0,\dots,m-1\}^{2}\setminus
+\text{squares}(\Gamma))$.
+\end{proof}
+
+\subsubsection*{Parameters and deep levels}
+
+File \leanfile{New/Determinant/AuxiliaryForms/RegularParameters} (165 lines): weights of regular
+parameters and bounds on boxes (Table~\ref{tab:p7-regular}). Here $\mathsf P$ and $\mathsf n$ are
+finite types, $\varkappa\colon\mathsf P\to\N\to\N$ column multiplicities, $e\colon\mathsf P\to\Z$,
+$l\colon\mathsf P\to\mathsf n\to\Z$; \leanname{hcParameter ϰ e N w p} is
+$2(e_w+\sum_{p<h<N}\varkappa_w(h))+N-1-2p$, and \leanname{IsHCParam ϰ e l} says that every $l_w$ is
+injective with values among the \leanname{hcParameter ϰ e (card n) w p}, $p<\#\mathsf n$
+(\leanfile{Lib/GLn/SchurModule/SchurOrthogonality}); \leanname{boxes ϰ N} is
+$\sum_w\sum_{h<N}h\,\varkappa_w(h)$.
+
+\begin{small}
+\begin{longtable}{@{}p{0.36\textwidth}p{0.60\textwidth}@{}}
+\caption{The lemmas of \leanfile{New/Determinant/AuxiliaryForms/RegularParameters} (namespace
+\leanname{Exchange}).}\label{tab:p7-regular}\\
+\toprule
+Lean name & statement\\
+\midrule
+\endhead
+\leanname{abs_hcParameter_le_of_isHCParam} & if \leanname{IsHCParam ϰ e l}, $\beta\in\N$, $w\in\mathsf
+P$ with $\abs{l_w(i)}\le\beta$ for all $i$, and $p<\#\mathsf n$, then
+$\abs{\text{\leanname{hcParameter ϰ e (card n) w p}}}\le\beta$\\
+\leanname{hcParameter_sub_one} & for $N>0$: \leanname{hcParameter ϰ e N w (N-1)} $=2e_w+1-N$\\
+\leanname{boxes_le_card_mul_of_isHCParam} & if \leanname{IsHCParam ϰ e l} and $\abs{l_w(i)}\le\beta$
+for all $w,i$, then \leanname{boxes ϰ (card n)} $\le\#\mathsf P\cdot\#\mathsf n\cdot\beta$\\
+\leanname{natAbs_le_of_isHCParam} & if moreover $\mathsf n$ is nonempty and $\abs{l_w(i)}\le\beta$
+for all $i$, then $\abs{e_w}\le\beta$\\
+\leanname{exists_eq_add_card_add_sum_Ioc} & for an injective $v\colon\iota\to\Z$, a finite set
+$A\subset\iota$, $g\le v(i)$ on $A$ and $f\colon\N\to\N$: there is $\varkappa\colon\N\to\N$ with
+$\varkappa=f$ above $\#A$ such that every $i\in A$ has $p<\#A$ with
+$v(i)+p+1=g+\#A+\sum_{p<k\le\#A}\varkappa(k)$\\
+\leanname{exists_isHCParam_of_le} & if every $l_w$ has \leanname{HasGap c} for signs $s$ on
+$\mathsf n$ and $e_w\le\floor{l_w(i)/2}+\floor{\#\mathsf n/2}$ for all $w,i$, there is $f$ with
+\leanname{IsHCParam} $f$ $(w\mapsto e_w+f_w(\#\mathsf n))$ $l$ and $f_w(k)=\varkappa_w(k)$ for
+$k>\#\mathsf n$\\
+\leanname{exists_isHCParam_of_hasGap} & if every $l_w$ has \leanname{HasGap c} for signs $s$, there
+exist $\varkappa$, $e$ with \leanname{IsHCParam ϰ e l}\\
+\bottomrule
+\end{longtable}
+\end{small}
+
+File \leanfile{New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod} (761 lines): steep
+parameters of $\Ysp{0}$ and of $\Ysp{0}\oplus\langle1\rangle$; periods of Poincaré series of deep
+level.
+
+\begin{lemma}\lean{Data.exists_isSteep}{New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod}\label{lem:p7-steep}
+For every Boolean $z$ there exists a bijection
+$e\colon\text{\leanname{D.InitIndex 0}}\oplus\mathrm{Fin}(2\hyp+2+z)\simeq I^{z}_{0,0}$ such that
+for every infinite place $\tau$ the parameter \leanname{D.gridParam z 0 0 0} at $\tau$ is steep
+for the bound $\wtj{0}(\tau)$ and the numbering $e$, with respect to the signs
+\leanname{D.gridSigns z 0 0 0}: \leanref{DiscreteSeries.IsSteep}.
+\end{lemma}
+
+\begin{proof}
+The numbering is the one of \leanname{D.gridNumber z}. The five conditions of steepness (signs on
+the two parts; lowest $K$-type $0$ on the first part, strictly decreasing with values in
+$[-3\wtj{0},-\wtj{0}]$ on the second) follow from the formula for the target parameter and
+$\gap^{2}\le\wtj{0}(\tau)$ \LOG{}
+(\leanname{abs_targetParameter_sub_lowestKType_le_and_eq}); the file closes the cases by
+\leanname{grind} (not reproduced here).
+\end{proof}
+
+For a space $V$ on $\mathsf n$ with signs $s$, $h\mapsto h\oplus1$ is the embedding of $G(s)$ into
+the group of $Z=V\oplus\langle1\rangle$ (signs $s\oplus1$), $K(a)$ the principal level of
+$a\in\OEf$, $\lambda_1(V)$ the first minimum \leanname{V.firstMinimum}, and
+$f_{\fE}$ the number of infinite places.
+
+\begin{theorem}\lean{Exchange.norm_poincare_period_sub_le}{New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod}\label{thm:p7-poincare-period}
+Let $\fE$ be a field with a CM type and a primitive root of unity of order $5040$, and $V$ a space
+on $\mathsf n$ with signs $s$. Suppose
+\begin{enumerate}
+\item $F$ is an automorphic function on $G(s)$ with $\norm{F(g)}\le S$ for all $g$;
+\item $a\in\OEf$, $a\ne0$, and $F$ is right invariant under $K(a)$;
+\item $l=(l_w)$ are parameters for the signs $s\oplus1$, each with \leanname{HasLargeGap (2 * A)};
+\item $R\ge0$ and $R\le\norm{\cmPhi{w}(a)}$ for all infinite places $w$;
+\item $A\in\N$ with $2f_{\fE}(\#\mathsf n+1)+2\le A$ and $8(\#\mathsf n+1)^{2}<A$;
+\item $x\in G(s)$ and $d\in\R$ with $d^{2}\le R\cdot\lambda_1(V\text{ moved by }x)$, $f_{\fE}\le d$ and
+$10\le d$;
+\item $\omega,\alpha\in G_\infty(s\oplus1)$.
+\end{enumerate}
+Then $\psi\colon r\mapsto\text{\leanname{translatedCoeff l α ω}}(r\oplus1)$ is integrable on
+$G_\infty(s)$, and
+\begin{multline*}
+  \Bigl\lVert\int_{[V]}\sum_{\gamma\in\Gamma_Z}\kappa_{l,\alpha,\omega}
+  \bigl((x\oplus1)^{-1}\gamma(h\oplus1)\bigr)\,F(h)\,dh
+  -\vol K_{\mathsf n}(a)\cdot(\psi*F)(x)\Bigr\rVert\\
+  \le\vol K_{\mathsf n}(a)\cdot\text{\leanname{sliceConst A α ω}}\cdot S\cdot\frac{10}{d},
+\end{multline*}
+where $\kappa_{l,\alpha,\omega}=\text{\leanname{poincareKernel}}\ (\text{\leanname{translatedCoeff
+l α ω}})\ K(a)$,
+$\psi*F=\text{\leanname{realConv ψ F}}$, the sum is an unconditional sum over the rational
+points of $Z$, and the level inside the kernel is that of $\mathsf n\oplus\mathrm{Unit}$.
+\end{theorem}
+
+\begin{proof}
+The sum over $\Gamma_Z$ is a sum over cosets of the image of $\Gamma_V$; the cosets with a nonzero
+term are indexed by last columns, vectors of the lattice of $Z$ moved by $x\oplus1$
+(\leanname{Space.tsum_eq_tsum_cosets}). Distinct columns are at distance at least $d^{2}$ by (4)
+and (6) (\leanname{IsLastColumn.le_norm_archCoords_sub}). The term of a coset other than the
+identity has integral norm at most
+$\vol K(a)\cdot\text{\leanname{sliceConst}}\cdot S\cdot(d/\norm{\mathrm{col}})^{A}$
+(\leanname{integral_norm_poincareKernel_le}, where (3) and (5) enter), and the sum of these over a
+$d^{2}$-separated set is at most $10/d$ times the constant
+(\leanname{tsum_div_norm_pow_le_of_separated}). The term of the identity coset is the main term
+(\leanname{integral_mul_indicator_mul_eq_smul_realConv}).
+\end{proof}
+
+File \leanfile{New/Determinant/AuxiliaryForms/DeepLevelVanishing} (768 lines): vanishing of forms
+on $\Ysp{0}$ orthogonal to the deep level on $\Ysp{0}\oplus\langle1\rangle$. The structure
+\leanname{HasDeepLevelSizes D n A L N β μ} collects eight inequalities between a rank
+$\#\mathsf n$, natural numbers $A$, $L$, $N$ and real numbers $\beta$, $\mu$: $8(\#\mathsf
+n+1)^{2}<A$; $N<A$; $2f(\#\mathsf n+1)+2\le A$; $\Mlev\cdot\kappa_c^{2}\le\beta$ with $\kappa_c$ the
+cusp constant \leanname{cuspConst} of $\fE$, $\mathsf n$ and the conductor $\qo d$;
+$2000(\#\mathsf n+L+1)^{6}\le\beta$; $f\le\beta$; $\beta^{20A(f+1)}\le\mu$; and
+$\mu^{3\#\mathsf n+2}\le\norm{\cmPhi{w}(\piM^{\,b})}$ for every infinite place $w$.
+
+\begin{theorem}\lean{Exchange.eq_zero_of_petersson_translate_eq_zero}{New/Determinant/AuxiliaryForms/DeepLevelVanishing}\label{thm:p7-vanishing}
+Let $\mathsf n$ be a nonempty finite type and $V$ a space over the field of $\Dat$ with signs $s$
+on $\mathsf n$. Suppose
+\begin{enumerate}
+\item \leanname{HasDeepLevelSizes D n A L N β μ};
+\item parameters $l_w$ for $s$ with \leanname{HasLargeGap (4 * A)} and $\abs{l_w(i)}\le L$ for all
+$w,i$; parameters $l'_w$ for $s\oplus1$ with \leanname{HasLargeGap (2 * A)};
+\item $\omega\in G_\infty(s\oplus1)$ with $\norm{\omega_w}^{2}\le\beta$ for all $w$;
+\item for all $w$: $\ v_s\le\beta^{N}\cdot\bigl\lVert\int_{\Un(s)}c_{l_w}(r)\,
+\overline{c_{l'_w}(\omega_w^{-1}(r\oplus1)\omega_w)}\,dr\bigr\rVert$, with $c_l$ the coefficient
+\leanname{dsCoeff} and $v_s$ the volume of $\{r\in\Un(s):\norm{r-1}\le1\}$;
+\item $y$ is a form on $V$ of type \leanname{typeKernel l s}, right invariant under
+\leanname{D.chosenLevel};
+\item for every form $\varphi$ on $Z=V\oplus\langle1\rangle$ of type
+\leanname{typeKernel l' (s ⊕ 1)} fixed by $K(\piM^{\,b})$: the Petersson product on $V$ of $y$
+with $x\mapsto\varphi\bigl((x\oplus1)\cdot(\omega,1)\bigr)$ is $0$.
+\end{enumerate}
+Then $y=0$.
+\end{theorem}
+
+\begin{proof}
+Let $S$ be a bound for $\norm{y}$ and $x$ a point. If the lattice of $V$ moved by $x$ has no short
+vector, in the sense that its first minimum is at least the threshold
+$(\mu^{-2}/(\Mlev\kappa_c^{2}))^{\#\mathsf n}$, Theorem~\ref{thm:p7-poincare-period} with the level
+$K(\piM^{\,b})$ and $F=y$ applies: by (6) the period of the Poincaré series vanishes
+(\leanname{poincare_period_translatedCoeff_eq_zero}), the convolution of $y$ with $\psi$ is $y$
+times an integral that is bounded below by (4) (\leanname{realConv_translatedCoeff_mul}), and the
+error is at most half of the main term; so $\norm{y(x)}\le S/2$
+(\leanname{norm_le_half_of_le_firstMinimum}). If there is a short vector, the decay of a form near
+the cusp gives the same bound (\leanname{norm_le_half_of_firstMinimum_lt}, with the level $K(\Mlev)$
+and the cusp constant). A bounded function with $\norm{y}\le S\Rightarrow\norm{y}\le S/2$ is $0$.
+\end{proof}
+
+Let \leanname{D.gridLevelForms i} be the space of the forms in $F^{\mathrm{true}}_{0,i}$ fixed by
+the principal level of $\piM^{\,b}$.
+
+\begin{lemma}\lean{Data.exists_eq_zero_of_orthogonal_gridLevelForms}{New/Determinant/AuxiliaryForms/DeepLevelVanishing}\label{lem:p7-vanishing-data}
+There exists $g\in G_\infty$ of the signs \leanname{D.gridSigns true 0 0 0} such that every form
+$y$ of principal level on $\Ysp{0}$ with the following property is $0$: for every
+$\varphi\in\text{\leanname{D.gridLevelForms 0}}$ the Petersson product on $\Ysp{0}$ of $y$ with
+$x\mapsto\varphi\bigl((x\oplus1)\cdot(g,1)\bigr)$ is $0$ (the point $x\oplus1$ relabelled along
+the equality of signs \leanname{D.gridSigns_true_zero}).
+\end{lemma}
+
+\begin{proof}
+Theorem~\ref{thm:p7-vanishing} with $V=\Ysp{0}$, $l=\text{\leanname{D.paramW}}$, $l'$ minus the
+parameter of $I^{\mathrm{true}}_{0,0}$, $\beta=(\sqrt{\Mlev})^{\ceil{x}}$, $A=r^{4}$,
+$L=\ceil{20b}$, $N=20(\#I^{\mathrm{true}}_{0,0}+\#I^{\mathrm{false}}_{0,0})^{2}$ and
+$\mu=\beta^{20A(f+1)}$; the eight inequalities hold \LOG. The point $\omega=g$ and hypothesis (4)
+come from Theorem~\leanref{DiscreteSeries.IsSteep.exists_volume_le_mul_norm_integral_dsCoeff}
+applied to the two steep parameters of Lemma~\ref{lem:p7-steep}.
+\end{proof}
+
+\subsubsection*{Path data and periods}
+
+File \leanfile{New/Determinant/AuxiliaryForms/PathData} (820 lines): moduli, spaces, moves, path
+data and periods on the two grids. A \emph{node} is a triple $p=(z,a,b)$ with index type
+$I(p)=I^{z}_{a,b}$, space $Y^{z}_{a,b}$ (Definition~\ref{def:p7-gridspace}) and forms
+$F^{z}_{a,b}$. The \emph{column edge} at $(z,a,b)$ is the pair of nodes $((z,a,b),(z,a,b+1))$ and
+the \emph{row edge} the pair $((z,a,b),(z,a+1,b))$. For a matrix $y$ over $R(\tw)$ on a column edge,
+\leanname{transposedMove y}$\colon F^{z}_{a,b+1}\to F^{z}_{a,b}$ is the transposed lift with the
+characters \leanname{gridChar ϑ (!z) b} and the finite datum $\delta_y$; for a matrix on a row edge,
+\leanname{liftMove y}$\colon F^{z}_{a,b}\to F^{z}_{a+1,b}$ is the lift with the characters
+\leanname{gridChar ϑ z a} and the datum $\delta_y$. An \emph{edge tuple} $S\in\mathcal T_\tw$
+(\leanname{EdgeTuple ϑ}) assigns to every pair $(p,q)$ of nodes a matrix with rows $I(q)$ and
+columns $I(p)$ over $R(\tw)$; $\mathcal T_\tw(w)$ (\leanname{tuplesOn ϑ w}) is the finite set of
+tuples that vanish off a finite set $w$ of pairs. A grid path in the grid $z$ has its set of edges
+and, for a tuple $S$, the composite \leanname{formMap S z} of the moves along its steps; a
+two-grid path $\Gamma$ has the edges of its two halves, $E(\Gamma)$. The pair $(p,q)$ is
+\emph{vertical} (\leanname{IsVerticalEdge}) if ($z$ is true) $\iff$ (the first indices of $p$ and
+$q$ differ); $\chi_e$ (\leanname{edgeChar ϑ e}) is the character of $R(\tw)$ of the tame part of
+the lift character attached to the edge. A family $g=(g_p)$ of invertible matrices over $R(\tw)$
+at the nodes is \emph{admissible} (\leanname{IsAdmissibleFamily}) if $g_{(z,0,m)}$ lies in the
+level \leanname{nodeLevel} of the node for both $z$, and $g_{(\mathrm{true},a,a)}=g_{(\mathrm{false},a,a)}\oplus1$
+for every $a$; it acts on tuples by $(g\cdot S)_{(p,q)}=g_q^{-1}S_{(p,q)}g_p$.
+
+\begin{definition}\lean{Data.IsPathDatum}{New/Determinant/AuxiliaryForms/PathData}\label{def:p7-pathdatum}
+\leanalso{Data.gridPeriod}{New/Determinant/AuxiliaryForms/PathData}
+\leanalso{Data.IsProportional}{New/Determinant/AuxiliaryForms/PathData}
+Let $\tw$ be an $m$-fold twist.
+\begin{enumerate}
+\item For $N\in\N$, a finite set $w$ of pairs of nodes and $\Psi\colon\mathcal T_\tw\to\C$,
+\leanname{IsPathDatum N w Ψ} has four fields: $\Psi(S)$ depends only on the matrices of $S$ at the
+pairs of $w$; for every admissible family $g$ and every $S$,
+$\prod_{(p,q)\in w}\chi_{(p,q)}(\det g_q/\det g_p)\cdot\Psi(g\cdot S)=\Psi(S)$; if $\Psi(S)\ne0$
+then $S_e$ has a left inverse for every vertical $e\in w$; every value $\Psi(S)$ is a sum of at
+most $N$ complex numbers of finite multiplicative order.
+\item A \emph{period triple} is $x=(\tw,y',\varphi)$ with $y'\in F^{\mathrm{false}}_{0,m}$ and
+$\varphi\in F^{\mathrm{true}}_{0,m}$. For a two-grid path $\Gamma$ with diagonal index $l$, a
+family $\Psi=(\Psi_\tw)$, and $g\in G_\infty$ of the signs of $I^{\mathrm{true}}_{l,l}$,
+\[
+  \text{\leanname{gridPeriod Γ Ψ g}}\ x=\sum_{S\in\mathcal T_\tw(E(\Gamma))}\Psi_\tw(S)\cdot
+  \Pi^{l}_\tw(g)\bigl(\Gamma^{S}_{\mathrm{false}}\,y',\ \Gamma^{S}_{\mathrm{true}}\,\varphi\bigr),
+\]
+where $\Gamma^{S}_{z}$ is the map \leanname{formMap} of the half $z$ and
+$\Pi^{l}_\tw(g)=\text{\leanname{diagonalPeriodForm ϑ}}$ is the bilinear form
+$(f,y)\mapsto\int f(x)\,y(\iota(x)\cdot(g,1))\,dx$ on $F^{\mathrm{false}}_{l,l}\times
+F^{\mathrm{true}}_{l,l}$, the integral over $[Y^{\mathrm{false}}_{l,l}]$, with
+$\iota(x)=x\oplus u^{l}$ and $u$ the scalar \leanname{flipScalar} of the modulus $\mathfrak m(\tw)$
+on the line.
+\item For a function $\Xi$ on period triples, \leanname{IsProportional Γ Ψ Ξ}, written
+$\Psi\propto_\Gamma\Xi$: for every $g$ there exists $\beta\in\C$ with
+$\text{\leanname{gridPeriod Γ Ψ g}}\ x=\beta\cdot\Xi(x)$ for all period triples $x$.
+\end{enumerate}
+\end{definition}
+
+Let $\text{\leanname{edgeMatrixCountBound ϑ}}=(\#R(\tw))^{(2\nj{m})^{2}}$ and
+$\text{\leanname{vectorCountBound ϑ}}=(\#R(\tw))^{2\nj{m}}$, and let
+$\Theta^{\flat}_{\tw,z}=\text{\leanname{transposedChain ϑ z 0}}\colon F^{z}_{0,m}\to F^{z}_{0,0}$ be
+the composite of the transposed lifts down the first column with point data, each multiplied by
+the order $N^{z}_b(\tw)$.
+
+\subsubsection*{The first path}
+
+Files \leanfile{New/Determinant/AuxiliaryForms/GridFirstColumns} (810 lines): periods on the
+diagonal and path data on the first path; \leanfile{New/Determinant/AuxiliaryForms/FirstPath} (462
+lines): the maps $\Theta^{\flat}$ and $\mathrm{res}^{\flat}$, and the first path.
+
+\begin{lemma}\lean{Data.exists_isPathDatum_diagonalPeriodForm_eq}{New/Determinant/AuxiliaryForms/GridFirstColumns}\label{lem:p7-first-columns}
+\leanalso{Data.gridLevelForms_eq_map_transposedChain}{New/Determinant/AuxiliaryForms/FirstPath}
+\begin{enumerate}
+\item There exist $C\in\C$ and a family $\Psi=(\Psi_\tw)$ such that for every $m$-fold twist $\tw$:
+\leanname{IsPathDatum} $(\text{\leanname{edgeMatrixCountBound ϑ}})^{2m}$ $E(\text{first})$
+$\Psi_\tw$, and for all $g$, $y'\in F^{\mathrm{false}}_{0,m}$, $\varphi\in F^{\mathrm{true}}_{0,m}$:
+$\ \Pi^{0}_\tw(g)\bigl(\Theta^{\flat}_{\tw,\mathrm{false}}y',\Theta^{\flat}_{1,\mathrm{true}}\varphi\bigr)
+=C\cdot\text{\leanname{gridPeriod first Ψ g}}\ (\tw,y',\varphi)$.
+\item $\text{\leanname{D.gridLevelForms 0}}$ is the image of \leanname{D.gridLevelForms m} under
+$\Theta^{\flat}_{1,\mathrm{true}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The chain with point data is a sum over tuples of the chain with the matrices of the tuple,
+with coefficients indicator functions averaged over the levels of the nodes
+(\leanname{firstPathDatum}); the four fields are \leanname{isPathDatum_firstPathDatum}. (2) The
+image lies in the forms of that level. A form of that level orthogonal to the image has a
+conjugate $y$ in the base $\mathcal B^{\mathrm{true}}$ whose weighted chain $U$ in the triangle $z$
+true satisfies $\inner{U}{U}=\inner{\mathsf z}{\Theta^{\flat}\varphi}=0$ for the conjugate
+$\varphi$ of $U$, the chain of lifts being the transpose of $\Theta^{\flat}$; so $U=0$ and $y=0$ by
+Theorem~\ref{thm:p7-istriangle}(a) and Proposition~\ref{prop:p7-triangle}(1).
+\end{proof}
+
+\begin{lemma}\lean{Data.exists_isPathDatum_first}{New/Determinant/AuxiliaryForms/FirstPath}\label{lem:p7-first-path}
+There exists a family $\Psi=(\Psi_\tw)$ such that
+\leanname{IsPathDatum} $(\text{\leanname{edgeMatrixCountBound ϑ}})^{2m}$ $E(\text{first})$
+$\Psi_\tw$ for all $\tw$, and there exist $g\in G_\infty$ of the signs of
+$I^{\mathrm{true}}_{0,0}$, $\alpha\in\C$ and a surjective linear map $\rho$ from
+\leanname{D.gridLevelForms m} to the forms of principal level on $\Ysp{0}$ such that for all $\tw$,
+$y'\in F^{\mathrm{false}}_{0,m}$ and $\varphi\in\text{\leanname{D.gridLevelForms m}}$:
+\begin{multline*}
+  \int_{[\Ysp{m}]}y'(x)\cdot\bigl(\text{\leanname{D.lowerChainUpTo ϑ m}}\ (\rho\,\varphi)\bigr)(x)\,dx\\
+  =\alpha\cdot\text{\leanname{gridPeriod first Ψ g}}\ (\tw,y',\varphi).
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+A linear map $\rho$ is a \emph{flat restriction} at $g$ (\leanname{IsFlatRestriction g ρ}) if the
+Petersson product on $\Ysp{0}$ of $y$ with $\rho\varphi$ equals
+$\Pi^{0}_\tw(g)(\bar y,\Theta^{\flat}_{1,\mathrm{true}}\varphi)$ for all $\varphi$, all $\tw$ and all
+$y$ of the level of $\tw$ on $\Ysp{0}$. Such a map exists for every $g$
+(\leanname{exists_isFlatRestriction}), and for the point $g$ of
+Lemma~\ref{lem:p7-vanishing-data} it is onto, by that lemma and
+Lemma~\ref{lem:p7-first-columns}(2) (\leanname{exists_isFlatRestriction_range_eq_top}). The pairing
+of $y'$ with the chain of $\rho\varphi$ is the pairing of the transposed chain of $y'$ with
+$\rho\varphi$, and Lemma~\ref{lem:p7-first-columns}(1) applies
+(\leanname{exists_isPathDatum_integral_eq}). The statement does not record that $\rho$ is a flat
+restriction.
+\end{proof}
+
+\subsubsection*{Turns}
+
+Files \leanfile{New/Determinant/AuxiliaryForms/Turns} (1002 lines): turning path data, and turns
+off the diagonal; \leanfile{New/Determinant/AuxiliaryForms/DiagonalTurns} (672 lines): turns on the
+diagonal, and the transfer of periods from the first path to the last.
+
+A \emph{corner} $\mathfrak k$ (\leanname{D.Corner B T}, for types $B$, $T$) consists of six nodes
+\leanname{low}, \leanname{lowExt}, \leanname{fst}, \leanname{snd}, \leanname{high},
+\leanname{highExt} and bijections $B\simeq I(\text{\leanname{snd}})$,
+$I(\text{\leanname{low}})\oplus T\simeq I(\text{\leanname{lowExt}})$,
+$I(\text{\leanname{high}})\oplus T\simeq I(\text{\leanname{highExt}})$. For a set $w$ of pairs its
+\emph{old edges} are $w\cup\{(\text{\leanname{low}},\text{\leanname{fst}}),(\text{\leanname{lowExt}},\text{\leanname{snd}})\}$
+and its \emph{new edges}
+$w\cup\{(\text{\leanname{fst}},\text{\leanname{high}}),(\text{\leanname{snd}},\text{\leanname{highExt}})\}$;
+its character is $\chi_{\mathfrak k}=(\chi_{(\text{low},\text{fst})}\chi_{(\text{lowExt},\text{snd})})^{-1}$.
+\leanname{newTuple S X v'} is the tuple $S$ with the matrices at the two new edges replaced by
+the blocks of $X$ (rows $I(\text{\leanname{high}})$, columns $I(\text{\leanname{fst}})\oplus B$)
+and $v'$ ($T\times B$), and \leanname{columnFourier ψ Ψ' S v'} is the function
+$Y\mapsto\sum_{v}\psi(\tr(v'v))\,\Psi'(\text{\leanname{oldTuple S Y v}})$, $v$ over $B\times T$
+matrices. The predicate \leanname{Corner.IsTurn}, for $\mathfrak k$, $\tw$ and $w$ (eight fields), says, in outline, that the six nodes
+are distinct as needed, that no pair of $w$ touches the lower nodes or ends at the upper ones,
+that one of the two old edges is vertical and the corresponding new one is not, that the edge
+characters of opposite sides agree, and that admissible families can be changed freely at
+\leanname{low} and are determined at \leanname{highExt} by \leanname{high}.
+
+\begin{proposition}\lean{Data.Corner.IsTurn.exists_isPathDatum}{New/Determinant/AuxiliaryForms/Turns}\label{prop:p7-turned}
+Let $B$, $T$ be finite types, $\mathfrak k$ a corner, $\tw$ an $m$-fold twist, $w$ a finite set
+of pairs of nodes, $N\in\N$ and $\Psi'\colon\mathcal T_\tw\to\C$. If \leanname{IsTurn} holds for $\mathfrak k$, $\tw$, $w$ and \leanname{IsPathDatum} holds for
+$N$, the old edges of $w$ and $\Psi'$, then for every bijection
+$\sigma\colon I(\text{\leanname{low}})\oplus I(\text{\leanname{high}})\simeq
+I(\text{\leanname{fst}})\oplus B$ and every additive character $\psi$ of $R(\tw)$ there exists
+$\Psi\colon\mathcal T_\tw\to\C$ such that
+\leanname{IsPathDatum} holds for $\#M_{B\times T}(R(\tw))\cdot N$, the new edges of $w$ and
+$\Psi$, and for
+every tuple $S$ and every $T\times B$ matrix $v'$:
+\leanname{AreMatched ⊤ σ} $\chi_{\mathfrak k}$ $\bigl(X\mapsto\Psi(\text{\leanname{newTuple S X
+v'}})\bigr)$ $\bigl(\text{\leanname{columnFourier ψ Ψ' S v'}}\bigr)$.
+\end{proposition}
+
+\begin{proof}
+$\Psi$ is the \emph{turned datum} \leanname{Corner.turned σ ψ Ψ'}: the matched partner
+(\leanname{matchOf}) of the column Fourier transform, evaluated at the matrices of $S$ at the new
+edges. Matching holds by construction (\leanname{areMatched_matchOf}), using the left inverses of
+the third field of $\Psi'$; the four fields of a path datum for $\Psi$ are checked from those of
+$\Psi'$ and the fields of \leanname{IsTurn}.
+\end{proof}
+
+\begin{proposition}\lean{Data.exists_squareLaw_grid_hasAbsUpToNormPower}{New/Determinant/AuxiliaryForms/Turns}\label{prop:p7-grid-square}
+Let $z$ be a Boolean, $a<m$ and $b<m$. There exist $\varkappa\in\C$, a bijection
+$\sigma\colon I^{z}_{a,b}\oplus I^{z}_{a+1,b+1}\simeq I^{z}_{a,b+1}\oplus I^{z}_{a+1,b}$ and a family
+$c_\tw\in\C^{\times}$ over the $m$-fold twists such that
+\begin{enumerate}
+\item $c$ has absolute value \leanname{D.turnRatio b a} if $z$ is true, and
+\leanname{D.turnRatio a b} if $z$ is false, up to a norm power; and
+\item for every $\tw$, every $f\in F^{z}_{a,b+1}$ and every linear functional $l$ on
+$F^{z}_{a+1,b}$: \leanname{SquareLaw} holds for the character
+$(\chi_{\text{column edge at }(z,a,b)}\cdot\chi_{\text{row edge at }(z,a,b)})^{-1}$, the bijection
+$\sigma$, the constant $\varkappa/c_\tw$ and the functions $X\mapsto l\bigl(T_{X_2}(L_{X_1}f)\bigr)$,
+$Y\mapsto l\bigl(L_{Y_2}(T_{Y_1}f)\bigr)$, where $L$ and $T$ are the moves \leanname{liftMove} and
+\leanname{transposedMove}, $X$ has rows $I^{z}_{a+1,b+1}$ and the two blocks of columns $X_1,X_2$,
+and $Y$ has columns $I^{z}_{a,b}$ and the two blocks of rows $Y_1,Y_2$.
+\end{enumerate}
+No statement is made that $\varkappa\ne0$.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:p7-one-square-family} for the four spaces of the square, the edge families of the
+grid (\leanname{isEdgeFamily_grid_succ_left}, \leanname{_right}), $t_0=t$ (the ranks of the two
+far corners differ by $2t$) and the pair \leanname{squarePair} with character
+$\muz{i+1}\muz{j+1}$; (1) by
+Table~\ref{tab:p7-moduli}.
+\end{proof}
+
+\begin{definition}\lean{Data.TransfersPeriods}{New/Determinant/AuxiliaryForms/Turns}\label{def:p7-transfers}
+For two-grid paths $\Gamma'$, $\Gamma$, a function $k$ from the $m$-fold twists to $\N$ and a
+function $c$ from the $m$-fold twists to $\C^{\times}$, \leanname{TransfersPeriods Γ' Γ k c} is:
+for every $N$ from the twists to $\N$ and every family $\Psi'$ with
+\leanname{IsPathDatum} $N(\tw)$ $E(\Gamma')$ $\Psi'_\tw$ for all $\tw$, there exists a family
+$\Psi$ with \leanname{IsPathDatum} $(k(\tw)\cdot N(\tw))$ $E(\Gamma)$ $\Psi_\tw$ for all $\tw$ such
+that for every function $\Xi$ on period triples: $\Psi\propto_\Gamma\Xi$ implies
+$\Psi'\propto_{\Gamma'}\bigl(x\mapsto\Xi(x)/c_{\tw(x)}\bigr)$.
+\end{definition}
+
+\begin{theorem}\lean{Data.exists_transfersPeriods_off_diagonal}{New/Determinant/AuxiliaryForms/Turns}\label{thm:p7-transfer}
+\leanalso{Data.exists_transfersPeriods_first_last}{New/Determinant/AuxiliaryForms/DiagonalTurns}
+\begin{enumerate}
+\item Let $z$ be a Boolean, $a<b$ and $b<m$. There exists a family $c_\tw\in\C^{\times}$ with the
+absolute value of Proposition~\ref{prop:p7-grid-square}(1) up to a norm power such that for every
+two-grid path $\Gamma'$ whose half $z$ passes down and then right through the corner $(a,b)$,
+\leanname{TransfersPeriods Γ' Γ 1 c} holds for the path $\Gamma$ obtained by the inner turn at
+that corner.
+\item There exists a family $c_\tw\in\C^{\times}$ such that $c$ has absolute value
+$\prod_{(i,j)\in\{0,\dots,m-1\}^{2}}\text{\leanname{D.turnRatio i j}}$ up to a norm power and
+\leanname{TransfersPeriods first last} $(\text{\leanname{vectorCountBound}})^{m^{2}}$ $c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Proposition~\ref{prop:p7-turned} for the inner corner (with $T$ empty) and the trivial additive
+character gives $\Psi$ matched with $\Psi'$; the third field of the square law of
+Proposition~\ref{prop:p7-grid-square}, applied with the functional ``period against the image of
+the other form along the other half'', gives
+$\text{\leanname{gridPeriod Γ' Ψ' g}}\ x=(\varkappa/c_\tw)\cdot\text{\leanname{gridPeriod Γ Ψ g}}\ x$
+(\leanname{sum_formMap_eq_of_squareLaw}). (2) A turn on the diagonal is treated by two
+applications of a seesaw statement of the library and a statement that reverses a line
+(\leanname{exists_transfersPeriods_diagonal}; here the extra block $T$ is a line and the bound is
+multiplied by \leanname{vectorCountBound}); with (1) for both grids this gives a transfer for
+every turn (\leanname{exists_transfersPeriods_of_turn}). Transfers compose
+(\leanname{TransfersPeriods.trans}) and the constants multiply (Table~\ref{tab:p7-moduli}).
+Lemma~\ref{lem:p7-turn-induction}, for the property ``$\Gamma$ transfers to the last path with
+bound $\text{\leanname{vectorCountBound}}^{\#T}$ and constants $\prod_{s\in T}c_s$'', concludes.
+\end{proof}
+
+\subsubsection*{The last path}
+
+File \leanfile{New/Determinant/AuxiliaryForms/LastPath} (1151 lines): the branching pairing and the
+periods on the last path. On the last rows all spaces are standard and definite, forms are
+algebraic forms with values in weight representations (\leanname{D.lastPathToAlgForm}), and the
+moves are the lifts of kernels with integral data (\leanname{lastPathKernel}, built by
+\leanname{thetaKernel} of P3 with the scale \leanname{P.jetScale}). The period on the diagonal
+node $(m,m)$ becomes a class sum of a bilinear pairing between the weight representations of
+$\GL_{n}$ and $\GL_{n+1}$.
+
+\begin{lemma}\lean{Exchange.exists_isBranchingPairing}{New/Determinant/AuxiliaryForms/LastPath}\label{lem:p7-branching}
+Let $\mathsf n$, $\mathsf n'$ be finite types with $\mathsf n$ nonempty, with signs $s$, $t$,
+$\sigma\colon\mathsf n\oplus\mathrm{Unit}\simeq\mathsf n'$ and a sign $r$ on the line with
+$(s\oplus r)\circ\sigma^{-1}=t$; weights $(\varkappa,\varepsilon)$ on $\mathsf n'$ and
+$(\varkappa',\varepsilon')$ on $\mathsf n$; parameters $\ell$ on $\mathsf n$ and $\ell'$ on
+$\mathsf n'$. Suppose $t=1$, \leanname{IsHCParam ϰ ε ℓ'}, \leanname{IsHCParam ϰ' ε' (-ℓ)}, and for
+all infinite places $w$ and integers $x$:
+$\ \#\{j\in\mathsf n':x<\ell'_w(j)\}-\#\{i\in\mathsf n:x<\ell_w(i)\}\in\{0,1\}$. Then there exists
+an integer matrix $B$, with rows \leanname{WeylIndex n ϰ'} and columns \leanname{WeylIndex n' ϰ},
+that is a \emph{branching pairing} (\leanname{IsBranchingPairing}).
+\end{lemma}
+
+The structure \leanname{IsBranchingPairing} has three fields: (i) the bilinear form
+$(v',v)\mapsto v'\cdot Bv$ is invariant under the block embedding $(g,u)$ of
+$\Un(1_{\mathsf n})\times\Un(1)$ up to $\prod_\tau\det(u_\tau)^{d_\tau}$, with integers
+$\abs{d_\tau}\le\text{\leanname{boxes ϰ (card n')}}+\abs{\varepsilon_\tau}$; (ii) for every
+$M\ge\text{\leanname{boxes ϰ (card n')}}$,
+$\norm{v'\cdot Bv}\le(M^{M})^{3}\sqrt{\text{\leanname{weylNormSq}}\,v'}\sqrt{\text{\leanname{weylNormSq}}\,v}$;
+(iii) for every real point $g$ there is $c\in\C$ such that the period over a standard space of
+the product of the functions of two algebraic forms, the second restricted along the block
+embedding and translated by $g$, is $c$ divided by the index of a level $K$ times the class
+integral over $K$ of the pairing of their values. The docstring does not state the hypothesis that
+$\mathsf n$ is nonempty.
+
+\begin{proof}[Proof of Lemma~\ref{lem:p7-branching}]
+The interlacing hypothesis gives a weight for $\ell$ (Table~\ref{tab:p7-regular}) whose highest
+weights interlace those of $\varkappa$. \leanname{exists_branching_matrix}
+(\leanfile{Lib/GLn/Branching/IntegralMap}) gives an integral matrix $b$ of the branching map with
+the norm bound $((L^{L})^{3})^{2}$, and \leanname{exists_isDualPairing_of_isHCParam}
+(\leanfile{Lib/GLn/Dual}) a dual pairing $A$; $B=A\,b$. Field (iii) is
+\leanname{integral_algFormCoeff_blockEmb} (\leanfile{Lib/Adelic/AutomorphicForms/BlockPeriods}).
+\end{proof}
+
+\begin{definition}\lean{Data.lastPathPeriod}{New/Determinant/AuxiliaryForms/LastPath}\label{def:p7-lastperiod}
+Let $\tw$ be an $m$-fold twist, $\Psi\colon\mathcal T_\tw\to\C$ and $\mathbf y=(y_z)$ with
+$y_z\in F^{z}_{0,m}$. Then
+\begin{multline*}
+  \text{\leanname{lastPathPeriod}$\ \Psi\ \mathbf y$}=\sum_{S\in\mathcal T_\tw(E(\text{last}))}\Psi(S)\cdot{}\\
+  \text{\leanname{classIntegral}}_{K}\Bigl(h\mapsto\bigl\langle
+  \mathrm{ch}^{S}_{\mathrm{false}}(y_{\mathrm{false}})(h),\
+  \mathrm{ch}^{S}_{\mathrm{true}}(y_{\mathrm{true}})(h\oplus u^{m})\bigr\rangle_{\mathrm{br}}\Bigr),
+\end{multline*}
+where $K=\text{\leanname{lastPathLevel ϑ false m}}$, $\mathrm{ch}^{S}_{z}=\text{\leanname{lastPathChain S
+z m}}$ is the chain of the $m$ lifts along the last row of the grid $z$ with the data of the
+matrices of $S$ at the row edges, applied to the algebraic form of $y_z$,
+$\langle\cdot,\cdot\rangle_{\mathrm{br}}=\text{\leanname{D.lastPathPairing}}$ is the pairing of a
+chosen branching pairing (Lemma~\ref{lem:p7-branching}), and $h\oplus u^{m}$ is
+\leanname{lastPathBlockPoint ϑ h}.
+\end{definition}
+
+\leanname{FixedByOuterLevels}$\ \tw\ \mathbf y$ says that the algebraic form of $y_z$ is fixed by
+\leanname{lastPathLevel ϑ z 0} for both $z$.
+
+\begin{theorem}\lean{Data.exists_lastPathPeriod_mem_smul_norm_le}{New/Determinant/AuxiliaryForms/LastPath}\label{thm:p7-last-sum}
+Let $\tw$, $N$, $\Psi$ with \leanname{IsPathDatum N} $E(\text{last})$ $\Psi$, and $\mathbf y$ with
+\leanname{FixedByOuterLevels}$\ \tw\ \mathbf y$. Let $\mathcal R_{z,j}(g,v)$ be predicates on
+$g\in\Gf(I^{z}_{j,m})$ and vectors $v$ of the weight representation at $(z,j)$; let $F$ be a
+normed field, $\varsigma\colon\C\to F$ a ring homomorphism, $M_0\in\C$ and $R\in\R$. Suppose
+\begin{enumerate}
+\item for all $S$, $z$, $j<m$, $g$, $h$, $v$: $\mathcal R_{z,j}(g,v)$ implies $\mathcal R_{z,j+1}$
+at $h$ and the image of $v$ under the jet map of the kernel at $(g,h)$ with the datum of $S$;
+\item for all $z$ and $g$: $\mathcal R_{z,0}$ holds at $g$ and the value at $g$ of the algebraic
+form of $y_z$;
+\item for all $g$, $v'$, $v$: $\mathcal R_{\mathrm{false},m}(g,v')$ and
+$\mathcal R_{\mathrm{true},m}(g\oplus u^{m},v)$ imply
+$\norm{\varsigma(M_0\cdot\langle v',v\rangle_{\mathrm{br}})}\le R$.
+\end{enumerate}
+Then there exists a natural number
+$L\le N\cdot(\text{\leanname{edgeMatrixCountBound ϑ}})^{2m}$ such that
+\leanname{lastPathPeriod}$\ \Psi\ \mathbf y$ is a sum of
+$L\cdot\prod_{z}\prod_{j<m+(1-z)}\text{\leanname{Nat.card}}(\text{\leanname{StdClasses}}\
+(\text{\leanname{lastPathLevel ϑ z j}}))$ elements of the set $\{a\in\C:\norm{\varsigma(M_0a)}\le R\}$.
+\end{theorem}
+
+\begin{proof}
+The class groups of the levels have trivial stabilizers, so class integrals are sums over classes
+without denominators. A value of a chain is a sum over classes of the previous level of jet maps
+applied to values (P3: \leanname{IsJointlyInvariant.sum_chain_mem_nsmul}); by (1), (2) all values
+reached are in $\mathcal R$, by (3) every pairing is in the set, and by the fourth field of a path
+datum each $\Psi(S)$ contributes at most $N$ roots of unity, of norm $1$ under $\varsigma$
+(\leanname{IsSumOfRootsOfUnity.mul_mem_nsmul}). The number of tuples is at most
+$(\text{\leanname{edgeMatrixCountBound}})^{2m}$.
+\end{proof}
+
+\begin{theorem}\lean{Data.isProportional_lastPathPeriod}{New/Determinant/AuxiliaryForms/LastPath}\label{thm:p7-last-proportional}
+For every family $\Psi=(\Psi_\tw)$: $\Psi\propto_{\text{last}}\Xi$ for
+$\ \Xi(\tw,y,\varphi)=\text{\leanname{lastPathPeriod}}\ \Psi_\tw\ (y,\varphi)\,/\,N^{\mathrm{false}}_{m}(\tw)$.
+No hypothesis is made on $\Psi$.
+\end{theorem}
+
+\begin{proof}
+For each tuple $S$ the images of $y$ and $\varphi$ along the last rows are the functions of the
+chains \leanname{lastPathChain} up to constants independent of $\tw$
+(\leanname{exists_gridPathMap_eq_ofAlgForm_smul_lastPathChain}), and the period on the node $(m,m)$
+is, by field (iii) of the branching pairing, a constant divided by the index of the level times
+the class integral of the pairing (\leanname{exists_integral_eq_lastPathPairing}). The index is
+$N^{\mathrm{false}}_{m}(\tw)$ up to a constant.
+\end{proof}
+
+\subsubsection*{Denominators, sizes and the spanning forms}
+
+File \leanfile{New/Determinant/AuxiliaryForms/SpanningForms} (796 lines): denominators and sizes on
+the last path, and the auxiliary forms. Put
+$\text{\leanname{lastPathBound ϑ}}=(\text{\leanname{vectorCountBound ϑ}})^{m^{2}}\cdot
+(\text{\leanname{edgeMatrixCountBound ϑ}})^{2m}$ and
+$F_{\mathrm{turn}}=\prod_{i<m}\prod_{j<m}\text{\leanname{D.turnRatio i j}}$. For a prime $p$ with a
+$p$-adic place, $\cO_{p}$ is the valuation ring of the place in $\C$ (\leanname{embValRing}), and
+``the values of $\mathrm{alg}_z(y)$ have gauge at most $1$'' means \leanname{weylGauge} $\le1$ at
+every point, for the algebraic form $\mathrm{alg}_z(y)=\text{\leanname{D.lastPathToAlgForm z}}\ y$;
+\leanname{weylNormSq} is the squared norm of the weight representation.
+
+\begin{lemma}\lean{Data.exists_mul_lastPathPeriod_mem_embValRing}{New/Determinant/AuxiliaryForms/SpanningForms}\label{lem:p7-last-integral}
+\leanalso{Data.norm_lastPathPeriod_le}{New/Determinant/AuxiliaryForms/SpanningForms}
+\begin{enumerate}
+\item There exists a natural number $N_0\ne0$ with $N_0\le\exp(x^{99}b^{2})$ such that for every
+$m$-fold twist $\tw$, every $n_0\in\N$, every $\Psi$ with \leanname{IsPathDatum n₀}
+$E(\text{last})$ $\Psi$, every $\mathbf y$ with \leanname{FixedByOuterLevels}$\ \tw\ \mathbf y$ and every prime
+$p$ with a $p$-adic place: if $p$ is coprime to $\NmQ(\tw)$ and the values of
+$\mathrm{alg}_z(y_z)$ have gauge at most $1$ for both $z$, then
+$N_0\cdot\text{\leanname{lastPathPeriod}$\ \Psi\ \mathbf y$}\in\cO_{p}$.
+\item Let $\tw=1$, $\Psi$ with \leanname{IsPathDatum (lastPathBound 1)} $E(\text{last})$ $\Psi$,
+$\mathbf y$ with \leanname{FixedByOuterLevels}$\ 1\ \mathbf y$, $\sigma$ a ring automorphism of $\C$ and
+$B_{\mathrm{false}},B_{\mathrm{true}}\in\R$ with
+$\text{\leanname{weylNormSq}}(\sigma\circ\mathrm{alg}_z(y_z)(g))\le B_z$ for both $z$ and all $g$.
+Then
+$\norm{\sigma(\text{\leanname{lastPathPeriod}$\ \Psi\ \mathbf y$})}\le\exp(x^{200}b^{2})\cdot\sqrt{B_{\mathrm{false}}}\cdot\sqrt{B_{\mathrm{true}}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Both are Theorem~\ref{thm:p7-last-sum}. (1) $\mathcal R_{z,j}(g,v)$: the gauge of $d_0^{\,j}v$ at
+$g$ is at most $1$, with $d_0$ the denominator \leanname{liftDenominator} of one lift (P4); a
+lift carries cleared vectors to cleared vectors, and $N_1\cdot\langle v',v\rangle_{\mathrm{br}}$ is
+integral for cleared vectors at the end, for a natural number $N_1$
+(\leanname{exists_norm_mul_lastPathPairing_le_one}). $N_0=N_1d_0^{2m}$, and $\log
+N_0\le x^{99}b^{2}$ \LOG. The numbers $a$ with $N_0a\in\cO_{p}$ form an additive group. (2)
+$\mathcal R_{z,j}(g,v)$: $\sqrt{\text{\leanname{weylNormSq}}(\sigma\circ v)}\le
+G_0^{\,j}\sqrt{B_z}$ with $G_0=\exp(x^{99}b^{2})$, preserved by a lift
+(\leanname{sqrt_weylNormSq_lastPathKernel_le}); the pairing is bounded by field (ii) of the
+branching pairing with $M=b\,r^{4}$; the class numbers are at most $G_0$
+(\leanname{card_stdClasses_lastPathLevel_le}); and the product of all the factors is at most
+$\exp(x^{200}b^{2})$ \LOG.
+\end{proof}
+
+\begin{proposition}\lean{Data.exists_integral_lowerChainUpTo_eq_lastPathPeriod}{New/Determinant/AuxiliaryForms/SpanningForms}\label{prop:p7-chain-period}
+\leanalso{Data.exists_dualPairing_eq_mul_lastPathPeriod}{New/Determinant/AuxiliaryForms/SpanningForms}
+\begin{enumerate}
+\item There exist a function $c$ from the $m$-fold twists to $\C^{\times}$ of absolute value
+$F_{\mathrm{turn}}$ up to a norm power, a family $\Psi$ with \leanname{IsPathDatum (lastPathBound
+ϑ)} $E(\text{last})$ $\Psi_\tw$ for every $\tw$, a number $\beta\in\C$ and a surjective linear map
+$\rho$ from \leanname{D.gridLevelForms m} to the forms of principal level on $\Ysp{0}$ such that
+for all $\tw$, $y'\in F^{\mathrm{false}}_{0,m}$ and $\varphi\in\text{\leanname{D.gridLevelForms m}}$:
+\begin{multline*}
+  \text{\leanname{stdLevelIndex}}(\text{\leanname{levelY ϑ m}})\cdot\int_{[\Ysp{m}]}y'(g)\cdot
+  \bigl(\lambda_\tw(\rho\,\varphi)\bigr)(g)\,dg\\
+  =\beta\cdot\frac{\text{\leanname{lastPathPeriod}}\ \Psi_\tw\ (y',\varphi)}{c(\tw)} ,
+\end{multline*}
+where $\lambda_\tw=\text{\leanname{D.lowerChainUpTo ϑ m}}$.
+\item There exist $c$, $\Psi$, $\beta$, $\rho$ with the same properties of $c$, $\Psi$ and $\rho$
+such that for all $\tw$, $\varphi$, $\eta\in\Gf(\text{\leanname{D.Y m}})$ and every vector $v$ of
+\leanname{D.DualVector}, with $A$ the matrix of the dual pairing \leanname{D.dualPairing}:
+\begin{multline*}
+  v\cdot A\Bigl(\bigl(\tfrac{c(\tw)}{c(1)}\cdot\text{\leanname{lowerChain ϑ}}\ (\rho\,\varphi)\bigr)(\eta)\Bigr)\\
+  =\beta\cdot\text{\leanname{lastPathPeriod}}\ \Psi_\tw\
+  \bigl(\text{\leanname{lastPathConjDelta ϑ η v}},\ \varphi\bigr).
+\end{multline*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Lemma~\ref{lem:p7-first-path} gives path data on the first path with bound
+$(\text{\leanname{edgeMatrixCountBound}})^{2m}$, the point $g$, $\alpha$ and $\rho$.
+Theorem~\ref{thm:p7-transfer}(2) gives $c$ and path data $\Psi_\tw$ on the last path with the
+bound \leanname{lastPathBound ϑ}, such that proportionality on the last path implies
+proportionality on the first path after division by $c$. Theorem~\ref{thm:p7-last-proportional}
+gives the proportionality on the last path. The order $N^{\mathrm{false}}_m(\tw)$ is the index of
+the level of $\Ysp{m}$. (2) The integral of the delta form
+\leanname{lastPathConjDelta ϑ η v} against a chain is the pairing of $v$ with the value of the
+chain at $\eta$ divided by the dimension of the weight representation
+(\leanname{integral_lastPathConjDelta_mul}); insert this in (1).
+\end{proof}
+
+\begin{proposition}\lean{Data.exists_lowerChain_integral_and_weylNormSq_le}{New/Determinant/AuxiliaryForms/SpanningForms}\label{prop:p7-chain-bounds}
+There exist a function $c$ from the $m$-fold twists to $\C^{\times}$ of absolute value
+$F_{\mathrm{turn}}$ up to a norm power, a linear map $\rho$ from \leanname{D.gridLevelForms m} onto
+the forms of principal level on $\Ysp{0}$ and $s_0\in\C$, $s_0\ne0$, such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every $\tw$, every prime $p$ with a $p$-adic place and every
+$\varphi\in\text{\leanname{D.gridLevelForms m}}$: if $p$ is coprime to $\NmQ(\tw)$ and the values
+of $\mathrm{alg}_{\mathrm{true}}(\varphi)$ have gauge at most $1$ at the place, then
+$(c(\tw)/c(1))\cdot\text{\leanname{D.lowerChainAtLevel ϑ}}\ (s_0\cdot\rho\,\varphi)$ is integral at
+the place;
+\item for every ring automorphism $\sigma$ of $\C$, every $\varphi$ and every $B\in\R$: if
+$\text{\leanname{weylNormSq}}(\sigma\circ\mathrm{alg}_{\mathrm{true}}(\varphi)(g))\le B$ for all
+$g$, then
+$\text{\leanname{weylNormSq}}\bigl(\sigma\circ(\text{\leanname{D.lowerChain}}\ 1\
+(s_0\cdot\rho\,\varphi))(g)\bigr)\le\exp(2x^{201}b^{2})\cdot B$ for all
+$g\in\Gf(\text{\leanname{D.Y m}})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Take $c$, $\Psi$, $\beta$, $\rho$ from Proposition~\ref{prop:p7-chain-period}(2) and $N_0$ from
+Lemma~\ref{lem:p7-last-integral}(1), and choose $s_0\ne0$ and $\varepsilon\in\{0,1\}$ with
+$s_0\beta=\text{\leanname{dualHook}}\cdot\varepsilon N_0$ (if $\beta=0$: $s_0=1$,
+$\varepsilon=0$). Then the pairing of $v$ with the value of
+$(c(\tw)/c(1))\cdot\text{\leanname{lowerChain ϑ}}(s_0\rho\varphi)$ is
+$\text{\leanname{dualHook}}\cdot\varepsilon\cdot N_0\Xi$ with $\Xi$ the last-path period at the
+delta form and $\varphi$. (a) $N_0\Xi\in\cO_{p}$ for integer vectors $v$ and integral points
+$\eta$ by Lemma~\ref{lem:p7-last-integral}(1) (the delta form has gauge at most $1$), and a vector
+whose pairings with integer vectors are \leanname{dualHook} times integral numbers is integral
+(\leanname{mem_embValRing_of_dualPairing_eq_dualHook_mul}). (b) At $\tw=1$,
+Lemma~\ref{lem:p7-last-integral}(2) with $B_{\mathrm{false}}=\text{\leanname{weylNormSq}}(\sigma\circ
+v)$ bounds the pairings by $\exp(x^{201}b^{2})\sqrt{B}\sqrt{\text{\leanname{weylNormSq}}(\sigma\circ
+v)}$, and \leanname{weylNormSq_le_of_dualPairing} gives the square of the constant.
+\end{proof}
+
+\begin{lemma}\lean{Data.span_isShort_eq_top_gridLevelForms}{New/Determinant/AuxiliaryForms/SpanningForms}\label{lem:p7-short-span}
+The forms $\varphi\in\text{\leanname{D.gridLevelForms m}}$ such that
+$\mathrm{alg}_{\mathrm{true}}(\varphi)$ is short for the bound $\exp(x^{99}b^{2})$
+(\leanref{IsShort}) span \leanname{D.gridLevelForms m} over $\C$.
+\end{lemma}
+
+\begin{proof}
+The general statement \leanname{span_isShort_eq_top} of P4 for the principal level of $\piM^{\,b}$
+and the weight of the node, whose size hypothesis holds \LOG.
+\end{proof}
+
+\begin{lemma}\lean{Data.exists_span_short_lifts_eq_top}{New/Determinant/AuxiliaryForms/SpanningForms}\label{lem:p7-short-lifts}
+There exists a function $c$ from the $m$-fold twists to $\C^{\times}$, of absolute value
+$F_{\mathrm{turn}}$ up to a norm power, such that the set of the forms $y$ of principal level on
+$\Ysp{0}$ with
+\begin{enumerate}
+\item for every $m$-fold twist $\tw$, every prime $p$ and every $p$-adic place: if $p$ is coprime
+to $\NmQ(\tw)$ then $(c(\tw)/c(1))\cdot\text{\leanname{D.lowerChainAtLevel ϑ}}\ y$ is integral at
+the place; and
+\item for every ring automorphism $\sigma$ of $\C$ and every $g\in\Gf(\text{\leanname{D.Y m}})$:
+$\text{\leanname{weylNormSq}}\bigl(\sigma\circ(\text{\leanname{D.lowerChain}}\ 1\ y)(g)\bigr)\le\exp(x^{202}b^{2})$
+\end{enumerate}
+spans the space of forms of principal level on $\Ysp{0}$ over $\C$.
+\end{lemma}
+
+\begin{proof}
+With $c$, $\rho$, $s_0$ of Proposition~\ref{prop:p7-chain-bounds}: $\rho$ is onto and the short
+forms span (Lemma~\ref{lem:p7-short-span}), so it suffices that $s_0\rho\varphi$ is in the set for
+$\varphi$ short. Property (1) is Proposition~\ref{prop:p7-chain-bounds}(a) with the first part of
+shortness; property (2) is (b) with $B=\exp(x^{99}b^{2})$ and
+$2x^{201}b^{2}+x^{99}b^{2}\le x^{202}b^{2}$ \LOG.
+\end{proof}
+
+The docstring of Lemma~\ref{lem:p7-short-lifts} calls these forms auxiliary forms; the statement
+does not use the predicate of Definition~\ref{def:p7-auxform}, which concerns target forms and is
+reached in Proposition~\ref{prop:p7-aux-span}.
+
+\medskip\noindent\textit{What this part exports.} To P1: $\Th{\tw}$ and $\Zdet{\tw}$
+(Definition~\ref{def:p7-determinants}), the injectivity of the chain
+(Theorem~\ref{thm:p7-injective}) and Theorem~C (Theorem~\ref{thm:p7-C}). To P5: the lift
+\leanname{D.singleLift} with Proposition~\ref{prop:p7-lift-equivariant}, Lemma~\ref{lem:p7-steep},
+Theorem~\ref{thm:p7-poincare-period} and Table~\ref{tab:p7-regular}. To P8 and P9: the definitions
+of Subsection~\ref{ssec:p7-twist} (ratios, ramified pairs, main pairs, the denominator budget,
+\leanname{ClearsProjection}, \leanname{HasDenominatorsLe}, \leanname{IsDenominatorBound}, small
+ratios, regular families, \leanname{goodLift}); Theorem~\ref{lean:Data.singleLift_injective} and
+Theorem~\ref{thm:p7-lift-norm}; $\Zj{j}{\tw}$; the exchange identity
+(Theorem~\ref{thm:p7-exchange}) and its explicit form
+(Lemma~\ref{lean:Rows.exists_mul_stdClassSum_eq_integral_modKernel});
+Lemma~\ref{lean:Data.range_goodLift_le}; and \leanname{lRatioProd}
+(Definition~\ref{def:p7-moduli}).
+\par\endgroup

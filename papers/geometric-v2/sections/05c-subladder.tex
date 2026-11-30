@@ -1,0 +1,262 @@
+\section{Single-prime sub-ladders and the height of a jet}\label{sec:subladder}
+
+This section restates, in the language of \cref{sec:framework}, the exponents of the part of
+\texttt{grh-lean} on derivatives of theta functions (reader's edition \cite{readers}, Part~P2)
+and the amounts of its size bound (Part~P4). It proves five elementary statements
+(\cref{lem:fibre,lem:rates,lem:deduction}, \cref{prop:jetheight}, \cref{cor:longrows}). It does
+not prove, replace or shorten any divisibility theorem of that part: those theorems are
+statements about $p$-adic integrality of Taylor coefficients, and a ladder is a measure on the
+logarithmic line. What the ladder carries is the arithmetic of the exponents.
+
+\emph{Status.} Nothing in this section is used in the chain to \cref{thm:R}, and nothing in it
+is formalised in the package \texttt{TwinLadder}: the proofs are in the text only, and the
+identities were checked numerically (end of the section). Each item carries one of four
+labels. \textsc{theorem}: proved here. \textsc{identity}: checked numerically, with the number
+of digits stated. \textsc{import}: a declaration of \texttt{grh-lean}, named, whose statement
+or definition was read in the Lean source and is used as stated; these are not among
+\Imps{1}{8}, and their proofs were not read. \textsc{analogy}: a correspondence that is not a
+proof, with the place where it stops.
+
+\subsection{The objects}\label{ssec:sub-objects}
+\textsc{import} (definitions; files \rpath{Lib/CM/FormalGroup/PrimeNotation},
+\rpath{New/UpperBound/Size/ShortColumns}, \rpath{New/Reduction/Data/AdmissibleData},
+\rpath{New/Reduction/PrimeSums}). Let $d$ be the prime of the parameters, $K=\Q(\sqrt{-d})$,
+and for a prime $p$
+\[v_p=v(\pi_p)=\begin{cases}1/2&p=d\\1&p\ne d\end{cases},\qquad
+q_p=\begin{cases}p^2&\chid(p)=-1\\p&\text{otherwise}\end{cases},\qquad
+r_p=\frac{v_p}{q_p-1},\qquad\gamma_p=\frac1{p-1}-r_p ,\]
+$I_p=\{e\ge1:\ p=d,\ \text{or }\chid(p)=-1\text{ and }e\text{ odd}\}$ and
+$I_p^{\circ}=I_p\cup\{0\}$ for $p=d$, $I_p^{\circ}=I_p$ otherwise (\lean{piPrimeValuation},
+\lean{primeNorm}, \lean{varpiValuation}, \lean{gammaPrime}, \lean{positivePartnerExponents},
+\lean{partnerExponents}). The \emph{sub-ladder of $p$} is the restriction
+$\muq[1]^{(p)}=\sum_{e\ge1}\lam[1](p^e)\,\delta_{e\log p}$ of the ladder $\muq[1]$ of
+\cref{def:remainder} to the powers of $p$; by that definition
+\begin{equation}\label{eq:rung-weight}
+\lam[1](p^e)=2\,v_p\,[e\in I_p]\log p ,\qquad\text{that is}\qquad
+\tfrac12\bigl(1-\chid(p^e)\bigr)=v_p\,[e\in I_p],
+\end{equation}
+because $\chid(p^e)=\chid(p)^e$ is $0$ for $p=d$, $(-1)^e$ for a non-residue $p$ and $1$ for a
+residue $p\ne d$. For data $D$ (\cref{def:data}), real $y$ and $\tau\in\PhiE$, the \emph{local
+prime sum} and the \emph{gain} are
+\[s_p(y,\tau)=v_p\sum_{e\in I_p}\pos{\frac y{p^e}-\wt\bigl([-p^e]\cdot\tau\bigr)},\qquad
+\mathrm{gain}(p)=m\Bigl(\sum_{\tau\in\Phia}s_p(a,\tau)+k\sum_{\tau\in\PhiE}s_p(\wt(\tau),\tau)\Bigr)\]
+(\lean{D.localPrimeSum}, \lean{D.gain}; $k$ is a natural number of the data, \lean{D.k}). The
+\emph{size of a derivative of order $j$} is
+\[s_\infty(j)=\log j!+j\log(M_D/\Omega),\qquad\Omega=e^{c_{\mathrm{CS}}}\cdot\frac{2\pi}{\mathrm{rd}_E},
+\qquad c_{\mathrm{CS}}=\gE-\Re\,\frac{L'}{L}(1,\chid)\]
+(\lean{D.jetSize}, \lean{Parameters.bigOmega}, \lean{chowlaSelbergConst}), where $M_D$ is the
+product of the two primes of the principal level (\lean{D.M}) and $\mathrm{rd}_E$ the root
+discriminant of the field $E$ of the data. The main amount, which the rest of this manuscript
+does not unfold (\cref{ssec:opaque}), is by its Lean definition
+\[\hmain=m\,k\sum_{\tau\in\PhiE}\bigl(s_\infty(\wt(\tau))-\sfin(\wt(\tau),\tau)\bigr)\]
+(\lean{D.mainAmount}, \lean{D.directionAmount}). For a real $y\ge1$ put
+$\mathrm{St}(y)=\log\Gamma(y+1)-y\log y+y$; by Stirling's formula
+$\tfrac12\log(2\pi y)\le\mathrm{St}(y)\le1+\tfrac12\log y$.
+
+\subsection{The ladder as the sum of its sub-ladders}\label{ssec:sub-fibre}
+\begin{lemma}[regrouping by primes; \textsc{theorem}]\label{lem:fibre}
+Assume \Imp{8}\ref{J8:scales}, \ref{J8:weight}. For all data $D$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item for $y\le a$, real $t\ge\xone$ and $\tau\in\PhiE$: $\pos{y/t-\wt(\tau)}=0$; hence
+$s_p(y,\tau)=0$ for $p\ge\xone$, and $\mathrm{gain}(p)=0$ if $p\ge\xone$ or if $p\ne d$ is a
+residue modulo $d$;
+\item for a prime $p$: $s_p(y,\tau)=\sum_{e\ge1}\tfrac12(1-\chid(p^e))\pos{y/p^e-\wt([-p^e]\cdot\tau)}$;
+\item for $y\le a$, $\tau\in\PhiE$ and a natural number $U\ge\xone$:
+$\sfin(y,\tau)=2\sum_{p<U}s_p(y,\tau)\log p$;
+\item $2\sum_{p<\xone}\mathrm{gain}(p)\log p=m\sum_{\tau\in\Phia}\sfin(a,\tau)
++m\,k\sum_{\tau\in\PhiE}\sfin(\wt(\tau),\tau)$;
+\item $\hmain-m\,\remn+2\sum_{p<\xone}\mathrm{gain}(p)\log p=m\,\#\Phia\,\smain
++m\,k\sum_{\tau\in\PhiE}s_\infty(\wt(\tau))$;
+\item $\sum_{\tau\in\PhiE}s_p(\wt(\tau),\tau)\ge0$ for every prime $p$, and for every finite
+set $T$ of primes $2\sum_{p\in T}\sum_{\tau}s_p(\wt(\tau),\tau)\log p\le
+\sum_{\tau}\sfin(\wt(\tau),\tau)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \ref{J8:weight} and $x\le\xone$ (from \ref{J8:scales}), $\wt(\tau)\ge a/\xone\ge y/t$.
+For $p\ge\xone$ and $e\ge1$, $p^e\ge\xone$; and $I_p$ is empty for a residue $p\ne d$.
+(b) is \eqref{eq:rung-weight}. (c) $\lam[1](\nu)$ vanishes unless $\nu=p^e$, where it is
+$2\log p\cdot\tfrac12(1-\chid(p^e))$. By (a) the terms with $\nu\ge\xone$ vanish, and
+$\xone\le a$ (\cref{prop:sizes}\ref{sz:x}); so the condition $\nu\le a$ may be dropped and the
+primes restricted to $p<U$. Group by $p$ and use (b). (d) Insert the definition of
+$\mathrm{gain}$, exchange the sums over $p$ and $\tau$, and use (c) with $y=a$ and with
+$y=\wt(\tau)\le a$. (e) Insert the definitions of $\hmain$ and $\remn$ and use (d). (f) Each
+$s_p$ is a sum of positive parts with the factor $v_p>0$. Enlarge $T$ to all primes below a
+bound $U\ge\xone$; this does not decrease the left side, and for the enlarged set equality
+holds by (c), summed over $\tau$.
+\end{proof}
+These are the statements of the declarations \lean{Data.posPart_div_sub_weight_eq_zero},
+\lean{Data.localPrimeSum_eq_zero}, \lean{Data.gain_eq_zero}, \lean{Data.localPrimeSum_eq_tsum},
+\lean{Data.primeSum_eq_sum_localPrimeSum}, \lean{Data.two_mul_sum_gain_mul_log},
+\lean{Data.mainAmount_sub_add_two_mul_sum_gain} (parts (a) to (e)) and
+\lean{Data.localPrimeSumTotal_nonneg}, \lean{Data.sum_localPrimeSumTotal_mul_log_le} (part (f))
+of \rpath{New/UpperBound/Size}. Part (c) says that the response of the ladder $\muq[1]$, with
+the partner weights, is the sum of the responses of its sub-ladders of single primes.
+\textsc{identity}: (e), with the gain computed from its definition, on three model systems of places, at most $7.5\cdot10^{-37}$.
+
+\subsection{The rates}\label{ssec:sub-rates}
+\begin{lemma}[three rates; \textsc{theorem}]\label{lem:rates}
+Let $\Lambda_K(n)=\Lambda(n)(1+\chid(n))$, the sum of $\log N\mathfrak p$ over the powers
+$\mathfrak p^j$ of prime ideals of $K$ of norm $n$. For every prime $p$:
+\[\textup{(a)}\ \ \frac1{p-1}=\sum_{e\ge1}\frac{\Lambda(p^e)}{p^e\log p},\qquad
+\textup{(b)}\ \ r_p=\sum_{e\ge1}\frac{\Lambda_K(p^e)}{2\,p^e\log p},\qquad
+\textup{(c)}\ \ \gamma_p=\sum_{e\ge1}\frac{\lam[1](p^e)}{2\,p^e\log p}
+=v_p\sum_{e\in I_p}p^{-e}.\]
+\end{lemma}
+\begin{proof}
+(a) is a geometric series. (b): $\tfrac12(1+\chid(p^e))$ is $1$ for a residue $p\ne d$,
+$[e\text{ even}]$ for a non-residue $p$ and $\tfrac12$ for $p=d$, and the three series have the
+sums $1/(p-1)$, $1/(p^2-1)$, $1/(2(p-1))$, which are $v_p/(q_p-1)$. (c) is (a) minus (b), with
+$\Lambda-\tfrac12\Lambda_K=\tfrac12\lam[1]$ and \eqref{eq:rung-weight}.
+\end{proof}
+Part (c) is the statement of the declaration \lean{hasSum_gammaPrime} of the library.
+\textsc{identity}: exact (rational arithmetic). In \texttt{grh-lean} the three rates have three
+sources (\textsc{import}, each read as a statement). (a) is Legendre's formula for the factor
+$\beta!$ of a derivative $\beta!\,[z^\beta]F$ of an integral series $F$
+(\lean{norm_jet_le_of_isHomogeneous}): the ladder of $\zeta$ with a staircase,
+$v_p(n!)=\sum_{e\ge1}\floor{n/p^e}$; the development puts the floors into an error term, so
+Legendre's formula gives the rate $1/(p-1)$ and not the ramp. (b) is the scaling
+$z\mapsto\varpi z$ with $\abs{\varpi}_p=p^{-r_p}$, after which $\theta(\varpi z)=W\exp(c_\varpi\Xi)$
+with $W,\Xi$ integral (\lean{CMLattice.exists_exponent_tsum}): the rate of the ladder of
+$\zeta_K$ at the prime of $K$ above $p$, halved. (c) is their difference, the rate of the
+sub-ladder of $p$; it vanishes for a residue $p\ne d$ (\lean{gammaPrime_of_split}).
+
+\subsection{From the deduction to the ramp}\label{ssec:sub-ramp}
+The ramp is produced by a minimum. \textsc{import} (statements): in the normal form the exponent
+$\Xi$ is, modulo $\pi_p$, a combination of $p$-power powers of the couplings
+$\Gamma_e=\sum_{\tau,i}z_{(\tau,i)}^{p^e}z_{([-p^e]\cdot\tau,i)}$, $e\in I_p^{\circ}$
+(\lean{HasNormalForm}, \lean{Parameters.exists_hasNormalForm}): the $p^e$-th power map followed
+by complex conjugation carries the place $\tau$ to the place $[-p^e]\cdot\tau$
+(\lean{norm_conj_pow_sub_partner_le}). A coupling is made divisible by $\pi_p$ either at its
+source, at the price $v_p/p^e$ for each of the $n$ boxes there, or at its partner, at the
+price $v_p$ for each of the $n'$ boxes there (\lean{exists_newDirection_dvd},
+\lean{deductionTerm}). The cheaper choice costs $v_p\min(n/p^e,n')$, and
+\begin{equation}\label{eq:minramp}
+\frac{n}{p^e}-\min\Bigl(\frac{n}{p^e},n'\Bigr)=\pos{\frac{n}{p^e}-n'} .
+\end{equation}
+
+\begin{lemma}[deduction identity; \textsc{theorem}]\label{lem:deduction}
+Let $\PhiE$ be a finite set, $p$ a prime, $\tau\mapsto\tau^{(e)}$ a map of $\PhiE$ to itself
+for each $e\ge0$, and $\alpha_\tau,\alpha'_\tau,\ell_\tau\ge0$ real numbers; put
+$B=\sum_\tau(\alpha_\tau+\ell_\tau)$,
+\begin{align*}
+\mathrm{ded}_e&=\sum_{\tau}\Bigl(\min\bigl(\tfrac{\alpha_\tau}{p^e},\alpha_{\tau^{(e)}}+\alpha'_{\tau^{(e)}}\bigr)
++\tfrac{\alpha'_\tau}{p^e}+\min\bigl(\tfrac{\ell_\tau}{p^e},\ell_{\tau^{(e)}}\bigr)\Bigr)
+\ \ (e\in I_p^{\circ}),\qquad\mathrm{ded}_e=0\ \ (e\notin I_p^{\circ}),\\
+\mathrm{pd}&=v_p\sum_{e\in I_p}\sum_\tau\Bigl(\pos{\tfrac{\alpha_\tau}{p^e}-\alpha_{\tau^{(e)}}-\alpha'_{\tau^{(e)}}}
++\pos{\tfrac{\ell_\tau}{p^e}-\ell_{\tau^{(e)}}}-\tfrac{\alpha'_\tau}{p^e}\Bigr)-[p=d]\,\tfrac12\,\mathrm{ded}_0 .
+\end{align*}
+Then $\sum_e\mathrm{ded}_e$ converges, and $v_p\sum_{e\ge0}\mathrm{ded}_e=\gamma_p\,B-\mathrm{pd}$.
+\end{lemma}
+\begin{proof}
+$0\le\mathrm{ded}_e\le p^{-e}\sum_\tau(\alpha_\tau+\alpha'_\tau+\ell_\tau)$, a geometric series. For
+$e\in I_p$, by \eqref{eq:minramp} applied twice, the summand of $\mathrm{ded}_e$ at $\tau$ is
+$(\alpha_\tau+\ell_\tau)/p^e$ minus the summand of $\mathrm{pd}$ at $(e,\tau)$. Sum over $\tau$
+and $e\in I_p$ with the factor $v_p$ and use \cref{lem:rates}(c):
+$v_p\sum_{e\in I_p}\mathrm{ded}_e=\gamma_pB-\mathrm{pd}-[p=d]\tfrac12\mathrm{ded}_0$. The term
+$e=0$ occurs on the left of the claim only for $p=d$, with the factor $v_d=\tfrac12$.
+\end{proof}
+With $\alpha_\tau$, $\alpha'_\tau$, $\ell_\tau$ the numbers of columns of height one, of the
+other low columns and of the boxes in these, and $\tau^{(e)}$ the partner of $\tau$, these
+are the definitions \lean{deductionAt} (through \lean{deductionTerm_empty}), \lean{boxes} and
+\lean{predictedDivisibility}, and the lemma is the pair of declarations
+\lean{summable_deductionAt}, \lean{mul_tsum_deductionAt} of
+\rpath{New/Derivatives/Divisibility/Count}. \textsc{identity}: exact on $18$ random diagrams,
+in the Lean definitions.
+
+For a diagram with one row of length $y_\tau$ at each place and $p\ne d$ the predicted
+divisibility reads $\mathrm{pd}=v_p\sum_{e\in I_p}\sum_\tau\pos{y_\tau/p^e-y_{[-p^e]\cdot\tau}}$:
+by \cref{lem:ramp}, when the partners have a common length $\wt$, each place contributes
+$\wt\,(E*\muq[1]^{(p)})(\log(y_\tau/\wt))/(2\log p)$, the response of the sub-ladder of $p$.
+\textsc{analogy}: the rung $e\log p$ of the sub-ladder corresponds to the coupling $\Gamma_e$,
+the linear part of the ramp to the rate $\gamma_p$ of \cref{lem:rates}, and the clip at $\wt$
+to the capacity of the partner place. It stops at the three inputs listed in
+\cref{ssec:sub-not}\ref{not:i}: \cref{lem:deduction} is arithmetic of the exponents, and that
+the exponents are valuations of jets is not a statement about the ladder. The same minimum
+occurs in the opposite direction, where \texttt{grh-lean} shows that the exponent is attained
+(\textsc{import}): \lean{Data.padicValNat_factorial_sub_min_le} bounds
+$v_p(l_\tau!)-\min(\floor{(l_\tau-n^\sharp)/p},\,l_{[-p]\cdot\tau})$ by $s_p(\wt(\tau),\tau)$
+plus a loss.
+
+\subsection{The height of a jet}\label{ssec:sub-height}
+\begin{proposition}[height of a jet against a constant partner weight; \textsc{theorem}]\label{prop:jetheight}
+Assume the statement of the declaration \lean{re_logDerivMean_one} of \texttt{grh-lean}:
+$\cq[1]=-1-c_{\mathrm{CS}}$. Let $y\ge1$ be a natural number and $\wt>0$ real. Then
+\[s_\infty(y)-\sum_{\nu\ge1}\lam[1](\nu)\,\pos{\frac y\nu-\wt}
+=-\wt\,\gq[1]\bigl(\log(y/\wt)\bigr)+y\,\log\frac{\wt\,M_D\,\mathrm{rd}_E}{2\pi}+\mathrm{St}(y).\]
+\end{proposition}
+\begin{proof}
+By \cref{lem:ramp} the sum is $\wt\,(E*\muq[1])(\log(y/\wt))$, and by \eqref{eq:g-ladder}
+$(E*\muq[1])(\tau)=\gq[1](\tau)+\tau e^\tau+\cq[1]e^\tau$; so the sum equals
+$\wt\,\gq[1](\log(y/\wt))+y\log(y/\wt)+\cq[1]\,y$. By the assumption
+$-\log\Omega=1+\cq[1]+\log(\mathrm{rd}_E/2\pi)$, hence
+$s_\infty(y)=\log y!+y\log M_D+y+\cq[1]y+y\log(\mathrm{rd}_E/2\pi)$. Subtract.
+\end{proof}
+In words: the term that centres the ramp response, $\tau e^\tau+\cq[1]e^\tau$, is the
+archimedean size $\log(y!/\Omega^y)$ of the jet, up to the factor
+$(\wt\,\mathrm{rd}_E/2\pi)^y$ and Stirling's remainder $\mathrm{St}(y)$. The size of a
+derivative minus its guaranteed divisibility is minus the centred response at the point
+$\log y-\log\wt$, plus terms without primes. \textsc{identity}: $d=7,23,31$ and four pairs
+$(y,\wt)$, differences at most $1.2\cdot10^{-35}$ at sizes up to $5\cdot10^{5}$. The identity
+is algebraic once $\cq[1]=-1-c_{\mathrm{CS}}$ is granted; the check tests the bookkeeping of the
+constants.
+
+\begin{corollary}[the long rows; \textsc{theorem}]\label{cor:longrows}
+Under the assumption of \cref{prop:jetheight}, with $\log\bar\wt=\frac1f\sum_{\tau\in\PhiE}\log\wt(\tau)$:
+\[s_\infty(a)-\smain=a\log\frac{\bar\wt\,M_D\,\mathrm{rd}_E}{2\pi}+\mathrm{St}(a)
+\le a\log\frac{\bar\wt\,M_D\,\mathrm{rd}_E}{2\pi}+1+\tfrac12\log a ,\]
+\[\sum_{\tau\in\Phia}\bigl(s_\infty(a)-\sfin(a,\tau)\bigr)
+=\#\Phia\Bigl(a\log\frac{\bar\wt\,M_D\,\mathrm{rd}_E}{2\pi}+\mathrm{St}(a)\Bigr)-\remn ,\]
+and, under the hypotheses of \cref{prop:remainder}, $\remn$ is the combination of centred
+responses at $\log x$ and $\log\xone$ given there.
+\end{corollary}
+\begin{proof}
+The first line is the computation in the proof of \cref{prop:jetheight} with the definition
+$\smain=a(\log(a/\bar\wt)+\cq[1])$, and Stirling's bound. The second follows from
+$\remn=\sum_{\tau\in\Phia}(\sfin(a,\tau)-\smain)$.
+\end{proof}
+The inequality of the first line is the statement of the declaration
+\lean{Data.jetSize_sub_mainPrimeSum_le}. With \cref{lem:fibre}(d),~(e) the corollary gives a
+reading of the exponent of Theorem~A (\Imp{1}): $\hmain-m\,\remn$ is an archimedean size minus
+a total divisibility, in which the long rows contribute $-m\,\remn$, that is, $-m$ times
+centred responses at $\log x$ and $\log\xone$, and the $k$ columns of full height contribute
+\[\hmain=m\,k\sum_{\tau}s_\infty(\wt(\tau))-m\,k\,\frac{a}{\xone}\sum_{\tau\in\Phib}\ \sum_{\nu:\,[-\nu]\cdot\tau
+\notin\Phib}\lam[1](\nu)\,\pos{\frac{\xone}{x\nu}-1},\]
+a response at $\log(\xone/x)$ restricted to the rungs that leave $\Phib$ (\textsc{theorem}, from
+the definition of $\hmain$ and \Imp{8}\ref{J8:weight}; \textsc{identity} on three model systems,
+at most $3.7\cdot10^{-40}$). That the divisibility is the divisibility of the jets, and so that
+the two sides are heights of definite objects, rests on theorems of Part~P2 inside \Imp{1}
+and \Imp{4}.
+
+\subsection{What the ladder does not carry}\label{ssec:sub-not}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item\label{not:i} The three inputs behind the exponents (\textsc{import}, not replaced): the
+congruence $\theta(\pi_pz)=\theta(z)^{q_p}(1+\pi_pH)$
+(\lean{CMLattice.exists_rescale_theta_eq_pow_mul_one_add_smul}), the change of directions over
+$\cO_p$ (\lean{exists_newDirection_dvd}) and the integrality of the vacuum and of its jets.
+None is a statement about a measure on the logarithmic line.
+\item The passage from one jet to the composite lift: collisions between $a$-places,
+exceptional primes and Hecke operators, the level
+(\rpath{New/UpperBound/Divisibility}, \rpath{New/UpperBound/ElementaryDivisors}).
+\item\label{not:iii} A decomposition of the height into local terms (\textsc{analogy}; it
+fails). Writing $\log y!=\sum_\nu\Lambda(\nu)\floor{y/\nu}$, the left side of
+\cref{prop:jetheight} is $\sum_ph_p\log p+y\log(M_D/\Omega)$ with
+$h_p=\sum_e\bigl(\floor{y/p^e}-(1-\chid(p^e))\pos{y/p^e-\wt}\bigr)$ (\textsc{identity},
+$7.5\cdot10^{-37}$). The $h_p$ are not local heights: they are negative at small non-residues
+($d=7$, $y=3000$, $\wt=30$: $h_3=-604.2$, and $h_p<0$ at $8$ of the $430$ primes; $d=23$,
+$y=20000$, $\wt=7$: $h_p<0$ at $118$ of the $2262$ primes). The factorial is an archimedean
+size; its expansion over prime powers is a regrouping and not a sum over finite places.
+\item A theorem of the form ``the valuation of a jet at $p$ is at least the response of the
+sub-ladder of $p$'' with a proof in which the ladder does work. The properties of a ladder in
+\cref{sec:framework} are positivity of the weights, the ramp identity, the transform and the
+Gram form of the rails; none refers to a power series or to a place of $E$.
+\end{enumerate}
+
+\emph{Checks} (\rpath{notes/scripts/sub_ladder_checks.py}, Python with mpmath, $40$ digits, $14$
+checks, none failed; log beside it; run again on 30~November 2026 with the same output):
+\cref{lem:rates} (exact); \cref{lem:deduction} on $18$ random diagrams (exact);
+\cref{prop:jetheight} for $d=7,23,31$ and four pairs $(y,\wt)$ (at most $1.2\cdot10^{-35}$);
+\cref{cor:longrows}, \cref{lem:fibre}(e) and the formula for $\hmain$ on three model
+systems of places (at most $7.5\cdot10^{-37}$). The model systems and the diagrams are not
+admissible data of \texttt{grh-lean}; the identities checked are algebraic. The record of the
+study, with the list of Lean statements read, is \rpath{notes/SUB_LADDER_SCOPE.md}.

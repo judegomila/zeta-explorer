@@ -1,0 +1,1564 @@
+% p08.tex -- Part P8, "Lower bound: one lift".  Units G041--G045 (editor's note only).
+% Files: New/OneLift/*.lean (24 files, 17,323 lines).
+
+This part treats one lift $\Wsp{j}\to\Vsp{j}$ of the chain, $1\le j\le m$, in the 24 files of
+\leanfile{New/OneLift}. Its result is Theorem~\ref{thm:p8-ratio}: for a regular family $\theta$ of
+$m$-fold twists the family $\io\mapsto\Zj{j}{1}/\Zj{j}{\theta_{\io}}$ has height at most
+$\dimT\cdot k\,(\logb\cdot\mathcal B-\hdir)$, $\mathcal B$ the denominator budget. The subsections
+treat: tested forms and false lifts (\S\ref{ssec:p8-tested}); the comparison operator and the
+height bound (\S\ref{ssec:p8-comparison}); the gluing map on which the comparison operator rests
+(\S\ref{ssec:p8-gluing}); the vanishing of periods of false lifts (\S\ref{ssec:p8-periods}); the
+lift of a character from $\Un(1)$, whose squared norm is a Hecke $L$-value, and the heights of the
+twisted values (\S\ref{ssec:p8-hecke}). The exports are listed at the end.
+
+\smallskip\noindent\textbf{Taken from other parts.}
+The data, twists and the scale mechanism \LOG{}; heights (Definition~\leanref{HeightLe}) with
+\leanname{HeightLe.mul}, \leanname{HeightLe.prod}, \leanname{HeightLe.pow},
+\leanname{HeightLe.mono}, \leanname{HeightLe.of_le}; $\hdir$
+(\leanref{Data.directionAmount}); pairs (\leanref{Data.CriticalPair}); descent pairs
+(\leanref{DescentPair}, \leanref{Data.descentPair}); the lifts $\Theta$ on good forms
+(\leanref{Data.goodLift}, \leanref{Data.singleLift}, \leanref{singleLift_injective},
+\leanref{range_goodLift_le}); $\Zj{j}{\tw}$ (\leanref{Data.liftDeterminant}); ratios, main and
+ramified pairs, regular families (\leanref{Data.CriticalPair.ratio},
+\leanref{Data.CriticalPair.IsMainPair}, \leanref{Data.CriticalPair.IsRamified},
+\leanref{Data.IsRegularFamily}, \leanref{Data.HasSmallRatios}, \leanref{Data.HasDenominatorsLe},
+\leanref{Data.IsDenominatorBound}, \leanref{Data.ClearsProjection},
+\leanref{Data.denominatorBudget}); the exchange identity in the form
+\leanref{exists_mul_stdClassSum_eq_integral_modKernel}; the sharpness statement
+\leanref{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}; \leanref{Parameters.exists_isJetConjugation}
+and \leanref{exists_ne_zero_isModKernelScale}; \leanref{finrank_targetForms_ne_zero} and
+\leanref{targetDim_eq_finrank_goodForms_spaceW}; and from the library
+\leanref{reproducing_formula_modKernel}, \leanref{IsPeak.le_firstMinimum},
+\leanref{vacuumSum_eq_L_div_eulerProd}, \leanref{IsSharp.petersson_lift_eq_integral}.
+
+\begin{notation}\label{not:p8-general}
+Throughout, $E$ is a field with an instance \leanname{CMType E} and, unless it is said to be
+omitted, an instance \leanname{WeilData E}; index types written $\mathsf r,\mathsf n,\mathsf N,
+\mathsf l,\dots$ are finite with decidable equality. For such a type, $I_{\mathsf n}$ is the standard
+definite space \leanname{stdSpace E n}, $G_f(\mathsf n)$ its group of finite adelic points,
+$K_0(\mathsf n)$ the level \leanname{stdLevel E n}; for a sign vector $s$, $G(s)=G_\infty(s)\times
+G_f$ is \leanname{G E s}. A finite place is $w$, its conjugate $\bar w$, its residue field $\Fw$,
+the norm $q_w$. For a subgroup $K$ and a function $F$ on $G_f(\mathsf n)$ we write
+$\Sigma_KF$ for the class sum \leanname{stdClassSum K F}, that is $\sum_c
+\abs{\Gamma\cap g_cKg_c^{-1}}^{-1}F(g_c)$ over the double cosets $c$ of $G_f(\mathsf n)$ by the
+rational points $\Gamma$ and $K$, with the representatives $g_c$ chosen by the library.
+
+For spaces $S$, $T$ on $\mathsf n$, $\mathsf n'$, automorphic characters $a,b$, a modulus
+$\mathfrak m$, a function $\Psi$ on $\mathsf n'\times\mathsf n$ matrices over $\cO_E/\mathfrak m$
+and a polynomial $P$ in the variables $X_{(\tau,i,j)}$ ($\tau$ an infinite place, $i\in\mathsf n'$,
+$j\in\mathsf n$) we write
+\[
+  \theta^{S,T}_{a,b}[\mathfrak m;\Psi,P](g,h)
+\]
+for \leanname{modKernel S T a b 𝔪 Ψ P g h}: the theta functional of the datum that is the Fock
+vector of $P$ at the infinite places, $\Psi$ at the places dividing $\mathfrak m$ and the vacuum
+elsewhere, moved by the Weil action of $(g,h)$ twisted by $a$ and $b$. If $T=I_{\mathsf n'}$ and
+$h\in G_f(\mathsf n')$, the point $h$ stands for $(1,h)$ (\leanname{modKernelStdSpace}).
+
+A descent pair $O$ has index types $\mathsf r,\mathsf n$ with $\abs{\mathsf r}<\abs{\mathsf n}$, a
+space $W=O.W$ on $\mathsf r$ with signs $O.\mathrm{signs}$, an injection
+$O.\mathrm{incl}:\mathsf r\hookrightarrow\mathsf n$, level places (chosen places $w_i$ and twist
+places), column counts $\mu^{\pm}=O.\mathrm{colsPlus},O.\mathrm{colsMinus}$, a character and its tame
+part $\psi$. We write $S_O$ for the set \leanname{O.places.conjClosure} of the level places and their
+conjugates, and say that $w$ is \emph{split off the level of $O$} if $\bar w\ne w$ and $w\notin
+S_O$. Further: $\mathcal A_O$ is the space \leanname{O.FormV} of forms on $I_{\mathsf n}$ (of
+weight \leanname{O.columnCount}, \leanname{O.detExp}, on which \leanname{O.levelGroup} acts through
+\leanname{O.levelChar}), a finite dimensional inner product space with inner product
+$\inner{\cdot}{\cdot}$; for a ring automorphism $\sigma$ of $\C$, $\inner{\varphi}{\varphi'}_\sigma$
+is \leanname{innerAt σ φ φ'} and $\nsq{\varphi}{\sigma}$ is \leanname{φ.normSqAt σ}, the class sum
+of the Gram norms of $\sigma\circ\varphi(g)$; $\Gbar_O=\prod_i\GL_{\mathsf r}(\Fw[w_i])$ is
+\leanname{O.ChosenGL r}, which acts on $\mathcal A_O$ by \leanname{O.formAction}, and an element $e$
+of $\C[\Gbar_O]$ acts by \leanname{O.groupAlgAction e}; $H_w(X)$ is the Hecke polynomial operator
+\leanname{O.heckePolyOnForms} at a place $w$ split off the level, $\sum_{i\le\abs{\mathsf
+n}}(-X)^iq_w^{\binom i2}T_{w,i}$; and
+$X_*(w)=\bigl(\nu_W.\mathrm{frobValue}(\mathsf r,w)\cdot q_w^{\abs{\mathsf n}-\abs{\mathsf
+r}-1}\bigr)^{-1}$ is \leanname{O.liftHeckeRoot w}, with $\nu_W=O.\mathrm{charW}$. The descent
+\leanname{O.normalizedDescent} maps $\mathcal A_O$ to functions on $G(O.\mathrm{signs})$
+(\leanref{DescentPair}).
+For a prime $\ell$ and $\iota:\C\to\Cp[\ell]$ (a \leanname{PadicPlace}), a form is \emph{integral at
+$\iota$} if it lies in \leanname{integralForms ι}: all its values have gauge
+(\leanname{weylGauge}) at most~$1$. A ring isomorphism $\iota:\C\simeq\Qlbar$ defines such a place
+by composition with $\Qlbar\to\Cp[\ell]$ (\leanname{PadicPlace.ofIso}).
+
+For the data $\Dat$: $j$ is a lift index ($1\le j\le m$, \leanname{D.LiftIndex}), $\tw$ a twist,
+$O_{j,\tw}=$ \leanname{D.descentPair ϑ j}, $\mathcal A_{j,\tw}=\mathcal A_{O_{j,\tw}}$,
+$\mathcal G_j$ the space of good forms on $\Wsp{j}$, and
+$\Theta_{j,\tw}:\mathcal G_j\to\mathcal A_{j,\tw}$ the lift \leanname{D.goodLift ϑ j}, with range
+$R_{j,\tw}$. We put $\mathcal B=\budget$ (\leanref{Data.denominatorBudget}) and
+$A_0=f\,m\,b\,(\logb)^2$.
+\end{notation}
+
+\subsection{Tested forms, false lifts and denominators}\label{ssec:p8-tested}
+
+File \leanfile{New/OneLift/TestedForms} (622 lines; ``Point forms, Hecke adjoints and false lifts on
+the definite space of a descent pair''). The lifts from $W$ lie in the image of a central
+idempotent and in the kernel of $H_w(X_*(w))$ for every $w$ split off the level; a false lift is
+a form with these two properties in a prescribed subspace.
+
+\begin{definition}\sloppy\lean{DescentPair.falseLiftsAt}{New/OneLift/TestedForms}
+\leanalso{DescentPair.IsOrthogonalToFalseLifts}{New/OneLift/TestedForms}
+\label{def:p8-false}
+Let $O$ be a descent pair, $e_0\in\C[\Gbar_O]$ and $Z\subseteq\mathcal A_O$ a subspace. For $w$
+split off the level of $O$, the space of \emph{false lifts at $w$ in $Z$} is
+\[
+  \mathrm{FL}_w(e_0,Z)=\range(e_0\cdot)\ \cap\ \ker H_w\bigl(X_*(w)\bigr)\ \cap\ Z .
+\]
+A form $y\in\mathcal A_O$ is \emph{orthogonal to the false lifts for $(e_0,Z)$} if
+$y\in\mathrm{FL}_w(e_0,Z)^{\perp}$ for every $w$ split off the level of $O$.
+\end{definition}
+
+\begin{definition}\sloppy\lean{DescentPair.IsTestForm}{New/OneLift/TestedForms}\label{def:p8-test}
+Let $\ell$ be a prime. A form $\Xi\in\mathcal A_O$ is a \emph{test form at $\ell$} if (i) $\Xi$ is
+integral at every $\iota:\C\to\Cp[\ell]$, and (ii) $\Xi$ is orthogonal to the false lifts for
+$(e_{\mathrm{un}},\ker O.\mathrm{normalizedDescent})$, where $e_{\mathrm{un}}$ is the idempotent
+\leanname{tupleIdem r (fun _ ↦ X - 1)} over the chosen indices of $O$.
+\end{definition}
+
+\begin{definition}\sloppy\lean{Selmer.DenominatorLe}{New/OneLift/TestedForms}\label{def:p8-denominator}
+Let $\ell$ be a prime, $\iota:\C\simeq\Qlbar$ a ring isomorphism, $O$ a descent pair,
+$e_0\in\C[\Gbar_O]$, $Z\subseteq\mathcal A_O$ a subspace and $\beta\in\R$. The statement
+\leanname{Selmer.DenominatorLe ι O e₀ Z β} is: there exists $\Lambda\in\End_{\C}(Z)$ with
+\[
+  \exp\bigl(-\dim_{\C}Z\cdot(\abs{\mathsf r}\cdot\beta)\bigr)\le\norm{\iota(\det\Lambda)}
+\]
+such that for every $y\in\mathcal A_O$ that is integral at $\iota$ and orthogonal to the false
+lifts for $(e_0,Z^{\perp})$, with $\mathrm{pr}_Z$ the orthogonal projection to $Z$:
+\textup{(a)} $\Lambda(\mathrm{pr}_Zy)$ is integral at $\iota$; \textup{(b)} for every
+$y'\in\mathcal A_O$ that is integral at every $\iota':\C\to\Cp[\ell]$,
+$\norm{\iota\inner{y'}{\Lambda(\mathrm{pr}_Zy)}}\le1$.
+\end{definition}
+
+\begin{remark}\label{rem:p8-guide-false}
+The case described in the project's guide, \notread{a form in the image of the idempotent that is
+orthogonal to the lifts and killed by a Hecke polynomial operator}, is
+$\mathrm{FL}_w(\ez,R_{j,\tw}^{\perp})$ in the notation below.
+\end{remark}
+
+\begin{proposition}\sloppy\lean{DescentPair.normSqAt_starProjection_le}{New/OneLift/TestedForms}
+\label{prop:p8-projection}
+Let $O$ be a descent pair, $w$ a finite place split off the level of $O$, $e_0\in\C[\Gbar_O]$ a
+central idempotent \textup{(}\leanname{IsCentralProj e₀}: idempotent with a class function as
+coefficients\textup{)}, $Z\subseteq\mathcal A_O$ a subspace with
+$Z\subseteq\range(e_0\cdot)\cap\ker H_w(X_*(w))$, and $y\in\mathcal A_O$ orthogonal to the false
+lifts for $(e_0,Z^{\perp})$. Then for every ring automorphism $\sigma$ of $\C$
+\[
+  \nsq{\mathrm{pr}_Zy}{\sigma}\le\nsq{y}{\sigma}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $A=H_w(X_*(w))$. Three facts on the pairings $\inner{\cdot}{\cdot}_\tau$, $\tau$ any
+automorphism of $\C$, are used (Table~\ref{tab:p8-tested}): $e_0$ is self-adjoint for each of them;
+$A$ has an adjoint $A'$ for each of them that commutes with $A$, namely
+$A'=H_{\bar w}(\tau^{-1}(\overline{\tau X_*(w)}))$; hence $Az=0$ implies $A'z=0$ (as
+$\inner{A'z}{A'z}_\tau=\inner{AA'z}{z}_\tau=\inner{A'Az}{z}_\tau$ and $\inner{\cdot}{\cdot}_\tau$ is
+definite) and so $\inner{Av}{z}_\tau=0$ for all $v$; and $(\range A)^{\perp}\subseteq\ker A$.
+For $\tau=1$ these give $(Z+\ker(e_0\cdot)+\range A)^{\perp}\subseteq Z^{\perp}\cap\range(e_0\cdot)
+\cap\ker A=\mathrm{FL}_w(e_0,Z^{\perp})$, so the hypothesis on $y$ at the place $w$ and the finite
+dimension give $y=z+x$ with $z\in Z$ and $x=k+Av$, $e_0k=0$. For $z'\in Z$, written $z'=e_0u$ with
+$Az'=0$, and any $\tau$: $\inner{k}{e_0u}_\tau=\inner{e_0k}{u}_\tau=0$ and $\inner{Av}{z'}_\tau=0$,
+so $\inner{x}{z'}_\tau=0$. At $\tau=1$ this shows $z=\mathrm{pr}_Zy$. At $\tau=\sigma$ it gives
+$\nsq{z+x}{\sigma}=\nsq{z}{\sigma}+\nsq{x}{\sigma}\ge\nsq{z}{\sigma}$, since
+$\nsq{v}{\sigma}=\re\sigma(\inner{v}{v}_\sigma)$.
+\end{proof}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\caption{Supporting lemmas of \leanfile{New/OneLift/TestedForms}; $O$ a descent pair, $\sigma$ a
+ring automorphism of $\C$, $w$ split off the level of $O$.}\label{tab:p8-tested}\\
+\toprule Lean name & statement & used in\\ \midrule\endfirsthead
+\toprule Lean name & statement & used in\\ \midrule\endhead
+\leanname{DescentPair.exists_invariant_pairing_eq_innerAt} & there is a pairing $B$ on all smooth
+forms of the weight of $O$, semilinear for $\sigma^{-1}\circ\mathrm{conj}\circ\sigma$ in the first
+variable, invariant under right translation by $G_f(\mathsf n)$, with
+$B=\inner{\cdot}{\cdot}_\sigma$ on $\mathcal A_O$ & next line\\
+\leanname{LevelPlaces.LevelForm.innerAt_heckePolyOnForms} & if also $\bar w\notin S_O$:
+$\inner{H_w(X)\varphi}{\varphi'}_\sigma=\inner{\varphi}{H_{\bar w}(\sigma^{-1}(\overline{\sigma
+X}))\varphi'}_\sigma$ & \ref{prop:p8-projection}\\
+\leanname{innerAt_formAction}, \leanname{innerAt_groupAlgAction} &
+$\inner{gx}{gy}_\sigma=\inner{x}{y}_\sigma$ for $g\in\Gbar_O$; for a central idempotent $e_0$,
+$\inner{e_0x}{y}_\sigma=\inner{x}{e_0y}_\sigma$ & \ref{prop:p8-projection}\\
+\leanname{innerAt_heckePolyOnForms_eq_zero}, \leanname{orthogonal_range_heckePolyOnForms_le_ker} &
+$H_w(X)z=0$ implies $\inner{H_w(X)v}{z}_\sigma=0$;
+$(\range H_w(X))^{\perp}\subseteq\ker H_w(X)$ & \ref{prop:p8-projection}\\
+\leanname{Rows.classForm}, \leanname{Rows.inner_classForm} & for $h\in G_f(\mathsf n)$ and a value
+vector $v$, the form supported on the class of $h$ with value $v$; its inner product with $\Xi$ is
+a Gram pairing of $v$ with $\Xi(h)$ & \S\ref{ssec:p8-gluing}, \S\ref{ssec:p8-periods}\\
+\leanname{Rows.pointForm}, \leanname{Rows.normalizedDescent_pointForm} & for matrices $Y_i$ over the
+residue fields at the chosen places with injective $v\mapsto Y_iv$ and $e:\mathsf
+r\hookrightarrow\mathsf n$: a class form at $h\cdot A$, $A\in K_0(\mathsf n)$ a chosen point with
+columns $Y_i$ at the chosen places; its descent is the conjugate of one theta kernel of modulus
+\leanname{O.levelModulus 2} & \S\ref{ssec:p8-hecke}\\
+\bottomrule
+\end{longtable}}
+
+\subsection{The comparison operator and the height of
+\texorpdfstring{$Z_j(1)/Z_j(\theta_\iota)$}{Zj(1)/Zj(theta)}}\label{ssec:p8-comparison}
+
+File \leanfile{New/OneLift/LiftVolumeHeight} (781 lines; ``The cost of one lift: a height bound for
+$Z_j(1)/Z_j(\xi^j)$''). The idea: a family of operators $U_{\tw}$ on the targets whose compressions to the lifts are, up to
+a scalar $\rho_j(\tw)$, one positive operator on the source, compares the determinants at $\tw$
+and at $1$. The determinant of the compression is bounded $\ell$-adically by the denominator of
+the projection and at the infinite places by a norm bound; what remains is the height of $\rho_j$,
+a quotient of products of Hecke $L$-values (\S\ref{ssec:p8-hecke}).
+
+Let $\rho_j(\tw)=\mathrm{hv}_j(\tw)/\mathrm{hv}_j(1)\in\C$, where $\mathrm{hv}_j$ is the Hecke value
+product of Definition~\ref{def:p8-hv} and a quotient by $0$ is $0$.
+
+\begin{definition}\sloppy\lean{Data.IsComparisonOperator}{New/OneLift/LiftVolumeHeight}
+\label{def:p8-comparison}
+Let $j$ be a lift index and $U=(U_{\tw})_{\tw}$ a family of endomorphisms
+$U_{\tw}\in\End_{\C}(\mathcal A_{j,\tw})$, one for each twist. $U$ is a \emph{comparison operator
+for $j$} if:
+\begin{enumerate}
+\item $\rho_j(\tw)\ne0$ for every twist $\tw$;
+\item there exists $U_0\in\End_{\C}(\mathcal G_j)$ such that $\inner{y}{U_0y}$ is real and positive
+for all $y\ne0$, and such that for all twists $\tw$ and all $y',y\in\mathcal G_j$
+\[
+  \inner{\Theta_{j,\tw}y'}{U_{\tw}\Theta_{j,\tw}y}=\rho_j(\tw)\cdot\inner{y'}{U_0y};
+\]
+\item for every $\tw$ and $z\in R_{j,\tw}$, the form $U_{\tw}z$ is orthogonal to the false lifts
+for $(\ez,R_{j,\tw}^{\perp})$;
+\item for every $\tw$, every prime $\ell$ coprime to $\NmQ$ \textup{(}the norm of the modulus of
+$\tw$\textup{)} and every $\iota:\C\to\Cp[\ell]$, $U_{\tw}$ maps forms integral at $\iota$ to forms
+integral at $\iota$;
+\item for every $\varphi\in\mathcal A_{j,1}$ and every ring automorphism $\sigma$ of $\C$,
+$\nsq{U_1\varphi}{\sigma}\le\exp(3A_0)^2\cdot\nsq{\varphi}{\sigma}$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}\sloppy\lean{Data.comparisonOp}{New/OneLift/LiftVolumeHeight}
+\leanalso{Data.liftCompression}{New/OneLift/LiftVolumeHeight}\label{def:p8-compop}
+For a lift index $j$ and a twist $\tw$,
+\[
+  U_{j,\tw}=\bigl(\mathrm{cgo}\cdot\mathrm{hk}_j^{2}\bigr)\cdot
+     \mathrm{glue}_{j,\tw}\circ\mathrm{glue}_{j,\tw}^{*}\ \in\End_{\C}(\mathcal A_{j,\tw}),
+\]
+where $\mathrm{glue}_{j,\tw}$ is the gluing map of Definition~\ref{def:p8-glue},
+$\mathrm{glue}_{j,\tw}^*$ its adjoint, $\mathrm{cgo}$ is the natural number
+\leanname{D.chosenGroupOrder} and $\mathrm{hk}_j$ the integer \leanname{hookNumberMinus j}
+\textup{(}file \leanfile{GluingMaps}; of type $\Z$, read in $\C$\textup{)},
+the hook number of the diagram $\mu^-$ of $O_{j,1}$ for the rank of $\mathsf I^{\circ}$
+\textup{(}Table~\ref{tab:p8-exchange}\textup{)}; it is positive \textup{(}\leanname{hookNumber_pos}\textup{)}. For any family $U$ as in
+Definition~\ref{def:p8-comparison}, the \emph{compression} is
+$\mathrm{cp}_U(\tw)=\mathrm{pr}_{R_{j,\tw}}\circ U_{\tw}|_{R_{j,\tw}}\in\End_{\C}(R_{j,\tw})$.
+\end{definition}
+
+\begin{theorem}\sloppy\lean{Data.isComparisonOperator_comparisonOp}{New/OneLift/LiftVolumeHeight}
+\label{thm:p8-iscomparison}
+For the data $\Dat$ and every lift index $j$, the family $\tw\mapsto U_{j,\tw}$ is a comparison
+operator for $j$.
+\end{theorem}
+
+\begin{proof}
+Write $c_{\tw}$ for the twist factor (Choice~\ref{ch:p8-twistfactor}) and $\Theta^{\circ}$ for the
+period lift (Definition~\ref{def:p8-periodlift}).
+(1) By Choice~\ref{ch:p8-twistfactor} there is $C$ with $\abs{c_{\tw}}^2=C/\mathrm{hv}_j(\tw)$ for
+all $\tw$; as $c_1\ne0$ (Theorem~\ref{thm:p8-period}(d)), $C\ne0$, hence
+$\rho_j(\tw)=\abs{c_1}^2/\abs{c_{\tw}}^2$ (\leanname{heckeValueProd_div_eq}), which is not $0$.
+(2) Theorem~\ref{thm:p8-period}(a) gives $\mathrm{glue}_{j,\tw}^*\Theta_{j,\tw}y=c_{\tw}^{-1}
+\Theta^{\circ}y$, so
+$\inner{\Theta_{j,\tw}y'}{U_{j,\tw}\Theta_{j,\tw}y}=\mathrm{cgo}\,\mathrm{hk}_j^2\,\abs{c_{\tw}}^{-2}
+\inner{\Theta^{\circ}y'}{\Theta^{\circ}y}$ (\leanname{inner_goodLift_comparisonOp}). Take
+$U_0=\mathrm{cgo}\,\mathrm{hk}_j^2\,\abs{c_1}^{-2}\,\Theta^{\circ*}\Theta^{\circ}$; it is positive
+because $\Theta^{\circ}$ is injective (Theorem~\ref{thm:p8-period}(c)) and $\mathrm{hk}_j>0$.
+(3) $U_{j,\tw}\Theta_{j,\tw}y$ is a multiple of $\mathrm{glue}_{j,\tw}(\Theta^{\circ}y)$; apply
+Theorem~\ref{thm:p8-period}(b).
+(4) By \leanname{exists_tight_frame_formTuples}, for every choice of rational points $\delta_c$ of
+the group of $\mathsf I^{\circ}$, one for each class $c$, there is a finite family $(\zeta_a)$ in
+$\mathcal T_j$ with $\sum_a\inner{\zeta_a}{\xi}\zeta_a=\mathrm{hk}_j^2\,\xi$ for all $\xi$, such that
+$\delta_c$ sends the conjugate of each $\zeta_a(i,c)$ to an integer vector, and with
+\leanname{formTupleNormSq σ ζ_a} $\le\mathrm{hk}_j^2$ for all $\sigma$. Hence
+$U_{j,\tw}\varphi=\sum_a\bigl(\mathrm{cgo}\cdot\inner{\mathrm{glue}_{j,\tw}\zeta_a}
+{\varphi}\bigr)\mathrm{glue}_{j,\tw}\zeta_a$. Choose $\delta_c$ so that it moves the representative
+of $c$ to a point integral above $\ell$: then each $\mathrm{glue}_{j,\tw}\zeta_a$ is integral at
+every place above $\ell$ (Proposition~\ref{prop:p8-glue-size}(a)), and each coefficient is integral
+at $\iota$, $\mathrm{cgo}$ being a multiple of the orders of the stabilisers in the class sum that
+defines the inner product (\leanname{norm_nsmul_inner_le_one}).
+(5) With the frame for $\delta=1$: the Cauchy--Schwarz inequality for conjugates and
+Proposition~\ref{prop:p8-glue-size}(b), applied to the $\mathrm{glue}_{j,1}\zeta_a$ and to
+$U_{j,1}\varphi=\mathrm{glue}_{j,1}(\sum_ac_a\zeta_a)$, give the bound
+$e^{6A_0}\nsq{\varphi}{\sigma}$, with $N\cdot(N'\,\mathrm{cgo}\,\mathrm{hk}_j^2)^2\le e^{2A_0}$ for the
+numbers $N$ of index pairs and $N'$ of frame vectors \LOG.
+\end{proof}
+
+\begin{lemma}\sloppy\lean{Data.IsComparisonOperator.exists_normDet_sq_mul_det_eq}{New/OneLift/LiftVolumeHeight}
+\label{lem:p8-det-identity}
+Let $j$ be a lift index and $U$ a comparison operator for $j$. There exists $C\in\C$, $C\ne0$, such
+that for every twist $\tw$
+\[
+  \bigl(\mathrm{normDet}\,\Theta_{j,\tw}\bigr)^{2}\cdot\det\mathrm{cp}_U(\tw)
+     =C\cdot\rho_j(\tw)^{\dim_{\C}\mathcal G_j}.
+\]
+Here \leanname{LinearMap.normDet} is the function of the standard library, with
+\notread{$(\mathrm{normDet}\,u)^2=\det(u^*u)$}; the file uses it through this identity
+\textup{(}\leanname{normDet_sq}\textup{)} only.
+\end{lemma}
+% G041.59 was marked INFERRED for LinearMap.normDet (Mathlib, not in the clone); the statement is
+% given with the Lean name, the meaning inside \notread.
+
+\begin{proof}
+Take $U_0$ from (2) of Definition~\ref{def:p8-comparison}; positivity gives $\det U_0\ne0$; put
+$C=\det U_0$. Property (2) says $\Theta_{j,\tw}^*U_{\tw}\Theta_{j,\tw}=\rho_j(\tw)U_0$. For an
+injective $u:\mathcal G\to\mathcal A$ and $T\in\End(\mathcal A)$ one has
+$(\mathrm{normDet}\,u)^2\det(\mathrm{pr}_{\range u}T|_{\range u})=\det(u^*Tu)$
+(\leanname{normDet_sq_mul_det_compression}: $u^*Tu=(u^*u)\circ e^{-1}(\mathrm{pr}\,T|)e$ with
+$e:\mathcal G\simeq\range u$). $\Theta_{j,\tw}$ is injective by \leanref{singleLift_injective}.
+\end{proof}
+
+\begin{lemma}\sloppy\lean{Data.IsComparisonOperator.norm_padic_det_liftCompression_le}{New/OneLift/LiftVolumeHeight}
+\leanalso{Data.IsComparisonOperator.norm_map_det_liftCompression_le}{New/OneLift/LiftVolumeHeight}
+\label{lem:p8-det-bounds}
+Let $j$ be a lift index and $U$ a comparison operator for $j$.
+\begin{enumerate}
+\item Let $\tw$ be a twist, $\io=(\ell,\iota)$ a prime with an isomorphism $\iota:\C\simeq\Qlbar$
+such that $\ell$ is coprime to $\NmQ$, and $\beta\in\R$ such that
+\leanname{D.ClearsProjection ι ϑ j β} holds \textup{(\leanref{Data.ClearsProjection})}. Then
+$\norm{\iota(\det\mathrm{cp}_U(\tw))}\le\exp\bigl(\dim_{\C}\mathcal G_j\cdot(r\cdot\beta)\bigr)$.
+\item For every ring automorphism $\sigma$ of $\C$,
+$\abs{\sigma(\det\mathrm{cp}_U(1))}\le\exp\bigl(\dim_{\C}\mathcal G_j\cdot(3A_0)\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Both use \leanname{norm_map_det_le_pow}: if a ring homomorphism $\varrho$ from $\C$ to a normed
+field satisfies $\norm{\varrho(\alpha)}\le B$ for every eigenvalue $\alpha$ of an endomorphism $u$
+of a space of dimension $d$, then $\norm{\varrho(\det u)}\le B^d$; and $\dim R_{j,\tw}=\dim\mathcal
+G_j$. (1) Let $\Lambda$ be the endomorphism of $R_{j,\tw}$ given by the hypothesis, and $z$ an
+eigenvector of $\Lambda\circ\mathrm{cp}_U(\tw)$ with eigenvalue $\alpha$. Scale $z$ by $c\ne0$ so
+that $cz$ is integral at $\iota$ and no multiple $\alpha'cz$ with $\norm{\iota\alpha'}>1$ is
+(\leanname{exists_smul_mem_integralForms_maximal}). By (4) and (3) of
+Definition~\ref{def:p8-comparison}, $U_{\tw}(cz)$ is integral and orthogonal to the false lifts, so
+$\Lambda\,\mathrm{pr}\,U_{\tw}(cz)=\alpha cz$ is integral, whence $\norm{\iota\alpha}\le1$. Thus
+$\norm{\iota\det(\Lambda\circ\mathrm{cp}_U(\tw))}\le1$; divide by
+$\norm{\iota\det\Lambda}\ge\exp(-\dim\mathcal G_j\cdot(r\beta))$. (2) For an eigenvector $z$ of
+$\mathrm{cp}_U(1)$ with eigenvalue $\alpha$: $\abs{\sigma\alpha}^2\nsq{z}{\sigma}
+=\nsq{\mathrm{pr}\,U_1z}{\sigma}\le\nsq{U_1z}{\sigma}\le e^{6A_0}\nsq{z}{\sigma}$, by
+Proposition~\ref{prop:p8-projection} (applied with $e_0=\ez$, $Z=R_{j,1}$ and one split place off
+the level, which exists by \leanname{frequently_isSplit_notMem_places}; the inclusion $R_{j,\tw}\subseteq\range(\ez\cdot)\cap\ker H_w(X_*(w))$ is
+\leanname{range_goodLift_le_range_inf_ker}, from \leanref{range_goodLift_le}) and (3), (5) of
+Definition~\ref{def:p8-comparison}; and $\nsq{z}{\sigma}>0$.
+\end{proof}
+
+\begin{theorem}\sloppy\lean{Data.heightLe_liftDeterminant_ratio}{New/OneLift/LiftVolumeHeight}
+\label{thm:p8-ratio}
+Let $\theta$ be a map from the pairs $\io=(\ell,\iota)$ \textup{(}\leanname{PrimePadicIso}\textup{)}
+to the $m$-fold twists that is a regular family \textup{(\leanref{Data.IsRegularFamily})}, and
+let $j$ be a lift index. Then the family of complex numbers
+$\io\mapsto\Zj{j}{1}/\Zj{j}{\theta_{\io}}$ \textup{(}with $z/0=0$\textup{)} has height at most
+\[
+  \dimT\cdot\Bigl(k\cdot\bigl(\logb\cdot\mathcal B-\hdir\bigr)\Bigr)
+\]
+in the sense of Definition~\leanref{HeightLe}.
+\end{theorem}
+% G041.63 was marked INFERRED for normDet inside D.liftDeterminant; the statement above does not
+% unfold liftDeterminant.
+
+\begin{proof}
+Let $d=\dim_{\C}\mathcal G_j$; $\dimT=d$ by \leanref{targetDim_eq_finrank_goodForms_spaceW}. Let
+$U=(U_{j,\tw})$, a comparison operator by Theorem~\ref{thm:p8-iscomparison}, and
+$\Delta(\tw)=\det\mathrm{cp}_U(\tw)$. Recall $\Zj{j}{\vartheta'}=(\mathrm{normDet}\,
+\Theta_{j,\vartheta'^{\,j}})^2$ for an $m$-fold twist $\vartheta'$, and write
+$\tw_{\io}=\theta_{\io}^{\,j}$ (\leanname{powTwist}).
+\begin{enumerate}
+\item By Lemma~\ref{lem:p8-det-identity} there is $C\ne0$ with
+$\Zj{j}{\theta_{\io}}\,\Delta(\tw_{\io})=C\rho_j(\tw_{\io})^d$ and $\Zj{j}{1}\Delta(1)=C$ (the
+$j$-th power of the trivial $m$-fold twist is the trivial twist). As $\rho_j\ne0$, all
+$\Delta(\tw)$ are non-zero, and
+\[
+  \Zj{j}{1}/\Zj{j}{\theta_{\io}}=\bigl(\Delta(\tw_{\io})/\Delta(1)\bigr)\cdot
+  \bigl(\rho_j(\tw_{\io})^{-1}\bigr)^{d}.
+\]
+\item Let $\gamma$ be a denominator bound for $\theta$ and $j$ (\leanref{Data.IsDenominatorBound}):
+$\sum_{\ell\in T}\gamma_\ell\le\mathcal B$ for every finite set $T$ of primes, and
+\leanname{D.ClearsProjection} holds at $\io$, $\tw_{\io}$, $j$ with $\beta=\gamma_\ell$. The prime of
+$\io$ is coprime to the norm of the modulus of $\theta_{\io}$, which is that of $\tw_{\io}$.
+Lemma~\ref{lem:p8-det-bounds} gives $\norm{\iota\Delta(\tw_{\io})}\le e^{d\,r\gamma_\ell}$ and
+$\abs{\sigma\Delta(1)}\le e^{3dA_0}$. By \leanname{HeightLe.of_mul_le} with the multiplier
+$\Delta(1)$, the family $\io\mapsto\Delta(\tw_{\io})/\Delta(1)$ has height at most
+$d\cdot3A_0+d\cdot r\,\mathcal B$.
+\item By Theorem~\ref{thm:p8-hv-height} the family $\io\mapsto\rho_j(\tw_{\io})^{-1}$ has height at
+most $10\,m\,\xone+k\,(6\mathcal B-\hdir)$; its $d$-th power has $d$ times this height
+(\leanname{HeightLe.pow}), and the product with (2) has the sum of the heights
+(\leanname{HeightLe.mul}).
+\item $3A_0+r\,\mathcal B+10\,m\,\xone+k\,(6\mathcal B-\hdir)\le k\,(\logb\cdot\mathcal B-\hdir)$
+\LOG; the term $-k\,\hdir$ is the same on both sides.\qedhere
+\end{enumerate}
+\end{proof}
+
+\noindent In step (1) the constant $C$ cancels and $\rho_j$ enters with the exponent $d=\dimT$;
+by Lemma~\ref{lem:p8-det-identity}, $\Zj{j}{\theta_{\io}}\ne0$, so the convention $z/0=0$ is not
+used.
+
+\subsection{Construction of the gluing map}\label{ssec:p8-gluing}
+
+{\sloppy Files in \leanfile{New/OneLift/ComparisonOperator}: \leanfile{OneExchange} (566 lines),
+\leanfile{GluedLattices} (855), \leanfile{GluedForms} (634), \leanfile{ExchangeData} (821),
+\leanfile{DeterminantProducts} (173), \leanfile{ThetaKernelEstimates} (1054),
+\leanfile{LineCoordinates} (764), \leanfile{FirstFactors} (771), \leanfile{ThreeExchanges} (1026),
+\leanfile{ProductsSpan} (911), \leanfile{GluingMaps} (1092).\par}
+
+The idea. The index set $\mathsf R\oplus\{1,\dots,t\}$ of $\Vsp{j}$ ($\mathsf R$ the index set of
+$\Wsp{j}$) is split as $\mathsf I''_j\sqcup\mathsf I^{\circ}$. The gluing map sends a tuple
+$\zeta$ of vectors on the classes of $G_f(\mathsf I^{\circ})$ to a class sum of \emph{product
+forms} whose other factor is a fixed vector-valued series $\varphi''_{\tw,i}$ on
+$G_f(\mathsf I''_j)$. The descent of a product form on a glued lattice is a sum of products of two
+theta kernels, so the pairing with a lift $\Theta_{j,\tw}y$ is an integral of $y$ against (first
+kernel paired with $\varphi''$) times (second kernel paired with $\zeta$). Three exchange
+identities show that the first function is $c_{\tw}^{-1}$ times a function $\mathsf F_i$ without
+twist, with $\abs{c_{\tw}}^2=C/\mathrm{hv}_j(\tw)$; so $c_{\tw}\,\mathrm{glue}_{j,\tw}^*
+\Theta_{j,\tw}$ does not depend on $\tw$. Its injectivity is obtained from an approximation of a
+peaked function by combinations of the $\mathsf F_i$.
+
+\subsubsection*{One exchange and the level of a row stabilizer}
+For commutative rings $R,S$, a ring map $\phi:R\to S$, $w\in M_{\mathsf c\times\mathsf N}(S)$ and
+$e:\mathsf r\hookrightarrow\mathsf N$, with $\mathbf 1_e$ the $\mathsf N\times\mathsf r$ matrix
+whose columns are the unit vectors at $e$: \leanname{rowStabilizer φ w e} is the group of
+$A\in\GL_{\mathsf N}(R)$ with $A(1-\mathbf 1_e\mathbf 1_e^{T})=1-\mathbf 1_e\mathbf 1_e^{T}$ and
+$w\,\phi(A)=w$, and for a multiplicative character $\chi$ of $R$,
+\leanname{columnDatum χ φ w e} is the function $T\mapsto\chi(\det T_e)$ if
+$w\,\phi(T)=w\,\mathbf 1_e$ and $0$ otherwise, on $M_{\mathsf N\times\mathsf r}(R)$ ($T_e$ the rows
+$e$ of $T$).
+
+\begin{proposition}\sloppy\lean{Rows.stdClassSum_rowStabilizer_eq}{New/OneLift/ComparisonOperator/OneExchange}
+\label{prop:p8-rowstab}
+Let $\mathfrak m$ be a modulus with residue ring $R$; $\mathsf n,\mathsf b,\mathsf r$ index types,
+$\mathsf c$ a type, $S$ a commutative ring; $\varepsilon$ a sign vector on $\mathsf n\oplus\mathsf
+b$, $W$ a space with these signs, $g\in G(\varepsilon)$; $\alpha,\nu$ automorphic characters,
+$\gamma$ an integer for each infinite place and $\chi$ a multiplicative character of $R$ with
+\leanname{IsTameFor 𝔪 α γ χ}; $P$ a polynomial in the variables indexed by $(\tau,\mathsf b,\mathsf
+n\oplus\mathsf b)$ whose Fock vector is fixed by \leanname{realPairWeil γ 0 (1, u)} for every
+$u\in G_\infty(1_{\mathsf b})$; $\phi:R\to S$ a ring map, $w\in M_{\mathsf c\times\mathsf b}(S)$,
+$e:\mathsf r\hookrightarrow\mathsf b$, $H=$ \leanname{rowStabilizer φ w e}; and $F:M_{\mathsf
+b\times\mathsf n}(R)\to\C$ with $F(Ay)=F(y)$ for all $A\in H$. For $x\in M_{\mathsf b\times(\mathsf
+n\oplus\mathsf b)}(R)$ with blocks $x'$ \textup{(}columns $\mathsf n$\textup{)} and $x''$
+\textup{(}columns $\mathsf b$\textup{)} put
+$\Phi_1(x)=\chi(\det x'')\,F(x''^{-1}x')$ and
+$\Phi_0(x)=$ \leanname{columnDatum χ φ w e}$(x''\mathbf 1_e)\cdot F(x')$ if
+$x''(1-\mathbf 1_e\mathbf 1_e^{T})=1-\mathbf 1_e\mathbf 1_e^{T}$, and $\Phi_0(x)=0$ otherwise. Then
+\[
+  \Sigma_{K_H}\bigl(h\mapsto\theta^{W,I_{\mathsf b}}_{\alpha,\nu}[\mathfrak m;\Phi_0,P](g,h)\bigr)
+  =\Sigma_{K_0(\mathsf b)}\bigl(h\mapsto\theta^{W,I_{\mathsf b}}_{\alpha,\nu}[\mathfrak
+  m;\Phi_1,P](g,h)\bigr),
+\]
+with $K_H$ the level \leanname{𝔪.levelOfSubgroup H}. \textup{(}The inverse of a square matrix is
+$0$ if the determinant is not a unit; $\chi$ vanishes on non-units.\textup{)}
+\end{proposition}
+
+\begin{proof}
+Right translation of the kernel by $k\in K_0(\mathsf b)$ replaces the datum $\Psi$ by
+$\chi(\det\bar k)\Psi(\bar k^{-1}\cdot)$. $\Phi_1$ is invariant under these twisted translations,
+$\Phi_0$ is $\Phi_1$ cut down to $x''\in H$, and $\Phi_1$ is the sum of the translates of $\Phi_0$
+over $\GL_{\mathsf b}(R)/H$. The kernel is left invariant under the rational points
+(\leanname{fixesLeft_modKernelStdSpace}, from the hypothesis on $P$), so the class sum at the
+level $K_0(\mathsf b)$ of the sum of translates is the class sum at the level $K_H$.
+\end{proof}
+The same file has the one-exchange statement
+\leanname{Rows.mul_stdClassSum_eq_integral_mul_modKernel}: an exchange identity for
+$(V',I_{\mathsf b}\oplus W')$ and an expression of a function $F$ on the group of $V'$ as a class
+sum of kernels of $(V',I_{\mathsf b})$ with datum $\chi\circ\det$ give a double class sum as
+$\int F(x)\,\theta^{V',W'}(x,g)\,dx$.
+
+\subsubsection*{Glued lattices and product forms}
+Let $O$ be a descent pair, $\varpi$ the chosen generator \leanname{O.genIdele} of the product of
+the chosen places, $R_2=\cO_E/\varpi^2$ the residue ring of \leanname{O.chosenModulusSq}, and
+$\bar\varpi\in R_2$ the class of $\varpi$. For index types $\mathsf N,\mathsf m$, a finite type
+$\mathsf a$ and $z:\mathsf r\hookrightarrow\mathsf m$, a \emph{divided splitting} $V$
+(\leanname{Rows.DividedSplitting N m a O z}) consists of a bijection $V.\varepsilon:\mathsf
+N\oplus\mathsf m\simeq\mathsf n$, an injection $e_V:\mathsf r\hookrightarrow\mathsf N$ with
+$V.\varepsilon(e_V(i))=O.\mathrm{incl}(i)$, an injection $\mathsf a\hookrightarrow\mathsf N$
+(\leanname{dividedEmb}), and the condition that $\mu^+$ has no columns of height $\ge\abs{\mathsf
+N}$ and $\mu^-$ none of height $\ge\abs{\mathsf m}$ (\leanname{HasColumnsBelow}). A \emph{divided
+lattice} $L$ (\leanname{Rows.DividedLattice O}) is a point $\gamma_L\in G_f(\mathsf n)$ supported
+at the chosen places and their conjugates with $\varpi\gamma_L^{-1}$ integral; $G_L\in M_{\mathsf
+n}(R_2)$ is the reduction of $\varpi\gamma_L^{-1}$. For $\mathbf s\in M_{\mathsf a\times\mathsf
+N}(R_2)$ let $w_{\mathbf s}$ be $\mathbf s$ stacked over $\bar\varpi\cdot1_{\mathsf N}$, and
+$\Gamma_V$ the stabilizer of $\bar\varpi\cdot1$ in $\GL_{\mathsf r}(R_2)$. The lattice $L$ is
+\emph{glued for $\mathbf s$} (\leanname{V.IsGlued s L}) if: for every $x\in M_{\mathsf
+n\times\mathsf r}(R_2)$ with $G_Lx=\bar\varpi\mathbf 1_{O.\mathrm{incl}}$ there is exactly one
+$Y\in\Gamma_V$ such that $xY$ satisfies \leanname{V.IsBlockNormalised s}; conversely, if $xY$
+satisfies it for some $Y\in\Gamma_V$ then $G_Lx=\bar\varpi\mathbf 1_{O.\mathrm{incl}}$; and there is
+$K\in\GL_{\mathsf N}(R_2)$ such that $\bar\varpi$ times the columns of $(G_L)_{\cdot,\mathsf N}K$
+outside the image of \leanname{dividedEmb} vanish. The \emph{product form}
+\leanname{V.productForm L (h, h') y η} is the form supported on the class of
+$\mathrm{diag}_{V.\varepsilon}(h,h')\cdot\gamma_L$ with value the Cartan product
+\leanname{cartanProduct V.ε 1 y η} of a vector $y$ of weight $\mu^+$ on $\mathsf N$ and a vector
+$\eta$ of weight $\mu^-$ on $\mathsf m$. Finally \leanname{kernelClassSum O ν w e y g}
+$=\Sigma_{K}\bigl(h\mapsto\theta^{W,I_{\mathsf m}}_{\nu_W,\nu}[\mathfrak m_2;\,$\leanname{columnDatum}$
+\,,P_{y(h)}](g,h)\bigr)$, with $\mathfrak m_2=$ \leanname{O.levelModulus 2}, $K$ the level of the
+row stabilizer of $w$ and $e$ (\leanname{rowFixingLevel}), the datum that of $w$, $e$ and the tame
+character of $O$, and $P_{y(h)}$ the letter polynomial of $y(h)$.
+
+\begin{proposition}\sloppy\lean{Rows.DividedSplitting.exists_isGlued}{New/OneLift/ComparisonOperator/GluedLattices}
+\leanalso{Rows.DividedSplitting.normalizedDescent_stdClassSum_productForm}{New/OneLift/ComparisonOperator/GluedForms}
+\leanalso{Rows.DividedSplitting.weylGauge_cartanProduct_le}{New/OneLift/ComparisonOperator/GluedForms}
+\label{prop:p8-glued}
+Let $V$ be a divided splitting for $O$ and $z$, and $\mathbf s\in M_{\mathsf a\times\mathsf
+N}(R_2)$.
+\begin{enumerate}
+\item There exists a divided lattice $L$ that is glued for $\mathbf s$.
+\item Let $L$ be glued for $\mathbf s$, and $\nu,\nu'$ automorphic characters with
+$\nu\nu'=O.\mathrm{charV}$. For $h'\in G_f(\mathsf m)$, a function $\varphi$ on $G_f(\mathsf N)$
+with values in vectors of weight $\mu^+$, a vector $\eta$ of weight $\mu^-$ and
+$g\in G(O.\mathrm{signs})$, the descent of the form
+$\Sigma_K\bigl(h\mapsto$ \leanname{V.productForm L (h, h') (φ h) η}$\bigr)$,
+$K=$ \leanname{rowFixingLevel O w_s e_V}, at $g$ is the complex conjugate of
+\[
+  \mathrm{ws}(L)\cdot\sum_{Y\in\Gamma_V}
+  \mathrm{kcs}_{\nu}(w_{\mathbf s},e_V,\bar\varphi)(g\,k_Y)\cdot
+  \theta^{W,I_{\mathsf m}}_{\nu_W,\nu'}\bigl[\varpi^2;\ \mathbb 1_{\{\mathbf 1_z\}},\ P^-_{\bar\eta}
+  \bigr](g\,k_Y,h'),
+\]
+where $\mathrm{kcs}_\nu(w,e,y)=$ \leanname{kernelClassSum O ν w e y},
+$\mathrm{ws}(L)=$ \leanname{L.weilScalar}, $k_Y$ is the chosen lift
+\leanname{liftMod Y} of $Y$ to $K_0(\mathsf r)$, $\mathbb 1_{\{\mathbf 1_z\}}$ the indicator of the
+matrix $\mathbf 1_z$, and $P^-_{\bar\eta}$ the letter polynomial
+\leanname{letterPoly O.signs O.numbering (-1) μ⁻ (star η)}.
+\item Let $p$ be a prime, $\iota:\C\to\Cp$, $M_0\ne0$ a natural number whose image in $\cO_E$ lies
+in the ideal of \leanname{O.levelModulus 1 false}, and $L$ glued for $\mathbf s$. For
+$h\in G_f(\mathsf N)$, $h'\in G_f(\mathsf m)$ and vectors $y,\eta$ as above, the gauge at $\iota$,
+for the weight \textup{(}\leanname{O.columnCount}, \leanname{O.detExp}\textup{)}, of the Cartan
+product of $y$ and $\eta$ at the point $\mathrm{diag}_{V.\varepsilon}(h,h')\gamma_L$ is at most
+\[
+  \abs{M_0}_p^{-\text{\leanname{V.denominatorExponent}}}\cdot
+  \mathrm{gauge}_{\iota}(\mu^+,0;h;y)\cdot\mathrm{gauge}_{\iota\circ\mathrm{conj}}(\mu^-,0;h';\bar\eta),
+\]
+where the exponent is
+$\sum_\tau\bigl(\abs{\mathsf a}\sum_{h<\abs{\mathsf N}}\mu^+(\tau,h)+\abs{\mathsf
+m}\sum_{h<\abs{\mathsf m}}\mu^-(\tau,h)\bigr)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By \leanname{exists_divisor_assoc_stackOverGenScalar} there are integral adelic matrices
+$B,D$ on $\mathsf N$ with $BD=\varpi$ and matrices $P,Q$ over $R_2$ with $w_{\mathbf s}=P\bar D$,
+$\bar D=Qw_{\mathbf s}$. From $D$ the file forms the matrix \leanname{glueMatrix O z e_V D} on
+$\mathsf N\oplus\mathsf m$, which has an integral cofactor $C$ with product $\varpi$
+(\leanname{exists_mul_glueMatrix_eq}); \leanname{DividedLattice.exists_reducedInverse_eq} gives a
+divided lattice $L$ with $G_L$ the reduction of this matrix, reindexed. The first two properties are
+\leanname{isBlockNormalised_mul_iff} with \leanname{exists_congruenceGroup_inv_eq_one_sub}; the third
+is \leanname{exists_genResidue_mul_stackOverGenScalar_eq_zero} and $\bar D=Qw_{\mathbf s}$. (2) The descent of a class form at a point $h\gamma_L$ is the conjugate of $\mathrm{ws}(L)$ times a
+theta kernel of $(W,I_{\mathsf n})$ at $(g,h)$ whose finite datum is supported on
+$\{x:G_L\bar x=\bar\varpi\mathbf 1_{O.\mathrm{incl}}\}$ (\leanname{normalizedDescent_classForm_mul});
+by the first two properties of a glued lattice the indicator of this set is the sum over
+$Y\in\Gamma_V$ of indicators of block normalised matrices translated by $Y$, each a product of a
+datum on the block $\mathsf N$ and one on the block $\mathsf m$. The kernel of a block sum is the
+product of the kernels, and the polynomial of a Cartan product is the product of the letter
+polynomials. (3) On each block $(g\gamma_L)^{-1}$ is an integral matrix times a diagonal matrix
+with entries $M_0^{-1}$ (on the image of \leanname{dividedEmb} by the third property; on all of
+$\mathsf m$) times $h^{-1}$; the Schur matrix of the diagonal factor is bounded by the number of
+boxes in the corresponding rows. The block $\mathsf m$ is treated at the conjugate place, $g$ being
+unitary.
+\end{proof}
+\subsubsection*{The data of the three exchanges}
+Table~\ref{tab:p8-exchange} lists the index sets and functions of \leanfile{ExchangeData}; $\mathsf
+R$ is \leanname{D.RowIndex} ($\abs{\mathsf R}=r$), $\varepsilon_j$ the signs of $\Wsp{j}$,
+$\Delta'$ the reduced half gap, $\upsilon$ the character \leanname{upsilonU1}, $O_j=O_{j,1}$ with
+diagrams $\mu_j^{\pm}$, and $n_*=f\cdot(2t^3)$ (\leanname{nStar D}).
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
+\caption{Index sets, characters and functions of
+\leanfile{New/OneLift/ComparisonOperator/ExchangeData} (namespace \leanname{Data}, the first two
+functions in \leanname{Rows}). Subtraction of natural numbers is truncated.}\label{tab:p8-exchange}\\
+\toprule Lean name & meaning\\ \midrule\endfirsthead
+\toprule Lean name & meaning\\ \midrule\endhead
+\leanname{CarrierIndex}, \leanname{FlatIndex} & $\mathsf C=\{1..2m\}\oplus\{1..m\}$;
+$\mathsf F=\{1..6m+1\}$\\
+\leanname{PadIndex j}, \leanname{FirstFactorIndex j} & $\{1..j\}\oplus\{1..2m+(m-j)\}$;
+$\mathsf I''_j=(\mathsf R\oplus\text{\leanname{PadIndex j}})\oplus\mathsf F$, of cardinality
+$r+9m+1$\\
+\leanname{SecondFactorIndex}, \leanname{SecondFactorClasses} & $\mathsf I^{\circ}=\mathsf
+R\oplus\{1..t-9m-1-r\}$; the classes of $G_f(\mathsf I^{\circ})$ for the principal level of
+$\piM^2$\\
+\leanname{RowChoice}, \leanname{shortRows}, \leanname{ChoiceIndex j} & a class of $G_f(\mathsf F)$
+for the principal level of $\piM^2$ with a choice of rows
+$(\tau,k\le\Delta',a\le2m)\mapsto\mathsf F$; a chosen square matrix over $\fE$ for each such choice;
+$\{$matrices $\mathsf C\times\mathsf I''_j$ over $\cO_{\fE}/\piM^2\}\times$\leanname{RowChoice}\\
+\leanname{DetIndex j τ} & $\bigl(\Sigma_{h<k+j-1}\{1..\mu^+_j(\tau,h)\}\bigr)\oplus\{1..\Delta'\}$;
+$\abs{\text{\leanname{DetIndex j τ}}}+$\leanname{firstFactorCharExp j}$=\wtj{j}(\tau)$\\
+\leanname{untwistedModulus c}, \leanname{twistedChiMPow ϑ j} & the modulus with ideal $(\piM^{c})$;
+the character $\chiM^{j}\tw$, of weight $0$\\
+\leanname{firstFactorCharExp j}, \leanname{firstFactorChar ϑ j}, \leanname{carrierChar j} &
+$j+\floor{(t+k-1)/2}$; $\mu_{j,\tw}\cdot\upsilon^{\text{firstFactorCharExp}}$ with $\mu_{j,\tw}=$
+\leanname{D.liftChar ϑ j}; $\chiz\cdot\upsilon^{(m+\text{firstFactorCharExp})-j\gap}$\\
+\leanname{Rows.carrierForm E m} & $\carrier$: the theta lift of the constant function $1$ on the
+group of $-I_m$ to the space of signs $(1^{2m},(-1)^m)$, characters $\upsilon^m$ and $1$, trivial
+modulus, polynomial $\prod_\tau\det(X_{(\tau,\mathrm{inr}\,a,b)})^{2m}$; the same for all twists\\
+\leanname{Rows.carrierCoeff m c} & $h\mapsto\Sigma_{K_0(m)}\bigl(g'\mapsto\theta^{I_m,I_{\mathsf
+n'}}_{c,1}[\,(1);1,1]((1,g'),h)\bigr)$\\
+\leanname{choiceFn j i} & $\mathsf F_i(g)=\int\carrier(x)\,\theta^{S,W'}_{\upsilon^m,
+\text{carrierChar}}[\piM^2;\text{\leanname{traceChar Λ}},Q_i]\bigl(x,(g,1,h^\flat_i)\bigr)dx$ for
+$i=(\Lambda,i_2)$: $S$ the space of signs $(1^{2m},(-1)^m)$ on $\mathsf C$, $W'$ the block sum of
+$\Wsp{j}$, $-I_j$, $I_{2m+(m-j)}$ and $I_{\mathsf F}$, $h^\flat_i$ the representative of the class
+of $i_2$, $Q_i$ a product of \leanname{paddedMinorProd j} and of determinants with the rows
+\leanname{shortRows}; a function on $G(\varepsilon_j)$ that does not involve a twist\\
+\leanname{orderW j}, \leanname{conjHolomorphicWeight j τ}, \leanname{kernelWeight j τ} & an order
+and two integer weights on $\mathsf R$; both weights are dominant for the order, have holomorphic
+gap $300\,n_*$ (\leanname{HasHolGap}), and
+$\abs{\text{\leanname{conjHolomorphicWeight}}}\le5b$\\
+\bottomrule
+\end{longtable}}
+\noindent The file has 23 further size comparisons and instances (among them $100m+9<k$,
+$6r\le\nj{m}$, $300\,n_*+t\le\hgap$). File \leanfile{DeterminantProducts} has the products
+\leanname{stackedDetProd} of determinants of constant rows stacked over variable rows, their
+behaviour under $x_\tau\mapsto c_\tau^Tx_\tau g_\tau^T$ and their coordinates
+\leanname{firstColsCoord} along the first columns.
+
+\subsubsection*{Three estimates for theta kernels}
+File \leanfile{ThetaKernelEstimates}: the decay of a Heisenberg matrix coefficient; the
+approximation, off the cusp, of a theta kernel by its term at $0$; and an isolation estimate.
+
+\begin{proposition}\sloppy\lean{Fock.norm_fockInner_realHeisenbergOp_le}{New/OneLift/ComparisonOperator/ThetaKernelEstimates}
+\label{prop:p8-heisenberg}
+Let $\mathsf i$ be a nonempty index type, $\varepsilon$ signs on $\mathsf i$, $P$ a complex
+polynomial in the variables $\mathsf i$ with $P(cx)=c^dP(x)$ for all real $c$ and all
+$x\in\C^{\mathsf i}$, $v=v_P$ its Fock vector, $\sigma\in\Un(\varepsilon)$, $y\in\C^{\mathsf i}$
+with $\abs y>0$ \textup{(}Euclidean norm\textup{)}, and $A,n$ natural numbers with
+$d+\abs{\mathsf i}\le A$. Then
+\[
+  \abs{\inner{v}{\varrho(y)\omega(\sigma)v}}\le\norm{\sigma}^{\abs{\mathsf i}+2n}\cdot
+  \re\inner vv\cdot(4(A+n))^n\cdot(\abs y^{-1})^{2n},
+\]
+$\varrho$ the Heisenberg action and $\omega$ the Weil representation on the Fock space.
+\end{proposition}
+
+\begin{proof}
+The coefficient is at most $\norm\sigma^{\abs{\mathsf i}}\int\abs{v(x)}\abs{v(\sigma x+y)}dx$; a
+dilation by $\sqrt{n/A+1}$ takes out of $v$ a Gaussian factor that is small at $x$ or at
+$\sigma x+y$, at the cost $e^n$, and $2ab\le a^2+b^2$ bounds the rest.
+\end{proof}
+
+\begin{proposition}\sloppy\lean{Rows.exists_norm_modKernel_sub_fockInner_le}{New/OneLift/ComparisonOperator/ThetaKernelEstimates}
+\label{prop:p8-kernel-approx}
+Let $\mathsf n,\mathsf n'$ be nonempty, $S,T$ spaces on them with signs $s,s'$; $a,b$ automorphic
+characters with \leanname{a.HasWeight γ ψ}, \leanname{b.HasWeight γ' ψ'}; $\mathfrak m$ a modulus,
+$g\in G(s)$, $h\in G(s')$; $c\in E$, $c\ne0$, such that $c\,\alpha z$ is integral for every
+integral finite adele $z$ with reduction $0$ modulo $\mathfrak m$ \textup{(}$\alpha$ and $\jmath$
+are the idele and the element of the Weil data of $E$\textup{)}; $m_0>0$ real with
+$m_0\,\abs{\cmPhi{w}(c)}\le\sqrt{2\pi\im\cmPhi{w}(\jmath)}\cdot\lambda_1$ at all infinite places
+$w$, where $\lambda_1$ is the first minimum of $\Hom(S,T)$ moved by $(g,h)$; $q$ a natural number
+larger than the number $\abs{\{\text{infinite places}\}\times\mathsf n'\times\mathsf n}$ of
+variables; and $Q$ a polynomial in these variables with $Q(\rho x)=\rho^dQ(x)$ for real $\rho$, with
+Fock vector $v$. Then there exists a function $\Psi$ on $\mathsf n'\times\mathsf n$ matrices over
+$\cO_E/\mathfrak m$ such that for all $u\in G_\infty(s)$, $u'\in G_\infty(s')$
+\begin{multline*}
+  \Bigl|\theta^{S,T}_{a,b}[\mathfrak m;\Psi,Q]\bigl(g(u,1),h(u',1)\bigr)
+     -\inner{v}{\Omega_{\gamma,\gamma'}(u,u')v}\Bigr|\\
+  \le\norm{u'}^{3q}\cdot\Bigl(\frac{100\,(d+2q)}{m_0^{2}}\Bigr)^{q}\cdot\abs{\inner vv}\cdot
+  \norm{u}^{3q},
+\end{multline*}
+$\Omega_{\gamma,\gamma'}=$ \leanname{realPairWeil γ γ'}, $\norm u=$ \leanname{maxOpNorm u}.
+\end{proposition}
+
+\begin{proof}
+$\Psi$ is a mean of additive characters weighted by the conjugates of their kernels at $(g,h)$;
+its kernel is a sum over rational $y$ of Heisenberg coefficients. The term $y=0$ is the Fock
+coefficient; the others live on a lattice whose non-zero vectors have length $\ge m_0$, and
+Proposition~\ref{prop:p8-heisenberg} with $n=q$ and $\sum\abs y^{-2q}\le(5/m_0)^{2q}$ bounds them.
+\end{proof}
+
+\begin{proposition}\sloppy\lean{Data.norm_apply_one_le_of_forall_isPeak}{New/OneLift/ComparisonOperator/ThetaKernelEstimates}
+\label{prop:p8-isolation}
+For the data $\Dat$ let $\mathsf n$ be nonempty with $\abs{\mathsf n}\le t$, $s$ signs on $\mathsf
+n$, $o:\mathsf n\to\Z$ with \leanname{IsPosFirstOrder s o}, and $u,u'$ families of integer weights
+on $\mathsf n$ indexed by the infinite places, each $u_\tau$, $u'_\tau$ dominant
+\textup{(}\leanname{IsKDominant s o}\textup{)} with holomorphic gap $300\,n_*$, and
+$\abs{u_\tau(i)}\le5b$. Let $F:G(s)\to\C$ be continuous and \leanname{IsAdelicHol o u F}, with a
+peak $z$ \textup{(}\leanname{IsPeak F z}: $F$ bounded and $\abs{F(z)}>\tfrac12\sup\abs F$\textup{)}.
+Let $K_0:G_\infty(s)\to\C$ be bounded and $\delta\in\R$. Assume that for every peak $x$ of $F$
+there exists $K:G_\infty(s)\to\C$, holomorphic of weight $u-u'$
+\textup{(}\leanname{IsHolOfWeight s o (u - u') K}\textup{)}, with
+$\abs{K(h)-K_0(h)}\le\delta\norm h^{6n_*}$ for all $h$ and
+\[
+  \int_{G_\infty(s)}\overline{F(x\cdot(h,1))}\,K(h)\,m_{u'}(h)\,dh=0,
+\]
+$m_{u'}=$ \leanname{holMinorsPi s u'}. Then $\abs{K_0(1)}\le(4\,b^{n_*}+1)\,\delta$.
+\end{proposition}
+
+\begin{proof}
+Rotating $z$ by the diagonal torus gives a circle of peaks, and the mean of the translates of $F$
+over the circle is $F(z)\,m_u$. Replacing the functions $K$ at the rotated peaks by the one at $z$
+costs $2\delta\cdot2\abs{F(z)}\,b^{n_*}\int\abs{m_u}^2$, and a reproducing formula for functions of
+weight $u$ gives $\abs{K(1)}\le4\delta b^{n_*}$; finally $\abs{K(1)-K_0(1)}\le\delta$.
+\end{proof}
+
+\subsubsection*{Line coordinates and first factors}
+Files \leanfile{LineCoordinates}, \leanfile{FirstFactors}. For $i_2$ in \leanname{RowChoice}
+and a square matrix $Y$ over $\fE$ on $\mathsf F$, $\zeta(i_2,Y)$
+\textup{(}\leanname{stackedDetProdCoords j i₂ Y}\textup{)} is the family, indexed by the basis
+$l$ of the Weyl module of weight $\mu_j^+$ on $\mathsf I''_j$, of the first-column coordinates of
+the product of stacked determinants with the rows \leanname{constantRows j i₂ Y}; its entries are
+polynomials in variables indexed by $(\tau,\mathsf I''_j,$\leanname{AddedIndex j}$)$. For
+$i=(\Lambda,i_2)$ in \leanname{ChoiceIndex j} and $h\in G_f(\mathsf I''_j)$, the vector
+$\Upsilon_{\tw,i}(h)$ \textup{(}\leanname{leftSideSeries ϑ j i h}\textup{)} has as $l$-th entry
+the product of a theta kernel of $(-I_j,I_{\mathsf I''_j})$ of modulus
+\leanname{D.twistModulus ϑ 2} with polynomial $1$ and of a class sum over $c\in G_f(\mathsf C)$ of
+\leanname{carrierCoeff m} $(\chiM^j\tw)(c)$ times a theta kernel with datum
+\leanname{addedDatum ϑ j Λ} and polynomial $\zeta(i_2,$\leanname{shortRows i₂}$)_l$.
+
+\begin{definition}\sloppy\lean{Data.IsIntegralAndSmall}{New/OneLift/ComparisonOperator/FirstFactors}
+\label{def:p8-intsmall}
+For a tame character $\tw$ with modulus $Q$, a lift index $j$, $h\in G_f(\mathsf I''_j)$ and a
+vector $y$ of weight $\mu^+_j$ on $\mathsf I''_j$: \leanname{IsIntegralAndSmall ϑ j h y} means
+\textup{(i)} for every prime $p$ coprime to $\NmQ$ and every $\iota:\C\to\Cp$, the gauge of $y$ at
+the point $h$ \textup{(}weight $(\mu_j^+,0)$\textup{)} is at most $1$; \textup{(ii)} if
+$Q=\emptyset$, then for every ring automorphism $\sigma$ of $\C$ the Gram norm
+\leanname{weylNormSq (σ ∘ y)} is at most $\exp(f\,m\,b\,(\logb)^2)=e^{A_0}$.
+\end{definition}
+
+\begin{proposition}\sloppy\lean{Data.exists_isHomogeneousOverEntries_smul_stackedDetProdCoords}{New/OneLift/ComparisonOperator/LineCoordinates}
+\leanalso{Data.exists_isIntegralAndSmall_leftSideSeries}{New/OneLift/ComparisonOperator/FirstFactors}
+\label{prop:p8-first}
+Let $j$ be a lift index.
+\begin{enumerate}
+\item There exist a natural number $d\le(10m+1)\sum_\tau\abs{\text{\leanname{DetIndex j τ}}}$ and an
+integer $H$ with $0<H\le(d^d)^3$ such that for every $i_2$ in \leanname{RowChoice}, every square
+matrix $Y$ over $\fE$ on $\mathsf F$ and every $l$: the polynomial $Q=H\cdot\zeta(i_2,Y)_l$
+satisfies $Q(cX)=c^dQ(X)$ for every $c\in\C$, $c\ne0$, and has its coefficients in every subring of
+$\C$ that contains all $\cmPhi{\tau}(Y_{ab})$ \textup{(}\leanname{IsHomogeneousOverEntries j Y d
+Q}\textup{)}.
+\item There exists $c''\in\C$, $c''\ne0$, such that for every $i$ in \leanname{ChoiceIndex j},
+every tame character $\tw$ and every $h\in G_f(\mathsf I''_j)$:
+\leanname{IsIntegralAndSmall ϑ j h} holds for the vector $\overline{c''\cdot\Upsilon_{\tw,i}(h)}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $d$ is the number of boxes of the diagram weighted by height, $H$ a hook number
+(\leanname{hookNumber_le} gives $H\le(d^d)^3$); homogeneity is that of the determinants, and the
+integrality of the coordinates comes from the integrality of the Gram matrix up to the hook number.
+(2) By \leanname{exists_star_leftSideSeries_eq_classSum}, the vector
+$\overline{c''\Upsilon_{\tw,i}(h)}$ is $\mathrm{cgo}^2$ times a double class sum, over
+$G_f(\mathsf C)$ and $G_f(\{1,\dots,m\})$ at the standard levels, of conjugates of products
+$k_0\cdot\overline{k_1}\cdot k_2$ of three scaled theta kernels of definite pairs, the third
+evaluated on the polynomial vector $H\zeta$ of (1). Here $c''=\mathrm{cgo}^2\,c_2\,H\,c_0\,
+\overline{c_1}\,c$ with $c_0,c_1,c_2$ the scales supplied by
+\leanref{exists_ne_zero_isModKernelScale} for the three kernels and $\abs c=1$. The finite data
+of the three kernels are: the constant $1$ \textup{(}trivial modulus\textup{)}; the conjugate of
+an indicator, with values $0$ and $1$; and \leanname{addedDatum ϑ j u}, whose values are $0$ or
+sums over $\GL_{\mathsf C}(\cO_{\fE}/\piM^2)$ of values of an additive character. All three are
+integral at every prime \textup{(}for the third: \leanname{addedDatum_mem_integralAway}, the
+values of the character being roots of unity\textup{)}. Hence at $p\nmid\NmQ$ each scaled kernel
+is integral, the first and the third at $\iota\circ\mathrm{conj}$ and the second at $\iota$, the
+gauge is submultiplicative, and the factor $\mathrm{cgo}^2$ clears the orders of the automorphism
+groups in the two class sums. For $Q=\emptyset$ and an automorphism $\sigma$: the first two scaled
+kernels are bounded by $e^{\xone}$ at $\sigma$; every conjugate of a value of the third datum has
+absolute value at most $N_{\GL}=\abs{\GL_{\mathsf C}(\cO_{\fE}/\piM^2)}$
+\textup{(}\leanname{norm_map_addedDatum_le}\textup{)}; and the vector $H\zeta$ has Gram norm at
+most $B^2=H^2(\Mlev^9)^{(12m+1)q}$ on entries of size $\le\Mlev^4$
+\textup{(}\leanname{weylNormSq_stackedDetProdCoords_le}\textup{)}, where
+$q=\abs{\text{\leanname{D.Φ}}}\cdot(\text{\leanname{D.natB}}+\text{\leanname{D.offWeight}}+\gap+m\gap)$ bounds
+$\sum_\tau\abs{\text{\leanname{DetIndex j τ}}}$. By duality
+\textup{(}\leanname{sqrt_weylNormSq_comp_le_of_eval_le}\textup{)} it is enough to bound the third
+scaled kernel at homogeneous polynomials that are small at such entries, where it is at most
+$e^{\xone}\cdot N_{\GL}\cdot B$. The product of $\mathrm{cgo}^2$, the two class numbers,
+$e^{3\xone}$, $N_{\GL}$ and $B$ has square at most $e^{A_0}$
+\textup{(}\leanname{firstFactorSize_sq_le_exp}\textup{)} \LOG.
+\end{proof}
+
+\subsubsection*{The carrier and the three exchanges}
+File \leanfile{ThreeExchanges}. Three pairs \leanname{exchangePair j i}, $i\in\{\mathrm{none},
++1,-1\}$ \textup{(}the type \leanname{Option ℤˣ}\textup{)}, are defined: at $\mathrm{none}$ the
+character $\muz{j}\cdot\upsilon^{n}$ with $n=j+\floor{(t-11m-1)/2}$, $c_\tau=\wtj{j}(\tau)-n$ \textup{(}the field \leanname{negWeight}\textup{)}, tame
+part $\chiMloc^{j}$ and $z=7\floor{m/2}+\floor{k/2}$ \textup{(}\leanname{mainPairPoint}\textup{)};
+at a sign $s$ the character $(\upsilon^{z_s})^{-1}\chiM^{sj}$, $c_\tau=z_s$, tame part
+$\chiMloc^{sj}$ and $z=z_s$, where $z_{+1}=m$, $z_{-1}=\floor{m/2}$ \textup{(}\leanname{signPoint
+s}\textup{)}.
+
+\begin{definition}\sloppy\lean{Data.heckeValueProd}{New/OneLift/ComparisonOperator/ThreeExchanges}
+\label{def:p8-hv}
+For a lift index $j$ and a twist $\tw$ with modulus $Q$, with $(\nu_i,z_i)$ the character and the
+point of \leanname{exchangePair j i}, $\epsilon_{\mathrm{none}}=1$, $\epsilon_{s}=s$, and $S_M$ the
+set of chosen places:
+\[
+  \mathrm{hv}_j(\tw)=\prod_{i\in\{\mathrm{none},+1,-1\}}
+  \text{\leanname{lValueProd}}\bigl(S_M\cup Q,\ (\nu_i\tw^{\epsilon_i})^{-1},\ z_i\bigr)\in\C
+\]
+\textup{(}each factor a real number, \leanref{lValueProd}, read in $\C$\textup{)}.
+\end{definition}
+
+\begin{proposition}\sloppy\lean{Rows.exists_mul_stdClassSum_eq_carrierForm}{New/OneLift/ComparisonOperator/ThreeExchanges}
+\leanalso{Rows.carrierForm_mem_rapidOfLevel_and_isAdelicHol}{New/OneLift/ComparisonOperator/ThreeExchanges}
+\leanalso{Rows.carrierForm_ne_zero}{New/OneLift/ComparisonOperator/ThreeExchanges}
+\label{prop:p8-carrier}
+Let $m_0\ne0$ be a natural number \textup{(}in the first two items even\textup{)}, $\carrier$ the
+carrier \leanname{carrierForm E m₀}, $S$ the space of signs $(1^{2m_0},(-1)^{m_0})$.
+\begin{enumerate}
+\item There exists a real $C$ such that for every modulus $\mathfrak m$, automorphic character $c$
+and character $\chi$ of $\cO_E/\mathfrak m$ with \leanname{IsTameFor 𝔪 c 0 χ} there exists
+$\gamma\in\C$ such that, with $\mathrm{lv}=$ \leanname{lValueProd} and $S_{\mathfrak m}$ the places
+of $\mathfrak m$, for every $x\in G(1^{2m_0},(-1)^{m_0})$,
+\begin{gather*}
+  \abs\gamma^2=C\big/\bigl(\mathrm{lv}(S_{\mathfrak m},c^{-1}\upsilon^{m_0},m_0)\cdot
+  \mathrm{lv}(S_{\mathfrak m},c\,\upsilon^{m_0/2},m_0/2)\bigr),\\
+  \gamma\cdot\Sigma_{K_0(3m_0)}\Bigl(h\mapsto\mathrm{cc}(h)\cdot
+  \theta^{S,I_{3m_0}}_{\upsilon^{m_0},c}[\mathfrak m;\chi\circ\det,1](x,h)\Bigr)=\carrier(x),
+\end{gather*}
+$\mathrm{cc}=$ \leanname{carrierCoeff m₀ c}.
+\item Under the hypotheses on $\mathfrak m,c,\chi$ of \textup{(1)}: $\carrier$ lies in
+\leanname{rapidOfLevel S N} for every $N\in\cO_E$, and there is an order $o$ with
+\leanname{IsPosFirstOrder (1 ⊕ᵥ -1) o} such that $\carrier$ is \leanname{IsAdelicHol o u} for the
+weight $u$ that is $0$ on the first $2m_0$ indices and $3m_0$ on the last $m_0$, at every infinite
+place.
+\item $\carrier\ne0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Three inputs. First, \leanref{exists_mul_stdClassSum_eq_integral_modKernel} for
+$W=I_{m_0}$, $V'=0$ \textup{(}\leanname{exists_mul_stdClassSum_modKernelStdSpace_eq_one}\textup{)},
+applied to $c^{-1}$: there is $\gamma_1$ with
+$\abs{\gamma_1}^2=C_1/\mathrm{lv}(S_{\mathfrak m},c\,\upsilon^{m_0/2},m_0/2)$ and
+$\gamma_1\cdot\Sigma_{K_0(m_0)}\theta^{I_{m_0},I_{m_0}}_{c^{-1},c^{-1}}[\mathfrak m;\chi^{-1}\circ
+\det,1](g,\cdot)=1$ for all $g$. Second, this identity is transported from $I_{m_0}$ to the space
+$I_{m_0}^-$ with negated form by complex conjugation
+\textup{(}\leanname{exists_stdClassSum_modKernelStdSpace_neg_eq_one}\textup{)}: there is $n\in\C$
+with $\abs n=1$, independent of $\mathfrak m,c,\chi$, such that $\overline{\gamma_1}$ times the
+class sum of $n\,\chi(\eta)^{-m_0}$ times the kernel of $(I_{m_0}^-,I_{m_0})$ with characters
+$c\,\upsilon^{m_0}$, $c\,\upsilon^{m_0}$ and datum $\chi\circ\det$ is the constant $1$ on the group
+of $I_{m_0}^-$; here $\eta$ is the unit \leanname{𝔪.normNegOne}, and $\abs{\chi(\eta)}=1$. Third,
+\leanref{exists_mul_stdClassSum_eq_integral_modKernel} for $W=I_{m_0}\oplus S$, $V'=I_{m_0}^-$,
+$V=I_{3m_0}$ and the character $c\,\upsilon^{m_0}$ gives $\gamma_2$ with
+$\abs{\gamma_2}^2=C_2/\mathrm{lv}(S_{\mathfrak m},c^{-1}\upsilon^{m_0},m_0)$. The second and the
+third are combined by the one-exchange statement
+\textup{(}\leanname{mul_stdClassSum_eq_integral_mul_modKernel}, with the constant function on the
+group of $I_{m_0}^-$\textup{)}, and the kernel on $I_{m_0}\oplus S$ is the product of the kernel
+on $I_{m_0}$, which enters $\mathrm{cc}$, and the kernel on $S$
+\textup{(}\leanname{modKernel_sum_left}\textup{)}. The constant is
+$\gamma=\gamma_2\,\overline{\gamma_1}\,n/\chi(\eta)^{m_0}$ and $C=C_1C_2$. (2) By (1) the carrier
+is a finite combination of kernels with datum $\chi\circ\det$, each rapid
+(\leanname{isRapid_modKernel}), of level $K_0$ on the right and holomorphic of the stated weight
+(\leanname{isAdelicHol_pairTheta}). (3) If the lift were $0$, the sharpness of the vacuum datum
+would give the vanishing of an integral over the compact group $G_\infty(-1^{m_0})$ of the
+constant $\inner vv\ne0$.
+\end{proof}
+
+The \emph{left side of the third exchange} $\mathrm{LS}_{\tw,i}(g)$
+\textup{(}\leanname{thirdExchangeLeftSide ϑ j i g}\textup{)} is the class sum over $h'\in
+G_f(\mathsf C)$ at the level $K_0(\mathsf C)$ of \leanname{carrierCoeff m} $(\chiM^j\tw)(h')$
+times the class sum over $G_f(\mathsf I''_j)$ at the level $K_0(\mathsf I''_j)$ of the kernel
+\leanname{thirdExchangeKernel ϑ j i g} $\Psi_0$ $h'$: the theta kernel of the pair
+$\bigl(I_{\mathsf C}\oplus W',I_{\mathsf I''_j}\bigr)$, $W'$ as in Table~\ref{tab:p8-exchange},
+with characters $\chiM^j\tw\cdot$\leanname{carrierChar j} and \leanname{firstFactorChar ϑ j},
+modulus \leanname{D.twistModulus ϑ 2}, the stacked determinant polynomial of $i$, and the datum
+$\Psi_0(x)=\chi(\det x'')\cdot\psi^{\mathrm{inv}}_{\Lambda}(x''^{-1}x')$ for the tame character
+$\chi$ \textup{(}\leanname{twistedChiMod}\textup{)} and the function
+$\psi^{\mathrm{inv}}_\Lambda=$ \leanname{invariantTraceChar ϑ j Λ}.
+
+\begin{theorem}\sloppy\lean{Data.exists_mul_thirdExchangeLeftSide_eq_choiceFn}{New/OneLift/ComparisonOperator/ThreeExchanges}
+\leanalso{Data.thirdExchangeLeftSide_eq_kernelClassSum}{New/OneLift/ComparisonOperator/ThreeExchanges}
+\label{thm:p8-third}
+Let $j$ be a lift index.
+\begin{enumerate}
+\item There exist $C\in\C$ and a function $c$ from twists to $\C$ such that for every twist $\tw$:
+$\abs{c_{\tw}}^2=C/\mathrm{hv}_j(\tw)$ \textup{(}in $\C$; a quotient by $0$ is $0$\textup{)}, and
+for every $i$ in \leanname{ChoiceIndex j} and $g\in G(\varepsilon_j)$:
+$c_{\tw}\cdot\mathrm{LS}_{\tw,i}(g)=\mathsf F_i(g)$.
+\item For a twist $\tw$, a finite type $\mathsf a$, $i=(\Lambda,i_2)$, and matrices $w$
+\textup{(}$\mathsf a\times\mathsf I''_j$\textup{)}, $u$ \textup{(}$\mathsf C\times\mathsf
+a$\textup{)} over $\cO_{\fE}/\piM^2$ with $u\,w=\Lambda$:
+$\mathrm{LS}_{\tw,i}(g)=$ \leanname{kernelClassSum} $O_{j,\tw}$ \leanname{(firstFactorChar ϑ j)}
+$w\ e\ \Upsilon_{\tw,i}\ (g)$, with $e$ the inclusion of $\mathsf R$ in $\mathsf I''_j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The third exchange is \leanref{exists_mul_stdClassSum_eq_integral_modKernel} for
+$I_{\mathsf C}\oplus W'$ and $S$, with constants $c_3(\cdot)$; Proposition~\ref{prop:p8-carrier}(1)
+gives constants $c_{12}(\cdot)$ that write $\carrier$ as a class sum. The one-exchange statement
+with $F=\carrier$ turns the double class sum $\mathrm{LS}$ into $\int\carrier\cdot\theta$, which is
+$\abs{\GL_{\mathsf C}(\cO/\piM^2)}\cdot\mathsf F_i$. Put $c_{\tw}=c_3c_{12}/\abs{\GL}$; the three
+values \leanname{lValueProd} in $\abs{c_3}^2$ and $\abs{c_{12}}^2$ are the three factors of
+$\mathrm{hv}_j(\tw)$. (2) An exchange of the two class sums and
+Proposition~\ref{prop:p8-rowstab}, which passes from the full level to the level of the row
+stabilizer of $w$ (\leanname{stdClassSum_thirdExchangeKernel_eq_productDatum}).
+\end{proof}
+
+\subsubsection*{Products span}
+File \leanfile{ProductsSpan}. For a table $\zeta$ of vectors of weight $\mu^-_j$ on $\mathsf
+I^{\circ}$, one for each class $c$ of \leanname{SecondFactorClasses}, put
+\[
+  \inner{\zeta}{\theta^{\circ}(g,\cdot)}=\sum_c\theta^{\Wsp{j},I^{\circ}}_{\nu_W,\upsilon^{m/2-j}}
+  \bigl[\piM^2;\mathbb 1_{\{\mathbf 1_{\mathrm{inl}}\}},P^-_{\overline{\zeta(c)}}\bigr](g,g_c)
+  \qquad(g\in G(\varepsilon_j))
+\]
+\textup{(}\leanname{thetaKernelPairing j ζ g}\textup{)}.
+
+\begin{theorem}\sloppy\lean{Data.exists_choiceFn_approx}{New/OneLift/ComparisonOperator/ProductsSpan}
+\leanalso{Data.eq_zero_of_integral_choiceFn_thetaKernelPairing}{New/OneLift/ComparisonOperator/ProductsSpan}
+\label{thm:p8-span}
+Let $j$ be a lift index.
+\begin{enumerate}
+\item There exist a function $F_0:G_\infty(\varepsilon_j)\to\C$ and a real $C$ with $F_0(1)\ne0$
+and $\abs{F_0(h)}\le C$ for all $h$, such that for every $g\in G(\varepsilon_j)$ with
+$(\sqrt{5\,b\cdot b^{23}})^{-1}\le\lambda_1(\Wsp{j},g)$ \textup{(}the first minimum of $\Wsp{j}$
+moved by $g$\textup{)} there exist complex numbers $c_i$, $i$ in \leanname{ChoiceIndex j}, such that for all
+$h\in G_\infty(\varepsilon_j)$
+\[
+  \Bigl|\sum_ic_i\,\mathsf F_i\bigl(g\cdot(h,1)\bigr)-F_0(h)\Bigr|\le
+  2\,(b^{19n_*})^{-1}\,\abs{F_0(1)}\,\norm h^{6n_*}.
+\]
+\item Let $F\in\mathcal G_j$. If
+$\int F(g)\,\mathsf F_i(g)\,\inner{\zeta}{\theta^{\circ}(g,\cdot)}\,dg=0$ \textup{(}the integral for
+the quotient measure of $\Wsp{j}$\textup{)} for every $i$ in \leanname{ChoiceIndex j} and every
+table $\zeta$, then $F=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $g_1$ be a peak of the carrier with first minimum $\ge(5b\sqrt b)^{-1/2}$
+(\leanname{exists_isPeak_carrierForm}, from Proposition~\ref{prop:p8-carrier}(2)), $c_P$ the
+matrix coefficient of the real Weil representation for the polynomial of the $\mathsf F_i$, and
+$F_0(h)=\int\carrier(g_1(h',1))\,c_P(h',h)\,m(h')\,dh'$ with a weight function $m$ as in
+Proposition~\ref{prop:p8-isolation}; then $F_0(1)=J\,\carrier(g_1)\,c_P(1,1)\ne0$,
+$J=\int\abs m^2$. For $g$ off the cusp, Proposition~\ref{prop:p8-kernel-approx} gives a datum
+whose kernel is within $(b^{20n_*})^{-1}(\norm{h'}\norm h)^{6n_*}\abs{c_P(1,1)}$ of $c_P$; the
+integral of $\carrier$ against this kernel is a combination of the $\mathsf F_i$
+(\leanname{exists_sum_choiceFn_eq_integral}), and the integral of the difference is bounded
+through $\abs{\carrier}\le2\abs{\carrier(g_1)}$. (2) Suppose $\bar F\ne0$. It is rapid of level
+$\Mlev\sqrt{-d}$ and holomorphic of weight \leanname{conjHolomorphicWeight j}, so it has a peak,
+and every peak $x$ has $\lambda_1(\Wsp{j},x)\ge(5b\cdot b^{23})^{-1/2}$
+(\leanref{IsPeak.le_firstMinimum}; \LOG). At each peak take $K=\sum_ic_i\mathsf F_i(x(\cdot,1))$
+from (1); the hypothesis and \leanref{reproducing_formula_modKernel}
+(\leanname{integral_mul_sum_choiceFn_eq_zero}) give the vanishing integral of
+Proposition~\ref{prop:p8-isolation} with $u=$ \leanname{conjHolomorphicWeight j}, $u'=$
+\leanname{kernelWeight j}, $K_0=F_0$, $\delta=2(b^{19n_*})^{-1}\abs{F_0(1)}$. Its conclusion
+$\abs{F_0(1)}\le(4b^{n_*}+1)\cdot2\,b^{-19n_*}\abs{F_0(1)}$ contradicts $F_0(1)\ne0$, as
+$b^{n_*}>10$ \LOG.
+\end{proof}
+
+\subsubsection*{The gluing map and the period lift}
+File \leanfile{GluingMaps}. Let $V^{\mathrm{spl}}_{j,\tw}$ be the divided splitting
+\leanname{splittingV j ϑ} of the index set of $\Vsp{j}$ into $\mathsf I''_j$ and $\mathsf
+I^{\circ}$ for the pair $O_{j,\tw}$, with $\mathsf a=\mathsf C$ \textup{(}its field
+\leanname{dividedEmb} is a chosen injection $\mathsf C\hookrightarrow\mathsf I''_j$\textup{)};
+$l_1(\tw)$ its denominator exponent; $L_{\tw,i}$ a divided lattice glued for $\Lambda$, chosen for
+the trivial twist and re-read for $\tw$ \textup{(}\leanname{glueLattice j ϑ i},
+$i=(\Lambda,i_2)$\textup{)}; $c''_j$ the number of Proposition~\ref{prop:p8-first}(2), fixed by
+choice \textup{(}\leanname{firstFactorScale j}\textup{)}; and
+$\varphi''_{\tw,i}(h)=\overline{c''_j\,\Upsilon_{\tw,i}(h)}$ the first factor. The space of tuples
+$\mathcal T_j$ \textup{(}\leanname{FormTuples j}\textup{)} is the Hilbert sum, over the pairs
+$(i,c)$ of an element of \leanname{ChoiceIndex j} and a class of \leanname{SecondFactorClasses}, of
+the space of vectors of weight $\mu^-_j$ on $\mathsf I^{\circ}$.
+
+\begin{definition}\sloppy\lean{Rows.glue}{New/OneLift/ComparisonOperator/GluingMaps}\label{def:p8-glue}
+For a lift index $j$ and a twist $\tw$, the \emph{gluing map} is the linear map
+$\mathrm{glue}_{j,\tw}:\mathcal T_j\to\mathcal A_{j,\tw}$,
+\[
+  \mathrm{glue}_{j,\tw}\,\zeta=\Mlev^{\,l_1(\tw)}\cdot\sum_{(i,c)}
+  \Sigma_{K_{\tw,\Lambda}}\Bigl(h\mapsto\text{\leanname{productForm}}\ L_{\tw,i}\ (h,g_c)\
+  \varphi''_{\tw,i}(h)\ \zeta(i,c)\Bigr),
+\]
+with $K_{\tw,\Lambda}$ the level of the row stabilizer of $w_\Lambda$ \textup{(}\leanname{gluingLevel
+j ϑ Λ}\textup{)} and $g_c$ the representative of the class $c$.
+\end{definition}
+
+\begin{choice}\sloppy\lean{Rows.twistFactor}{New/OneLift/ComparisonOperator/GluingMaps}
+\label{ch:p8-twistfactor}
+For each lift index $j$ fix a complex number $C_j$ and a function $\tw\mapsto c_{j,\tw}$ from twists
+to $\C$ with the two properties of \leanname{exists_mul_firstFactorPairing_eq}:
+$\abs{c_{j,\tw}}^2=C_j/\mathrm{hv}_j(\tw)$ for every $\tw$ \textup{(}in $\C$, with $z/0=0$\textup{)},
+and $c_{j,\tw}\cdot\Xi_{\tw,i}(g)=c''_j\cdot\mathsf F_i(g)$ for every $i$ and $g$, where
+$\Xi_{\tw,i}=$ \leanname{kernelClassSum} $O_{j,\tw}$ \leanname{(firstFactorChar ϑ j)}
+$w_\Lambda\ e\ \overline{\varphi''_{\tw,i}}$ \textup{(}\leanname{firstFactorPairing}\textup{)}.
+Existence is Theorem~\ref{thm:p8-third}. The statement does not say that $C_j\ne0$.
+\end{choice}
+
+\begin{definition}\sloppy\lean{Rows.periodLift}{New/OneLift/ComparisonOperator/GluingMaps}
+\label{def:p8-periodlift}
+The \emph{period lift} is $\Theta^{\circ}_j=c_{j,1}\cdot\mathrm{glue}_{j,1}^{*}\circ\Theta_{j,1}:
+\mathcal G_j\to\mathcal T_j$.
+\end{definition}
+
+\begin{theorem}\sloppy\lean{Rows.twistFactor_smul_adjoint_glue_comp}{New/OneLift/ComparisonOperator/GluingMaps}
+\leanalso{Rows.isOrthogonalToFalseLifts_glue_periodLift}{New/OneLift/ComparisonOperator/GluingMaps}
+\leanalso{Rows.periodLift_injective}{New/OneLift/ComparisonOperator/GluingMaps}
+\leanalso{Rows.twistFactor_ne_zero}{New/OneLift/ComparisonOperator/GluingMaps}
+\label{thm:p8-period}
+Let $j$ be a lift index.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every twist $\tw$: $c_{j,\tw}\cdot\mathrm{glue}_{j,\tw}^{*}\circ\Theta_{j,\tw}
+=\Theta^{\circ}_j$.
+\item For every twist $\tw$ and $y\in\mathcal G_j$, the form
+$\mathrm{glue}_{j,\tw}(\Theta^{\circ}_jy)$ is orthogonal to the false lifts for
+$(\ez,R_{j,\tw}^{\perp})$ in $\mathcal A_{j,\tw}$.
+\item $\Theta^{\circ}_j$ is injective.
+\item $c_{j,\tw}\ne0$ for every twist $\tw$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The inner product $\inner{\zeta}{\mathrm{glue}_{j,\tw}^*\Theta_{j,\tw}y}$ equals
+$\int y(g)\,\overline{\mathrm{desc}(\mathrm{glue}_{j,\tw}\zeta)(g)}\,dg$, the lift being adjoint to
+the descent (\leanname{inner_adjoint_glue_goodLift_eq_integral}). By
+Proposition~\ref{prop:p8-glued}(2) the conjugate of the descent of $\mathrm{glue}_{j,\tw}\zeta$ is
+a sum over $i$ and over $Y$ in the congruence group of translates by $k_Y$ of
+$\Mlev^{l_1}\mathrm{ws}(L_i)\cdot\Xi_{\tw,i}\cdot\inner{\zeta(i,\cdot)}{\theta^{\circ}}$; a good form
+is invariant under these translations, so with Choice~\ref{ch:p8-twistfactor}
+\begin{equation}\label{eq:p8-period}
+  c_{j,\tw}\,\inner{\zeta}{\mathrm{glue}_{j,\tw}^*\Theta_{j,\tw}y}=\sum_i\mathrm{gf}_{j,i}\int
+  y(g)\,\mathsf F_i(g)\,\inner{\zeta(i,\cdot)}{\theta^{\circ}(g,\cdot)}\,dg ,
+\end{equation}
+with $\mathrm{gf}_{j,i}=\Mlev^{l_1(1)}\,\mathrm{ws}(L_{1,i})\,\abs{\Gamma}\,c''_j\ne0$
+(\leanname{glueFactor}; all taken at the trivial twist). The right side does not involve $\tw$:
+this is (a). (b) For a false lift $\varphi$ at $w$ in $R_{j,\tw}^{\perp}$:
+$\inner{\varphi}{\mathrm{glue}_{j,\tw}\Theta^{\circ}_jy}=\inner{\mathrm{glue}_{j,\tw}^*\varphi}
+{\Theta^{\circ}_jy}$, which by \eqref{eq:p8-period} is a sum of integrals against the functions
+$\inner{(\mathrm{glue}_{j,\tw}^*\varphi)(i,\cdot)}{\theta^{\circ}}$; these vanish identically by
+Proposition~\ref{prop:p8-false-periods}(4) applied to the product forms with second factor a
+kernel vector (\leanname{thetaKernelPairing_adjoint_glue_eq_zero}). Its hypotheses hold for $\varphi$
+(\leanname{hyperplaneSum_apply_eq_zero} for the range of $\ez$,
+\leanname{normalizedDescent_eq_zero_of_mem_orthogonal} for the descent, the tame part at the
+places of $Q$, and $2r+2(r+9m+1)+3<r+t$). (c) If $\Theta^{\circ}_jy=0$, testing
+\eqref{eq:p8-period} at $\tw=1$ with tuples supported in one copy $i$ gives the hypothesis of
+Theorem~\ref{thm:p8-span}(2). (d) If $c_{j,\tw}=0$ then $\Theta^{\circ}_j=0$ by (a), so $\mathcal
+G_j=0$ by (c); but $\dim\mathcal G_j=\dimT\ne0$ (\leanref{targetDim_eq_finrank_goodForms_spaceW},
+\leanref{finrank_targetForms_ne_zero}).
+\end{proof}
+
+\begin{proposition}\sloppy\lean{Rows.glue_mem_integralForms}{New/OneLift/ComparisonOperator/GluingMaps}
+\leanalso{Rows.normSqAt_glue_le}{New/OneLift/ComparisonOperator/GluingMaps}
+\label{prop:p8-glue-size}
+Let $j$ be a lift index.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\tw$ be a twist, $\ell$ a prime coprime to $\NmQ$, $\iota:\C\to\Cp[\ell]$, and
+$\zeta\in\mathcal T_j$ such that for every $(i,c)$ the gauge at $\iota\circ\mathrm{conj}$, weight
+$(\mu_j^-,0)$, at the point $g_c$, of $\overline{\zeta(i,c)}$ is at most $1$
+\textup{(}\leanname{IsIntegralFormTuple ι ζ}\textup{)}. Then $\mathrm{glue}_{j,\tw}\zeta$ is
+integral at $\iota$.
+\item For $\zeta\in\mathcal T_j$ and every ring automorphism $\sigma$ of $\C$:
+$\nsq{\mathrm{glue}_{j,1}\zeta}{\sigma}\le\exp(2A_0)\cdot\sum_{(i,c)}$\leanname{weylNormSq}$
+(\sigma\circ\zeta(i,c))$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Proposition~\ref{prop:p8-glued}(3) with $M_0=\Mlev$: the factor
+$\abs{\Mlev}_\ell^{-l_1}$ is cancelled by the factor $\Mlev^{l_1}$ of the definition, the first
+factor has gauge $\le1$ by Proposition~\ref{prop:p8-first}(2), the second by hypothesis. (b)
+Proposition~\ref{prop:p8-first}(2)(ii) at $Q=\emptyset$ bounds the first factors by $e^{A_0}$; the
+numbers of classes, of pairs $(i,c)$ and the factor $\Mlev^{2l_1(1)}$ are bounded by a further
+$e^{A_0}$ (\leanname{M_pow_denominatorExponent_sq_mul_le_exp}; \LOG).
+\end{proof}
+
+\subsection{Periods of false lifts}\label{ssec:p8-periods}
+
+{\sloppy The three files of \leanfile{New/OneLift/FalseLifts}: \leanfile{BottomOfTower}
+(1491 lines), \leanfile{HyperbolicPlaneStep} (479), \leanfile{PeriodsOfFalseLifts} (768).\par}
+\noindent The idea: a false lift has vanishing
+descent to $W$; the vanishing propagates up the tower $W\oplus\mathbb H^{\mathsf N}$, because the
+Hecke polynomial equation at one split place has a root too small for a bounded non-zero function;
+and the vanishing of the descents to $W\oplus\mathbb H^{\mathsf N}$ gives the vanishing of the theta
+periods along $G_f(\mathsf l)$ for a splitting $\mathsf n=\mathsf N\sqcup\mathsf l$. The head note
+says \notread{that the statement is known in the form that vanishing of lifts in a theta tower
+kills theta periods on a subgroup}.
+
+Recall (\leanref{DescentsVanish}): for spaces $W$, $V$, a character $a$, a set $A$ of finite
+places and a function $Y$ on the group of $V$, \leanname{DescentsVanish W V a A Y} says that the
+lift of $Y$ to the group of $W$ by the kernel with characters $(a,1)$ vanishes for every datum
+fixed by \leanname{projOn A}. For a descent pair $O$ and $y\in\mathcal A_O$:
+\leanname{O.HyperplaneSumsAnnihilate y} says that for every chosen index $i$ and every family of
+row vectors $l_{i'}\in\Fw[w_{i'}]^{\mathsf r}$ with $l_i\ne0$, the tensor over the chosen indices of
+the elements \leanname{hyperplaneSum ψ l} of the group algebras annihilates $y$; and for a linear
+functional $u$ on value vectors and a polynomial $P$, \leanname{BlockDescentVanishes u P y} says
+that the lift of the conjugate matrix coefficient $\overline{u\circ y}$ by the datum
+$v_P\otimes\Psi_{\mathrm{bl}}\otimes\mathrm{vac}$ \textup{(}$\Psi_{\mathrm{bl}}=$
+\leanname{O.blockDatum}\textup{)} vanishes.
+
+\begin{theorem}\sloppy\lean{DescentPair.descentsVanish_of_hyperplaneSumsAnnihilate}{New/OneLift/FalseLifts/BottomOfTower}
+\label{thm:p8-bottom}
+Let $O$ be a descent pair, $u$ a linear functional on the vectors of weight
+\leanname{O.columnCount}, and $y\in\mathcal A_O$. Assume: the tame part of $O$ is non-trivial at
+every twist place; \leanname{O.HyperplaneSumsAnnihilate y}; and
+\leanname{BlockDescentVanishes u P y} for every polynomial $P$ in the variables indexed by
+$(\tau,\mathsf n,\mathsf r)$. Then
+\leanname{DescentsVanish O.W} $I_{\mathsf n}$ $\nu_W$ $S_O^{\,c}$ holds for the function
+$\overline{u\circ y}$ \textup{(}\leanname{star (algFormCoeff 1 u y)}\textup{)}.
+\end{theorem}
+
+\begin{proof}
+By \leanname{DescentsVanish.of_schrodingerOp} it suffices to treat the data
+$v_P\otimes\Psi\otimes\mathrm{vac}$ with $\Psi$ the indicator of a class modulo $i!$, $i$ large, at
+the places of $S_O$. For a class with an integral block ratio at every index the lift is a
+translate of a block descent; for the others the hyperplane sums and the non-triviality of the
+tame part at the twist places give $0$.
+\end{proof}
+
+\begin{proposition}\sloppy\lean{SiegelWeil.eq_zero_of_heckePolyOp_eq_zero}{New/OneLift/FalseLifts/HyperbolicPlaneStep}
+\leanalso{SiegelWeil.descentsVanish_add_planes}{New/OneLift/FalseLifts/HyperbolicPlaneStep}
+\label{prop:p8-planes}
+\begin{enumerate}
+\item \textup{(}Without \leanname{WeilData E}.\textup{)} Let $t$ be signs on $\mathsf m$, $F$ a
+complex function on $G(t)$, $w$ a finite place with $\bar w\ne w$ and $X\in\C$. If $F$ is spherical
+at $w$ for right translation, \leanname{heckePolyOp} at $w$ and $X$ kills $F$,
+$q_w^{\abs{\mathsf m}+1}\abs X\le1$, and $\abs F$ is bounded, then $F=0$.
+\item Let $W,W',V$ be spaces on $\mathsf r,\mathsf m,\mathsf n$ with signs $s,t,1$; $A$ a set of
+finite places disjoint from its conjugate; $a$ an automorphic character; $Y$ an automorphic function
+on the group of $V$ with \leanname{DescentsVanish W V a} $(A\cup\bar A)^c$ $Y$; and $\mathcal D$ a
+splitting of $W'$ as $W$ plus hyperbolic planes indexed by $\mathsf p$
+\textup{(}\leanname{W'.Splitting W p}, base adapted\textup{)}. Let $w$ be a finite place with
+$\bar w\ne w$, $w\notin A\cup\bar A$, such that the base change of $a$ is unramified at $\bar w$, $Y$
+is spherical at $w$, and $X\in\C$ satisfies
+$\abs X=\bigl(\sqrt{q_w}^{\,\abs{\mathsf r}}\,q_w^{\abs{\mathsf n}-\abs{\mathsf r}-1}\bigr)^{-1}$ and
+\leanname{heckePolyOp} at $w$ and $X$ kills $Y$. If $2\abs{\mathsf r}+2\abs{\mathsf
+p}+3<\abs{\mathsf n}$, then \leanname{DescentsVanish W' V} $(a\,\upsilon^{\abs{\mathsf p}})$
+$(A\cup\bar A)^c$ $Y$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The equation reads $\sum_{\mathsf U}c_{\mathsf U}(X)F(g\gamma_{\mathsf U})=0$ over the
+subspaces $\mathsf U$ of $\Fw^{\mathsf m}$, with $c_0=1$ and $\sum_{\mathsf U}\abs{c_{\mathsf
+U}(X)}=\prod_{l<\abs{\mathsf m}}(1+q_w^l\abs X)<2$ by the $q$-binomial theorem; a maximum principle
+(\leanname{SiegelWeil.maximum_principle}) gives $F=0$. (2) Induction on $\abs{\mathsf p}$. In the
+step, the lift $F$ of $Y$ to $W\oplus\mathbb H^{l+1}$ is bounded by the induction hypothesis; by
+the transfer of Hecke operators through the lift (\leanname{lift_swap_heckePolyOp}) a non-zero
+multiple of \leanname{heckePolyOp} at a point $X'$ with $\abs{X'}=\sqrt{q_w}^{\,k}\abs X$,
+$k=\abs{\mathsf n}-\abs{\mathsf m}$, kills $F$, and the rank inequality makes $X'$ small enough for
+(1).
+\end{proof}
+
+\begin{notation}\label{not:p8-FL}
+For a descent pair $O$ with $\mathsf r$ nonempty, a family $\mathbf l$ of integer vectors on $\mathsf r$ \textup{(}Lean \leanname{l₀}\textup{)},
+a form $\Xi\in\mathcal A_O$ and an index type $\mathsf N$, the hypotheses \textup{(FL)} are:
+\textup{(i)} \leanname{O.FitsParams} $\mathbf l$; \textup{(ii)} the tame part of $O$ is non-trivial at every
+twist place; \textup{(iii)} \leanname{O.HyperplaneSumsAnnihilate Ξ}; \textup{(iv)} the descent of
+$\Xi$ is $0$; \textup{(v)} there is $w$ split off the level of $O$ with $H_w(X_*(w))\Xi=0$;
+\textup{(vi)} $2\abs{\mathsf r}+2\abs{\mathsf N}+3<\abs{\mathsf n}$. The hypotheses \textup{(EQ)}
+are: a bijection $\varepsilon:\mathsf N\oplus\mathsf l\simeq\mathsf n$, column counts $\varkappa$
+and a conjugate-linear map $C$ from vectors of weight $\varkappa$ on $\mathsf l$ to vectors of
+weight \leanname{O.columnCount} on $\mathsf n$ that intertwines the conjugate Weyl representations
+of $G_\infty(1_{\mathsf l})$ and of its image under the block embedding $y\mapsto\mathrm{diag}_
+\varepsilon(1,y)$ \textup{(}weights $(\varkappa,0)$ and
+\textup{(}\leanname{O.columnCount}, \leanname{O.detExp}\textup{))}.
+\end{notation}
+
+\begin{proposition}\sloppy\lean{Rows.descentsVanish_hyperbolicSum}{New/OneLift/FalseLifts/PeriodsOfFalseLifts}
+\leanalso{Rows.stdClassSum_gramForm_eq_zero}{New/OneLift/FalseLifts/PeriodsOfFalseLifts}
+\leanalso{Rows.stdClassSum_gramForm_eq_zero_of_rank_one}{New/OneLift/FalseLifts/PeriodsOfFalseLifts}
+\leanalso{Rows.DividedSplitting.stdClassSum_inner_productForm_eq_zero}{New/OneLift/FalseLifts/PeriodsOfFalseLifts}
+\label{prop:p8-false-periods}
+Let $O$ be a descent pair.
+\begin{enumerate}
+\item Assume \textup{(FL)} for $\Xi$, $\mathsf N$. Then for every vector $\zeta$ of weight
+\leanname{O.columnCount}: \leanname{DescentsVanish} $(\mathbb H^{\mathsf N}\oplus W)$ $I_{\mathsf
+n}$ $(\nu_W\upsilon^{\abs{\mathsf N}})$ $S_O^{\,c}$ holds for the conjugate of the coefficient
+$g\mapsto\inner{\zeta}{\Xi(g)}_{\mathrm{Gram}}$ of $\Xi$.
+\item Assume \textup{(FL)} for $\Xi$, $\mathsf N$ and \textup{(EQ)} for $\varepsilon,\varkappa,C$.
+Let $\vartheta_0$ be a function on $G_f(\mathsf l)$ with values in vectors of weight $\varkappa$
+such that for every coordinate $j$ there are $c\in\C$, $g\in G(O.\mathrm{signs})$, an automorphic
+character $b$ and a datum $\varphi$ for $\Hom(W,I_{\mathsf l})$ fixed by
+\leanname{projOn} $S_O^{\,c}$ with: for all $u\in G_\infty(1_{\mathsf l})$, $h\in G_f(\mathsf l)$,
+the $j$-th coordinate of $u^{-1}\cdot\vartheta_0(h)$ \textup{(}conjugate Weyl representation of
+weight $(\varkappa,0)$\textup{)} is $c$ times the conjugate of the theta function of $\varphi$ for
+the characters $(\nu_W,b)$ at $(g,(u,h))$. Let $h_1\in G_f(\mathsf N)$ be arbitrary, let $x\in G_f(\mathsf n)$ be
+supported at the places of $O$ and their conjugates \textup{(}\leanname{supportedOn n O.places}; no condition on $h_1$\textup{)}, and
+$F(h)=\inner{C(\vartheta_0(h))}{\Xi(\mathrm{diag}_\varepsilon(h_1,h)\,x)}_{\mathrm{Gram}}$. Then
+$F$ is left invariant under the rational points of $I_{\mathsf l}$, and $\Sigma_KF=0$ for every
+level $K\subseteq G_f(\mathsf l)$ that stabilizes $F$ on the right.
+\item Let $\mathsf r$ be the one-point type, \leanname{O.FitsParams} $\mathbf l$ for some $\mathbf l$, the tame
+part of $O$ non-trivial at every chosen and every twist place, $w$ split off the level of $O$,
+$\Xi\in\mathrm{FL}_w(e_{\mathrm{un}},\ker O.\mathrm{normalizedDescent})$, $2\abs{\mathsf
+N}+5<\abs{\mathsf n}$, and \textup{(EQ)}. Then the conclusion of \textup{(2)} holds, for
+$\vartheta_0$, $h_1$, $x$ as in \textup{(2)} \textup{(}$h_1$ arbitrary, $x$ supported at the
+places of $O$ and their conjugates\textup{)}.
+\item Let $z:\mathsf r\hookrightarrow\mathsf l$, $V$ a divided splitting
+\textup{(}\leanname{DividedSplitting N l a O z}\textup{)}, and assume \textup{(FL)} for $\Xi$,
+$\mathsf N$. Let $\varpi_2\ne0$ be an integer of $E$ that generates the ideal of
+\leanname{O.chosenModulusSq}, $L$ a divided lattice, $x\in G_f(\mathsf N)$, $y$ a vector of weight
+$\mu^+$ on $\mathsf N$, $b$ an automorphic character, $\Psi$ a function on $\mathsf
+l\times\mathsf r$ matrices over $R_2$ and $g\in G(O.\mathrm{signs})$. Then
+\[
+  \Sigma_{K(\varpi_2)}\Bigl(h\mapsto\bigl\langle\text{\leanname{V.productForm L (x, h) y}}\
+  \overline{\mathrm{kv}(h)},\ \Xi\bigr\rangle\Bigr)=0,
+\]
+$K(\varpi_2)$ the principal level of $\varpi_2$ in $G_f(\mathsf l)$ and $\mathrm{kv}(h)$ the
+kernel vector \leanname{kernelVector O b O.chosenModulusSq Ψ μ⁻ g h}, the vector of conjugates of
+the theta kernels $\theta^{W,I_{\mathsf l}}_{\nu_W,b}[\varpi^2;\Psi,P_i](g,h)$ for the basis
+polynomials $P_i$ of weight $\mu^-$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For the highest vector $\zeta_0$, Theorem~\ref{thm:p8-bottom} with (i)--(iv) gives the
+vanishing for $W$ \textup{(}(i) and (iv) enter through
+\leanname{lift_polyVector_blockDatum_eq_zero}\textup{)}; (v) passes to the coefficient with the conjugate root, of absolute value
+$(\sqrt{q_w}^{\abs{\mathsf r}}q_w^{\abs{\mathsf n}-\abs{\mathsf r}-1})^{-1}$; then
+Proposition~\ref{prop:p8-planes}(2) with (vi). A general $\zeta$ is a combination of translates of
+$\zeta_0$ by real points. (2) By \textup{(EQ)}, $F$ is a combination of products $F_j$ of a
+conjugate theta function on $(W,I_{\mathsf l})$ and a coefficient of $\Xi$ along
+$\mathrm{diag}_\varepsilon(h_1,\cdot)x$; the integral of $F_j$ over the quotient of $G(1_{\mathsf
+l})$ is a value of a descent of the coefficient to $\mathbb H^{\mathsf N}\oplus W$, zero by (1);
+and the integral over the definite group is the class sum divided by an index. (3) The membership
+in the false lifts gives (iii) (on a line the range of $e_{\mathrm{un}}$ is killed by the
+hyperplane sums), (iv) and (v). (4) $C(\zeta)=$ \leanname{cartanProduct V.ε 1 y (star ζ)}
+satisfies \textup{(EQ)} for $\varkappa=\mu^-$, and \leanname{Rows.inner_classForm} writes the
+summand as a Gram pairing at $\mathrm{diag}(x,h)\gamma_L$; apply the form of (2) for kernel
+vectors.\end{proof}
+The file has a variant of \textup{(2)} for point forms,
+\leanname{Rows.stdClassSum_period_eq_zero} \textup{(}under \textup{(FL)}, \textup{(EQ)} and
+invariance of the datum and of the matrices $Y_i$ under the level\textup{)}, used for
+Theorem~\ref{thm:p8-testform}.
+
+\subsection{Hecke \texorpdfstring{$L$}{L}-values as squared norms}\label{ssec:p8-hecke}
+
+{\sloppy Files in \leanfile{New/OneLift/HeckeValues}: \leanfile{CharacterLift} (818 lines),
+\leanfile{CharacterLiftNorm} (600), \leanfile{TwistedRatio} (442),
+\leanfile{AlgebraicPartIntegrality} (391), \leanfile{AlgebraicPartSize} (525),
+\leanfile{CentralAction} (348), \leanfile{TwistedValueHeights} (1091), \leanfile{PeriodAtOne}
+(300).\par}
+\noindent The idea: the theta lift of a character of $\Un(1)$ to a definite $\Un(2z)$ has squared norm a
+multiple of the partial Hecke $L$-value at $z$, so the ratio of a pair is a quotient of squared
+norms. The $\ell$-adic size of the twisted norm is bounded below by a test form whose pairing with
+the lift is large, and above through the denominator of the projection to the line of the lift.
+
+\begin{definition}\sloppy\lean{LValueData}{New/OneLift/HeckeValues/CharacterLift}
+\leanalso{LValueData.trivialLift}{New/OneLift/HeckeValues/CharacterLift}\label{def:p8-lvalue}
+\emph{Lift data} $X$ for $E$ and $\mathsf n$ consist of level places of $E$, a natural number
+$\rho_\tau$ \textup{(}\leanname{rowLength}\textup{)} for each infinite place, an automorphic
+character $\mu$ with tame part $\psi$ of weight $\tau\mapsto-(\rho_\tau+\floor{\abs{\mathsf n}/2})$,
+with $1<\abs{\mathsf n}$ and $\psi_w=1$ off the level places. Its descent pair $O_X$ has $W$ the
+standard line, $\mu^+$ one row of length $\rho_\tau$, $\mu^-=0$. The \emph{kernel form}
+$K_X(g)\in\mathcal A_{O_X}$, $g\in G_f(1)$, has as values the vectors of jets
+\textup{(}\leanname{schurJet} of \leanname{jetSeries}\textup{)} of the datum
+\leanname{O_X.blockDatum} moved by $(g,h)$, and
+\[
+  \mathrm{tl}(X)=\Sigma_{K_X}\bigl(g\mapsto K_X(g)\bigr)\in\mathcal A_{O_X},
+\]
+$K_X$ the level of $G_f(1)$ that is trivial at the chosen places \textup{(}\leanname{X.chosenLevel}\textup{)}.
+\end{definition}
+
+\begin{theorem}\sloppy\lean{LValueData.map_trivialLift}{New/OneLift/HeckeValues/CharacterLift}
+\label{thm:p8-galois}
+Let $\Par$ be parameters, $s$ a natural number, $E=\Par.E(s)$, $\mathsf n$ an index type, $S$ level
+places of $E$ without twist places, and $\sigma\in\Gal(\C/\fK)$. There exist $t_0,c_{\mathrm S}\in\C$ and a
+norm-one idele $u$ of $E$ with $\abs{t_0}=(\sqrt{\bigOm})^{-1}$, $c_{\mathrm S}\ne0$, such that for all lift
+data $X$ for $E$, $\mathsf n$ with level places $S$, every permutation $e$ of the infinite places,
+automorphic character $\mu'$, family $\psi'$ of residue characters and natural number $m_0$ such
+that $\mu'$ has weight $\tau\mapsto-(\rho_{e^{-1}\tau}+\floor{\abs{\mathsf n}/2})$ and tame part
+$\psi'$, $\psi'_w=1$ off the places of $X$, $\abs{\mathsf n}=2m_0$, \leanname{placePerm s σ}
+$=e$, and $\mu'(v)=\sigma(\mu(v))$ for all norm-one ideles $v$ with archimedean component $1$:
+with $Y$ the lift data $(S,\rho\circ e^{-1},\mu',\psi')$, $D_X=\sum_\tau\rho_\tau$, for all
+$h\in G_f(\mathsf n)$ and all coordinates $i$
+\[
+  \sigma\Bigl(\bigl(\mathrm{js}^{D_X}\cdot\mathrm{tl}(X)\bigr)(h)_i\Bigr)
+   =t_0^{D_X}\cdot\bigl(c_{\mathrm S}\cdot\nu_V^{Y}(u)\bigr)\cdot\mathrm{mr}_\sigma(h)\cdot
+   \mathrm{tl}(Y)(h)_{i\circ e^{-1}},
+\]
+where $\mathrm{js}$ is the jet scale \leanname{P.jetScale s}, $\nu_V^Y$ the character
+\leanname{charV} of $O_Y$ and $\mathrm{mr}_\sigma(h)$ the number \leanname{multiplierRatio σ} at
+the finite part of the image of $(1,1,h)$ in the group of $\Hom$.
+\end{theorem}
+
+\begin{proof}
+\leanref{Parameters.exists_isJetConjugation} gives $t_0$ and an operator on data that conjugates
+jets, and the Galois law for Schr\"odinger operators (\leanname{exists_map_schrodingerOp}) gives
+$c_{\mathrm S}$ and an idele $z$, $u=\det(z^{-1})$. For each $g\in G_f(1)$ the identity for kernel forms
+follows from these (\leanname{LValueData.map_pairWeilFinite_blockDatum}); both lifts are class sums
+at the same level, and $\sigma$ commutes with class sums.
+\end{proof}
+
+\begin{theorem}\sloppy\lean{LValueData.inner_thetaLift_constForm_self}{New/OneLift/HeckeValues/CharacterLiftNorm}
+\leanalso{LValueData.inner_trivialLift_self_eq_L}{New/OneLift/HeckeValues/CharacterLiftNorm}
+\label{thm:p8-norm}
+Let $X$ be lift data for $E$, $\mathsf n$; let $\mathrm{vol}_1,\mathrm{vol}_{\mathsf n}$ be the
+total masses of the quotient measures of $I_1$ and $I_{\mathsf n}$, $\varkappa_X$ the weight
+\leanname{O_X.columnCount}, $d_X$ the number of elements of its basis \leanname{WeylIndex n ϰ_X},
+and $\mathrm{hk}_X=$ \leanname{hookNumber ϰ_X (rankAt fun _ ↦ n)}.
+\begin{enumerate}
+\item If $2<\abs{\mathsf n}$, the theta lift $\Theta1$ of the constant form $1$ on the line
+\textup{(}\leanname{O_X.thetaLift} of \leanname{X.constForm}\textup{)} satisfies
+\[
+  \inner{\Theta1}{\Theta1}=\frac{\mathrm{vol}_1\cdot\mathrm{vol}_{\mathsf n}}{[K_0(1):K_X]}\cdot
+  d_X\cdot\mathrm{hk}_X\cdot\mathrm{ri}_X\cdot\mathrm{bms}(X)\cdot
+  \mathrm{vsum}\bigl(1,\abs{\mathsf n},\nu_V,S_{O_X}^{\,c}\bigr),
+\]
+with $[K_0(1):K_X]=$ \leanname{stdLevelIndex X.chosenLevel}, $\mathrm{ri}_X$ the index
+\textup{(}\leanname{relIndex}\textup{)} in $K_0(\mathsf n)$ of the level of
+\leanname{descentResidueLevel} of $O_X$, $\mathrm{bms}(X)=$ \leanname{X.blockMeanSquare} and $\mathrm{vsum}=$
+\leanname{vacuumSum}.
+\item If $2k=\abs{\mathsf n}$ with $1<k$, put $C=\mathrm{vol}_{\mathsf
+n}\cdot\mathrm{vol}_1/$\leanname{eulerProd placeSign}$(\floor{\abs{\mathsf n}/2})$. Then $C\ne0$
+and
+\[
+  \inner{\mathrm{tl}(X)}{\mathrm{tl}(X)}=C\cdot\prod_{i\ \mathrm{chosen}}(q_{w_i}-1)\cdot
+  \mathrm{hk}_X\cdot d_X\cdot L^{S_X}(k,\mu^{-1})\cdot\Bigl(\prod_{i\ \mathrm{twist}}q_{w_i}
+  \Bigr)^{\abs{\mathsf n}-1},
+\]
+where $L^{S_X}(\cdot,\mu^{-1})$ is \leanname{X.u1Char⁻¹.L X.places}, the $L$-function of the base
+change of $\mu^{-1}$ without the factors at the places of $X$, and the two products are natural
+numbers \textup{(}truncated subtraction\textup{)} read in $\C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \leanref{IsSharp.petersson_lift_eq_integral}, applicable as the block datum is sharp and
+$2\cdot1<\abs{\mathsf n}$, writes the Petersson norm of the lift of $1$ as
+$\mathrm{vol}_{\mathsf n}$ times an integral over $G(1)$ of a Fock matrix coefficient against the
+Rallis series of $1$, which is the constant \leanname{vacuumSum}; the remaining integral is
+evaluated by Schur orthogonality (\leanname{LValueData.integral_fockInner_realPairWeil}), giving
+$d_X$, $\mathrm{hk}_X$ and the block mass. (2) $\mathrm{tl}(X)$ is a multiple of $\Theta1$
+(\leanname{LValueData.trivialLift_eq_smul_thetaLift}); \leanref{vacuumSum_eq_L_div_eulerProd}
+writes the vacuum sum as $L^{S_X}(k,\mu^{-1})$ divided by an Euler product; the indices, the mean
+square and the omitted Euler factors combine to the stated products.
+\end{proof}
+
+\smallskip
+For the data $\Dat$, a pair $p=(\nu,z)$ with $\nu$ of weight $-c$ \textup{(\leanref{Data.CriticalPair})}
+and an index type $\mathsf n$ with $\abs{\mathsf n}=2z$, $2\le z$ \textup{(}\leanname{p.HasLiftRank
+n}\textup{)}, and a tame character $\tw$ with modulus $Q$: $X_{p,\tw}$ is the lift data with level
+places those of $\tw$, $\rho_\tau=c_\tau-z$, character $\nu\tw$
+\textup{(}\leanname{p.lValueData}\textup{)};
+$\varphi_{p,\tw}=\bigl(\mathrm{vs}^{\abs{\mathsf n}}(\bar\pi\cdot\mathrm{js})^{J}\bigr)\cdot
+\mathrm{tl}(X_{p,\tw})$ with $J=\sum_\tau(c_\tau-z)$, $\mathrm{vs}$, $\mathrm{js}$ the vacuum and
+jet scales and $\bar\pi$ the complex conjugate of \leanname{D.piMBar} read in $\C$ \textup{(}\leanname{CriticalPair.trivialLift}\textup{)};
+$\mathrm{alg}_p(\tw)=\norm{\varphi_{p,\tw}}^2/(\NmQ)^{\abs{\mathsf n}-1}$
+\textup{(}\leanname{algPart}\textup{)}; $\mathrm{db}_p=\Mlev^{2f\cdot(2z)}(\Mlev d)^{J}$
+\textup{(}\leanname{denomBound}\textup{)}; and
+$L^{\mathrm{int}}_p(\tw)=(\mathrm{cgo}\cdot\mathrm{db}_p^2)\cdot\mathrm{alg}_p(\tw)$
+\textup{(}\leanname{integralAlgebraicPart}\textup{)}. The pair has an \emph{empty row} on $\mathsf
+n$ if moreover $c_\tau=z$ for all $\tau$ \textup{(}\leanname{HasEmptyRow}\textup{)}. For a main
+pair the index type is \leanname{RankOneIndex z} $=(\{1..12\}\oplus\{1..4\}\oplus\{1..4\})\oplus
+\{1..2z-20\}$.
+
+\begin{theorem}\sloppy\lean{Data.CriticalPair.ratio_eq_algPart_div}{New/OneLift/HeckeValues/TwistedRatio}
+\leanalso{Data.CriticalPair.lValueProd_eq_mul_prod_ratio_sq}{New/OneLift/HeckeValues/TwistedRatio}
+\label{thm:p8-ratio-alg}
+Let $p$ be a pair.
+\begin{enumerate}
+\item If $p$ has lift rank on $\mathsf n$, then for every tame character $\tw$ the ratio of $p$ at
+$\tw$ \textup{(}sign $1$; \leanref{Data.CriticalPair.ratio}\textup{)} equals
+$\mathrm{alg}_p(\tw)/\mathrm{alg}_p(1)$.
+\item For a sign $s$ and a tame character $\tw$ with modulus $Q$, in $\C$:
+\[
+  \mathrm{lv}\bigl(S_M\cup Q,(\nu\tw^{s})^{-1},z\bigr)=(\NmQ)^{z^2}\cdot\Bigl(
+  \mathrm{lv}\bigl(S_M,\nu^{-1},z\bigr)\cdot\prod_{z'=1}^{z}\bigl(
+  p_{z'}.\mathrm{ratio}(\tw,s)\bigr)^{2}\Bigr),
+\]
+$\mathrm{lv}=$ \leanname{lValueProd} and $p_{z'}$ the pair \leanname{p.lowerPoint z'}.
+\end{enumerate}
+\end{theorem}
+% G044.103 was marked INFERRED for the casts of lValueProd (real) and normQ (natural) to C; the
+% identity is stated in C as the Lean text elaborates it.
+
+\begin{proof}
+(1) By Theorem~\ref{thm:p8-norm}(2) there is $A\ne0$, the same for all $\tw$, with
+$\mathrm{alg}_p(\tw)=A\cdot L^{S_M\cup Q}(z,(\nu\tw)^{-1})$
+(\leanname{exists_ne_zero_algPart_eq_mul_L}, which is stated with $L^{S_M\cup Q}(z,\nu\tw)$;
+the two $L$-values agree by \leanname{L_inv_mul}. The factor $(\NmQ)^{\abs{\mathsf n}-1}$ cancels, the
+other factors do not depend on $\tw$); the quotient is positive, hence equal to its absolute value.
+(2) Unfold \leanname{lValueProd} and the ratios at the points $z'\le z$; the norms of the places of
+$Q$ give the power of $\NmQ$.
+\end{proof}
+
+\begin{proposition}\sloppy\lean{Data.CriticalPair.denomBound_smul_trivialLift_mem_integralForms}{New/OneLift/HeckeValues/AlgebraicPartIntegrality}
+\leanalso{Data.CriticalPair.isIntegralMeasure_integralAlgebraicPart}{New/OneLift/HeckeValues/AlgebraicPartIntegrality}
+\leanalso{Data.CriticalPair.norm_map_integralAlgebraicPart_le}{New/OneLift/HeckeValues/AlgebraicPartSize}
+\leanalso{Data.heightLe_norm_trivialLift_sq}{New/OneLift/HeckeValues/AlgebraicPartSize}
+\label{prop:p8-algpart}
+Let $p$ be a pair with lift rank on $\mathsf n$ and $\tw$ a tame character with modulus $Q$.
+\begin{enumerate}
+\item For every prime $\ell$ coprime to $\NmQ$ and every $\iota:\C\to\Cp[\ell]$, the form
+$\mathrm{db}_p\cdot\varphi_{p,\tw}$ is integral at $\iota$.
+\item There are a finite family of norm-one ideles $u_a$ of $\fE$ and complex numbers $c_a$,
+integral at every prime not dividing $\NmQ$ \textup{(}\leanname{Seesaw.integralAway}\textup{)},
+such that $L^{\mathrm{int}}_p(\tw')=\sum_ac_a\,\tw'(u_a)$ for every tame character $\tw'$ with the
+same modulus $Q$ \textup{(}\leanname{ϑ.IsIntegralMeasure}\textup{)}.
+\item If $p$ has an empty row on $\mathsf n$, then
+$\abs{\sigma(L^{\mathrm{int}}_p(1))}\le\exp(x^{34})$ for every ring automorphism $\sigma$ of $\C$.
+\item If $p$ is a main pair for a natural number $j$, the constant family
+$\io\mapsto\norm{\varphi_{p,1}}^2$ has height at most $\mathcal B-\sum_\tau\sinf(\wt(\tau))$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The values of the lift are finite sums of point kernels, of gauge $\le1$ after the factor
+$\mathrm{db}_p$. (2) The squared norm of the class sum is a double sum over classes of pairings of
+kernel forms, in which $\tw'$ enters through its values at quotients of the points; (1) gives the
+integrality of the coefficients. (3) The Gram norms of the conjugates of the point kernels are
+bounded (\leanname{sqrt_weylNormSq_pointKernel_le}); the result is at most $\exp(x^{34})$ \LOG.
+(4) Let $q$ be a pair with empty row on the same index type. By Theorem~\ref{thm:p8-galois} the
+logarithms of the conjugates over $\fK$ of the two squared norms differ by
+$\sum_\tau\sinf(c_\tau-z)\ge\sum_\tau\sinf(\wt(\tau))$ up to $8f$; so the conjugates of
+$L^{\mathrm{int}}_q(1)/\norm{\varphi_{p,1}}^2$ have logarithm at most
+$x^{33}+8f-\sum_\tau\sinf(\wt(\tau))\le\mathcal B-\sum_\tau\sinf(\wt(\tau))$ \LOG, and its product
+with $\norm{\varphi_{p,1}}^2$ has $\iota$-norm $\le1$; conclude by \leanname{HeightLe.of_mul_le}.
+\end{proof}
+
+\begin{proposition}\sloppy\lean{Selmer.DenominatorLe.norm_inner_starProjection_le}{New/OneLift/HeckeValues/CentralAction}
+\label{prop:p8-central}
+Let $Y$ be lift data for $\fE$ and $\mathsf n$, $\ell$ a prime, $\iota:\C\simeq\Qlbar$ and
+$\beta\in\R$. Assume \leanname{Selmer.DenominatorLe ι} $O_Y$ $e_{\mathrm{un}}$
+$(\C\cdot\mathrm{tl}(Y))$ $\beta$; that the stabilizers \leanname{classAut} of all points of
+$G_f(1)$ at the level $K_Y$ are trivial; and let $\Xi,\Xi'$ be test forms at $\ell$ for $O_Y$.
+Then, with $\mathrm{pr}$ the orthogonal projection to the line $\C\cdot\mathrm{tl}(Y)$ and $N_Y$
+the number of classes of $G_f(1)$ at the level $K_Y$,
+\[
+  \norm{\iota\inner{\mathrm{pr}\,\Xi}{\mathrm{pr}\,\Xi'}}\le\exp\bigl(\beta+v_\ell(N_Y)\log\ell\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+The finite points of $\Un(1)$ act on $\mathcal A_{O_Y}$ through scalar matrices, preserving
+integrality and the line of the lift. The sum $\Xi''$ of the translates of $\Xi'$ by integral
+representatives of the classes is integral, orthogonal to the false lifts for the complement of
+the line, and $\mathrm{pr}\,\Xi''=N_Y\,\mathrm{pr}\,\Xi'$. On a line, $\Lambda$ is a scalar
+$\lambda$ with $\norm{\iota\lambda}\ge e^{-\beta}$; (b) of Definition~\ref{def:p8-denominator} for
+$\Xi''$ and $y'=\Xi$ gives $\norm{\iota(N_Y\inner{\Xi}{\mathrm{pr}\,\Xi'})}\le e^{\beta}$, and
+$\norm{\iota N_Y}=\ell^{-v_\ell(N_Y)}$.
+\end{proof}
+
+\begin{theorem}\sloppy\lean{Data.exists_isTestForm_le_norm_inner_trivialLift}{New/OneLift/HeckeValues/TwistedValueHeights}
+\label{thm:p8-testform}
+Let $j$ be a lift index, $p$ a main pair for $j$ and $q_2$ a pair with empty row on $\{1..4\}$.
+There exists $c_0\in\C$, $c_0\ne0$, with $\abs{\sigma c_0}\le\exp\bigl(f\,m/k\cdot b+3x^{34}\bigr)$
+for every ring automorphism $\sigma$ of $\C$, such that for every prime $\ell$, every
+$\iota:\C\to\Cp[\ell]$ and every twist $\tw$ with $\ell$ coprime to $\NmQ$ there exists a test form
+$\Xi$ at $\ell$ for the descent pair of $X_{p,\tw}$ \textup{(}index type
+\leanname{RankOneIndex z}\textup{)} with
+\[
+  \norm{\iota\bigl(c_0\cdot q_2.\mathrm{ratio}(\tw)\bigr)}\cdot\ell^{-\locF[\ell]}\le
+  \norm{\iota\inner{\Xi}{\varphi_{p,\tw}}}\qquad(\text{a real power of }\ell).
+\]
+\end{theorem}
+
+\begin{proof}
+The index set has blocks of sizes $12$, $4$, $4$, $2z-20$. On the first, the sharpness statement
+\leanref{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff} for $\tau\mapsto c_\tau-z$ (in
+$[\wt(\tau),\wt(\tau)+x^{42}]$ for a main pair) gives $t_0\ne0$ with
+$\abs{\sigma t_0}\le\exp(fmb/k)$ and, for each $\iota$, a Taylor coefficient of a theta series in
+twelve variables of $\iota$-norm at least $\ell^{-\locF[\ell]}$ after division by $t_0$. $\Xi$ is a
+class sum of point forms weighted by an untwisted lift from $\Un(1)$; it is a test form because
+its values are integral and the periods of false lifts along the blocks vanish
+(Proposition~\ref{prop:p8-false-periods}(3) and the variant for point forms). Its pairing with
+the kernel form of $X_{p,\tw}$ factors into four theta kernels: the Taylor coefficient, the lift
+of $q_2$ twisted by $\tw$ on a block of size $4$, and untwisted lifts of two pairs with empty rows.
+Two averaging statements over the finite group of tame characters trivial off the chosen places
+choose these two pairs so that the product of their integral algebraic parts has $\iota$-norm at
+least that of a fixed number $L$. With $c_0=t_0\cdot L^{\mathrm{int}}_{q_2}(1)\cdot L$, the size
+bound is Proposition~\ref{prop:p8-algpart}(3), and the inequality follows from
+$L^{\mathrm{int}}_{q_2}(\tw)=L^{\mathrm{int}}_{q_2}(1)\cdot q_2.\mathrm{ratio}(\tw)$
+(Theorem~\ref{thm:p8-ratio-alg}(1)).
+\end{proof}
+
+\begin{theorem}\sloppy\lean{Data.heightLe_inv_ratio}{New/OneLift/HeckeValues/TwistedValueHeights}
+\label{thm:p8-inv-ratio}
+Let $\theta$ be a regular family of $m$-fold twists indexed by the pairs $\io=(\ell,\iota)$, $j$ a
+lift index and $p$ a main pair for $j$. Then the family
+$\io\mapsto\bigl(p.\mathrm{ratio}(\theta_{\io}^{\,j})\bigr)^{-1}$ has height at most
+$6\mathcal B-\hdir$.
+\end{theorem}
+
+\begin{proof}
+Write $\tw_{\io}=\theta_{\io}^{\,j}$, $\varphi_{\io}=\varphi_{p,\tw_{\io}}$. By
+Theorem~\ref{thm:p8-ratio-alg}(1), $p.\mathrm{ratio}(\tw_{\io})^{-1}$ is $(\NmQ)^{\abs{\mathsf n}-1}$
+times $\norm{\varphi_1}^2/\norm{\varphi_{\io}}^2$, and the projections to the line of
+$\varphi_{\io}$ satisfy $\inner{\mathrm{pr}\,\Xi}{\mathrm{pr}\,\Xi'}\norm{\varphi_{\io}}^2=
+\inner{\Xi}{\varphi_{\io}}\inner{\varphi_{\io}}{\Xi'}$. Hence, with $\rho_{\io}=q_2.\mathrm{ratio}(\tw_{\io})$ for a ramified pair
+$q_2$ with empty row on $\{1..4\}$ and tame part $\chiMloc$ (it exists by
+\leanname{D.exists_hasEmptyRow}),
+\[
+  p.\mathrm{ratio}(\tw_{\io})^{-1}=(\NmQ)^{\abs{\mathsf n}-1}\cdot\norm{\varphi_1}^2\cdot
+  \inner{\mathrm{pr}\,\Xi_{\io}}{\mathrm{pr}\,\Xi'_{\io}}\cdot\rho_{\io}^{-2}\cdot
+  \frac{\rho_{\io}^{2}}{\inner{\Xi_{\io}}{\varphi_{\io}}\inner{\varphi_{\io}}{\Xi'_{\io}}} ,
+\]
+and the natural number in front has $\iota$-norm $\le1$. The four factors have heights:
+\begin{enumerate}
+\item $\mathcal B-\sum_\tau\sinf(\wt(\tau))$ for $\norm{\varphi_1}^2$
+(Proposition~\ref{prop:p8-algpart}(4));
+\item $\mathcal B$ for the projections of test forms: the field \leanname{mainPair} of
+\leanref{Data.HasDenominatorsLe} bounds the $\iota$-norm by $e^{\gamma_\ell}$, and
+$\sum_{\ell\in T}\gamma_\ell\le\mathcal B$ (\leanname{HeightLe.of_le});
+\item $2\xone$ for $\rho_{\io}^{-2}$ (\leanref{Data.HasSmallRatios}, $q_2$ being ramified);
+\item $2\mathcal B+\sum_\tau\sfin(\wt(\tau),\tau)$ for the last factor, where $\Xi_{\io},\Xi'_{\io}$
+are the test forms of Theorem~\ref{thm:p8-testform} at $\iota$ and at $\iota\circ\mathrm{conj}$:
+the multiplier is $c_0\bar c_0$ with $\abs{\sigma c_0}\le e^{\mathcal B}$ \LOG, the exponents are
+$2\locF[\ell]\log\ell$, and $\sum_{\ell\in T}2\locF[\ell]\log\ell\le\sum_\tau\sfin(\wt(\tau),\tau)$
+(\leanname{D.sum_localPrimeSumTotal_mul_log_le}).
+\end{enumerate}
+The sum is $4\mathcal B+2\xone-\hdir$, since
+$\hdir=\sum_\tau\bigl(\sinf(\wt(\tau))-\sfin(\wt(\tau),\tau)\bigr)$
+(\leanref{Data.directionAmount}): the jet sizes of (1) and the prime sums of (4) combine to
+$-\hdir$. Finally $\xone\le\mathcal B$ \LOG.
+\end{proof}
+
+\begin{theorem}\sloppy\lean{Data.exists_heckeValueProd_eq_mul_prod_ratio}{New/OneLift/HeckeValues/TwistedValueHeights}
+\leanalso{Data.heightLe_inv_heckeValueProd_div}{New/OneLift/HeckeValues/TwistedValueHeights}
+\label{thm:p8-hv-height}
+Let $j$ be a lift index.
+\begin{enumerate}
+\item There exist a natural number $e_0$, a finite set $\mathcal A$ of natural numbers, a finite
+subset $\mathcal B'$ of $\{\mathrm{none},\pm1\}\times\N$, functions $a\mapsto p_a$ and $b\mapsto
+q_b$ to pairs and a function $b\mapsto\varsigma_b\in\{\pm1\}$ such that $2\abs{\mathcal A}=k$,
+$\abs{\mathcal B'}=5m$, $p_a$ is a main pair for $j$ for every $a\in\mathcal A$, $q_b$ is ramified
+for every $b$, and for every twist $\tw$ with modulus $Q$
+\[
+  \mathrm{hv}_j(\tw)=(\NmQ)^{e_0}\cdot\Bigl(\prod_{a\in\mathcal A}p_a.\mathrm{ratio}(\tw)\cdot
+  \prod_{b\in\mathcal B'}q_b.\mathrm{ratio}(\tw,\varsigma_b)\Bigr)^{2}\cdot\mathrm{hv}_j(1).
+\]
+\item For a regular family $\theta$ of $m$-fold twists indexed by the pairs $\io$, the family
+\[
+  \io\longmapsto\bigl(\mathrm{hv}_j(\theta_{\io}^{\,j})/\mathrm{hv}_j(1)\bigr)^{-1}=
+  \rho_j(\theta_{\io}^{\,j})^{-1}
+\]
+has height at most $10\,m\,\xone+k\,(6\mathcal B-\hdir)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Theorem~\ref{thm:p8-ratio-alg}(2) for the three pairs of Definition~\ref{def:p8-hv}, with
+$e_0=\sum_iz_i^2$; the lower points $z'$ of the pair at $\mathrm{none}$ with
+$7\floor{m/2}<z'\le7\floor{m/2}+\floor{k/2}$ are main pairs for $j$
+(\leanname{isMainPair_lowerPoint_exchangePair_none}), $k$ being even; all others, $7\floor{m/2}+m+
+\floor{m/2}=5m$ in number as $m$ is even, are ramified. (2) By (1), \leanname{HeightLe.prod},
+Theorem~\ref{thm:p8-inv-ratio} for the $k/2$ main pairs and \leanref{Data.HasSmallRatios} for the
+$5m$ ramified ones, the square of the product of inverse ratios has height
+$2\bigl(\tfrac k2(6\mathcal B-\hdir)+5m\,\xone\bigr)$; the power of $\NmQ$ is removed by
+\leanname{IsRegularFamily.heightLe_of_eq_zpow_mul}, the prime of $\io$ being coprime to $\NmQ$.
+\end{proof}
+
+\subsubsection*{The period at one}
+File \leanfile{PeriodAtOne}. For an index type $\mathsf n$, an automorphic character $\alpha$,
+natural numbers $c_\tau$, a modulus $\mathfrak m$ and residue characters $\psi$, let
+$\mathrm{dk}_{\mathfrak m}(\Psi)(g)=\theta^{I_{\mathsf n},I_{\mathsf n}}_{\alpha,\alpha}[\mathfrak
+m;\Psi,\prod_\tau\det(X_\tau)^{c_\tau}](1,g)$ \textup{(}\leanname{detKernel}\textup{)} and
+$\mathrm{dp}(\mathfrak m)=\Sigma_{K_0(\mathsf n)}\,\mathrm{dk}_{\mathfrak m}(\chi_\psi\circ\det)$
+\textup{(}\leanname{detPeriod n α c 𝔪 ψ}\textup{)}, $\chi_\psi$ the character of $\cO_E/\mathfrak m$
+with components $\psi$.
+
+\begin{proposition}\sloppy\lean{Rows.detPeriod_eq_stdClassSum_sum}{New/OneLift/HeckeValues/PeriodAtOne}
+\leanalso{Rows.detPeriod_insert}{New/OneLift/HeckeValues/PeriodAtOne}\label{prop:p8-period-one}
+Assume that $\alpha$ has weight $-c$ and tame part $\psi$, and $\psi_w=1$ for every $w$ not dividing
+$\mathfrak m$.
+\begin{enumerate}
+\item $\mathrm{dp}(\mathfrak m)=\Sigma_{K_0(\mathsf n)}\bigl(g\mapsto\sum_{y\in\GL_{\mathsf n}
+(\cO_E/\mathfrak m)}\mathrm{dk}_{\mathfrak m}(\mathbb 1_{\{1\}})(g\cdot k_y)\bigr)$, $k_y$ the chosen
+lift of $y$.
+\item Let $v$ be a finite place not dividing $\mathfrak m$ and $\mathfrak m'$ a modulus whose
+places are $v$ and those of $\mathfrak m$. Then, with $X_v=(\alpha.\mathrm{frobValue}(\mathsf
+n,v))^{-1}$,
+$\mathrm{dp}(\mathfrak m')=\prod_{l<\abs{\mathsf n}}\bigl(1-q_v^{\,l}X_v\bigr)\cdot
+\mathrm{dp}(\mathfrak m)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\chi_\psi\circ\det=\sum_y\chi_\psi(\det y)\mathbb 1_{\{y\}}$, and translating the point by
+$k_y$ moves $\mathbb 1_{\{1\}}$ to $\chi_\psi(\det y)\mathbb 1_{\{y\}}$. (2) The datum for
+$\mathfrak m'$ is a combination, with the coefficients of the Hecke polynomial at $v$ and $X_v$, of
+translates of the datum for $\mathfrak m$ (\leanname{sum_heckePolyCoeff_smul_modDatum_eq_modDatum});
+the class sum is invariant under the translations, and the coefficients sum to the stated product
+by the $q$-binomial theorem.
+\end{proof}
+
+\smallskip\noindent\textbf{What this part exports.}
+To the part on the determinant: Theorem~\ref{thm:p8-ratio}; lift data and the norm formula
+\textup{(}\ref{def:p8-lvalue}, \ref{thm:p8-norm}\textup{)}; \ref{thm:p8-ratio-alg};
+\ref{def:p8-false}, \ref{def:p8-denominator}; \ref{prop:p8-glued}(1), \ref{prop:p8-rowstab},
+\ref{prop:p8-first}(2) and Table~\ref{tab:p8-exchange}. To the part on the kernels of the upper
+bound: the definitions of \leanfile{DeterminantProducts} and \leanfile{ExchangeData}. To the part
+on congruences: \ref{def:p8-false}, \ref{def:p8-test}, \ref{def:p8-denominator},
+\ref{prop:p8-central}, \ref{thm:p8-ratio-alg}(1), \ref{prop:p8-algpart}(2),
+\ref{prop:p8-period-one}(2), \ref{thm:p8-third}(1), \ref{def:p8-hv}, \ref{thm:p8-bottom},
+\ref{def:p8-lvalue}.

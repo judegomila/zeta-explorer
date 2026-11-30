@@ -1,0 +1,35 @@
+LABEL cmp-build2
+CWD /work/grh-lean/grh
+CMD LP=$(lake env printenv LEAN_PATH); cd /checkers/challenge && for f in ChallengeTwin ChallengeNeg; do LEAN_PATH=$LP lean -o /checkers/build/$f.olean $f.lean; echo "rc $f $?"; done; ls -l /checkers/build; sha256sum /work/grh-lean/grh/Challenge.lean /checkers/challenge/*.lean /checkers/stmtcompare.lean
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T03:33:24Z
+----- output
+ChallengeTwin.lean:7:8: warning: declaration uses `sorry`
+ChallengeTwin.lean:10:8: warning: declaration uses `sorry`
+ChallengeTwin.lean:13:8: warning: declaration uses `sorry`
+ChallengeTwin.lean:16:8: warning: declaration uses `sorry`
+ChallengeTwin.lean:19:8: warning: declaration uses `sorry`
+rc ChallengeTwin 0
+ChallengeNeg.lean:6:8: warning: declaration uses `sorry`
+ChallengeNeg.lean:9:8: warning: declaration uses `sorry`
+ChallengeNeg.lean:13:8: warning: declaration uses `sorry`
+ChallengeNeg.lean:16:8: warning: declaration uses `sorry`
+ChallengeNeg.lean:19:8: warning: declaration uses `sorry`
+rc ChallengeNeg 0
+total 56
+-rw-r--r-- 1 root root 14448 Nov 30 03:11 Challenge.olean
+-rw-r--r-- 1 root root 22688 Nov 30 03:33 ChallengeNeg.olean
+-rw-r--r-- 1 root root 14880 Nov 30 03:33 ChallengeTwin.olean
+b729a3ccbc3290cf9d9356d8dd8009ad19b5bad10bb50d5a4711ff3d5133b055  /work/grh-lean/grh/Challenge.lean
+e459f5cbcbf34ba5149bbb8d30d7cfd47aefce6c1d486ae1e3dcb713d5067486  /checkers/challenge/ChallengeNeg.lean
+804569dd47a356966b5018740ea4bd8a86071c4b3ad9e77c3d2028cdae1c0b72  /checkers/challenge/ChallengeTwin.lean
+00de47305b2d7ee50fac83d8af9e42811789696b7c3c3455a2b03e5907177bf2  /checkers/stmtcompare.lean
+----- end
+EXIT 0
+END 2026-11-30T03:33:32Z
+WALL_SECONDS 8.8
+CGROUP_MEMORY_PEAK_BYTES 1090166784
+CGROUP_FINAL_anon 447414272
+CGROUP_FINAL_file 402575360
+CPU_USAGE usage_usec 7645326
+UNIT rh-cmp-build2-1130033323 systemd_MemoryPeak=16871424

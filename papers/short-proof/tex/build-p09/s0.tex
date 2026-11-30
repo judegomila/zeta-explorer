@@ -1,0 +1,36 @@
+% p09.tex -- Part P9, Lower bound: congruences (reading units G046-G055).
+% Source: grh/src/New/Congruences (56 files, 34,811 lines).
+\begingroup\sloppy
+This part covers the folder \leanfile{New/Congruences} (56 files). Its last statement,
+Theorem~\leanref{exists_isRegularFamily}, says that all data have a regular family of $m$-fold
+twists: for every prime $\ell$ and isomorphism $\C\cong\Qlbar$ a twist whose first $m$ powers give
+ratios of $L$-values of bounded height and denominators of the projections to the lifts within the
+budget $\budget$. The route is: hypotheses on Galois representations and their verification for the
+forms of the data (\ref{ssec:p9-hyp}); an algebraic form of Ribet's method to first order with its
+auxiliary primes (\ref{ssec:p9-ribet}, \ref{ssec:p9-kummer}); the denominator bound
+(\ref{ssec:p9-denominator}); twists with small Selmer groups (\ref{ssec:p9-twisting}); the local
+loss above $\ell$ (\ref{ssec:p9-localloss}); and the lifting of crystalline extension classes
+(\ref{ssec:p9-lifting}). The part exports Theorem~\leanref{exists_isRegularFamily} and the
+predicates of Subsection~\ref{ssec:p9-hyp}.
+
+\medskip\noindent\textbf{Taken from other parts.}
+The data, twists and heights: Definitions~\leanref{Data}, \leanref{Data.Twist},
+\leanref{Data.MFoldTwist}, \leanref{HeightLe} with \leancite{HeightLe.of_le}, the field
+\leanname{sparse} of the parameters (\leanref{Parameters.IsSparse}), and the size mechanism \LOG.
+Pairs: \leanref{Data.CriticalPair}, \leanref{Data.CriticalPair.ratio},
+\leanref{Data.CriticalPair.IsRamified}, \leanref{Data.CriticalPair.IsMainPair}. Descent pairs and forms:
+\leanref{DescentPair}, \leanref{Data.descentPair}, \leanref{Data.levelPlaces},
+\leanref{Data.goodForms}, and the number \leanname{D.chosenGroupOrder}
+(\leanref{Data.chosenGroupOrder}). Regular families:
+\leanref{Data.IsRegularFamily}, \leanref{Data.HasSmallRatios},
+\leanref{Data.HasDenominatorsLe}, \leanref{Data.IsDenominatorBound},
+\leanref{Data.IsNegligible}, \leanref{Data.ClearsProjection}, \leanref{Data.denominatorBudget},
+\leanref{Data.goodLift}, \leancite{range_goodLift_le}. One lift: \leanref{Selmer.DenominatorLe},
+\leanref{DescentPair.falseLiftsAt}, \leancite{Selmer.DenominatorLe.norm_inner_starProjection_le},
+\leancite{ratio_eq_algPart_div}, \leancite{isIntegralMeasure_integralAlgebraicPart},
+\leanref{LValueData}. Inputs: \leancite{GaloisRep.sphericalCompat_std},
+\leanref{GaloisRep.Attached}, \leancite{Isotypic.attached_galRep},
+\leancite{exists_length_shaOdd_le}, \leancite{chebotarev}, \leancite{artinMap_surjective},
+\leancite{IsPotentiallyCrystalline.exists_hasJumps}, \leancite{crysCocycles.finrank_eq},
+\leancite{frame_theorem}.
+

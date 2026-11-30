@@ -1,0 +1,34 @@
+LABEL twin-identify
+CWD /work/twin
+CMD bash /checkers/identify.sh /checkers/exports/twin.ndjson
+ENV LEAN_NUM_THREADS=2 stack=8192
+START 2026-11-30T06:07:47Z
+----- output
+declaration records: 216644; name records: 1426416
+name indices: Function=4334 Function.Bijective=26442 Function.Bijective.map_prod=1278558
+position of Function.Bijective.map_prod among declaration records: 196888
+line 60780142 thm AlgHom.liftOfSurjective_comp
+line 60781849 thm New.Variety.PadicTest.exists_isQuotientByElem
+line 60781991 thm ModuleCat.instReflectsIsomorphismsForgetLinearMapIdCarrier
+line 60782547 thm Function.Bijective.map_prod
+line 60782550 thm New.Variety.bijective_prod_tilt._simp_1_1
+line 60784329 thm New.Variety.bijective_prod_tilt
+line 60784422 thm CategoryTheory.Limits.comp_preservesFiniteProducts
+line 60784425 def _private.Mathlib.CategoryTheory.Preadditive.Biproducts.0.CategoryTheory.Limits.preservesProduct_of_preservesBiproduct.match_1_1
+line 60784520 def CategoryTheory.Discrete.compNatIsoDiscrete
+line 60785208 thm CategoryTheory.Limits.preservesProduct_of_preservesBiproduct
+line 60785339 thm CategoryTheory.Limits.preservesProductsOfShape_of_preservesBiproductsOfShape
+line 60785421 thm CategoryTheory.Functor.preservesFiniteProductsOfAdditive
+line 60785504 thm New.Variety.instAdditiveModuleCatAddCommGrpCatModuleCoeff
+line 60785508 def CategoryTheory.MonoidalPreadditive.whiskerLeft_zero._autoParam
+line 60785511 def CategoryTheory.MonoidalPreadditive.zero_whiskerRight._autoParam
+line 60785514 def CategoryTheory.MonoidalPreadditive.whiskerLeft_add._autoParam
+----- end
+EXIT 0
+END 2026-11-30T06:07:54Z
+WALL_SECONDS 7.5
+CGROUP_MEMORY_PEAK_BYTES 4594069504
+CGROUP_FINAL_anon 1191936
+CGROUP_FINAL_file 4574060544
+CPU_USAGE usage_usec 7178198
+UNIT rh-twin-identify-1130060747 systemd_MemoryPeak=16527360

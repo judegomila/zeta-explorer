@@ -1,0 +1,435 @@
+% =====================================================================
+\section{\texorpdfstring{$\zeta(3)$}{zeta(3)} and other constants}\label{sec:zeta3}
+
+\subsection{Where \texorpdfstring{$\zeta(3)$}{zeta(3)} sits in the framework}
+
+Let $\kappa(t)$ be the theta density of the author's manuscript, normalised so that
+$\int\kappa(t)\,\e^{xt/2}\dd t=\xi(\tfrac12+x)$.
+
+\begin{enumerate}
+\item \IDN\ Odd zeta values are exponential moments of the theta density:
+\begin{equation}
+\int\kappa(t)\,\e^{5t/4}\dd t=\xi(3)=\frac{3\zeta(3)}{2\pi}=0.573939894\ldots,\qquad
+\int\kappa(t)\,\e^{9t/4}\dd t=\xi(5)=\frac{15\zeta(5)}{2\pi^2}
+\end{equation}
+(these are the values of $\xi$ at odd integers; integer-relation search with norms $3.61$ and $15.13$;
+residuals below $10^{-60}$). No polynomial moment of $\kappa$ was found to be a low-height combination of
+$\zeta(3)$, $\zeta(5)$, powers of $\pi$, $\log\pi$, $\gE$, $\log2$, Catalan's constant and $\log A$ (integer-relation
+search at 110 digits, height $10^5$) \NUM.
+
+\item \IDN\ (classical: Taylor coefficients of $\log\xi$ at $s=1$). The third cumulant of the probability
+density $2\kappa(t)\e^{t/4}$ is
+\begin{equation}
+c_3=16-14\zeta(3)+16\gE^3+48\gE\gamma_1+24\gamma_2=16\sum_\rho\rho^{-3}=-1.7785\times10^{-3}
+\end{equation}
+(checked against the first $10^6$ zeros to $6\times10^{-15}$ in $\sum\rho^{-3}$). The $\zeta(3)$ comes from the
+gamma factor ($\tfrac18\psi''(\tfrac12)=-\tfrac74\zeta(3)$); the Stieltjes constants come from the pole of
+$\zeta$. In the bridge normalisation, $\zeta(3)$ is the third-order coefficient of the archimedean rail at the
+edge $s=1$ of the strip, i.e.\ at the bridge thickness $a=\tfrac12$ where positivity is unconditional.
+
+\item \IDN\ (elementary; $4\times10^{-40}$). The $\zeta(k)$-part of the cumulant $c_k$ equals $-(2^k/k)$ times
+the Keating--Snaith cumulant $Q_{k+1}$ of $\log|Z_N|$ for the circular unitary ensemble~\cite{KeatingSnaith},
+$k=2,\dots,8$: both are one polygamma value. The full cumulants do not match ($c_3=-1.7785\times10^{-3}$ against
+$Q_4=21\zeta(3)/4=6.3108$); a conjectured full relation is refuted.
+
+\item \IDN\ (functional equation; residual $10^{-61}$). The ladder at $s=3$:
+$L(3)=-\zeta'(3)/\zeta(3)=0.164822682158277\ldots$, $M(3)=0.566078279477146\ldots$ (with $M$ as in
+\eqref{eq:M}), and
+\begin{equation}
+L(3)=\tfrac32-\gE-\log2\pi+\frac{\zeta''(-2)}{2\zeta'(-2)},\qquad \zeta'(-2)=-\frac{\zeta(3)}{4\pi^2}.
+\end{equation}
+The mirror of $s=3$ is the trivial zero $-2$. No other closed form was found (integer-relation search null at
+110 digits, height $10^5$) \NUM. Classical neighbours:
+$M(2)=6\log A+\gE/2-\tfrac12\log2\pi$ ($A$ Glaisher's constant); $M(1)=1+\gE+\gE^2+2\gamma_1$.
+
+\item \IDN\ The bridge objects centred at $s=3$. Kernel at thickness $a=1$ and the point $z=\tfrac52\ii$ (so that
+$E_1(z)=\xi(4)$ and $E_1^{\#}(z)=\xi(2)$):
+$K_1(z,z)=(\xi(4)^2-\xi(2)^2)/(10\pi)=\pi^3/2250-\pi/360=0.0050539$ (no $\zeta(3)$). Boundary-energy difference
+\eqref{eq:Epm} at $t=0$ and thickness $h=\tfrac52$ (so that $\tfrac12+h=3$):
+$E_+-E_-=W_{5/2}(0)/\tfrac52=\tfrac25\xi(3)\xi'(3)=0.01507243838924646$. The point lies at $h=\tfrac52>\tfrac12$,
+outside the range where the inequality is equivalent to RH; it tests nothing.
+
+\item \IDN\ String length at the threshold:
+$L_{1/2}=\xi'/\xi(1)=1+\gE/2-\tfrac12\log4\pi=0.0230957=\sum_\rho1/\rho$; $\sum2/g_n^2=\xi''(\tfrac12)/\xi(\tfrac12)=0.04620998623$.
+
+\item \IDN\ ($40$ digits). Catalan's constant $G=L(2,\chi_4)$ satisfies $L'(-1,\chi_4)=2G/\pi$ with
+$L(-1,\chi_4)=0$, so $G$ is the $\chi_4$ counterpart of $\zeta(3)$ (derivative at a trivial zero), not of
+$\zeta(2)$. Stronger readings in the author's material about periods are not established and are not used.
+\end{enumerate}
+
+\subsection{Thermal, nuclear and horizon quantities}
+
+\begin{enumerate}[resume]
+\item \IDN\ (Mellin transforms at integer points). Photon gas: $n/T^3=2\zeta(3)/\pi^2=\tfrac4{3\pi}\xi(3)$;
+$u/T^4=\pi^2/15=\xi(4)$; entropy per photon $2\pi^4/(45\zeta(3))=\pi\xi(4)/\xi(3)=3.60157\,k_B$. Beyond this
+\ANA: the Planck kernel has no functional equation, so a thermal gas uses $\zeta$ only on $\re s>1$; the
+correspondence breaks at the critical strip.
+
+\item \IDN\ (closed-form thermodynamic computation for an ideal black body; Zurek~\cite{Zurek}): Hawking emission
+as an ideal blackbody of photons loses
+$2.70118\,k_B$ of horizon entropy per photon ($3.897$ bits) while the photon carries $3.60157\,k_B$, ratio
+$\tfrac43$; total photon number over the lifetime of a solar-mass hole
+$(30\zeta(3)/\pi^4)S_{\rm BH}/k_B=3.883\times10^{76}$. $T_H$ and $S_{\rm BH}$ contain no zeta value. Greybody
+factors change these numbers and were not computed.
+
+\item \IDN\ ($1.5\times10^{-33}$). Moments of the reflection probability of the inverted oscillator of
+Section~\ref{sec:horizon}: for every integer $k\ge1$,
+\begin{equation}
+\int_0^\infty\frac{E^k}{\e^{2\pi E}+1}\,\dd E=(1-2^{-k})\,\frac{k!\,\zeta(k+1)}{(2\pi)^{k+1}},\qquad
+k=2:\ \ \frac{3\zeta(3)}{16\pi^3}=0.0072690337 .
+\end{equation}
+$\zeta(3)$ is the $k=2$ member of a family in which each weight $E^k$ gives $\zeta(k+1)$; the weight was
+chosen, not supplied by the problem. The density of boost-energy states of the $1+1$-dimensional partial-wave
+problem is flat in $E$, so $E^2\dd E$ is not a phase-space measure of it and the integral is not an observable
+of the horizon. Reading this integral as the place of $\zeta(3)$ in the horizon S-matrix would be an \ANA\ at
+most, with the break just stated.
+
+\item \THM. In the nuclear level density (Bethe) and in the Cardy formula the constant is $\zeta(2)$
+($a_{\rm LD}=\pi^2g/6$), not $\zeta(3)$; $\zeta(3)$ is the constant for a free boson in $2+1$ dimensions (plane
+partitions).
+
+\item Anything distinguishing $s=3$ in the bridge, any consequence for zeros, any irrationality information:
+none found. $\xi$ is regular and positive at $s=3$; the bridge objects vary smoothly through $s=2,3,4$; the
+ladder and kernel give $\zeta(3)$ as convergent sums with no denominator control.
+\end{enumerate}
+
+\noindent\textbf{Summary.} In every thermal, nuclear or horizon quantity examined, $\zeta(3)$ enters through the
+gamma factor or through a Bose/Fermi Mellin integral on $\re s>1$, not through the primes in the critical
+strip or the zeros. The common mechanism is $\int_0^\infty x^{s-1}/(\e^x-1)\,\dd x=\Gamma(s)\zeta(s)$ at an integer
+point, which uses the Dirichlet series only. (Other occurrences in physics, such as the two-loop electron
+anomalous moment, BCS theory, the finite-temperature Casimir effect and the XXX spin chain, were tabulated in
+the working notes with references of mixed verification status and are not used here.)
+
+% =====================================================================
+\section{What the model explains and what it does not}\label{sec:explain}
+
+\subsection{The sense in which ``RH holds because the system is passive'' is a reformulation}
+
+Theorem~\ref{thm:D} says: RH holds if and only if the two-rail one-port $m_a$ is passive for every thickness
+$a>0$. Both directions are proved with the Hadamard product of $\xi$; no property of a physical system is used.
+The physical sentence adds a vocabulary and nothing else, for three reasons that the numerics make explicit.
+
+\begin{enumerate}
+\item \emph{Generic identities.} Every identity of Sections~\ref{sec:ladder}--\ref{sec:passive} holds for any
+ real entire function with a functional equation. For the Davenport--Heilbronn function all four indicators
+ ($\min\varphi_a'$, $|S_a|$ in $\Cp$, $\im m_a$, $K_a$) change sign together at $a=b=0.3085171825$
+ (Table~\ref{tab:DH}). The dictionary detects a zero that is there; it does not constrain where zeros can be.
+\item \emph{Direction of implication.} In a nucleus, or for waves outside a Schwarzschild horizon, a self-adjoint
+ operator (or a positive conserved energy) is given first and passivity follows. For $E_a$ with $a<\tfrac12$, passivity is
+ known only as a consequence of the zero-free region; the Hamiltonian $H_a$ is computed from $\xi$ itself
+ (route M) or exists by an abstract theorem once (HB) is known.
+\item \emph{No margin.} The admissible weight of the prime rail against the archimedean rail is
+ $[0.99907,\,1.02289]$ at $a=0.05$ and closes linearly onto 1 as $a\to0$ (Section~\ref{sec:coupling}). Neither
+ rail is passive alone.
+\end{enumerate}
+
+\subsection{What the model does account for}
+
+Each item is a theorem or identity; none constrains zeros inside the critical strip.
+\begin{itemize}
+\item The unconditional threshold $a=\tfrac12$ has the same description in three vocabularies: it is the edge of
+ absolute convergence of the prime series \eqref{eq:primesum} for the time delay, the depth of the first pole
+ of the gamma factor, and the value at which $S_a$ equals, up to a sign, one Blaschke factor and $k\to-k$, the
+ scattering coefficient of a known self-adjoint system (the modular surface, \eqref{eq:modular}). All three restate that $\zeta$ has no zero with $\re s\ge1$.
+\item Why the spectra of the rails are not random-matrix spectra: they are a lattice displaced by a convergent
+ prime series (Section~\ref{sec:bridge-spectra}).
+\item Why the author's energy difference $E_+-E_-$ is non-negative for $h\ge\tfrac12$: it is the stored energy
+ of a lossless one-port whose passivity is a theorem at thickness $h\ge\tfrac12$. For $0<h<\tfrac12$ the sign is
+ \EQV.
+\item Where the prime ladder sits in the Hamiltonian: $c_a(n)/2a\to\Lambda(n)$ (Section~\ref{sec:ham}).
+\item Why the reduced widths are regular where nuclear widths are random: they are values of an arithmetic
+ function with small mean-square fluctuation $V(a)$ (Section~\ref{sec:widths}).
+\item The threshold $a=\tfrac12$ has a fourth description: it is the limiting inverse temperature $\beta=1$ of
+ the primon gas (Section~\ref{sec:lim-rail}). This also restates that $\zeta$ has no zero with $\re s\ge1$.
+\item Why the system is ``black'' at large height: the ratio of width to spacing grows as
+ $(a/\pi)\log(t/2\pi)$ (Section~\ref{sec:heavy-overlap}).
+\item What the system does as the overlap grows: one smooth crossover from separate peaks of the time delay to a
+ prime-sum fluctuation on a growing mean, with no instability along the way, in contrast with the path of
+ nuclear matter towards a horizon (Section~\ref{sec:path-verdicts}).
+\item Why the vacuum energy and the jitter energy of a rail cancel when the first is measured from the rungs:
+ an identity for point sets (Proposition~\ref{prop:twopoint}).
+\end{itemize}
+The statements of Sections~\ref{sec:vacuum}--\ref{fs:strings} are of the same kind: identities and theorems
+that hold for control functions, restatements of RH, numerical observations below the verified height,
+analogies and speculations. None supplies the input described in the next subsection.
+
+\subsection{What a physical explanation would need}
+
+An operator, defined without reference to the zeros, that is self-adjoint or dissipative for a reason that can
+be checked independently, whose resonances (or spectrum) are the zeros, and in which the primes appear as
+periodic orbits or as a scattering phase. Passivity of one system is not enough: a passive S-matrix has its
+poles in a half-plane, while RH says they lie on a line. In this model RH is passivity of the whole family
+$a>0$: the poles of $S_a$ are those of the $a=\tfrac12$ system moved up by $\tfrac12-a$ (all damping rates
+reduced by the same amount), and the system must remain passive for every such reduction short of $\tfrac12$. A
+physical explanation has to supply that family, or the line, from first principles. A positive conserved
+energy is not the only known route to mode stability in physics: for the Kerr black hole the conserved energy
+is not positive (ergoregion, superradiance) and mode stability is nevertheless a theorem, proved by a
+transformation of the equation (Whiting~\cite{Whiting}; cited from memory). A route of that kind, a
+transformation that makes a hidden positivity manifest, is not excluded by anything in this paper and is not
+supplied by it. Table~\ref{tab:candidates} lists the candidates examined.
+
+\begin{table}[p]
+\centering\footnotesize
+\begin{tabular}{>{\raggedright}p{0.18\textwidth}>{\raggedright}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}}
+\toprule
+Candidate & What it provides (label) & What is missing\\
+\midrule
+de Branges / Suzuki canonical system $H_a$ (this model)~\cite{deBranges,Suzuki12,Suzuki21} & Self-adjoint
+realisation for $a\ge\tfrac12$; formula for $a>1$ \THM & For $a<\tfrac12$ and a power $E_a^\nu$ with $\nu a>1$:
+a proof, from the arithmetic of $c_a(n)$ alone, of \emph{both} of Suzuki's conditions:
+$\det(1\pm\mathsf K^{(a,\nu)}[t])\ne0$ for all $t\ge0$ and $\lim_{t\to\infty}J(t;z,z)=0$ for every $z\in\Cp$.
+Existence follows from RH; the spectrum is the zero set of $A_a$, not of $\Xi$\\[0.3em]
+Modular surface~\cite{FaddeevPavlov,LaxPhillips76} & An independently defined self-adjoint Laplacian with one
+open channel whose resonances are at $s=\rho/2$ \IDN. Passivity at $a=\tfrac12$ is a theorem & Self-adjointness
+places the resonances in $\re s<\tfrac12$ (the known zero-free region), not on $\re s=\tfrac14$. The primes enter
+through the scattering determinant, not as closed geodesics (stated from memory, not checked)\\[0.3em]
+Berry--Keating $xp$~\cite{BerryKeating} & Smooth counting law (\IDN\ at the level of Weyl counting); here: the
+ladder operator is $-(H^2+\tfrac14)$ and the gamma factor is the S-matrix of $H$ & No Hilbert space or boundary
+condition with the zeros as spectrum; no periodic orbits; primes absent\\[0.3em]
+Connes~\cite{Connes99} & Zeros as an absorption spectrum; semilocal trace formula \THM & The global trace
+formula is \EQV; off-line zeros would appear as resonances and are not excluded\\[0.3em]
+Connes--Consani--Moscovici prolate operator~\cite{ConnesMoscovici,CCM} & Self-adjoint operator whose negative
+eigenvalues match the squares of the zeros in ultraviolet counting \THM\ (abstracts read) & Eigenvalues are not
+the zeros; the semilocal-to-global limit, where the primes enter, is open\\[0.3em]
+Sierra--Townsend~\cite{SierraTownsend}; Sierra~\cite{Sierra16} & Smooth term from a lowest-Landau-level limit; a
+Rindler model with zeros as bound states in a limit & Fluctuation term missing in the first; in the second the
+boundary parameter encodes $\zeta$ itself\\[0.3em]
+Bender--Brody--M\"uller~\cite{BBM}; Yakaboylu~\cite{Yakaboylu} & Formal eigenvalue condition equal to
+$\zeta(z)=0$ & Not self-adjoint on any specified Hilbert space (Bellissard~\cite{Bellissard}); self-adjointness
+would be at least as strong as RH\\[0.3em]
+Horizon S-matrix~\cite{tHooft96,BGP16,BGP20} & The gamma factor exactly \IDN; it equals the ratio
+$\zeta(\tfrac12-\ii E)/\zeta(\tfrac12+\ii E)$, in which the zeros cancel & $\zeta$ or $\xi$ as a Jost function,
+and the shifted ratio $S_a$, $a\ne0$, in which the zeros do not cancel: arithmetic enters only through an
+imposed identification; continuous spectrum; no black-hole quantity is computed independently and found to
+equal a zero\\[0.3em]
+Compound nucleus / GOE R-matrix~\cite{LaneThomas,VWZ} & Herglotz R-function from a Hamiltonian given in advance
+\THM & Wrong symmetry class ($\beta=1$), wrong density law, random instead of arithmetic widths, many channels
+(the measured neutron channel is lossy).
+An interior $H$ and channel vector $w$ with $w^\dagger(H-z)^{-1}w=-\Xi'/\Xi$, defined without the zeros, is the
+Hilbert--P\'olya problem unchanged\\[0.3em]
+Author's synchronisation model (two ladders, conservative coupling $C$, damping $K$) & A dissipative coupled
+system with $\dd E_d/\dd t=-2\langle d,Kd\rangle$ \THM\ for the model & No realisation of its generator for
+$\zeta$; the raw critical-line amplitude vector is not in the unweighted space\\
+\bottomrule
+\end{tabular}
+\caption{Candidate physical or operator realisations, what each provides and what each lacks.}
+\label{tab:candidates}
+\end{table}
+
+\paragraph{The coupling test as a negative result.} \NUM\ (Section~\ref{sec:coupling}). Two systems that are
+each passive do not stay passive when coupled, at the heights computed: for the mod-5 pencil the passive
+interval of mixing angles around 0 shrinks from $(-0.0276,0.1687)$ at $T=200$ to $(-0.0007,0.0057)$ at $T=5000$. A stability theorem for
+the two-rail coupling therefore cannot follow from the functional equation, the reality and parity of the
+rails, the archimedean rail, or passivity of each summand: the Davenport--Heilbronn function has all of these.
+The property it lacks is the Euler product. No statement for $T\to\infty$ is proved here.
+
+\subsection{Predictions and tests}
+
+None of these tests RH: every zeta computation lies inside the verified height, where positivity is already a
+consequence of verification (Proposition~\ref{prop:window}). Rows P1 to P12 are the tests of
+Sections~\ref{sec:ham}--\ref{sec:nucleus}; their outcomes are all \NUM. Rows P13 to P61 list the tests,
+comparisons and falsifiers stated in Sections~\ref{sec:vacuum}--\ref{fs:strings}, one row each, with the label
+and the outcome given in the section named in the last column; no statement is added to those sections. A
+test that was refuted is entered as refuted, a statement that is false as \FAL, and a test that was stated
+and not run as ``not run''.
+
+{\footnotesize
+\begin{longtable}{>{\raggedright}p{0.035\textwidth}>{\raggedright}p{0.26\textwidth}>{\raggedright}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.4\textwidth}}
+\toprule
+\# & Prediction of the model & Status of the prediction & Test and outcome\\
+\midrule
+\endhead
+P1 & As $a\to0$, $a\gamma_a(t)\to\gamma_0(t)$ & \IDN\ at the level of Weyl functions & Confirmed on $0.05\le t\le1.5$: deviation $\le5\times10^{-4}$ at $a=0.01$, scaling like $a^2$ (Section~\ref{sec:a0})\\
+P2 & Positivity of the lumped string fails exactly when $a$ is below the displacement of an off-line zero inside the window & \THM\ for the full function in the form (HB) (Theorem~\ref{thm:C}); finite window observed & Confirmed on three controls (Section~\ref{sec:control})\\
+P3 & Suzuki's determinant formula and the zero-based string give the same $\gamma_a$ & \THM\ for $a>1$ & Confirmed at $a=2$: $7\times10^{-5}$ ($t\le0.3$), $2.3\times10^{-3}$ ($t\le0.7$). Not tested for other $a$\\
+P4 & $\gamma_a$ loses smoothness at $t=\tfrac12\log n$ with first-order weight $\Lambda(n)$ & \THM\ for $a>1$ that only $n\le\e^{2t}$ enter; first-order identity & Partly confirmed: $n=2,3$ clear, $n=4,5$ weaker, $n\ge6$ not resolved (Section~\ref{sec:rungs})\\
+P5 & Every resonance of $S_a$ has width $2a$ (verified range); $H_{\rm eff}$ reproduces $g_n-\ii a$ & \IDN & Confirmed as a consistency check: 649 zeros, worst error $1.6\times10^{-6}$ ($a=\tfrac14$) (Section~\ref{sec:heff})\\
+P6 & Reduced widths are regular, relative variance $V(a)/\varphi_s'^2$ falling like $1/\log^2t$ & mean-square of a Dirichlet series for $a>\tfrac12$; uniform mean at $a=\tfrac12$ \THM\ and for $a<\tfrac12$ conditional (Proposition~\ref{prop:lim-var}); at the poles observed only & Confirmed within 7\,\% for $a=1,2$ from $t=1000$; observed at $a=\tfrac12$. Not specific to zeta (Section~\ref{sec:widths})\\
+P7 & Strength function \eqref{eq:optical} & derived with the zeta ratio set to 1; no error term & Confirmed to about 4 digits for $t>1000$ (Section~\ref{sec:optical})\\
+P8 & Lorentzian energy average of $S$ equals $S$ at complex energy iff passive & \THM\ (Poisson integral) & Confirmed: $\xi$ at $a=\tfrac12$ to $1.3\times10^{-5}$; Davenport--Heilbronn holds at $a=0.4$, fails by $0.569$ at $a=0.2$\\
+P9 & Zeros of $A_a$, $B_a$ interlace; lattice displaced by the prime series; spacing variance $v_a(1)$ & \THM\ for $a\ge\tfrac12$ (interlacing); for the variance, \THM\ for the uniform mean over $t$ ($a>\tfrac12$) and first-order heuristic at the zeros of $A_a$ & Interlacing without exception in eight runs; variance within 0.5 to 3\,\% for $a\ge1$, off by 9 to 24\,\% for $a\le0.5$\\
+P10 & Rigidity of the zeros saturates at $L\approx\log(E/2\pi)/\log2$ with Berry's prime sum & heuristic (Berry); conditional proof only & Confirmed: $\Delta_3$ to $0.001$. Berry's prediction, not specific to this model\\
+P11 & The admissible coupling window of the prime rail closes onto $\lambda=1$ as $a\to0$ & none (observation) & Observed, time-delay criterion only, $t\le3000$ (Section~\ref{sec:coupling})\\
+P12 & In the range computed, the passive interval of mixing angles of two coupled passive $L$-function systems shrinks with height & proposed mechanism: non-interlacing zero sets; no theorem, and no statement for $T\to\infty$ & Observed to $T=5000$; counts from sign changes on a grid\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Single-rail energy and vacuum energy (Section~\ref{sec:vacuum})}}\\
+P13 & Virial identity~\eqref{eq:virial}: $R_A+R_B=W_a$, $R_A-R_B=A_aB_a/z$; equal energy on the two rails at the zeros of $A_aB_a$ & \THM\ (Proposition~\ref{prop:virial}; holds for every canonical system with diagonal Hamiltonian) & Checked to $4\times10^{-44}$ on the string $\gamma=(1+t)^2\e^t$, $0\le t\le1.2$. Not checked against a computed $\gamma_a$\\
+P14 & $\int A_a^2-\int B_a^2=\int\Xi^2$ for every $a$ & \THM\ (Proposition~\ref{prop:lebesgue}) & Residual below $10^{-60}$ ($\xi$, $a=0.3$ and $3$), $6\times10^{-86}$ (Davenport--Heilbronn, $a=0.75$), $6\times10^{-83}$ (displaced-quartet control): holds for the controls (Table~\ref{tab:vacuum})\\
+P15 & $\int_\R\sin^2\varphi_a/t^2\,\dd t=\pi L_a$~\eqref{eq:La} & \THM\ under the Hermite--Biehler property & Residual $3\times10^{-52}$ at $a=0.75$, $1.3$. Fails by $-1.990571863\times10^{-3}$ for the control at $a=0.15$; the defect equals the pole term to $10^{-48}$\\
+P16 & Window formula~\eqref{eq:railwindow} for $\re\int_0^TS_a$; bounded term equal to $\sin(2\varphi_a)/(2\varphi_a')$ up to $O(T^{-a})$ & \THM\ for $a\ge\tfrac12$ (Proposition~\ref{prop:railwindow}); the form of the bounded term \NUM & Residual $4\times10^{-50}$ ($a=0.3$, $T=40$), $5\times10^{-51}$ ($a=3$, $T=40$); bounded term: difference $2.5\times10^{-5}$ at $T=631.459$, $4.2\times10^{-4}$ at $T=3000$ ($a=2$)\\
+P17 & Hurwitz-regularised sum over the zeros at $s=-1$ equals $-\tfrac1{48}$, minus that of one archimedean ladder; the prime-power ladder contributes 0 & \THM\ (Proposition~\ref{prop:hurwitz}) & $\mathrm{FP}\,Z(-1)=0.762382188\ldots$ by two routes, difference below $10^{-45}$; $Z'(0)$ to $10^{-61}$; \eqref{eq:EFs} to $2\times10^{-33}$. Holds with the gamma factor of the Davenport--Heilbronn function\\
+P18 & ``The energy of one side of the ladder equals the vacuum energy'', in seven pairings & \FAL\ as equalities & False: $\int A_a^2-\int B_a^2=2.00906$; $E_-/E_+=1.1\times10^{-3}$ at $t=0$ ($a=0.8$, $h=0.3$); $L_a=0.0346$ against $1.432$ at $a=0.75$; $0.31746$ against $0.38119$ for the prime-power ladder; rail ladders differ by $5.644$ ($a=2$) and $3.207$ ($a=3$)~\eqref{eq:Delta}\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Vacuum energy and jitter energy (Section~\ref{sec:balance})}}\\
+P19 & Jitter energy of a rail $J_a=\tfrac1{12}+\sigma_a^2$~\eqref{eq:J-rail} & Proposition~\ref{prop:steiner} \IDN\ (residual $2\times10^{-13}$); the limit is a \NUM, no error term proved & $J_a-\tfrac1{12}-\sigma_a^2=-3.5\times10^{-7}$, $-3.7\times10^{-7}$ ($a=2$) and $-1.9\times10^{-6}$, $-2.0\times10^{-6}$ ($a=1$) on $t\in[10^5,10^5+8000]$; $\pm2.8\times10^{-4}$ at $a=\tfrac12$, $t=10^6$. Falsifier: a difference that does not shrink with height at fixed $a>\tfrac12$; not observed\\
+P20 & One-point balance $V=-\tfrac12B_2(\alpha)-\sigma_a^2$ (energy measured from the origin) & \FAL & False: discrepancies 38 to 87 times $\sigma_a^2$ at $a=2$, $3$, with changes of sign; for $a\le1$ the limit does not exist ($0.457$, $0.700$, $1.023$, $1.435$ at $\varepsilon=0.04$ to $0.005$, $a=1$)\\
+P21 & Two-point balance~\eqref{eq:twopoint}: mean over the rungs of the energy measured from the rungs equals $-J$; for a rail~\eqref{eq:rail-balance} & \IDN\ for any point set (Proposition~\ref{prop:twopoint}); the rail limit has the status of~\eqref{eq:J-rail} & Differences $2\times10^{-9}$ to $5\times10^{-8}$ in five windows. Holds for a random periodic set ($1.6\times10^{-7}$), a quasi-periodic ladder ($4\times10^{-9}$) and the Davenport--Heilbronn rails ($1.2\times10^{-6}$, $1.3\times10^{-6}$): carries no information on zeros (Section~\ref{sec:balance-controls})\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Heavy nuclei and the limit of large mass (Section~\ref{sec:heavy})}}\\
+P22 & Fermi-gas spacing with $a_{\rm LD}=A/8$~MeV$^{-1}$ at neutron threshold & fitted model (physics; no $\zeta$) & $a_{\rm LD}=A/8$ holds within $5\,\%$ except next to closed shells; the formula is wrong by a factor 33 for $^{198}$Au (Table~\ref{tab:heavy-D0})\\
+P23 & $|\langle S_a\rangle|=(t/2\pi)^{-a}$; transmission $1-\e^{-2\pi\kappa}$~\eqref{eq:T-kappa} & \IDN\ (algebra, within the leading-order form~\eqref{eq:optical}) & Hann-weighted window averages $0.155$, $0.0239$, $5.72\times10^{-4}$ at $t=10^4$ against $0.155$, $0.0239$, $5.71\times10^{-4}$ ($a=\tfrac14,\tfrac12,1$); direct evaluation at $t+3\ii$ agrees to five digits at $t=10^4$ to $10^{12}$ (Section~\ref{sec:heavy-observables})\\
+P24 & Variance $4V(a)$ and relative fluctuation $2\sqrt{V(a)}/\log(t/2\pi)$ of the time delay~\eqref{eq:relfluct} & \THM\ for $a\ge\tfrac12$; for $0<a<\tfrac12$ \THM\ under a zero-free condition implied by RH (Proposition~\ref{prop:lim-var}); finite windows \NUM & Agreement within $0.2\,\%$ for $a\ge\tfrac12$ at every height from $10^4$ to $10^{12}$; for $a=\tfrac14$ after a truncation heuristic (Table~\ref{tab:heavy-tau}; $\kappa$ at window midpoints). Falsifier: a window at larger height differing by more than the window-to-window scatter; not observed\\
+P25 & Correlation half width of $\tilde\tau_a$ from the Dirichlet series~\eqref{eq:tau-fluct}: $0.2302$, $0.4455$, $0.8016$ for $a=\tfrac14,\tfrac12,1$; independent of height & as for P24 & Measured $0.232$, $0.445$, $0.802$ at $t=10^6$ (Table~\ref{tab:heavy-tau})\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{The limiting temperature (Section~\ref{sec:limiting})}}\\
+P26 & Laurent expansions~\eqref{eq:lim-U} at $\beta=1$; $\mathrm{sd}(E)/U\to1$ & \IDN; \THM\ (Proposition~\ref{prop:lim}) & Series through $v^4$ reproduce direct evaluation at $v=10^{-3}$ to $10^{-18}$ (bosons), $6\times10^{-14}$ (fermions); $\mathrm{sd}(E)/U=1.650$, $1.058$, $1.0058$, $1.00058$ at $v=1$, $0.1$, $0.01$, $0.001$\\
+P27 & Mean square of $\zeta$ on the line $\sigma$ equals $\zeta(2\sigma)$ & \THM\ (Proposition~\ref{prop:lim-mean}) & At $T=10^4$, with the second main term: differences $1.2\times10^{-3}$, $5.7\times10^{-4}$, $4.2\times10^{-4}$ at $\sigma=0.75$, $0.6$, $0.55$; $3.2\times10^{-4}$ at $\sigma=\tfrac12$\\
+P28 & Window variance of $\tau_a$: $4V(a)$ for $a\gtrsim1/L$, $L/a-L^2$ for $a\ll1/L$, $L=\log(t/2\pi)$ & limit: as for P24; the rounded forms are heuristic; windows \NUM & $4V(a)$ within $1.5\,\%$ for $a\gtrsim1/L$; both rounded forms within $1.2\,\%$ for $a\ll1/L$ (Table~\ref{tab:lim-var}, windows $[10^4,10^4+400]$ and $[10^6,10^6+200]$, $\kappa$ at window midpoints)\\
+P29 & The constant $-\gE$ in $U$ beside the pole as a number to compare with a physical limiting temperature & \IDN\ for the expansion; no prediction & Specific to the integer spectrum; no comparable physical constant found; not compared; the string-gas computation at one compactification is open (Sections~\ref{sec:lim-phys}, \ref{fs:new})\\
+P30 & $0<a<\tfrac12$ is a temperature range of one physical gas & \SPEC & Not run. Test: a positive state at $\tfrac12<\beta<1$ carrying the observables of the two-rail system; the Bost--Connes state there is unique and has no known relation to $S_a$\\
+P31 & The two limiting points ($\sigma=1$, $\sigma=\tfrac12$) explain passivity & \SPEC & Tested on the Davenport--Heilbronn function: false as stated\\
+P32 & The symmetry breaking at $\beta=1$ has an image at $a=\tfrac12$ & \SPEC & Not run (test: the same construction for Dirichlet $L$-functions)\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{The zeta fluid and the horizon (Section~\ref{fs:fluid})}}\\
+P33 & Burgers velocity at height $a$ against time delay and specific heat~\eqref{fs:eq:link1}, \eqref{fs:eq:link2} & \IDN\ (Proposition~\ref{fs:prop:links}); holds for any real entire function of order 1 & Checked at six points to $10^{-41}$ and $8\times10^{-41}$\\
+P34 & $U=1/v-\gE+O(v)$, $C_vv^2=1+2v+O(v^2)$ at the limiting temperature & \THM\ (Proposition~\ref{fs:prop:hagedorn}) & $U-1/v=-0.577028$, $C_vv^2=1.002001$ at $v=10^{-3}$\\
+P35 & Finite-cutoff pressure~\eqref{fs:eq:cutoff}: no stability condition fails at any $\sigma>0$; the limit ends at $\sigma=1$ & \THM\ (Proposition~\ref{fs:prop:cutoff}) & Table of $\mathcal P_N(\sigma)$ for $N=46$ to $664\,579$: $0.497700$ at $\sigma=2$ for $N\ge78\,498$; $463.665$ at $\sigma=\tfrac12$, $N=664\,579$ (Section~\ref{fs:eos})\\
+P36 & $\mathrm{Var}E\,(\sigma-\tfrac12)^2\to-1$ on the line through a zero & \THM\ (expansion at a simple zero) & $-0.99941$, $-0.999994$, $-0.99999994$ at $\sigma-\tfrac12=10^{-1}$, $10^{-2}$, $10^{-3}$ (first zero)\\
+P37 & Fraction of heights with $C_v>0$ at fixed $\sigma$; $\mathrm{Var}E>0$ on $\sigma=\tfrac12$ & \NUM; on $\sigma=\tfrac12$ it follows from RH and was observed only where the zeros are known to be on the line & $0.483$, $0.472$, $0.469$, $0.586$, $0.633$, $0.730$, $0.875$, $1.000$ at $\sigma=3$ to $0.5$ ($10\le x\le1000$); positive at all $299\,400$ sample points of $[6,3000]$. Falsifier (a change of step or window moving a fraction by more than $0.01$): no such run reported\\
+P38 & Height-averaged pressure $\max(0,\tfrac12-\sigma)\,2\pi N(T)/(T-T_0)$~\eqref{fs:eq:kink} & \THM\ (Proposition~\ref{fs:prop:kink}; holds whether or not RH holds at leading order) & On $[10,2000]$: $0.23906$ against $0.23949$ ($\sigma=0.45$); $1.19701$ against $1.19744$ ($0.25$); $-0.00047$ and $-0.00037$ against $0$ ($\sigma=0.5$, $1$)\\
+P39 & B1: static matter at $\beta=\sigma\beta_H$ is a gas of primon type & \SPEC & Leading terms agree with the compact string gas for a reason shared by every simple-pole partition function: not discriminating. Refuted with non-compact directions. Constant $-\gE$: as P29\\
+P40 & B2: pressure $\propto(\text{cutoff})^{1-\ell/\ell_H}$ below the stretched horizon & \SPEC & Refuted as a law (brick wall: fixed power 2)\\
+P41 & B3: first-order kink at local temperature $2T_H$ & \SPEC & Refuted for superstrings (duality fixed point at $2T_H$ for the bosonic string only, $2.414\,T_H$ heterotic, none for type~II; known transition below $T_H$)\\
+P42 & B4: zeros or prime levels as horizon microstates, $C/S^2\to-1$ & \SPEC & Refuted (Schwarzschild $C=-2S$)\\
+P43 & B5: the primon gas is the microstate gas & \SPEC & Refuted: no ramp in $|Z(\beta+\ii t)|^2$; the random-matrix statistics are on the zeros, not on the energies $\log n$\\
+P44 & B6: least damping exactly $\kappa_{\rm g}/2$; one common width for $a<\tfrac12$ & \SPEC & Refuted: tower offset agrees, spacing only with the two-parity gamma factor; least-damped modes at $0.356$ to $0.385$\\
+P45 & B7: exponent $\tfrac32$ at a horizon-related critical point & \SPEC & Refuted ($0.326$; $\tfrac12$)\\
+P46 & B8: $\nu=\tfrac14$ against $\eta/s$; B9: any row inside $r<r_s$ & \SPEC & No prediction (B8: units; B9: no row maps to $r<r_s$, not testable from outside)\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Strings (Section~\ref{fs:strings})}}\\
+P47 & Two-arm identity~\eqref{fs:eq:twoarms}--\eqref{fs:eq:K} & \IDN\ (Proposition~\ref{fs:prop:twoarms}); holds for any even kernel & Two-dimensional quadrature on a rotated grid: relative errors $2\times10^{-40}$ to $3\times10^{-35}$ at $a=0.3$ (seven points)\\
+P48 & Modular-invariant integral equals the two-arm product at $a=\tfrac12$~\eqref{fs:eq:AFP}; ratio~\eqref{fs:eq:R4} $=3S_{1/2}(2\ii)=2.7368655552$ & \THM\ (quoted) rewritten; \IDN & Unfolded form to $10^{-41}$; the integral over the fundamental domain was not computed. Ratio to $9\times10^{-41}$\\
+P49 & Product formula for the adelic amplitude; $S_a$ as a product of local bridge ratios~\eqref{fs:eq:adelic} & \THM\ (quoted); \IDN & $4\times10^{-40}$; $10^{-41}$. $S_a$ with $az\ne0$ is not a product of such factors (\THM, elementary)\\
+P50 & One rail and its half-shifted twin give a string ground-state energy & \NONE & Not reproduced: $-\tfrac1{48}$ per pair against $-\tfrac1{16}$ or $0$; equals one untwisted plus one $\mathbb Z_2$-twisted boson (Section~\ref{fs:vacuum})\\
+P51 & B1 (string form): one-string prefactor exponent 1 at the stretched horizon & \SPEC & Consistent only at horizon size of order the string length; refuting computation (a near-horizon single-string density) not run\\
+P52 & B10: radial map $\sigma=\ell/\ell_H$ with $\sigma\to1-\sigma$ a symmetry & \SPEC & Refuted as a map (thermal T-duality sends $\sigma=\tfrac14$ to $1$)\\
+P53 & B11: zeros as complex limiting temperatures; B12: adelic phases at a horizon & \SPEC & B11: no thermal winding state massless at complex $\beta$ is known; a relabelling of RH, no argument. B12: holds for any function with the same gamma factor; not a prediction\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{The path in mass (Section~\ref{sec:path})}}\\
+P54 & Stellar sequences computed here against published values & \CLA\ (physics; no $\zeta$) & Free neutron gas $0.7102\,\Msun$ against $0.71\,\Msun$; SLy fit $2.048\,\Msun$ and $11.71$~km against the published fit values $2.049\,\Msun$ and $11.71$~km ($2.049\,\Msun$ and $11.736$~km for the tabulated equation of state; parameters equal to the published ones, compared on 29 November 2026); causal limit $GM/Rc^2=0.3540$ against $R\ge2.823\,GM/c^2$; $2.93$ against $2.9\,\Msun$; minimum mass $0.0951$ against $0.094\,\Msun$. No value differs by more than $1.2\,\%$ (Section~\ref{sec:path-ns})\\
+P55 & The radial mode has $\omega^2=0$ at the maximum mass & \THM\ (turning-point theorem, quoted); used as the check of the mode computation & $|\omega^2|<10^{-8}$~km$^{-2}$ at $\rho_c(M_{\max})$; zero at $1.00001\,\rho_c(M_{\max})$ (SLy fit) and $1.0000003\,\rho_c(M_{\max})$ (free neutron gas). Frequencies away from the turning point not compared with published tables\\
+P56 & Maxima of $\tau_a$ per zero: 1 for $\kappa\lesssim0.3$; $c(a)/\kappa$ for $\kappa\gtrsim2$~\eqref{eq:path-rice}, $c\to\sqrt5/\pi$ & \NUM; the constant rests on a Gaussian heuristic (Rice's formula) & $0.99$ to $1.00$ in the twelve windows with $\kappa\le0.34$; within $6\,\%$ of $c(a)/\kappa$ in the nine windows with $\kappa>2$, within $2\,\%$ in six (Table~\ref{tab:path-model}, $\kappa$ at window midpoints). Falsifier: a window with $\kappa>3$ and at least 300 maxima differing by more than $10\,\%$. Further windows of 29 November 2026 at $t_0=2\times10^{12}$ and $2.9\times10^{12}$ (Table~\ref{tab:path-model2}): 0.988 to 1.008 per zero in the 3 windows with $\kappa\le0.34$; within $4.0\,\%$ of $c(a)/\kappa$ in the 5 windows with $\kappa>2$ (one of the new windows meets the conditions of the falsifier ($\kappa>3$, at least 300 maxima): deviation $+1.2\,\%$, inside the $10\,\%$ band): holds\\
+P57 & For the Davenport--Heilbronn function nothing in $\tau_a$ below height 85 signals the zero at $85.7$; first height $T^*(a)=85.699$ for $a<0.30852$ & \NUM\ (Section~\ref{sec:coupling}); $T^*(a)>3\times10^{12}$ for $\xi$ \THM\ (verified height) & Stated from the earlier computation (Section~\ref{sec:path-verdicts}); tested in P60\\
+P58 & (S1) Degree as mass: the observables are the same functions of $\kappa=(a/\pi)(\log N+d\log(t/2\pi))$ & made as \SPEC; after the test \NUM\ (degree 1), \FAL\ (products, isolated regime), \SPEC\ (primitive, degree above 1) & Run on 29 November 2026 at $t_0=1000$ (Table~\ref{tab:path-s1}). Degree 1, conductors 1 to 1009: 0.988 to 1.007 maxima per zero in 13 windows with $\kappa\le0.31$; $+2.0$ and $-3.7\,\%$ from $c/\kappa$ in 2 windows with $\kappa>2.5$: holds. Products of degree 2 to 6: 0.853 to 0.947 per zero at $\kappa=0.19$ to $0.33$: fails in the isolated regime; within $16.5\,\%$ of $c/\kappa$ (mean $-6.0\,\%$) in 10 windows with $\kappa>2.5$. Primitive $L$-functions of degree above 1: not run\\
+P59 & (S2) $T^*(a)$ is finite for the Davenport--Heilbronn function at every $a<\tfrac12$ & made as \SPEC; finiteness \THM\ (Davenport and Heilbronn, quoted); values \NUM & Run on 29 November 2026: $T^*(a)=$ $2442.530$ for $0.37\le a<0.39775$; $20011.160$ for $0.39775\le a<0.40022$; $24415.479$ for $0.40022\le a<0.41860$; $49688.343$ for $0.41860\le a<0.43706$; no zero with displacement above $0.45$ below $t=50000$, so $T^*(0.45)$ and $T^*(0.49)$ exceed $50000$ and are not known; not a rigorous zero count (Section~\ref{sec:path-shows})\\
+P60 & (S3) No precursor: window statistics of $\tau_a$ below an off-line zero equal those of the on-line case at the same $\kappa$ & made as \SPEC; after the test \NUM\ (one window) & Run on 29 November 2026 at $a=0.25$, window $[20,84]$ (38 zeros): the four statistics of the Davenport--Heilbronn function lie $-1.3$, $-0.5$, $-1.0$ and $0.3$ standard deviations from the mean of 35 comparison windows of $\zeta$ and of the two $L$-functions mod 5: no precursor seen\\
+P61 & (S4) A weight $\lambda\ne1$ of the prime rail gives a largest passive height & made as \SPEC; after the test \NUM\ for $T\le10^6$ & Run on 29 November 2026 for $T\le10^6$: not supported (failed). $\lambda_-$ binds at $t=0$ and $\lambda_+$ at $t\approx17.7$ for every $T$ from 18 to $10^6$ ($\lambda_+=1.02289$, $1.28271$, $3.59060$ at $a=0.05$, $\tfrac12$, $2$); the smallest ratio in each decade of $t$ rises with height ($1.0478$, $1.0562$, $1.0637$ at $a=0.05$). Not settled above $10^6$\\
+\bottomrule
+\end{longtable}
+}
+
+\noindent The table has 61 rows: 12 from Sections~\ref{sec:ham}--\ref{sec:nucleus} and 49 from
+Sections~\ref{sec:vacuum}--\ref{fs:strings} (6 for the single-rail energies, 3 for the balance, 4 for the heavy
+limit, 7 for the limiting temperature, 14 for the fluid and the horizon, 7 for strings, 8 for the path in
+mass). Rows P39 to P46 and P51 to P53 are the class~(B) statements B1 to B12 of
+Table~\ref{fs:tab:classB} and Section~\ref{fs:classB-strings}, B8 with B9 and B11 with B12 sharing a row. Of the 49 added rows,
+3 are \FAL\ or \NONE\ (P18, P20, P50), 9 record a refuted statement (P31, P39 to P45, P52), 4 record a test
+that was stated and not run (P30, P32, P51, and the falsifier of P37). Of the four tests run on 29 November 2026,
+P58 holds in degree 1 and fails for products in the isolated regime, P59 gives values for $0.37\le a<0.437$ only, P60
+shows no precursor, and P61 is not supported up to $10^6$. All are subject to the restriction stated above the
+table.
+
+\noindent One unexplained observation is recorded: for $n\le10^6$ the form factor of the zeros in $1<\tau<1.5$
+reads $1.105$ to $1.13$ against $0.998$ for sampled GUE under the same code.
+
+% =====================================================================
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Construction below the threshold.} For some $a\in(0,\tfrac12)$ and $\nu$ with $\nu a>1$, prove from the
+ Dirichlet coefficients of $(\zeta(s-a)/\zeta(s+a))^\nu$ (for $\nu=1$: $c_a(n)=n^a\prod_{p\mid n}(1-p^{-2a})$) and
+ the gamma-factor function alone \emph{both} conditions of Suzuki~\cite{Suzuki21} (Theorems 2.4 and 6.1):
+ (3) $\det(1\pm\mathsf K^{(a,\nu)}[t])\ne0$ for every $t\ge0$ (implied by $\|\mathsf K^{(a,\nu)}[t]\|<1$), and
+ (4) $\lim_{t\to\infty}J^{(a,\nu)}(t;z,z)=0$ for every $z\in\Cp$. Together they give that $E_a^\nu$ is
+ Hermite--Biehler, hence the zero-free half-plane $\re s>\tfrac12+a$. Condition (3) alone is not known to
+ suffice. No such argument is known.
+\item Determinant formula for $\nu=1$ and $\tfrac12<a\le1$.
+\item Type of the singularity of $\gamma_0$ (and of $\gamma_a$, $a\le1$) at $t=\tfrac12\log n$; whether
+ non-prime-powers such as $n=6$ are absent in the limit $a\to0$.
+\item Asymptotic law of $\gamma_a(t)$ as $t\to\infty$ (observed: $\ln\gamma$ grows faster than $\e^{2t}$ between
+ $t=0.5$ and $1.6$ at $a=2$), and the behaviour as $t\to0$ for $a<1$.
+\item \SPEC\ A one-channel self-adjoint system, defined by geometry or arithmetic and not by zeta's zeros, whose
+ scattering matrix is $S_a$ for some $a<\tfrac12$. Test: exhibit it and prove self-adjointness by other means.
+ For $a=\tfrac12$ the modular surface is such a system; for $a>1$ Suzuki's formula gives one.
+\item A stability theorem for the coupling of the archimedean and prime rails that uses the Euler product and
+ fails for the Davenport--Heilbronn function. Section~\ref{sec:explain} lists what it cannot be based on.
+\item Proof of the mean-square formula for the reduced widths at the poles, and its extension to $a\le\tfrac12$.
+\item A proved statement for $T\to\infty$ on the passive interval of mixing angles in the mod-5 pencil;
+ relation to Bombieri--Hejhal~\cite{BombieriHejhal}.
+\item \SPEC\ Closed form of the gamma-factor Hamiltonian ($\gamma_a(t)$ for $t<\tfrac12\log2=0.3466$, where only
+ $n=1$ enters). Burnol's work on the Sonine spaces of de Branges~\cite{Burnol} is the place to look for one; it
+ was not read for this paper, and no specific formula from it is claimed. Test: compare the computed table
+ with a formula from that literature.
+\item Error term for the optical formula \eqref{eq:optical}.
+\item Negative index of the string for several off-line quadruples (Krein--Langer count); only one quadruple
+ was run.
+\item Absolute continuity of the string of $E_a$ for $\tfrac12\le a\le1$ (and for $0<a\le1$ under RH), i.e.\ the
+ diagonal form $\mathrm{diag}(1/\gamma_a,\gamma_a)$ with a function $\gamma_a$ on $[0,\infty)$.
+\item Whether the zero-radius Wigner bound \eqref{eq:wignerbound} for all $a>0$ implies RH.
+\item Source of the unitary symmetry class of the zeros in any operator picture: the two-rail object is
+ one-channel and carries no symmetry-class information.
+\item The 10\,\% excess of the form factor in $1<\tau<1.5$ at low height.
+\item From Sections~\ref{sec:vacuum}--\ref{fs:strings}: an error term for the jitter energy~\eqref{eq:J-rail} and
+ its range $0<a\le\tfrac12$ (Section~\ref{sec:balance-controls}); a check of the virial
+ identity~\eqref{eq:virial} on a computed profile $\gamma_a$; a closed form for $\int\Xi^2$; a proof of the
+ variance $4V(a)$ of the time delay for $0<a<\tfrac12$ without the zero-free condition of
+ Proposition~\ref{prop:lim-var}(iii) (Sections~\ref{sec:heavy-observables}, \ref{sec:lim-rail}); the three tests listed under the conditional statements of Section~\ref{sec:lim-phys}; the
+ six finite computations listed in Section~\ref{fs:new}; what the tests (S1)--(S4) of
+ Section~\ref{sec:path-shows} left open (a primitive $L$-function of degree above 1 in (S1); $T^*(a)$ of the
+ Davenport--Heilbronn function for $a\ge0.437$ in (S2); further windows and functions in (S3); heights above $10^6$ in
+ (S4)); a proof or refutation of the constant~\eqref{eq:path-rice} for the density of maxima
+ of $\tau_a$.
+\end{enumerate}
+
+\section{What was not done}\label{sec:notdone}
+
+\paragraph{Computations.} No interval-certified enclosure of $\gamma_a(t)$ was produced; all profile values are
+numerical. Radius certificates at the 4000 window cover only the first 1500 continued-fraction steps. Profiles
+stop at $t=1.6$. The cases $a=1,\,0.75,\,0.5$ have no independent check. Suzuki's determinant was run for $a=2$
+and $t\le0.70$ only, in double precision. Hamiltonian jobs at window 8000 had not produced output files when
+the source notes of this paper were assembled, and are not included. Width windows at $10^{10}$ were stopped
+unfinished. Off-axis zeros of the pencil for $\omega<0$ were not all located. The $\lambda$ window used only the
+time-delay criterion on $t\le3000$. No independent nuclear level set without inserted levels was analysed; all
+\U{238} statistics are conditional on the ENDF/B-VIII.0 file, whose weak s-wave rows are assigned or added with
+statistical priors. The sensitivity test of Section~\ref{sec:stats} covers random removal and random p-wave
+admixture only; no test independent of the evaluators' $l$-assignment was possible. The attribution of the
+0--20~keV long-range excess to missing levels was not tested. The constant-temperature level-density
+parameters of~\cite{Guttormsen} were not transcribed. No zeros were computed afresh at large height; the
+high blocks are Odlyzko's tables. Greybody factors for Hawking emission were not computed.
+Davenport--Heilbronn control runs of $H_{\rm eff}$ were not run.
+
+\paragraph{Sources.} The machine-checked proof of RH and of GRH for Dirichlet $L$-functions announced on
+20 November 2026 (Section~\ref{sec:alpoge-intro}) was not examined: neither the Lean archive nor the
+human-readable guide was read. Its existence, its size, the independent recompilations and kernel checks of
+21 November 2026 and the Lean FRO / Mathlib Initiative statement were confirmed from two web pages retrieved
+on 24 November 2026~\cite{RubinsteinPage,SciAmRH}; the announcement note~\cite{AlpogeRemark} itself was not
+retrieved. The author's own material was read selectively. Bibliographic
+entries flagged [U] are unverified. Several [V] items were confirmed at the level of the bibliographic record
+or abstract only. Two statements in Table~\ref{tab:candidates} about the Selberg trace formula for
+$\mathrm{PSL}(2,\mathbb Z)$ are from memory. The Krein--Langer count, the Hermite--Kakeya--Obreschkoff criterion
+and the Lax--Phillips/Sz.-Nagy--Foias model theorem are quoted without re-reading a reference; so are de
+Branges' ordering (uniqueness) theorem and Suzuki's transcription of the Berry--Keating compression. This
+revision followed two referee reports written by AI agents (physics; mathematics and claims). Both reviewers
+of the author's earlier stress test were AI agents; no external review of any item exists.
+
+\paragraph{Sections~\ref{sec:vacuum}--\ref{fs:strings}.} These sections were written separately and merged on
+25 November 2026; statements made in more than one of them were reduced to one statement and
+cross-references, and the numbers common to two sections were compared (one rounding in
+Section~\ref{sec:heavy-observables} was corrected after recomputation). Their numerics are multiprecision or
+double-precision midpoint computations without interval certification. The virial identity~\eqref{eq:virial}
+was checked on a toy string only. No error term is proved for~\eqref{eq:J-rail}. The nuclear data of
+Section~\ref{sec:heavy} were read from the TALYS structure library and from isotope tables, not from the
+evaluations themselves; liquid-drop barriers and extrapolated level spacings are model numbers. The integral
+over the fundamental domain in~\eqref{fs:eq:AFP} was not computed. Statements quoted from memory are listed in
+Sections~\ref{fs:limits} and~\ref{fs:new} and flagged [U] in the bibliography. The values quoted for hot nuclei
+in Table~\ref{tab:lim-phys} are from memory. No person has checked these sections.
+
+\paragraph{Section~\ref{sec:path}.} Added on 27 November 2026. Its stellar models are static, spherical, cold and
+non-rotating; the equations of state are polytropic fits with the published parameters of~\cite{FSRead} (compared
+on 29 November 2026); no dynamical collapse was computed; the tests (S1) to (S4) of
+Section~\ref{sec:path-shows} were run on 29 November 2026, without a primitive $L$-function of degree above 1 and
+without interval certification. Its own list of limits is
+Section~\ref{sec:path-limits}. The table of tests in Section~\ref{sec:explain} was extended on 29 November 2026 from 12 to 61 rows, with one row per test stated in Sections~\ref{sec:vacuum}--\ref{fs:strings}.
+
+\paragraph{Scope.} The model is a dictionary plus numerics inside the region where RH is verified. It does not
+construct an operator independent of the zeros, does not bound $\Delta$, and gives no information about zeros.

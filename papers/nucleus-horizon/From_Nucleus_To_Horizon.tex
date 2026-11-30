@@ -1,0 +1,95 @@
+% Standalone copy of Section 14 of the paper (sec_k_path.tex), with the paper's preamble.
+% Cross-references to the other sections are read from the label file of the full paper:
+%   1. build main.tex (latexmk -pdf main.tex);
+%   2. grep -v -e '{sec:path' -e '{eq:path' -e '{tab:path' -e '{fig:path' -e bibcite main.aux > nh-main-labels.aux;
+%   3. latexmk -pdf From_Nucleus_To_Horizon.tex; then remove the by-products.
+% The counters below are set so that section, equation, table and figure numbers equal those of the full paper
+% (builds of 27 and 29 November 2026); update them if the paper changes before this section.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}}
+
+% ---- evidence labels -------------------------------------------------
+\newcommand{\lab}[1]{\textsf{\small[#1]}}
+\newcommand{\THM}{\lab{THEOREM}}
+\newcommand{\IDN}{\lab{IDENTITY}}
+\newcommand{\EQV}{\lab{EQUIVALENT TO RH}}
+\newcommand{\NUM}{\lab{NUMERICAL OBSERVATION}}
+\newcommand{\ANA}{\lab{ANALOGY}}
+\newcommand{\SPEC}{\lab{SPECULATION}}
+\newcommand{\NOC}{\lab{NO COUNTERPART}}
+% labels used in the follow-up sections (from Section 11 on)
+\newcommand{\FAL}{\lab{FALSE}}
+\newcommand{\CLA}{\lab{CLASS A}}
+\newcommand{\EST}{\lab{ESTIMATE}}
+\newcommand{\NONE}{\lab{NONE}}
+
+% ---- notation ---------------------------------------------------------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Cp}{\mathbb{C}_+}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\gE}{\gamma_{\mathrm E}}
+\newcommand{\Ea}{E_a}
+\newcommand{\Eas}{E_a^{\#}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Msun}{M_\odot}
+\newcommand{\U}[1]{${}^{#1}$U}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\externaldocument{nh-main-labels}
+
+\title{From one nucleus to a horizon: the path in mass\\[0.3em]\large Section 14 of ``A heavy nucleus, a horizon, and the twin ladder''}
+\author{Jude Gomila\thanks{This text was prepared by an AI system (Claude, Anthropic) under the author's
+direction. No person has yet checked it. It has not been refereed.}}
+\date{29 November 2026 (draft; section of 27 November with the additions of 29 November)}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Preface.} This document is one section of a larger paper, ``A heavy nucleus, a horizon, and the
+twin ladder: the Riemann Hypothesis as passivity of a coupled system'' (file
+\texttt{nucleus-horizon-twin-ladder.pdf}), reproduced without change so that it can be read alone. Section,
+equation, table and figure numbers are those of the paper; references to Sections 1 to 13 and 15 to 17, to
+Appendices A to C and to equations outside the range (65)--(68) point into the paper. The objects used from it
+are: the two-rail system built from $\xi(\tfrac12+a+\ii t)$, with $a>0$ the bridge thickness and $t$ the height;
+its S-matrix $S_a$, of modulus 1 on the real axis, whose poles are at $g-\ii a$ for every zero $\tfrac12+\ii g$ on
+the critical line; the time delay $\tau_a(t)=2\re(\xi'/\xi)(\tfrac12+a+\ii t)$, with mean $\log(t/2\pi)$; the
+overlap parameter $\kappa=(a/\pi)\log(t/2\pi)$, the ratio of the resonance width $2a$ to the mean spacing of the
+zeros; and $V(a)=\tfrac12\sum_n\Lambda(n)^2n^{-1-2a}$. Passivity of the system ($|S_a|<1$ in the upper half-plane) is
+a theorem for $a\ge\tfrac12$ and, for all $0<a<\tfrac12$ together, is equivalent to the Riemann Hypothesis (RH). Each
+statement carries a label in square brackets: THEOREM, IDENTITY, EQUIVALENT TO RH, NUMERICAL OBSERVATION, ANALOGY,
+SPECULATION, NO COUNTERPART, CLASS A (established physics that does not involve $\zeta$) and ESTIMATE. This
+section is not a proof of RH and gives no evidence for or against it. The bibliography is that of the paper,
+with its numbering.
+
+\setcounter{section}{13}\setcounter{equation}{64}\setcounter{table}{13}\setcounter{figure}{10}
+\input{sec_k_path}
+\input{refs}
+
+\end{document}

@@ -1,0 +1,4596 @@
+{
+"units": {
+"G001": [
+1,
+4
+],
+"G002": [
+1,
+12
+],
+"G003": [
+1,
+59
+],
+"G004": [
+1,
+115
+],
+"G005": [
+1,
+122
+],
+"G006": [
+1,
+185
+],
+"G007": [
+1,
+242
+],
+"G008": [
+1,
+297
+],
+"G009": [
+1,
+311
+],
+"G010": [
+1,
+378
+],
+"G011": [
+1,
+430
+],
+"G012": [
+1,
+482
+],
+"G013": [
+1,
+540
+],
+"G014": [
+1,
+600
+],
+"G015": [
+1,
+659
+],
+"G016": [
+1,
+691
+],
+"G017": [
+1,
+751
+],
+"G018": [
+1,
+809
+],
+"G019": [
+2,
+4
+],
+"G020": [
+2,
+66
+],
+"G021": [
+2,
+130
+],
+"G022": [
+2,
+184
+],
+"G023": [
+2,
+235
+],
+"G024": [
+2,
+292
+],
+"G025": [
+2,
+342
+],
+"G026": [
+2,
+391
+],
+"G027": [
+2,
+453
+],
+"G028": [
+2,
+509
+],
+"G029": [
+2,
+554
+],
+"G030": [
+2,
+612
+],
+"G031": [
+2,
+676
+],
+"G032": [
+2,
+727
+],
+"G033": [
+2,
+782
+],
+"G034": [
+2,
+833
+],
+"G035": [
+3,
+4
+],
+"G036": [
+3,
+61
+],
+"G037": [
+3,
+118
+],
+"G038": [
+3,
+183
+],
+"G039": [
+3,
+249
+],
+"G040": [
+3,
+319
+],
+"G041": [
+3,
+339
+],
+"G042": [
+3,
+400
+],
+"G043": [
+3,
+451
+],
+"G044": [
+3,
+514
+],
+"G045": [
+3,
+565
+],
+"G046": [
+4,
+4
+],
+"G047": [
+4,
+61
+],
+"G048": [
+4,
+121
+],
+"G049": [
+4,
+176
+],
+"G050": [
+4,
+219
+],
+"G051": [
+4,
+272
+],
+"G052": [
+4,
+330
+],
+"G053": [
+4,
+369
+],
+"G054": [
+4,
+423
+],
+"G055": [
+4,
+480
+],
+"G056": [
+4,
+498
+],
+"G057": [
+4,
+555
+],
+"G086": [
+5,
+4
+],
+"G068": [
+5,
+54
+],
+"G069": [
+5,
+87
+],
+"G096": [
+5,
+102
+],
+"G097": [
+5,
+150
+],
+"G098": [
+5,
+205
+],
+"G099": [
+5,
+254
+],
+"G100": [
+5,
+312
+],
+"G116": [
+5,
+367
+],
+"G117": [
+5,
+419
+],
+"G118": [
+5,
+462
+],
+"G119": [
+5,
+520
+],
+"G120": [
+5,
+576
+],
+"G121": [
+5,
+624
+],
+"G113": [
+5,
+639
+],
+"G114": [
+5,
+696
+],
+"G115": [
+5,
+752
+],
+"G080": [
+6,
+4
+],
+"G081": [
+6,
+60
+],
+"G082": [
+6,
+117
+],
+"G083": [
+6,
+183
+],
+"G084": [
+6,
+226
+],
+"G085": [
+6,
+274
+],
+"G122": [
+6,
+318
+],
+"G123": [
+6,
+373
+],
+"G124": [
+6,
+432
+],
+"G125": [
+6,
+478
+],
+"G126": [
+6,
+542
+],
+"G127": [
+6,
+609
+],
+"G128": [
+6,
+654
+],
+"G129": [
+6,
+718
+],
+"G073": [
+7,
+4
+],
+"G074": [
+7,
+60
+],
+"G075": [
+7,
+109
+],
+"G076": [
+7,
+165
+],
+"G077": [
+7,
+224
+],
+"G078": [
+7,
+266
+],
+"G079": [
+7,
+324
+],
+"G130": [
+7,
+338
+],
+"G131": [
+7,
+395
+],
+"G132": [
+7,
+445
+],
+"G133": [
+7,
+490
+],
+"G134": [
+8,
+4
+],
+"G135": [
+8,
+53
+],
+"G136": [
+8,
+106
+],
+"G137": [
+8,
+158
+],
+"G138": [
+8,
+221
+],
+"G139": [
+8,
+279
+],
+"G140": [
+8,
+325
+],
+"G141": [
+8,
+382
+],
+"G142": [
+8,
+442
+],
+"G143": [
+8,
+496
+],
+"G059": [
+9,
+4
+],
+"G060": [
+9,
+54
+],
+"G061": [
+9,
+112
+],
+"G062": [
+9,
+166
+],
+"G063": [
+9,
+223
+],
+"G064": [
+9,
+262
+],
+"G065": [
+9,
+318
+],
+"G066": [
+9,
+385
+],
+"G067": [
+9,
+440
+],
+"G087": [
+9,
+467
+],
+"G088": [
+9,
+512
+],
+"G089": [
+9,
+573
+],
+"G090": [
+9,
+622
+],
+"G091": [
+9,
+681
+],
+"G092": [
+9,
+723
+],
+"G093": [
+9,
+779
+],
+"G070": [
+10,
+4
+],
+"G071": [
+10,
+42
+],
+"G072": [
+10,
+95
+],
+"G094": [
+10,
+143
+],
+"G095": [
+10,
+203
+],
+"G110": [
+10,
+261
+],
+"G111": [
+10,
+311
+],
+"G112": [
+10,
+359
+],
+"G101": [
+10,
+393
+],
+"G102": [
+10,
+456
+],
+"G103": [
+10,
+499
+],
+"G104": [
+10,
+551
+],
+"G105": [
+10,
+609
+],
+"G106": [
+10,
+662
+],
+"G107": [
+10,
+713
+],
+"G108": [
+10,
+761
+],
+"G109": [
+10,
+822
+],
+"G058": [
+10,
+866
+]
+},
+"files": {
+"src/Statements.lean": [
+"G001",
+1,
+6
+],
+"src/Main.lean": [
+"G001",
+1,
+7
+],
+"src/New/Main.lean": [
+"G001",
+1,
+8
+],
+"src/New/Reduction/Zeros/PrimeError.lean": [
+"G002",
+1,
+16
+],
+"src/New/Reduction/Zeros/Criterion.lean": [
+"G002",
+1,
+22
+],
+"src/New/Reduction/Zeros/PrimeNumberTheorem.lean": [
+"G002",
+1,
+22
+],
+"src/New/Reduction/Lattices/Colength.lean": [
+"G002",
+1,
+25
+],
+"src/New/Reduction/Lattices/Heights.lean": [
+"G002",
+1,
+28
+],
+"src/New/Reduction/Lattices/TwistedLattice.lean": [
+"G002",
+1,
+31
+],
+"src/New/Reduction/Data/FieldsAndPlaces.lean": [
+"G002",
+1,
+39
+],
+"src/New/Reduction/Data/AdmissibleData.lean": [
+"G002",
+1,
+49
+],
+"src/New/Reduction/Data/Magnitudes.lean": [
+"G003",
+1,
+65
+],
+"src/New/Reduction/Data/Existence.lean": [
+"G003",
+1,
+78
+],
+"src/New/Reduction/Data/LevelAndTwists.lean": [
+"G003",
+1,
+90
+],
+"src/New/Reduction/Data/Sizes.lean": [
+"G003",
+1,
+97
+],
+"src/New/Reduction/PrimeSums.lean": [
+"G003",
+1,
+100
+],
+"src/New/Reduction/IntegralTargetForms.lean": [
+"G003",
+1,
+104
+],
+"src/New/Reduction/ShortAndEnough.lean": [
+"G003",
+1,
+105
+],
+"src/New/Reduction/MainInequality.lean": [
+"G003",
+1,
+112
+],
+"src/New/Reduction/OneSidedBound.lean": [
+"G004",
+1,
+117
+],
+"src/New/Derivatives/Divisibility/NullFrames.lean": [
+"G005",
+1,
+128
+],
+"src/New/Derivatives/Divisibility/NormalForm.lean": [
+"G005",
+1,
+134
+],
+"src/New/Derivatives/Divisibility/Count.lean": [
+"G005",
+1,
+141
+],
+"src/New/Derivatives/Field/PrimeDecomposition.lean": [
+"G005",
+1,
+154
+],
+"src/New/Derivatives/Field/WeilData.lean": [
+"G005",
+1,
+169
+],
+"src/New/Derivatives/Field/ChosenPlaces.lean": [
+"G005",
+1,
+176
+],
+"src/New/Derivatives/FormalGroup/FrobeniusCongruence.lean": [
+"G006",
+1,
+192
+],
+"src/New/Derivatives/FormalGroup/Exponent.lean": [
+"G006",
+1,
+196
+],
+"src/New/Derivatives/FormalGroup/Resolution.lean": [
+"G006",
+1,
+206
+],
+"src/New/Derivatives/FormalGroup/ThetaProducts.lean": [
+"G006",
+1,
+209
+],
+"src/New/Derivatives/Vacuum/TightFrames.lean": [
+"G006",
+1,
+214
+],
+"src/New/Derivatives/Vacuum/IntegralVacuum.lean": [
+"G006",
+1,
+226
+],
+"src/New/Derivatives/Vacuum/JetIntegrality.lean": [
+"G006",
+1,
+234
+],
+"src/New/Derivatives/Vacuum/Scale.lean": [
+"G006",
+1,
+239
+],
+"src/New/Derivatives/Vacuum/ShortVectors.lean": [
+"G007",
+1,
+246
+],
+"src/New/Derivatives/Vacuum/StandardDataProducts.lean": [
+"G007",
+1,
+255
+],
+"src/New/Derivatives/Vacuum/Divisibility.lean": [
+"G007",
+1,
+261
+],
+"src/New/Derivatives/Sharpness/OneCurve.lean": [
+"G007",
+1,
+263
+],
+"src/New/Derivatives/Sharpness/LeastValuation.lean": [
+"G007",
+1,
+267
+],
+"src/New/Derivatives/Sharpness/Couplings.lean": [
+"G007",
+1,
+274
+],
+"src/New/Derivatives/Sharpness/NearPairs.lean": [
+"G007",
+1,
+281
+],
+"src/New/Derivatives/Sharpness/Cases.lean": [
+"G007",
+1,
+288
+],
+"src/New/Derivatives/Sharpness/BoundAttained.lean": [
+"G008",
+1,
+301
+],
+"src/New/UpperBound/Kernels/JetConjugatesAndBounds.lean": [
+"G009",
+1,
+317
+],
+"src/New/UpperBound/Kernels/ThetaLiftGauge.lean": [
+"G009",
+1,
+326
+],
+"src/New/UpperBound/Kernels/DefiniteKernelSize.lean": [
+"G009",
+1,
+333
+],
+"src/New/UpperBound/Objects/InsertBlock.lean": [
+"G009",
+1,
+338
+],
+"src/New/UpperBound/Objects/LiftLawsModuloN.lean": [
+"G009",
+1,
+343
+],
+"src/New/UpperBound/Objects/AuxiliaryPair.lean": [
+"G009",
+1,
+358
+],
+"src/New/UpperBound/Objects/LabelsAndIndexTypes.lean": [
+"G010",
+1,
+384
+],
+"src/New/UpperBound/Objects/Weights.lean": [
+"G010",
+1,
+392
+],
+"src/New/UpperBound/Objects/LiftChains.lean": [
+"G010",
+1,
+402
+],
+"src/New/UpperBound/Objects/Parameters.lean": [
+"G010",
+1,
+413
+],
+"src/New/UpperBound/Objects/Columns.lean": [
+"G011",
+1,
+436
+],
+"src/New/UpperBound/Objects/Rows.lean": [
+"G011",
+1,
+454
+],
+"src/New/UpperBound/Objects/RowChain.lean": [
+"G011",
+1,
+467
+],
+"src/New/UpperBound/Objects/PoincareMap.lean": [
+"G011",
+1,
+474
+],
+"src/New/UpperBound/Objects/CharactersAtLevel.lean": [
+"G011",
+1,
+478
+],
+"src/New/UpperBound/Seesaw/IntegralAsCosetSum.lean": [
+"G012",
+1,
+489
+],
+"src/New/UpperBound/Seesaw/AdmissibleCombinations.lean": [
+"G012",
+1,
+494
+],
+"src/New/UpperBound/Seesaw/StandardLines.lean": [
+"G012",
+1,
+505
+],
+"src/New/UpperBound/Seesaw/GluedLevel.lean": [
+"G012",
+1,
+511
+],
+"src/New/UpperBound/Seesaw/Sandwich.lean": [
+"G012",
+1,
+513
+],
+"src/New/UpperBound/Seesaw/EdgePairEvaluation.lean": [
+"G012",
+1,
+516
+],
+"src/New/UpperBound/Seesaw/Frequency.lean": [
+"G012",
+1,
+533
+],
+"src/New/UpperBound/Seesaw/LevelIdeles.lean": [
+"G012",
+1,
+537
+],
+"src/New/UpperBound/Seesaw/NeighbourLattice.lean": [
+"G013",
+1,
+546
+],
+"src/New/UpperBound/Seesaw/NeighbourVacuum.lean": [
+"G013",
+1,
+560
+],
+"src/New/UpperBound/Seesaw/AdmissibleEvaluation.lean": [
+"G013",
+1,
+564
+],
+"src/New/UpperBound/Seesaw/GoodDatum.lean": [
+"G013",
+1,
+573
+],
+"src/New/UpperBound/Seesaw/UnfoldingStages.lean": [
+"G013",
+1,
+578
+],
+"src/New/UpperBound/Seesaw/Cut.lean": [
+"G013",
+1,
+592
+],
+"src/New/UpperBound/Seesaw/SeesawIdentity.lean": [
+"G014",
+1,
+607
+],
+"src/New/UpperBound/Divisibility/JetExponent.lean": [
+"G014",
+1,
+615
+],
+"src/New/UpperBound/Divisibility/MarkedPrimes.lean": [
+"G014",
+1,
+622
+],
+"src/New/UpperBound/Divisibility/ChainValuation.lean": [
+"G014",
+1,
+630
+],
+"src/New/UpperBound/Divisibility/ValuationAtNonSplitPrimes.lean": [
+"G014",
+1,
+634
+],
+"src/New/UpperBound/Divisibility/HeckeEdges.lean": [
+"G014",
+1,
+645
+],
+"src/New/UpperBound/Divisibility/MarkOperator.lean": [
+"G015",
+1,
+664
+],
+"src/New/UpperBound/Divisibility/SetupAtLevel.lean": [
+"G015",
+1,
+668
+],
+"src/New/UpperBound/Divisibility/ChainDatumExpansion.lean": [
+"G015",
+1,
+672
+],
+"src/New/UpperBound/Divisibility/ValuationAtLevel.lean": [
+"G015",
+1,
+677
+],
+"src/New/UpperBound/Divisibility/ColengthAtLevel.lean": [
+"G015",
+1,
+682
+],
+"src/New/UpperBound/Divisibility/LocalDivisibility.lean": [
+"G015",
+1,
+684
+],
+"src/New/UpperBound/Size/ShortColumns.lean": [
+"G016",
+1,
+697
+],
+"src/New/UpperBound/Size/ClassCount.lean": [
+"G016",
+1,
+711
+],
+"src/New/UpperBound/Size/Estimates.lean": [
+"G016",
+1,
+712
+],
+"src/New/UpperBound/Size/ArchimedeanSize.lean": [
+"G016",
+1,
+716
+],
+"src/New/UpperBound/ElementaryDivisors/TwistingData.lean": [
+"G016",
+1,
+722
+],
+"src/New/UpperBound/ElementaryDivisors/RootLemma.lean": [
+"G016",
+1,
+729
+],
+"src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean": [
+"G017",
+1,
+755
+],
+"src/New/UpperBound/ElementaryDivisors/Edges.lean": [
+"G017",
+1,
+771
+],
+"src/New/UpperBound/ElementaryDivisors/Depth.lean": [
+"G017",
+1,
+780
+],
+"src/New/UpperBound/ElementaryDivisors/FrobeniusFactors.lean": [
+"G017",
+1,
+789
+],
+"src/New/UpperBound/ElementaryDivisors/AveragingMap.lean": [
+"G017",
+1,
+799
+],
+"src/New/UpperBound/ElementaryDivisors/PieriCone.lean": [
+"G018",
+1,
+813
+],
+"src/New/UpperBound/ElementaryDivisors/DefectCount.lean": [
+"G018",
+1,
+818
+],
+"src/New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem.lean": [
+"G018",
+1,
+828
+],
+"src/New/Spanning/SecondMoment/PositiveType.lean": [
+"G019",
+2,
+11
+],
+"src/New/Spanning/SecondMoment/FewTranslates.lean": [
+"G019",
+2,
+13
+],
+"src/New/Spanning/SecondMoment/SpanningTheorem.lean": [
+"G019",
+2,
+20
+],
+"src/New/Spanning/Multiplicities/HeckeEigensystems.lean": [
+"G019",
+2,
+25
+],
+"src/New/Spanning/Multiplicities/EqualMultiplicities.lean": [
+"G019",
+2,
+34
+],
+"src/New/Spanning/Bessel/Basic.lean": [
+"G019",
+2,
+39
+],
+"src/New/Spanning/Bessel/GramSection.lean": [
+"G019",
+2,
+55
+],
+"src/New/Spanning/Bessel/Orthonormality.lean": [
+"G020",
+2,
+73
+],
+"src/New/Spanning/Bessel/MeanValue.lean": [
+"G020",
+2,
+76
+],
+"src/New/Spanning/Bessel/SobolevBound.lean": [
+"G020",
+2,
+84
+],
+"src/New/Spanning/Bessel/Average.lean": [
+"G020",
+2,
+92
+],
+"src/New/Spanning/Bessel/OpenCellBound.lean": [
+"G020",
+2,
+95
+],
+"src/New/Spanning/Bessel/OpenCellPairing.lean": [
+"G020",
+2,
+103
+],
+"src/New/Spanning/Bessel/LargeFunction.lean": [
+"G020",
+2,
+106
+],
+"src/New/Spanning/Bessel/CutTailBound.lean": [
+"G020",
+2,
+116
+],
+"src/New/Spanning/Bessel/SchurBound.lean": [
+"G020",
+2,
+123
+],
+"src/New/Spanning/Bessel/FillingData.lean": [
+"G021",
+2,
+135
+],
+"src/New/Spanning/Unfolding/Setup.lean": [
+"G021",
+2,
+141
+],
+"src/New/Spanning/Unfolding/BesselLevelStructure.lean": [
+"G021",
+2,
+158
+],
+"src/New/Spanning/Unfolding/Terms.lean": [
+"G021",
+2,
+171
+],
+"src/New/Spanning/Unfolding/Link.lean": [
+"G022",
+2,
+189
+],
+"src/New/Spanning/Unfolding/ReducedPoints.lean": [
+"G022",
+2,
+203
+],
+"src/New/Spanning/Unfolding/Packing.lean": [
+"G022",
+2,
+208
+],
+"src/New/Spanning/Unfolding/CutoffIntegral.lean": [
+"G022",
+2,
+213
+],
+"src/New/Spanning/Unfolding/AmplitudeSums.lean": [
+"G022",
+2,
+222
+],
+"src/New/Spanning/Unfolding/Climbing.lean": [
+"G023",
+2,
+240
+],
+"src/New/Spanning/Unfolding/ReducedGroups.lean": [
+"G023",
+2,
+256
+],
+"src/New/Spanning/Unfolding/TermStructure.lean": [
+"G023",
+2,
+264
+],
+"src/New/Spanning/Unfolding/SquareExpansion.lean": [
+"G023",
+2,
+277
+],
+"src/New/Spanning/Unfolding/MomentBounds.lean": [
+"G023",
+2,
+285
+],
+"src/New/Spanning/Unfolding/Moments.lean": [
+"G024",
+2,
+298
+],
+"src/New/Spanning/Unfolding/PoincareSeries.lean": [
+"G024",
+2,
+309
+],
+"src/New/Spanning/Unfolding/BesselFormula.lean": [
+"G024",
+2,
+323
+],
+"src/New/Spanning/Unfolding/FrameMass.lean": [
+"G024",
+2,
+329
+],
+"src/New/Spanning/Unfolding/FillingAdmissible.lean": [
+"G024",
+2,
+333
+],
+"src/New/Spanning/Unfolding/SeriesPeriod.lean": [
+"G025",
+2,
+346
+],
+"src/New/Spanning/RemainingTerms/SiegelLemma.lean": [
+"G025",
+2,
+356
+],
+"src/New/Spanning/RemainingTerms/Box.lean": [
+"G025",
+2,
+364
+],
+"src/New/Spanning/RemainingTerms/BorderedDeterminant.lean": [
+"G025",
+2,
+368
+],
+"src/New/Spanning/RemainingTerms/FrameCount.lean": [
+"G025",
+2,
+378
+],
+"src/New/Spanning/RemainingTerms/ColumnLattice.lean": [
+"G025",
+2,
+385
+],
+"src/New/Spanning/RemainingTerms/OneRealPlace.lean": [
+"G026",
+2,
+397
+],
+"src/New/Spanning/RemainingTerms/SchurTest.lean": [
+"G026",
+2,
+410
+],
+"src/New/Spanning/RemainingTerms/Discriminants.lean": [
+"G026",
+2,
+415
+],
+"src/New/Spanning/RemainingTerms/OrbitSize.lean": [
+"G026",
+2,
+425
+],
+"src/New/Spanning/RemainingTerms/Data.lean": [
+"G026",
+2,
+429
+],
+"src/New/Spanning/RemainingTerms/OrthogonalLifts.lean": [
+"G026",
+2,
+433
+],
+"src/New/Spanning/RemainingTerms/LinkLattice.lean": [
+"G026",
+2,
+439
+],
+"src/New/Spanning/RemainingTerms/FrameParts.lean": [
+"G027",
+2,
+459
+],
+"src/New/Spanning/RemainingTerms/FramesOverLattice.lean": [
+"G027",
+2,
+468
+],
+"src/New/Spanning/RemainingTerms/LatticesOfCorank.lean": [
+"G027",
+2,
+474
+],
+"src/New/Spanning/RemainingTerms/SchurOrbit.lean": [
+"G027",
+2,
+483
+],
+"src/New/Spanning/RemainingTerms/Denominators.lean": [
+"G027",
+2,
+495
+],
+"src/New/Spanning/RemainingTerms/LinkVectors.lean": [
+"G027",
+2,
+498
+],
+"src/New/Spanning/RemainingTerms/Size.lean": [
+"G028",
+2,
+515
+],
+"src/New/Spanning/RemainingTerms/Cut.lean": [
+"G028",
+2,
+523
+],
+"src/New/Spanning/RemainingTerms/Gain.lean": [
+"G028",
+2,
+530
+],
+"src/New/Spanning/RemainingTerms/Count.lean": [
+"G028",
+2,
+540
+],
+"src/New/Spanning/RemainingTerms/Sum.lean": [
+"G028",
+2,
+543
+],
+"src/New/Spanning/MainTerm/SieveSystem.lean": [
+"G029",
+2,
+560
+],
+"src/New/Spanning/MainTerm/KloostermanSum.lean": [
+"G029",
+2,
+565
+],
+"src/New/Spanning/MainTerm/Frequencies.lean": [
+"G029",
+2,
+568
+],
+"src/New/Spanning/MainTerm/GlobalSieve.lean": [
+"G029",
+2,
+571
+],
+"src/New/Spanning/MainTerm/FillingLevel.lean": [
+"G029",
+2,
+588
+],
+"src/New/Spanning/MainTerm/GlobalToLocal.lean": [
+"G029",
+2,
+596
+],
+"src/New/Spanning/MainTerm/SiegelTopBound.lean": [
+"G030",
+2,
+622
+],
+"src/New/Spanning/MainTerm/FiniteSieveSystem.lean": [
+"G030",
+2,
+633
+],
+"src/New/Spanning/MainTerm/EnergyEstimate.lean": [
+"G030",
+2,
+637
+],
+"src/New/Spanning/MainTerm/BadTypes.lean": [
+"G030",
+2,
+644
+],
+"src/New/Spanning/Frames/Lengths.lean": [
+"G030",
+2,
+646
+],
+"src/New/Spanning/Frames/TwoGauges.lean": [
+"G030",
+2,
+657
+],
+"src/New/Spanning/Frames/Levels.lean": [
+"G030",
+2,
+661
+],
+"src/New/Spanning/Frames/Correlations.lean": [
+"G031",
+2,
+681
+],
+"src/New/Spanning/Frames/QuadricVolumes.lean": [
+"G031",
+2,
+689
+],
+"src/New/Spanning/Frames/QuadricPlancherel.lean": [
+"G031",
+2,
+694
+],
+"src/New/Spanning/Frames/Depth.lean": [
+"G031",
+2,
+698
+],
+"src/New/Spanning/Frames/Densities.lean": [
+"G031",
+2,
+707
+],
+"src/New/Spanning/Frames/OneFrame.lean": [
+"G031",
+2,
+715
+],
+"src/New/Spanning/Frames/Gains.lean": [
+"G032",
+2,
+735
+],
+"src/New/Spanning/Frames/Shells.lean": [
+"G032",
+2,
+744
+],
+"src/New/Spanning/Frames/RealPlaceGauge.lean": [
+"G032",
+2,
+747
+],
+"src/New/Spanning/Frames/RealShells.lean": [
+"G032",
+2,
+762
+],
+"src/New/Spanning/Frames/RealBandLimits.lean": [
+"G032",
+2,
+770
+],
+"src/New/Spanning/Frames/StandardLevel.lean": [
+"G033",
+2,
+788
+],
+"src/New/Spanning/Frames/BesselVector.lean": [
+"G033",
+2,
+798
+],
+"src/New/Spanning/Frames/FiniteDepth.lean": [
+"G033",
+2,
+806
+],
+"src/New/Spanning/Frames/FiniteShells.lean": [
+"G033",
+2,
+810
+],
+"src/New/Spanning/Frames/FiberMeasures.lean": [
+"G033",
+2,
+817
+],
+"src/New/Spanning/Frames/TopCorrelation.lean": [
+"G033",
+2,
+822
+],
+"src/New/Spanning/Frames/TopFloor.lean": [
+"G034",
+2,
+840
+],
+"src/New/Spanning/Frames/FixedLines.lean": [
+"G034",
+2,
+849
+],
+"src/New/Determinant/Twist/FitTwists.lean": [
+"G035",
+3,
+11
+],
+"src/New/Determinant/Twist/LongForms.lean": [
+"G035",
+3,
+15
+],
+"src/New/Determinant/Norms/VectorKernel.lean": [
+"G035",
+3,
+18
+],
+"src/New/Determinant/Norms/AdjointThetaLift.lean": [
+"G035",
+3,
+20
+],
+"src/New/Determinant/Exchange/NegativeIndices.lean": [
+"G035",
+3,
+34
+],
+"src/New/Determinant/Exchange/MatchingPartners.lean": [
+"G035",
+3,
+39
+],
+"src/New/Determinant/Exchange/EquivariantDifference.lean": [
+"G035",
+3,
+46
+],
+"src/New/Determinant/Exchange/StableSpacesStandardData.lean": [
+"G035",
+3,
+51
+],
+"src/New/Determinant/Exchange/ConeImage.lean": [
+"G036",
+3,
+68
+],
+"src/New/Determinant/Exchange/LargeTriple.lean": [
+"G036",
+3,
+73
+],
+"src/New/Determinant/Exchange/RealVectors.lean": [
+"G036",
+3,
+87
+],
+"src/New/Determinant/Exchange/RemovingPlanes.lean": [
+"G036",
+3,
+96
+],
+"src/New/Determinant/Exchange/VanishingDescends.lean": [
+"G036",
+3,
+103
+],
+"src/New/Determinant/Exchange/TheoremForPartners.lean": [
+"G036",
+3,
+105
+],
+"src/New/Determinant/Exchange/OneSquare.lean": [
+"G037",
+3,
+125
+],
+"src/New/Determinant/Exchange/ExplicitMatching.lean": [
+"G037",
+3,
+138
+],
+"src/New/Determinant/Chain/SquareLaw.lean": [
+"G037",
+3,
+148
+],
+"src/New/Determinant/Chain/TriangleNorms.lean": [
+"G037",
+3,
+155
+],
+"src/New/Determinant/Chain/Moduli.lean": [
+"G037",
+3,
+161
+],
+"src/New/Determinant/Chain/TriangleLifts.lean": [
+"G037",
+3,
+168
+],
+"src/New/Determinant/Chain/ChainNorms.lean": [
+"G038",
+3,
+190
+],
+"src/New/Determinant/Chain/NormOfChain.lean": [
+"G038",
+3,
+199
+],
+"src/New/Determinant/AuxiliaryForms/GridPaths.lean": [
+"G038",
+3,
+206
+],
+"src/New/Determinant/AuxiliaryForms/RegularParameters.lean": [
+"G038",
+3,
+212
+],
+"src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean": [
+"G038",
+3,
+214
+],
+"src/New/Determinant/AuxiliaryForms/PathData.lean": [
+"G038",
+3,
+222
+],
+"src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean": [
+"G038",
+3,
+238
+],
+"src/New/Determinant/AuxiliaryForms/GridFirstColumns.lean": [
+"G039",
+3,
+256
+],
+"src/New/Determinant/AuxiliaryForms/Turns.lean": [
+"G039",
+3,
+267
+],
+"src/New/Determinant/AuxiliaryForms/DiagonalTurns.lean": [
+"G039",
+3,
+284
+],
+"src/New/Determinant/AuxiliaryForms/FirstPath.lean": [
+"G039",
+3,
+296
+],
+"src/New/Determinant/AuxiliaryForms/LastPath.lean": [
+"G039",
+3,
+300
+],
+"src/New/Determinant/AuxiliaryForms/SpanningForms.lean": [
+"G040",
+3,
+324
+],
+"src/New/OneLift/TestedForms.lean": [
+"G041",
+3,
+345
+],
+"src/New/OneLift/LiftVolumeHeight.lean": [
+"G041",
+3,
+353
+],
+"src/New/OneLift/ComparisonOperator/OneExchange.lean": [
+"G041",
+3,
+361
+],
+"src/New/OneLift/ComparisonOperator/GluedLattices.lean": [
+"G041",
+3,
+367
+],
+"src/New/OneLift/ComparisonOperator/GluedForms.lean": [
+"G041",
+3,
+377
+],
+"src/New/OneLift/ComparisonOperator/ExchangeData.lean": [
+"G041",
+3,
+382
+],
+"src/New/OneLift/ComparisonOperator/DeterminantProducts.lean": [
+"G041",
+3,
+395
+],
+"src/New/OneLift/ComparisonOperator/ThetaKernelEstimates.lean": [
+"G042",
+3,
+406
+],
+"src/New/OneLift/ComparisonOperator/LineCoordinates.lean": [
+"G042",
+3,
+416
+],
+"src/New/OneLift/ComparisonOperator/FirstFactors.lean": [
+"G042",
+3,
+427
+],
+"src/New/OneLift/ComparisonOperator/ThreeExchanges.lean": [
+"G042",
+3,
+435
+],
+"src/New/OneLift/ComparisonOperator/ProductsSpan.lean": [
+"G043",
+3,
+458
+],
+"src/New/OneLift/ComparisonOperator/GluingMaps.lean": [
+"G043",
+3,
+467
+],
+"src/New/OneLift/FalseLifts/BottomOfTower.lean": [
+"G043",
+3,
+485
+],
+"src/New/OneLift/FalseLifts/HyperbolicPlaneStep.lean": [
+"G043",
+3,
+506
+],
+"src/New/OneLift/FalseLifts/PeriodsOfFalseLifts.lean": [
+"G044",
+3,
+520
+],
+"src/New/OneLift/HeckeValues/CharacterLift.lean": [
+"G044",
+3,
+528
+],
+"src/New/OneLift/HeckeValues/CharacterLiftNorm.lean": [
+"G044",
+3,
+537
+],
+"src/New/OneLift/HeckeValues/TwistedRatio.lean": [
+"G044",
+3,
+544
+],
+"src/New/OneLift/HeckeValues/AlgebraicPartIntegrality.lean": [
+"G044",
+3,
+550
+],
+"src/New/OneLift/HeckeValues/AlgebraicPartSize.lean": [
+"G044",
+3,
+554
+],
+"src/New/OneLift/HeckeValues/CentralAction.lean": [
+"G044",
+3,
+558
+],
+"src/New/OneLift/HeckeValues/TwistedValueHeights.lean": [
+"G045",
+3,
+570
+],
+"src/New/OneLift/HeckeValues/PeriodAtOne.lean": [
+"G045",
+3,
+583
+],
+"src/New/Congruences/FitTwistsExist.lean": [
+"G046",
+4,
+11
+],
+"src/New/Congruences/GaloisRepresentations/SelmerHypotheses.lean": [
+"G046",
+4,
+18
+],
+"src/New/Congruences/GaloisRepresentations/AttachedRepresentations.lean": [
+"G046",
+4,
+31
+],
+"src/New/Congruences/GaloisRepresentations/RowsAndColumnsFromLabels.lean": [
+"G046",
+4,
+38
+],
+"src/New/Congruences/GaloisRepresentations/BaseLevelOfLabel.lean": [
+"G046",
+4,
+45
+],
+"src/New/Congruences/GaloisRepresentations/RowsFromEigensystems.lean": [
+"G046",
+4,
+53
+],
+"src/New/Congruences/FirstOrder/RibetMethod.lean": [
+"G047",
+4,
+67
+],
+"src/New/Congruences/FirstOrder/FittingBlock.lean": [
+"G047",
+4,
+72
+],
+"src/New/Congruences/FirstOrder/RibetMatrices.lean": [
+"G047",
+4,
+82
+],
+"src/New/Congruences/FirstOrder/RibetLemma.lean": [
+"G047",
+4,
+96
+],
+"src/New/Congruences/FirstOrder/OnePrime.lean": [
+"G047",
+4,
+103
+],
+"src/New/Congruences/FirstOrder/EvenClasses.lean": [
+"G047",
+4,
+115
+],
+"src/New/Congruences/FirstOrder/KummerMaps.lean": [
+"G048",
+4,
+128
+],
+"src/New/Congruences/FirstOrder/TateTwistCocycles.lean": [
+"G048",
+4,
+142
+],
+"src/New/Congruences/FirstOrder/TiedTraces.lean": [
+"G048",
+4,
+144
+],
+"src/New/Congruences/FirstOrder/TrianglePrimes.lean": [
+"G048",
+4,
+154
+],
+"src/New/Congruences/FirstOrder/AuxiliaryPrimeTie.lean": [
+"G048",
+4,
+162
+],
+"src/New/Congruences/FirstOrder/HeckeStrings.lean": [
+"G048",
+4,
+168
+],
+"src/New/Congruences/FirstOrder/TraceRelations.lean": [
+"G049",
+4,
+183
+],
+"src/New/Congruences/FirstOrder/RibetElement.lean": [
+"G049",
+4,
+195
+],
+"src/New/Congruences/FirstOrder/DenominatorBound.lean": [
+"G049",
+4,
+200
+],
+"src/New/Congruences/Selmer/AuxiliaryPrimes.lean": [
+"G050",
+4,
+224
+],
+"src/New/Congruences/Selmer/SelmerData.lean": [
+"G050",
+4,
+229
+],
+"src/New/Congruences/Selmer/Count.lean": [
+"G050",
+4,
+240
+],
+"src/New/Congruences/Selmer/Mirror.lean": [
+"G050",
+4,
+245
+],
+"src/New/Congruences/Selmer/OneSystem.lean": [
+"G050",
+4,
+252
+],
+"src/New/Congruences/Selmer/Descent.lean": [
+"G050",
+4,
+258
+],
+"src/New/Congruences/Selmer/Untied.lean": [
+"G050",
+4,
+264
+],
+"src/New/Congruences/Selmer/StickelbergerSystems.lean": [
+"G051",
+4,
+279
+],
+"src/New/Congruences/Selmer/StickelbergerLine.lean": [
+"G051",
+4,
+284
+],
+"src/New/Congruences/Selmer/Line.lean": [
+"G051",
+4,
+291
+],
+"src/New/Congruences/Selmer/RootsOfUnity.lean": [
+"G051",
+4,
+299
+],
+"src/New/Congruences/Selmer/GeneralTheorem.lean": [
+"G051",
+4,
+305
+],
+"src/New/Congruences/Selmer/MainSummands.lean": [
+"G051",
+4,
+310
+],
+"src/New/Congruences/Selmer/ClassSums.lean": [
+"G051",
+4,
+314
+],
+"src/New/Congruences/Selmer/LValueSystems.lean": [
+"G051",
+4,
+319
+],
+"src/New/Congruences/Selmer/TwistingTheorem.lean": [
+"G051",
+4,
+323
+],
+"src/New/Congruences/LocalLoss/Basic.lean": [
+"G052",
+4,
+335
+],
+"src/New/Congruences/LocalLoss/CrystallineCocycles.lean": [
+"G052",
+4,
+344
+],
+"src/New/Congruences/LocalLoss/CrystallineDefect.lean": [
+"G052",
+4,
+351
+],
+"src/New/Congruences/LocalLoss/TateDualBound.lean": [
+"G052",
+4,
+360
+],
+"src/New/Congruences/LocalLoss/LocalLattices.lean": [
+"G052",
+4,
+362
+],
+"src/New/Congruences/Lifting/ExponentLattices.lean": [
+"G053",
+4,
+373
+],
+"src/New/Congruences/Lifting/HodgeExpansion.lean": [
+"G053",
+4,
+389
+],
+"src/New/Congruences/Lifting/CupProductBound.lean": [
+"G053",
+4,
+396
+],
+"src/New/Congruences/Lifting/SidePoints.lean": [
+"G053",
+4,
+409
+],
+"src/New/Congruences/Lifting/TameCharts.lean": [
+"G054",
+4,
+429
+],
+"src/New/Congruences/Lifting/LongGap.lean": [
+"G054",
+4,
+434
+],
+"src/New/Congruences/Lifting/SafeMoves.lean": [
+"G054",
+4,
+439
+],
+"src/New/Congruences/Lifting/CutExponentBounds.lean": [
+"G054",
+4,
+451
+],
+"src/New/Congruences/Lifting/DeepPoints.lean": [
+"G054",
+4,
+463
+],
+"src/New/Congruences/Lifting/FewLowJumps.lean": [
+"G054",
+4,
+467
+],
+"src/New/Congruences/Lifting/CupOrthogonalityBounds.lean": [
+"G055",
+4,
+484
+],
+"src/New/Appendix/DiscreteSeries/SteepParameters.lean": [
+"G056",
+4,
+502
+],
+"src/New/Appendix/DiscreteSeries/Localization.lean": [
+"G056",
+4,
+504
+],
+"src/New/Appendix/DiscreteSeries/MinorSecondOrder.lean": [
+"G056",
+4,
+511
+],
+"src/New/Appendix/DiscreteSeries/Positions.lean": [
+"G056",
+4,
+518
+],
+"src/New/Appendix/DiscreteSeries/StationaryPosition.lean": [
+"G056",
+4,
+525
+],
+"src/New/Appendix/DiscreteSeries/OneMinor.lean": [
+"G056",
+4,
+535
+],
+"src/New/Appendix/DiscreteSeries/GaussianShape.lean": [
+"G056",
+4,
+542
+],
+"src/New/Appendix/DiscreteSeries/Periods.lean": [
+"G056",
+4,
+546
+],
+"src/New/Appendix/DiscreteSeries/PositionGroup.lean": [
+"G057",
+4,
+559
+],
+"src/Lib/Cyclotomic/Voronoi.lean": [
+"G086",
+5,
+10
+],
+"src/Lib/Cyclotomic/Stickelberger.lean": [
+"G086",
+5,
+15
+],
+"src/Lib/Cyclotomic/OddSha.lean": [
+"G086",
+5,
+19
+],
+"src/Lib/Cyclotomic/Kolyvagin/DerivativeCocycles.lean": [
+"G086",
+5,
+25
+],
+"src/Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean": [
+"G086",
+5,
+37
+],
+"src/Lib/Analytic/ZeroSymmetry.lean": [
+"G068",
+5,
+58
+],
+"src/Lib/Analytic/PolyaVinogradov.lean": [
+"G068",
+5,
+59
+],
+"src/Lib/Analytic/DirichletTheta.lean": [
+"G068",
+5,
+61
+],
+"src/Lib/Analytic/EntireLFunction.lean": [
+"G068",
+5,
+67
+],
+"src/Lib/Analytic/Landau.lean": [
+"G068",
+5,
+70
+],
+"src/Lib/Analytic/QuadraticTwist.lean": [
+"G068",
+5,
+72
+],
+"src/Lib/Analytic/Primes.lean": [
+"G068",
+5,
+80
+],
+"src/Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean": [
+"G069",
+5,
+89
+],
+"src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean": [
+"G069",
+5,
+93
+],
+"src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean": [
+"G069",
+5,
+97
+],
+"src/Lib/GaloisRep/Hilbert90/TameActions.lean": [
+"G096",
+5,
+107
+],
+"src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean": [
+"G096",
+5,
+115
+],
+"src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean": [
+"G096",
+5,
+120
+],
+"src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean": [
+"G096",
+5,
+127
+],
+"src/Lib/GaloisRep/KillingPolynomials.lean": [
+"G096",
+5,
+135
+],
+"src/Lib/GaloisRep/WeightCongruence.lean": [
+"G096",
+5,
+140
+],
+"src/Lib/GaloisRep/TaylorWiles.lean": [
+"G097",
+5,
+157
+],
+"src/Lib/GaloisRep/BaseChange/Defs.lean": [
+"G097",
+5,
+166
+],
+"src/Lib/GaloisRep/BaseChange/CommutingHeckeFamilies.lean": [
+"G097",
+5,
+170
+],
+"src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean": [
+"G097",
+5,
+178
+],
+"src/Lib/GaloisRep/BaseChange/GlobalRoot.lean": [
+"G097",
+5,
+183
+],
+"src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean": [
+"G097",
+5,
+193
+],
+"src/Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean": [
+"G098",
+5,
+213
+],
+"src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean": [
+"G098",
+5,
+225
+],
+"src/Lib/GaloisRep/BaseChange/IwahoriEigenforms.lean": [
+"G098",
+5,
+238
+],
+"src/Lib/GaloisRep/BaseChange/ShintaniLift.lean": [
+"G098",
+5,
+247
+],
+"src/Lib/GaloisRep/LocalGlobal/LocalFormTypes.lean": [
+"G099",
+5,
+262
+],
+"src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean": [
+"G099",
+5,
+267
+],
+"src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean": [
+"G099",
+5,
+274
+],
+"src/Lib/GaloisRep/Main/SelmerModules.lean": [
+"G099",
+5,
+280
+],
+"src/Lib/GaloisRep/Main/DivisibleSelmerModules.lean": [
+"G099",
+5,
+286
+],
+"src/Lib/GaloisRep/Main/Defs.lean": [
+"G099",
+5,
+288
+],
+"src/Lib/GaloisRep/Main/LocalConditions.lean": [
+"G099",
+5,
+292
+],
+"src/Lib/GaloisRep/Main/QuadraticStep.lean": [
+"G099",
+5,
+299
+],
+"src/Lib/GaloisRep/Main/CuspidalTypes.lean": [
+"G099",
+5,
+305
+],
+"src/Lib/GaloisRep/Main/AttachedRepresentations.lean": [
+"G100",
+5,
+318
+],
+"src/Lib/GaloisRep/Main/SeedRepresentation.lean": [
+"G100",
+5,
+324
+],
+"src/Lib/GaloisRep/Main/SplitCase.lean": [
+"G100",
+5,
+335
+],
+"src/Lib/GaloisRep/Main/OddRank.lean": [
+"G100",
+5,
+343
+],
+"src/Lib/GaloisRep/Main/ThetaLift.lean": [
+"G100",
+5,
+348
+],
+"src/Lib/GaloisRep/Main/AllRanks.lean": [
+"G100",
+5,
+353
+],
+"src/Lib/PadicHodge/TateSen.lean": [
+"G116",
+5,
+374
+],
+"src/Lib/PadicHodge/ArtinSchreierSequence.lean": [
+"G116",
+5,
+380
+],
+"src/Lib/PadicHodge/BlochKato.lean": [
+"G116",
+5,
+388
+],
+"src/Lib/PadicHodge/RadiusLemma.lean": [
+"G116",
+5,
+397
+],
+"src/Lib/PadicHodge/Characters.lean": [
+"G116",
+5,
+403
+],
+"src/Lib/PadicHodge/Crystalline/Basic.lean": [
+"G117",
+5,
+426
+],
+"src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean": [
+"G117",
+5,
+438
+],
+"src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean": [
+"G117",
+5,
+441
+],
+"src/Lib/PadicHodge/Crystalline/FixedRatios.lean": [
+"G117",
+5,
+449
+],
+"src/Lib/PadicHodge/Crystalline/Regularity.lean": [
+"G117",
+5,
+453
+],
+"src/Lib/PadicHodge/Kisin/Charts.lean": [
+"G118",
+5,
+468
+],
+"src/Lib/PadicHodge/Kisin/Bicommutant.lean": [
+"G118",
+5,
+480
+],
+"src/Lib/PadicHodge/Kisin/KummerChartExistence.lean": [
+"G118",
+5,
+487
+],
+"src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean": [
+"G118",
+5,
+494
+],
+"src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean": [
+"G118",
+5,
+505
+],
+"src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean": [
+"G118",
+5,
+513
+],
+"src/Lib/PadicHodge/Kisin/Modules.lean": [
+"G119",
+5,
+526
+],
+"src/Lib/PadicHodge/Kisin/FrameTheorem.lean": [
+"G119",
+5,
+541
+],
+"src/Lib/PadicHodge/Limit/CrystallineLimit.lean": [
+"G119",
+5,
+554
+],
+"src/Lib/PadicHodge/Limit/TraceLimit.lean": [
+"G119",
+5,
+562
+],
+"src/Lib/PadicHodge/PeriodRings/AxTheorem.lean": [
+"G120",
+5,
+580
+],
+"src/Lib/PadicHodge/PeriodRings/Ainf.lean": [
+"G120",
+5,
+588
+],
+"src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean": [
+"G120",
+5,
+607
+],
+"src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean": [
+"G121",
+5,
+627
+],
+"src/Lib/PadicComparison/Completion.lean": [
+"G113",
+5,
+646
+],
+"src/Lib/PadicComparison/ToricTower.lean": [
+"G113",
+5,
+653
+],
+"src/Lib/PadicComparison/CrystallineFrobenius.lean": [
+"G113",
+5,
+663
+],
+"src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean": [
+"G113",
+5,
+674
+],
+"src/Lib/PadicComparison/Crystalline/ComparisonMap.lean": [
+"G113",
+5,
+679
+],
+"src/Lib/PadicComparison/Descent/TestCategory.lean": [
+"G114",
+5,
+702
+],
+"src/Lib/PadicComparison/Descent/TestCovers.lean": [
+"G114",
+5,
+715
+],
+"src/Lib/PadicComparison/Descent/AlmostDescent.lean": [
+"G114",
+5,
+722
+],
+"src/Lib/PadicComparison/Duality/LineIntegration.lean": [
+"G114",
+5,
+732
+],
+"src/Lib/PadicComparison/Duality/GoodPairs.lean": [
+"G114",
+5,
+742
+],
+"src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean": [
+"G115",
+5,
+758
+],
+"src/Lib/PadicComparison/HodgeTate/GenericFibre.lean": [
+"G115",
+5,
+763
+],
+"src/Lib/PadicComparison/HodgeTate/Map.lean": [
+"G115",
+5,
+772
+],
+"src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean": [
+"G115",
+5,
+783
+],
+"src/Lib/PadicComparison/HodgeTate/PeriodMap.lean": [
+"G115",
+5,
+786
+],
+"src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean": [
+"G115",
+5,
+790
+],
+"src/Lib/PadicComparison/Primitive/Periods.lean": [
+"G115",
+5,
+796
+],
+"src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean": [
+"G115",
+5,
+801
+],
+"src/Lib/Cohomology/LerayHirsch.lean": [
+"G080",
+6,
+10
+],
+"src/Lib/Cohomology/TorsionTheories.lean": [
+"G080",
+6,
+15
+],
+"src/Lib/Cohomology/SmoothBaseChange.lean": [
+"G080",
+6,
+28
+],
+"src/Lib/Cohomology/WoodsHole.lean": [
+"G080",
+6,
+30
+],
+"src/Lib/Cohomology/Etale/Basic.lean": [
+"G080",
+6,
+32
+],
+"src/Lib/Cohomology/Etale/BijectiveComparisons.lean": [
+"G081",
+6,
+66
+],
+"src/Lib/Cohomology/Etale/DenseSubfunctors.lean": [
+"G081",
+6,
+80
+],
+"src/Lib/Cohomology/Etale/FilteredLimits.lean": [
+"G081",
+6,
+86
+],
+"src/Lib/Cohomology/Etale/RelativeChains.lean": [
+"G081",
+6,
+96
+],
+"src/Lib/Cohomology/Etale/EllAdicCohomology.lean": [
+"G081",
+6,
+103
+],
+"src/Lib/Cohomology/Etale/ProperFunctors.lean": [
+"G081",
+6,
+106
+],
+"src/Lib/Cohomology/Hodge/CupProduct.lean": [
+"G082",
+6,
+122
+],
+"src/Lib/Cohomology/Hodge/Site.lean": [
+"G082",
+6,
+135
+],
+"src/Lib/Cohomology/Hodge/DepthVanishing.lean": [
+"G082",
+6,
+143
+],
+"src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean": [
+"G082",
+6,
+148
+],
+"src/Lib/Cohomology/Hodge/Kunneth.lean": [
+"G082",
+6,
+163
+],
+"src/Lib/Cohomology/Hodge/DiagonalClass.lean": [
+"G082",
+6,
+167
+],
+"src/Lib/Cohomology/Hodge/FixedPointFormula.lean": [
+"G082",
+6,
+169
+],
+"src/Lib/Cohomology/PointClass/NoetherNormalization.lean": [
+"G083",
+6,
+188
+],
+"src/Lib/Cohomology/PointClass/ProjectiveSpace.lean": [
+"G083",
+6,
+198
+],
+"src/Lib/Cohomology/PointClass/ProjectiveNonvanishing.lean": [
+"G083",
+6,
+205
+],
+"src/Lib/Cohomology/PointClass/LinearIndependence.lean": [
+"G083",
+6,
+215
+],
+"src/Lib/Cohomology/ProjectiveLine/ChernClass.lean": [
+"G084",
+6,
+232
+],
+"src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean": [
+"G084",
+6,
+248
+],
+"src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean": [
+"G084",
+6,
+256
+],
+"src/Lib/Cohomology/ProjectiveLine/ConstantLineFormula.lean": [
+"G084",
+6,
+266
+],
+"src/Lib/Cohomology/ProperBaseChange/LineCharts.lean": [
+"G085",
+6,
+279
+],
+"src/Lib/Cohomology/ProperBaseChange/PlaceSpace.lean": [
+"G085",
+6,
+285
+],
+"src/Lib/Cohomology/ProperBaseChange/SubringSplitting.lean": [
+"G085",
+6,
+294
+],
+"src/Lib/Cohomology/ProperBaseChange/Theorem.lean": [
+"G085",
+6,
+302
+],
+"src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean": [
+"G122",
+6,
+325
+],
+"src/Lib/Shimura/ComplexTheta/DimensionFormula.lean": [
+"G122",
+6,
+338
+],
+"src/Lib/Shimura/ThetaGroup.lean": [
+"G122",
+6,
+346
+],
+"src/Lib/Shimura/ArcExtension.lean": [
+"G122",
+6,
+353
+],
+"src/Lib/Shimura/Eigenspace.lean": [
+"G122",
+6,
+361
+],
+"src/Lib/Shimura/AbelianScheme/Basic.lean": [
+"G123",
+6,
+380
+],
+"src/Lib/Shimura/AbelianScheme/Pairings.lean": [
+"G123",
+6,
+389
+],
+"src/Lib/Shimura/AbelianScheme/IsogenyFlatness.lean": [
+"G123",
+6,
+393
+],
+"src/Lib/Shimura/AbelianScheme/TangentCoordinates.lean": [
+"G123",
+6,
+396
+],
+"src/Lib/Shimura/CongruenceRelation/KernelReduction.lean": [
+"G123",
+6,
+404
+],
+"src/Lib/Shimura/CongruenceRelation/EichlerShimura.lean": [
+"G123",
+6,
+413
+],
+"src/Lib/Shimura/CongruenceRelation/HeckeNeighbours.lean": [
+"G123",
+6,
+415
+],
+"src/Lib/Shimura/Deformation/TangentCount.lean": [
+"G124",
+6,
+438
+],
+"src/Lib/Shimura/Deformation/TangentBound.lean": [
+"G124",
+6,
+444
+],
+"src/Lib/Shimura/GoodReduction/TorsionSizes.lean": [
+"G124",
+6,
+454
+],
+"src/Lib/Shimura/GoodReduction/GaussSums.lean": [
+"G124",
+6,
+460
+],
+"src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean": [
+"G124",
+6,
+466
+],
+"src/Lib/Shimura/HeckeTower/HeckeData.lean": [
+"G125",
+6,
+484
+],
+"src/Lib/Shimura/HeckeTower/Model.lean": [
+"G125",
+6,
+500
+],
+"src/Lib/Shimura/IntegralModel/PELDataExistence.lean": [
+"G125",
+6,
+512
+],
+"src/Lib/Shimura/IntegralModel/UniversalFamily.lean": [
+"G125",
+6,
+517
+],
+"src/Lib/Shimura/IntegralModel/BallImmersion.lean": [
+"G125",
+6,
+529
+],
+"src/Lib/Shimura/IntegralModel/TowerExistence.lean": [
+"G125",
+6,
+533
+],
+"src/Lib/Shimura/ThetaModuli/FlatClosure.lean": [
+"G126",
+6,
+548
+],
+"src/Lib/Shimura/ThetaModuli/PELThetaTori.lean": [
+"G126",
+6,
+560
+],
+"src/Lib/Shimura/ThetaModuli/ThetaFamilyRigidity.lean": [
+"G126",
+6,
+575
+],
+"src/Lib/Shimura/ThetaModuli/FamilyFromPoints.lean": [
+"G126",
+6,
+585
+],
+"src/Lib/Shimura/ThetaModuli/UniversalFamily.lean": [
+"G126",
+6,
+598
+],
+"src/Lib/Shimura/ThetaNormality/NormalGeneration.lean": [
+"G127",
+6,
+615
+],
+"src/Lib/Shimura/ThetaNormality/RiemannRelation.lean": [
+"G127",
+6,
+622
+],
+"src/Lib/Shimura/TraceFormula/TestFunction.lean": [
+"G127",
+6,
+628
+],
+"src/Lib/Shimura/TraceFormula/DefiniteTrace.lean": [
+"G127",
+6,
+632
+],
+"src/Lib/Shimura/TraceFormula/MarkedDefiniteSums.lean": [
+"G127",
+6,
+639
+],
+"src/Lib/Shimura/Transfer/MarkedPairs.lean": [
+"G128",
+6,
+662
+],
+"src/Lib/Shimura/Transfer/Lefschetz.lean": [
+"G128",
+6,
+665
+],
+"src/Lib/Shimura/Transfer/WeightOccurs.lean": [
+"G128",
+6,
+672
+],
+"src/Lib/Shimura/Uniformisation/AdelicFrames.lean": [
+"G128",
+6,
+681
+],
+"src/Lib/Shimura/Uniformisation/HolomorphicFamilies.lean": [
+"G128",
+6,
+692
+],
+"src/Lib/Shimura/Uniformisation/AppellHumbert.lean": [
+"G128",
+6,
+703
+],
+"src/Lib/Shimura/Uniformisation/LieExponential.lean": [
+"G128",
+6,
+707
+],
+"src/Lib/Shimura/Uniformisation/BallModel.lean": [
+"G129",
+6,
+724
+],
+"src/Lib/Shimura/Uniformisation/TorusModel.lean": [
+"G129",
+6,
+734
+],
+"src/Lib/Shimura/Uniformisation/ModelExists.lean": [
+"G129",
+6,
+742
+],
+"src/Lib/ClassField/Grunwald.lean": [
+"G073",
+7,
+11
+],
+"src/Lib/ClassField/Avatar/HeckeBaseChange.lean": [
+"G073",
+7,
+19
+],
+"src/Lib/ClassField/Avatar/LocalGlobalCompatibility.lean": [
+"G073",
+7,
+25
+],
+"src/Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean": [
+"G073",
+7,
+26
+],
+"src/Lib/ClassField/GaloisCohomology/ShapiroCorestriction.lean": [
+"G073",
+7,
+39
+],
+"src/Lib/ClassField/GaloisCohomology/TateIndexFormula.lean": [
+"G073",
+7,
+44
+],
+"src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean": [
+"G073",
+7,
+47
+],
+"src/Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean": [
+"G073",
+7,
+54
+],
+"src/Lib/ClassField/Global/ArtinMap.lean": [
+"G074",
+7,
+66
+],
+"src/Lib/ClassField/Global/AlbertBrauerHasseNoether.lean": [
+"G074",
+7,
+70
+],
+"src/Lib/ClassField/Global/ArtinReciprocity.lean": [
+"G074",
+7,
+78
+],
+"src/Lib/ClassField/Global/NormTheorems.lean": [
+"G074",
+7,
+84
+],
+"src/Lib/ClassField/Global/CMSplittingCharacters.lean": [
+"G074",
+7,
+85
+],
+"src/Lib/ClassField/Global/Chebotarev.lean": [
+"G074",
+7,
+95
+],
+"src/Lib/ClassField/Global/ExistenceTheorem.lean": [
+"G074",
+7,
+96
+],
+"src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean": [
+"G075",
+7,
+114
+],
+"src/Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean": [
+"G075",
+7,
+123
+],
+"src/Lib/ClassField/GreenbergWiles/CocycleCounts.lean": [
+"G075",
+7,
+135
+],
+"src/Lib/ClassField/GreenbergWiles/SelmerRelations.lean": [
+"G075",
+7,
+144
+],
+"src/Lib/ClassField/GreenbergWiles/Relations.lean": [
+"G075",
+7,
+148
+],
+"src/Lib/ClassField/GreenbergWiles/RelationsModL.lean": [
+"G075",
+7,
+156
+],
+"src/Lib/ClassField/HeckeCharacter/Basic.lean": [
+"G076",
+7,
+170
+],
+"src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean": [
+"G076",
+7,
+181
+],
+"src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean": [
+"G076",
+7,
+187
+],
+"src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean": [
+"G076",
+7,
+193
+],
+"src/Lib/ClassField/HeckeCharacter/TameModulus.lean": [
+"G076",
+7,
+196
+],
+"src/Lib/ClassField/HeckeL/EulerProduct.lean": [
+"G076",
+7,
+201
+],
+"src/Lib/ClassField/HeckeL/IdelicThetaSum.lean": [
+"G076",
+7,
+207
+],
+"src/Lib/ClassField/HeckeL/ContinuationAtOne.lean": [
+"G076",
+7,
+213
+],
+"src/Lib/ClassField/Local/InvariantMap.lean": [
+"G077",
+7,
+231
+],
+"src/Lib/ClassField/Local/ArtinMap.lean": [
+"G077",
+7,
+235
+],
+"src/Lib/ClassField/LocalDuality/KummerFiniteness.lean": [
+"G077",
+7,
+246
+],
+"src/Lib/ClassField/LocalDuality/DualityInequality.lean": [
+"G077",
+7,
+249
+],
+"src/Lib/ClassField/LocalDuality/CrystallineDuality.lean": [
+"G077",
+7,
+252
+],
+"src/Lib/ClassField/Places/GaloisDefs.lean": [
+"G078",
+7,
+271
+],
+"src/Lib/ClassField/Places/ProfiniteGalois.lean": [
+"G078",
+7,
+277
+],
+"src/Lib/ClassField/Places/DecompositionCyclotomic.lean": [
+"G078",
+7,
+282
+],
+"src/Lib/ClassField/Places/ValuationSubrings.lean": [
+"G078",
+7,
+287
+],
+"src/Lib/ClassField/Places/LocalFields.lean": [
+"G078",
+7,
+298
+],
+"src/Lib/ClassField/Places/DecompositionCompletion.lean": [
+"G078",
+7,
+305
+],
+"src/Lib/ClassField/Places/Ideles.lean": [
+"G078",
+7,
+315
+],
+"src/Lib/ClassField/Places/TameInertia.lean": [
+"G079",
+7,
+327
+],
+"src/Lib/SiegelWeil/NeighbourLattices.lean": [
+"G130",
+7,
+344
+],
+"src/Lib/SiegelWeil/Mass.lean": [
+"G130",
+7,
+352
+],
+"src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean": [
+"G130",
+7,
+357
+],
+"src/Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean": [
+"G130",
+7,
+366
+],
+"src/Lib/SiegelWeil/RallisInner/Doubling.lean": [
+"G130",
+7,
+373
+],
+"src/Lib/SiegelWeil/RallisInner/SharpData.lean": [
+"G130",
+7,
+382
+],
+"src/Lib/SiegelWeil/Reproduction.lean": [
+"G131",
+7,
+401
+],
+"src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean": [
+"G131",
+7,
+407
+],
+"src/Lib/SiegelWeil/Formula/StrongApproximation.lean": [
+"G131",
+7,
+419
+],
+"src/Lib/SiegelWeil/Formula/WeilRange.lean": [
+"G131",
+7,
+421
+],
+"src/Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean": [
+"G131",
+7,
+427
+],
+"src/Lib/SiegelWeil/OneVector/ResidueClasses.lean": [
+"G131",
+7,
+435
+],
+"src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean": [
+"G131",
+7,
+437
+],
+"src/Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean": [
+"G131",
+7,
+439
+],
+"src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean": [
+"G131",
+7,
+441
+],
+"src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean": [
+"G132",
+7,
+452
+],
+"src/Lib/SiegelWeil/SingularForms/CentreCoefficients.lean": [
+"G132",
+7,
+461
+],
+"src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean": [
+"G132",
+7,
+475
+],
+"src/Lib/SiegelWeil/Tower/PrincipalIdeles.lean": [
+"G133",
+7,
+496
+],
+"src/Lib/SiegelWeil/Tower/LineTerms.lean": [
+"G133",
+7,
+497
+],
+"src/Lib/SiegelWeil/Tower/ConstantTerm.lean": [
+"G133",
+7,
+501
+],
+"src/Lib/SiegelWeil/Tower/LineGaussSums.lean": [
+"G133",
+7,
+511
+],
+"src/Lib/SiegelWeil/Tower/RealConeIntegral.lean": [
+"G133",
+7,
+518
+],
+"src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean": [
+"G133",
+7,
+521
+],
+"src/Lib/SiegelWeil/Tower/TestVector.lean": [
+"G133",
+7,
+528
+],
+"src/Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean": [
+"G133",
+7,
+532
+],
+"src/Lib/SiegelWeil/Tower/FunctionalEquation.lean": [
+"G133",
+7,
+543
+],
+"src/Lib/Weil/TameGaussSum.lean": [
+"G134",
+8,
+12
+],
+"src/Lib/Weil/Lift.lean": [
+"G134",
+8,
+15
+],
+"src/Lib/Weil/Seesaw.lean": [
+"G134",
+8,
+30
+],
+"src/Lib/Weil/CompactLift/ThetaKernelDefs.lean": [
+"G134",
+8,
+41
+],
+"src/Lib/Weil/CompactLift/DefiniteThetaLift.lean": [
+"G134",
+8,
+46
+],
+"src/Lib/Weil/Construction/HeisenbergModel.lean": [
+"G135",
+8,
+58
+],
+"src/Lib/Weil/Construction/WeilOperators.lean": [
+"G135",
+8,
+71
+],
+"src/Lib/Weil/Construction/WeilData.lean": [
+"G135",
+8,
+80
+],
+"src/Lib/Weil/Construction/FiniteMultiplier.lean": [
+"G135",
+8,
+83
+],
+"src/Lib/Weil/Construction/FiniteCocycle.lean": [
+"G135",
+8,
+99
+],
+"src/Lib/Weil/Construction/AdelicRepresentation.lean": [
+"G136",
+8,
+113
+],
+"src/Lib/Weil/Construction/VacuumProjections.lean": [
+"G136",
+8,
+130
+],
+"src/Lib/Weil/Construction/ProductsAndTransport.lean": [
+"G136",
+8,
+144
+],
+"src/Lib/Weil/Construction/ThetaJets.lean": [
+"G136",
+8,
+150
+],
+"src/Lib/Weil/Construction/CanonicalTheta.lean": [
+"G136",
+8,
+154
+],
+"src/Lib/Weil/Construction/ThetaDictionary.lean": [
+"G137",
+8,
+165
+],
+"src/Lib/Weil/Construction/FourierInversion.lean": [
+"G137",
+8,
+176
+],
+"src/Lib/Weil/DualPair/Kronecker.lean": [
+"G137",
+8,
+183
+],
+"src/Lib/Weil/DualPair/Defs.lean": [
+"G137",
+8,
+184
+],
+"src/Lib/Weil/DualPair/ShortIsotropicVectors.lean": [
+"G137",
+8,
+196
+],
+"src/Lib/Weil/DualPair/WeilAction.lean": [
+"G137",
+8,
+204
+],
+"src/Lib/Weil/DualPair/FiniteAction.lean": [
+"G138",
+8,
+229
+],
+"src/Lib/Weil/DualPair/MixedModel.lean": [
+"G138",
+8,
+236
+],
+"src/Lib/Weil/DualPair/ThetaLiftConvergence.lean": [
+"G138",
+8,
+241
+],
+"src/Lib/Weil/DualPair/GaloisLaw.lean": [
+"G138",
+8,
+247
+],
+"src/Lib/Weil/DualPair/KernelDecay.lean": [
+"G138",
+8,
+251
+],
+"src/Lib/Weil/DualPair/KernelLaws.lean": [
+"G138",
+8,
+257
+],
+"src/Lib/Weil/DualPair/Flip.lean": [
+"G138",
+8,
+265
+],
+"src/Lib/Weil/DualPair/ThetaIntegrals.lean": [
+"G138",
+8,
+271
+],
+"src/Lib/Weil/DualPair/HolomorphicData.lean": [
+"G139",
+8,
+286
+],
+"src/Lib/Weil/DualPair/TwoEdges.lean": [
+"G139",
+8,
+291
+],
+"src/Lib/Weil/Fock/Basic.lean": [
+"G139",
+8,
+295
+],
+"src/Lib/Weil/Fock/WeightedNorms.lean": [
+"G139",
+8,
+306
+],
+"src/Lib/Weil/Fock/PolynomialVectors.lean": [
+"G139",
+8,
+312
+],
+"src/Lib/Weil/Fock/OscillatorPair.lean": [
+"G139",
+8,
+316
+],
+"src/Lib/Weil/MixedModel/FockSections.lean": [
+"G140",
+8,
+331
+],
+"src/Lib/Weil/MixedModel/SchwartzBruhat.lean": [
+"G140",
+8,
+335
+],
+"src/Lib/Weil/MixedModel/IsotropicSplitting.lean": [
+"G140",
+8,
+342
+],
+"src/Lib/Weil/MixedModel/NamedData.lean": [
+"G140",
+8,
+360
+],
+"src/Lib/Weil/MixedModel/RealTheta.lean": [
+"G140",
+8,
+367
+],
+"src/Lib/Weil/MixedModel/ZeroTerm.lean": [
+"G140",
+8,
+371
+],
+"src/Lib/Weil/MixedModel/ThetaInvariance.lean": [
+"G141",
+8,
+391
+],
+"src/Lib/Weil/MixedModel/AdaptedSplitting.lean": [
+"G141",
+8,
+396
+],
+"src/Lib/Weil/MixedModel/Slices.lean": [
+"G141",
+8,
+399
+],
+"src/Lib/Weil/MixedModel/TargetZeroTerm.lean": [
+"G141",
+8,
+406
+],
+"src/Lib/Weil/Periods/Grading.lean": [
+"G141",
+8,
+409
+],
+"src/Lib/Weil/Periods/PointLattice.lean": [
+"G141",
+8,
+423
+],
+"src/Lib/Weil/Periods/GradedLattice.lean": [
+"G141",
+8,
+430
+],
+"src/Lib/Weil/Periods/LatticeBounds.lean": [
+"G141",
+8,
+434
+],
+"src/Lib/Weil/Periods/StringPowers.lean": [
+"G141",
+8,
+436
+],
+"src/Lib/Weil/Periods/BesselIntegral.lean": [
+"G142",
+8,
+448
+],
+"src/Lib/Weil/Periods/Equivariant.lean": [
+"G142",
+8,
+455
+],
+"src/Lib/Weil/Periods/ConstantTerm.lean": [
+"G142",
+8,
+462
+],
+"src/Lib/Weil/Periods/RealAndFinitePoints.lean": [
+"G142",
+8,
+473
+],
+"src/Lib/Weil/Periods/DescentVanishing.lean": [
+"G142",
+8,
+475
+],
+"src/Lib/Weil/Periods/Unfolding.lean": [
+"G142",
+8,
+487
+],
+"src/Lib/Weil/Unramified/HeckeGL.lean": [
+"G143",
+8,
+502
+],
+"src/Lib/Weil/Unramified/SplitHecke.lean": [
+"G143",
+8,
+510
+],
+"src/Lib/Weil/Unramified/HeckeTransfer.lean": [
+"G143",
+8,
+517
+],
+"src/Lib/Adelic/Landherr.lean": [
+"G059",
+9,
+8
+],
+"src/Lib/Adelic/Adeles/Basic.lean": [
+"G059",
+9,
+14
+],
+"src/Lib/Adelic/Adeles/AdditiveCharacter.lean": [
+"G059",
+9,
+42
+],
+"src/Lib/Adelic/Adeles/StrongApproximation.lean": [
+"G060",
+9,
+60
+],
+"src/Lib/Adelic/Adeles/IdeleModulus.lean": [
+"G060",
+9,
+69
+],
+"src/Lib/Adelic/Adeles/LocalFactors.lean": [
+"G060",
+9,
+77
+],
+"src/Lib/Adelic/Adeles/SemilocalProducts.lean": [
+"G060",
+9,
+83
+],
+"src/Lib/Adelic/AutomorphicForms/Basic.lean": [
+"G060",
+9,
+89
+],
+"src/Lib/Adelic/AutomorphicForms/RealConvolution.lean": [
+"G060",
+9,
+96
+],
+"src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean": [
+"G060",
+9,
+103
+],
+"src/Lib/Adelic/AutomorphicForms/Cuspidality.lean": [
+"G061",
+9,
+118
+],
+"src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean": [
+"G061",
+9,
+129
+],
+"src/Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean": [
+"G061",
+9,
+136
+],
+"src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean": [
+"G061",
+9,
+141
+],
+"src/Lib/Adelic/AutomorphicForms/BlockPeriods.lean": [
+"G061",
+9,
+148
+],
+"src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean": [
+"G061",
+9,
+150
+],
+"src/Lib/Adelic/Hecke/Basic.lean": [
+"G062",
+9,
+171
+],
+"src/Lib/Adelic/Hecke/ClassSums.lean": [
+"G062",
+9,
+179
+],
+"src/Lib/Adelic/QuotientMeasure/Basic.lean": [
+"G062",
+9,
+191
+],
+"src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean": [
+"G062",
+9,
+206
+],
+"src/Lib/Adelic/QuotientMeasure/MovingTheQuotient.lean": [
+"G062",
+9,
+214
+],
+"src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean": [
+"G062",
+9,
+215
+],
+"src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean": [
+"G063",
+9,
+228
+],
+"src/Lib/Adelic/Reduction/MinkowskiTheorems.lean": [
+"G063",
+9,
+239
+],
+"src/Lib/Adelic/Reduction/FiniteVolume.lean": [
+"G063",
+9,
+247
+],
+"src/Lib/Adelic/Reduction/DefiniteClassSums.lean": [
+"G063",
+9,
+255
+],
+"src/Lib/Adelic/TraceFormula/LineDeterminant.lean": [
+"G064",
+9,
+267
+],
+"src/Lib/Adelic/TraceFormula/LevelAlgebra.lean": [
+"G064",
+9,
+273
+],
+"src/Lib/Adelic/TraceFormula/LineCount.lean": [
+"G064",
+9,
+275
+],
+"src/Lib/Adelic/TraceFormula/TestFunction.lean": [
+"G064",
+9,
+279
+],
+"src/Lib/Adelic/TraceFormula/CuspidalType.lean": [
+"G064",
+9,
+284
+],
+"src/Lib/Adelic/TraceFormula/FibreIntegral.lean": [
+"G064",
+9,
+287
+],
+"src/Lib/Adelic/TraceFormula/IsotropicStabiliser.lean": [
+"G064",
+9,
+296
+],
+"src/Lib/Adelic/TraceFormula/LineStabiliser.lean": [
+"G064",
+9,
+299
+],
+"src/Lib/Adelic/TraceFormula/OffPlace.lean": [
+"G064",
+9,
+313
+],
+"src/Lib/Adelic/TraceFormula/Stretch.lean": [
+"G064",
+9,
+315
+],
+"src/Lib/Adelic/TraceFormula/CoprimeFactors.lean": [
+"G065",
+9,
+326
+],
+"src/Lib/Adelic/TraceFormula/LevelCut.lean": [
+"G065",
+9,
+338
+],
+"src/Lib/Adelic/TraceFormula/ChangingSigns.lean": [
+"G065",
+9,
+345
+],
+"src/Lib/Adelic/TraceFormula/KernelBound.lean": [
+"G065",
+9,
+350
+],
+"src/Lib/Adelic/TraceFormula/Convergence.lean": [
+"G065",
+9,
+354
+],
+"src/Lib/Adelic/TraceFormula/ReduciblePolynomials.lean": [
+"G065",
+9,
+360
+],
+"src/Lib/Adelic/TraceFormula/OrbitalUnfolding.lean": [
+"G065",
+9,
+363
+],
+"src/Lib/Adelic/TraceFormula/TraceComparison.lean": [
+"G065",
+9,
+372
+],
+"src/Lib/Adelic/TraceFormula/CuspidalComparison.lean": [
+"G065",
+9,
+379
+],
+"src/Lib/Adelic/Unitary/Defs.lean": [
+"G066",
+9,
+389
+],
+"src/Lib/Adelic/Unitary/ComponentsAndBlockSums.lean": [
+"G066",
+9,
+404
+],
+"src/Lib/Adelic/Unitary/CongruenceLevels.lean": [
+"G066",
+9,
+416
+],
+"src/Lib/Adelic/Unitary/GramMatrix.lean": [
+"G066",
+9,
+426
+],
+"src/Lib/Adelic/Unitary/WeakApproximation.lean": [
+"G066",
+9,
+429
+],
+"src/Lib/Adelic/Unitary/RationalPoints.lean": [
+"G066",
+9,
+434
+],
+"src/Lib/Adelic/Witt/WittTheorem.lean": [
+"G067",
+9,
+445
+],
+"src/Lib/Adelic/Witt/SmoothWitt.lean": [
+"G067",
+9,
+455
+],
+"src/Lib/Adelic/Witt/IwasawaDecomposition.lean": [
+"G067",
+9,
+456
+],
+"src/Lib/DiscreteSeries/CuspKernel.lean": [
+"G087",
+9,
+472
+],
+"src/Lib/DiscreteSeries/Bessel/Basic.lean": [
+"G087",
+9,
+477
+],
+"src/Lib/DiscreteSeries/Bessel/SchurBound.lean": [
+"G087",
+9,
+487
+],
+"src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean": [
+"G087",
+9,
+495
+],
+"src/Lib/DiscreteSeries/Bessel/FrameFibre.lean": [
+"G087",
+9,
+506
+],
+"src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean": [
+"G088",
+9,
+517
+],
+"src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean": [
+"G088",
+9,
+534
+],
+"src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean": [
+"G088",
+9,
+549
+],
+"src/Lib/DiscreteSeries/Bruhat/BigCell.lean": [
+"G088",
+9,
+553
+],
+"src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean": [
+"G088",
+9,
+557
+],
+"src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean": [
+"G088",
+9,
+564
+],
+"src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean": [
+"G089",
+9,
+579
+],
+"src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean": [
+"G089",
+9,
+585
+],
+"src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean": [
+"G089",
+9,
+586
+],
+"src/Lib/DiscreteSeries/Character/MultiplicityOrbitalIntegral.lean": [
+"G089",
+9,
+597
+],
+"src/Lib/DiscreteSeries/Character/OpenOrbitIntegral.lean": [
+"G089",
+9,
+607
+],
+"src/Lib/DiscreteSeries/Character/FormalDegree.lean": [
+"G089",
+9,
+613
+],
+"src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean": [
+"G090",
+9,
+627
+],
+"src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean": [
+"G090",
+9,
+636
+],
+"src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean": [
+"G090",
+9,
+643
+],
+"src/Lib/DiscreteSeries/FlenstedJensen/CasimirEigenfunction.lean": [
+"G090",
+9,
+653
+],
+"src/Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean": [
+"G090",
+9,
+662
+],
+"src/Lib/DiscreteSeries/FlenstedJensen/SquareIntegrability.lean": [
+"G090",
+9,
+667
+],
+"src/Lib/DiscreteSeries/Haar/CayleyChart.lean": [
+"G091",
+9,
+685
+],
+"src/Lib/DiscreteSeries/Haar/GramCoordinates.lean": [
+"G091",
+9,
+696
+],
+"src/Lib/DiscreteSeries/Haar/GramPolar.lean": [
+"G091",
+9,
+705
+],
+"src/Lib/DiscreteSeries/Haar/TotalMass.lean": [
+"G091",
+9,
+710
+],
+"src/Lib/DiscreteSeries/Haar/GramFibre.lean": [
+"G091",
+9,
+716
+],
+"src/Lib/DiscreteSeries/Holomorphic/MaximalCompactMinors.lean": [
+"G092",
+9,
+729
+],
+"src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean": [
+"G092",
+9,
+733
+],
+"src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean": [
+"G092",
+9,
+741
+],
+"src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean": [
+"G092",
+9,
+747
+],
+"src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean": [
+"G092",
+9,
+755
+],
+"src/Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean": [
+"G092",
+9,
+761
+],
+"src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean": [
+"G092",
+9,
+769
+],
+"src/Lib/DiscreteSeries/Theta/FockDualPair.lean": [
+"G093",
+9,
+784
+],
+"src/Lib/DiscreteSeries/Theta/BlockRule.lean": [
+"G093",
+9,
+794
+],
+"src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean": [
+"G093",
+9,
+802
+],
+"src/Lib/DiscreteSeries/Theta/CasimirComparison.lean": [
+"G093",
+9,
+808
+],
+"src/Lib/DiscreteSeries/Theta/LocalCorrespondence.lean": [
+"G093",
+9,
+814
+],
+"src/Lib/CM/KroneckerLimit.lean": [
+"G070",
+10,
+8
+],
+"src/Lib/CM/GoodReduction.lean": [
+"G070",
+10,
+14
+],
+"src/Lib/CM/ConjugateCurve.lean": [
+"G070",
+10,
+24
+],
+"src/Lib/CM/FiniteLattices.lean": [
+"G070",
+10,
+31
+],
+"src/Lib/CM/ChowlaSelberg.lean": [
+"G070",
+10,
+33
+],
+"src/Lib/CM/FormalGroup/IntegralParameter.lean": [
+"G071",
+10,
+47
+],
+"src/Lib/CM/FormalGroup/PrimeNotation.lean": [
+"G071",
+10,
+57
+],
+"src/Lib/CM/FormalGroup/InseparableDegree.lean": [
+"G071",
+10,
+65
+],
+"src/Lib/CM/FormalGroup/FormalParameter.lean": [
+"G071",
+10,
+71
+],
+"src/Lib/CM/Integrality/Doubling.lean": [
+"G071",
+10,
+74
+],
+"src/Lib/CM/Integrality/TorsionValues.lean": [
+"G071",
+10,
+78
+],
+"src/Lib/CM/Integrality/IntegralSections.lean": [
+"G071",
+10,
+85
+],
+"src/Lib/CM/Integrality/IsogenyIntegrality.lean": [
+"G072",
+10,
+100
+],
+"src/Lib/CM/Integrality/LogTheta.lean": [
+"G072",
+10,
+101
+],
+"src/Lib/CM/Sigma/Basic.lean": [
+"G072",
+10,
+112
+],
+"src/Lib/CM/Sigma/ThetaSections.lean": [
+"G072",
+10,
+127
+],
+"src/Lib/GLn/Branching/NormBound.lean": [
+"G094",
+10,
+148
+],
+"src/Lib/GLn/Branching/IntegralMap.lean": [
+"G094",
+10,
+157
+],
+"src/Lib/GLn/Dual.lean": [
+"G094",
+10,
+163
+],
+"src/Lib/GLn/SchurModule/Basic.lean": [
+"G094",
+10,
+177
+],
+"src/Lib/GLn/SchurModule/MinorBasis.lean": [
+"G094",
+10,
+192
+],
+"src/Lib/GLn/SchurModule/SchurMatrix.lean": [
+"G095",
+10,
+208
+],
+"src/Lib/GLn/SchurModule/TensorModel.lean": [
+"G095",
+10,
+220
+],
+"src/Lib/GLn/SchurModule/WeylKernel.lean": [
+"G095",
+10,
+225
+],
+"src/Lib/GLn/SchurModule/GramMatrix.lean": [
+"G095",
+10,
+233
+],
+"src/Lib/GLn/SchurModule/LeadingRows.lean": [
+"G095",
+10,
+240
+],
+"src/Lib/GLn/SchurModule/SchurOrthogonality.lean": [
+"G095",
+10,
+247
+],
+"src/Lib/GLn/SchurModule/Polarisation.lean": [
+"G095",
+10,
+251
+],
+"src/Lib/GLn/SchurModule/SchurNorm.lean": [
+"G095",
+10,
+254
+],
+"src/Lib/LocalGL/SphericalChainLemma.lean": [
+"G110",
+10,
+267
+],
+"src/Lib/LocalGL/Green/HallAlgebra.lean": [
+"G110",
+10,
+274
+],
+"src/Lib/LocalGL/Green/CuspidalFunctions.lean": [
+"G110",
+10,
+288
+],
+"src/Lib/LocalGL/Green/TauFunctions.lean": [
+"G110",
+10,
+294
+],
+"src/Lib/LocalGL/Green/LabelCharacters.lean": [
+"G110",
+10,
+303
+],
+"src/Lib/LocalGL/Iwahori/ParahoricStructure.lean": [
+"G111",
+10,
+316
+],
+"src/Lib/LocalGL/Iwahori/QuadraticRelation.lean": [
+"G111",
+10,
+327
+],
+"src/Lib/LocalGL/Iwahori/HeckeDegrees.lean": [
+"G111",
+10,
+333
+],
+"src/Lib/LocalGL/Iwahori/SortedExponents.lean": [
+"G111",
+10,
+340
+],
+"src/Lib/LocalGL/Iwahori/SphericalExponents.lean": [
+"G111",
+10,
+349
+],
+"src/Lib/LocalGL/Shintani/CosetRootChoice.lean": [
+"G112",
+10,
+363
+],
+"src/Lib/LocalGL/Shintani/CosetDescent.lean": [
+"G112",
+10,
+370
+],
+"src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean": [
+"G112",
+10,
+381
+],
+"src/Lib/General/Combinatorics.lean": [
+"G101",
+10,
+398
+],
+"src/Lib/General/Topology.lean": [
+"G101",
+10,
+402
+],
+"src/Lib/General/Algebra/AbsIntegrallyClosed.lean": [
+"G101",
+10,
+405
+],
+"src/Lib/General/Algebra/AdicCompletion.lean": [
+"G101",
+10,
+407
+],
+"src/Lib/General/Algebra/SeriesCongruences.lean": [
+"G101",
+10,
+421
+],
+"src/Lib/General/Algebra/CartanMap.lean": [
+"G101",
+10,
+426
+],
+"src/Lib/General/Algebra/LongExactSequences.lean": [
+"G101",
+10,
+435
+],
+"src/Lib/General/Algebra/MultivariatePolynomials.lean": [
+"G101",
+10,
+443
+],
+"src/Lib/General/Algebra/ResidueSums.lean": [
+"G101",
+10,
+447
+],
+"src/Lib/General/Algebra/CohomologyBaseChange.lean": [
+"G101",
+10,
+448
+],
+"src/Lib/General/Algebra/IntegralPowerSeries.lean": [
+"G102",
+10,
+461
+],
+"src/Lib/General/Algebra/PerfectAlgebras.lean": [
+"G102",
+10,
+465
+],
+"src/Lib/General/Algebra/FittingIdealsAndLengths.lean": [
+"G102",
+10,
+472
+],
+"src/Lib/General/Algebra/BlockFittingBound.lean": [
+"G102",
+10,
+482
+],
+"src/Lib/General/Algebra/SeriesBounds.lean": [
+"G102",
+10,
+484
+],
+"src/Lib/General/Algebra/SharpMinors.lean": [
+"G102",
+10,
+489
+],
+"src/Lib/General/Algebra/LevelModulus.lean": [
+"G102",
+10,
+492
+],
+"src/Lib/General/Analysis/FiniteFourier.lean": [
+"G103",
+10,
+503
+],
+"src/Lib/General/Analysis/GaussianIntegral.lean": [
+"G103",
+10,
+506
+],
+"src/Lib/General/Analysis/FourierTransforms.lean": [
+"G103",
+10,
+510
+],
+"src/Lib/General/Analysis/HolomorphicIntegrals.lean": [
+"G103",
+10,
+514
+],
+"src/Lib/General/Analysis/PackingAndSobolev.lean": [
+"G103",
+10,
+523
+],
+"src/Lib/General/Analysis/MeanValueAndTaylor.lean": [
+"G103",
+10,
+526
+],
+"src/Lib/General/Geometry/LineBundles.lean": [
+"G103",
+10,
+529
+],
+"src/Lib/General/Geometry/ProjectiveSpace.lean": [
+"G104",
+10,
+557
+],
+"src/Lib/General/Geometry/DenseComplexPoints.lean": [
+"G104",
+10,
+571
+],
+"src/Lib/General/Geometry/GeometricPoints.lean": [
+"G104",
+10,
+575
+],
+"src/Lib/General/Geometry/EtaleCharts.lean": [
+"G104",
+10,
+581
+],
+"src/Lib/General/Geometry/PointsOfProperSchemes.lean": [
+"G104",
+10,
+597
+],
+"src/Lib/General/Geometry/SerreTheorem.lean": [
+"G104",
+10,
+602
+],
+"src/Lib/General/Geometry/GaloisCovers.lean": [
+"G105",
+10,
+614
+],
+"src/Lib/General/Geometry/SmoothnessCriterion.lean": [
+"G105",
+10,
+624
+],
+"src/Lib/General/Groups/CongruenceSubgroups.lean": [
+"G105",
+10,
+632
+],
+"src/Lib/General/Groups/IndexOfProduct.lean": [
+"G105",
+10,
+645
+],
+"src/Lib/General/Groups/BesselGroups.lean": [
+"G105",
+10,
+645
+],
+"src/Lib/General/Groups/ProfiniteCharacters.lean": [
+"G105",
+10,
+652
+],
+"src/Lib/General/Groups/CharacterTheory.lean": [
+"G106",
+10,
+666
+],
+"src/Lib/General/LinearAlgebra/TensorChains.lean": [
+"G106",
+10,
+679
+],
+"src/Lib/General/LinearAlgebra/Eigenvalues.lean": [
+"G106",
+10,
+684
+],
+"src/Lib/General/LinearAlgebra/HermitianMatrices.lean": [
+"G106",
+10,
+693
+],
+"src/Lib/General/LinearAlgebra/IntegralLattices.lean": [
+"G106",
+10,
+699
+],
+"src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean": [
+"G107",
+10,
+719
+],
+"src/Lib/General/LinearAlgebra/MinorProducts.lean": [
+"G107",
+10,
+726
+],
+"src/Lib/General/LinearAlgebra/GramDeterminant.lean": [
+"G107",
+10,
+732
+],
+"src/Lib/General/LinearAlgebra/MatrixPolynomials.lean": [
+"G107",
+10,
+734
+],
+"src/Lib/General/LinearAlgebra/IdempotentRadical.lean": [
+"G107",
+10,
+737
+],
+"src/Lib/General/LinearAlgebra/HermiteForm.lean": [
+"G107",
+10,
+741
+],
+"src/Lib/General/LinearAlgebra/MatrixNormBounds.lean": [
+"G107",
+10,
+743
+],
+"src/Lib/General/LinearAlgebra/PartnerAlgebra.lean": [
+"G107",
+10,
+745
+],
+"src/Lib/General/LinearAlgebra/PolarDecomposition.lean": [
+"G107",
+10,
+750
+],
+"src/Lib/General/LinearAlgebra/BlockEmbeddings.lean": [
+"G107",
+10,
+753
+],
+"src/Lib/General/Measure/FibreMeasure.lean": [
+"G108",
+10,
+766
+],
+"src/Lib/General/Measure/IdempotentKernel.lean": [
+"G108",
+10,
+769
+],
+"src/Lib/General/Measure/HaarNormalisation.lean": [
+"G108",
+10,
+773
+],
+"src/Lib/General/Measure/IntegralOperators.lean": [
+"G108",
+10,
+776
+],
+"src/Lib/General/Measure/HaarModulus.lean": [
+"G108",
+10,
+782
+],
+"src/Lib/General/Measure/QuadricDisintegration.lean": [
+"G108",
+10,
+789
+],
+"src/Lib/General/NumberTheory/FrobeniusOrbits.lean": [
+"G108",
+10,
+800
+],
+"src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean": [
+"G108",
+10,
+803
+],
+"src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean": [
+"G108",
+10,
+807
+],
+"src/Lib/General/NumberTheory/SUnitsAndClassNumber.lean": [
+"G108",
+10,
+817
+],
+"src/Lib/General/NumberTheory/CMFields.lean": [
+"G109",
+10,
+828
+],
+"src/Lib/General/NumberTheory/CoefficientRings.lean": [
+"G109",
+10,
+831
+],
+"src/Lib/General/NumberTheory/LatticeCovolumes.lean": [
+"G109",
+10,
+835
+],
+"src/Lib/General/NumberTheory/PadicLimitsValuation.lean": [
+"G109",
+10,
+845
+],
+"src/Lib/General/NumberTheory/GaussValuation.lean": [
+"G109",
+10,
+851
+],
+"src/Lib/General/NumberTheory/LargeResidueField.lean": [
+"G109",
+10,
+859
+],
+"src/Lib/General/NumberTheory/CoefficientInclusion.lean": [
+"G109",
+10,
+861
+],
+"src/Lib/Speed.lean": [
+"G058",
+10,
+868
+],
+"src/Lib/Base.lean": [
+"G058",
+10,
+868
+]
+},
+"declarations_typeset": 23841,
+"units_typeset_once": true,
+"declarations_typeset_once": true
+}

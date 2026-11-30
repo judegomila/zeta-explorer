@@ -1,0 +1,3 @@
+lean4lean found a problem in Main:
+failed to read file '/work/grh-lean/grh/.lake/build/lib/lean/Main.olean', incompatible header
+replaying Main

@@ -1,0 +1,648 @@
+% front.tex -- title, abstract, introduction, leitfaden, status of the document, licence notice.
+% Labels of this file begin with fr-.  The sections of this file are unnumbered; numbered
+% sections begin with Section 0 (inputs.tex).
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries A reader's edition of \texttt{grh-lean}, the short Lean 4 formalisation\\[0.3ex]
+of the Riemann Hypothesis for Dirichlet $L$-functions, after Alp\"oge\par}
+\bigskip
+{\small Prepared from the Lean development \texttt{grh-lean}\\
+(L.~Sernau and colleagues, Anthropic, with Claude; after L.~Alp\"oge)\par}
+\medskip
+{\small 26 November 2026\par}
+\end{center}
+\bigskip
+
+\begin{quote}\small
+\textsc{Abstract.} The repository \texttt{lsernau/grh-lean} contains a Lean~4 development,
+the ``readable edition'' of about 300,000 lines of code, whose final declarations have the
+types of the Riemann Hypothesis as formulated in Mathlib and of the corresponding statements
+for all Dirichlet $L$-functions. Its authors state that the development has passed machine
+checks only and that no mathematician has read it through. This document is an exposition, in
+the form of a mathematics paper, of the part of that development that carries the argument:
+the folder \texttt{src/New} at commit \texttt{72fead10} (306 files, 191,998 lines; 308 files
+and 192,036 lines with the two files \texttt{Statements.lean} and \texttt{Main.lean}). Every
+numbered statement is tied to a Lean declaration by name and file and reproduces its
+hypotheses, quantifiers and constants; ``Theorem (Lean: name)'' means that the Lean kernel
+accepted a declaration with that statement, and nothing more. Proofs are given as outlines
+that follow the Lean proofs: the main steps with the lemmas used. The argument reduces a
+zero-free half-plane to a one-sided bound for a weighted sum over primes, and derives that
+bound from three statements about a family of automorphic forms on unitary groups: an upper
+bound for sizes and indices of theta lifts (Theorem~A), a spanning statement for Poincar\'e
+series (Theorem~B) and a lower bound for a Gram determinant (Theorem~C). The background
+library \texttt{src/Lib} is assumed; the statements used from it are listed. This document
+adds no verification beyond a comparison of its statements with the Lean text.
+\end{quote}
+\bigskip
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+% =====================================================================
+\section*{Introduction}\label{sec:fr-intro}
+
+\subsection*{The final statements}
+The file \leanfile{Statements} of the development defines four propositions in the terms of
+Mathlib (Definition~\leanref{RiemannZetaZerosOnLine}). The file \leanfile{Main} contains
+five declarations (Theorem~\leanref{riemannHypothesis}): one of the type of Mathlib's
+\leanname{RiemannHypothesis} and four of the types of those propositions. All five are
+obtained from a single declaration,
+\[\text{\leanname{grh}}\ :\ \text{\leanname{DirichletLNonvanishingRightOfHalf}},\]
+whose type reads: for every natural number $N\ne0$, every Dirichlet character $\chi$ modulo
+$N$ and every $s\in\C$ with $\re s>1/2$ and ($\chi\ne1$ or $s\ne1$), $L(s,\chi)\ne0$
+(Theorem~\leanref{grh}). The passage from this statement to the statement about zeros in
+the strip $0<\re s<1$ (Lemma~\leanref{zeros_on_line}) uses the reflection $s\mapsto1-s$ of
+zeros (Input~\leanref{gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero}). The passage to the
+statement for $\zeta$ (Lemma~\leanref{zeta_zeros_on_line}) does not use that input: it uses
+the functional equation of the completed zeta function and the list of zeros of the gamma
+factor as Mathlib has them (\leanname{completedRiemannZeta_one_sub},
+\leanname{Gammaℝ_eq_zero_iff}), and applies the hypothesis with $N=1$ and $\chi=1$. There is
+no separate argument for $\zeta$: it is the case $N=1$, $\chi=1$ of \leanname{grh}.
+
+The rest of this introduction describes how the file \leanfile{New/Reduction/OneSidedBound}
+arrives at \leanname{grh}. All statements below are quoted from the numbered statements of
+Sections~\ref{sec:p1}--\ref{sec:p10}, where they appear with their Lean names, exact
+hypotheses and proofs; the present outline suppresses some hypotheses and says so where it
+does.
+
+\subsection*{A remainder of a prime sum and a one-sided criterion}
+Let $d$ be a prime, $\chiK$ the Legendre symbol modulo $d$, and $q\ge1$. Write
+$\fK=\Q(\sqrt{-d})$; the Legendre symbol is the quadratic character of this field when
+$d\equiv3$ modulo $4$, which holds in all applications below, where $d\bmod8=7$. Put
+$\lamq(n)=\Lambda(n)\,(1-\chiK(n))$ for $n\equiv1$ modulo $q$ and $\lamq(n)=0$ otherwise.
+For $x>0$ the \emph{remainder} is
+\[\Rq(x)=\sum_{1\le n\le x}\lamq(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q)}-\cq ,\]
+where $\cq$ is the real part at $s=1$ of
+\[\frac{1}{\varphi(q)}\Bigl(\sum_{\psi\bmod q}\Bigl(\frac{\Lent(\cdot,\psi\chiK)'}{\Lent(\cdot,\psi\chiK)}
+-\frac{\Lent(\cdot,\psi)'}{\Lent(\cdot,\psi)}\Bigr)-1\Bigr),\]
+with $\Lent(s,\psi)$ the entire function $L(s,\psi)$, multiplied by $s-1$ if $\psi$ is principal
+(Definition~\leanref{primeRemainder}). The sum runs over the prime powers $n\equiv1$ modulo
+$q$ with $\chiK(n)\ne1$, with the weights $1-\chiK(n)$ (equal to $2$ if $\chiK(n)=-1$ and to
+$1$ if $d\mid n$) and a smooth cut-off. The transform
+\[\int_0^{\infty}\Rq(e^{v})\,e^{(1-s)v}\,dv=\int_1^{\infty}\Rq(y)\,y^{-s}\,dy,\]
+which is the Laplace transform of $v\mapsto\Rq(e^{v})$ at $s-1$, continues from $\re s>2$ to
+a meromorphic function on $\C$ whose poles in $\re s>0$ are at most simple; its residue at
+$\rho\ne1$ with $\re\rho>0$ is
+\[\frac{1}{\varphi(q)\,\rho\,(1-\rho)}\sum_{\psi\bmod q}
+\bigl(\ord_\rho L(\cdot,\psi)-\ord_\rho L(\cdot,\psi\chiK)\bigr)\]
+(Proposition~\leanref{isPolar_primeRemainder}, for $d\bmod8=7$ and $q$ coprime to $d$; the
+orders are those of the entire functions $\Lent$).
+
+\medskip\noindent\textbf{One-sided criterion}
+(Theorem~\leanref{LFunction_ne_zero_of_primeRemainder_le}).
+\emph{Let $\qz\ne0$ with $8\mid\qz$, let $d_0$ be coprime to $\qz$ with $d_0\bmod8=7$, and let
+$\beta>1/2$. Suppose that for every prime $d\equiv d_0$ modulo $\qz$ the remainder formed
+with $d$ satisfies $\Rq[\qz](x)\le x^{\beta-1}$ for all sufficiently large real $x$. Then
+$L(\rho,\psi)\ne0$ for every Dirichlet character $\psi$ modulo $\qz$ and every $\rho\ne1$ with
+$\re\rho>\beta$.}
+
+\medskip
+The proof takes from the library a prime $d$ in the class of $d_0$ for which no twist
+$L(s,\psi\chiK)$, $\psi$ modulo $\qz$, vanishes in the box $\re s\ge\beta$,
+$\abs{\im s}\le\abs{\im\rho}$ (Input~\leanref{exists_entireL_quadTwist_ne_zero}). For this
+$d$ the residues at real points to the right of $\beta$ are non-negative, and a form of
+Landau's lemma (Input~\leanref{IsPolar.landau}) converts the upper bound for $\Rq[\qz]$ into
+the vanishing of the residue at $\rho$. The hypothesis is one-sided and eventual; it is
+needed for every prime $d$ of the class, because the prime that the library supplies depends
+on the height of $\rho$. A second fact about $\Rq$ is used later: for a prime $d\ne2$ and
+$q\ne0$ coprime to $d$, $\abs{\Rq(y)}\le(\log y)^{-B}$ for every natural number $B$ and all
+sufficiently large real $y$
+(Theorem~\leanref{eventually_abs_primeRemainder_le}), which the file derives from a
+zero-free region for a fixed modulus and a Tauberian theorem
+(Inputs~\leanref{eventually_norm_logDeriv_entireL_le},
+\leanref{eventually_abs_le_inv_pow_of_transform}).
+
+The task is therefore the following bound, for $\qz$ a multiple of $18480$, a prime
+$d\equiv\qz/2-1$ modulo $\qz$ and every $\varepsilon>0$
+(Theorem~\leanref{eventually_primeRemainder_le_rpow}):
+\[\Rq[\qz](y)\le y^{-1/2+\varepsilon}\qquad\text{for all sufficiently large real }y .\]
+
+\subsection*{The data and their scales}
+\emph{Parameters} $\Par$ are a multiple $\qz$ of $18480=16\cdot3\cdot5\cdot7\cdot11$ and a
+prime $d$ with $\qz\mid2(d+1)$ and $\qz\nmid d+1$ (Definition~\leanref{Parameters}); then
+$d\bmod8=7$. For parameters, \emph{data} $\Dat$ are a term of a structure with 42 fields
+(Definition~\leanref{Data} and Table~\ref{tab:p1-datafields}). They exist for every large
+integer $x$ (Theorem~\leanref{eventually_exists_data}); the point $x$ is the one at which
+$\Rq[\qz]$ will be bounded. The data contain the following.
+\begin{itemize}
+\item Three integer scales $x$, $\xone$, $b$ with their logarithms, subject to five
+ inequalities between logarithms (Lemma~\leanref{Data.scale_inequalities}):
+ $100\log\logb\le\log x$, $10^{6}\log x\le\log\xone$, $10^{6}\log\xone\le\logb$,
+ $6\log\log\xone\le\log\logb$, and $10^{12}\cPar\le\log\logb$ for a constant $\cPar$ that
+ depends on the parameters only. For $0<\varepsilon<1/100$ the existence theorem gives
+ $\xone=\floor{\exp(x^{\varepsilon/6})}$ and $x^{\varepsilon}\le\logb\le x^{\varepsilon}+1$.
+\item A CM field $\fE=\fK(\zetaq)$, with $\zetaq$ of order $\qo=\qz\,\Tdeg$, where
+ $\Tdeg=3\,\lz\,2^{s}$ depends on an exponent $s$ of the data. Its infinite places form a
+ group $\PhiE\cong(\Z/\qo)^{\times}$ of order $f=\Tdeg\cdot\varphi(\qz)$. The
+ \emph{$a$-places} $\Phia$ are the places of class $1$ modulo $\qz$; the \emph{$b$-places}
+ $\Phib$ are a set of places of class $-1$ modulo $\qz$ that is sparse in the sense of
+ Definition~\leanref{Parameters.IsSparse}, with $\#\Phia\le\#\Phib\cdot\logb$.
+\item Ranks: a power of two $m$ with $\sqrt x\le m\le2\sqrt x$, the number of lifts; a power
+ of three $r$ with $x^{5}\le r\le3x^{5}$; $k=r+1-m$ and $t=5r$; the ranks
+ $\nj{j}=k+j(t+1)$.
+\item Weights: $a=x\cdot b$, the order of the derivatives at the $a$-places; a weight
+ $\wt(\tau)$ equal to $a/x=b$ at the $b$-places and to $a/\xone$ at the other places; the
+ weights $\wtj{j}(\tau)=\wt(\tau)+(2j+1)\,r^{8}$ of the lifts.
+\item Levels: two primes $\pz$, $\po$ with product $\Mlev$, an element $\piM$ and the
+ \emph{chosen places}, the primes of $\fE$ dividing $\piM$
+ (Definition~\leanref{Data.IsChosen}); and a prime $\Nlev$, the \emph{level}, with an integer
+ $\piN$ of $\fE$ \notread{with $\piN\bar\piN=\Nlev$}.
+\end{itemize}
+Thus $\logb$, $x$, $\xone$, $b$, $\Mlev$, $\Nlev$ increase in this order, the number of lifts
+is about $\sqrt x$ and the ranks are about $x^{5}$. Inequalities between such numbers are
+closed in Lean by one mechanism (Definition~\leanref{Data.HasLogBound},
+Lemma~\leanref{Data.le_of_hasLogBound}): instance search attaches to each expression an
+upper or a lower exponent, linear in the five logarithms, and the comparison of two exponents
+is closed by automation from the scale inequalities. In this document such an inequality is
+written out and marked \LOG.
+
+\subsection*{The quantities compared}
+For a real $y$ and $\tau\in\PhiE$ the \emph{prime sum} is
+\[\sfin(y,\tau)=\sum_{1\le\nu\le a}\LambdaK(\nu)\,
+\pospart{\frac{y}{\nu}-\wt\bigl((-\nu)\cdot\tau\bigr)},\qquad\LambdaK(\nu)=\Lambda(\nu)(1-\chiK(\nu)),\]
+where $(-\nu)\cdot\tau$ is the translate of $\tau$ by the place named by the class of $-\nu$
+modulo $\qo$; when $\nu$ is not prime to $\qo$ that place is by convention the identity place
+(\leanname{placeOfInt}). The
+\emph{jet size} is $\sinf(j)=\log j!+j\log(\Mlev/\bigOm)$, with the real number
+$\bigOm=\exp\bigl(\gamma-\re\,(L'/L)(1,\chiK)\bigr)\cdot2\pi/\rdE$ (\leanname{bigOmega}; $\gamma$
+is Euler's constant and $\rdE$ the root discriminant of $\fE$), a period of Chowla--Selberg
+type (compare Input~\leanref{CMLattice.chowla_selberg}). One \emph{direction} costs
+$\hdir=\sum_{\tau\in\PhiE}\bigl(\sinf(\wt(\tau))-\sfin(\wt(\tau),\tau)\bigr)$, and the
+\emph{main amount} is
+\[\hmain=m\cdot k\cdot\hdir\]
+(Definitions~\ref{def:p1-derived} and~\leanref{Data.mainAmount}); it satisfies
+$x^{4}fa\le\hmain$ (Lemma~\leanref{Data.le_mainAmount}). The \emph{total remainder} $\remn$ is
+the sum over the $a$-places of $\sfin(a,\tau)$ less an expected value. Because the weight
+takes the value $a/x$ exactly on the sparse set $\Phib$ of class $-1$ and $a/\xone$
+elsewhere, the prime sums at the $a$-places separate the prime powers $\nu\equiv1$ modulo
+$\qz$ with cut-off $x$ from all prime powers with cut-off $\xone$, and the main terms cancel:
+\[\remn=a\Bigl(\#\Phib\cdot\bigl(\Rq[\qz](x)-\Rq[\qz](\xone)\bigr)+\#\Phia\cdot\Rq[1](\xone)\Bigr)\]
+(Lemma~\leanref{Data.totalRemainder_eq}). The unit of all errors is $\errunit$.
+
+\subsection*{Forms, lifts and the target lattice}
+The data determine hermitian spaces over $\fE$: definite spaces $\Xsp{0},\dots,\Xsp{m}$ of
+ranks $\nj{0},\dots,\nj{m}$, and spaces $\Ysp{0},\dots,\Ysp{m}$ of ranks $r+jt$, with
+$\Ysp{m}$ definite and contained in $\Xsp{m}$ (Section~\ref{sec:p3}).
+\begin{itemize}
+\item \emph{Source forms} are algebraic modular forms on the unitary group of $\Xsp{0}$
+ (Definition~\leanref{Data.SourceForm}); the \emph{ramified} source forms are a subspace of
+ small codimension (Definition~\leanref{Data.ramifiedSourceForms}).
+\item \emph{Target forms} are forms on the unitary group of $\Ysp{0}$ of principal level at
+ the chosen places, in the range of a central idempotent $\ez$ of the group algebra of a
+ finite group $\Gbar$, a product of general linear groups over the residue fields of the
+ chosen places (Definitions~\leanref{Data.chosenGL}, \leanref{Data.e₀},
+ \leanref{Data.targetForms}). Their dimension is $\dimT$.
+\item The \emph{Poincar\'e map} $\Poin$ sends source forms to forms of principal level on
+ $\Ysp{0}$ (Definition~\leanref{Data.poincare}).
+\item A \emph{twist} $\tw$ is an automorphic character of $\Un(1)$ of weight $0$, tamely
+ ramified exactly on a finite set $Q$ of places, disjoint from its conjugate and prime to
+ $\Mlev\Nlev$; it is \emph{$m$-fold} if its first $m$ powers still ramify at every place of
+ $Q$ (Definition~\leanref{Data.MFoldTwist}). For an $m$-fold twist $\tw$, the map $\Th{\tw}$
+ is a chain of $m$ theta lifts $\Ysp{0}\to\Ysp{1}\to\dots\to\Ysp{m}$, restricted to the target
+ forms, with characters built from $\tw$ (Definition~\leanref{Data.Θ}). Its
+ \emph{determinant} is $\Zdet{\tw}=(\text{\leanname{normDet}}\,\Th{\tw})^{2}$
+ (Definition~\leanref{Data.chainDeterminant}).
+\end{itemize}
+Arithmetic enters through two abstract notions (Section~\ref{sec:p1},
+Subsection~\ref{ssec:p1-lattices}). Let $\io$ run over the pairs of a prime $\ell$ and a ring
+isomorphism $\C\cong\Qlbar$. A family $(y_\io)$ of complex numbers \emph{has height at most
+$c$} if there are $H\ne0$, $\alpha$ and $h(\ell)\ge0$ with $\norm{\sigma H}\le e^{\alpha}$
+for all ring automorphisms $\sigma$ of $\C$, $\norm{\io(Hy_\io)}\le\ell^{h(\ell)}$ for all
+$\io\mid\ell$, and $\alpha+\sum_{\ell\in T}h(\ell)\log\ell\le c$ for every finite set $T$ of
+primes (Definition~\leanref{HeightLe}). Heights add in products and may be negative; the
+constant family $1$ has height at most $c$ only if $c\ge0$
+(Proposition~\leanref{HeightLe.nonneg_of_one}), which is the product formula. A
+\emph{twisted lattice} (Definition~\leanref{TwistedLattice}) is a complex vector space with a
+family of linear maps $\Th{\xi}$ into spaces carrying, for every $\io$, a module of integral
+vectors; a vector is integral at $\io\mid\ell$ if its images under all $\Th{\xi}$ with $\xi$
+\emph{allowed at $\ell$} are integral. A finite family $y$ of vectors \emph{has index at most
+$\delta$} if at every $\io\mid\ell$ a matrix over the valuation ring of $\io$, of determinant
+of valuation at most $e(\ell)$, carries $y$ into the integral vectors, with
+$\sum_{\ell\in U}e(\ell)\log\ell\le\delta$ for all finite $U$; it \emph{has covolume at most
+$c$} if the Gram determinant of every conjugate of the family $\Th{1}y$ has absolute value at
+most $e^{c}$ (Definition~\leanref{TwistedLattice.IndexLe}). The \emph{target lattice} is the
+twisted lattice of the target forms with the maps $\Th{\tw}$, $\tw$ an $m$-fold twist allowed
+at $\ell$ when $\ell$ is coprime to $\NmQ$ (Definition~\leanref{Data.targetLattice}).
+
+For $\gamma\in\Gbar$ the \emph{normalised Poincar\'e map} from ramified source forms to
+target forms is
+\[\nP{\gamma}\colon\ \phi\longmapsto\cB\cdot\#\Gbar\cdot\ez\,\gamma\,\Poin(\css^{-1}\phi)\]
+(Definition~\leanref{Data.normalizedPoincare}). Here $\css\ne0$ is a constant fixed by choice
+from the seesaw identity, and $\cB=\prod_\ell\ell^{-\gexp[\ell]}$ is a positive rational
+number, the product over the primes $\ell<\ceil{\xone}$ with $\chiK(\ell)\ne1$ and over
+$\ell=\Nlev$, with $\gexp[\ell]=\floor{\gain[\ell]-\errl[\ell]}$; the \emph{gain}
+$\gain[\ell]$ is a real number defined by a formula (Definition~\leanref{Data.gain}), and
+$\errl[\ell]\ge0$ is an error fixed by choice; composite lifts are divisible by
+$\ell^{\gain[\ell]-\errl[\ell]}$ on a submodule of small colength
+(Theorem~\leanref{Data.exists_err_gaugeLe_compositeLift}).
+
+\subsection*{Theorems A, B, C}
+The three statements are quoted in full.
+
+\medskip\noindent\textbf{Theorem A(a)}
+(Theorem~\leanref{Data.span_short_integralRamified_eq_top}).
+\emph{The ramified source forms are spanned over $\C$ by the forms $\phi$ that are integral
+at every $\io$ and satisfy, for all $\gamma\in\Gbar$ and all ring automorphisms $\sigma$ of
+$\C$,}
+\[\nsq{\Th{1}(\nP{\gamma}\phi)}{\sigma}\le\exp\bigl(\hmain-m\cdot\remn+f\,a\,(\logb)^{4}\bigr).\]
+
+\noindent\textbf{Theorem A(b)}
+(Theorem~\leanref{Data.indexLe_normalizedPoincare}).
+\emph{Let $\mathcal G\subseteq\Gbar$ be finite and $y_0,\dots,y_{n-1}$ target forms such that
+every $y_i$ is the image under some $\nP{\gamma}$, $\gamma\in\mathcal G$, of a ramified source
+form integral at every $\io$. Then $y$ has index at most
+$\#\mathcal G\cdot d_{\mathrm{ram}}\cdot(2\,\errunit)$ in the target lattice, where
+$d_{\mathrm{ram}}$ is the dimension of the space of ramified source forms.}
+
+\medskip\noindent\textbf{Theorem B}
+(Theorem~\leanref{Data.enough_forms}).
+\emph{$0<\dimT$, and there is a finite set $\mathcal G\subseteq\Gbar$ with}
+\begin{gather*}\#\mathcal G\cdot d_{\mathrm{ram}}\le5\,\dimT\log(1+2b^{2})\qquad\text{and}\\
+(1-4/b^{2})\cdot\dimT\le\dim_\C\sum_{\gamma\in\mathcal G}\range(\nP{\gamma}).\end{gather*}
+
+\noindent\textbf{Theorem C}
+(Theorem~\leanref{Data.integral_forms_long}).
+\emph{Let $y_0,\dots,y_{n-1}$ be target forms, linearly independent over $\C$, with
+$(1-4/b^{2})\cdot\dimT\le n$, of index at most $\delta$ and covolume at most $c$ in the target
+lattice. Then}
+\[\dimT\cdot\bigl(\hmain-3\,f\,a\,(\logb)^{4}\bigr)\le c+2\,\delta .\]
+
+\medskip
+Theorem~A is an upper bound. Part~(a) does not bound the image of every source form: it says
+that the ramified source forms are spanned by integral forms whose images under the
+normalised Poincar\'e maps followed by the chain of lifts are small at every archimedean
+conjugate. Part~(b) says that the images of integral ramified source forms are integral up to
+a small index. Theorem~B says that few translates of this map reach almost all target forms.
+Theorem~C is a lower bound: a nearly spanning family of target forms that is integral up to
+index $\delta$ cannot have its lifts shorter than about $\hmain$ per dimension. None of the
+three statements mentions zeros or $L$-functions of Dirichlet characters; the remainder
+$\remn$ occurs in Theorem~A(a) only.
+
+\subsection*{The main inequality: how the main terms cancel}
+\noindent\textbf{Main inequality} (Theorem~\leanref{star_inequality}).
+\emph{For all parameters and all data,}
+\[m\cdot\remn\le f\cdot a\cdot(\logb)^{5}.\]
+
+The derivation in the file \leanfile{New/Reduction/MainInequality} measures one family of
+target forms twice. Put $\mathrm{loss}=f\,a\,(\logb)^{4}$. Theorem~B gives $\mathcal G$. By
+Theorem~A(a) the images $\nP{\gamma}\phi$, $\gamma\in\mathcal G$, of the forms $\phi$ of that
+theorem span $\sum_{\gamma\in\mathcal G}\range(\nP{\gamma})$; a basis $y_0,\dots,y_{n-1}$ of
+this span is chosen among them, so that $(1-4/b^{2})\dimT\le n\le\dimT$. Hadamard's inequality
+bounds the covolume of $y$ by $n\cdot(\hmain-m\,\remn+\mathrm{loss})$, and Theorems~A(b) and~B
+bound its index by $\dimT\cdot10\log(1+2b^{2})\cdot\errunit$. Theorem~C then gives
+\begin{multline*}\dimT\cdot(\hmain-3\,\mathrm{loss})\\ \le n\cdot(\hmain-m\,\remn+\mathrm{loss})
++2\,\dimT\cdot10\log(1+2b^{2})\cdot\errunit .\end{multline*}
+Since $n\le\dimT$ and $\hmain+\mathrm{loss}\ge0$, the term $n\,(\hmain+\mathrm{loss})$ on the
+right is at most $\dimT\cdot(\hmain+\mathrm{loss})$, and \emph{the main amount
+$\dimT\cdot\hmain$ cancels} between the two sides. What remains is
+\[n\cdot m\,\remn\le\dimT\cdot\bigl(4\,\mathrm{loss}+20\log(1+2b^{2})\cdot\errunit\bigr),\]
+and with $\dimT\le2n$ and a comparison of sizes \LOG{} the main inequality follows. The main
+amount is of size at least $x^{4}fa$ and the errors are of size $fa(\logb)^{5}$, while the
+quantity bounded, $m\,\remn$, carries the factor $m\ge\sqrt x$: none of the three errors
+(size, index, determinant) carries a factor $m$. This is the source of the exponent $-1/2$.
+
+Several further cancellations occur inside the three theorems and are named where they
+happen (Table~\ref{tab:p1-cancel}): the gains $\sum_\ell\gain[\ell]\log\ell$ in the
+archimedean size of the composite lift against $\log\cB$ (proof of Theorem~A(a)); the terms
+$\log x$, $\log\xone$ and $\cq[1]$ of the prime sums against their expected value
+(Lemma~\leanref{Data.totalRemainder_eq}); and, inside the bound for the archimedean size of
+the composite lift that enters Theorem~A(a), two further ones: the constant $\cq[1]$ between
+the period $\bigOm$ and the expected value of the prime sums
+(\leanname{jetSize_sub_mainPrimeSum_le}), and the excesses of the $m$ lifts against
+$a\log\Nlev$ (\leanname{mul_jetSize_sub_mainPrimeSum_sub_le}).
+
+\subsection*{The one-sided bound and the passage to zeros}
+Dividing the main inequality by $m\,a\,\#\Phib$ and inserting the identity for $\remn$,
+$f=\#\Phia\cdot\varphi(\qz)$ and $\#\Phia\le\#\Phib\,\logb$ gives, for all data
+(Lemma~\leanref{Data.primeRemainder_le}),
+\[\Rq[\qz](x)\le\frac{\varphi(\qz)\,(\logb)^{6}}{m}+\abs{\Rq[\qz](\xone)}
++\logb\cdot\abs{\Rq[1](\xone)} .\]
+For $0<\varepsilon<1/100$ and a large integer $x$ take the data of the existence theorem:
+$\logb\le2x^{\varepsilon}$, $m\ge\sqrt x$, and $\log\xone\ge x^{\varepsilon/12}$, so that
+$\abs{\Rq[\qz](\xone)}\le x^{-2}$ and $\abs{\Rq[1](\xone)}\le x^{-2}$ by the prime number theorem
+for $\Rq$; the last term of the bound is then at most $2x^{\varepsilon-2}$. Hence
+$\Rq[\qz](x)\le(64\,\varphi(\qz)+3)\,x^{-1/2+6\varepsilon}$ for all large integers $x$
+(Proposition~\leanref{eventually_primeRemainder_natCast_le}); the passage to real arguments
+costs $26/y$, and the bound $\Rq[\qz](y)\le y^{-1/2+\varepsilon}$ follows for every
+$\varepsilon>0$ (Theorem~\leanref{eventually_primeRemainder_le_rpow}).
+
+For \leanname{grh}, let $\chi$ modulo $q$ and $\rho\ne1$ with $\re\rho>1/2$ be given (the
+case $\rho=1$ is a Mathlib statement). Choose $1/2<\beta<\re\rho$ and put $\qz=18480\,q$,
+$d_0=9240\,q-1$. Every prime $d\equiv d_0$ modulo $\qz$ forms parameters with $\qz$, so the
+bound above holds for it with $\varepsilon=\beta-1/2$, and the criterion gives
+$L(\rho,\psi)\ne0$ for the character $\psi$ modulo $\qz$ induced by $\chi$. Since $L(s,\psi)$
+is $L(s,\chi)$ times finitely many Euler factors, $L(\rho,\chi)\ne0$ (proof of
+Theorem~\leanref{grh}). In this step the fields $\fE$, the unitary groups and all the forms
+depend on the prime $d$ and on the point $x$: the construction is carried out for every large
+$x$ and every prime $d$ of a residue class.
+
+\subsection*{How the three theorems are obtained}
+The following indications are summaries; the statements are in the sections named.
+
+\emph{Theorem A} (Sections~\ref{sec:p2}--\ref{sec:p4}; derived in
+Subsection~\ref{ssec:p1-ABC}). The \emph{seesaw identity}
+(Theorem~\leanref{Data.seesaw_identity}) states that on ramified source forms the chain
+$\Ysp{0}\to\Ysp{m}$ applied to the Poincar\'e series is a constant times a \emph{composite
+lift} (Definition~\leanref{Data.compositeLift}): a finite combination of chains of $m$ theta
+lifts between the definite spaces $\Xsp{0},\dots,\Xsp{m}$, restricted to $\Ysp{m}$. Between
+definite spaces a theta lift is a finite sum whose terms are derivatives at the origin
+(\emph{jets}) of theta functions of CM elliptic curves. Section~\ref{sec:p2} bounds such jets:
+their archimedean size, with the period $\bigOm$, and their divisibility by primes that are
+not split in $\fK$, where the formal group has height two. This gives the archimedean size of
+the composite lift, $\exp(\hmain-m\,\remn+2\sum_\ell\gain[\ell]\log\ell)$ up to errors
+(Theorem~\leanref{Data.weylNormSq_compositeLift_le}), and its divisibility by
+$\ell^{\gain[\ell]-\errl[\ell]}$ on a submodule of small colength
+(Theorem~\leanref{Data.exists_err_gaugeLe_compositeLift}). The colength is controlled through
+elementary divisors of a Hecke operator at an auxiliary prime (Subsection~\ref{ssec:p4-eldiv}).
+The prime sums $\sfin$ arise as the total divisibility: a prime power $\nu$ contributes at
+the place $\tau$ when the order of differentiation exceeds $\nu$ times the weight at the
+translated place. That short integral source forms span is
+Theorem~\leanref{Data.span_isShort_ramifiedSourceForms_eq_top}.
+
+\emph{Theorem B} (Sections~\ref{sec:p5}, \ref{sec:p6}, \ref{sec:p10}). The translates
+$\ez\,\gamma\,\Poin$ form a \emph{spread} family
+(Definition~\leanref{IsSpread}, Theorem~\leanref{Data.isSpread_goodPoincare}): for every
+subspace $F$ of the target, of share $\alpha$ of its dimension, the preimage of $F$ under one
+of the maps has dimension at most $((1+\alpha)/2+\eta)$ times the dimension of the source.
+This is derived from a bound for a second moment over $\gamma\in\Gbar$ of the Petersson
+products of Poincar\'e series, which is close to that of an isometry
+(\leanname{isSpread_of_second_moment}). A linear-algebra statement
+(Theorem~\leanref{IsSpread.exists_few_le_finrank_iSup_range}) then gives few translates with
+large span. The second moment is computed by unfolding: the main term comes from a sieve over
+the chosen places, and the remaining terms are bounded through Bessel functions of discrete
+series with a large gap between consecutive weights, for which Section~\ref{sec:p10} supplies
+Laplace's method. The equality of multiplicities between the forms on $\Ysp{0}$ and on spaces
+with other signatures at the real places uses a comparison of traces
+(Input~\leanref{trace_eq_of_isCuspidalAt}).
+
+\emph{Theorem C} (Sections~\ref{sec:p7}--\ref{sec:p9}). The abstract statement is a product
+formula for a Gram determinant with ``a twist for each prime''
+(Theorem~\leanref{TwistedLattice.covolume_add_index_nonneg}): the Gram determinant of a basis
+under $\Th{1}$ is one nonzero complex number; its conjugates are bounded by the covolume, and
+at each $\io$ it equals the Gram determinant under $\Th{\theta_\io}$, which is integral up to
+the index, times $\Zdet{1}/\Zdet{\theta_\io}$. If the family $\io\mapsto
+\Zdet{1}/\Zdet{\theta_\io}$ has height at most about $-\dimT\cdot\hmain$, the product formula
+gives the lower bound for $c+2\delta$. Three inputs make this work. First, $\Th{\tw}$ is
+injective (Theorem~\leanref{Data.lowerChainAtLevel_injective}), and the given family is
+completed to a basis by \emph{auxiliary forms}
+(Proposition~\leanref{Data.exists_span_isAuxiliaryForm_eq_top}). Second, the determinant of
+the chain is the product of the determinants $\Zj{j}{\tw}$ of $m$ single lifts times ratios
+of Hecke $L$-values (Theorem~\ref{thm:p7-factorization}); this rests on an \emph{exchange
+identity} of Siegel--Weil type (Theorem~\leanref{Exchange.exchange_identity}) and on a path
+of $m^{2}$ turns through two grids of spaces (Section~\ref{sec:p7}). Third, for a
+\emph{regular family} of twists (Definition~\leanref{Data.IsRegularFamily}) the family
+$\io\mapsto\Zj{j}{1}/\Zj{j}{\theta_\io}$ of one lift has height at most
+$\dimT\cdot(f\,a\,(\logb)^{4}/m-k\,\hdir)$
+(Theorem~\leanref{Data.heightLe_liftDeterminant_ratio}, Section~\ref{sec:p8}, where the bound
+is written $\dimT\cdot k\cdot(\logb\cdot\text{\leanname{denominatorBudget}}-\hdir)$; the two
+forms are equal by the definition of \leanname{denominatorBudget}, and the form quoted here is
+that of \leanname{Data.exists_hasSmallRatios_heightLe_liftDeterminant_div}); summed over the
+$m$ lifts this is $\dimT\cdot(f\,a\,(\logb)^{4}-\hmain)$. The bound for one lift compares the
+lift with Hecke $L$-values written as squared norms of lifts from $\Un(1)$, uses that the
+divisibility bound of Section~\ref{sec:p2} is attained
+(Theorem~\leanref{exists_rpow_neg_localPrimeSumTotal_le_norm_coeff}), and needs that the
+denominators of the projections to the lifts are small at $\ell$ for the twist chosen at
+$\ell$. Regular families exist (Theorem~\leanref{exists_isRegularFamily},
+Section~\ref{sec:p9}): for each prime $\ell$ an anticyclotomic twist of modulus prime to
+$\ell$ is found for which certain Selmer groups are small, by congruences between the lifts
+and other forms, Galois representations attached to eigenforms
+(Input~\leanref{GaloisRep.sphericalCompat_std}), a bound for odd classes over cyclotomic
+fields (Input~\leanref{exists_length_shaOdd_le}) and a lifting statement for crystalline
+classes in large weight.
+
+% =====================================================================
+\section*{Leitfaden}\label{sec:fr-leitfaden}
+
+Section~\ref{sec:inputs} lists the statements taken from the library.
+Sections~\ref{sec:p1}--\ref{sec:p10} follow the folders of \leanfile{src/New}. The logical
+dependence of the main statements is as follows; ``$\Leftarrow$'' reads ``is derived from''.
+\begin{itemize}
+\item \leanname{grh} (\ref{ssec:p1-onesided}) $\Leftarrow$ the one-sided criterion
+ (\ref{ssec:p1-zeros}) and the one-sided bound (\ref{ssec:p1-onesided}), with the analytic
+ inputs of Subsection~\ref{ssec:p0-analytic}.
+\item One-sided bound $\Leftarrow$ the main inequality (\ref{ssec:p1-main}), the identity for
+ $\remn$ (\ref{ssec:p1-twists}), existence of data (\ref{ssec:p1-data}).
+\item Main inequality $\Leftarrow$ Theorems A, B (\ref{ssec:p1-ABC}) and Theorem~C
+ (\ref{ssec:p7-twist}).
+ \begin{itemize}
+ \item Theorem A $\Leftarrow$ Section~\ref{sec:p4}: the seesaw identity, divisibility and
+  size of the composite lift, elementary divisors. Section~\ref{sec:p4} $\Leftarrow$
+  Section~\ref{sec:p3} (kernels, objects, tools of the seesaw) $\Leftarrow$
+  Section~\ref{sec:p2} (jets: integrality, divisibility, conjugates).
+ \item Theorem B $\Leftarrow$ Section~\ref{sec:p5}: the spanning statement, from the moments
+  of Section~\ref{sec:p5} and the estimates of Section~\ref{sec:p6}; Bessel functions
+  $\Leftarrow$ Section~\ref{sec:p10}; equal multiplicities $\Leftarrow$
+  Input~\leanref{trace_eq_of_isCuspidalAt}.
+ \item Theorem C $\Leftarrow$ the product formula (\ref{ssec:p1-lattices}); the
+  factorisation of the chain determinant and the auxiliary forms (Section~\ref{sec:p7}, with
+  the period bound of Section~\ref{sec:p10}); the height of one lift (Section~\ref{sec:p8},
+  with the sharpness statement of Subsection~\ref{ssec:p2-sharp}); existence of regular
+  families (Section~\ref{sec:p9}, with the inputs of
+  Subsections~\ref{ssec:p0-cft}--\ref{ssec:p0-hodge}).
+ \end{itemize}
+\end{itemize}
+The folders of the Lean development are not layers: files of different folders import each
+other in both directions, and so do the sections of this document. A result of another
+section is always cited by its number, which is attached to its Lean name; the index at the
+end lists the Lean names with the pages of their statements.
+
+\emph{Reading paths.} (i) Minimal: this introduction and Section~\ref{sec:p1}. (ii) Upper
+bound: Subsections~\ref{ssec:p1-lattices}--\ref{ssec:p1-ABC}, then
+Sections~\ref{sec:p2}, \ref{sec:p3}, \ref{sec:p4}. (iii) Spanning:
+Subsection~\ref{ssec:p1-ABC}, then Sections~\ref{sec:p5}, \ref{sec:p6}, \ref{sec:p10}.
+(iv) Lower bound: Subsection~\ref{ssec:p1-lattices}, then Sections~\ref{sec:p7},
+\ref{sec:p8}, \ref{sec:p9}, with Subsection~\ref{ssec:p2-sharp} and Section~\ref{sec:p10}.
+
+\medskip
+\noindent The sections and the folders they cover (all lines, including comments):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+section & folder of \leanfile{src/New} (and two files outside it) & files & lines\\
+\midrule
+\ref{sec:p1} & \leanfile{Reduction}, with \leanfile{Statements}, \leanfile{Main},
+ \leanfile{New/Main} & 20 & 6,256\\
+\ref{sec:p2} & \leanfile{Derivatives} & 23 & 12,391\\
+\ref{sec:p3}, \ref{sec:p4} & \leanfile{UpperBound} & 55 & 35,318\\
+\ref{sec:p5}, \ref{sec:p6} & \leanfile{Spanning} & 91 & 59,251\\
+\ref{sec:p7} & \leanfile{Determinant} & 33 & 21,707\\
+\ref{sec:p8} & \leanfile{OneLift} & 24 & 17,323\\
+\ref{sec:p9} & \leanfile{Congruences} & 53 & 34,811\\
+\ref{sec:p10} & \leanfile{Appendix} & 9 & 4,979\\
+\midrule
+ & total (\leanfile{src/New} alone: 306 files, 191,998 lines) & 308 & 192,036\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section*{What this document is and is not}\label{sec:fr-status}
+
+\emph{Subject.} This document is an exposition of the folder \leanfile{src/New} of the
+readable edition of the Lean~4 development \texttt{lsernau/grh-lean}, at commit
+\texttt{72fead102f663d5c7a407964a13dc0cf9d977207} (25 November 2026), together with the files
+\leanfile{Statements}, \leanfile{Main} and \leanfile{New/Main}. The development builds on
+Mathlib. Its README states that it is ``a shorter rewriting of Levent Alp\"oge's Lean proof'',
+that the proof ``is Levent Alp\"oge's, with Claude'', and that the Lean text and the
+documents of the project were written by Claude.
+
+\emph{Status of the Lean development.} The authors of the development state that the proof
+has passed machine checks only and that no mathematician has read it through. According to
+its README, every file compiles with the pinned versions of Lean and Mathlib without errors
+or \texttt{sorry}, the five final declarations depend only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, and an export of the five declarations was
+accepted by independent checkers. None of this was repeated for the present document:
+nothing of the development was compiled or run in its preparation.
+
+\emph{Meaning of a numbered statement.} A statement headed ``Theorem (\textsc{Lean}:
+\emph{name}; \emph{file})'' reports that the Lean file contains a declaration of that name
+whose statement, read as mathematics, is the one given, with every hypothesis, the order of
+quantifiers, the constants and the exponents. It means that the Lean kernel accepted that
+declaration; it is not a claim of this document that the statement is a theorem of
+mathematics in the sense of having been read and confirmed by a mathematician. In particular
+this document does not assert in its own voice that the Riemann Hypothesis, or any statement
+about the zeros of an $L$-function, has been proved. A statement headed ``Choice'' reports an
+object that the Lean text defines by a choice principle from an existence statement; only the
+stated properties are known of it. Proofs follow the Lean proofs at the level of the main
+steps; routine verifications are named and omitted, and steps closed by automation are not
+reproduced.
+
+\emph{The mark for text that was not read from a statement.} A passage between two small
+circles, \notread{like this one}, is stated from a head note, a docstring, the guide or the
+index of the repository, or concerns the content of a Mathlib declaration (the Mathlib source
+is not part of the repository), and not from a Lean statement that was read. The mark \LOG{}
+after an inequality means that Lean closes it by the size mechanism of
+Lemma~\leanref{Data.le_of_hasLogBound}; the exponents found by instance search are not
+reproduced.
+
+\emph{How the text was produced and checked.} The text was produced by machine reading. The
+308 files were divided into 57 reading units (192,036 lines; 9,190 declarations by a text
+count). Each unit was read declaration by declaration into prose beside the Lean statement,
+and each reading was compared with the Lean text by an independent checker, whose corrections
+were applied. Sections~\ref{sec:p1}--\ref{sec:p10} were written from these readings and from
+the Lean files, and each section was then compared once more, statement by statement and
+proof by proof, with the Lean source by a second independent pass.
+
+\emph{First check.} That pass examined 541 of the 551 numbered environments of
+Sections~\ref{sec:p1}--\ref{sec:p10} (the ten not examined are nine remarks and one
+notation); the 541 statements carry 759 Lean declarations. Of them 525 were found faithful,
+14 imprecise and 2 false as first worded; in the proof outlines the pass found 20 missing or
+incorrect steps. All 36 defects were corrected after the Lean declarations concerned were
+reopened, and the same kinds of error were searched for in the rest of each section. Two
+further imprecisions, in unnumbered text of Section~\ref{sec:p7}, are outside the 36 and were
+also corrected.
+
+\emph{Second check.} Four further independent passes compared the following with the Lean
+source; 292 items in all, of which 274 agreed, 16 were imprecise and 2 were false or lacked a
+hypothesis.
+\begin{itemize}
+\item The 55 corrected passages of Sections~\ref{sec:p1}--\ref{sec:p10} (the 36 defects and
+ the other changes recorded with them): 54 agree with Lean; one was imprecise (the column
+ ``used in'' of one row of Table~\ref{tab:p1-zeros}; no statement is affected). Both
+ statements found false in the first check now agree.
+\item A control sample of 135 of the 525 statements that the first check had found faithful
+ (between 12 and 17 in each section): all 135 agree with Lean. For these only the statements
+ were compared, not the proof outlines.
+\item The 29 numbered statements of Section~\ref{sec:inputs} (39 declarations of the
+ library), which had not been checked before: 22 agree, 6 were imprecise and one omitted a
+ hypothesis (the condition that $d$ is a prime with $d\bmod8=7$ in
+ Input~\leanref{CMLattice.chowla_selberg}). Outside the statements, 7 names of
+ Table~\ref{tab:p0-theories} stood under a folder that does not define them and 2 entries of
+ that table misquoted their source.
+\item The title, abstract, introduction, leitfaden, the present section and the licence
+ notice, which had not been checked before: of 73 items, 63 agree, 9 were imprecise and one
+ was false (a cancellation attributed to Theorem~C that belongs to the size bound of
+ Theorem~A(a)); 8 further points were found unclear.
+\end{itemize}
+All defects of the second check were corrected after the Lean declarations concerned were
+reopened. These last corrections were not submitted to a further independent pass. Not
+covered by the second check: the 390 statements of Sections~\ref{sec:p1}--\ref{sec:p10} that
+the first check found faithful and that are outside the control sample, which were compared
+with Lean once; and the proof outlines other than the corrected ones.
+
+\emph{The library.} The folder \leanfile{src/Lib} (495 files; 285,088 lines, of which
+177,492 are neither blank nor comment, against 192,036 and 122,410 for the 308 files
+expounded here:
+class field theory, Galois representations of eigenforms, $p$-adic Hodge theory, \'etale
+cohomology and Shimura varieties, the Weil representation, Siegel--Weil and Rallis formulas,
+discrete series, a trace formula, analytic number theory) is assumed here and not expounded.
+Section~\ref{sec:inputs} lists the statements that the argument cites from it, in the form
+they have in Lean, which is often weaker than the theorem of the literature of the same name
+and uses the library's own definitions. Whether those statements and definitions are the
+standard ones, and whether the library's proofs are sound as mathematics, is outside the
+scope of this document. The repository classes the library as known results; that
+classification is the repository's.
+
+\emph{Limits.} This document adds no verification beyond the comparison of its statements
+with the Lean text. It does not assess whether the argument is correct, and it does not
+compare the Lean development with the earlier Lean proof that it rewrites or with the
+literature. The length of the sections exceeds a paper of ordinary size because long families
+of auxiliary lemmas are summarised in tables rather than omitted; about nine tenths of the
+9,190 declarations are nevertheless not stated individually. Known open points are listed in
+the file \texttt{README.md} that accompanies this document.
+
+% =====================================================================
+\section*{Licence notice}\label{sec:fr-licence}
+
+This document is a derived work of the Lean development \texttt{grh-lean}, readable edition
+(folder \texttt{grh} of \texttt{https://github.com/lsernau/grh-lean}, commit
+\texttt{72fead10}), which is licensed under the Apache License, Version~2.0. It restates in
+prose and in mathematical notation the statements, definitions and proof structure of the
+Lean files, reproduces Lean names and file names, and quotes sentences of the repository's
+documents; these parts are used under that licence. The \texttt{NOTICE} file of the work
+reads:
+
+\begin{quote}\small
+GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable
+edition)\\
+Copyright 2026 Anthropic, PBC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product is a rewriting of Levent Alp\"oge's Lean proof (see README.md).
+src/Statements.lean and the names and types of the five theorems in src/Main.lean are taken
+from that proof unchanged; lakefile.toml is adapted from it.
+
+This product depends on, but does not include, Lean~4
+(\url{https://github.com/leanprover/lean4}) and Mathlib
+(\url{https://github.com/leanprover-community/mathlib4}), both under the Apache License, Version
+2.0, and Mathlib's dependencies. The build tool fetches Mathlib and its dependencies from
+their public repositories at the revisions pinned in lake-manifest.json: batteries, aesop,
+Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible under the Apache License,
+Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021 mhuisi).
+
+Some declarations, or parts of their proofs, adapt definitions, statements and proofs from
+Mathlib, with changes (copyright the Mathlib authors, Apache License, Version 2.0). See
+ATTRIBUTION.md.
+\end{quote}
+
+\noindent The file \texttt{ATTRIBUTION.md} of the repository lists, declaration by
+declaration, the Mathlib declarations and files that the development adapts, with the
+copyright lines of those Mathlib files.
+
+\emph{Statement of changes.} The present document is not part of the original work and was
+not prepared or reviewed by its authors. It contains no Lean code of the work beyond single
+names. Its text, its arrangement into sections, its notation and its proof outlines are new
+and differ from the comments and documents of the repository; where they differ from the
+repository's guide, the Lean text was followed. Copies of the files \texttt{LICENSE},
+\texttt{NOTICE} and \texttt{ATTRIBUTION.md} of the work accompany this document in the folder
+\texttt{third-party/grh-lean}. The new prose of the present document is released under the Creative
+Commons Attribution 4.0 International licence (CC BY 4.0), by the policy of the repository that
+publishes it for its folder \texttt{papers/}; the Lean names and the sentences quoted in it are
+from \texttt{grh-lean}, Copyright 2026 Anthropic, PBC, licensed under the Apache License,
+Version~2.0, and are reproduced with its NOTICE and this statement of changes. The notice that the licence prescribes for the files
+of the original work follows; ``this file'' in it refers to those files.
+
+\begin{quote}\small
+Licensed under the Apache License, Version 2.0 (the ``License''); you may not use this file
+except in compliance with the License. You may obtain a copy of the License at
+
+\quad\texttt{http://www.apache.org/licenses/LICENSE-2.0}
+
+Unless required by applicable law or agreed to in writing, software distributed under the
+License is distributed on an ``AS IS'' BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+either express or implied. See the License for the specific language governing permissions
+and limitations under the License.
+\end{quote}
+\clearpage

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\footnotesize,scale=0.9]
+\draw[->] (-0.8,0) -- (8.2,0) node[below] {$\mathrm{Re}\,s$};
+\draw[dashed] (0.3,-3.3) node[below] {$\mathrm{Re}\,s=\beta$} -- (0.3,4.6);
+\draw[dashed] (2.0,-3.3) -- (2.0,4.6) node[above] {$\mathrm{Re}\,s=\theta$};
+\draw[densely dotted] (1.55,-3.3) node[below right=-1pt] {$\mathrm{Re}\,s=\theta-\varepsilon$} -- (1.55,4.3);
+\coordinate (T) at (2.0,0); \coordinate (S) at (4.4,0); \coordinate (Z) at (4.4,1.5);
+\coordinate (R) at (1.75,1.5);
+\fill (0.3,0) circle (1.3pt) node[below left] {$\beta$};
+\fill (T) circle (1.3pt) node[below right=1pt] {$\theta$};
+\fill (S) circle (1.3pt) node[below] {$\sigma$};
+\fill (Z) circle (1.3pt) node[right] {$z=\sigma+i\omega$};
+\fill (R) circle (1.5pt) node[left=2pt] {$\rho$};
+\draw (S) circle (2.4);
+\draw[densely dashed] (S) circle (2.85);
+\draw (T) circle (1.8);
+\draw[densely dashed] (Z) circle (2.85);
+\draw[very thick] (T) -- (S);
+\draw (Z) -- (R);
+\draw (T) -- ++(215:1.8) node[midway,above left=-2pt] {$\delta$};
+\node[above] at (3.3,0) {$L$};
+\draw (S) -- ++(-40:2.85) node[pos=0.72,fill=white,inner sep=1pt] {$L+\varepsilon$};
+\draw (Z) -- ++(40:2.85) node[pos=0.6,fill=white,inner sep=1pt] {$L+\varepsilon$};
+\end{tikzpicture}

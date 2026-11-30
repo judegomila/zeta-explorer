@@ -1,0 +1,153 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The statement}\label{ssec:statement}
+For a natural number $N\ge1$ and a Dirichlet character $\chi$ modulo $N$, $L(s,\chi)$ is the
+Dirichlet $L$-function, a meromorphic function on $\C$ whose only possible pole is at $s=1$, for
+$\chi$ principal. The case $N=1$ is the Riemann zeta function.
+
+\begin{maintheorem}[reduction]\label{thm:R}
+Assume \Imps{1}{8} of \cref{sec:imports}; each is the statement of a named declaration of
+\textup{\texttt{grh-lean}} at commit \textup{\texttt{\grhcommit}}. Then for every natural number
+$N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s\in\C$ with $\Re s>1/2$ such
+that $\chi$ is not principal or $s\ne1$:
+\[L(s,\chi)\ne0 .\]
+The proof uses the Imports and \textup{Classical facts C1--C3}; no other input.
+\end{maintheorem}
+
+The proof is in \cref{ssec:proofR}. Two corollaries (zeros in the critical strip lie on the
+line $\Re s=1/2$, for all Dirichlet characters and in particular for $\zeta$) use in addition
+the functional equation (\Cl{4}) and are stated in \cref{ssec:corollaries}; they hold under the
+same Imports.
+
+The following sentences are part of the statement of \cref{thm:R}.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \Cref{thm:R} is conditional on \Imps{1}{8}. None of them is proved here. All eight are
+statements of declarations that have proofs in \texttt{grh-lean}; there is no Hypothesis.
+\item The conclusion of \cref{thm:R} is the type of the declaration \lean{New.grh} of
+\texttt{grh-lean}. Under the same trust in the development the conclusion is already a theorem
+of the development, and the handwritten deduction adds no logical content to it.
+\item \Imps{1}{4} are stated through objects of the development that are not reproduced here
+(\cref{ssec:opaque}). \Cref{thm:R} is a statement about these declarations as named; the
+Imports cannot be assessed from this manuscript alone.
+\item The handwritten part of the chain replaces $26$ declarations ($816$ lines) of the
+$9{,}190$ declarations ($191{,}998$ lines) of \texttt{src/New} and one library file of $261$
+lines; this part is machine-checked. With the statements of \cref{sec:subladder}, which are
+proved in the text only and are not on the chain, the count is $38$ declarations and
+$1{,}058$ lines, $0.55\%$ of the lines (\cref{ssec:measure}). The three theorems of the
+development about automorphic forms are imported whole.
+\item The deduction of \cref{thm:R} and of its corollaries from the Imports is machine-checked
+(\cref{sec:formal}). The Lean proofs reference, besides the declarations of \Imps{1}{8}, a
+short list of further declarations of \texttt{grh-lean} (elementary lemmas and classical facts
+in the form of its library), given in \cref{ssec:further}.
+\end{enumerate}
+
+\subsection{What is imported and what is proved here}\label{ssec:what}
+\Cref{fig:chain} shows the chain. The data of the development depend on \emph{parameters}, a
+modulus $\qz$ divisible by $18480$ and a prime $d$, and on an integer $x$; they contain scales
+$x<\xone<b$, a number $m\in[\sqrt x,2\sqrt x]$ of theta lifts, and a finite group $\PhiE$ of
+places with two subsets $\Phia$, $\Phib$. For a prime $d$ and $q\ge1$ the \emph{remainder} is
+\begin{equation}\label{eq:R-intro}
+\Rq(x)=\sum_{n\le x}\lam(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q)}-\cq ,
+\end{equation}
+where $\lam(n)=\Lambda(n)(1-\chid(n))$ for $n\equiv1$ modulo $q$ and $\lam(n)=0$ otherwise,
+$\chid$ is the Legendre symbol modulo $d$, and $\cq$ is a constant (\cref{def:remainder}).
+
+\begin{figure}[ht]
+\centering
+\figinput{fig-chain}
+\caption{The chain of \cref{thm:R}. Dashed boxes: Imports (statements of \texttt{grh-lean}, not
+proved here). Solid boxes: statements proved in this manuscript, with the tool used. The
+arithmetic of the development is inside the dashed boxes J1--J4.}\label{fig:chain}
+\end{figure}
+
+\emph{Imported.} J1, J2 (Theorem~A of the development): the ramified source forms are spanned
+by integral forms whose images under the normalised Poincar\'e maps and the chain of $m$ theta
+lifts have squared norm at most $\exp(\hmain-m\,\remn+\loss)$ at every conjugate, and these
+images are integral up to a bounded index. J3 (Theorem~B): few normalised Poincar\'e maps reach
+almost all target forms. J4 (Theorem~C): a nearly spanning independent family of target forms of
+index at most $\delta$ and covolume at most $c$ has
+$\dimT(\hmain-3\loss)\le c+2\delta$. J5: data exist for every large integer $x$, with
+$\log b\approx x^{\varepsilon}$. J6: $\abs{\Rq(y)}\le(\log y)^{-B}$ for large $y$, for a fixed
+modulus. J7: in every admissible residue class there is a prime $d$ for which no twist
+$L(s,\psi\chid)$, $\psi$ modulo $\qz$, vanishes in a given box $\Re s\ge\beta$,
+$\abs{\Im s}\le H$. J8: ten short lemmas about the numbers, places and spaces of the data.
+
+\emph{Proved here.}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item \emph{The main inequality} $m\cdot\remn\le f\,a\,(\log b)^{5}$ (\cref{prop:star}), from
+J1--J4: one family of target forms is measured twice; the upper bound for its Gram determinant
+is Hadamard's inequality (\cref{lem:gram}\ref{gram:ii}, \cref{lem:hadamard}).
+\item \emph{The remainder identity}
+$\remn=a\bigl(\#\Phib(\Rq[\qz](x)-\Rq[\qz](\xone))+\#\Phia\Rq[1](\xone)\bigr)$
+(\cref{prop:remainder}): the prime sums of the development are values of the response of a
+ladder of prime powers to a ramp (\cref{lem:ramp}), and the two weights of the data are two
+points of evaluation of that response.
+\item \emph{The one-sided bound} $\Rq[\qz](y)\le y^{-1/2+\varepsilon}$ for large real $y$
+(\cref{thm:onesided}), from (a), (b), J5, J6.
+\item \emph{The transform of the ladder response} and its poles (\cref{lem:transform}), from
+\Cl{1} and \Cl{2}.
+\item \emph{The two-rail criterion} (\cref{thm:tworail}): a one-sided exponential bound for a
+function on a half-line, together with a sign condition for the residues at real poles,
+excludes all poles of its Laplace transform to the right of the exponent. It uses the two
+inequalities of the argument of the earlier draft \cite{earlierdraft} and one new step (a real point on the
+abscissa of the poles); it replaces the development's use of Landau's lemma. The proof is
+given in the organisation of the Lean formalisation (\cref{rem:tworail}).
+\item \emph{The passage to the zeros} (\cref{thm:criterion}) and the proof of \cref{thm:R}.
+\end{enumerate}
+
+\emph{Outside the chain} (\cref{sec:subladder}; added 30~November 2026; proved in the text
+only and checked numerically, not in Lean). The ladder $\muq[1]$ is the sum of its
+sub-ladders of single primes, and the prime sums are the sums of their responses
+(\cref{lem:fibre}). The ramp weights of the divisibility exponents of jets of theta functions
+come from three $p$-adic rates, those of the ladders of $\zeta$, of $\zeta_K$ and of their
+difference, and from a minimum of two costs (\cref{lem:rates,lem:deduction}); and the term that
+centres the ladder response is the archimedean size $\log(y!/\Omega^{y})$ of a jet, up to
+terms without primes (\cref{prop:jetheight}). The regrouping of that size into local terms
+along the rungs fails, and no divisibility theorem of the development is proved or replaced.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+Step & Imported & Proved here & Classical\\
+\midrule
+Size, index, spanning, lower bound for the family of forms & J1--J4 & none & none\\
+Main inequality & J8 (sizes, sign of $\hmain$, norm) & \cref{prop:sizes,prop:star}; \cref{lem:gram,lem:hadamard} & Hadamard's inequality\\
+Remainder identity & J8 (weights, places) & \cref{lem:ramp,prop:remainder} & none\\
+One-sided bound & J5, J6 & \cref{prop:onedatum,thm:onesided} & \Cl{3} (Chebyshev)\\
+Transform and poles & none & \cref{lem:transform} & \Cl{1}, \Cl{2}\\
+One-sided bound $\Rightarrow$ no pole & none & \cref{thm:tworail}; \cref{cor:bridge} & Taylor series, identity theorem; Landau 1905 (method)\\
+Passage to the zeros & J7 & \cref{thm:criterion}, \cref{thm:R} & \Cl{1}, \Cl{2}\\
+Zeros on the line & none & \cref{cor:line,cor:zeta} & \Cl{4}\\
+\bottomrule
+\end{tabularx}
+\caption{Imported, proved here, classical. All statements of the third column are
+machine-checked in the forms listed in \cref{tab:lean}.}\label{tab:three}
+\end{table}
+
+\subsection{The words ``twin ladder''}\label{ssec:words}
+As in the earlier draft, the \emph{ladder} is an atomic measure on the line $\tau=\log X$ with atoms
+(rungs) at the logarithms of prime powers, and the \emph{rails} are the two unit-modulus
+functions $1$ and $e^{-i\omega\tau}$ in $L^{2}$ of a positive measure on that line; ``twin
+ladder'' means this pair of rails over the ladder variable. The words refer to nothing else.
+The geometric language names classical steps: the response of the ladder to a ramp is partial
+summation; the positivity of the $2\times2$ Gram matrix of the rails is the triangle inequality
+for a positive measure; Hadamard's inequality is the statement that a parallelepiped has at
+most the volume of the box with the same edge lengths. \Cref{sec:geometry} states what this
+language does in the reduction and where it stops.
+
+\subsection{Attribution}\label{ssec:attribution}
+The Imports are statements of \texttt{grh-lean} \cite{grhlean}, a development after Alp\"oge
+\cite{AlpogeRelease}; the order of the argument of \cref{sec:onesided} follows the files
+\rpath{New/Reduction/MainInequality.lean}, \rpath{New/Reduction/PrimeSums.lean} and
+\rpath{New/Reduction/OneSidedBound.lean} of that development, as described in the reader's
+edition \cite{readers}, and is not original here. The criterion of \cref{thm:criterion} is the
+development's \lean{New.LFunction_ne_zero_of_primeRemainder_le}; the use of twists by
+$\chid$ with a prime $d$ chosen after the height of the zero is the development's. The method
+of \cref{thm:tworail} (high derivatives of a Laplace transform at a real point, compared with
+the nearest singularity) is Landau's \cite{Landau1905}; see also
+\cite[\S15.1]{MontgomeryVaughan}. Hadamard's inequality is \cite{Hadamard1893det}. The proof of
+\cref{thm:tworail} uses the two inequalities of the two-rail Gram theorem of the earlier draft
+\cite{earlierdraft}, which treated $\zeta$ and windows; its organisation is that of the Lean
+formalisation (\cref{rem:tworail}, \cref{sec:formal}).

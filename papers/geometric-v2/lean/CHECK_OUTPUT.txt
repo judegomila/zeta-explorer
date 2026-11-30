@@ -1,0 +1,101 @@
+UNIT rh-twin-final-1126201253
+CLEAN: removed /work/twin/.lake/build
+Thu Nov 26 20:12:53 UTC 2026
+✔ [9845/9859] Built TwinLadder.Setup (3.8s)
+✔ [9846/9859] Built TwinLadder.Ladder (3.9s)
+✔ [9847/9859] Built TwinLadder.Sizes (4.7s)
+✔ [9848/9859] Built TwinLadder.Gram (5.0s)
+✔ [9849/9859] Built TwinLadder.Transform (6.2s)
+⚠ [9850/9859] Built TwinLadder.TwoRail (7.2s)
+✔ [9851/9859] Built TwinLadder.Remainder (4.1s)
+✔ [9852/9859] Built TwinLadder.TwoRailPolar (4.8s)
+✔ [9853/9859] Built TwinLadder.MainInequality (7.6s)
+✔ [9854/9859] Built TwinLadder.Criterion (4.2s)
+✔ [9855/9859] Built TwinLadder.OneSided (6.7s)
+✔ [9856/9859] Built TwinLadder.Final (3.0s)
+✔ [9857/9859] Built TwinLadder (2.9s)
+✔ [9859/9859] Built Check.DepsLib (3.6s)
+Build completed successfully (9859 jobs).
+BUILD-EXIT 0
+=== AXIOMS
+'TwinLadder.riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.main_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.totalRemainder_eq'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.one_sided_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.two_rail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.IsPolar.two_rail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.two_rail_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.isPolar_centredResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwinLadder.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOMS-EXIT 0
+=== DEPS
+PASS A: 140 constants of our development reachable from the roots
+PASS A: grh-lean theorems referenced directly, all in the whitelist (31):
+  New.Data.card_aPlaces  [J8e]
+  New.Data.card_filter_mem_bPlaces  [J8g]
+  New.Data.cast_a  [J8c]
+  New.Data.cast_weight  [J8d]
+  New.Data.enough_forms  [J3]
+  New.Data.f_eq_card_aPlaces_mul  [J8f]
+  New.Data.hasGap_signsY_paramW  [O2: proof argument of the finite-dimension instance]
+  New.Data.indexLe_normalizedPoincare  [J2]
+  New.Data.instFiniteComplexSubtypeFormERowIndexTypeKernelParamWMemSubmodulePrincipalForms  [O2: the target forms have finite dimension (instance)]
+  New.Data.integral_forms_long  [J4]
+  New.Data.le_constantBound  [J8b]
+  New.Data.mainAmount_nonneg  [J8h]
+  New.Data.normSqAt_targetLattice  [J8i]
+  New.Data.scale_inequalities  [J8a]
+  New.Data.span_short_integralRamified_eq_top  [J1]
+  New.LSeriesHasSum_mul_vonMangoldt  [C1 (i): Dirichlet series of the logarithmic derivative]
+  New.TwistedLattice.IndexLe.mono  [J2 (monotonicity of the index, remark after Def. 2.8)]
+  New.analyticAt_entireL  [C1 (ii): the entire L-function is entire]
+  New.analyticOrderNatAt_entireL_eq_zero_iff  [C1: order of vanishing of an entire L-function]
+  New.chiK_eq_legendreSym  [Def. 2.4: the character is the Legendre symbol]
+  New.entireL_ne_zero  [C1/C2: the entire L-function does not vanish in re s ≥ 1]
+  New.eventually_abs_primeRemainder_le  [J6]
+  New.eventually_exists_data  [J5]
+  New.exists_entireL_quadTwist_ne_zero  [J7]
+  New.integrableOn_laplace_of_abs_le  [convergence of the transform in the definition of IsPolar]
+  New.lambdaKResidueClass_le_two_mul_vonMangoldt  [Def. 2.4 (i): λ ≤ 2Λ]
+  New.lambdaKResidueClass_nonneg  [Def. 2.4 (i): 0 ≤ λ]
+  New.laplace_pow  [the transform of a power (elementary integral)]
+  New.quadTwist_apply  [C1: values of the twisted character]
+  New.quadTwist_ne_one  [C1: the twist by the Legendre symbol is not principal]
+  New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt  [C1: the logarithmic derivative has simple poles, residue = order]
+PASS A: structure fields with proof values (11): New.CMType.toIsCMField, New.CMType.toNumberField, New.Data.exp_logX, New.Data.m_mem, New.Data.towerDeg_le_card_bPlaces_mul, New.Parameters.d_prime, New.Parameters.dvd_q₀, New.Parameters.q₀_dvd_and_not_dvd, New.PrimeSevenModEight.toFact, New.TwistedLattice.posDef_gramMatrix, New.ValuativeArc.toIsDomain
+PASS A: unfolding equations and congruence lemmas of definitions (9): New.Data.mainPrimeSum.eq_1, New.Data.totalRemainder.eq_1, New.Data.x.eq_1, New.entireL.congr_simp, New.entireL.eq_1, New.lambdaKSum.eq_1, New.logDerivMean.eq_1, New.primeRemainder.eq_1, New.quadTwist.eq_1
+PASS A: proof terms inside definitions (10): New.Data.aPlaces._proof_1, New.Data.mainPrimeSum._proof_1, New.Data.mainPrimeSum._proof_2, New.IsPolar._proof_1, New.Parameters.constantBound._proof_3, New.logDerivMean._proof_1, New.logDerivMean._proof_2, New.quadTwist._proof_1, New.quadTwist._proof_2, RiemannZetaZerosOnLine._proof_1
+PASS A: instances and proof arguments that occur in the statements of the Imports or in the definitions of their objects (6): New.Data.instNumberFieldE, New.Parameters.instNeZeroNatQ₀, New.Parameters.instPrimeSevenModEight, New.instFactPrimeValNat_lib, New.instIsTopologicalGroupGf, New.isIntegral_rat
+PASS A: grh-lean definitions (data) referenced directly (113): DirichletLNonvanishingRightOfHalf, DirichletLZerosOnLine, New.Data, New.Data.E, New.Data.InitIndex, New.Data.MFoldTwist, New.Data.MFoldTwist.toTwist, New.Data.RowIndex, New.Data.SourceForm, New.Data.Twist.toTameChar, New.Data.X, New.Data.Y, New.Data.a, New.Data.aPlaces, New.Data.b, New.Data.bPlaces, New.Data.chosenGL, New.Data.columnCount, New.Data.columnsY, New.Data.errorUnit, New.Data.f, New.Data.instDecidableEqRowIndex, New.Data.instFintypeRowIndex, New.Data.instOneMFoldTwist, New.Data.integralRamified, New.Data.lastEntry, New.Data.lastLevelChar, New.Data.lastResidueLevel, New.Data.levelPlaces, New.Data.logB, New.Data.logX, New.Data.logX₁, New.Data.m, New.Data.mainAmount, New.Data.mainPrimeSum, New.Data.n, New.Data.natB, New.Data.natX, New.Data.natX₁, New.Data.normalizedPoincare, New.Data.paramW, New.Data.placeOfInt, New.Data.primeSum, New.Data.principalForms, New.Data.q₁, New.Data.r, New.Data.ramifiedSourceForms, New.Data.signsY, New.Data.spaceY, New.Data.t, New.Data.targetDim, New.Data.targetForms, New.Data.targetLattice, New.Data.totalRemainder, New.Data.towerExp, New.Data.weight, New.Data.x, New.Data.x₁, New.Data.Θ, New.Data.Φ, New.Gf, New.IsPolar, New.LevelPlaces.LevelForm, New.LevelPlaces.LevelForm.normSqAt, New.LevelPlaces.instAddCommGroupLevelForm, New.LevelPlaces.instModuleComplexLevelForm, New.Parameters, New.Parameters.E, New.Parameters.constantBound, New.Parameters.d, New.Parameters.instCMTypeE, New.Parameters.instCommGroupΦ, New.Parameters.instFieldE, New.Parameters.mk, New.Parameters.placeClass, New.Parameters.q₀, New.Parameters.Φ, New.SmoothForm, New.Space.Form, New.Space.J, New.Space.embFin, New.Space.instAddCommGroupForm, New.Space.instModuleComplexForm, New.Space.weightRep, New.TwistedLattice, New.TwistedLattice.Coord, New.TwistedLattice.CovolumeLe, New.TwistedLattice.IndexLe, New.TwistedLattice.conjCoord, New.TwistedLattice.fintypeCoord, New.TwistedLattice.gramMatrix, New.TwistedLattice.normSqAt, New.U, New.WeylIndex, New.chiK, New.decEqBlockIndex, New.entireL, New.formGram, New.instDecidableEqInfinitePlace_lib, New.instFintypeBlockIndex, New.instGroupGf, New.instTopologicalSpaceGf, New.instValuativeArcComplex, New.lambdaKResidueClass, New.lambdaKSum, New.logDerivMean, New.primeRemainder, New.quadTwist, New.stdSpace, New.towerDeg, New.typeKernel, PrimitiveDirichletLZerosOnLine, RiemannZetaZerosOnLine
+PASS B: transitive closure has 220059 constants, 49748 of them from grh-lean
+PASS B: forbidden names that occur in the closure, inside proofs of the Imports only (14): New.LSeries_lambdaKResidueClass, New.LSeries_lambdaKResidueClass_eq_add_logDerivMean, New.TwistedLattice.covolumeLe_of_normSqAt_le, New.abs_lambdaKSum_exp_le, New.abs_primeRemainder_sub_le, New.analyticAt_logDerivMean_of_one_le_re, New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero, New.hadamard_det_inequality, New.integral_primeRemainder, New.lambdaKResidueClass_le_two_mul, New.norm_det_formGram_le, New.ofReal_re_logDerivMean_one, New.posSemidef_formGram, New.sum_vonMangoldt_div_le
+CHECK-DEPS: OK, no forbidden dependency
+DEPS-EXIT 0
+=== DEPS-NEGATIVE
+detected as expected: direct use of forbidden declaration New.Data.totalRemainder_eq by TwinLadder.Check.Negative.bad₁
+CHECK-DEPS-NEGATIVE: OK, the checker detects the forbidden use
+detected as expected: direct use of forbidden declaration New.Data.totalRemainder_eq by TwinLadder.Check.Negative.bad₁
+CHECK-DEPS-NEGATIVE: OK, the checker detects the forbidden use
+detected as expected: direct use of grh-lean theorem New.Data.le_mainAmount (module New.Reduction.PrimeSums) not in the whitelist, by TwinLadder.Check.Negative.bad₃
+CHECK-DEPS-NEGATIVE: OK, the checker detects the forbidden use
+PASS A: 1 constants of our development reachable from the roots
+PASS A: grh-lean theorems referenced directly, all in the whitelist (1):
+  New.Data.mainAmount_nonneg  [J8h]
+PASS A: structure fields with proof values (0): 
+PASS A: unfolding equations and congruence lemmas of definitions (0): 
+PASS A: proof terms inside definitions (0): 
+PASS A: instances and proof arguments that occur in the statements of the Imports or in the definitions of their objects (0): 
+PASS A: grh-lean definitions (data) referenced directly (3): New.Data, New.Data.mainAmount, New.Parameters
+PASS B: transitive closure has 123929 constants, 4641 of them from grh-lean
+PASS B: forbidden names that occur in the closure, inside proofs of the Imports only (1): New.sum_vonMangoldt_div_le
+CHECK-DEPS: OK, no forbidden dependency
+DEPS-NEGATIVE-EXIT 0
+=== SORRY-GREP
+SORRY-GREP-DONE
+CHANGED-UNDER-GRH: 
+Thu Nov 26 20:18:47 UTC 2026

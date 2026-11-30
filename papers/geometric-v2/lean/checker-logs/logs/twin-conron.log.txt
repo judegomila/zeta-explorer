@@ -1,0 +1,41 @@
+LABEL twin-conron
+CWD /work/twin
+CMD con-ron --verified --jobs=16 --progress=20000 /checkers/exports/twin.ndjson
+ENV LEAN_NUM_THREADS=16 stack=8192
+START 2026-11-30T03:44:05Z
+----- output
+con-ron: parse done: 216644 fold records — the file's 216644, 0 built-in prelude records synthesised; store 80737315 expression, 13101 level, 1426425 name nodes t=25.988s (parse 25.988s)
+con-ron: install 0/216644 inductive Eq t=26.009s
+con-ron: install 20000/216644 theorem _private.Mathlib.LinearAlgebra.LinearIndependent.Defs.0.LinearIndependent.of_subsingleton'._simp_1_1 t=26.601s
+con-ron: install 40000/216644 theorem EMetric.mem_nhdsWithin_iff t=27.273s
+con-ron: install 60000/216644 theorem Polynomial.coeff_sub t=27.939s
+con-ron: install 80000/216644 theorem New.instFieldResField._proof_7 t=28.864s
+con-ron: install 100000/216644 theorem FractionalIdeal.extended_add t=30.110s
+con-ron: install 120000/216644 theorem CategoryTheory.MorphismProperty.instCompleteBooleanAlgebra._proof_13 t=31.144s
+con-ron: install 140000/216644 def _private.Mathlib.Topology.Order.Rolle.0.exists_isLocalExtr_Ioo.match_1_1 t=32.522s
+con-ron: install 160000/216644 theorem New.Floors.IntegralPlace.IsLargeLatticeData.eventually_scaledOrbitalIntegral_mul_eq_self._simp_1_7 t=34.471s
+con-ron: install 180000/216644 def GradedMonoid.GMonoid.toGOne t=36.376s
+con-ron: install 200000/216644 theorem _private.Mathlib.RingTheory.Regular.RegularSequence.0.RingTheory.Sequence.isWeaklyRegular_iff_Fin._proof_1 t=38.325s
+con-ron: install done: 216644/216644 declarations installed, 213962 checks pending; store 82808413 expression (82808413 persistent), 17285 level, 1431503 name nodes t=41.150s (install 15.162s)
+con-ron: check 20000/213962 definition Module.End.instOne t=41.502s
+con-ron: check 40000/213962 theorem HasFPowerSeriesWithinOnBall.fderivWithin_of_mem_of_analyticOn t=42.173s
+con-ron: check 60000/213962 theorem UniqueFactorizationMonoid.toNormalizedGCDMonoid._proof_6 t=43.187s
+con-ron: check 80000/213962 definition gaugeSeminormFamily t=44.394s
+con-ron: check 100000/213962 theorem Ideal.absNorm_relNorm t=46.388s
+con-ron: check 120000/213962 theorem AddCommMonCat.hom_ext t=48.583s
+con-ron: check 140000/213962 theorem LieModuleHom.instAddCommGroup._proof_7 t=52.389s
+con-ron: check 160000/213962 definition HurwitzZeta.completedSinZeta t=58.782s
+con-ron: check 180000/213962 definition CommRingCat.Under.tensorProductFanIsLimit t=61.894s
+con-ron: check 200000/213962 theorem _private.Lib.GaloisRep.BaseChange.IwahoriEigenforms.0.New.heckeFun_iwahoriDoubleCoset_mul._simp_1_2 t=66.666s
+con-ron: check done: 213962/213962 t=74.318s (check 33.168s)
+con-ron: done: parse 25.988s, install 15.162s, check 33.168s, 16 workers t=74.318s
+con-ron: accepted 216644 declarations (--verified)
+----- end
+EXIT 0
+END 2026-11-30T03:45:20Z
+WALL_SECONDS 74.4
+CGROUP_MEMORY_PEAK_BYTES 7672332288
+CGROUP_FINAL_anon 1196032
+CGROUP_FINAL_file 4096
+CPU_USAGE usage_usec 548866001
+UNIT rh-twin-conron-1130034405 systemd_MemoryPeak=18571264

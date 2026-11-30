@@ -1,0 +1,441 @@
+\appendix
+
+% =====================================================================
+\section{Data provenance}\label{app:data}
+
+\paragraph{\U{238} resonance parameters.} Evaluation: ENDF/B-VIII.0~\cite{ENDF8}, neutron sublibrary, MAT 9237.
+File \texttt{n-092\_U\_238.endf} (14\,939\,396 bytes, sha256 \texttt{2843e227\ldots3107510}), extracted by HTTP range
+requests from \url{https://www.nndc.bnl.gov/endf-b8.0/zips/ENDF-B-VIII.0_neutrons.zip}, retrieved 24 November
+2026. The IAEA and NEA mirrors returned HTTP 403 to non-browser clients. The resonance file inside the
+evaluation is the JRC-Geel update of the ORNL evaluation of Derrien et al.~\cite{Derrien} (as stated in the file
+header). Section MF=2, MT=151, resolved range (Reich--Moore, format LRF=3, in which the capture channels are
+eliminated and enter the level denominators as $-\ii\Gamma_\gamma/2$; $10^{-5}$~eV to 20~keV): 926 rows with $l=0$ and
+2419 with $l=1$. Of the $l=0$ rows, 22 have $E<0$ and 9 lie above 20~keV (external levels representing distant
+resonances, not spectrum); 895 lie in $(0,20~\text{keV}]$. The s-wave reduced width is
+$\Gamma_n^0=\Gamma_n/\sqrt{E/1~\text{eV}}$.
+
+\paragraph{Completeness.} As stated in Section~\ref{sec:nucleus}, the evaluators added unobserved weak levels
+to conform to the Wigner and Porter--Thomas laws. Windows: 0--2.5~keV (93 resonances with more than 99\,\%
+probability of being s-wave according to the evaluators; 114 $l=0$ rows in the file, of which 91 have
+$\Gamma_n^0\ge0.20$~meV and 23 are weaker; 290 $l=1$ rows); 2.5--10~keV file-internal only; 10--20~keV not usable
+for statistics. The exact wording of the evaluators' statement quoted in Section~\ref{sec:nucleus} was taken
+from working notes made from the PDF and was not re-read for this revision. Mughabghab's
+\emph{Atlas of Neutron Resonances} and the RIPL-3 files could not be retrieved; no value from them is used
+except $D_0=20.3\pm0.6$~eV as quoted in~\cite{Guttormsen}.
+
+\paragraph{\U{238} ground-state data.} IAEA LiveChart of Nuclides API (ground-state fields for \U{238} and
+\U{239}; ENSDF evaluation; masses from AME2020), retrieved 24 November 2026. Average resonance parameters
+from~\cite{Derrien} (PDF read) and from the unresolved-range table of the ENDF file.
+
+\paragraph{Zeta zeros.} First $10^6$ ordinates: a file in the author's repository (double precision; heights
+$14.13$ to $600269.7$; assembled from Odlyzko's tables). Blocks of $10^4$ zeros at $n=10^{12}$, $10^{21}$,
+$10^{22}$: Odlyzko's tables \texttt{zeros3}, \texttt{zeros4}, \texttt{zeros5}, retrieved 24 November 2026 from
+\url{https://www-users.cse.umn.edu/~odlyzko/zeta_tables/} (stated accuracy $10^{-8}$, $10^{-6}$, $10^{-6}$). No
+zeros at large height were recomputed. Zeros of $A_a$, $B_a$ and the low zeros used in the Hamiltonian runs were
+computed afresh in ball arithmetic.
+
+\paragraph{Horizon numbers.} Computed from CODATA constants and the solar mass $1.98841\times10^{30}$~kg:
+$r_s=2953.25$~m, $\kappa=1.5216\times10^{13}$~m/s$^2$, $T_H=6.170\times10^{-8}$~K,
+$S_{\rm BH}/k_B=1.0489\times10^{77}$.
+
+\paragraph{Literature read in full.} Suzuki~\cite{Suzuki12,Suzuki21}, Lagarias~\cite{Lagarias05}, the ORNL
+report~\cite{Derrien} (relevant sections), Guttormsen et al.~\cite{Guttormsen} (Table I).
+
+\paragraph{Compute.} Local runs on a workstation with a memory cap of 8~GB per process. The Hamiltonian sweep
+($\Lambda_{\max}=1000,2000,4000$ for seven values of $a$ and the limit string), the table of the mod-5 pencil on
+$0\le t\le5000$, and the width windows at $t\approx10^8$ and $10^9$ ran on the author's Linux server, CPU only
+(at most 12 cores per job). Spectra, constants and horizon-model computations ran locally. The stellar
+sequences, the radial modes and the time-delay windows of Section~\ref{sec:path} ran locally (numpy, scipy,
+python-flint; at most four processes, 8~GB cap each; about 20 minutes of processor time). The scripts and their
+small output files are in the directories \texttt{scripts/} and \texttt{data/} of the repository that holds this
+paper's source (see Appendix~\ref{app:methods}).
+
+% =====================================================================
+\section{Numerical methods and precision}\label{app:methods}
+
+\subsection{Software}
+python-flint 0.9.0 (Arb ball arithmetic), mpmath 1.3/1.4, numpy. Identities labelled \IDN\ in the text were
+checked with mpmath at 30 to 60 digits (integer-relation searches at 60 or 110 digits) at several test points;
+the quoted precision is the largest residual.
+
+\paragraph{Scripts.} The scripts behind the numbers, tables and figures are in the repository directory
+\texttt{scripts/} (one subdirectory per section), their result files in \texttt{data/}; \texttt{scripts/README.md}
+maps each script to its output and to the figure, table or number it produces, and lists what is not stored.
+
+\subsection{Route M}
+\begin{enumerate}
+\item \emph{Phase tracking.} $\varphi_a$ and $\varphi_a'$ are evaluated with Arb at 128 bits ($\zeta$ and
+ $\zeta'$ from a Taylor jet; only $\xi/|\xi|$ and $\xi'/\xi$ are formed). The phase is continued adaptively; a
+ step is accepted when the phase increment and $|\varphi'|h$ at both ends are below $0.4$~rad. Zeros of $A_a$
+ are the crossings of $\tfrac\pi2$ mod $\pi$, refined by Newton iteration with bisection safeguard to about
+ $10^{-33}$ relative, and $w_n=1/\varphi_a'(t_n)$. Completeness check: the number of zeros found equals
+ $\lfloor\varphi_a(\Lambda_{\max})/\pi+\tfrac12\rfloor$ in every run (e.g.\ $a=2$, $\Lambda_{\max}=4000$: 3475
+ zeros).
+\item \emph{Tail.} The poles above $\Lambda_{\max}$ are replaced by the massless length
+ $l_0=L_a-\sum_{n\le N}2w_n/t_n^2$ ($1.59\times10^{-4}$ at $a=2$, $\Lambda_{\max}=4000$).
+\item \emph{Continued fraction.} Stieltjes procedure for the monic orthogonal polynomials of the discrete
+ measure, then the quotient-difference splitting, in Arb at $5N+600$ bits for $N$ poles. The inputs are taken
+ as exact, so the output radii measure the rounding of the recursion: worst relative radius below $10^{-300}$
+ for $\Lambda_{\max}=1000$ and $2000$; for $\Lambda_{\max}=4000$ a separate recomputation of the first 1500 steps
+ ($t\le0.75$) at 9000 bits gives radii below $10^{-300}$ and agreement with the stored double-precision lumps
+ to $6\times10^{-16}$. Steps 1501 to 3023 at $\Lambda_{\max}=4000$ have no radius certificate.
+\item \emph{Profile.} $\gamma_k=\sqrt{m_k/\bar l_k}$, $\bar l_k=(l_{k-1}+l_k)/2$, with an edge constant
+ calibrated on closed-form cases.
+\end{enumerate}
+\paragraph{Validation on closed forms.} Bessel family $m=J_{\nu+1}/J_\nu$ with unit weights at the zeros
+$j_{\nu,k}$: exact $\gamma(t)=(1-t)^{-(2\nu+1)}$ on $[0,1)$. Maximum relative error of $\gamma$ on
+$0.05\le t\le0.9$ with 800 poles: $4.0\times10^{-4}$ ($\nu=-\tfrac12$, the Paley--Wiener case $\gamma=1$),
+$2.8\times10^{-5}$ ($\nu=0.3$), $5.7\times10^{-4}$ ($\nu=1$).
+\paragraph{Conditioning.} Relative perturbations $10^{-28}$, $10^{-20}$, $10^{-12}$ of all poles and residues
+change the lumps by at most $6\times10^{-27}$, $10^{-18}$, $10^{-10}$ (amplification about 100). The limitation
+is the truncation height, not the input precision.
+\paragraph{Error of $\gamma_a(t)$.} Dominated by truncation: relative error about $10^{-5}$ ($t\le0.1$, $a=2$),
+$2\times10^{-4}$ to $2\times10^{-3}$ ($t=0.3$), $2\times10^{-2}$ ($t=1.0$), a factor $1.6$ ($t=1.4$), a factor 5
+($t=1.6$). The zeros and residues are numerical values, not enclosures (ball radii were not propagated through
+the Newton step).
+
+\subsection{Route S}
+Kernel \eqref{eq:kernel} at $a=2$; kernel check: $\int_0^{7.5}k_2(u)\e^{\ii zu}\dd u$ at $z=0.7+4\ii$ equals
+$S_2(z)$ to $5.3\times10^{-10}$. Piecewise-polynomial collocation with product integration; panel edges at
+$x=\ln n-t$, their second generation, and $x=\tfrac12\ln n$. Two resolutions agree to $10^{-14}$ for $t\le0.34$,
+$5\times10^{-9}$ at $t=0.55$, $4\times10^{-5}$ at $t=0.70$; beyond $t=0.72$ the top eigenvalue is within
+$10^{-12}$ of 1 and double precision is exhausted. For $t<\tfrac12\ln2$ only $n=1$ enters, and the run with the
+$n=1$ term alone reproduces the full $\gamma_2(t)$ there to $10^{-14}$.
+
+\subsection{Controls}
+Non-real zeros of $A_a$ are counted by the winding number of $A_a$ around a box (mpmath, 30 digits; largest
+phase step $0.013$~rad) and located by Newton iteration. A non-real pole $\lambda$ of the odd function $m_a$
+enters the measure as the conjugate pair $\lambda^2,\bar\lambda^2$ with weights $2w,2\bar w$; the recursion stays
+real. Ball radii of the lumps: below $10^{-262}$ relative.
+
+\subsection{Spectral statistics}
+\emph{Unfolding.} Zeros: $x=\theta(t)/\pi+1$ with the Riemann--Siegel asymptotic series; for the high blocks,
+from the tabulated offsets only. \U{238}: a least-squares straight line through the staircase of the s-wave
+levels in the window (fitted mean spacing $21.83$~eV for 0--2.5~keV, $21.63$~eV for 0--10~keV; a cubic fit
+changes $\langle r\rangle$ by less than $0.001$; $\langle r\rangle$ itself needs no unfolding). A straight line
+is the appropriate form because the level density changes by only $\exp(2.5~\text{keV}/0.44~\text{MeV})-1=0.6\,\%$
+across the window; the fitted quadratic coefficient of about $12\,\%$ across 0--2.5~keV is therefore a sign of
+incompleteness at low energy (43 levels against $47.2$ expected below 1~keV), not of a density gradient.
+\emph{Null ensembles and sensitivity.} Same-$N$ nulls: 1000 segments of $N$ levels from sampled GOE, GUE and
+Poisson spectra passed through the same straight-line refit (Table~\ref{tab:r}, rows 1 and 3). Missing-level and
+admixture nulls (row 2 and the sensitivity paragraph of Section~\ref{sec:stats}): 600 matrices of size 500 per
+ensemble, central 114 eigenvalues, each level removed with probability $0.2$, or 6 uniformly placed levels
+added. Width statistics: maximum-likelihood number of degrees of freedom of a $\chi^2$ law at unit mean, 2000
+bootstrap resamples; Kolmogorov--Smirnov $p$-values from 4000 parametric Porter--Thomas samples. Zeros of the rails: the exact smooth phase
+$\im\log[\pi^{-s/2}\Gamma(s/2)s(s-1)/2]/\pi$. \emph{Statistics.} Nearest-neighbour spacings; ratio $r_n$; number
+variance $\Sigma^2(L)$ over random window origins; Dyson--Mehta $\Delta_3(L)$ by the exact least-squares formula
+per window; form factor with a Hann taper over blocks of 1000 levels. \emph{Code validation.} Sampled GOE and
+GUE matrices (size 2000, 200 samples, central 1000 eigenvalues) against the exact large-$N$ formulas (Mehta~\cite{Mehta}): e.g.\
+$\Sigma^2(10)=0.909(6)$ against $0.909$ (GOE) and $0.577(3)$ against $0.579$ (GUE); $\Delta_3(30)=0.340(1)$
+against $0.341$ and $0.231(1)$ against $0.231$ (Figure~\ref{fig:ensembles}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{spectra_reference_ensembles.pdf}
+\caption{Code validation: statistics of sampled GOE and GUE matrices against the exact large-$N$ formulas.}
+\label{fig:ensembles}
+\end{figure}
+
+\subsection{Widths, pencil, effective Hamiltonian}
+Reduced widths: python-flint with 100-bit balls, $\zeta$ and $\zeta'$ from one Taylor jet, zeros of $A_a$ located
+on a grid and refined. Pencil: $Z(t)\e^{\pi t/4}$ and $Z(-t)\e^{\pi t/4}$ tabulated on $0\le t\le5000$ with step
+$0.004$ (1\,250\,001 points, 128-bit balls); real zeros counted by sign changes for 721 values of $\omega$;
+resolution check: counting on every second grid point changes no count by more than 2; for 16 values of
+$\omega$ the off-axis zeros with $0<\re z<1000$ were located by Newton iteration, and for $0\le\omega\le\tfrac\pi2$
+the number of located pairs equals the deficit of real zeros. Effective Hamiltonian: dense complex
+eigenvalue computation in double precision, matrix size 4234.
+
+% =====================================================================
+\begin{landscape}
+\section{The full dictionary}\label{app:dictionary}
+
+Columns: the \U{238}${}+n$ compound nucleus (\U{239} at $S_n=4806.38$~keV); the two-rail system; a Schwarzschild
+horizon (numbers for one solar mass). ``N--T'' is the label of the nucleus--ladder correspondence, ``T--H'' of
+the ladder--horizon correspondence. Rows 1 to 17 are the dictionary of Sections~\ref{sec:ladder}--\ref{sec:horizon};
+rows 18 to 23 belong to Section~\ref{sec:path}; rows 24 to 54 were added on 29 November 2026 and enter the
+correspondences of Sections~\ref{sec:vacuum}--\ref{fs:strings}, one row per entry, with the label and the verdict
+stated in the section named in the row. In rows 24 to 54 the first column is the physical or reference object
+of that section (not always the nucleus) and the fourth column is a horizon or a string object; ``N--T'' and
+``T--H'' are then the labels of the first--second and second--third correspondences. No row adds a statement
+to those sections, and no row is information on the location of zeros.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright}p{0.3cm}>{\raggedright}p{4.0cm}>{\raggedright}p{4.6cm}>{\raggedright}p{4.2cm}>{\raggedright}p{2.2cm}>{\raggedright}p{2.2cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\# & Nucleus & Twin ladder with bridge & Horizon & N--T & T--H & Where it breaks\\
+\midrule
+\endhead
+1 & Interior Hamiltonian: many-body, self-adjoint, given in advance; real symmetric at fixed $J^\pi$ (time
+reversal with rotation invariance; for odd-$A$ \U{239}, $T^2=-1$, and the conserved $J$ gives the orthogonal
+class) &
+$H_a(t)\ge0$: exists for $a\ge\tfrac12$ (diagonal form $\mathrm{diag}(1/\gamma_a,\gamma_a)$ and formula proved for
+$a>1$, assumed for $a\le1$); for $a<\tfrac12$ existence follows from RH and, if non-degenerate, implies the
+zero-free half-plane; built from $\xi$ & Boost generator = dilation $(VP+PV)/2$; continuous spectrum,
+deficiency indices $(0,0)$ & ANALOGY & ANALOGY (IDENTITY for the archimedean factor, row 3) & Nucleus: operator
+first, positivity follows. Ladder: positivity first, operator follows. Horizon: no discrete spectrum, no
+primes\\[0.4em]
+2 & $R(E)=\sum\gamma_\lambda^2/(E_\lambda-E)$, Herglotz: the elastic one-channel idealisation. The full
+R-matrix (neutron and photon channels) is lossless; the Reich--Moore reduced R-function of the data has complex
+level denominators & $m_a=B_a/A_a=\sum w_n2z/(t_n^2-z^2)$; Herglotz for
+$a\ge\tfrac12$; all $a>0$ iff RH & Retarded Green's function of the exterior wave equation, analytic in the upper
+half-plane & IDENTITY of function class (for the idealisation) & ANALOGY & The class is generic. $z$ is a wave
+number, not an energy; poles symmetric under $t\to-t$. The measured neutron channel is lossy (capture fraction
+94\,\% at 6.674~eV)\\[0.4em]
+3 & Collision function $U=\e^{-2\ii ka_c}(1+\ii ka_cR)/(1-\ii ka_cR)$ & $S_a=(1+\ii m_a)/(1-\ii m_a)$; and the
+site bridge $\chi(\tfrac12+\ii E)=\e^{-2\ii\theta(E)}$ & Even-parity S-matrix of the dilation / inverted
+oscillator: $\e^{2\ii\theta(E)}=1/\chi(\tfrac12+\ii E)$; BGP partial wave $\chi(\tfrac12+\ii k)(2\pi\lambda_l)^{-\ii k}$
+(opposite in/out convention)
+& ANALOGY with exact common algebra (Cayley transform); $|U_{nn}|<1$ at resonance for the measured nucleus &
+IDENTITY for $\chi$ ($3\times10^{-30}$) & The horizon S-matrix is the gamma factor
+$=\zeta(\tfrac12-\ii E)/\zeta(\tfrac12+\ii E)$, in which the zeros cancel; it supplies neither $\zeta$ as a Jost
+function nor $S_a$, $a\ne0$. The nucleus has channel radius 8.40~fm (scattering radius 9.48~fm); the ladder has
+radius zero\\[0.4em]
+4 & Resonance poles $E_\lambda-\ii\Gamma_\lambda/2$, widths fluctuating, $\Gamma/D=1.2\times10^{-3}$ to
+$4.5\times10^{-3}$ & Poles of $S_a$ at $g_n-\ii a$: common width $2a$ under RH; $\Gamma/D=(a/\pi)\log(t/2\pi)$,
+above 1 for $a=\tfrac12$, $t>3364$ & Quasi-normal modes: $l=2$ fundamental $M\omega=0.37367-0.08896\ii$;
+overtones damped at $\kappa(n+\tfrac12)$ & ANALOGY & ANALOGY & Ladder widths all equal; nuclear widths random;
+horizon damping rates form a tower that matches in $|\im|$ the poles of the gamma factor of both parities
+together (opposite half-plane in the convention used; QNM real part $T_H\ln3$), not the zeros\\[0.4em]
+5 & Reduced widths $\gamma_\lambda^2$: Porter--Thomas, relative variance 2 &
+$w_n=1/\re(\xi'/\xi)(\tfrac12+a+\ii t_n)$: arithmetic, relative variance $2\times10^{-4}$ to $2\times10^{-2}$ for
+$t>1000$ & none & NO COUNTERPART (statistics); IDENTITY of definition & NO COUNTERPART & The nuclear channel
+vector is random relative to the eigenvectors; the ladder's is fixed by the primes\\[0.4em]
+6 & Wigner causality bound $\dd\delta/\dd k\ge-a_c+\sin(2(\delta+ka_c))/2k$; at $a_c=0$:
+$\dd\delta/\dd k\ge\sin(2\delta)/2k$ & $\varphi_a'(t)\ge\sin(2\varphi_a)/2t$ (theorem under (W)); separately
+$\tau_a(t)\ge0$ (theorem $a\ge\tfrac12$; all $a$ iff RH) & Time delay of the gamma factor alone: $2\theta'(E)$ =
+$2\pi\times$ smooth zero density & ANALOGY (same inequality at radius zero; it is not $\tau_a\ge0$ and is not
+shown equivalent to RH) & IDENTITY for the smooth part & Nucleus and exterior horizon: theorem. Ladder below
+$\tfrac12$: equivalent to RH for $\tau_a\ge0$\\[0.4em]
+7 & Stored energy / dwell time of a resonance & $W_a=\tfrac12|E_a|^2\tau_a$; $E_+-E_-=W_h/h$;
+$\tfrac14A_h^2m_h'$ (Foster) & Positive conserved energy of exterior perturbations & IDENTITY with the lossless
+one-port; ANALOGY with the nucleus (whose neutron port is lossy) & ANALOGY & For the Schwarzschild exterior the
+positive energy is proved and implies stability; for the ladder the sign is the statement to be proved\\[0.4em]
+8 & Effective Hamiltonian $H-\ii\pi WW^\dagger$, GOE $H$, many channels & $H_{\rm eff}=\mathrm{diag}(e_n)-\ii vv^T$,
+one channel; eigenvalues $g_n-\ii a$ to $1.6\times10^{-6}$ & none & IDENTITY of form (rank one) & NO COUNTERPART &
+The ladder's $H_{\rm eff}$ is assembled from $\xi$ itself\\[0.4em]
+9 & Optical model: neutron transmission coefficient $T\approx2\pi S_0\sqrt{E/\text{eV}}=6.4\times10^{-4}$ (1~eV),
+$2.0\times10^{-2}$ (1~keV), $9.1\times10^{-2}$ (20~keV) & $\langle S_a\rangle\to(E/2\pi)^{-a}\e^{\ii\pi a/2}$;
+$T=1-(E/2\pi)^{-2a}\to1$ (``black'') & Absorption cross-section / greybody factors (not computed) & IDENTITY of
+the averaging theorem; ANALOGY otherwise & ANALOGY & The ladder tends to complete absorption; the nucleus is
+weakly coupled to its neutron channel at these energies\\[0.4em]
+10 & Level density: Bethe $\exp(2\sqrt{a_{\rm LD}U})$ (fitted model; the cited source finds constant-temperature
+behaviour); $\dd\ln N/\dd\ln E\approx10$ to 12 at $S_n$; $D_0=21.19\pm0.55$~eV (evaluated, missing-level
+corrected; $20.3\pm0.6$~eV in the other evaluation) &
+$\tfrac1{2\pi}\log(t/2\pi)$; exponent 1.02 to 1.6 & $\exp(4\pi GE^2/\hbar c^5)$; exponent $2S=2.1\times10^{77}$;
+state counting assumed & NO COUNTERPART & NO COUNTERPART (IDENTITY for the gamma-factor density, even half of
+BGP at $2\pi\lambda=1$) & None of the many-body systems considered has the counting law $E\log E$\\[0.4em]
+11 & Symmetry class GOE ($\beta=1$) & Zeros ($a\to0$): GUE ($\beta=2$) at short range. Poles of $m_a$ for $a>0$:
+no Wigner--Dyson class & Model-dependent: JT gravity GUE (orientable), GOE/GSE with time reversal; SYK by $N$
+mod 8 & NO COUNTERPART & ANALOGY (unitary family for microstates, if they exist, only without time-reversal
+symmetry; with it, the nuclear class) & The one-channel $S_a$ is a scalar; the unitary class of the zeros has no
+source in the two-rail object. Symmetry class does not align horizon with zeros against nucleus\\[0.4em]
+12 & Short periodic orbits: shell structure in the single-particle density only; none resolvable in compound
+levels & Primes: lines at $\tau=r\log p/\log(t/2\pi)$; explicit formula as a
+trace formula with no known dynamics & Photon-sphere orbit governs $l\gg1$ QNMs; for microstates unknown & NO
+COUNTERPART & NO COUNTERPART & Neither physical system supplies the primes\\[0.4em]
+13 & Spectrum bounded below & Poles symmetric about 0, unbounded both ways; in $z^2$ bounded below iff zeros real
+& Boost energy unbounded both ways & NO COUNTERPART & ANALOGY & --\\[0.4em]
+14 & Instability: $\alpha$ decay ($\Gamma=3.24\times10^{-33}$~eV), spontaneous fission ($1.76\times10^{-39}$~eV);
+S-matrix poles in the lower half $k$-plane, or on the positive imaginary $k$-axis (bound states) & A zero with
+displacement $b>a$ is a pole of $S_a$ in the upper half-plane: a growing mode & Classical mode stability; quantum
+evaporation $2.10\times10^{67}$~y (blackbody photons, no greybody factors) & ANALOGY &
+ANALOGY & The nucleus is unstable but causal. An off-line zero would make the two-rail system active, which no
+decay process does\\[0.4em]
+15 & Nuclear temperature $T=\sqrt{U/a_{\rm LD}}=0.438$~MeV (Fermi-gas definition; $0.490$~MeV microcanonical);
+positive specific heat & No temperature. The factor $1/(1+\e^{2\pi E})$ is the reflection probability of the
+inverted oscillator & Unruh / Hawking: inverse temperature $2\pi$ in boost units; Bose--Einstein spectrum with
+greybody factors; $T_H=6.170\times10^{-8}$~K; negative specific heat & NO COUNTERPART & ANALOGY (common element:
+the ratio $\e^{-2\pi E}$; a Fermi function on one side, a Bose function on the other). IDENTITY only for
+``even-parity phase $=2\theta(E)$''
+& The thermal term enters the zero density as $-1/(4\cosh\pi E)=-2.6\times10^{-20}$ at the first zero\\[0.4em]
+16 & Bulk: saturated quantum fluid drop, $n_0=0.16$~fm$^{-3}$, $B/A=7570.13$~keV; liquid drop $1789.9$ against
+$1801.69$~MeV & none & No stationary fluid inside a Schwarzschild horizon: every timelike worldline reaches
+$r=0$ within $15.5~\mu$s ($1\,\Msun$); Buchdahl $R>\tfrac98r_s$ (isotropic pressure, density non-increasing);
+membrane paradigm describes the exterior response only & NO
+COUNTERPART & NO COUNTERPART & A horizon is not a larger nucleus\\[0.4em]
+17 & What can be varied: nothing & The thickness $a$; the mixing angle of the rails; the weight $\lambda$ of the
+prime rail & The mass (sets $\kappa$) & -- & ANALOGY: $a$ and $\kappa$ as damping rates & The gamma-factor pole
+at depth $\tfrac12$ coincides with the unconditional threshold by definition (first pole of $\Gamma(s/2)$ at
+$s=0$); no derivation follows\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 18--23: the path in mass (Section~\ref{sec:path}). First column: nuclear matter as the baryon number $A$ grows.}}\\[0.2em]
+18 & Path parameter: $A$, from 1 to about $3\times10^{57}$; $\Gamma/D$ at threshold rises from $3\times10^{-5}$ to
+$8\times10^{-2}$ over the known nuclei & Overlap parameter $\kappa=(a/\pi)\log(t/2\pi)$, raised by $t$ at fixed $a$
+(the degree of an $L$-function is the closer counterpart of $A$); one maximum of $\tau_a$ per zero for
+$\kappa\lesssim0.3$, $c(a)/\kappa$ maxima per zero for $\kappa\gtrsim2$, $c\to\sqrt5/\pi$ & Mass $M$ above about
+$2$ to $3\,\Msun$; no upper limit & ANALOGY & ANALOGY & Exponential growth of overlap in $\sqrt{AU}$ against
+logarithmic in $t$; the model has no bulk, no density, no radius\\[0.4em]
+19 & The gap: no bound object at nuclear density for $300\lesssim A<1.1\times10^{56}$ (neutral matter at $n_0$
+is unbound by about 14~MeV per baryon; charged drops are unbound above $A\approx3000$) & none: $\kappa$ takes every
+positive value & none & NO COUNTERPART & NO COUNTERPART & --\\[0.4em]
+20 & Onset of gravity: binding at $A\approx5\times10^{55}$, minimum mass $0.095\,\Msun$; scale
+$N_*=(\hbar c/Gm_n^2)^{3/2}=2.19\times10^{57}$ & none: one coupling $a$; the archimedean and prime rails have fixed
+relative weight at every height & Gravity alone & NO COUNTERPART & NO COUNTERPART & No second force with a
+different law in the size\\[0.4em]
+21 & Neutron stars: $GM/Rc^2=0.18$ at $1.4\,\Msun$, $0.25$ to $0.33$ at the maximum mass; bounds $0.354$
+(causality) and $\tfrac49$ (Buchdahl) & Transmission $1-\e^{-2\pi\kappa}<1$; $|S_a|<1$ in the upper half-plane &
+$GM/Rc^2=\tfrac12$ & NO COUNTERPART & NO COUNTERPART & The stellar bounds come from the field equations; $|S_a|<1$
+is passivity itself\\[0.4em]
+22 & Maximum mass ($0.71$ to $2.9\,\Msun$ according to the equation of state): $\dd M/\dd\rho_c=0$, radial mode
+$\omega^2\to0$ ($3.03$~kHz at $1.4\,\Msun$ for the SLy fit), then growth in $0.1$ to $0.8$~ms & none along the path:
+passive for $a\ge\tfrac12$ at all heights (theorem), for $a<\tfrac12$ equivalent to RH; no pole moves with
+$\kappa$. Nearest objects: the critical thickness $\Delta$ (a threshold in $a$, not in the path parameter) and
+the first height $T^*(a)$ with a zero of displacement above $a$ ($85.70$ for the Davenport--Heilbronn function
+at $a<0.3085$; above $3\times10^{12}$ for $\xi$) & Formation of the horizon at $A\approx3\times10^{57}$;
+ringing at $4.83$~kHz, damping $0.138$~ms for $2.5\,\Msun$ & NO COUNTERPART & NO COUNTERPART & The star loses
+stability through zero frequency with a precursor ($\omega^2$ falls continuously); an off-line zero would be a
+growing mode at a real frequency $g\ne0$, with no precursor in $\tau_a$ at lower heights\\[0.4em]
+23 & Entropy per baryon $10^{-3}$ to $1\,k_B$ before collapse & Counting law $\tfrac t{2\pi}\log t$ unchanged along the
+path; the prime sum keeps its absolute size $2\sqrt{V(a)}$ & $S_{\rm BH}/A=6\times10^{19}$ to $2\times10^{20}k_B$;
+exterior fixed by $M$, $J$, $Q$ & NO COUNTERPART & NO COUNTERPART & Nothing is lost or gained along the model
+path\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 24--26: the limit of large mass (Section~\ref{sec:heavy}, Table~\ref{tab:heavy-summary}); the remaining lines of that table are rows 4, 10, 11, 18 and 22.}}\\[0.2em]
+24 & Overlapping resonances: $\Gamma/D>1$ when $\sum_cT_c>2\pi$ (about 1~MeV neutrons in actinides); Ericson
+fluctuations, relative size fixed by the number of channels & $\kappa>1$ for $t>2\pi\e^{\pi/a}$; transmission
+$1-\e^{-2\pi\kappa}$; fixed almost periodic prime sum of variance $4V(a)$ (theorem for $a\ge\tfrac12$; for
+$0<a<\tfrac12$ theorem under a zero-free condition implied by RH, Proposition~\ref{prop:lim-var}; finite windows
+numerical observation) & Damping rate of quasi-normal modes $\sim c^3/GM$ against spacing $\sim\e^{-S}$: always
+overlapping (if microstates exist) & IDENTITY for Moldauer's relation (algebra); ANALOGY otherwise & ANALOGY &
+The prime sum is not random and has no ensemble; its absolute size does not change with height; one channel,
+equal widths; overlap grows logarithmically, not exponentially\\[0.4em]
+25 & ``Fluid'': saturated Fermi liquid in the bulk; optical-model absorber for $\Gamma/D>1$ & Averaged S-matrix of
+modulus $(t/2\pi)^{-a}$: a nearly black one-channel absorber & Membrane paradigm for the exterior response,
+$\eta/s=\hbar/4\pi k_B$; no stationary interior fluid & ANALOGY (spectral sense only) & ANALOGY; ``black
+absorber'' not adopted (row 45) & The model has no bulk, no density and no equation of state\\[0.4em]
+26 & What limits growth: fission (barrier of the charged drop gone at $Z\approx120$ to 140); with gravity, the
+maximum mass (row 22) & Nothing known: no shape degree of freedom and no competition of two energies; passive
+for $a\ge\tfrac12$ at all heights (theorem); for $a<\tfrac12$ equivalent to RH & Nothing: mass unbounded;
+evaporation time $\propto M^3$ & NO COUNTERPART & NO COUNTERPART & Overlap of resonances is not an instability:
+the growth of $\kappa$ moves no pole (Section~\ref{sec:heavy-stability})\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 27--29: energies of one rail (Sections~\ref{sec:vacuum}, \ref{sec:balance}). First column: reference system.}}\\[0.2em]
+27 & Lossless one-port (Foster): magnetic and electric stored energy & $R_A=4W_{\rm m}$ on the even rail,
+$R_B=4W_{\rm e}$ on the odd rail; equal at every zero of $A_aB_a$, $z\ne0$~\eqref{eq:virial}; at $z=0$ all on the
+even rail & none & IDENTITY (theorem for every diagonal canonical system); ``$t_n/2$ per rail as a zero-point
+energy'' ANALOGY (a normalisation) & NO COUNTERPART & Away from the zeros the rails differ ($R_B/R_A=0.31$ at
+$z=10$, $a=\tfrac12$); the $L^2$ energies differ by $\int\Xi^2=2.00906$ at every $a$\\[0.4em]
+28 & Zero-point sum $\tfrac12\sum\omega$ of a ladder: $\zeta(-1)=-\tfrac1{12}$; shifted ladder
+$-\tfrac12B_2(\alpha)$ & Hurwitz-regularised sum over the zeros $=-\tfrac1{48}=$ minus one archimedean ladder; the
+prime-power ladder contributes 0 (theorem); the strict zero-point energy is not a number (pole at $s=-1$, residue
+$-1/(48\pi)$). ``Energy of one side $=$ vacuum energy'': FALSE in each pairing tested & String intercepts
+$(D-2)/24=1$, $(D-2)/16=\tfrac12$; the rail pair gives $-\tfrac1{48}$, an orbifold sector, not a string ground
+state & THEOREM for the sums; FALSE as an equality of energies & NONE (IDENTITY with one untwisted plus one
+$\mathbb Z_2$-twisted boson) & Every equality holds for the Davenport--Heilbronn function, or is the
+Hermite--Biehler property itself\\[0.4em]
+29 & Perfect ladder: vacuum energy $-\tfrac1{12}$ plus jitter energy $+\tfrac1{12}$ $=0$ (theorem) & Rail: jitter
+energy $\tfrac1{12}+\sigma_a^2$ (numerical observation, $a>\tfrac12$); balance with the energy measured from the
+origin FALSE; balance with the energy measured from the rungs IDENTITY for any point set & No string quantity
+equal to the jitter energy found & IDENTITY (two-point form); FALSE (one-point form) & NONE & The two-point
+balance holds for random and control sets; the Euler product enters only through the value of
+$\sigma_a^2$\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 30--33: the limiting temperature (Section~\ref{sec:limiting}). First column: physical systems of Table~\ref{tab:lim-phys}.}}\\[0.2em]
+30 & Hadron resonance gas: limit at $T_H\approx150$ to $160$~MeV within the model ($a_{\rm h}=\tfrac52$); QCD matter:
+crossover at $156.5\pm1.5$~MeV, finite energy density & Primon gas: true limiting temperature at $\beta=1$,
+$\log Z\sim-\log v$, $U=1/v-\gE+\dots$; $\beta=1$ is the thickness $a=\tfrac12$, the abscissa of absolute
+convergence of the prime series (identity and theorem) & Free string gas: limit if every direction is compact
+(same simple pole); finite energy for $d>2$ non-compact directions; interacting strings: first-order transition
+below $T_H$ & ANALOGY (one matching exponent) & ANALOGY & Additive against multiplicative counting; no string or
+hadron counterpart of the zeros. Constant $-\gE$: specific to the integer spectrum; no comparable physical
+constant found; not compared; the string-gas computation at one compactification is open\\[0.4em]
+31 & Nuclear liquid--gas point ($17.9\pm0.4$~MeV), hot nuclei (about 5 to 8~MeV): transition or instability at
+finite energy & Beyond the limit: unique KMS state for $0<\beta\le1$, symmetry breaking for $\beta>1$ (theorem of
+Bost and Connes); $\zeta(\beta)<0$ on $(0,1)$, so $Z$ is not a sum of positive weights & Horizon, static observer:
+$\hbar c/(2\pi k_Bl)$, a redshift relation, neither limit nor transition & NO COUNTERPART (``none'' in
+Table~\ref{tab:lim-phys}) & through the string row only & Nothing happens at $\beta=\tfrac12$ in the Bost--Connes
+system\\[0.4em]
+32 & Temperatures from $T_H$ to $2T_H$ & Thicknesses $0<a<\tfrac12$: RH holds if and only if the two-rail system is
+passive at every $a$ in $(0,\tfrac12)$ (EQUIVALENT TO RH; a restatement) & none & ANALOGY (``temperature'' is a
+label of the continuation) & -- & The Davenport--Heilbronn function has the same abscissae $1$ and $\tfrac12$ and
+is not passive below the displacement of its off-line zeros: a restatement, not a reason. The three conditional
+statements of Section~\ref{sec:lim-phys} are SPECULATION (one tested and false as stated, two not run)\\[0.4em]
+33 & Any gas with non-degenerate levels: long-time mean of $|Z(\beta+\ii t)|^2$ is $Z(2\beta)$ & Mean square of
+$\zeta$ on the line $\sigma$ is $\zeta(2\sigma)$ (theorem): the critical line is half the limiting inverse
+temperature. Variance of the time delay $4V(a)\sim1/(2a^2)$ as $a\to0$ (status as in row 24) & none & IDENTITY
+of the statement for every gas with a limiting temperature & NO COUNTERPART & Not specific to $\zeta$; in finite
+windows the divergence at $a=0$ is rounded to $L/a-L^2$\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 34--46: the zeta fluid (Section~\ref{fs:fluid}; row numbers of Table~\ref{fs:tab:dict} in brackets). First column: gravitating nuclear fluid or other physical object.}}\\[0.2em]
+34 & Free Bose gas: pressure, energy, specific heat & [I1--I4] $a=\sigma-\tfrac12$, $\beta=\sigma$; Burgers velocity
+at height $a$ $=\nu\,\tau_a$~\eqref{fs:eq:link1}; zeros $=$ complex-temperature zeros, mean-energy jump $2\pi$ times
+their density; mean square of the return amplitude $\zeta(2\sigma)$ & none & IDENTITY (I1, I2); THEOREM (I3, I4) &
+-- & Exact and inside mathematics; hold for any real entire function of order 1 (I2) or whether or not RH holds
+at leading order (I3)\\[0.4em]
+35 & Viscous fluid with a critical point & de~Bruijn flow as a Burgers fluid, $\nu=\tfrac14$ (theorem, Cole--Hopf);
+$\Lambda$ named critical point, fraction of non-real zeros named order parameter & none & ANALOGY (names: no free
+energy, no conjugate field) & -- & The Burgers equation has no pressure term; the primon gas and the Burgers
+fluid are different objects on the plane $(a,t)$\\[0.4em]
+36 & Static matter at local temperature $T_H$ & [1] $\sigma=1$: simple pole of $Z$, $(\beta-1)U\to1$ & Stretched
+horizon, through a string gas with every direction compact & ANALOGY & ANALOGY, adopted at the level of one pair
+of exponents & True of every Dirichlet series with a simple pole; with non-compact directions the exponent is
+$(D+1)/2$ and the row fails\\[0.4em]
+37 & Uniform-density star at the Buchdahl limit: pole of $P_c/\rho c^2$, residue $\tfrac3{16}$ & [1$'$] $\sigma=1$:
+$\mathcal P\sim\log(1/v)$ & -- & ANALOGY: fails & -- & Logarithm against a pole; no causal equation of state
+approaches the limit (largest compactness $0.354$)\\[0.4em]
+38 & Region with no static equilibrium & [2] strip $\tfrac12<\sigma<1$; cutoff law $p_N^{1-\sigma}$ & Brick wall:
+fixed power 2 & ANALOGY: fails as an interior & fails & Width over pole position $\tfrac12$ against $\tfrac19$;
+varying against fixed exponent\\[0.4em]
+39 & Transition of a string gas & [3] $\sigma=\tfrac12$ & Self-dual point of thermal duality: $2T_H$ (bosonic string
+only), $(1+\sqrt2)T_H$ (heterotic), none for type~II & -- & ANALOGY, adopted only as
+$\sigma=\tfrac12\leftrightarrow\beta_H/2$ & The string transition lies below $T_H$, the kink above\\[0.4em]
+40 & Cavitation of a liquid at a finite spinodal pressure & [4] zeros: logarithmic well of the pressure;
+$C/S^2\to-1$; no ramp in $|\zeta(\sigma+\ii x)|^2$ & Horizon microstates: $C=-2S$; ramp of black-hole models &
+ANALOGY: fails & fails & The random-matrix statistics are on the zeros, not on the energies $\log n$\\[0.4em]
+41 & Liquid--gas critical point: order-parameter exponent $0.326$; mean field $\tfrac12$ & [5] $\Lambda$: exponent
+$\tfrac32$ (conditional on unitary small-gap statistics) & Charged AdS holes: $\tfrac12$ & ANALOGY: fails &
+fails & $\tfrac32$ against $0.326$ and $\tfrac12$\\[0.4em]
+42 & -- & [6] thickness $a$; gamma-factor poles at $\ii(2n+\tfrac12)$ (even sector), $\ii(n+\tfrac12)$ (both
+parities) & Damping over surface gravity $\kappa_{\rm g}$: asymptotic quasi-normal tower at $n+\tfrac12$, real part
+$\ln3/2\pi$; least-damped modes at $0.356$ to $0.385$ & -- & ANALOGY, adopted only as ``$a$ in units of
+$\kappa_{\rm g}$'' & A property of the gamma factor; the spacing 1 needs both parities (compare row 4)\\[0.4em]
+43 & -- & [7] $\nu=\tfrac14$ (fixed by a convention: $1$, $\tfrac14$, $1/N$); shock Reynolds number 4 & Membrane
+$\eta/s=1/4\pi$; longitudinal viscosity $\eta+\zeta_{\rm bulk}=0$ & -- & no relation & $\nu$ is not convention-free\\[0.4em]
+44 & Collapse to $r=0$: exponents $\tfrac23$ (radius), 2 (density) & [8] pair collision of zeros in de~Bruijn time:
+exponent $\tfrac12$ & -- & ANALOGY: fails & -- & $\tfrac12$ against $\tfrac23$ and 2; the fold
+$\omega^2\propto(M_{\max}-M)^{1/2}$ of the stellar sequence is a different exponent (Section~\ref{sec:path-shows})\\[0.4em]
+45 & Optical-model absorber for $\Gamma/D>1$ & [9] heavy limit: transmission $1-(t/2\pi)^{-2a}$~\eqref{eq:T-kappa} &
+Black absorber & ANALOGY (row 25) & not adopted & Power-law against exponential approach\\[0.4em]
+46 & Nuclear matter held or falling at a horizon (class A: tidal disruption of a nucleus $9.7\times10^{-23}$~s
+before the end; local temperature $\hbar c/2\pi k_B\ell$) & none: no adopted row reaches $r<r_s$; the zeta side has
+no volume variable & Class A physics, no $\zeta$ & NO COUNTERPART & NO COUNTERPART & Every horizon quantity used
+in rows 36 to 45 is for accelerated observers; the class~(B) statements B1 to B12 are SPECULATION (outcomes in
+Section~\ref{sec:explain}, rows P39 to P46 and P51 to P53)\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 47--53: strings (Section~\ref{fs:strings}). Fourth column: the free string.}}\\[0.2em]
+47 & -- & Ladder and dual ladder; functional equation; bridge $\chi(s)=\Gamma_\R(1-s)/\Gamma_\R(s)$ & Momentum sum
+and winding sum of the compact boson; Poisson summation; ratio of the two proper-time integrals & -- & IDENTITY
+($10^{-40}$) & Zero modes only: the oscillator factor $|\eta|^{-2}$ has no counterpart in $\xi$; the Euler
+product is not visible\\[0.4em]
+48 & -- & Energy $z$ and thickness $a$; $a\to-a$ exchanges $E_a$ and $E_a^\#$; critical line $a=0$ & Conjugates of
+$\log t_2$ (modulus) and $\log(R^2/\alpha')$ (radius); T-duality; self-dual radius & -- & IDENTITY for the
+conjugate variables and for T-duality $=(a\to-a)$; ``critical line $\leftrightarrow$ self-dual radius'' ANALOGY &
+$a$ is not a displacement from the self-dual radius; the functional equation holds at every radius; the string
+has extra massless states at the self-dual radius. $W_a\ge0$ in this form is a restatement (EQUIVALENT TO RH),
+not a reduction\\[0.4em]
+49 & -- & Two-arm product $E_{1/2}E_{1/2}^\#$ at $a=\tfrac12$; $3S_{1/2}(2\ii)=2.7368655552$ & Renormalised
+modular integral of the lattice sum against an Eisenstein series; one-loop over tree coefficient of the $R^4$
+term & -- & THEOREM (quoted) rewritten; IDENTITY for the ratio & Only the unfolded form was computed; only
+$\zeta(2)$ and $\zeta(3)$ enter the ratio\\[0.4em]
+50 & Hadron spectrum with limiting temperature (flux tubes; class A) & Primon gas: primes as one-particle levels,
+density $\e^E/E$; integers as states, density $\e^E$; simple pole of $Z$ & Ideal string gas with every direction
+compact: single long strings and multi-string states; simple pole at $\beta_H$ & -- & ANALOGY with an exact
+common leading singularity & Further real poles on the string side; the zeros enter as terms $-\e^{\rho E}/E$
+without string counterpart; additive against multiplicative counting; first-order transition below $T_H$; the
+zeros themselves have logarithmic density\\[0.4em]
+51 & -- & $S_a=\mathrm{Rat}_a\prod_v\Theta_a^{(v)}$~\eqref{fs:eq:adelic}; local factors are phases on the critical
+line & Adelic four-tachyon amplitude with product 1 over all places (theorem, quoted) & -- & IDENTITY on the loci
+$z=0$ or $a=0$, where the zeros cancel; NONE elsewhere & $S_a$ with $az\ne0$ is not a product of such factors; the
+product over primes converges for no kinematics\\[0.4em]
+52 & -- & Rails $A_a$, $B_a$: a half-shifted pair of ladders in the phase variable ($a\ge\tfrac12$) & Closed string:
+left- and right-moving ladders joined by $N=\tilde N$; ground-state energies $-\tfrac1{24}$, $+\tfrac1{48}$,
+$-\tfrac1{48}$, $+\tfrac1{24}$ per ladder and statistics & -- & ANALOGY for the pair of ladders; NONE for the
+ground-state energy (row 28) & The string ladders are identical and independent apart from one constraint; the
+rails are two parts of one function, coupled at every height\\[0.4em]
+53 & -- & de~Bruijn time (a Gaussian factor on the kernel); the zeros of $\xi$ & No string meaning known; not a
+spectrum, a pole of an amplitude or a point of enhanced symmetry & -- & NONE & One quoted theorem involves the
+zeros (rate of convergence of horocycle averages); it gives no information on them. String theory supplies no
+equation of state inside a horizon and no role for the primes\\[0.4em]
+\multicolumn{7}{l}{\emph{Row 54: the one line of Table~\ref{tab:path-verdicts} not covered by rows 3, 4, 18--26 and 45.}}\\[0.2em]
+54 & Collapse on a time scale of $0.1$ to $1$~ms beyond the turning point & none: the system is stationary; $t$ is a
+frequency variable, not a time & Horizon forms within about a millisecond of the onset (estimate) & NO
+COUNTERPART & NO COUNTERPART & --\\
+\bottomrule
+\end{longtable}
+}
+\end{landscape}

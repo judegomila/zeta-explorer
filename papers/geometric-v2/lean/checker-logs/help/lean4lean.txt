@@ -1,0 +1,6 @@
+===== lean4lean --version
+uncaught exception: Could not infer main module (tried GRH). Use `lake exe lean4lean <target>` instead
+exit 1
+===== lean4lean --help
+uncaught exception: Could not infer main module (tried GRH). Use `lake exe lean4lean <target>` instead
+exit 1

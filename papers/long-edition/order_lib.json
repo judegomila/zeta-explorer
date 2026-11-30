@@ -1,0 +1,4353 @@
+{
+ "source": "lsernau/grh-lean @72fead10, grh/ (readable edition)",
+ "order": "Grouped by background theory (the sections of CONTENTS.md part Lib). Theories are in the order of SCOPE.md 5.4 stage 5: those for which GUIDE.md section 1 states a weaker form than the standard theory first (read_first = true; a classification of the scoping pass, SCOPE.md 3.4), then the others; General and the base settings last. Inside a theory the units keep the order of CONTENTS.md (a file after the files it imports inside a folder).",
+ "units": 86,
+ "lines": 285088,
+ "declarations": 14651,
+ "theories": [
+  {
+   "theory": "Cyclotomic",
+   "title": "Cyclotomic: Cyclotomic fields",
+   "read_first": true,
+   "units_count": 1,
+   "lines": 3760,
+   "declarations": 136,
+   "units": [
+    {
+     "position": 1,
+     "id": "G086",
+     "folder": "src/Lib/Cyclotomic",
+     "role": "Lib (background): Cyclotomic: Cyclotomic fields / Kolyvagin: Kolyvagin cocycles, reciprocity laws and class bounds",
+     "titles": [
+      "A small nonzero integer in all Stickelberger ideals via Voronoi's congruence",
+      "A weak form of Stickelberger's theorem for Gauss sums, and a family of Jacobi-type quotients",
+      "Detecting unramified cocycles and a uniform bound for a model of the odd part of Ш. Its head has an overview of the theory.",
+      "Kolyvagin's derivative cocycles from Gauss sums, for one set of primes",
+      "Reciprocity laws and Stickelberger and Kolyvagin bounds for odd-part cocycles"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Cyclotomic/Voronoi.lean",
+       "lines": 461,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/Cyclotomic/Stickelberger.lean",
+       "lines": 416,
+       "declarations": 14
+      },
+      {
+       "path": "src/Lib/Cyclotomic/OddSha.lean",
+       "lines": 681,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/Cyclotomic/Kolyvagin/DerivativeCocycles.lean",
+       "lines": 1034,
+       "declarations": 39
+      },
+      {
+       "path": "src/Lib/Cyclotomic/Kolyvagin/ReciprocityComponentBounds.lean",
+       "lines": 1168,
+       "declarations": 48
+      }
+     ],
+     "lines": 3760,
+     "declarations": 136,
+     "theorems": 4,
+     "spine_files": 1
+    }
+   ]
+  },
+  {
+   "theory": "Analytic",
+   "title": "Analytic: Analytic number theory",
+   "read_first": true,
+   "units_count": 2,
+   "lines": 3545,
+   "declarations": 149,
+   "units": [
+    {
+     "position": 2,
+     "id": "G068",
+     "folder": "src/Lib/Analytic",
+     "role": "Lib (background): Analytic: Analytic number theory",
+     "titles": [
+      "Zeros of L(s, χ) and of L(1 − s, χ⁻¹)",
+      "Gauss sums of primitive characters and the Pólya–Vinogradov bound",
+      "Theta series of Dirichlet characters, Poisson summation, and `L(s, χ)` as a Mellin transform",
+      "Quadratic twists, polar functions and logarithmic derivatives of Dirichlet L-functions",
+      "Landau's lemma",
+      "A prime `d` in a class whose quadratic twists have no zero in a box",
+      "Primes congruent to `1` modulo `M ^ k` with logarithm in a prescribed window"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Analytic/ZeroSymmetry.lean",
+       "lines": 82,
+       "declarations": 4
+      },
+      {
+       "path": "src/Lib/Analytic/PolyaVinogradov.lean",
+       "lines": 205,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/Analytic/DirichletTheta.lean",
+       "lines": 527,
+       "declarations": 34
+      },
+      {
+       "path": "src/Lib/Analytic/EntireLFunction.lean",
+       "lines": 209,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/Analytic/Landau.lean",
+       "lines": 261,
+       "declarations": 7
+      },
+      {
+       "path": "src/Lib/Analytic/QuadraticTwist.lean",
+       "lines": 837,
+       "declarations": 33
+      },
+      {
+       "path": "src/Lib/Analytic/Primes.lean",
+       "lines": 453,
+       "declarations": 14
+      }
+     ],
+     "lines": 2574,
+     "declarations": 113,
+     "theorems": 7,
+     "spine_files": 1
+    },
+    {
+     "position": 3,
+     "id": "G069",
+     "folder": "src/Lib/Analytic/PrimeNumberTheorem",
+     "role": "Lib (background): Analytic: Analytic number theory / PrimeNumberTheorem: The prime number theorem in progressions",
+     "titles": [
+      "Growth of Dirichlet L-functions near the line `re s = 1`",
+      "A Tauberian theorem with a power of the logarithm",
+      "A zero-free region for Dirichlet L-functions"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean",
+       "lines": 388,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/Analytic/PrimeNumberTheorem/Tauberian.lean",
+       "lines": 378,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean",
+       "lines": 205,
+       "declarations": 6
+      }
+     ],
+     "lines": 971,
+     "declarations": 36,
+     "theorems": 2,
+     "spine_files": 3
+    }
+   ]
+  },
+  {
+   "theory": "GaloisRep",
+   "title": "GaloisRep: Galois representations",
+   "read_first": true,
+   "units_count": 5,
+   "lines": 19133,
+   "declarations": 681,
+   "units": [
+    {
+     "position": 4,
+     "id": "G096",
+     "folder": "src/Lib/GaloisRep",
+     "role": "Lib (background): GaloisRep: Galois representations",
+     "titles": [
+      "Hilbert 90 for GL_n and units under tame actions on Artinian, finite or profinite rings",
+      "Hilbert 90 for unitary groups over profinite rings and for finite ideles",
+      "Semisimple representations: conjugacy, continuity, cancellation and stable lattices",
+      "Spanning criteria, limits of traces and pseudorepresentations",
+      "Free cocharacter weights force rank n and identify killing polynomials",
+      "ℓ-adic models of algebraic forms and congruences that change the weight"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/GaloisRep/Hilbert90/TameActions.lean",
+       "lines": 728,
+       "declarations": 32
+      },
+      {
+       "path": "src/Lib/GaloisRep/Hilbert90/UnitaryGroups.lean",
+       "lines": 508,
+       "declarations": 15
+      },
+      {
+       "path": "src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean",
+       "lines": 653,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean",
+       "lines": 711,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/GaloisRep/KillingPolynomials.lean",
+       "lines": 492,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/GaloisRep/WeightCongruence.lean",
+       "lines": 737,
+       "declarations": 19
+      }
+     ],
+     "lines": 3829,
+     "declarations": 139,
+     "theorems": 2,
+     "spine_files": 0
+    },
+    {
+     "position": 5,
+     "id": "G097",
+     "folder": "src/Lib/GaloisRep",
+     "role": "Lib (background): GaloisRep: Galois representations / BaseChange: Cyclic base change for definite unitary groups",
+     "titles": [
+      "Auxiliary places, base level, integral Hecke algebra and operators at the auxiliary places",
+      "Twisted norms, matching pairs and base change maps for unitary groups",
+      "Steps E'/E of base change and commuting families of Hecke operators",
+      "Hecke-stable matching pairs for a step E'/E at split matched places",
+      "Idele Hasse principle, unitary roots and rationality of adelic roots up to coboundary",
+      "Matching unit pairs at congruence levels and at unramified places of a step"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/GaloisRep/TaylorWiles.lean",
+       "lines": 850,
+       "declarations": 38
+      },
+      {
+       "path": "src/Lib/GaloisRep/BaseChange/Defs.lean",
+       "lines": 233,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/GaloisRep/BaseChange/CommutingHeckeFamilies.lean",
+       "lines": 642,
+       "declarations": 36
+      },
+      {
+       "path": "src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean",
+       "lines": 590,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/GaloisRep/BaseChange/GlobalRoot.lean",
+       "lines": 1015,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/GaloisRep/BaseChange/CongruenceLevelMatching.lean",
+       "lines": 900,
+       "declarations": 35
+      }
+     ],
+     "lines": 4230,
+     "declarations": 173,
+     "theorems": 2,
+     "spine_files": 0
+    },
+    {
+     "position": 6,
+     "id": "G098",
+     "folder": "src/Lib/GaloisRep/BaseChange",
+     "role": "Lib (background): GaloisRep: Galois representations / BaseChange: Cyclic base change for definite unitary groups",
+     "titles": [
+      "Twisted trace identity for a step E'/E of CM fields of prime degree",
+      "Base change in prime degree for definite U(n): a weak base change eigenform",
+      "Hilbert 90 for the pro-p Iwahori group and base change of Iwahori eigenforms",
+      "Base change at an inert place carries a label to its Shintani lift"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean",
+       "lines": 1026,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean",
+       "lines": 922,
+       "declarations": 30
+      },
+      {
+       "path": "src/Lib/GaloisRep/BaseChange/IwahoriEigenforms.lean",
+       "lines": 837,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/GaloisRep/BaseChange/ShintaniLift.lean",
+       "lines": 400,
+       "declarations": 8
+      }
+     ],
+     "lines": 3185,
+     "declarations": 87,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 7,
+     "id": "G099",
+     "folder": "src/Lib/GaloisRep",
+     "role": "Lib (background): GaloisRep: Galois representations / LocalGlobal: Local-global compatibility at split places; Main: Galois representations for definite unitary eigenforms",
+     "titles": [
+      "Local GL_N(E_w)-action on forms, parahoric types and labels at a split place",
+      "Local-global compatibility at split places for Iwahori eigencharacters and parahoric types",
+      "Tame exponents of inertia and local-global compatibility for labelled forms",
+      "Selmer modules, Tate twists, components of cocycles and places above a prime",
+      "Selmer modules with divisible coefficients",
+      "Weights, Hecke polynomials, eigenforms and the filter of most Frobenii",
+      "Local conditions on ℓ-adic Galois representations and their passage to retracts",
+      "Split places over ℚ(√−d) and quadratic steps with prescribed splitting",
+      "Cuspidal types, multiplicity-free sums and the Hodge–Tate cocharacter"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/GaloisRep/LocalGlobal/LocalFormTypes.lean",
+       "lines": 380,
+       "declarations": 14
+      },
+      {
+       "path": "src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean",
+       "lines": 730,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean",
+       "lines": 515,
+       "declarations": 14
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/SelmerModules.lean",
+       "lines": 315,
+       "declarations": 27
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/DivisibleSelmerModules.lean",
+       "lines": 171,
+       "declarations": 10
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/Defs.lean",
+       "lines": 324,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/LocalConditions.lean",
+       "lines": 529,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/QuadraticStep.lean",
+       "lines": 574,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/CuspidalTypes.lean",
+       "lines": 560,
+       "declarations": 11
+      }
+     ],
+     "lines": 4098,
+     "declarations": 163,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 8,
+     "id": "G100",
+     "folder": "src/Lib/GaloisRep/Main",
+     "role": "Lib (background): GaloisRep: Galois representations / Main: Galois representations for definite unitary eigenforms",
+     "titles": [
+      "Attached Galois representations: traces, characteristic polynomials and rank one",
+      "Seed representations: odd rank, a cuspidal type and free jumps",
+      "Attached Galois representations in odd rank: the split case",
+      "Attached Galois representations in odd rank and their descent along weak base change",
+      "Theta lift of an algebraic form to a larger definite unitary group and its Hecke polynomials",
+      "Isotypic spaces of eigenforms and attached Galois representations in every positive rank. Its head has an overview of the theory."
+     ],
+     "files": [
+      {
+       "path": "src/Lib/GaloisRep/Main/AttachedRepresentations.lean",
+       "lines": 433,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/SeedRepresentation.lean",
+       "lines": 862,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/SplitCase.lean",
+       "lines": 669,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/OddRank.lean",
+       "lines": 517,
+       "declarations": 15
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/ThetaLift.lean",
+       "lines": 512,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/GaloisRep/Main/AllRanks.lean",
+       "lines": 798,
+       "declarations": 34
+      }
+     ],
+     "lines": 3791,
+     "declarations": 119,
+     "theorems": 0,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "PadicHodge",
+   "title": "PadicHodge: p-adic Hodge theory",
+   "read_first": true,
+   "units_count": 6,
+   "lines": 17003,
+   "declarations": 979,
+   "units": [
+    {
+     "position": 9,
+     "id": "G116",
+     "folder": "src/Lib/PadicHodge",
+     "role": "Lib (background): PadicHodge: p-adic Hodge theory",
+     "titles": [
+      "Tate's vanishing theorem, Hodge–Tate elimination and the filtration of B_dR",
+      "W(𝔪^♭), the diagonal tensor module W(C^♭) ⊗ T and the Artin–Schreier sequence",
+      "Bloch–Kato crystalline cocycles: reduction modulo p^m, rank and vanishing",
+      "The radius lemma: after Frobenius a frame is a constant basis times a unit over A",
+      "p-adic avatars of Hecke characters and local conditions for twists and characters"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/PadicHodge/TateSen.lean",
+       "lines": 550,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/PadicHodge/ArtinSchreierSequence.lean",
+       "lines": 518,
+       "declarations": 41
+      },
+      {
+       "path": "src/Lib/PadicHodge/BlochKato.lean",
+       "lines": 898,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/PadicHodge/RadiusLemma.lean",
+       "lines": 542,
+       "declarations": 24
+      },
+      {
+       "path": "src/Lib/PadicHodge/Characters.lean",
+       "lines": 1104,
+       "declarations": 53
+      }
+     ],
+     "lines": 3612,
+     "declarations": 169,
+     "theorems": 1,
+     "spine_files": 0
+    },
+    {
+     "position": 10,
+     "id": "G117",
+     "folder": "src/Lib/PadicHodge/Crystalline",
+     "role": "Lib (background): PadicHodge: p-adic Hodge theory / Crystalline: Crystalline representations and Hodge–Tate jumps",
+     "titles": [
+      "Crystalline and potentially crystalline representations and admissibility",
+      "Semilinear forms of given weight: independence, finiteness, and jumps read off a basis",
+      "Hodge frames and Hodge–Tate jumps under operations on representations",
+      "Bounded poles, φ-fixed elements of B_max, and ratios of periods fixed near 1",
+      "Regularity of B_max, closure of admissibility, and crystalline descent from inertia"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/PadicHodge/Crystalline/Basic.lean",
+       "lines": 695,
+       "declarations": 63
+      },
+      {
+       "path": "src/Lib/PadicHodge/Crystalline/HodgeTateForms.lean",
+       "lines": 180,
+       "declarations": 8
+      },
+      {
+       "path": "src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean",
+       "lines": 886,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/PadicHodge/Crystalline/FixedRatios.lean",
+       "lines": 401,
+       "declarations": 10
+      },
+      {
+       "path": "src/Lib/PadicHodge/Crystalline/Regularity.lean",
+       "lines": 787,
+       "declarations": 27
+      }
+     ],
+     "lines": 2949,
+     "declarations": 139,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 11,
+     "id": "G118",
+     "folder": "src/Lib/PadicHodge/Kisin",
+     "role": "Lib (background): PadicHodge: p-adic Hodge theory / Kisin: Charts, period matrices and Kisin modules",
+     "titles": [
+      "Power series charts Λ⟦z⟧ in A_inf: Weierstrass division and fixed elements",
+      "The ring S_B of a chart and extension of S-linear maps of A_inf to B^+",
+      "Witt coefficients, the Frobenius group action and existence of Kummer charts",
+      "Period matrices over a chart: lattice bases and existence for crystalline lattices",
+      "Kummer charts: the different, the primes φ^a E of A_inf and their images in B_dR",
+      "The frame theorem for a period matrix, with Frobenius and Galois action on the frame"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/PadicHodge/Kisin/Charts.lean",
+       "lines": 829,
+       "declarations": 69
+      },
+      {
+       "path": "src/Lib/PadicHodge/Kisin/Bicommutant.lean",
+       "lines": 579,
+       "declarations": 35
+      },
+      {
+       "path": "src/Lib/PadicHodge/Kisin/KummerChartExistence.lean",
+       "lines": 458,
+       "declarations": 27
+      },
+      {
+       "path": "src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean",
+       "lines": 1033,
+       "declarations": 43
+      },
+      {
+       "path": "src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean",
+       "lines": 484,
+       "declarations": 37
+      },
+      {
+       "path": "src/Lib/PadicHodge/Kisin/PeriodMatrixFrame.lean",
+       "lines": 508,
+       "declarations": 15
+      }
+     ],
+     "lines": 3891,
+     "declarations": 226,
+     "theorems": 3,
+     "spine_files": 0
+    },
+    {
+     "position": 12,
+     "id": "G119",
+     "folder": "src/Lib/PadicHodge",
+     "role": "Lib (background): PadicHodge: p-adic Hodge theory / Kisin: Charts, period matrices and Kisin modules; Limit: Limits of crystalline and Galois representations",
+     "titles": [
+      "Kisin modules of Kummer charts: lattices with jump sets, letter projectors, invariant forms",
+      "The frame theorem for Kisin modules and stability under normalising Galois elements. Its head has an overview of the theory.",
+      "Uniform period bounds and limits of crystalline lattices with bounded jumps",
+      "Hodge–Tate jumps with bounded denominators and local conditions at limits of traces. Its head has an overview of the theory."
+     ],
+     "files": [
+      {
+       "path": "src/Lib/PadicHodge/Kisin/Modules.lean",
+       "lines": 737,
+       "declarations": 79
+      },
+      {
+       "path": "src/Lib/PadicHodge/Kisin/FrameTheorem.lean",
+       "lines": 1062,
+       "declarations": 55
+      },
+      {
+       "path": "src/Lib/PadicHodge/Limit/CrystallineLimit.lean",
+       "lines": 725,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/PadicHodge/Limit/TraceLimit.lean",
+       "lines": 919,
+       "declarations": 27
+      }
+     ],
+     "lines": 3443,
+     "declarations": 180,
+     "theorems": 8,
+     "spine_files": 0
+    },
+    {
+     "position": 13,
+     "id": "G120",
+     "folder": "src/Lib/PadicHodge/PeriodRings",
+     "role": "Lib (background): PadicHodge: p-adic Hodge theory / PeriodRings: Fontaine's period rings A_inf, A, B and B_dR",
+     "titles": [
+      "Tilting, Fontaine's θ, the ring O_C and Ax's theorem on Galois invariants in ℂ_p",
+      "The ring A_inf, the elements ε, μ, τ, ξ, the kernel of θ and adic completeness",
+      "The period rings A, B⁺, B and B_dR⁺: θ, Frobenius, domains and contraction"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/PadicHodge/PeriodRings/AxTheorem.lean",
+       "lines": 534,
+       "declarations": 47
+      },
+      {
+       "path": "src/Lib/PadicHodge/PeriodRings/Ainf.lean",
+       "lines": 1037,
+       "declarations": 107
+      },
+      {
+       "path": "src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean",
+       "lines": 1090,
+       "declarations": 77
+      }
+     ],
+     "lines": 2661,
+     "declarations": 231,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 14,
+     "id": "G121",
+     "folder": "src/Lib/PadicHodge/PeriodRings",
+     "role": "Lib (background): PadicHodge: p-adic Hodge theory / PeriodRings: Fontaine's period rings A_inf, A, B and B_dR",
+     "titles": [
+      "The cyclotomic action on μ, the period t, and the de Rham field B_dR"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean",
+       "lines": 447,
+       "declarations": 34
+      }
+     ],
+     "lines": 447,
+     "declarations": 34,
+     "theorems": 0,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "PadicComparison",
+   "title": "PadicComparison: p-adic comparison theorems",
+   "read_first": true,
+   "units_count": 3,
+   "lines": 11766,
+   "declarations": 519,
+   "units": [
+    {
+     "position": 15,
+     "id": "G113",
+     "folder": "src/Lib/PadicComparison",
+     "role": "Lib (background): PadicComparison: p-adic comparison theorems / Crystalline: The crystalline comparison theorem",
+     "titles": [
+      "Derived completeness, adic approximation of comparisons and completed base change",
+      "Wang sequence on C × Bℕ, lines, and root systems of units via periodic sequences",
+      "Crystallinity of p-adic cohomology of charted proper schemes and Frobenius congruences. Its head has an overview of the theory.",
+      "Divided power envelopes, lifts modulo divided powers, and one divided power variable",
+      "Crystalline comparison: bijectivity on étale charts and spanning of period cohomology"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/PadicComparison/Completion.lean",
+       "lines": 518,
+       "declarations": 30
+      },
+      {
+       "path": "src/Lib/PadicComparison/ToricTower.lean",
+       "lines": 837,
+       "declarations": 39
+      },
+      {
+       "path": "src/Lib/PadicComparison/CrystallineFrobenius.lean",
+       "lines": 827,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean",
+       "lines": 584,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/PadicComparison/Crystalline/ComparisonMap.lean",
+       "lines": 1278,
+       "declarations": 41
+      }
+     ],
+     "lines": 4044,
+     "declarations": 148,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 16,
+     "id": "G114",
+     "folder": "src/Lib/PadicComparison",
+     "role": "Lib (background): PadicComparison: p-adic comparison theorems / Descent: p-adic tests and almost v-descent; Duality: Duality and good pairs for compared theories",
+     "titles": [
+      "Divided power ideal, p-adic test rings, tilt, Witt vectors and reduction modulo p",
+      "p-adic tests: tilts, Fontaine's map, covers by tests and flat base change",
+      "Almost coefficients, v-descent for perfect algebras and acyclicity of tilt points",
+      "Integration over ℙ¹, compared cohomology theories, and moving kernel classes in (ℙ¹)^d",
+      "Good pairs: excision, Thom retraction and Alexander duality for principal opens"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/PadicComparison/Descent/TestCategory.lean",
+       "lines": 657,
+       "declarations": 67
+      },
+      {
+       "path": "src/Lib/PadicComparison/Descent/TestCovers.lean",
+       "lines": 619,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/PadicComparison/Descent/AlmostDescent.lean",
+       "lines": 940,
+       "declarations": 39
+      },
+      {
+       "path": "src/Lib/PadicComparison/Duality/LineIntegration.lean",
+       "lines": 978,
+       "declarations": 32
+      },
+      {
+       "path": "src/Lib/PadicComparison/Duality/GoodPairs.lean",
+       "lines": 727,
+       "declarations": 26
+      }
+     ],
+     "lines": 3921,
+     "declarations": 192,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 17,
+     "id": "G115",
+     "folder": "src/Lib/PadicComparison",
+     "role": "Lib (background): PadicComparison: p-adic comparison theorems / HodgeTate: The Hodge–Tate map and Hodge–Tate weights; Primitive: The primitive comparison theorem",
+     "titles": [
+      "Ext¹ classes of cocycles of functors, and contraction on exterior algebras",
+      "The ring R[1/p] of a p-adic test and the square-zero extension W(R♭)[1/p]/(ker θ)²",
+      "The Hodge–Tate maps λ_h on pairs (S, M): construction, properties and restriction",
+      "Galois twists and the weight of the Hodge–Tate map",
+      "The period map for ℓ-adic cohomology on p-adic tests, and Hodge–Tate weights",
+      "Tilts and period coefficients of p-adic tests: products, comparisons, theories",
+      "The primitive comparison with period coefficients",
+      "The primitive comparison theorem and finiteness of p-adic cohomology"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean",
+       "lines": 355,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/PadicComparison/HodgeTate/GenericFibre.lean",
+       "lines": 497,
+       "declarations": 45
+      },
+      {
+       "path": "src/Lib/PadicComparison/HodgeTate/Map.lean",
+       "lines": 855,
+       "declarations": 47
+      },
+      {
+       "path": "src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean",
+       "lines": 272,
+       "declarations": 8
+      },
+      {
+       "path": "src/Lib/PadicComparison/HodgeTate/PeriodMap.lean",
+       "lines": 375,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean",
+       "lines": 696,
+       "declarations": 24
+      },
+      {
+       "path": "src/Lib/PadicComparison/Primitive/Periods.lean",
+       "lines": 321,
+       "declarations": 15
+      },
+      {
+       "path": "src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean",
+       "lines": 430,
+       "declarations": 11
+      }
+     ],
+     "lines": 3801,
+     "declarations": 179,
+     "theorems": 1,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "Cohomology",
+   "title": "Cohomology: Cohomology of schemes",
+   "read_first": true,
+   "units_count": 6,
+   "lines": 20590,
+   "declarations": 1005,
+   "units": [
+    {
+     "position": 18,
+     "id": "G080",
+     "folder": "src/Lib/Cohomology",
+     "role": "Lib (background): Cohomology: Cohomology of schemes / Etale: Étale-type cohomology of functors of points",
+     "titles": [
+      "The Leray–Hirsch map as a map of δ-functors, and dévissage from representable functors",
+      "Tensoring degree-two classes; cohomology theories with ℓ-torsion coefficients",
+      "Charted varieties, and smooth base change from a valuation ring to its fraction field",
+      "Woods Hole (half of Atiyah–Bott): maps killed under λ_h on Hodge classes are h-null. Its head has an overview of the theory.",
+      "Cohomology of functors as Ext: test rings, points, functoriality, coefficients"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Cohomology/LerayHirsch.lean",
+       "lines": 350,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/Cohomology/TorsionTheories.lean",
+       "lines": 999,
+       "declarations": 53
+      },
+      {
+       "path": "src/Lib/Cohomology/SmoothBaseChange.lean",
+       "lines": 323,
+       "declarations": 6
+      },
+      {
+       "path": "src/Lib/Cohomology/WoodsHole.lean",
+       "lines": 294,
+       "declarations": 4
+      },
+      {
+       "path": "src/Lib/Cohomology/Etale/Basic.lean",
+       "lines": 1211,
+       "declarations": 137
+      }
+     ],
+     "lines": 3177,
+     "declarations": 217,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 19,
+     "id": "G081",
+     "folder": "src/Lib/Cohomology/Etale",
+     "role": "Lib (background): Cohomology: Cohomology of schemes / Etale: Étale-type cohomology of functors of points",
+     "titles": [
+      "Criteria for comparison maps of Ext cohomology of functors of points to be bijective",
+      "Dense subfunctors, Mayer–Vietoris and partitions along idempotents",
+      "Continuity of cohomology along filtered limits, via test rings and relatively affine maps",
+      "Relative chains ℤ[V]/ℤ[U]: local isomorphisms, transfer, excision and gluing",
+      "ℓ-adic cohomology with its Galois action; finiteness and bijectivity from coefficients mod ℓ",
+      "Local-to-global principle, density criteria and proper functors for cohomology on test rings"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Cohomology/Etale/BijectiveComparisons.lean",
+       "lines": 951,
+       "declarations": 61
+      },
+      {
+       "path": "src/Lib/Cohomology/Etale/DenseSubfunctors.lean",
+       "lines": 612,
+       "declarations": 30
+      },
+      {
+       "path": "src/Lib/Cohomology/Etale/FilteredLimits.lean",
+       "lines": 937,
+       "declarations": 41
+      },
+      {
+       "path": "src/Lib/Cohomology/Etale/RelativeChains.lean",
+       "lines": 487,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/Cohomology/Etale/EllAdicCohomology.lean",
+       "lines": 203,
+       "declarations": 11
+      },
+      {
+       "path": "src/Lib/Cohomology/Etale/ProperFunctors.lean",
+       "lines": 1005,
+       "declarations": 33
+      }
+     ],
+     "lines": 4195,
+     "declarations": 204,
+     "theorems": 2,
+     "spine_files": 0
+    },
+    {
+     "position": 20,
+     "id": "G082",
+     "folder": "src/Lib/Cohomology/Hodge",
+     "role": "Lib (background): Cohomology: Cohomology of schemes / Hodge: Hodge cohomology, symbols and the fixed point formula",
+     "titles": [
+      "Pointwise tensor product of functors, total Ext with Yoneda composition, external products",
+      "Hodge cohomology on algebras with free modules; universal points of charts",
+      "Vanishing of Hodge cohomology with supports below the depth, and Zariski descent",
+      "Grothendieck's symbol [dT/T], cut-out loci and Hodge classes of points",
+      "Künneth formula: Hodge classes on X × X are sums of external products",
+      "The Hodge class of the diagonal of a variety with an atlas, with its local description",
+      "Reduced coincidences and the fixed point formula in Hodge cohomology"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Cohomology/Hodge/CupProduct.lean",
+       "lines": 573,
+       "declarations": 58
+      },
+      {
+       "path": "src/Lib/Cohomology/Hodge/Site.lean",
+       "lines": 401,
+       "declarations": 41
+      },
+      {
+       "path": "src/Lib/Cohomology/Hodge/DepthVanishing.lean",
+       "lines": 343,
+       "declarations": 15
+      },
+      {
+       "path": "src/Lib/Cohomology/Hodge/GrothendieckSymbol.lean",
+       "lines": 1068,
+       "declarations": 55
+      },
+      {
+       "path": "src/Lib/Cohomology/Hodge/Kunneth.lean",
+       "lines": 363,
+       "declarations": 7
+      },
+      {
+       "path": "src/Lib/Cohomology/Hodge/DiagonalClass.lean",
+       "lines": 282,
+       "declarations": 6
+      },
+      {
+       "path": "src/Lib/Cohomology/Hodge/FixedPointFormula.lean",
+       "lines": 1041,
+       "declarations": 29
+      }
+     ],
+     "lines": 4071,
+     "declarations": 211,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 21,
+     "id": "G083",
+     "folder": "src/Lib/Cohomology/PointClass",
+     "role": "Lib (background): Cohomology: Cohomology of schemes / PointClass: Hodge–Tate images of classes of points",
+     "titles": [
+      "Projective Noether normalisation and homogeneous coordinates of embedded points",
+      "Projective space as a functor, and injective pull-back along Noether normalisation",
+      "The Hodge–Tate map does not kill point classes of the projective line and space",
+      "The Hodge–Tate map keeps classes of points on a projective variety linearly independent"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Cohomology/PointClass/NoetherNormalization.lean",
+       "lines": 813,
+       "declarations": 34
+      },
+      {
+       "path": "src/Lib/Cohomology/PointClass/ProjectiveSpace.lean",
+       "lines": 626,
+       "declarations": 24
+      },
+      {
+       "path": "src/Lib/Cohomology/PointClass/ProjectiveNonvanishing.lean",
+       "lines": 952,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/Cohomology/PointClass/LinearIndependence.lean",
+       "lines": 646,
+       "declarations": 19
+      }
+     ],
+     "lines": 3037,
+     "declarations": 103,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 22,
+     "id": "G084",
+     "folder": "src/Lib/Cohomology/ProjectiveLine",
+     "role": "Lib (background): Cohomology: Cohomology of schemes / ProjectiveLine: The projective line formula and Chern class of O(1)",
+     "titles": [
+      "Tate module, Kummer sequence and the first Chern class of O(1) on the projective line",
+      "The perfect projective line glued from two perfect discs has the cohomology of a point",
+      "Leray–Hirsch bases and the projective line formula for the tilted theory",
+      "The projective line formula for locally constant ℤ/ℓ coefficients"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Cohomology/ProjectiveLine/ChernClass.lean",
+       "lines": 1080,
+       "declarations": 72
+      },
+      {
+       "path": "src/Lib/Cohomology/ProjectiveLine/PerfectLine.lean",
+       "lines": 521,
+       "declarations": 37
+      },
+      {
+       "path": "src/Lib/Cohomology/ProjectiveLine/TiltedLineFormula.lean",
+       "lines": 1056,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/Cohomology/ProjectiveLine/ConstantLineFormula.lean",
+       "lines": 501,
+       "declarations": 15
+      }
+     ],
+     "lines": 3158,
+     "declarations": 147,
+     "theorems": 1,
+     "spine_files": 0
+    },
+    {
+     "position": 23,
+     "id": "G085",
+     "folder": "src/Lib/Cohomology/ProperBaseChange",
+     "role": "Lib (background): Cohomology: Cohomology of schemes / ProperBaseChange: Proper base change for ℤ/ℓ-cohomology on test rings",
+     "titles": [
+      "Mayer–Vietoris for two charts of a line modulo an ideal",
+      "The space of places of residue fields and its properness over the base",
+      "Splitting absolutely integrally closed subrings with a Mayer–Vietoris sequence",
+      "Proper base change over AIC valuation rings and its consequences for ℤ/ℓ-cohomology"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Cohomology/ProperBaseChange/LineCharts.lean",
+       "lines": 630,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/Cohomology/ProperBaseChange/PlaceSpace.lean",
+       "lines": 572,
+       "declarations": 35
+      },
+      {
+       "path": "src/Lib/Cohomology/ProperBaseChange/SubringSplitting.lean",
+       "lines": 551,
+       "declarations": 38
+      },
+      {
+       "path": "src/Lib/Cohomology/ProperBaseChange/Theorem.lean",
+       "lines": 1199,
+       "declarations": 33
+      }
+     ],
+     "lines": 2952,
+     "declarations": 123,
+     "theorems": 0,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "Shimura",
+   "title": "Shimura: Moduli of abelian varieties",
+   "read_first": true,
+   "units_count": 8,
+   "lines": 29422,
+   "declarations": 1230,
+   "units": [
+    {
+     "position": 24,
+     "id": "G122",
+     "folder": "src/Lib/Shimura",
+     "role": "Lib (background): Shimura: Moduli of abelian varieties",
+     "titles": [
+      "Theta functions on complex tori: Appell–Humbert data and factors of automorphy",
+      "Theta functions on complex tori: dimension formula, base points, multipliers",
+      "Lifts of morphisms to sections of line bundles, and theta structures on abelian schemes",
+      "Uniformisations over an arc: theta coordinates, Weil pairing and extension of maps",
+      "Eigenquotients for Hecke eigensystems and the Galois representations they cut out. Its head has an overview of the theory."
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean",
+       "lines": 736,
+       "declarations": 65
+      },
+      {
+       "path": "src/Lib/Shimura/ComplexTheta/DimensionFormula.lean",
+       "lines": 790,
+       "declarations": 32
+      },
+      {
+       "path": "src/Lib/Shimura/ThetaGroup.lean",
+       "lines": 538,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/Shimura/ArcExtension.lean",
+       "lines": 619,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/Shimura/Eigenspace.lean",
+       "lines": 769,
+       "declarations": 11
+      }
+     ],
+     "lines": 3452,
+     "declarations": 157,
+     "theorems": 0,
+     "spine_files": 1
+    },
+    {
+     "position": 25,
+     "id": "G123",
+     "folder": "src/Lib/Shimura",
+     "role": "Lib (background): Shimura: Moduli of abelian varieties / AbelianScheme: Abelian schemes over a base and their isogenies; CongruenceRelation: The congruence relation at split places",
+     "titles": [
+      "Abelian schemes: base change, finite kernels and constant functions",
+      "Pairings of line bundle classes on abelian schemes and their fpqc descent",
+      "Isogenies: factorisation of homomorphisms, finiteness and flatness",
+      "Étale coordinates at zero, infinitesimal points and unramified torsion",
+      "Reduction of isogeny kernels: Cartier density, the tangent line and torsion sections",
+      "The congruence relation and the trivial action of inertia on ℓ-adic cohomology",
+      "Hecke elements on adelic torsion and reductions of Frobenius twists of Hecke neighbours"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Shimura/AbelianScheme/Basic.lean",
+       "lines": 511,
+       "declarations": 39
+      },
+      {
+       "path": "src/Lib/Shimura/AbelianScheme/Pairings.lean",
+       "lines": 389,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/Shimura/AbelianScheme/IsogenyFlatness.lean",
+       "lines": 290,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/Shimura/AbelianScheme/TangentCoordinates.lean",
+       "lines": 578,
+       "declarations": 33
+      },
+      {
+       "path": "src/Lib/Shimura/CongruenceRelation/KernelReduction.lean",
+       "lines": 887,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/Shimura/CongruenceRelation/EichlerShimura.lean",
+       "lines": 219,
+       "declarations": 5
+      },
+      {
+       "path": "src/Lib/Shimura/CongruenceRelation/HeckeNeighbours.lean",
+       "lines": 1053,
+       "declarations": 34
+      }
+     ],
+     "lines": 3927,
+     "declarations": 163,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 26,
+     "id": "G124",
+     "folder": "src/Lib/Shimura",
+     "role": "Lib (background): Shimura: Moduli of abelian varieties / Deformation: First-order deformations and the tangent space bound; GoodReduction: Good reduction of theta tori",
+     "titles": [
+      "Counting w-torsion points bounds a space of natural semilinear functions by n − 1",
+      "Drinfeld lifting over k[ε] and a bound on the tangent space of the moduli scheme",
+      "Sizes of theta functions at torsion points: products, bounds and shift bounds",
+      "Hermitian tori with multiplications, Gauss sums and unfolding of the Poincaré kernel",
+      "Good reduction of theta tori from shift bounds on kernels of multiplications"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Shimura/Deformation/TangentCount.lean",
+       "lines": 501,
+       "declarations": 11
+      },
+      {
+       "path": "src/Lib/Shimura/Deformation/TangentBound.lean",
+       "lines": 860,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/Shimura/GoodReduction/TorsionSizes.lean",
+       "lines": 480,
+       "declarations": 27
+      },
+      {
+       "path": "src/Lib/Shimura/GoodReduction/GaussSums.lean",
+       "lines": 478,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean",
+       "lines": 999,
+       "declarations": 30
+      }
+     ],
+     "lines": 3318,
+     "declarations": 116,
+     "theorems": 2,
+     "spine_files": 0
+    },
+    {
+     "position": 27,
+     "id": "G125",
+     "folder": "src/Lib/Shimura",
+     "role": "Lib (background): Shimura: Moduli of abelian varieties / HeckeTower: Hecke operators on a tower of Kuga–Sato varieties; IntegralModel: Construction of the integral model of the moduli tower",
+     "titles": [
+      "Hecke elements in group rings, marked triples, local terms and neat levels",
+      "Properties of a Kuga–Sato tower, Hecke operators at split places, torsion counts and levels",
+      "Existence of PEL data at levels good at all safe places, with the form ξ and a Lagrangian",
+      "The universal family: models along arcs, rigid fibres and points of linear data",
+      "Balls immerse; holomorphy, arcs and complex points of the covers",
+      "Existence of the model: the tower of Kuga–Sato covers with its congruence relation"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Shimura/HeckeTower/HeckeData.lean",
+       "lines": 1000,
+       "declarations": 73
+      },
+      {
+       "path": "src/Lib/Shimura/HeckeTower/Model.lean",
+       "lines": 929,
+       "declarations": 44
+      },
+      {
+       "path": "src/Lib/Shimura/IntegralModel/PELDataExistence.lean",
+       "lines": 471,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/Shimura/IntegralModel/UniversalFamily.lean",
+       "lines": 1056,
+       "declarations": 41
+      },
+      {
+       "path": "src/Lib/Shimura/IntegralModel/BallImmersion.lean",
+       "lines": 492,
+       "declarations": 10
+      },
+      {
+       "path": "src/Lib/Shimura/IntegralModel/TowerExistence.lean",
+       "lines": 476,
+       "declarations": 12
+      }
+     ],
+     "lines": 4424,
+     "declarations": 197,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 28,
+     "id": "G126",
+     "folder": "src/Lib/Shimura/ThetaModuli",
+     "role": "Lib (background): Shimura: Moduli of abelian varieties / ThetaModuli: Moduli of abelian schemes embedded by theta coordinates",
+     "titles": [
+      "Flat families of ideals cut out by points and the flat closure of theta points",
+      "PEL data, the adelic Riemann form and theta coordinates of polarised period maps",
+      "Theta objects of PEL moduli problems, their pull-backs, and rigidity over local rings",
+      "Linear systems and theta families from dense complex points carrying theta tori",
+      "Existence of the universal theta family over a smooth projective base"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Shimura/ThetaModuli/FlatClosure.lean",
+       "lines": 948,
+       "declarations": 32
+      },
+      {
+       "path": "src/Lib/Shimura/ThetaModuli/PELThetaTori.lean",
+       "lines": 1144,
+       "declarations": 73
+      },
+      {
+       "path": "src/Lib/Shimura/ThetaModuli/ThetaFamilyRigidity.lean",
+       "lines": 622,
+       "declarations": 34
+      },
+      {
+       "path": "src/Lib/Shimura/ThetaModuli/FamilyFromPoints.lean",
+       "lines": 1110,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/Shimura/ThetaModuli/UniversalFamily.lean",
+       "lines": 535,
+       "declarations": 29
+      }
+     ],
+     "lines": 4359,
+     "declarations": 196,
+     "theorems": 2,
+     "spine_files": 0
+    },
+    {
+     "position": 29,
+     "id": "G127",
+     "folder": "src/Lib/Shimura",
+     "role": "Lib (background): Shimura: Moduli of abelian varieties / ThetaNormality: Integral theta functions and their good reduction; TraceFormula: Trace formula on the definite side and its comparison",
+     "titles": [
+      "Orthogonality of theta translates and balls of integral theta functions",
+      "Riemann's theta relation and the reduction of theta functions at a valuation",
+      "Test vectors, and the regular Hecke element that does not kill them",
+      "Trace formula for algebraic forms, finiteness of signed frame classes, the definite side",
+      "For a function with a cuspidal type at one place, marked and definite orbit sums agree"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Shimura/ThetaNormality/NormalGeneration.lean",
+       "lines": 713,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/Shimura/ThetaNormality/RiemannRelation.lean",
+       "lines": 721,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/Shimura/TraceFormula/TestFunction.lean",
+       "lines": 388,
+       "declarations": 10
+      },
+      {
+       "path": "src/Lib/Shimura/TraceFormula/DefiniteTrace.lean",
+       "lines": 607,
+       "declarations": 27
+      },
+      {
+       "path": "src/Lib/Shimura/TraceFormula/MarkedDefiniteSums.lean",
+       "lines": 850,
+       "declarations": 61
+      }
+     ],
+     "lines": 3279,
+     "declarations": 140,
+     "theorems": 1,
+     "spine_files": 0
+    },
+    {
+     "position": 30,
+     "id": "G128",
+     "folder": "src/Lib/Shimura",
+     "role": "Lib (background): Shimura: Moduli of abelian varieties / Transfer: Transfer of Hecke eigensystems via the Lefschetz formula; Uniformisation: Complex uniformisation of abelian varieties and moduli points",
+     "titles": [
+      "Eigenline reflections of a separable matrix, and the term of the count at a marked triple",
+      "h-null Hecke elements and the Lefschetz formula as a sum over marked pairs",
+      "Coefficient systems from weights and the degrees where Hecke eigensystems occur",
+      "Adelic frames over a CM field, torsion classes, period lattices and period maps",
+      "Holomorphic families of complex points, jets, uniformisations and theta coordinates",
+      "Existence in Appell–Humbert: projective embeddings are given by theta functions",
+      "Exponential of compact commutative Lie groups and uniformisation of abelian varieties"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Shimura/Transfer/MarkedPairs.lean",
+       "lines": 231,
+       "declarations": 11
+      },
+      {
+       "path": "src/Lib/Shimura/Transfer/Lefschetz.lean",
+       "lines": 546,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/Shimura/Transfer/WeightOccurs.lean",
+       "lines": 710,
+       "declarations": 24
+      },
+      {
+       "path": "src/Lib/Shimura/Uniformisation/AdelicFrames.lean",
+       "lines": 677,
+       "declarations": 57
+      },
+      {
+       "path": "src/Lib/Shimura/Uniformisation/HolomorphicFamilies.lean",
+       "lines": 978,
+       "declarations": 51
+      },
+      {
+       "path": "src/Lib/Shimura/Uniformisation/AppellHumbert.lean",
+       "lines": 471,
+       "declarations": 11
+      },
+      {
+       "path": "src/Lib/Shimura/Uniformisation/LieExponential.lean",
+       "lines": 790,
+       "declarations": 22
+      }
+     ],
+     "lines": 4403,
+     "declarations": 202,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 31,
+     "id": "G129",
+     "folder": "src/Lib/Shimura/Uniformisation",
+     "role": "Lib (background): Shimura: Moduli of abelian varieties / Uniformisation: Complex uniformisation of abelian varieties and moduli points",
+     "titles": [
+      "Period signatures, analytic families of theta tori and the ball chart of moduli points",
+      "Objects modelled on complex tori and their homomorphisms as rational matrices",
+      "Every full complex object is modelled on a point (g, ℓ)"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Shimura/Uniformisation/BallModel.lean",
+       "lines": 996,
+       "declarations": 30
+      },
+      {
+       "path": "src/Lib/Shimura/Uniformisation/TorusModel.lean",
+       "lines": 802,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/Shimura/Uniformisation/ModelExists.lean",
+       "lines": 462,
+       "declarations": 10
+      }
+     ],
+     "lines": 2260,
+     "declarations": 59,
+     "theorems": 1,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "ClassField",
+   "title": "ClassField: Class field theory and Galois cohomology",
+   "read_first": true,
+   "units_count": 7,
+   "lines": 23657,
+   "declarations": 1100,
+   "units": [
+    {
+     "position": 32,
+     "id": "G073",
+     "folder": "src/Lib/ClassField",
+     "role": "Lib (background): ClassField: Class field theory and Galois cohomology / Avatar: ℓ-adic avatars of algebraic Hecke characters; GaloisCohomology: Continuous Galois cohomology",
+     "titles": [
+      "Grunwald's theorem in prime degree and CM steps with prescribed local behaviour",
+      "Base change of U(1) and Hecke characters, their L-functions and parallel twists",
+      "Local-global compatibility for the ℓ-adic avatar of an algebraic Hecke character",
+      "Continuous cohomology of discrete modules: cocycles, H², cyclic classes, local Artin map",
+      "Shapiro's lemma, corestriction and reduction of H² statements to steps of prime index",
+      "Coker/ker indices and Tate's index formula for cyclic actions of prime order",
+      "Cup products, Hilbert 90, Kummer cocycles and cyclic symbols in Galois cohomology",
+      "Selmer groups unramified outside a set and cocycles of tamely ramified actions"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/ClassField/Grunwald.lean",
+       "lines": 936,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/ClassField/Avatar/HeckeBaseChange.lean",
+       "lines": 451,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/ClassField/Avatar/LocalGlobalCompatibility.lean",
+       "lines": 226,
+       "declarations": 4
+      },
+      {
+       "path": "src/Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean",
+       "lines": 725,
+       "declarations": 71
+      },
+      {
+       "path": "src/Lib/ClassField/GaloisCohomology/ShapiroCorestriction.lean",
+       "lines": 405,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/ClassField/GaloisCohomology/TateIndexFormula.lean",
+       "lines": 464,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean",
+       "lines": 746,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/ClassField/GaloisCohomology/TameSelmerCocycles.lean",
+       "lines": 304,
+       "declarations": 13
+      }
+     ],
+     "lines": 4257,
+     "declarations": 201,
+     "theorems": 3,
+     "spine_files": 0
+    },
+    {
+     "position": 33,
+     "id": "G074",
+     "folder": "src/Lib/ClassField/Global",
+     "role": "Lib (background): ClassField: Class field theory and Galois cohomology / Global: Global class field theory",
+     "titles": [
+      "The global Artin map: product of local symbols, continuity, splitting and norms",
+      "Real place symbols, the second inequality and Albert–Brauer–Hasse–Noether",
+      "Artin's reciprocity law and the sign law. Its head has an overview of the theory.",
+      "Surjectivity of the Artin map, Hasse's norm theorem and norm groups of cyclic extensions",
+      "CM fields: complex conjugation, invariant ideles and splitting characters",
+      "Chebotarev: Frobenii at primes of degree one in every nonempty open set",
+      "Kummer characters, power indices and the existence theorem for totally complex fields"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/ClassField/Global/ArtinMap.lean",
+       "lines": 305,
+       "declarations": 13
+      },
+      {
+       "path": "src/Lib/ClassField/Global/AlbertBrauerHasseNoether.lean",
+       "lines": 745,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/ClassField/Global/ArtinReciprocity.lean",
+       "lines": 563,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/ClassField/Global/NormTheorems.lean",
+       "lines": 238,
+       "declarations": 6
+      },
+      {
+       "path": "src/Lib/ClassField/Global/CMSplittingCharacters.lean",
+       "lines": 919,
+       "declarations": 48
+      },
+      {
+       "path": "src/Lib/ClassField/Global/Chebotarev.lean",
+       "lines": 109,
+       "declarations": 1
+      },
+      {
+       "path": "src/Lib/ClassField/Global/ExistenceTheorem.lean",
+       "lines": 1018,
+       "declarations": 37
+      }
+     ],
+     "lines": 3897,
+     "declarations": 151,
+     "theorems": 3,
+     "spine_files": 0
+    },
+    {
+     "position": 34,
+     "id": "G075",
+     "folder": "src/Lib/ClassField/GreenbergWiles",
+     "role": "Lib (background): ClassField: Class field theory and Galois cohomology / GreenbergWiles: Greenberg–Wiles counting of Selmer groups",
+     "titles": [
+      "Selmer cocycles, N-units, split places and the equivariant S-unit theorem",
+      "Trivialised cocycles and power residue relations at split primes",
+      "Counts of trivialised Galois cocycles for projective modules and central scalars",
+      "Relations at split primes and their number (Greenberg–Wiles)",
+      "Relations at split primes",
+      "Relations modulo ℓ"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/ClassField/GreenbergWiles/SelmerLevels.lean",
+       "lines": 658,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean",
+       "lines": 937,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/ClassField/GreenbergWiles/CocycleCounts.lean",
+       "lines": 798,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/ClassField/GreenbergWiles/SelmerRelations.lean",
+       "lines": 488,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/ClassField/GreenbergWiles/Relations.lean",
+       "lines": 619,
+       "declarations": 22
+      },
+      {
+       "path": "src/Lib/ClassField/GreenbergWiles/RelationsModL.lean",
+       "lines": 471,
+       "declarations": 20
+      }
+     ],
+     "lines": 3971,
+     "declarations": 129,
+     "theorems": 7,
+     "spine_files": 1
+    },
+    {
+     "position": 35,
+     "id": "G076",
+     "folder": "src/Lib/ClassField",
+     "role": "Lib (background): ClassField: Class field theory and Galois cohomology / HeckeCharacter: Hecke characters and characters of U(1); HeckeL: Hecke L-functions",
+     "titles": [
+      "Characters of U(1) of a CM field: existence, weights and conjugates",
+      "Values of algebraic Hecke characters",
+      "Splitting character on U(1), characters tamely ramified at split places, theta integrals",
+      "Splitting characters",
+      "Characters on determinants, local values and characters tame for a modulus",
+      "Euler products over primes of a number field and densities at primes of degree one",
+      "Idelic theta sums over principal ideles as Riemann sums",
+      "Analyticity at 1 of L-functions of nontrivial Hecke characters"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/ClassField/HeckeCharacter/Basic.lean",
+       "lines": 829,
+       "declarations": 55
+      },
+      {
+       "path": "src/Lib/ClassField/HeckeCharacter/AlgebraicValues.lean",
+       "lines": 476,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/ClassField/HeckeCharacter/SplitTameCharacters.lean",
+       "lines": 433,
+       "declarations": 27
+      },
+      {
+       "path": "src/Lib/ClassField/HeckeCharacter/SplittingCharacters.lean",
+       "lines": 191,
+       "declarations": 15
+      },
+      {
+       "path": "src/Lib/ClassField/HeckeCharacter/TameModulus.lean",
+       "lines": 435,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/ClassField/HeckeL/EulerProduct.lean",
+       "lines": 621,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/ClassField/HeckeL/IdelicThetaSum.lean",
+       "lines": 447,
+       "declarations": 25
+      },
+      {
+       "path": "src/Lib/ClassField/HeckeL/ContinuationAtOne.lean",
+       "lines": 957,
+       "declarations": 32
+      }
+     ],
+     "lines": 4389,
+     "declarations": 229,
+     "theorems": 17,
+     "spine_files": 0
+    },
+    {
+     "position": 36,
+     "id": "G077",
+     "folder": "src/Lib/ClassField",
+     "role": "Lib (background): ClassField: Class field theory and Galois cohomology / Local: Local class field theory: invariant map and Artin map; LocalDuality: Local Tate duality and finiteness of local cohomology",
+     "titles": [
+      "The local invariant Br(k) ≅ Q/Z and its behaviour under restriction and maps of local fields",
+      "Local and global Artin maps, algebraic Hecke characters and tame inertia",
+      "Index of l-th powers in a local field and finiteness of Kummer 1-cocycles",
+      "The inequality of local Tate duality for orthogonal groups of cocycles",
+      "Classes of Galois lattices, pairings and local duality for crystalline cocycles"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/ClassField/Local/InvariantMap.lean",
+       "lines": 352,
+       "declarations": 11
+      },
+      {
+       "path": "src/Lib/ClassField/Local/ArtinMap.lean",
+       "lines": 1115,
+       "declarations": 42
+      },
+      {
+       "path": "src/Lib/ClassField/LocalDuality/KummerFiniteness.lean",
+       "lines": 388,
+       "declarations": 10
+      },
+      {
+       "path": "src/Lib/ClassField/LocalDuality/DualityInequality.lean",
+       "lines": 373,
+       "declarations": 7
+      },
+      {
+       "path": "src/Lib/ClassField/LocalDuality/CrystallineDuality.lean",
+       "lines": 856,
+       "declarations": 43
+      }
+     ],
+     "lines": 3084,
+     "declarations": 113,
+     "theorems": 1,
+     "spine_files": 0
+    },
+    {
+     "position": 37,
+     "id": "G078",
+     "folder": "src/Lib/ClassField/Places",
+     "role": "Lib (background): ClassField: Class field theory and Galois cohomology / Places: Places, Galois groups, decomposition groups and ideles",
+     "titles": [
+      "Vocabulary of Galois theory: places, decomposition, Frobenius elements and inertia",
+      "Profinite Galois groups: continuity, restriction maps and the Galois correspondence",
+      "Decomposition and inertia groups, and cyclotomic characters at Frobenii and inertia",
+      "Valuation subrings over primes, primes from p-adic embeddings, and the efg formula",
+      "Local fields: Frobenius, uniformisers, normalised valuation, extensions, unramified characters",
+      "Decomposition groups of places above p as Galois groups of local fields in ℚ̄_p",
+      "Finite ideles, principal ideles and the class group; finite index of open subgroups"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/ClassField/Places/GaloisDefs.lean",
+       "lines": 256,
+       "declarations": 35
+      },
+      {
+       "path": "src/Lib/ClassField/Places/ProfiniteGalois.lean",
+       "lines": 272,
+       "declarations": 25
+      },
+      {
+       "path": "src/Lib/ClassField/Places/DecompositionCyclotomic.lean",
+       "lines": 394,
+       "declarations": 32
+      },
+      {
+       "path": "src/Lib/ClassField/Places/ValuationSubrings.lean",
+       "lines": 630,
+       "declarations": 57
+      },
+      {
+       "path": "src/Lib/ClassField/Places/LocalFields.lean",
+       "lines": 695,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/ClassField/Places/DecompositionCompletion.lean",
+       "lines": 844,
+       "declarations": 41
+      },
+      {
+       "path": "src/Lib/ClassField/Places/Ideles.lean",
+       "lines": 434,
+       "declarations": 32
+      }
+     ],
+     "lines": 3525,
+     "declarations": 250,
+     "theorems": 3,
+     "spine_files": 0
+    },
+    {
+     "position": 38,
+     "id": "G079",
+     "folder": "src/Lib/ClassField/Places",
+     "role": "Lib (background): ClassField: Class field theory and Galois cohomology / Places: Places, Galois groups, decomposition groups and ideles",
+     "titles": [
+      "Tame inertia, Frobenius on roots of unity over ℚ_p, the cyclotomic character, Weil pairs"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/ClassField/Places/TameInertia.lean",
+       "lines": 534,
+       "declarations": 27
+      }
+     ],
+     "lines": 534,
+     "declarations": 27,
+     "theorems": 0,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "SiegelWeil",
+   "title": "SiegelWeil: Siegel–Weil and Rallis formulas",
+   "read_first": false,
+   "units_count": 4,
+   "lines": 14943,
+   "declarations": 669,
+   "units": [
+    {
+     "position": 39,
+     "id": "G130",
+     "folder": "src/Lib/SiegelWeil",
+     "role": "Lib (background): SiegelWeil: Siegel–Weil and Rallis formulas",
+     "titles": [
+      "Neighbours of the standard lattice",
+      "Masses of definite hermitian lattices and ideal zeta bounds for adelic Gauss sums",
+      "Vacuum coefficients, coset representatives and the weight of steps through neighbours",
+      "The series of translates weighted by the coefficients of the vacuum",
+      "Doubling: clean data, the doubling identity and the inner product formula",
+      "Rallis' inner product formula for sharp data and injectivity of the theta lift"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/SiegelWeil/NeighbourLattices.lean",
+       "lines": 696,
+       "declarations": 38
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Mass.lean",
+       "lines": 463,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean",
+       "lines": 664,
+       "declarations": 42
+      },
+      {
+       "path": "src/Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean",
+       "lines": 670,
+       "declarations": 29
+      },
+      {
+       "path": "src/Lib/SiegelWeil/RallisInner/Doubling.lean",
+       "lines": 656,
+       "declarations": 30
+      },
+      {
+       "path": "src/Lib/SiegelWeil/RallisInner/SharpData.lean",
+       "lines": 984,
+       "declarations": 33
+      }
+     ],
+     "lines": 4133,
+     "declarations": 192,
+     "theorems": 12,
+     "spine_files": 2
+    },
+    {
+     "position": 40,
+     "id": "G131",
+     "folder": "src/Lib/SiegelWeil",
+     "role": "Lib (background): SiegelWeil: Siegel–Weil and Rallis formulas / Formula: The Siegel–Weil formula for split hermitian spaces; OneVector: Siegel's formula for representation numbers",
+     "titles": [
+      "Holomorphic Fock vectors and a reproducing formula by theta lifts",
+      "Lagrangians, zero terms of the Weil representation and vanishing of dominated functionals",
+      "Strong approximation and constancy of automorphic functions in equal rank",
+      "Siegel sets and the Siegel–Weil formula in Weil's range",
+      "Local measure bounds and local densities at a finite place",
+      "Classes modulo a lattice at a finite place",
+      "Gauss sums of classes modulo a lattice at a finite place",
+      "Bounds for local densities at finitely many finite places",
+      "The quadrics of the standard form at a finite place"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/SiegelWeil/Reproduction.lean",
+       "lines": 454,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean",
+       "lines": 963,
+       "declarations": 45
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Formula/StrongApproximation.lean",
+       "lines": 228,
+       "declarations": 3
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Formula/WeilRange.lean",
+       "lines": 826,
+       "declarations": 15
+      },
+      {
+       "path": "src/Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean",
+       "lines": 743,
+       "declarations": 35
+      },
+      {
+       "path": "src/Lib/SiegelWeil/OneVector/ResidueClasses.lean",
+       "lines": 92,
+       "declarations": 10
+      },
+      {
+       "path": "src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean",
+       "lines": 256,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean",
+       "lines": 237,
+       "declarations": 6
+      },
+      {
+       "path": "src/Lib/SiegelWeil/OneVector/StandardQuadrics.lean",
+       "lines": 181,
+       "declarations": 5
+      }
+     ],
+     "lines": 3980,
+     "declarations": 137,
+     "theorems": 17,
+     "spine_files": 1
+    },
+    {
+     "position": 41,
+     "id": "G132",
+     "folder": "src/Lib/SiegelWeil",
+     "role": "Lib (background): SiegelWeil: Siegel–Weil and Rallis formulas / OneVector: Siegel's formula for representation numbers; SingularForms: Fourier coefficients and singular automorphic forms",
+     "titles": [
+      "Siegel–Weil for one vector, Siegel's class sum formula and the ratio of masses",
+      "Fourier coefficients along the centre of a unipotent radical and their partial means",
+      "Singular forms governed by unimodular coefficients"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/SiegelWeil/OneVector/SiegelClassSum.lean",
+       "lines": 890,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/SiegelWeil/SingularForms/CentreCoefficients.lean",
+       "lines": 841,
+       "declarations": 59
+      },
+      {
+       "path": "src/Lib/SiegelWeil/SingularForms/UnimodularCoefficients.lean",
+       "lines": 864,
+       "declarations": 46
+      }
+     ],
+     "lines": 2595,
+     "declarations": 125,
+     "theorems": 1,
+     "spine_files": 0
+    },
+    {
+     "position": 42,
+     "id": "G133",
+     "folder": "src/Lib/SiegelWeil/Tower",
+     "role": "Lib (background): SiegelWeil: Siegel–Weil and Rallis formulas / Tower: The theta tower and constant terms of theta integrals",
+     "titles": [
+      "Principal ideles and a majorant on the complex torus",
+      "Coordinates on a line parabolic and Poisson's formula for terms along lines",
+      "The constant term of a theta integral, unfolded along isotropic lines",
+      "Standard partners, shear invariance, Gauss sums along lines and coefficients of lifts",
+      "The real cone integral",
+      "Products of `L`-values and Tate's integral at the finite places",
+      "The test vector of the zeta integral",
+      "Removing a plane: the constant term on the side of the large space",
+      "The functional equation of the `L`-function of a tamely ramified character"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/SiegelWeil/Tower/PrincipalIdeles.lean",
+       "lines": 94,
+       "declarations": 4
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Tower/LineTerms.lean",
+       "lines": 365,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Tower/ConstantTerm.lean",
+       "lines": 721,
+       "declarations": 43
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Tower/LineGaussSums.lean",
+       "lines": 666,
+       "declarations": 25
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Tower/RealConeIntegral.lean",
+       "lines": 253,
+       "declarations": 14
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Tower/FiniteTateIntegral.lean",
+       "lines": 374,
+       "declarations": 35
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Tower/TestVector.lean",
+       "lines": 419,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean",
+       "lines": 899,
+       "declarations": 35
+      },
+      {
+       "path": "src/Lib/SiegelWeil/Tower/FunctionalEquation.lean",
+       "lines": 444,
+       "declarations": 20
+      }
+     ],
+     "lines": 4235,
+     "declarations": 215,
+     "theorems": 36,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "Weil",
+   "title": "Weil: The Weil representation and theta lifts",
+   "read_first": false,
+   "units_count": 10,
+   "lines": 34175,
+   "declarations": 1916,
+   "units": [
+    {
+     "position": 43,
+     "id": "G134",
+     "folder": "src/Lib/Weil",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / CompactLift: Theta lifts between definite unitary groups",
+     "titles": [
+      "Tame local characters, integral frames and the local Gauss sum",
+      "Theta lifts of forms: products of minors, edges, arrows between spaces of forms",
+      "Theta lifts for families of characters over a real edge and the seesaw of periods",
+      "The jet matrix of a definite pair is a kernel for algebraic forms",
+      "Theta lifts between definite unitary groups and algebraic lifts by jets"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/TameGaussSum.lean",
+       "lines": 304,
+       "declarations": 11
+      },
+      {
+       "path": "src/Lib/Weil/Lift.lean",
+       "lines": 977,
+       "declarations": 44
+      },
+      {
+       "path": "src/Lib/Weil/Seesaw.lean",
+       "lines": 741,
+       "declarations": 39
+      },
+      {
+       "path": "src/Lib/Weil/CompactLift/ThetaKernelDefs.lean",
+       "lines": 421,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/Weil/CompactLift/DefiniteThetaLift.lean",
+       "lines": 351,
+       "declarations": 6
+      }
+     ],
+     "lines": 2794,
+     "declarations": 121,
+     "theorems": 30,
+     "spine_files": 0
+    },
+    {
+     "position": 44,
+     "id": "G135",
+     "folder": "src/Lib/Weil/Construction",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / Construction: Construction of the adelic Weil representation",
+     "titles": [
+      "Heisenberg cocycles, vacua, the reproducing model and Schur's lemma",
+      "Weil operators, orthogonal sums and transport of the reproducing model",
+      "Splitting characters, Weil data, and the adelic Heisenberg cocycle and vacuum",
+      "Finite Heisenberg datum, its lattice vacuum and the finite multiplier",
+      "The finite cocycle as a finite Gauss sum, and its triviality"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/Construction/HeisenbergModel.lean",
+       "lines": 740,
+       "declarations": 65
+      },
+      {
+       "path": "src/Lib/Weil/Construction/WeilOperators.lean",
+       "lines": 881,
+       "declarations": 44
+      },
+      {
+       "path": "src/Lib/Weil/Construction/WeilData.lean",
+       "lines": 193,
+       "declarations": 8
+      },
+      {
+       "path": "src/Lib/Weil/Construction/FiniteMultiplier.lean",
+       "lines": 1050,
+       "declarations": 94
+      },
+      {
+       "path": "src/Lib/Weil/Construction/FiniteCocycle.lean",
+       "lines": 475,
+       "declarations": 14
+      }
+     ],
+     "lines": 3339,
+     "declarations": 225,
+     "theorems": 1,
+     "spine_files": 1
+    },
+    {
+     "position": 45,
+     "id": "G136",
+     "folder": "src/Lib/Weil/Construction",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / Construction: Construction of the adelic Weil representation",
+     "titles": [
+      "The adelic Weil representation on 𝒮(V) and its theta functional",
+      "Vacuum projections and the finite part of the Weil representation",
+      "Products of data along a splitting of coordinates, and changes of coordinates",
+      "Jet series of theta functions and translation by rational vectors",
+      "Independence of the theta functional of the chosen group element; transport and sums"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/Construction/AdelicRepresentation.lean",
+       "lines": 1075,
+       "declarations": 89
+      },
+      {
+       "path": "src/Lib/Weil/Construction/VacuumProjections.lean",
+       "lines": 981,
+       "declarations": 67
+      },
+      {
+       "path": "src/Lib/Weil/Construction/ProductsAndTransport.lean",
+       "lines": 439,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/Weil/Construction/ThetaJets.lean",
+       "lines": 296,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/Weil/Construction/CanonicalTheta.lean",
+       "lines": 227,
+       "declarations": 9
+      }
+     ],
+     "lines": 3018,
+     "declarations": 208,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 46,
+     "id": "G137",
+     "folder": "src/Lib/Weil",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / Construction: Construction of the adelic Weil representation; DualPair: Dual pairs of unitary groups and their theta kernels",
+     "titles": [
+      "The dictionary between vectors and theta functions",
+      "Fourier inversion for theta functions",
+      "The action x ↦ hxg⁻¹ on matrices as a map of unitary groups",
+      "Hom(S,T), the Weil representation and theta kernel of a pair, and data modulo an ideal",
+      "Short isotropic vectors and means of theta functionals over isotropic subspaces",
+      "Laws of the Weil action of a pair: translations, real points, levels, rational maps"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/Construction/ThetaDictionary.lean",
+       "lines": 626,
+       "declarations": 58
+      },
+      {
+       "path": "src/Lib/Weil/Construction/FourierInversion.lean",
+       "lines": 492,
+       "declarations": 33
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/Kronecker.lean",
+       "lines": 53,
+       "declarations": 3
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/Defs.lean",
+       "lines": 722,
+       "declarations": 61
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/ShortIsotropicVectors.lean",
+       "lines": 598,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/WeilAction.lean",
+       "lines": 818,
+       "declarations": 58
+      }
+     ],
+     "lines": 3309,
+     "declarations": 241,
+     "theorems": 6,
+     "spine_files": 0
+    },
+    {
+     "position": 47,
+     "id": "G138",
+     "folder": "src/Lib/Weil/DualPair",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / DualPair: Dual pairs of unitary groups and their theta kernels",
+     "titles": [
+      "Weil representation of unitary pairs: finite action, sums, negation and change of point",
+      "Mixed models and zero terms of a pair with one split space: Levi and radical laws",
+      "Growth of theta kernels and convergence of theta lifts",
+      "Semilinear maps intertwining the Weil action up to σΔ/Δ",
+      "Rapid decay of theta kernels of unitary dual pairs under support conditions",
+      "Theta kernels of unitary pairs modulo an ideal: formal laws and seesaw identities",
+      "Flipping a dual pair by adjoints: Weil actions and theta kernels modulo ideals",
+      "Terms of theta kernels at rational matrices and basic laws of theta integrals"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/DualPair/FiniteAction.lean",
+       "lines": 527,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/MixedModel.lean",
+       "lines": 435,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/ThetaLiftConvergence.lean",
+       "lines": 553,
+       "declarations": 27
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/GaloisLaw.lean",
+       "lines": 411,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/KernelDecay.lean",
+       "lines": 592,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/KernelLaws.lean",
+       "lines": 560,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/Flip.lean",
+       "lines": 611,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/ThetaIntegrals.lean",
+       "lines": 500,
+       "declarations": 23
+      }
+     ],
+     "lines": 4189,
+     "declarations": 191,
+     "theorems": 7,
+     "spine_files": 1
+    },
+    {
+     "position": 48,
+     "id": "G139",
+     "folder": "src/Lib/Weil",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / DualPair: Dual pairs of unitary groups and their theta kernels; Fock: The Fock model of the real Weil representation",
+     "titles": [
+      "Holomorphic data, functions of a level, and theta kernels modulo 𝔪 as level multipliers",
+      "Two edges V → V′ → V″ joined into one datum of the pair (V′, V⁻ ⊕ V″)",
+      "The Fock model of the Weil representation of U(ε) at a real place",
+      "Moments on Fock space, approximation by polynomial vectors, bounds for functionals",
+      "Polynomial vectors in Fock space: inner product, density and Weil derivative",
+      "Harmonic matrix coefficients of the Weil representation and oscillator pairs on matrices"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/DualPair/HolomorphicData.lean",
+       "lines": 334,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/Weil/DualPair/TwoEdges.lean",
+       "lines": 311,
+       "declarations": 22
+      },
+      {
+       "path": "src/Lib/Weil/Fock/Basic.lean",
+       "lines": 932,
+       "declarations": 56
+      },
+      {
+       "path": "src/Lib/Weil/Fock/WeightedNorms.lean",
+       "lines": 608,
+       "declarations": 27
+      },
+      {
+       "path": "src/Lib/Weil/Fock/PolynomialVectors.lean",
+       "lines": 467,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/Weil/Fock/OscillatorPair.lean",
+       "lines": 609,
+       "declarations": 26
+      }
+     ],
+     "lines": 3261,
+     "declarations": 166,
+     "theorems": 4,
+     "spine_files": 0
+    },
+    {
+     "position": 49,
+     "id": "G140",
+     "folder": "src/Lib/Weil/MixedModel",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / MixedModel: Mixed Schrödinger models, zero terms and named data",
+     "titles": [
+      "Mixed Schrödinger–Fock models and rapid sections with prescribed values",
+      "Schwartz–Bruhat functions on a set of places and the Schrödinger model there",
+      "Hyperbolic space and splittings of a hermitian space along isotropic subspaces",
+      "Data named by Schwartz–Bruhat functions: Heisenberg laws, transport, Weil action",
+      "Real data, the entire theta function, and the real vacuum in the mixed model",
+      "Zero term and mixed model of the Weil representation: slices and θ as a sum of slices"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/MixedModel/FockSections.lean",
+       "lines": 412,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/Weil/MixedModel/SchwartzBruhat.lean",
+       "lines": 621,
+       "declarations": 33
+      },
+      {
+       "path": "src/Lib/Weil/MixedModel/IsotropicSplitting.lean",
+       "lines": 1193,
+       "declarations": 102
+      },
+      {
+       "path": "src/Lib/Weil/MixedModel/NamedData.lean",
+       "lines": 608,
+       "declarations": 27
+      },
+      {
+       "path": "src/Lib/Weil/MixedModel/RealTheta.lean",
+       "lines": 551,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/Weil/MixedModel/ZeroTerm.lean",
+       "lines": 817,
+       "declarations": 35
+      }
+     ],
+     "lines": 4202,
+     "declarations": 226,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 50,
+     "id": "G141",
+     "folder": "src/Lib/Weil",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / MixedModel: Mixed Schrödinger models, zero terms and named data; Periods: Bessel periods and unfolding of theta integrals",
+     "titles": [
+      "Mixed model of the Weil representation: Levi intertwining and invariance of θ",
+      "Adapted splittings: hyperbolic polarisation, Hom spaces, composition and stages",
+      "Real, named and finite slices of data in the mixed model of an adapted splitting",
+      "Zero terms of the mixed models of the Weil representation at the real places",
+      "Graded hermitian spaces X ⊕ J_s, Bessel subgroups, the map T, and c_λ in a frame",
+      "The lattice of a finite point of a graded space",
+      "Iwasawa decomposition for the flag of the grades",
+      "Finitely many orbits of lattices satisfy the bounds",
+      "The string of a graded space as the powers `𝔢 ^ i`"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/MixedModel/ThetaInvariance.lean",
+       "lines": 642,
+       "declarations": 22
+      },
+      {
+       "path": "src/Lib/Weil/MixedModel/AdaptedSplitting.lean",
+       "lines": 337,
+       "declarations": 15
+      },
+      {
+       "path": "src/Lib/Weil/MixedModel/Slices.lean",
+       "lines": 645,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/Weil/MixedModel/TargetZeroTerm.lean",
+       "lines": 357,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/Weil/Periods/Grading.lean",
+       "lines": 940,
+       "declarations": 78
+      },
+      {
+       "path": "src/Lib/Weil/Periods/PointLattice.lean",
+       "lines": 467,
+       "declarations": 45
+      },
+      {
+       "path": "src/Lib/Weil/Periods/GradedLattice.lean",
+       "lines": 331,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/Weil/Periods/LatticeBounds.lean",
+       "lines": 225,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/Weil/Periods/StringPowers.lean",
+       "lines": 304,
+       "declarations": 22
+      }
+     ],
+     "lines": 4248,
+     "declarations": 248,
+     "theorems": 3,
+     "spine_files": 0
+    },
+    {
+     "position": 51,
+     "id": "G142",
+     "folder": "src/Lib/Weil/Periods",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / Periods: Bessel periods and unfolding of theta integrals",
+     "titles": [
+      "Integrals over the Bessel subgroup and the orbits surviving unipotent twists",
+      "The character `ψ_U` and the function `𝒲_φ`",
+      "Constant terms of Weil functions along maps of positive degree",
+      "Real and finite points of the Bessel group",
+      "Vanishing theta descents for unitary groups: Fourier coefficients and periods",
+      "One step of the seesaw unfolding of the theta integral over the Bessel group"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/Periods/BesselIntegral.lean",
+       "lines": 825,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/Weil/Periods/Equivariant.lean",
+       "lines": 421,
+       "declarations": 38
+      },
+      {
+       "path": "src/Lib/Weil/Periods/ConstantTerm.lean",
+       "lines": 913,
+       "declarations": 43
+      },
+      {
+       "path": "src/Lib/Weil/Periods/RealAndFinitePoints.lean",
+       "lines": 177,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/Weil/Periods/DescentVanishing.lean",
+       "lines": 979,
+       "declarations": 51
+      },
+      {
+       "path": "src/Lib/Weil/Periods/Unfolding.lean",
+       "lines": 582,
+       "declarations": 25
+      }
+     ],
+     "lines": 3897,
+     "declarations": 187,
+     "theorems": 1,
+     "spine_files": 1
+    },
+    {
+     "position": 52,
+     "id": "G143",
+     "folder": "src/Lib/Weil/Unramified",
+     "role": "Lib (background): Weil: The Weil representation and theta lifts / Unramified: Hecke operators at unramified places and theta lifts",
+     "titles": [
+      "Hecke operators of GL_n at a finite place and local criteria for principal level",
+      "Hecke operators and Hecke polynomials at split places; spherical eigenvectors",
+      "Hecke polynomials pass through a theta lift"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Weil/Unramified/HeckeGL.lean",
+       "lines": 662,
+       "declarations": 44
+      },
+      {
+       "path": "src/Lib/Weil/Unramified/SplitHecke.lean",
+       "lines": 527,
+       "declarations": 30
+      },
+      {
+       "path": "src/Lib/Weil/Unramified/HeckeTransfer.lean",
+       "lines": 729,
+       "declarations": 29
+      }
+     ],
+     "lines": 1918,
+     "declarations": 103,
+     "theorems": 6,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "Adelic",
+   "title": "Adelic: Adeles, unitary groups and automorphic forms",
+   "read_first": false,
+   "units_count": 9,
+   "lines": 27345,
+   "declarations": 1756,
+   "units": [
+    {
+     "position": 53,
+     "id": "G059",
+     "folder": "src/Lib/Adelic",
+     "role": "Lib (background): Adelic: Adeles, unitary groups and automorphic forms / Adeles: Adeles of number fields, characters and approximation",
+     "titles": [
+      "Sums of two squares, Landherr's theorem and the Hasse principle for unitary cocycles",
+      "Finite adeles of number fields: topology, idempotents, functoriality and base change",
+      "The additive character, Haar measures and the rational lattice in the adeles"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Adelic/Landherr.lean",
+       "lines": 600,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/Adelic/Adeles/Basic.lean",
+       "lines": 1215,
+       "declarations": 166
+      },
+      {
+       "path": "src/Lib/Adelic/Adeles/AdditiveCharacter.lean",
+       "lines": 495,
+       "declarations": 45
+      }
+     ],
+     "lines": 2310,
+     "declarations": 227,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 54,
+     "id": "G060",
+     "folder": "src/Lib/Adelic",
+     "role": "Lib (background): Adelic: Adeles, unitary groups and automorphic forms / Adeles: Adeles of number fields, characters and approximation; AutomorphicForms: Automorphic, cuspidal and algebraic forms",
+     "titles": [
+      "Standard character, self-duality, strong approximation and one-sided Poisson summation",
+      "The module of an idele, Haar measure scaling and the norm map on finite adeles",
+      "Idelic generators of ideals, semilocal fields and tame local characters",
+      "Products of completions at finite sets of places and approximation of adeles by elements of E",
+      "Automorphic forms on adelic unitary groups, the Petersson product and rapid decay",
+      "Convolution over real points, cusp kernels, the Petersson product and Poincaré series",
+      "The mean along a unipotent radical vanishes; reduction in the radical"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Adelic/Adeles/StrongApproximation.lean",
+       "lines": 766,
+       "declarations": 45
+      },
+      {
+       "path": "src/Lib/Adelic/Adeles/IdeleModulus.lean",
+       "lines": 599,
+       "declarations": 46
+      },
+      {
+       "path": "src/Lib/Adelic/Adeles/LocalFactors.lean",
+       "lines": 470,
+       "declarations": 24
+      },
+      {
+       "path": "src/Lib/Adelic/Adeles/SemilocalProducts.lean",
+       "lines": 437,
+       "declarations": 34
+      },
+      {
+       "path": "src/Lib/Adelic/AutomorphicForms/Basic.lean",
+       "lines": 465,
+       "declarations": 40
+      },
+      {
+       "path": "src/Lib/Adelic/AutomorphicForms/RealConvolution.lean",
+       "lines": 608,
+       "declarations": 33
+      },
+      {
+       "path": "src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean",
+       "lines": 483,
+       "declarations": 26
+      }
+     ],
+     "lines": 3828,
+     "declarations": 248,
+     "theorems": 44,
+     "spine_files": 0
+    },
+    {
+     "position": 55,
+     "id": "G061",
+     "folder": "src/Lib/Adelic/AutomorphicForms",
+     "role": "Lib (background): Adelic: Adeles, unitary groups and automorphic forms / AutomorphicForms: Automorphic, cuspidal and algebraic forms",
+     "titles": [
+      "Cuspidality bounds, unipotent reduction, rapid decay and finite dimension of forms",
+      "Algebraic forms on definite unitary groups, their pairing and Harish-Chandra parameters",
+      "Automorphic forms on standard definite spaces as algebraic forms",
+      "Algebraic modular forms: delta forms, unitary translation and spanning by Hecke eigenforms",
+      "Periods of algebraic forms over a block subgroup as class sums via branching",
+      "The p-adic gauge of algebraic forms, class sums, and integral forms of a level"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Adelic/AutomorphicForms/Cuspidality.lean",
+       "lines": 946,
+       "declarations": 44
+      },
+      {
+       "path": "src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean",
+       "lines": 568,
+       "declarations": 36
+      },
+      {
+       "path": "src/Lib/Adelic/AutomorphicForms/AutomorphicAsAlgebraic.lean",
+       "lines": 417,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean",
+       "lines": 507,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/Adelic/AutomorphicForms/BlockPeriods.lean",
+       "lines": 206,
+       "declarations": 7
+      },
+      {
+       "path": "src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean",
+       "lines": 886,
+       "declarations": 63
+      }
+     ],
+     "lines": 3530,
+     "declarations": 201,
+     "theorems": 15,
+     "spine_files": 1
+    },
+    {
+     "position": 56,
+     "id": "G062",
+     "folder": "src/Lib/Adelic",
+     "role": "Lib (background): Adelic: Adeles, unitary groups and automorphic forms / Hecke: Hecke operators and class sums; QuotientMeasure: Measures on quotients and unfolding",
+     "titles": [
+      "Level spaces, Hecke operators, stabilisers and class sums",
+      "Class sums as integrals over Γ\\G, orbit unfolding and means over compact subgroups",
+      "Quotient measures via cutoffs: unfolding, covolume, unimodularity, periodic means",
+      "Unfolding over orbits and integration in Iwasawa coordinates",
+      "Moving a quotient from one variable to another",
+      "Pushing forward quotient measures, unfolding in stages and vanishing criteria"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Adelic/Hecke/Basic.lean",
+       "lines": 420,
+       "declarations": 34
+      },
+      {
+       "path": "src/Lib/Adelic/Hecke/ClassSums.lean",
+       "lines": 823,
+       "declarations": 54
+      },
+      {
+       "path": "src/Lib/Adelic/QuotientMeasure/Basic.lean",
+       "lines": 873,
+       "declarations": 65
+      },
+      {
+       "path": "src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean",
+       "lines": 661,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/Adelic/QuotientMeasure/MovingTheQuotient.lean",
+       "lines": 97,
+       "declarations": 3
+      },
+      {
+       "path": "src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean",
+       "lines": 395,
+       "declarations": 12
+      }
+     ],
+     "lines": 3269,
+     "declarations": 191,
+     "theorems": 1,
+     "spine_files": 0
+    },
+    {
+     "position": 57,
+     "id": "G063",
+     "folder": "src/Lib/Adelic/Reduction",
+     "role": "Lib (background): Adelic: Adeles, unitary groups and automorphic forms / Reduction: Reduction theory for adelic unitary groups",
+     "titles": [
+      "Transference, first minima and short bases of lattices of hermitian spaces",
+      "Adelic Minkowski theorems and counts of rational points in boxes",
+      "Adelic reduction theory, Mahler's criterion and finite volume of the arithmetic quotient",
+      "Mahler's criterion for hermitian spaces and class sums for definite spaces"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Adelic/Reduction/FirstMinimumShortBases.lean",
+       "lines": 957,
+       "declarations": 48
+      },
+      {
+       "path": "src/Lib/Adelic/Reduction/MinkowskiTheorems.lean",
+       "lines": 737,
+       "declarations": 36
+      },
+      {
+       "path": "src/Lib/Adelic/Reduction/FiniteVolume.lean",
+       "lines": 777,
+       "declarations": 29
+      },
+      {
+       "path": "src/Lib/Adelic/Reduction/DefiniteClassSums.lean",
+       "lines": 390,
+       "declarations": 16
+      }
+     ],
+     "lines": 2861,
+     "declarations": 129,
+     "theorems": 3,
+     "spine_files": 1
+    },
+    {
+     "position": 58,
+     "id": "G064",
+     "folder": "src/Lib/Adelic/TraceFormula",
+     "role": "Lib (background): Adelic: Adeles, unitary groups and automorphic forms / TraceFormula: Trace formula for unitary groups of hermitian spaces",
+     "titles": [
+      "Traces on the range of an idempotent from traces of a raising operator",
+      "The elements of a group algebra that keep a level",
+      "Lines and hyperplanes over a field",
+      "Test functions and the two local conditions of the comparison of traces",
+      "An irreducible label in a tuple gives a cuspidal test function",
+      "Integration over the fibres of a conjugation map",
+      "The stabiliser of an isotropic subspace",
+      "The stabiliser of a line at a finite place",
+      "Test functions with a deeper level at an auxiliary place",
+      "Rational points that pair short lattice vectors non-trivially"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Adelic/TraceFormula/LineDeterminant.lean",
+       "lines": 367,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/LevelAlgebra.lean",
+       "lines": 105,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/LineCount.lean",
+       "lines": 327,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/TestFunction.lean",
+       "lines": 251,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/CuspidalType.lean",
+       "lines": 271,
+       "declarations": 11
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/FibreIntegral.lean",
+       "lines": 586,
+       "declarations": 41
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/IsotropicStabiliser.lean",
+       "lines": 241,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/LineStabiliser.lean",
+       "lines": 851,
+       "declarations": 81
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/OffPlace.lean",
+       "lines": 150,
+       "declarations": 6
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/Stretch.lean",
+       "lines": 111,
+       "declarations": 3
+      }
+     ],
+     "lines": 3260,
+     "declarations": 238,
+     "theorems": 10,
+     "spine_files": 10
+    },
+    {
+     "position": 59,
+     "id": "G065",
+     "folder": "src/Lib/Adelic/TraceFormula",
+     "role": "Lib (background): Adelic: Adeles, unitary groups and automorphic forms / TraceFormula: Trace formula for unitary groups of hermitian spaces",
+     "titles": [
+      "Coprime factors",
+      "Passage to the stabiliser of a line at an auxiliary place",
+      "Types of frames with a similitude, and the permutation of orbits that changes signs",
+      "The sum of a majorant over the rational points",
+      "Convergence of the geometric side",
+      "The geometric side, polynomial by polynomial",
+      "Kernels of levels as forms, and unfolding of orbital integrals",
+      "Comparison of traces of operators on forms for different spaces and signs",
+      "Comparison of traces for a cuspidal test function"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Adelic/TraceFormula/CoprimeFactors.lean",
+       "lines": 812,
+       "declarations": 49
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/LevelCut.lean",
+       "lines": 385,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/ChangingSigns.lean",
+       "lines": 411,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/KernelBound.lean",
+       "lines": 351,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/Convergence.lean",
+       "lines": 482,
+       "declarations": 25
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/ReduciblePolynomials.lean",
+       "lines": 260,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/OrbitalUnfolding.lean",
+       "lines": 651,
+       "declarations": 35
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/TraceComparison.lean",
+       "lines": 712,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/Adelic/TraceFormula/CuspidalComparison.lean",
+       "lines": 114,
+       "declarations": 3
+      }
+     ],
+     "lines": 4178,
+     "declarations": 208,
+     "theorems": 30,
+     "spine_files": 9
+    },
+    {
+     "position": 60,
+     "id": "G066",
+     "folder": "src/Lib/Adelic/Unitary",
+     "role": "Lib (background): Adelic: Adeles, unitary groups and automorphic forms / Unitary: Adelic unitary groups and hermitian spaces",
+     "titles": [
+      "Adelic unitary groups over a CM field: levels, hermitian spaces, lattices and mass",
+      "Components of unitary adelic points at places; sums and moves of hermitian spaces",
+      "Principal levels and levels defined by reductions in the finite adelic unitary group",
+      "The Gram matrix of a space is invertible and hermitian; group elements from isometries",
+      "Closed matrix embedding of adelic unitary groups, discrete rational points, weak approximation",
+      "Rational points and vectors of spaces under sums, moves and block embeddings"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Adelic/Unitary/Defs.lean",
+       "lines": 590,
+       "declarations": 77
+      },
+      {
+       "path": "src/Lib/Adelic/Unitary/ComponentsAndBlockSums.lean",
+       "lines": 581,
+       "declarations": 63
+      },
+      {
+       "path": "src/Lib/Adelic/Unitary/CongruenceLevels.lean",
+       "lines": 574,
+       "declarations": 51
+      },
+      {
+       "path": "src/Lib/Adelic/Unitary/GramMatrix.lean",
+       "lines": 140,
+       "declarations": 14
+      },
+      {
+       "path": "src/Lib/Adelic/Unitary/WeakApproximation.lean",
+       "lines": 408,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/Adelic/Unitary/RationalPoints.lean",
+       "lines": 241,
+       "declarations": 17
+      }
+     ],
+     "lines": 2534,
+     "declarations": 242,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 61,
+     "id": "G067",
+     "folder": "src/Lib/Adelic/Witt",
+     "role": "Lib (background): Adelic: Adeles, unitary groups and automorphic forms / Witt: Witt's theorem, Eichler maps and Iwasawa decomposition",
+     "titles": [
+      "Witt's theorem over fields and over Ô; quasi-reflections, Eichler maps, frames",
+      "Smooth families of isometries that carry an isotropic vector to its neighbours",
+      "Maximal compact subgroup, splittings of isotropic frames and the Iwasawa decomposition"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Adelic/Witt/WittTheorem.lean",
+       "lines": 807,
+       "declarations": 46
+      },
+      {
+       "path": "src/Lib/Adelic/Witt/SmoothWitt.lean",
+       "lines": 111,
+       "declarations": 3
+      },
+      {
+       "path": "src/Lib/Adelic/Witt/IwasawaDecomposition.lean",
+       "lines": 657,
+       "declarations": 23
+      }
+     ],
+     "lines": 1575,
+     "declarations": 72,
+     "theorems": 0,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "DiscreteSeries",
+   "title": "DiscreteSeries: Discrete series of U(p,q)",
+   "read_first": false,
+   "units_count": 7,
+   "lines": 24620,
+   "declarations": 1302,
+   "units": [
+    {
+     "position": 62,
+     "id": "G087",
+     "folder": "src/Lib/DiscreteSeries",
+     "role": "Lib (background): DiscreteSeries: Discrete series of U(p,q) / Bessel: Bessel models of the real unitary group",
+     "titles": [
+      "Kernels kill bounded radical-invariant functions; dilations along isotropic subspaces",
+      "The real unitary group G₁, unipotent coordinates and Bessel functions",
+      "Traces and L² bounds for Bessel functions",
+      "Haar measures on the Bessel unipotent groups 𝖴⁰ ⊆ 𝖴 and σ-finiteness on G₁",
+      "Haar measure of G₁ and the fibre measure on frames"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/DiscreteSeries/CuspKernel.lean",
+       "lines": 398,
+       "declarations": 14
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bessel/Basic.lean",
+       "lines": 679,
+       "declarations": 53
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bessel/SchurBound.lean",
+       "lines": 672,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean",
+       "lines": 949,
+       "declarations": 49
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bessel/FrameFibre.lean",
+       "lines": 326,
+       "declarations": 17
+      }
+     ],
+     "lines": 3024,
+     "declarations": 164,
+     "theorems": 63,
+     "spine_files": 1
+    },
+    {
+     "position": 63,
+     "id": "G088",
+     "folder": "src/Lib/DiscreteSeries/Bruhat",
+     "role": "Lib (background): DiscreteSeries: Discrete series of U(p,q) / Bruhat: Floors and Bruhat decomposition of unitary groups",
+     "titles": [
+      "Floor groups, Weyl elements and the Bessel subgroup of a split unitary group",
+      "Heisenberg elements, measures of the floors, hyperbolic bases and Plancherel at a place",
+      "Solving the equation of a quadric in a block of coordinates",
+      "The big cell: Bruhat decomposition of terms with non-zero leading minors, and its freeness",
+      "Fourier kernels between solved measures",
+      "The place ℂ: polar coordinates, Cartan decomposition and the measure of the hyperboloid"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean",
+       "lines": 1016,
+       "declarations": 91
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean",
+       "lines": 1138,
+       "declarations": 74
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean",
+       "lines": 282,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bruhat/BigCell.lean",
+       "lines": 405,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean",
+       "lines": 514,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean",
+       "lines": 443,
+       "declarations": 25
+      }
+     ],
+     "lines": 3798,
+     "declarations": 245,
+     "theorems": 13,
+     "spine_files": 2
+    },
+    {
+     "position": 64,
+     "id": "G089",
+     "folder": "src/Lib/DiscreteSeries",
+     "role": "Lib (background): DiscreteSeries: Discrete series of U(p,q) / Bruhat: Floors and Bruhat decomposition of unitary groups; Character: Characters and orbital integrals of discrete series",
+     "titles": [
+      "Measures of a floor below fibre measures, at the place ℂ",
+      "The spheres of ℂ^κ as fibres of the standard form",
+      "Laurent polynomials on the torus and Weyl's character and dimension formulas",
+      "K-type multiplicities of the discrete series and orbital integrals as Laurent polynomials",
+      "Orbital integrals of discrete series coefficients and Weyl characters of U(n)",
+      "Harish-Chandra's formula for formal degrees and stable orbital integrals"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean",
+       "lines": 461,
+       "declarations": 24
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean",
+       "lines": 130,
+       "declarations": 3
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean",
+       "lines": 990,
+       "declarations": 48
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Character/MultiplicityOrbitalIntegral.lean",
+       "lines": 903,
+       "declarations": 35
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Character/OpenOrbitIntegral.lean",
+       "lines": 632,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Character/FormalDegree.lean",
+       "lines": 592,
+       "declarations": 24
+      }
+     ],
+     "lines": 3708,
+     "declarations": 155,
+     "theorems": 6,
+     "spine_files": 1
+    },
+    {
+     "position": 65,
+     "id": "G090",
+     "folder": "src/Lib/DiscreteSeries/FlenstedJensen",
+     "role": "Lib (background): DiscreteSeries: Discrete series of U(p,q) / FlenstedJensen: Flensted-Jensen's construction of discrete series",
+     "titles": [
+      "Harish-Chandra parameters, c_λ, deg_λ, e_λ and holomorphic discrete series",
+      "Right derivatives and bump convolution for smooth functions on U(p,q)",
+      "Integrals of densities over unitary groups and over the flag variety of `K_ℂ`",
+      "Flensted-Jensen's integral, analyticity of c_λ and its Casimir eigenvalue",
+      "First properties of c_λ and its K-types",
+      "Decay, tail bounds and the L² model of the discrete series coefficient c_λ"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean",
+       "lines": 433,
+       "declarations": 51
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean",
+       "lines": 508,
+       "declarations": 32
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean",
+       "lines": 794,
+       "declarations": 48
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/FlenstedJensen/CasimirEigenfunction.lean",
+       "lines": 848,
+       "declarations": 40
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/FlenstedJensen/PsiKTypes.lean",
+       "lines": 495,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/FlenstedJensen/SquareIntegrability.lean",
+       "lines": 955,
+       "declarations": 50
+      }
+     ],
+     "lines": 4033,
+     "declarations": 240,
+     "theorems": 142,
+     "spine_files": 1
+    },
+    {
+     "position": 66,
+     "id": "G091",
+     "folder": "src/Lib/DiscreteSeries/Haar",
+     "role": "Lib (background): DiscreteSeries: Discrete series of U(p,q) / Haar: Haar measure on unitary groups",
+     "titles": [
+      "Cayley chart and an explicit Haar measure on the unitary group U(J)",
+      "Coordinates for the Gram map",
+      "The polar formula for the Gram map on bases",
+      "Haar measure on U(J): U(n) has mass one, covering bounds for norm balls",
+      "The fibre measure of the Gram map"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/DiscreteSeries/Haar/CayleyChart.lean",
+       "lines": 797,
+       "declarations": 47
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Haar/GramCoordinates.lean",
+       "lines": 446,
+       "declarations": 45
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Haar/GramPolar.lean",
+       "lines": 427,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Haar/TotalMass.lean",
+       "lines": 482,
+       "declarations": 22
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Haar/GramFibre.lean",
+       "lines": 377,
+       "declarations": 16
+      }
+     ],
+     "lines": 2529,
+     "declarations": 148,
+     "theorems": 106,
+     "spine_files": 0
+    },
+    {
+     "position": 67,
+     "id": "G092",
+     "folder": "src/Lib/DiscreteSeries",
+     "role": "Lib (background): DiscreteSeries: Discrete series of U(p,q) / Holomorphic: Holomorphic discrete series and holomorphic forms; Rigidity: Rigidity of highest vectors in the discrete series",
+     "titles": [
+      "Maximal compact subgroup, block diagonal matrices and equivariance of minors",
+      "Exponentials in U(diag ε) and holomorphic extension of coefficients of highest vectors",
+      "The holomorphic model function and discrete series coefficients in the holomorphic chamber",
+      "The peaks of a bounded holomorphic form lie away from the cusps",
+      "gl_n-modules, unitary representations of U(J) and a Casimir bound on K-highest vectors",
+      "K-highest vectors, norm bounds, Casimir growth on the filtration, and analytic vectors",
+      "The idempotent e_λ, the operator π(e_λ), and rigidity of highest vectors of type Λ"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/DiscreteSeries/Holomorphic/MaximalCompactMinors.lean",
+       "lines": 312,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean",
+       "lines": 777,
+       "declarations": 30
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean",
+       "lines": 698,
+       "declarations": 25
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean",
+       "lines": 621,
+       "declarations": 24
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean",
+       "lines": 462,
+       "declarations": 36
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean",
+       "lines": 937,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean",
+       "lines": 623,
+       "declarations": 18
+      }
+     ],
+     "lines": 4430,
+     "declarations": 182,
+     "theorems": 122,
+     "spine_files": 0
+    },
+    {
+     "position": 68,
+     "id": "G093",
+     "folder": "src/Lib/DiscreteSeries/Theta",
+     "role": "Lib (background): DiscreteSeries: Discrete series of U(p,q) / Theta: Local theta correspondence for unitary dual pairs",
+     "titles": [
+      "Fock space oscillator actions, joint harmonics and Fischer decomposition",
+      "The block rule for corresponding parameters",
+      "Weights of matched pairs and uniqueness of joint harmonics in Fock space",
+      "The Casimir elements of an oscillator pair",
+      "Existence of joint harmonics, Howe's argument and the local theta correspondence"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/DiscreteSeries/Theta/FockDualPair.lean",
+       "lines": 722,
+       "declarations": 53
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Theta/BlockRule.lean",
+       "lines": 452,
+       "declarations": 29
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean",
+       "lines": 669,
+       "declarations": 29
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Theta/CasimirComparison.lean",
+       "lines": 451,
+       "declarations": 29
+      },
+      {
+       "path": "src/Lib/DiscreteSeries/Theta/LocalCorrespondence.lean",
+       "lines": 804,
+       "declarations": 28
+      }
+     ],
+     "lines": 3098,
+     "declarations": 168,
+     "theorems": 109,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "CM",
+   "title": "CM: Complex multiplication",
+   "read_first": false,
+   "units_count": 3,
+   "lines": 8818,
+   "declarations": 581,
+   "units": [
+    {
+     "position": 69,
+     "id": "G070",
+     "folder": "src/Lib/CM",
+     "role": "Lib (background): CM: Complex multiplication",
+     "titles": [
+      "Kronecker's first limit formula",
+      "CM lattices as multiples of fractional ideals, and good reduction of CM curves",
+      "Galois conjugates of CM curves: conjugate sections, isogenies and translates of θ",
+      "Finitely many CM lattices",
+      "Odd class number, ζ_K = ζ·L(s, χ), theta functions with CM and Chowla–Selberg"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/CM/KroneckerLimit.lean",
+       "lines": 396,
+       "declarations": 24
+      },
+      {
+       "path": "src/Lib/CM/GoodReduction.lean",
+       "lines": 820,
+       "declarations": 48
+      },
+      {
+       "path": "src/Lib/CM/ConjugateCurve.lean",
+       "lines": 764,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/CM/FiniteLattices.lean",
+       "lines": 189,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/CM/ChowlaSelberg.lean",
+       "lines": 757,
+       "declarations": 19
+      }
+     ],
+     "lines": 2926,
+     "declarations": 131,
+     "theorems": 0,
+     "spine_files": 1
+    },
+    {
+     "position": 70,
+     "id": "G071",
+     "folder": "src/Lib/CM",
+     "role": "Lib (background): CM: Complex multiplication / FormalGroup: The formal group of a CM curve; Integrality: Integrality of expansions of theta functions",
+     "titles": [
+      "Integral series rings 𝔬[[T]], congruence parts of power series, a functional equation",
+      "Notation at a prime, and elements of prime-power norm at split primes",
+      "The inseparable degree",
+      "The formal parameter",
+      "Doubling formulas for θ and σ and the quartic forms of doubling",
+      "Integrality of values of sections at torsion points",
+      "The integrality principle in one variable"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/CM/FormalGroup/IntegralParameter.lean",
+       "lines": 659,
+       "declarations": 51
+      },
+      {
+       "path": "src/Lib/CM/FormalGroup/PrimeNotation.lean",
+       "lines": 406,
+       "declarations": 51
+      },
+      {
+       "path": "src/Lib/CM/FormalGroup/InseparableDegree.lean",
+       "lines": 389,
+       "declarations": 25
+      },
+      {
+       "path": "src/Lib/CM/FormalGroup/FormalParameter.lean",
+       "lines": 318,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/CM/Integrality/Doubling.lean",
+       "lines": 364,
+       "declarations": 24
+      },
+      {
+       "path": "src/Lib/CM/Integrality/TorsionValues.lean",
+       "lines": 439,
+       "declarations": 42
+      },
+      {
+       "path": "src/Lib/CM/Integrality/IntegralSections.lean",
+       "lines": 537,
+       "declarations": 37
+      }
+     ],
+     "lines": 3112,
+     "declarations": 246,
+     "theorems": 0,
+     "spine_files": 1
+    },
+    {
+     "position": 71,
+     "id": "G072",
+     "folder": "src/Lib/CM",
+     "role": "Lib (background): CM: Complex multiplication / Integrality: Integrality of expansions of theta functions; Sigma: Sigma, theta and Weierstrass functions of lattices",
+     "titles": [
+      "Isogenies and translates act integrally on expansions",
+      "The logarithm of the theta function of a CM lattice and the integral group law",
+      "Sigma and Weierstrass functions, lattice invariants and lattices with complex multiplication",
+      "Theta functions of a CM elliptic curve: Weierstrass equation and spanning monomials"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/CM/Integrality/IsogenyIntegrality.lean",
+       "lines": 166,
+       "declarations": 6
+      },
+      {
+       "path": "src/Lib/CM/Integrality/LogTheta.lean",
+       "lines": 705,
+       "declarations": 51
+      },
+      {
+       "path": "src/Lib/CM/Sigma/Basic.lean",
+       "lines": 971,
+       "declarations": 82
+      },
+      {
+       "path": "src/Lib/CM/Sigma/ThetaSections.lean",
+       "lines": 938,
+       "declarations": 65
+      }
+     ],
+     "lines": 2780,
+     "declarations": 204,
+     "theorems": 1,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "GLn",
+   "title": "GLn: Polynomial representations of GL(n)",
+   "read_first": false,
+   "units_count": 2,
+   "lines": 8353,
+   "declarations": 418,
+   "units": [
+    {
+     "position": 72,
+     "id": "G094",
+     "folder": "src/Lib/GLn",
+     "role": "Lib (background): GLn: Polynomial representations of GL(n) / SchurModule: Schur modules and representations of GL(n)",
+     "titles": [
+      "Branching from GL(n+1) to GL(n) × GL(1): the branching vector and the norm bound",
+      "Branching from GL(n+1) to GL(n) × GL(1): integral equivariant branching maps",
+      "Duality of integral GL(n) representations, mixed weights and the Cartan product",
+      "Schur modules: semi-invariants, minors, Fock pairing, Schur and Gram matrices",
+      "A basis of minor products for Borel semi-invariants over any ring, by induction on rows"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/GLn/Branching/NormBound.lean",
+       "lines": 713,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/GLn/Branching/IntegralMap.lean",
+       "lines": 525,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/GLn/Dual.lean",
+       "lines": 1151,
+       "declarations": 49
+      },
+      {
+       "path": "src/Lib/GLn/SchurModule/Basic.lean",
+       "lines": 770,
+       "declarations": 83
+      },
+      {
+       "path": "src/Lib/GLn/SchurModule/MinorBasis.lean",
+       "lines": 883,
+       "declarations": 33
+      }
+     ],
+     "lines": 4042,
+     "declarations": 208,
+     "theorems": 0,
+     "spine_files": 1
+    },
+    {
+     "position": 73,
+     "id": "G095",
+     "folder": "src/Lib/GLn/SchurModule",
+     "role": "Lib (background): GLn: Polynomial representations of GL(n) / SchurModule: Schur modules and representations of GL(n)",
+     "titles": [
+      "Schur matrices, the standard basis of ∇, its weights and the highest vector",
+      "The Weyl module inside the tensors of its diagram",
+      "The Weyl kernel and its Gram matrix: the hook number bound, positivity, Schur's lemma",
+      "Fock pairing, Hermitian norm and Cartan products for the Gram matrix of the Weyl kernel",
+      "Fillings whose columns begin with the leading rows",
+      "Algebraic representations of GL(n) on unitary groups: Schur orthogonality",
+      "Irreducibility under U(n)^Φ, polarisation and averaging of determinant polynomials",
+      "Norm bound for Schur matrices and basic facts on the weight representations"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/GLn/SchurModule/SchurMatrix.lean",
+       "lines": 1014,
+       "declarations": 46
+      },
+      {
+       "path": "src/Lib/GLn/SchurModule/TensorModel.lean",
+       "lines": 345,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/GLn/SchurModule/WeylKernel.lean",
+       "lines": 693,
+       "declarations": 37
+      },
+      {
+       "path": "src/Lib/GLn/SchurModule/GramMatrix.lean",
+       "lines": 716,
+       "declarations": 34
+      },
+      {
+       "path": "src/Lib/GLn/SchurModule/LeadingRows.lean",
+       "lines": 502,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/GLn/SchurModule/SchurOrthogonality.lean",
+       "lines": 334,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/GLn/SchurModule/Polarisation.lean",
+       "lines": 329,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/GLn/SchurModule/SchurNorm.lean",
+       "lines": 378,
+       "declarations": 14
+      }
+     ],
+     "lines": 4311,
+     "declarations": 210,
+     "theorems": 2,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "LocalGL",
+   "title": "LocalGL: GL(n) over finite and local fields",
+   "read_first": false,
+   "units_count": 3,
+   "lines": 9565,
+   "declarations": 413,
+   "units": [
+    {
+     "position": 74,
+     "id": "G110",
+     "folder": "src/Lib/LocalGL",
+     "role": "Lib (background): LocalGL: GL(n) over finite and local fields / Green: Green's characters of general linear groups over finite fields",
+     "titles": [
+      "Chains of roots of the Hecke polynomial of a spherical vector",
+      "Hall algebra of class functions: induction product, Mackey formula, Frobenius reciprocity",
+      "Cuspidal class functions on GL_n over a finite field: μ, supports, values, inner products",
+      "Green's characters of GL_n over a finite field: θ_x, τ_P, labels and their degrees",
+      "Label characters Ξ_c: orthonormality, central idempotents and twisting by χ∘det"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/LocalGL/SphericalChainLemma.lean",
+       "lines": 627,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/LocalGL/Green/HallAlgebra.lean",
+       "lines": 1115,
+       "declarations": 71
+      },
+      {
+       "path": "src/Lib/LocalGL/Green/CuspidalFunctions.lean",
+       "lines": 741,
+       "declarations": 22
+      },
+      {
+       "path": "src/Lib/LocalGL/Green/TauFunctions.lean",
+       "lines": 803,
+       "declarations": 44
+      },
+      {
+       "path": "src/Lib/LocalGL/Green/LabelCharacters.lean",
+       "lines": 663,
+       "declarations": 25
+      }
+     ],
+     "lines": 3949,
+     "declarations": 181,
+     "theorems": 4,
+     "spine_files": 0
+    },
+    {
+     "position": 75,
+     "id": "G111",
+     "folder": "src/Lib/LocalGL/Iwahori",
+     "role": "Lib (background): LocalGL: GL(n) over finite and local fields / Iwahori: Iwahori subgroups, Hecke operators and exponents",
+     "titles": [
+      "Parahoric and pro-p Iwahori subgroups of GL_n over a local field and U_t operators",
+      "Quadratic relation and injectivity of U_t at pro-p Iwahori level",
+      "Iwahori degrees, partial Hecke sums and Satake's formula",
+      "Sorted exponents at pro-p Iwahori level",
+      "Exponents that survive on spherical vectors, and a Hecke operator on parahoric eigenvectors"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/LocalGL/Iwahori/ParahoricStructure.lean",
+       "lines": 816,
+       "declarations": 53
+      },
+      {
+       "path": "src/Lib/LocalGL/Iwahori/QuadraticRelation.lean",
+       "lines": 476,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/LocalGL/Iwahori/HeckeDegrees.lean",
+       "lines": 655,
+       "declarations": 29
+      },
+      {
+       "path": "src/Lib/LocalGL/Iwahori/SortedExponents.lean",
+       "lines": 918,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/LocalGL/Iwahori/SphericalExponents.lean",
+       "lines": 639,
+       "declarations": 25
+      }
+     ],
+     "lines": 3504,
+     "declarations": 153,
+     "theorems": 1,
+     "spine_files": 1
+    },
+    {
+     "position": 76,
+     "id": "G112",
+     "folder": "src/Lib/LocalGL/Shintani",
+     "role": "Lib (background): LocalGL: GL(n) over finite and local fields / Shintani: Shintani descent and lifting over finite fields",
+     "titles": [
+      "Root choices in a coset, induction, and extension of invariant characters",
+      "Descent of class functions along a coset and lifts from GL_n(k') ⋊ Gal(k'/k)",
+      "Shintani lifting of Green's characters along extensions of prime degree"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/LocalGL/Shintani/CosetRootChoice.lean",
+       "lines": 539,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/LocalGL/Shintani/CosetDescent.lean",
+       "lines": 829,
+       "declarations": 37
+      },
+      {
+       "path": "src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean",
+       "lines": 744,
+       "declarations": 19
+      }
+     ],
+     "lines": 2112,
+     "declarations": 79,
+     "theorems": 1,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "General",
+   "title": "General: General lemmas",
+   "read_first": false,
+   "units_count": 9,
+   "lines": 28299,
+   "declarations": 1794,
+   "units": [
+    {
+     "position": 77,
+     "id": "G101",
+     "folder": "src/Lib/General",
+     "role": "Lib (background): General: General lemmas / Algebra: Commutative algebra, cohomology and p-adic algebra",
+     "titles": [
+      "The q-binomial theorem, fibre sums, and Schur polynomials in the coefficients",
+      "Open subgroups, a tube lemma, and procyclic images of ℓ-adic characters",
+      "Absolutely integrally closed rings and their stability properties; Frobenius powers",
+      "Adic completeness: p-adic tools, extension by continuity, topological bases",
+      "Power series with prime power exponents, congruences and convergent sums",
+      "Higman's criterion, dévissage and multiplicative functions on finite modules (Cartan map)",
+      "Long exact sequences, four and five lemmas, and Ext with disjoint unions and products",
+      "Multivariate polynomials: cost of vanishing, homogenization, Nullstellensatz, Hensel",
+      "Sums of residues at simple real poles",
+      "Flat base change in functor cohomology, and the base change adjunction for algebras"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/General/Combinatorics.lean",
+       "lines": 416,
+       "declarations": 15
+      },
+      {
+       "path": "src/Lib/General/Topology.lean",
+       "lines": 178,
+       "declarations": 11
+      },
+      {
+       "path": "src/Lib/General/Algebra/AbsIntegrallyClosed.lean",
+       "lines": 155,
+       "declarations": 13
+      },
+      {
+       "path": "src/Lib/General/Algebra/AdicCompletion.lean",
+       "lines": 771,
+       "declarations": 67
+      },
+      {
+       "path": "src/Lib/General/Algebra/SeriesCongruences.lean",
+       "lines": 395,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/General/Algebra/CartanMap.lean",
+       "lines": 640,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/General/Algebra/LongExactSequences.lean",
+       "lines": 569,
+       "declarations": 34
+      },
+      {
+       "path": "src/Lib/General/Algebra/MultivariatePolynomials.lean",
+       "lines": 440,
+       "declarations": 14
+      },
+      {
+       "path": "src/Lib/General/Algebra/ResidueSums.lean",
+       "lines": 113,
+       "declarations": 6
+      },
+      {
+       "path": "src/Lib/General/Algebra/CohomologyBaseChange.lean",
+       "lines": 305,
+       "declarations": 21
+      }
+     ],
+     "lines": 3982,
+     "declarations": 238,
+     "theorems": 3,
+     "spine_files": 1
+    },
+    {
+     "position": 78,
+     "id": "G102",
+     "folder": "src/Lib/General/Algebra",
+     "role": "Lib (background): General: General lemmas / Algebra: Commutative algebra, cohomology and p-adic algebra",
+     "titles": [
+      "Integral power series over ℂ_p: jets, the chain rule and the exponential",
+      "Perfect algebras, étale algebras over perfect rings, and constant Laurent polynomials",
+      "Relations, relative lengths and Fitting ideals for Selmer group estimates",
+      "A matrix of relations with small block determinant valuation",
+      "Integrality of exponentials, logarithms and roots of power series",
+      "Maximal minors and lengths",
+      "Level moduli, residue data as Schwartz–Bruhat functions, and descent in positive degree"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/General/Algebra/IntegralPowerSeries.lean",
+       "lines": 285,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/General/Algebra/PerfectAlgebras.lean",
+       "lines": 541,
+       "declarations": 30
+      },
+      {
+       "path": "src/Lib/General/Algebra/FittingIdealsAndLengths.lean",
+       "lines": 720,
+       "declarations": 49
+      },
+      {
+       "path": "src/Lib/General/Algebra/BlockFittingBound.lean",
+       "lines": 181,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/General/Algebra/SeriesBounds.lean",
+       "lines": 426,
+       "declarations": 22
+      },
+      {
+       "path": "src/Lib/General/Algebra/SharpMinors.lean",
+       "lines": 275,
+       "declarations": 15
+      },
+      {
+       "path": "src/Lib/General/Algebra/LevelModulus.lean",
+       "lines": 392,
+       "declarations": 16
+      }
+     ],
+     "lines": 2820,
+     "declarations": 159,
+     "theorems": 1,
+     "spine_files": 0
+    },
+    {
+     "position": 79,
+     "id": "G103",
+     "folder": "src/Lib/General",
+     "role": "Lib (background): General: General lemmas / Analysis: Real and complex analysis; Geometry: Schemes through points, line bundles and charts",
+     "titles": [
+      "Orthogonality, Fourier inversion and matrix Gauss sums over a finite ring",
+      "Matrix norm estimates, the Ostrowski–Taussky inequality, and the complex Gaussian integral",
+      "Fourier inversion for periodic functions and decay of Fourier transforms",
+      "Strong operator integrals, analyticity of parameter integrals, and Hua's integral bound",
+      "Packing bounds for separated points and Sobolev trace inequalities",
+      "Circle means, Taylor series at zero, a power bound, and smooth matrix operations",
+      "Line bundles on schemes via ring-valued points: descent and the Picard group"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/General/Analysis/FiniteFourier.lean",
+       "lines": 260,
+       "declarations": 13
+      },
+      {
+       "path": "src/Lib/General/Analysis/GaussianIntegral.lean",
+       "lines": 236,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/General/Analysis/FourierTransforms.lean",
+       "lines": 346,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/General/Analysis/HolomorphicIntegrals.lean",
+       "lines": 691,
+       "declarations": 32
+      },
+      {
+       "path": "src/Lib/General/Analysis/PackingAndSobolev.lean",
+       "lines": 261,
+       "declarations": 6
+      },
+      {
+       "path": "src/Lib/General/Analysis/MeanValueAndTaylor.lean",
+       "lines": 268,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/General/Geometry/LineBundles.lean",
+       "lines": 1001,
+       "declarations": 101
+      }
+     ],
+     "lines": 3063,
+     "declarations": 204,
+     "theorems": 2,
+     "spine_files": 0
+    },
+    {
+     "position": 80,
+     "id": "G104",
+     "folder": "src/Lib/General/Geometry",
+     "role": "Lib (background): General: General lemmas / Geometry: Schemes through points, line bundles and charts",
+     "titles": [
+      "Projective space, linear systems and projective embeddings, with Segre and Veronese",
+      "Dense families of complex points: reduced closures, separation of maps, and arcs",
+      "Geometric points, specialisation, separating products and integral abelian varieties",
+      "Functors of points on algebras: open subfunctors, étale charts, atlases, charted schemes",
+      "Functors of points of proper schemes: closed loci, atlases and descent of relations",
+      "Absolute Frobenius, Serre's theorem on sections of powers, and projective embeddings"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/General/Geometry/ProjectiveSpace.lean",
+       "lines": 866,
+       "declarations": 58
+      },
+      {
+       "path": "src/Lib/General/Geometry/DenseComplexPoints.lean",
+       "lines": 431,
+       "declarations": 17
+      },
+      {
+       "path": "src/Lib/General/Geometry/GeometricPoints.lean",
+       "lines": 498,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/General/Geometry/EtaleCharts.lean",
+       "lines": 1061,
+       "declarations": 73
+      },
+      {
+       "path": "src/Lib/General/Geometry/PointsOfProperSchemes.lean",
+       "lines": 550,
+       "declarations": 20
+      },
+      {
+       "path": "src/Lib/General/Geometry/SerreTheorem.lean",
+       "lines": 409,
+       "declarations": 17
+      }
+     ],
+     "lines": 3815,
+     "declarations": 206,
+     "theorems": 0,
+     "spine_files": 0
+    },
+    {
+     "position": 81,
+     "id": "G105",
+     "folder": "src/Lib/General",
+     "role": "Lib (background): General: General lemmas / Geometry: Schemes through points, line bundles and charts; Groups: Matrix groups, characters and group algebras",
+     "titles": [
+      "Complex points over countable rings, Zariski generic members and Galois coverings",
+      "Smoothness near an arc from an immersive generic family and a bound on the tangent space",
+      "Integral, congruence and unitary matrix groups over a ring, with their topology",
+      "The index of a product of subgroups is the product of the indices",
+      "Block triangular groups, unipotent Bessel groups, Levi and parahoric subgroups",
+      "ℚ/ℤ, characters of profinite groups, and extension of homomorphisms"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/General/Geometry/GaloisCovers.lean",
+       "lines": 835,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/General/Geometry/SmoothnessCriterion.lean",
+       "lines": 462,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/General/Groups/CongruenceSubgroups.lean",
+       "lines": 481,
+       "declarations": 67
+      },
+      {
+       "path": "src/Lib/General/Groups/IndexOfProduct.lean",
+       "lines": 25,
+       "declarations": 1
+      },
+      {
+       "path": "src/Lib/General/Groups/BesselGroups.lean",
+       "lines": 307,
+       "declarations": 41
+      },
+      {
+       "path": "src/Lib/General/Groups/ProfiniteCharacters.lean",
+       "lines": 413,
+       "declarations": 33
+      }
+     ],
+     "lines": 2523,
+     "declarations": 191,
+     "theorems": 2,
+     "spine_files": 0
+    },
+    {
+     "position": 82,
+     "id": "G106",
+     "folder": "src/Lib/General",
+     "role": "Lib (background): General: General lemmas / Groups: Matrix groups, characters and group algebras; LinearAlgebra: Linear algebra and matrix analysis",
+     "titles": [
+      "Characters of finite groups: averages, virtual characters and central projections",
+      "Chains of linear maps, tensor products of their data, and separation by forms",
+      "Eigenvalues: traces of powers, common eigenvectors, Amitsur's theorem, Sylvester's law",
+      "Determinants of positive semidefinite matrices, principal minors and hermitian involutions",
+      "Integral matrices over subrings: Smith normal form, Gelfand's condition and lattices"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/General/Groups/CharacterTheory.lean",
+       "lines": 847,
+       "declarations": 68
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/TensorChains.lean",
+       "lines": 311,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/Eigenvalues.lean",
+       "lines": 785,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/HermitianMatrices.lean",
+       "lines": 396,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/IntegralLattices.lean",
+       "lines": 838,
+       "declarations": 66
+      }
+     ],
+     "lines": 3177,
+     "declarations": 222,
+     "theorems": 21,
+     "spine_files": 0
+    },
+    {
+     "position": 83,
+     "id": "G107",
+     "folder": "src/Lib/General/LinearAlgebra",
+     "role": "Lib (background): General: General lemmas / LinearAlgebra: Linear algebra and matrix analysis",
+     "titles": [
+      "Matrices near the identity: Jacobi's formula and norm estimates",
+      "Products of principal minors, Fischer's inequality and the Cauchy–Binet formula",
+      "Gram determinants",
+      "Minors, polynomials of matrices and twisted norms",
+      "The unipotent radical attached to an idempotent matrix",
+      "Hermite forms over valuation pairs and integral matrices over valued fields",
+      "Auerbach's lemma, ultrametric matrix bounds and Gram norms",
+      "Rows and columns of integral matrices, primitive matrices and the law of partners",
+      "Gram–Schmidt, tight frames, polar decomposition in U(p,q), forms representing one",
+      "Extending columns, block matrices and block embeddings"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean",
+       "lines": 405,
+       "declarations": 37
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/MinorProducts.lean",
+       "lines": 471,
+       "declarations": 28
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/GramDeterminant.lean",
+       "lines": 139,
+       "declarations": 7
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/MatrixPolynomials.lean",
+       "lines": 225,
+       "declarations": 14
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/IdempotentRadical.lean",
+       "lines": 186,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/HermiteForm.lean",
+       "lines": 251,
+       "declarations": 9
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/MatrixNormBounds.lean",
+       "lines": 162,
+       "declarations": 5
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/PartnerAlgebra.lean",
+       "lines": 372,
+       "declarations": 26
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/PolarDecomposition.lean",
+       "lines": 241,
+       "declarations": 11
+      },
+      {
+       "path": "src/Lib/General/LinearAlgebra/BlockEmbeddings.lean",
+       "lines": 407,
+       "declarations": 28
+      }
+     ],
+     "lines": 2859,
+     "declarations": 181,
+     "theorems": 27,
+     "spine_files": 0
+    },
+    {
+     "position": 84,
+     "id": "G108",
+     "folder": "src/Lib/General",
+     "role": "Lib (background): General: General lemmas / Measure: Measure theory, Haar measures and integration; NumberTheory: Number fields, local fields, adeles and lattices",
+     "titles": [
+      "Measures below a fibre measure",
+      "Fubini and convolution lemmas; idempotent kernels",
+      "Uniqueness of Haar measure, integrals over subgroups and Gaussian normalisation of volumes",
+      "Product measures, layer cake bounds, cocompact subgroups and L² bounds of integral operators",
+      "Pushforward of Haar measures, the modulus of GL_n and the generalised index",
+      "Measures on hermitian quadrics: existence and uniqueness of disintegrations",
+      "Frobenius orbits of roots over finite fields and residue fields at self-conjugate places",
+      "Embeddings, differents and the maximal real subfield of a CM field",
+      "The imaginary quadratic field ℚ(√−d): characters, Frobenius and splitting of primes",
+      "Principal ideal powers, S-units and a class number bound"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/General/Measure/FibreMeasure.lean",
+       "lines": 235,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/General/Measure/IdempotentKernel.lean",
+       "lines": 225,
+       "declarations": 18
+      },
+      {
+       "path": "src/Lib/General/Measure/HaarNormalisation.lean",
+       "lines": 227,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/General/Measure/IntegralOperators.lean",
+       "lines": 450,
+       "declarations": 23
+      },
+      {
+       "path": "src/Lib/General/Measure/HaarModulus.lean",
+       "lines": 491,
+       "declarations": 31
+      },
+      {
+       "path": "src/Lib/General/Measure/QuadricDisintegration.lean",
+       "lines": 649,
+       "declarations": 47
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/FrobeniusOrbits.lean",
+       "lines": 269,
+       "declarations": 16
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean",
+       "lines": 276,
+       "declarations": 21
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean",
+       "lines": 588,
+       "declarations": 54
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/SUnitsAndClassNumber.lean",
+       "lines": 280,
+       "declarations": 10
+      }
+     ],
+     "lines": 3690,
+     "declarations": 244,
+     "theorems": 12,
+     "spine_files": 0
+    },
+    {
+     "position": 85,
+     "id": "G109",
+     "folder": "src/Lib/General/NumberTheory",
+     "role": "Lib (background): General: General lemmas / NumberTheory: Number fields, local fields, adeles and lattices",
+     "titles": [
+      "Criteria for CM fields",
+      "Coefficient rings of ℓ-adic lattices, and length versus cardinality of modules",
+      "Lattice indices, primitive matrices, Jacobi's identity and covolumes of fundamental domains",
+      "Algebraicity from ℓ-adic bounds, roots of unity as limits, and the ℓ-adic valuation",
+      "The Gauss valuation of a polynomial over the ring of integers of ℚ̄_ℓ",
+      "Coefficient rings with a large residue field",
+      "Coefficient rings inside the ring of all integral elements"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/General/NumberTheory/CMFields.lean",
+       "lines": 212,
+       "declarations": 12
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/CoefficientRings.lean",
+       "lines": 214,
+       "declarations": 19
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/LatticeCovolumes.lean",
+       "lines": 801,
+       "declarations": 29
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/PadicLimitsValuation.lean",
+       "lines": 369,
+       "declarations": 29
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/GaussValuation.lean",
+       "lines": 507,
+       "declarations": 46
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/LargeResidueField.lean",
+       "lines": 163,
+       "declarations": 6
+      },
+      {
+       "path": "src/Lib/General/NumberTheory/CoefficientInclusion.lean",
+       "lines": 104,
+       "declarations": 8
+      }
+     ],
+     "lines": 2370,
+     "declarations": 149,
+     "theorems": 2,
+     "spine_files": 0
+    }
+   ]
+  },
+  {
+   "theory": "Base settings",
+   "title": "Base settings",
+   "read_first": false,
+   "units_count": 1,
+   "lines": 94,
+   "declarations": 3,
+   "units": [
+    {
+     "position": 86,
+     "id": "G058",
+     "folder": "src/Lib",
+     "role": "Lib (background): Base settings",
+     "titles": [
+      "Speed settings",
+      "The adjoint of a matrix for the Hermitian dot product"
+     ],
+     "files": [
+      {
+       "path": "src/Lib/Speed.lean",
+       "lines": 77,
+       "declarations": 2
+      },
+      {
+       "path": "src/Lib/Base.lean",
+       "lines": 17,
+       "declarations": 1
+      }
+     ],
+     "lines": 94,
+     "declarations": 3,
+     "theorems": 0,
+     "spine_files": 0
+    }
+   ]
+  }
+ ]
+}

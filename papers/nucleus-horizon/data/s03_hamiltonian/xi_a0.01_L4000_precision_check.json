@@ -1,0 +1,11 @@
+{
+ "file": "xi_a0.01_L4000.json",
+ "nsteps": 1500,
+ "levels": [
+  {
+   "bits": 9000,
+   "worst_rel_radius": 0.0,
+   "max_rel_diff_to_stored_float": 5.818003935108596e-16
+  }
+ ]
+}

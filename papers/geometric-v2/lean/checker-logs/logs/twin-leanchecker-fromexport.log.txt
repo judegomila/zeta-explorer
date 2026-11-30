@@ -1,0 +1,16 @@
+LABEL twin-leanchecker-fromexport
+CWD /work/twin
+CMD leanchecker --from-export /checkers/exports/twin.ndjson
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T03:45:21Z
+----- output
+Lean default kernel accepts the solution
+----- end
+EXIT 0
+END 2026-11-30T04:26:28Z
+WALL_SECONDS 2466.9
+CGROUP_MEMORY_PEAK_BYTES 6641594368
+CGROUP_FINAL_anon 1200128
+CGROUP_FINAL_file 4096
+CPU_USAGE usage_usec 2458908145
+UNIT rh-twin-leanchecker-fromexport-1130034521 systemd_MemoryPeak=18522112

@@ -1,0 +1,7 @@
+grh-conleche|64|24|/work/grh-lean/grh|con-leche --verified --jobs=24 --progress=20000 /checkers/exports/grh.ndjson
+grh-conron|64|16|/work/grh-lean/grh|con-ron --verified --jobs=16 --progress=20000 /checkers/exports/grh.ndjson
+grh-leanchecker-fromexport|64|4|/work/grh-lean/grh|leanchecker --from-export /checkers/exports/grh.ndjson
+grh-leanchecker-permodule|64|24|/work/grh-lean/grh|bash /checkers/permod.sh leanchecker 12 4
+grh-paranoid-permodule|64|24|/work/grh-lean/grh|bash /checkers/permod.sh leanchecker-paranoid 12 4
+grh-lean4lean-permodule|64|24|/work/grh-lean/grh|bash /checkers/permod.sh lean4lean 12 4
+grh-leanchecker-fresh|64|4|/work/grh-lean/grh|lake env leanchecker --fresh -v Main

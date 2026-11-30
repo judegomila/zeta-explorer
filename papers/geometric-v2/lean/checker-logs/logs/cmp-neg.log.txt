@@ -1,0 +1,36 @@
+LABEL cmp-neg
+CWD /work/grh-lean/grh
+CMD lake env bash -c "LEAN_PATH=\$LEAN_PATH:/checkers/build lean --run /checkers/stmtcompare.lean ChallengeNeg Main -"
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T03:39:19Z
+----- output
+OK   riemannHypothesis: type in Main structurally equal to type in ChallengeNeg
+OK   riemannHypothesis: 5024 constants reachable from the statement, all identical in both modules
+OK   riemannHypothesis: 219974 constants reachable in Main (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO riemannHypothesis: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+FAIL riemannZeta_eq_zero_re: types differ
+OK   riemannZeta_eq_zero_re: 5022 constants reachable from the statement, all identical in both modules
+OK   riemannZeta_eq_zero_re: 219975 constants reachable in Main (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO riemannZeta_eq_zero_re: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+OK   LFunction_ne_zero_of_half_lt_re: type in Main structurally equal to type in ChallengeNeg
+OK   LFunction_ne_zero_of_half_lt_re: 5266 constants reachable from the statement, all identical in both modules
+OK   LFunction_ne_zero_of_half_lt_re: 219964 constants reachable in Main (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO LFunction_ne_zero_of_half_lt_re: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+OK   LFunction_eq_zero_re: type in Main structurally equal to type in ChallengeNeg
+OK   LFunction_eq_zero_re: 5260 constants reachable from the statement, all identical in both modules
+OK   LFunction_eq_zero_re: 219967 constants reachable in Main (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO LFunction_eq_zero_re: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+OK   LFunction_eq_zero_re_of_isPrimitive: type in Main structurally equal to type in ChallengeNeg
+OK   LFunction_eq_zero_re_of_isPrimitive: 5377 constants reachable from the statement, all identical in both modules
+OK   LFunction_eq_zero_re_of_isPrimitive: 219969 constants reachable in Main (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO LFunction_eq_zero_re_of_isPrimitive: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+STMTCOMPARE REJECT: Main against ChallengeNeg (namespace -)
+----- end
+EXIT 1
+END 2026-11-30T03:41:58Z
+WALL_SECONDS 159.0
+CGROUP_MEMORY_PEAK_BYTES 10291048448
+CGROUP_FINAL_anon 1196032
+CGROUP_FINAL_file 4096
+CPU_USAGE usage_usec 158113164
+UNIT rh-cmp-neg-1130033919 systemd_MemoryPeak=17305600

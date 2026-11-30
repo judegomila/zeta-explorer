@@ -1,0 +1,43 @@
+The script \rpath{checks/check_v2.py} (Python with mpmath, 45 digits; log in
+\rpath{checks/check_v2.log.txt}) runs $19$ checks; all pass. They are consistency checks of
+formulas and constants. None of them tests a statement about zeros, and none is evidence for
+the conclusion of \cref{thm:R}.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+statement&check ($d=7$, $q=3$ unless said otherwise)&difference\\
+\midrule
+\cref{lem:transform}: $\Gq(1)$ real&imaginary part of $\Gq[3](1)$, computed from Hurwitz zeta
+functions&$0$\\
+\cref{lem:transform}\ref{tr:formula}: $\mathcal D(s)=\Gq(s)+s/(\varphi(q)(s-1))$&Dirichlet
+series over $n\le10^{5}$ against $L$-functions, at $s=3$ and $s=2.5+1.7i$&$2.5\cdot10^{-11}$,
+$6.9\cdot10^{-9}$ (tails)\\
+\eqref{eq:M} against \eqref{eq:M1}&same points&$4.1\cdot10^{-12}$, $1.0\cdot10^{-9}$\\
+the constant $\cq$&$\Rq[3](10^{5})$ and $\Rq[1](10^{5})$ are small&$6.0\cdot10^{-5}$,
+$1.1\cdot10^{-4}$\\
+\cref{cor:ramp}&$A=5000$, $z=137.5$&$7\cdot10^{-43}$\\
+\eqref{eq:g-ladder}&$x=777.25$&$6\cdot10^{-43}$\\
+\cref{prop:remainder}&a model system: $\PhiE=(\Z/27)^{\times}$, $\qz=3$, $\#\Phia=9$,
+$\#\Phib=4$, $x=20$, $\xone=400$, $a=648000$&$9\cdot10^{-45}$\\
+pairing (e) of \cref{ssec:analogies}&$\Lambda(p^{e})(1-\chid(p^{e}))=2v(\pi_p)[e\in I_p]\log p$,
+seven primes, $e\le5$&$0$\\
+\cref{lem:transform}\ref{tr:poles}: residue&$(s-\rho)\cM(s)$ near the first zero
+$\rho=\tfrac12+8.0397\ldots i$ of $L(s,\chi_3)$ against $1/(\varphi(q)\rho(1-\rho))$&$1.4\cdot10^{-9}$\\
+\cref{lem:transform}\ref{tr:poles}: $s=1$&$\Gq(s)/s-\cq$ at $s=1+10^{-8}$&$1.6\cdot10^{-8}$\\
+$G$ of the earlier draft in remainder form&$X=1234.5$&$4\cdot10^{-42}$\\
+\cref{prop:sizes}\ref{sz:err}&ratio of the two sides at $\Lb=128$&$0.689\le1$\\
+\cref{lem:gram}\ref{gram:ii}&a random Gram matrix of size $5$&holds\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The model system in the check of \cref{prop:remainder} is not data of the development (its
+modulus is not a multiple of $18480$); it has the same combinatorics of places and weights
+and tests the algebra of the proof. The constants found are $\cq[3]=-1.20742416159\ldots$ and
+$\cq[1]=-1.56157997491\ldots$ for $d=7$.
+
+The statements of \cref{sec:subladder} have their own script,
+\rpath{notes/scripts/sub_ladder_checks.py} (Python with mpmath, $40$ digits; $14$ checks, none
+failed; log beside it), described at the end of that section. These statements are not
+formalised in Lean; the script is their only check beyond the text.

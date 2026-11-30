@@ -1,0 +1,209 @@
+{
+ "A1_local_gamma_is_bridge_ratio_at_zero_energy": {
+  "arch": "0.0",
+  "p2": "0.0",
+  "p101": "0.0",
+  "fin_is_chi": "1.147943701974890144500719274631099e-41",
+  "rational_at_w0": "0.0",
+  "global_S_at_zero": "2.33029617493774660131165501053983e-41"
+ },
+ "A1_S_factorisation": {
+  "S": "(0.9761500298664940987760594458736039 + 0.08522580931508768288993272206598489j)",
+  "err": "1.004450739228028876438129365302212e-41"
+ },
+ "A1_zero_thickness_phase": {
+  "err": "2.295887403949780289001438549262199e-41",
+  "mod_Gp2": "1.0",
+  "mod_Ginf": "1.0"
+ },
+ "A2_four_point_in_bridge_variables": {
+  "0.3,0.45": {
+   "A_inf": "17.01324496145593862182936",
+   "beta_sum_minus_gamma_product": "0.0",
+   "A_inf_minus_arch_bridge_product": "0.0",
+   "A_inf_times_fin_bridge_product_minus_1": "1.1479e-41",
+   "sum_thickness_minus_half": "0.0"
+  },
+  "(0.5 + 3.0j),(0.5 - 1.0j)": {
+   "A_inf": "(-1.576142918987018596040738 + 0.8179985292555499962645805j)",
+   "beta_sum_minus_gamma_product": "2.5669e-41",
+   "A_inf_minus_arch_bridge_product": "0.0",
+   "A_inf_times_fin_bridge_product_minus_1": "8.5098e-42",
+   "sum_thickness_minus_half": "0.0"
+  },
+  "2.5,-0.25": {
+   "A_inf": "-8.133245614022199231422392",
+   "beta_sum_minus_gamma_product": "0.0",
+   "A_inf_minus_arch_bridge_product": "0.0",
+   "A_inf_times_fin_bridge_product_minus_1": "0.0",
+   "sum_thickness_minus_half": "0.0"
+  }
+ },
+ "A3_S_euler_product_a_1p5": {
+  "S_exact": "(0.9069094977074976+0.42132548340675335j)",
+  "product": "(0.906909490733407+0.4213254984186927j)",
+  "err": "1.6552832492592724e-08",
+  "max_dev_local_modulus": "3.3306690738754696e-16",
+  "primes_below": 2000000
+ },
+ "V_vacuum": {
+  "ladder_sum_integer": "-1/12",
+  "ladder_sum_half_shifted": "1/24",
+  "sum_of_both": "-1/24",
+  "check_mp_zeta(-1)": "-0.083333333333333333333",
+  "check_mp_hurwitz(-1,1/2)": "0.041666666666666666667",
+  "check_2^s zeta(s) at -1": "-0.041666666666666666667",
+  "zero_point_per_field": {
+   "boson_integer": "-1/24",
+   "boson_half": "1/48",
+   "fermion_NS(half)": "-1/48",
+   "fermion_R(integer)": "1/24"
+  },
+  "combinations": {
+   "boson_int + boson_half (twin rails, both Bose)": "-1/48",
+   "boson_int + fermion_NS (superstring NS, per transverse dim)": "-1/16",
+   "boson_int + fermion_R (superstring R)": "0",
+   "bosonic string (24 x boson_int)": "-1",
+   "NS superstring (8 x)": "-1/2",
+   "twin Bose rails x 8": "-1/6",
+   "twin Bose rails x 24": "-1/2",
+   "twin Bose rails x 48": "-1",
+   "c=2 check: h_twist - c/24 = 1/16 - 2/24": "-1/48"
+  },
+  "cutoff_union_ladder_finite_part": {
+   "exp(-x)": "-0.041666614583385",
+   "exp(-x^2)": "-0.0416667708339534",
+   "limit": "-1/24"
+  }
+ },
+ "D_density": {
+  "primon_counts": [
+   {
+    "E": 5,
+    "states_floor_eE": 148,
+    "states/e^E": 0.9972161558646492,
+    "primes_pi(e^E)": 34,
+    "pi * E / e^E": 1.1454509898445295,
+    "pi / li(e^E)": 0.8460810508068359
+   },
+   {
+    "E": 8,
+    "states_floor_eE": 2980,
+    "states/e^E": 0.9996786311494853,
+    "primes_pi(e^E)": 429,
+    "pi * E / e^E": 1.1513077389614206,
+    "pi / li(e^E)": 0.9741589033767014
+   },
+   {
+    "E": 10,
+    "states_floor_eE": 22026,
+    "states/e^E": 0.9999788529484913,
+    "primes_pi(e^E)": 2466,
+    "pi * E / e^E": 1.1195622679428763,
+    "pi / li(e^E)": 0.9894756956556098
+   },
+   {
+    "E": 12,
+    "states_floor_eE": 162754,
+    "states/e^E": 0.9999951373535795,
+    "primes_pi(e^E)": 14912,
+    "pi * E / e^E": 1.0994699353539632,
+    "pi / li(e^E)": 0.9968225834685132
+   },
+   {
+    "E": 14,
+    "states_floor_eE": 1202604,
+    "states/e^E": 0.9999997637088271,
+    "primes_pi(e^E)": 93117,
+    "pi * E / e^E": 1.084012436314737,
+    "pi / li(e^E)": 0.9991897027881235
+   }
+  ],
+  "prime_zeta_log_singularity": {
+   "C": "-0.3157184520538900768510853",
+   "rows": [
+    [
+     "0.01",
+     "-0.30251870005591483127",
+     "0.0132"
+    ],
+    [
+     "0.0001",
+     "-0.31558520660014610799",
+     "0.00013325"
+    ],
+    [
+     "1.0e-8",
+     "-0.31571843872806744727",
+     "1.3326e-8"
+    ]
+   ]
+  },
+  "pole_of_zeta": [
+   [
+    "0.1",
+    "1.0584448464950809826",
+    "0.94410363852846373745"
+   ],
+   [
+    "0.01",
+    "1.0057794333849687249",
+    "0.99424654643270225728"
+   ],
+   [
+    "0.0001",
+    "1.0000577222946437629",
+    "0.99994228030892048796"
+   ]
+  ],
+  "string_vs_primon": [
+   {
+    "N": 10,
+    "E=8pi sqrt N": "79.4767061264",
+    "log d(N)^2": "40.5516101542035",
+    "log d(N)^2 / E": "0.5102326472",
+    "log d^2 - asymptotic": "-7.14705",
+    "asymptotic rho_closed(E)/e^E": "3.97887e-15",
+    "exact d^2 (dN/dE) / e^E": "3.1321e-18"
+   },
+   {
+    "N": 100,
+    "E=8pi sqrt N": "251.327412287",
+    "log d(N)^2": "185.98651661764",
+    "log d(N)^2 / E": "0.7400168367",
+    "log d^2 - asymptotic": "-2.477951",
+    "asymptotic rho_closed(E)/e^E": "3.97887e-28",
+    "exact d^2 (dN/dE) / e^E": "3.33887e-29"
+   },
+   {
+    "N": 1000,
+    "E=8pi sqrt N": "794.767061264",
+    "log d(N)^2": "700.009878383435",
+    "log d(N)^2 / E": "0.8807736411",
+    "log d^2 - asymptotic": "-0.80933943",
+    "asymptotic rho_closed(E)/e^E": "3.97887e-41",
+    "exact d^2 (dN/dE) / e^E": "1.7712e-41"
+   },
+   {
+    "N": 3000,
+    "E=8pi sqrt N": "1376.57693029",
+    "log d(N)^2": "1267.32748773773",
+    "log d(N)^2 / E": "0.9206368782",
+    "log d^2 - asymptotic": "-0.47033321",
+    "asymptotic rho_closed(E)/e^E": "2.49565e-47",
+    "exact d^2 (dN/dE) / e^E": "1.55927e-47"
+   }
+  ],
+  "d_first": [
+   1,
+   24,
+   324,
+   3200,
+   25650,
+   176256
+  ],
+  "laplace_checks": {
+   "int_1^inf e^(-vE)/E dE + log v + gamma (-> 0 as v -> 0)": "0.0099750555"
+  }
+ }
+}

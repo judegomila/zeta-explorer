@@ -1,0 +1,36 @@
+LABEL cmp-twin
+CWD /work/twin
+CMD lake env bash -c "LEAN_PATH=\$LEAN_PATH:/checkers/build lean --run /checkers/stmtcompare.lean ChallengeTwin TwinLadder TwinLadder"
+ENV LEAN_NUM_THREADS=4 stack=8192
+START 2026-11-30T03:36:49Z
+----- output
+OK   TwinLadder.riemannHypothesis: type in TwinLadder structurally equal to type in ChallengeTwin
+OK   TwinLadder.riemannHypothesis: 5024 constants reachable from the statement, all identical in both modules
+OK   TwinLadder.riemannHypothesis: 220050 constants reachable in TwinLadder (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO TwinLadder.riemannHypothesis: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+OK   TwinLadder.riemannZeta_eq_zero_re: type in TwinLadder structurally equal to type in ChallengeTwin
+OK   TwinLadder.riemannZeta_eq_zero_re: 5024 constants reachable from the statement, all identical in both modules
+OK   TwinLadder.riemannZeta_eq_zero_re: 220051 constants reachable in TwinLadder (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO TwinLadder.riemannZeta_eq_zero_re: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+OK   TwinLadder.LFunction_ne_zero_of_half_lt_re: type in TwinLadder structurally equal to type in ChallengeTwin
+OK   TwinLadder.LFunction_ne_zero_of_half_lt_re: 5266 constants reachable from the statement, all identical in both modules
+OK   TwinLadder.LFunction_ne_zero_of_half_lt_re: 220040 constants reachable in TwinLadder (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO TwinLadder.LFunction_ne_zero_of_half_lt_re: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+OK   TwinLadder.LFunction_eq_zero_re: type in TwinLadder structurally equal to type in ChallengeTwin
+OK   TwinLadder.LFunction_eq_zero_re: 5260 constants reachable from the statement, all identical in both modules
+OK   TwinLadder.LFunction_eq_zero_re: 220044 constants reachable in TwinLadder (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO TwinLadder.LFunction_eq_zero_re: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+OK   TwinLadder.LFunction_eq_zero_re_of_isPrimitive: type in TwinLadder structurally equal to type in ChallengeTwin
+OK   TwinLadder.LFunction_eq_zero_re_of_isPrimitive: 5377 constants reachable from the statement, all identical in both modules
+OK   TwinLadder.LFunction_eq_zero_re_of_isPrimitive: 220046 constants reachable in TwinLadder (types and values); axioms #[propext, Classical.choice, Quot.sound]
+INFO TwinLadder.LFunction_eq_zero_re_of_isPrimitive: axioms of the challenge constant #[propext, sorryAx, Classical.choice, Quot.sound]
+STMTCOMPARE ACCEPT: TwinLadder against ChallengeTwin (namespace TwinLadder)
+----- end
+EXIT 0
+END 2026-11-30T03:39:16Z
+WALL_SECONDS 146.9
+CGROUP_MEMORY_PEAK_BYTES 10296254464
+CGROUP_FINAL_anon 1200128
+CGROUP_FINAL_file 8581120
+CPU_USAGE usage_usec 146684913
+UNIT rh-cmp-twin-1130033649 systemd_MemoryPeak=17543168

@@ -1,0 +1,1008 @@
+% The deduction of the zero-free half-plane from Theorems A, B, C of grh-lean, in standard notation.
+% Companion note to the paper in the parent folder. Version of 1 December 2026.
+% Build (from this folder, pdfLaTeX):
+%   latexmk -pdf -outdir=build -jobname=Deduction_From_ABC_Standard_Notation main.tex
+%   cp build/Deduction_From_ABC_Standard_Notation.pdf ../Deduction_From_ABC_Standard_Notation.pdf
+% then remove build/.  The files ../sections/v2-verification.tex and ../sections/v2-related-short.tex
+% are read if they exist.
+\documentclass[10pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\tolerance=1800
+\emergencystretch=3em
+\hfuzz=0.6pt
+\allowdisplaybreaks[1]
+\setlist{nosep}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{import}{Import}
+\newtheorem{classical}{Classical fact}
+\renewcommand{\theclassical}{C\arabic{classical}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\usepackage{etoolbox}
+\AtBeginEnvironment{lemma}{\crefalias{theorem}{lemma}}
+\AtBeginEnvironment{proposition}{\crefalias{theorem}{proposition}}
+\AtBeginEnvironment{corollary}{\crefalias{theorem}{corollary}}
+\AtBeginEnvironment{definition}{\crefalias{theorem}{definition}}
+\AtBeginEnvironment{remark}{\crefalias{theorem}{remark}}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{import}{Import}{Imports}
+\crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{equation}{}{}
+
+% Lean names: typewriter, breakable after / . _ :
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\/\do\_\do\:\do\.}
+\makeatother
+\DeclareUrlCommand\rpath{\def\UrlFont{\normalfont\ttfamily}}
+\DeclareUrlCommand\leanurl{\def\UrlFont{\normalfont\ttfamily}}
+\newcommand{\leanmath}[1]{\text{\leanurl{#1}}}
+\DeclareRobustCommand{\lean}{\ifmmode\expandafter\leanmath\else\expandafter\leanurl\fi}
+\newcommand{\leanx}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\tsub}[1]{\textsubscript{\textnormal{\texttt{#1}}}}
+% the line that ties a statement to its machine-checked declaration
+\newcommand{\Lean}{\par\smallskip\noindent\textsc{Lean:} }
+\newcommand{\grhcommit}{72fead10}
+% M. Rubinstein's outline: the sections that prove the same deduction by hand
+\newcommand{\rubinsteinsections}{Sections 3, 9 and 10}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Res}{\operatorname{Res}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\chid}{\chi_{d}}
+\newcommand{\lam}[1][q]{\lambda_{d,#1}}
+\newcommand{\Rq}[1][q]{R_{d,#1}}
+\newcommand{\cq}[1][q]{c_{d,#1}}
+\newcommand{\Gq}[1][q]{\cG_{d,#1}}
+\newcommand{\Lent}{L^{\circ}}
+\newcommand{\qz}{q_{0}}
+\newcommand{\xone}{x_{1}}
+\newcommand{\Lb}{\ell}
+\newcommand{\Phia}{\Phi_{a}}
+\newcommand{\Phib}{\Phi_{b}}
+\newcommand{\hmain}{h_{\mathrm{main}}}
+\newcommand{\remn}{\mathrm{rem}}
+\newcommand{\dimT}{d_{T}}
+\newcommand{\dram}{d_{\mathrm{ram}}}
+\newcommand{\errunit}{u}
+\newcommand{\loss}{\mathrm{loss}}
+\newcommand{\nP}[1]{\mathfrak{p}_{#1}}
+\newcommand{\Gbar}{\overline{G}}
+\newcommand{\Th}{\Theta_{1}}
+\newcommand{\nsq}[2]{\norm{#1}_{#2}^{2}}
+\newcommand{\sfin}{s_{\mathrm{fin}}}
+\newcommand{\smain}{s_{\mathrm{main}}}
+\newcommand{\wt}{\kappa}
+\newcommand{\Vr}{V_{\mathrm{ram}}}
+\newcommand{\Vri}{V_{\mathrm{ram}}^{\mathrm{int}}}
+
+\title[The deduction of the zero-free half-plane from Theorems A, B, C of grh-lean]{The deduction
+of the zero-free half-plane from Theorems A, B, C of \texttt{grh-lean}, in standard notation}
+\author[J.~Gomila]{Jude Gomila}
+\thanks{1 December 2026; not refereed. Use of AI: this note, the Lean package it refers to and the
+comparison of each statement with its Lean declaration were prepared by an AI system (Claude,
+Anthropic) under the author's direction; no person has checked the note. The Lean development
+\texttt{grh-lean} is by L.~Sernau and colleagues at Anthropic, with Claude, after L.~Alp\"oge; it
+is not the author's work, and the author claims no part in it.}
+\date{1 December 2026}
+\subjclass[2020]{Primary 11M26; Secondary 11M06, 11M20, 11N13}
+\keywords{Dirichlet $L$-functions, Landau's lemma, prime number theorem for arithmetic
+progressions, formal verification}
+\hypersetup{pdftitle={The deduction of the zero-free half-plane from Theorems A, B, C of grh-lean,
+in standard notation},pdfauthor={Jude Gomila}}
+
+\begin{document}
+
+\begin{abstract}
+The Lean~4 development \texttt{grh-lean} (L.~Sernau and colleagues at Anthropic, with Claude,
+after L.~Alp\"oge) contains three theorems on automorphic forms on unitary groups, called
+Theorems A, B and C, and deduces from them that no Dirichlet $L$-function vanishes in
+$\Re s>1/2$. This note writes out that deduction in the notation of analytic number theory.
+The three theorems and five further statements of the development are quoted with their Lean
+names and are not proved; from them the note proves the main inequality, an identity for the
+remainder of a weighted sum over prime powers in a residue class, a one-sided bound
+$R_{d,q_0}(y)\le y^{-1/2+\varepsilon}$ for that remainder, a criterion of Landau's type for a
+Laplace transform bounded on one side, and the passage to the zeros. Every numbered statement
+with a proof carries the name of a declaration of the Lean package \texttt{TwinLadder}, compiled
+against \texttt{grh-lean} at commit \texttt{\grhcommit}, in which that statement is
+machine-checked; the two places where the Lean form is narrower than the printed form are
+marked. The note contains no mathematics beyond that of the paper \cite{twinladder}, of which it is a
+restatement, and it does not state in its own voice that the Riemann Hypothesis is proved.
+\end{abstract}
+
+\maketitle
+
+\section{Status and plan}\label{sec:status}
+
+\emph{What is proved here.} Statements of the form: \emph{if the eight Imports of
+\cref{sec:imports} hold, then \dots}. The Imports are statements of named declarations of the
+readable edition of \texttt{grh-lean} \cite{grhlean} (folder \texttt{grh/}, commit
+\texttt{\grhcommit}). They are theorems of that development; for the formalisation they were
+compiled, and their proofs were not read. Beside them the note uses four textbook facts on
+Dirichlet $L$-functions (\cref{ssec:classical}). The conclusions, \cref{thm:R} and
+\cref{cor:line,cor:zeta}, are given under the Imports. The note does not assert them in its own
+voice, and it is not a proof of them independent of \texttt{grh-lean}: the conclusion of
+\cref{thm:R} is already the type of a declaration of the development, and whoever trusts the
+development has it without this note.
+
+\emph{What ``Lean:'' after a statement means.} The declaration named there belongs to the
+package \texttt{TwinLadder} (folder \rpath{lean/} beside the paper \cite{twinladder}; eleven files of proofs with
+$2{,}226$ lines and $103$ declarations, no \texttt{sorry}, no axiom beyond \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}); the Lean kernel accepted a declaration with the statement printed here,
+from the Imports, and the package does not import the files of \texttt{grh-lean} in which the
+development carries out the same deduction. The correspondence between a printed statement and
+its declaration was established by reading the Lean text, hypothesis by hypothesis; for the five
+final statements it is checked by Lean. The names of the package use the vocabulary of the paper
+\cite{twinladder}; here they serve as identifiers only, and Appendix~\ref{app:dictionary} translates. An
+acceptance by a proof checker says that the proof terms type-check for the statements as written
+in Lean; it does not replace a reading of the mathematics. No human referee has read
+\texttt{grh-lean}, the package or this note.
+
+\IfFileExists{../sections/v2-verification.tex}{\emph{Verification record.}
+\input{../sections/v2-verification}}{}
+
+\emph{Edition note.} \texttt{grh-lean} has a readable and a compact edition at the same commit. Their
+final statements are identical; their intermediate statements differ in names, grouping and constants.
+This note follows the readable edition: the main inequality has the right side $f\,a\,(\log b)^{5}$
+(compact edition: $(\log b)^{2}\cdot\mathrm{budget}$), Theorem~B has $\log(1+2b^{2})$ (compact:
+$\log(1+b^{2})$), Theorem~A is two theorems (compact: one lemma), and the one-sided bound has the exponent
+$-1/2+\varepsilon$ for every $\varepsilon>0$ (compact: $8\varepsilon+1/2-1$ for $0<\varepsilon<1/100$). A
+reader who comes from an exposition of the compact edition will find statements of a different shape; the
+list of differences, read in both editions, is in Appendix~C of \cite{twinladder}.
+
+\emph{Plan.} \Cref{sec:notation} fixes notation. \Cref{sec:imports} states the Imports.
+\Cref{sec:main} proves the main inequality from Theorems A, B, C; \cref{sec:onesided} the
+remainder identity and the one-sided bound; \cref{sec:landau} the criterion of Landau's type;
+\cref{sec:zeros} the passage to the zeros.
+
+\emph{Related expositions.}
+\IfFileExists{../sections/v2-related-short.tex}{\input{../sections/v2-related-short}}{The same
+deduction is proved by hand, in a few pages and in a different organisation, in M.~O.~Rubinstein's
+outline \cite{RubinsteinOutline} (\rubinsteinsections); the difference of the present text is that
+each step is tied to a declaration compiled against \texttt{grh-lean}.}
+
+\section{Notation}\label{sec:notation}
+
+Logarithms are natural; $\pos{t}=\max(t,0)$; $\varphi$ is Euler's function and $\Lambda$ the von
+Mangoldt function. For a Dirichlet character $\chi$, the function $\Lent(s,\chi)$ is $L(s,\chi)$
+if $\chi$ is not principal and $(s-1)L(s,\chi)$ if $\chi$ is principal; it is entire and not
+identically zero (\lean{New.entireL}). A meromorphic function on $\C$ is holomorphic outside a
+discrete set, its poles.
+
+\begin{definition}[weights and remainder]\label{def:remainder}
+Let $d$ be a prime, $\chid$ the Legendre symbol modulo $d$, and $q\ge1$ a natural number.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $\lam(n)=\Lambda(n)(1-\chid(n))$ if $n\equiv1$ modulo $q$, and $\lam(n)=0$ otherwise. So
+$0\le\lam\le2\Lambda$, and $\lam[q](n)=\lam[1](n)\mathbf 1_{n\equiv1\,(q)}$.
+\item For $s\in\C$,
+\[\Gq(s)=\frac1{\varphi(q)}\Bigl(\sum_{\psi\bmod q}\Bigl(\frac{\Lent(\cdot,\psi\chid)'}{\Lent(\cdot,\psi\chid)}(s)
+-\frac{\Lent(\cdot,\psi)'}{\Lent(\cdot,\psi)}(s)\Bigr)-1\Bigr),\qquad\cq=\Re\Gq(1),\]
+the sum over all Dirichlet characters $\psi$ modulo $q$, with $\psi\chid$ the product character
+modulo $qd$.
+\item For real $x>0$, the \emph{remainder} is
+\[\Rq(x)=\sum_{1\le n\le x}\lam(n)\Bigl(\frac1n-\frac1x\Bigr)-\frac{\log x}{\varphi(q)}-\cq .\]
+\end{enumerate}
+These are \lean{New.lambdaKResidueClass}, \lean{New.logDerivMean} and \lean{New.primeRemainder}
+(\rpath{New/Reduction/Zeros/PrimeError.lean}).
+\end{definition}
+
+For $d$ odd and prime to $q$, the sum in (iii) is a Riesz mean of the prime powers $n\equiv1$
+modulo $q$ at which $\chid\ne1$, the term $\log x/\varphi(q)$ is its main term, and $\Rq$ is the
+remainder in the prime number theorem for this weighted sum (Import~\ref{imp:6} says that it
+tends to $0$).
+
+\begin{definition}[twisted lattice, covolume, index]\label{def:twisted}
+These are the notions of \rpath{New/Reduction/Lattices/TwistedLattice.lean}, needed to state
+Imports~\ref{imp:1}--\ref{imp:4}. A \emph{twisted lattice} $\mathsf L$ on a complex vector space
+$V$ comprises, among further items, a complex inner product space $S_1$ with a linear map
+$\Th\colon V\to S_1$, a linear map $\mathrm{coord}\colon S_1\to\C^{I}$ for a finite set $I$, and a
+symmetric positive definite matrix $\Gamma\in\Q^{I\times I}$ with
+$\langle\varphi,\varphi'\rangle=\overline{\mathrm{coord}(\varphi)}^{\,t}\,\Gamma\,\mathrm{coord}(\varphi')$.
+For $v\in V$ and a ring automorphism $\sigma$ of $\C$ (not assumed continuous) put
+$v^{\sigma}=\sigma\circ\mathrm{coord}(\Th v)\in\C^{I}$ and
+$\nsq{\Th v}{\sigma}=\Re\bigl(\overline{v^{\sigma}}^{\,t}\,\Gamma\,v^{\sigma}\bigr)$.
+A finite family $y=(y_i)_{i\le n}$ in $V$ \emph{has covolume at most $c$} if for every $\sigma$
+the determinant of $\bigl(\overline{y_i^{\sigma}}^{\,t}\,\Gamma\,y_k^{\sigma}\bigr)_{i,k}$ has
+absolute value at most $e^{c}$ (\lean{CovolumeLe}). The family \emph{has index at most $\delta$}
+(\lean{IndexLe}) if there is $e\colon\N\to\R_{\ge0}$ with $\sum_{l\in U}e(l)\log l\le\delta$ for
+every finite set $U$ of primes, such that for every prime $l$ and every isomorphism
+$\iota\colon\C\cong\overline{\Q}_l$ some $n\times n$ matrix $w$ with entries in
+$\cO_\iota=\{z:\abs{\iota z}_l\le1\}$ has $l^{-e(l)}\le\abs{\iota(\det w)}_l$ and makes every
+$\sum_kw_{ik}y_k$ integral at $\iota$; integrality is defined through further lattices of
+$\mathsf L$. Of the index the deduction uses only: if $y$ has index at most $\delta$ and
+$\delta\le\delta'$, it has index at most $\delta'$ (\lean{New.TwistedLattice.IndexLe.mono}).
+\end{definition}
+
+\begin{definition}[parameters and data]\label{def:data}
+\emph{Parameters} $P$ (\lean{New.Parameters}) are a natural number $\qz$ with $18480\mid\qz$ and
+a prime $d$ with $\qz\mid2(d+1)$ and $\qz\nmid d+1$. Equivalently: $\qz\ge1$, $18480\mid\qz$ and
+$d$ is a prime with $d\equiv\qz/2-1$ modulo $\qz$; then $d\equiv7$ modulo $8$, and $d$ is prime
+to $\qz$. For parameters $P$, \emph{data} $D$ are a term of the structure \lean{New.Data}
+($42$ fields). The deduction uses the following fields and derived quantities, and no others.
+\begin{enumerate}[label=\textup{(D\arabic*)},leftmargin=2.8em]
+\item\label{D:scales} Reals \leanx{logX}, \leanx{logX\tsub{1}}, \leanx{logB} whose exponentials
+$x=e^{\leanx{logX}}$, $\xone=e^{\leanx{logX\tsub{1}}}$, $b=e^{\Lb}$, $\Lb=\leanx{logB}$, are the natural
+numbers \leanx{natX}, \leanx{natX\tsub{1}}, \leanx{natB}; and $a=\leanx{natX}\cdot\leanx{natB}$.
+\item\label{D:m} A natural number $m$ with $\sqrt x\le m\le2\sqrt x$ (field \leanx{m\_mem}).
+\item\label{D:places} A finite group $\Phi$ of order $f$ (the infinite places of a CM field, with
+the group structure of a Galois group); a homomorphism from $\Phi$ to $(\Z/\qz)^{\times}$, the
+\emph{class}; the set $\Phia$ of the elements of class $1$; a subset $\Phib\subseteq\Phi$; for every integer $\nu$ an element
+$[\nu]\in\Phi$; a natural number $t_D$ with $t_D\le\#\Phib\cdot\Lb$ (field
+\leanx{towerDeg\_le\_card\_bPlaces\_mul}); and a function $\wt\colon\Phi\to\N$, the \emph{weight}.
+\item\label{D:sums} For real $y$ and $\tau\in\Phi$,
+$\sfin(y,\tau)=\sum_{1\le\nu\le a}\lam[1](\nu)\,\pos{y/\nu-\wt([-\nu]\cdot\tau)}$
+(\lean{primeSum}); $\smain=a\bigl(\log a-\frac1f\sum_{\tau\in\Phi}\log\wt(\tau)+\cq[1]\bigr)$
+(\lean{mainPrimeSum}); and the \emph{total remainder}
+$\remn=\sum_{\tau\in\Phia}\bigl(\sfin(a,\tau)-\smain\bigr)$ (\lean{totalRemainder}). Here
+$\lam[1]$, $\cq[1]$ are formed with the prime $d$ of $P$.
+\item\label{D:opaque} Objects whose definitions are not reproduced: a real number $\hmain$
+(\lean{mainAmount}); a complex vector space $\Vr$ of dimension $\dram$
+(\lean{ramifiedSourceForms}) with a subset $\Vri$ (\lean{integralRamified}); a complex vector
+space $V_T$ (\lean{targetForms}) of dimension $\dimT$; a finite group $\Gbar$
+(\lean{chosenGL}) and for $\gamma\in\Gbar$ a $\C$-linear map $\nP\gamma\colon\Vr\to V_T$
+(\lean{normalizedPoincare}); and a twisted lattice on $V_T$ (\lean{targetLattice}), whose map
+$\Th$ is a chain of $m$ theta lifts; they are described in the reader's edition \cite{readers}. Used: linearity, and
+Imports~\ref{J8:main} to~\ref{J8:fin}.
+\end{enumerate}
+We write $\errunit=f\,a\,\Lb^{3}$ (\lean{errorUnit}) and $\loss=f\,a\,\Lb^{4}$.
+\end{definition}
+
+\subsection{Classical facts}\label{ssec:classical}
+Cited from \cite{Davenport}; the formal proofs use the versions in Mathlib and in the library of
+\texttt{grh-lean}.
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=2.8em]
+\item\label{C1} For a Dirichlet character $\chi$ modulo $N$: (i) for $\Re s>1$, $L(s,\chi)\ne0$
+and $-L'/L(s,\chi)=\sum_n\Lambda(n)\chi(n)n^{-s}$; (ii) $\Lent(\cdot,\chi)$ is entire, and
+$\Lent(1,\chi)\ne0$ for principal $\chi$; (iii) $\overline{L(\bar s,\chi)}=L(s,\bar\chi)$; (iv) if
+$\psi$ modulo $N'$ is induced by $\chi$, $N\mid N'$, then
+$L(s,\psi)=L(s,\chi)\prod_{p\mid N'}(1-\chi(p)p^{-s})$; (v) orthogonality:
+$\varphi(q)^{-1}\sum_{\psi\bmod q}\psi(n)=\mathbf 1_{n\equiv1\,(q)}$.
+\item\label{C2} $L(1,\chi)\ne0$ for non-principal $\chi$ (Dirichlet).
+\item\label{C3} $\sum_{n\le N}\Lambda(n)\le C_0N$ for $N\ge1$ (Chebyshev); in Mathlib with
+$C_0=\log4+4$.
+\item\label{C4} (i) For primitive $\chi$ and $0<\Re s<1$: $L(s,\chi)=0$ implies
+$L(1-s,\bar\chi)=0$. (ii) $\zeta(0)=-1/2$; if $\zeta(s)=0$, $s\ne1$ and
+$s\notin\{0,-2,-4,\dots\}$, then $\zeta(1-s)=0$.
+\end{enumerate}
+
+\section{The Imports}\label{sec:imports}
+
+All names are in the namespace \lean{New}; $P$ denotes parameters and $D$ data for $P$, with the
+notation of \cref{def:data}. Each statement was compared with the Lean text at commit
+\texttt{\grhcommit}; the Lean text itself is printed in Appendix~A of \cite{twinladder}.
+
+\begin{import}[Theorem A(a): short integral forms span]\label{imp:1}
+\lean{New.Data.span_short_integralRamified_eq_top}, \rpath{New/Reduction/ShortAndEnough.lean}.
+The $\C$-span of the set of all $\phi\in\Vri$ such that, for all $\gamma\in\Gbar$ and all ring
+automorphisms $\sigma$ of $\C$,
+\[\nsq{\Th(\nP\gamma\phi)}{\sigma}\le\exp\bigl(\hmain-m\cdot\remn+f\,a\,\Lb^{4}\bigr),\]
+is $\Vr$. \textup{(}In Lean the left side is the squared norm at $\sigma$ of a form; by
+Import~\textup{\ref{J8:norm}} it is the quantity of \cref{def:twisted} for the target
+lattice.\textup{)}
+\end{import}
+
+\begin{import}[Theorem A(b): the index]\label{imp:2}
+\lean{New.Data.indexLe_normalizedPoincare}, same file. Let $\mathcal G\subseteq\Gbar$ be a
+finite set and $y_1,\dots,y_n\in V_T$. If for every $i$ there is $\gamma\in\mathcal G$ with
+$y_i\in\nP\gamma(\Vri)$, then $y$ has index at most $\#\mathcal G\cdot\dram\cdot(2\errunit)$ in
+the target lattice.
+\end{import}
+
+\begin{import}[Theorem B: enough forms]\label{imp:3}
+\lean{New.Data.enough_forms}, same file. $0<\dimT$, and there is a finite set
+$\mathcal G\subseteq\Gbar$ with
+\[\#\mathcal G\cdot\dram\le5\,\dimT\log(1+2b^{2})\qquad\text{and}\qquad
+(1-4/b^{2})\,\dimT\le\dim_{\C}\sum_{\gamma\in\mathcal G}\range(\nP\gamma).\]
+\end{import}
+
+\begin{import}[Theorem C: integral forms are long]\label{imp:4}
+\lean{New.Data.integral_forms_long}, \rpath{New/Determinant/Twist/LongForms.lean}. Let
+$y_1,\dots,y_n\in V_T$ and $\delta,c\in\R$. If $y$ is linearly independent over $\C$,
+$(1-4/b^{2})\,\dimT\le n$, $y$ has index at most $\delta$ and $y$ has covolume at most $c$ in the
+target lattice, then
+\[\dimT\cdot\bigl(\hmain-3\,f\,a\,\Lb^{4}\bigr)\le c+2\,\delta .\]
+\end{import}
+
+\begin{import}[existence of data]\label{imp:5}
+\lean{New.eventually_exists_data}, \rpath{New/Reduction/Data/Existence.lean}. Let $P$ be
+parameters and $0<\varepsilon<1/100$. For all sufficiently large natural numbers $x$ there
+exist data $D$ for $P$ with $\leanx{natX}=x$, $x^{\varepsilon/6}-1\le\leanx{logX\tsub{1}}$ and
+$x^{\varepsilon}\le\Lb\le x^{\varepsilon}+1$. \textup{(}The Lean statement has four further
+clauses, on \leanx{natX\tsub{1}}, \leanx{natB}, $m$ and a field $r$; they are not used.\textup{)}
+\end{import}
+
+\begin{import}[prime number theorem for $\Rq$]\label{imp:6}
+\lean{New.eventually_abs_primeRemainder_le},
+\rpath{New/Reduction/Zeros/PrimeNumberTheorem.lean}. Let $d\ne2$ be a prime, $q\ge1$ prime to
+$d$, and $B$ a natural number. Then $\abs{\Rq(y)}\le(\log y)^{-B}$ for all sufficiently large
+real $y$.
+\end{import}
+
+\begin{import}[non-vanishing of quadratic twists in a box]\label{imp:7}
+\lean{New.exists_entireL_quadTwist_ne_zero}, \rpath{Lib/Analytic/QuadraticTwist.lean}. Let
+$N\ge1$, $\beta>1/2$ and $H$ be real, and $\alpha$ a unit of $\Z/N$. Suppose that every prime
+$d$ with $d\equiv\alpha$ modulo $N$ satisfies $d\bmod8=7$ and is prime to $N$. Then there is a
+prime $d\equiv\alpha$ modulo $N$ such that $\Lent(s,\xi\chid)\ne0$ for every Dirichlet character
+$\xi$ modulo $N$ and every $s$ with $\Re s\ge\beta$ and $\abs{\Im s}\le H$.
+\end{import}
+
+\begin{import}[lemmas on the data]\label{imp:8}
+For all $P$ and $D$ \textup{(}the items are cited below as \textup{8(a)} to \textup{8(j)):}
+\begin{enumerate}[label=\textup{(\alph*)},ref=\textup{8(\alph*)},leftmargin=2.2em]
+\item\label{J8:scales} \lean{Data.scale_inequalities}: $10^{12}c_P\le\log\Lb$,
+$100\log\Lb\le\leanx{logX}$, $10^{6}\,\leanx{logX}\le\leanx{logX\tsub{1}}$,
+$10^{6}\,\leanx{logX\tsub{1}}\le\Lb$, $6\log\leanx{logX\tsub{1}}\le\log\Lb$, with a real $c_P$
+depending on $P$ only;
+\item\label{J8:const} \lean{Data.le_constantBound}: $64\le c_P$ (and three further clauses, not used);
+\item\label{J8:a} \lean{Data.cast_a}: $a=x\cdot b$;
+\item\label{J8:weight} \lean{Data.cast_weight}: $\wt(\tau)=a/x$ for $\tau\in\Phib$ and
+$\wt(\tau)=a/\xone$ for $\tau\notin\Phib$;
+\item\label{J8:carda} \lean{Data.card_aPlaces}: $\#\Phia=t_D$;
+\item\label{J8:f} \lean{Data.f_eq_card_aPlaces_mul}: $f=\#\Phia\cdot\varphi(\qz)$;
+\item\label{J8:count} \lean{Data.card_filter_mem_bPlaces}: for every natural number $\nu$, the
+number of $\tau\in\Phia$ with $[-\nu]\cdot\tau\in\Phib$ is $\#\Phib$ if $\nu\equiv1$ modulo
+$\qz$, and $0$ otherwise;
+\item\label{J8:main} \lean{Data.mainAmount_nonneg}: $0\le\hmain$;
+\item\label{J8:norm} \lean{Data.normSqAt_targetLattice}: for $y\in V_T$, the quantity
+$\nsq{\Th y}{\sigma}$ of \cref{def:twisted} for the target lattice is the squared norm at
+$\sigma$ of the form $\Th y$;
+\item\label{J8:fin} $V_T$ has finite dimension (an instance of the development, in
+\rpath{New/UpperBound/Objects/Rows.lean}).
+\end{enumerate}
+Files: \rpath{New/Reduction/Data/Magnitudes.lean} \textup{(a)--(d)},
+\rpath{New/Reduction/PrimeSums.lean} \textup{(e)--(h)},
+\rpath{New/Reduction/IntegralTargetForms.lean} \textup{(i)}.
+\end{import}
+
+The formal proofs reference, beside the Imports, thirteen further theorems of \texttt{grh-lean}
+that are classical or immediate: the monotonicity of the index, $0\le\lam\le2\Lambda$, and
+\ref{C1}, \ref{C2} for the function $\Lent$, which Mathlib does not state in this form. They are
+listed in Section~4.4 of \cite{twinladder}.
+
+\section{The main inequality}\label{sec:main}
+
+\begin{lemma}[Hadamard's inequality]\label{lem:hadamard}
+\textup{(i)} For a positive semidefinite Hermitian matrix $M\in\C^{n\times n}$:
+$0\le\det M\le\prod_iM_{ii}$. \textup{(ii)} Let $\mathsf L$ be a twisted lattice on $V$,
+$z_1,\dots,z_n\in V$ and $h\in\R$ with $\nsq{\Th z_i}{\sigma}\le e^{h}$ for every $i$ and every
+ring automorphism $\sigma$ of $\C$. Then $z$ has covolume at most $n\,h$.
+\end{lemma}
+
+\begin{proof}
+(i) The eigenvalues of $M$ are $\ge0$, so $\det M\ge0$, and $M_{ii}=\bar e_i^{\,t}Me_i\ge0$. If
+some $M_{ii}=0$, then $Me_i=0$ (for positive semidefinite $M$, $\bar v^{\,t}Mv=0$ implies
+$Mv=0$), a column vanishes and $\det M=0$. Otherwise let $\Delta$ be diagonal with entries
+$M_{ii}^{-1/2}$. The matrix $\Delta M\Delta$ is positive semidefinite with diagonal entries $1$;
+its eigenvalues are $\ge0$ with sum $n$, so their product is at most $1$ by the inequality of
+the arithmetic and geometric means, that is $\det M\le\prod_iM_{ii}$.
+(ii) Fix $\sigma$ and put $M_{ik}=\overline{z_i^{\sigma}}^{\,t}\,\Gamma\,z_k^{\sigma}$. As $\Gamma$
+is real symmetric and positive definite, $M$ is Hermitian and positive semidefinite
+($\sum\bar c_ic_kM_{ik}=\bar w^{\,t}\Gamma w\ge0$ for $w=\sum c_kz_k^{\sigma}$), with diagonal
+entries $\nsq{\Th z_i}{\sigma}\le e^{h}$. By (i), $\abs{\det M}\le e^{nh}$.
+\end{proof}
+
+\Lean \textup{(ii)} is \lean{TwinLadder.covolumeLe_of_normSqAt_le'}, \rpath{TwinLadder/Gram.lean},
+as stated. \textup{(i)} is \lean{TwinLadder.hadamard}, same file, \textbf{in a narrower form}:
+$\abs{\det M}\le\prod_i\abs{M_{ii}}$, which is what (ii) uses. The inequality $0\le\det M$ is not
+formalised and is not used below.
+
+\begin{lemma}[sizes]\label{lem:sizes}
+Assume Imports~\textup{\ref{J8:scales}} to~\textup{\ref{J8:f}}. For all data $D$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item\label{sz:L} $\Lb\ge128$, $4/b^{2}\le1/2$ and $\log(1+2b^{2})\le3\Lb$;
+\item\label{sz:x} $x\ge1$, $a=xb>0$, $x\le a$ and $\xone\le a$;
+\item\label{sz:m} $m\ge\sqrt x>0$;
+\item\label{sz:places} $1\le\#\Phia\le\#\Phib\cdot\Lb$; in particular $\#\Phib\ge1$ and $f\ge1$;
+\item\label{sz:err} $\loss\ge0$, $\errunit\ge0$ and
+$2\bigl(4\,\loss+20\log(1+2b^{2})\cdot\errunit\bigr)\le f\,a\,\Lb^{5}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{sz:L} Mathlib's real logarithm is defined for all reals, with $\log t=\log\abs t$ and
+$\log0=0$, so positivity has to be shown first. By \ref{J8:scales}, \ref{J8:const},
+$\log\Lb\ge64\cdot10^{12}>0$; then $\leanx{logX}\ge100\log\Lb>0$,
+$\leanx{logX\tsub{1}}\ge10^{6}\,\leanx{logX}>0$ and $\Lb\ge10^{6}\,\leanx{logX\tsub{1}}>0$. So $\Lb>0$,
+$\log\Lb$ is the usual logarithm, and $\Lb\ge\exp(64\cdot10^{12})\ge128$. Then $b^{2}\ge8$, and
+$\log(1+2b^{2})\le\log(3b^{2})=\log3+2\Lb\le3\Lb$.
+\ref{sz:x} $x=e^{\leanx{logX}}\ge1$; $\xone\le b$ because $\leanx{logX\tsub{1}}\le\Lb$; $a=xb$ by
+\ref{J8:a}; and $b\ge1$, $x\ge1$ give $x\le xb$, $\xone\le b\le xb$.
+\ref{sz:m} is \cref{def:data}\ref{D:m}.
+\ref{sz:places} $\Phia$ contains the unit element. By \ref{J8:carda} and
+\cref{def:data}\ref{D:places}, $\#\Phia=t_D\le\#\Phib\cdot\Lb$; hence $\#\Phib>0$. By \ref{J8:f},
+$f=\#\Phia\varphi(\qz)\ge1$.
+\ref{sz:err} By \ref{sz:L},
+$2(4\loss+20\log(1+2b^{2})\errunit)\le2fa(4\Lb^{4}+60\Lb^{4})=128\,fa\,\Lb^{4}\le fa\,\Lb^{5}$.
+\end{proof}
+
+\Lean the $26$ declarations of the namespace \lean{TwinLadder.Sizes},
+\rpath{TwinLadder/Sizes.lean}; (v) is \lean{err_le}. There $\log(1+2b^{2})\le3\Lb$ is proved from
+$1+2b^{2}\le b^{3}$.
+
+\begin{proposition}[main inequality]\label{prop:star}
+Assume Imports~\textup{\ref{imp:1}--\ref{imp:4}} and~\textup{\ref{imp:8}}. For all parameters $P$
+and all data $D$:
+\[m\cdot\remn\le f\cdot a\cdot(\log b)^{5}.\]
+\end{proposition}
+
+\begin{proof}
+Put $\nu_0=\hmain-m\,\remn+\loss$ and $\delta_0=10\log(1+2b^{2})\cdot\errunit$.
+
+\emph{Step 1 (a family).} Theorem~B (Import~\ref{imp:3}) gives $\dimT>0$ and a finite set
+$\mathcal G\subseteq\Gbar$ with
+\begin{equation}\label{eq:B}
+\#\mathcal G\cdot\dram\le5\,\dimT\log(1+2b^{2}),\qquad(1-4/b^{2})\,\dimT\le\dim_{\C}W,\qquad
+W=\sum_{\gamma\in\mathcal G}\range(\nP\gamma)\subseteq V_T .
+\end{equation}
+Let $\mathcal S$ be the set of Theorem~A(a): the $\phi\in\Vri$ with
+$\nsq{\Th(\nP\gamma\phi)}{\sigma}\le e^{\nu_0}$ for all $\gamma\in\Gbar$ and all $\sigma$. By
+Import~\ref{imp:1}, $\Span_{\C}\mathcal S=\Vr$. Each $\nP\gamma$ is linear, so
+$\range(\nP\gamma)=\Span\nP\gamma(\mathcal S)$ and the set
+$\mathcal T=\bigcup_{\gamma\in\mathcal G}\nP\gamma(\mathcal S)$ spans $W$. As $V_T$ has finite
+dimension by \ref{J8:fin}, $\mathcal T$ contains a basis $y_1,\dots,y_n$ of $W$. Then $y$ is
+linearly independent, $n=\dim W$, and by \eqref{eq:B}
+\begin{equation}\label{eq:n}
+(1-4/b^{2})\,\dimT\le n\le\dimT .
+\end{equation}
+
+\emph{Step 2 (covolume, from above).} Each $y_i$ is $\nP\gamma\phi$ with $\gamma\in\mathcal G$,
+$\phi\in\mathcal S$, so $\nsq{\Th y_i}{\sigma}\le e^{\nu_0}$ for all $\sigma$. By
+\cref{lem:hadamard}(ii), $y$ has covolume at most $n\,\nu_0$.
+
+\emph{Step 3 (index, from above).} Each $y_i$ lies in $\nP\gamma(\Vri)$ for some
+$\gamma\in\mathcal G$. By Theorem~A(b) (Import~\ref{imp:2}), $y$ has index at most
+$\#\mathcal G\cdot\dram\cdot2\errunit$, which by \eqref{eq:B} and $\errunit\ge0$ is at most
+$5\,\dimT\log(1+2b^{2})\cdot2\errunit=\dimT\,\delta_0$. So $y$ has index at most $\dimT\,\delta_0$.
+
+\emph{Step 4 (from below).} Theorem~C (Import~\ref{imp:4}), whose hypotheses are the independence
+of $y$, \eqref{eq:n}, Step~3 and Step~2, gives
+\[\dimT\cdot(\hmain-3\,\loss)\le n\,(\hmain-m\,\remn+\loss)+2\,\dimT\,\delta_0 .\]
+
+\emph{Step 5 ($\hmain$ cancels).} Rearranged:
+$n\,m\,\remn\le n\,(\hmain+\loss)-\dimT\,\hmain+3\,\dimT\,\loss+2\,\dimT\,\delta_0$. By
+\ref{J8:main} and $\loss\ge0$, $\hmain+\loss\ge0$, so with $n\le\dimT$ the first term is at most
+$\dimT(\hmain+\loss)$. Hence
+\[n\,m\,\remn\le\dimT\cdot\mathrm{err},\qquad\mathrm{err}=4\,\loss+2\,\delta_0\ge0 .\]
+
+\emph{Step 6.} By \cref{lem:sizes}\ref{sz:L} and \eqref{eq:n}, $n\ge\dimT/2>0$, so
+$n\,m\,\remn\le2n\,\mathrm{err}$, and by \cref{lem:sizes}\ref{sz:err}
+$m\,\remn\le2\,\mathrm{err}=2(4\loss+20\log(1+2b^{2})\errunit)\le f\,a\,\Lb^{5}$.
+\end{proof}
+
+\Lean \lean{TwinLadder.main_inequality}, \rpath{TwinLadder/MainInequality.lean}; its statement is
+that of \lean{New.star_inequality} of the development, whose file is not imported.
+
+The number $\hmain$ is never evaluated: it bounds the covolume from above through Theorem~A(a)
+and Hadamard's inequality and from below through Theorem~C, and cancels to first order. The
+factor $m\ge\sqrt x$ multiplies $\remn$ and none of the error terms; this is the source of the
+exponent $-1/2$ in \cref{thm:onesided}.
+
+\section{The remainder identity and the one-sided bound}\label{sec:onesided}
+
+\begin{lemma}\label{lem:pospart}
+Let $d$ be a prime, $q\ge1$, $A$ a natural number and $z$ real with $0<z\le A$. Then
+\[\sum_{1\le n\le A}\lam(n)\,\pos{\frac An-\frac Az}=A\Bigl(\Rq(z)+\frac{\log z}{\varphi(q)}+\cq\Bigr).\]
+\end{lemma}
+
+\begin{proof}
+$\pos{A/n-A/z}$ equals $A(1/n-1/z)$ for $n\le z$ and $0$ for $n>z$, and every $n\le z$ has
+$n\le A$. So the left side is $A\sum_{n\le z}\lam(n)(1/n-1/z)$, which is the right side by
+\cref{def:remainder}(iii).
+\end{proof}
+
+\Lean \lean{TwinLadder.ramp_form}, \rpath{TwinLadder/Ladder.lean}.
+
+\begin{proposition}[remainder identity]\label{prop:remainder}
+Assume Imports~\textup{\ref{J8:scales}} to~\textup{\ref{J8:count}}. For all $P$ and $D$, with the
+remainders formed with the prime $d$ of $P$:
+\[\remn=a\Bigl(\#\Phib\cdot\bigl(\Rq[\qz](x)-\Rq[\qz](\xone)\bigr)+\#\Phia\cdot\Rq[1](\xone)\Bigr).\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (one $\nu$).} Fix $\nu\ge1$. By \ref{J8:weight} the weight is $a/x$ on $\Phib$ and
+$a/\xone$ elsewhere, so for every $\sigma\in\Phi$
+\[\pos{\tfrac a\nu-\wt(\sigma)}=\pos{\tfrac a\nu-\tfrac a\xone}+\mathbf 1_{\Phib}(\sigma)\,
+\Bigl(\pos{\tfrac a\nu-\tfrac ax}-\pos{\tfrac a\nu-\tfrac a\xone}\Bigr).\]
+Take $\sigma=[-\nu]\cdot\tau$, sum over $\tau\in\Phia$ using \ref{J8:count}, and multiply by
+$\lam[1](\nu)$; since $\lam[\qz](\nu)=\lam[1](\nu)\mathbf 1_{\nu\equiv1\,(\qz)}$,
+\[\sum_{\tau\in\Phia}\lam[1](\nu)\,\pos{\tfrac a\nu-\wt([-\nu]\cdot\tau)}=
+\#\Phia\,\lam[1](\nu)\,\pos{\tfrac a\nu-\tfrac a\xone}
++\#\Phib\,\lam[\qz](\nu)\Bigl(\pos{\tfrac a\nu-\tfrac ax}-\pos{\tfrac a\nu-\tfrac a\xone}\Bigr).\]
+
+\emph{Step 2.} Sum over $1\le\nu\le a$ and apply \cref{lem:pospart} with $A=a$ for
+$(q,z)=(1,\xone)$, $(\qz,x)$, $(\qz,\xone)$; $0<z\le a$ holds by \cref{lem:sizes}\ref{sz:x}, and
+$\log x=\leanx{logX}$, $\log\xone=\leanx{logX\tsub{1}}$. The constant $\cq[\qz]$ cancels between the
+points $x$ and $\xone$:
+\[\sum_{\tau\in\Phia}\sfin(a,\tau)=a\,\#\Phia\bigl(\Rq[1](\xone)+\log\xone+\cq[1]\bigr)
++a\,\#\Phib\Bigl(\Rq[\qz](x)-\Rq[\qz](\xone)+\frac{\log x-\log\xone}{\varphi(\qz)}\Bigr).\]
+
+\emph{Step 3.} By \ref{J8:weight},
+$\sum_{\tau\in\Phi}\log\wt(\tau)=f(\log a-\log\xone)-\#\Phib(\log x-\log\xone)$. Hence
+$\smain=a\bigl(\log\xone+\#\Phib(\log x-\log\xone)/f+\cq[1]\bigr)$, and by \ref{J8:f}
+\[\#\Phia\cdot\smain=a\,\#\Phia\bigl(\log\xone+\cq[1]\bigr)+a\,\#\Phib\,\frac{\log x-\log\xone}{\varphi(\qz)} .\]
+
+\emph{Step 4.} $\remn=\sum_{\tau\in\Phia}\sfin(a,\tau)-\#\Phia\cdot\smain$; subtract Step~3 from
+Step~2.
+\end{proof}
+
+\Lean \lean{TwinLadder.totalRemainder_eq'}, \rpath{TwinLadder/Remainder.lean} (Steps 1 to 3:
+\lean{one_rung}, \lean{sum_aPlaces_primeSum'}, \lean{sum_log_weight'},
+\lean{card_aPlaces_mul_mainPrimeSum'}); the statement is that of \lean{New.Data.totalRemainder_eq}.
+
+\begin{proposition}[one datum]\label{prop:onedatum}
+Assume Imports~\textup{\ref{imp:1}--\ref{imp:4}} and~\textup{\ref{imp:8}}. For all $P$ and $D$:
+\[\Rq[\qz](x)\le\frac{\varphi(\qz)\,(\log b)^{6}}{m}+\abs{\Rq[\qz](\xone)}+\log b\cdot\abs{\Rq[1](\xone)} .\]
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:sizes}, $a>0$, $m>0$, $\#\Phib>0$ and $\#\Phia/\#\Phib\le\Lb$. By
+\cref{prop:remainder},
+\[\Rq[\qz](x)=\frac{\remn}{a\,\#\Phib}+\Rq[\qz](\xone)-\frac{\#\Phia}{\#\Phib}\,\Rq[1](\xone).\]
+By \cref{prop:star} and $f=\#\Phia\varphi(\qz)$, the first term is at most
+$\varphi(\qz)(\#\Phia/\#\Phib)\Lb^{5}/m\le\varphi(\qz)\Lb^{6}/m$; the last is at most
+$\Lb\,\abs{\Rq[1](\xone)}$.
+\end{proof}
+
+\Lean \lean{TwinLadder.one_datum}, \rpath{TwinLadder/OneSided.lean}.
+
+\begin{lemma}[from integers to reals]\label{lem:floor}
+Assume \ref{C3}. Let $d$ be a prime, $q\ge1$, $y\ge2$ real and $N=\floor y$. Then
+$\Rq(y)-\Rq(N)\le2C_0/y$.
+\end{lemma}
+
+\begin{proof}
+Both sums run over $n\le N$, so
+$\Rq(y)-\Rq(N)=\bigl(\frac1N-\frac1y\bigr)\sum_{n\le N}\lam(n)-\frac{\log y-\log N}{\varphi(q)}
+\le\frac{y-N}{Ny}\cdot2\sum_{n\le N}\Lambda(n)\le\frac{2C_0}{y}$.
+\end{proof}
+
+\Lean \lean{TwinLadder.floor_step}, same file, with $C_0=\log4+4$.
+
+\begin{theorem}[one-sided bound]\label{thm:onesided}
+Assume Imports~\textup{\ref{imp:1}--\ref{imp:6}}, \textup{\ref{imp:8}} and \textup{\ref{C3}}. Let
+$\qz\ge1$ with $18480\mid\qz$, $d$ a prime with $d\equiv\qz/2-1$ modulo $\qz$, and
+$\varepsilon>0$. Then for all sufficiently large real $y$:
+\[\Rq[\qz](y)\le y^{-1/2+\varepsilon}.\]
+\end{theorem}
+
+\begin{proof}
+$(\qz,d)$ are parameters $P$; $d$ is odd and prime to $\qz$ (\cref{def:data}). Put
+$\delta=\min(1/200,\varepsilon/7)$ and $C=64\varphi(\qz)+3$.
+
+\emph{Step 1.} Choose a natural number $B\ge18/\delta$. By Import~\ref{imp:6} for $(d,\qz)$ and
+$(d,1)$ there is $Y_0\ge e$ with $\abs{\Rq(z)}\le(\log z)^{-B}$ for $q\in\{\qz,1\}$ and all real
+$z\ge Y_0$.
+
+\emph{Step 2 (integers).} Let $x$ be a natural number so large that Import~\ref{imp:5} (with
+$\delta$ for $\varepsilon$) gives data $D$ with $\leanx{natX}=x$,
+$\log\xone=\leanx{logX\tsub{1}}\ge x^{\delta/6}-1$ and $x^{\delta}\le\Lb\le x^{\delta}+1$, and
+that $x^{\delta/6}\ge2$, $x^{\delta/6}/2\ge\log Y_0$ and $x\ge2^{B}$. Then $\Lb\le2x^{\delta}$,
+$m\ge\sqrt x$, $\log\xone\ge x^{\delta/6}/2\ge\log Y_0$, and for $q\in\{\qz,1\}$
+\[\abs{\Rq(\xone)}\le(\log\xone)^{-B}\le2^{B}x^{-B\delta/6}\le2^{B}x^{-3}\le x^{-2}.\]
+\Cref{prop:onedatum} gives
+\[\Rq[\qz](x)\le\frac{\varphi(\qz)(2x^{\delta})^{6}}{x^{1/2}}+x^{-2}+2x^{\delta}x^{-2}
+\le C\,x^{-1/2+6\delta}.\]
+So there is $X_0$ with $\Rq[\qz](N)\le C\,N^{-1/2+6\delta}$ for all natural numbers $N\ge X_0$.
+
+\emph{Step 3 (reals).} Put $t=-1/2+6\delta\in[-1,0]$. Let $y\ge\max(X_0+1,2)$ be real and
+$N=\floor y$. Then $N\ge y/2$, so $N^{t}\le2y^{t}$, and $y^{-1}\le y^{t}$. By \cref{lem:floor} and
+Step~2, $\Rq[\qz](y)\le C\,N^{t}+2C_0\,y^{-1}\le(2C+2C_0)\,y^{t}$. For $y$ so large that
+$2C+2C_0\le y^{\delta}$ this is at most $y^{-1/2+7\delta}\le y^{-1/2+\varepsilon}$.
+\end{proof}
+
+\Lean \lean{TwinLadder.one_sided_bound}, same file (Steps 1, 2:
+\lean{eventually_at_integers}, with the constant $64\varphi(\qz)+3$); the statement is that of
+\lean{New.eventually_primeRemainder_le_rpow}. The Lean proof asks $x^{\delta/6}\ge2Y_0$ in place
+of $x^{\delta/6}/2\ge\log Y_0$.
+
+The bound is one-sided, and it holds for every prime $d$ of the class $\qz/2-1$ modulo $\qz$;
+the data, and with them all objects of Theorems A, B, C, depend on $d$ and on $x$.
+
+\section{A criterion of Landau's type}\label{sec:landau}
+
+A meromorphic function $F$ \emph{has no pole at $\rho$} if it is holomorphic at $\rho$. In Lean,
+where functions are total and the value at a pole is arbitrary, this is the predicate
+\lean{TwinLadder.Removable}: $F$ agrees on a punctured neighbourhood of $\rho$ with a function
+holomorphic at $\rho$.
+
+\begin{theorem}[criterion]\label{thm:landau}
+Let $g\colon[0,\infty)\to\R$ be measurable, and $a,K\in\R$ with $\abs{g(\tau)}\le Ke^{a\tau}$ for
+all $\tau\ge0$. Let $\cM$ be a meromorphic function on $\C$ with
+$\cM(s)=\int_0^{\infty}g(\tau)e^{-s\tau}\dd\tau$ for $\Re s>a$. Let $\beta<a$, $C$ and $\tau_0$
+be real numbers such that
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=2.8em]
+\item\label{T1} $g(\tau)\le Ce^{\beta\tau}$ for all $\tau\ge\tau_0$;
+\item\label{T2} for every $\rho$ with $\Re\rho>\beta$ the limit
+$r(\rho)=\lim_{z\to\rho,\,z\ne\rho}(z-\rho)\cM(z)$ exists in $\C$ \textup{(}at most a simple pole
+at $\rho$, with residue $r(\rho)$\textup{)};
+\item\label{T3} $\Re r(x)\ge0$ for every real $x>\beta$.
+\end{enumerate}
+Then $\cM$ has no pole in the half-plane $\Re s>\beta$.
+\end{theorem}
+
+If $\cM$ has no pole on the real segment $(\beta,a]$, the conclusion follows from Landau's lemma
+\cite{Landau1905}, \cite[\S15.1]{MontgomeryVaughan} applied to $Ce^{\beta\tau}-g(\tau)$, which is $\ge0$ for $\tau\ge\tau_0$.
+Here real poles are allowed if their residues have the sign of \ref{T3}, and the upper bound
+\ref{T1} is the only assumption on the sign of $g$. The proof is Landau's: derivatives of high order, at a real point, of the
+Laplace transform of a positive measure.
+
+\begin{proof}
+\emph{Step 0 (\ref{T1} on the half-line).} Put
+$C'=\max\bigl(C,\abs Ke^{\abs a\abs{\tau_0}}e^{\abs\beta\abs{\tau_0}}\bigr)$. Then
+$g(\tau)\le C'e^{\beta\tau}$ for all $\tau>0$: for $\tau\ge\tau_0$ by \ref{T1}; for
+$0<\tau<\tau_0$, $g(\tau)\le\abs Ke^{a\tau}\le\abs Ke^{\abs a\abs{\tau_0}}$ and
+$1\le e^{\abs\beta\abs{\tau_0}}e^{\beta\tau}$.
+
+\emph{Step 1 (a positive measure).} Put $h(\tau)=C'e^{\beta\tau}-g(\tau)\ge0$ for $\tau>0$,
+$\dd\mu=h\dd\tau$, a positive measure on $(0,\infty)$, and $H(s)=C'/(s-\beta)-\cM(s)$. For
+$\Re s>a$ the functions $e^{(\beta-s)\tau}$ and $g(\tau)e^{-s\tau}$ are integrable (here
+$\beta<a$ is used), so
+\begin{equation}\label{eq:HN}
+\int_0^{\infty}e^{-\sigma\tau}\dd\mu(\tau)<\infty\ \ (\sigma>a\text{ real}),\qquad
+H(s)=\int_0^{\infty}e^{-s\tau}\dd\mu(\tau)\ \ (\Re s>a).
+\end{equation}
+$H$ is meromorphic on $\C$. At $\rho$ with $\Re\rho>\beta$, $C'/(s-\beta)$ is holomorphic, so
+$H$ has a pole at $\rho$ exactly if $\cM$ has, and by \ref{T2} the limit
+$c(\rho)=\lim_{z\to\rho}(z-\rho)H(z)=-r(\rho)$ exists; by \ref{T3}, $\Re c(x)\le0$ for real
+$x>\beta$. It is to be shown that $H$ has no pole in $\Re s>\beta$.
+
+\emph{Step 2 (derivatives).} For $\Re z>a$, $H$ is holomorphic at $z$ and differentiation under
+the integral in \eqref{eq:HN} gives $H^{(n)}(z)=\int_0^{\infty}(-\tau)^{n}e^{-z\tau}\dd\mu(\tau)$.
+For real $\sigma>a$ put $m_n(\sigma)=\int_0^{\infty}\tau^{n}e^{-\sigma\tau}\dd\mu(\tau)\ge0$, which is finite by \eqref{eq:HN}, since $\tau^{n}e^{-\sigma\tau}\le C_ne^{-\sigma'\tau}$ for $a<\sigma'<\sigma$.
+Then for real $\omega$
+\begin{equation}\label{eq:deriv}
+H^{(n)}(\sigma)=(-1)^{n}m_n(\sigma),\qquad
+\abs{H^{(n)}(\sigma+i\omega)}\le m_n(\sigma)=\abs{H^{(n)}(\sigma)} ,
+\end{equation}
+the second by the triangle inequality for the positive measure
+$\tau^{n}e^{-\sigma\tau}\dd\mu(\tau)$. Hence the Taylor coefficients of $H$ at $\sigma+i\omega$
+are bounded in absolute value by those at $\sigma$, and
+\begin{equation}\label{eq:radius}
+\text{the radius of convergence of the Taylor series of $H$ at $\sigma+i\omega$ is at least that
+at $\sigma$.}
+\end{equation}
+
+\emph{Step 3 (Taylor series and poles).} Let $H$ be holomorphic at $z$, and $R>0$.
+\textup{(A)} If $H$ has no pole in the disc $\abs{s-z}<R$, its Taylor series at $z$ has radius
+of convergence at least $R$ and sum $H$ in the disc. \textup{(B)} If the Taylor series at $z$
+has radius of convergence at least $R$, then $H$ has no pole in the disc: the sum $G$ of the
+series is holomorphic in the disc and equals $H$ near $z$, so by the identity theorem the
+meromorphic function $H-G$ vanishes on the disc outside the poles of $H$, and $H$ is bounded
+near every point of the disc.
+
+\emph{Step 4 (the abscissa of the poles).} Let $S$ be the set of real $\vartheta\ge\beta$ such
+that $H$ has no pole in $\Re s>\vartheta$. By \eqref{eq:HN}, $a\in S$. Put $\theta=\inf S$; then
+$\theta\ge\beta$ and $H$ has no pole in $\Re s>\theta$. Suppose $\theta>\beta$. Put
+$\sigma=\max(a,\theta)+1$ and $L=\sigma-\theta>0$. The disc $\abs{s-\sigma}<L$ lies in
+$\Re s>\theta$, so $H$ has no pole in it.
+
+\emph{Step 5 (the real point $\theta$ is not a pole).} For real $x$ with $\theta<x<\sigma$, Step
+3(A) and \eqref{eq:deriv} give
+\[H(x)=\sum_{n\ge0}\frac{H^{(n)}(\sigma)}{n!}(x-\sigma)^{n}
+=\sum_{n\ge0}\frac{m_n(\sigma)}{n!}(\sigma-x)^{n}\ \ge0 .\]
+So $(x-\theta)H(x)\ge0$ for these $x$, and letting $x$ decrease to $\theta$: $c(\theta)$ is real
+and $\ge0$. As $\theta>\beta$ is real, $\Re c(\theta)\le0$. Hence $c(\theta)=0$, and the
+meromorphic function $H$, for which $(z-\theta)H(z)\to0$ at $\theta$, has no pole at $\theta$.
+So there is $\delta>0$ such that $H$ has no pole in the disc $\abs{s-\theta}<\delta$.
+
+\emph{Step 6 (a larger disc about $\sigma$).} Put
+$\varepsilon=\min\bigl(1,\delta^{2}/(2L+2)\bigr)$. A point $s$ with $\abs{s-\sigma}<L+\varepsilon$
+and $\Re s\le\theta$ satisfies $\abs{s-\theta}<\delta$: with $u=\theta-\Re s\ge0$, $v=\Im s$,
+the inequality $(L+u)^{2}+v^{2}<(L+\varepsilon)^{2}$ gives
+$u^{2}+v^{2}<2L\varepsilon+\varepsilon^{2}-2Lu\le\varepsilon(2L+2)\le\delta^{2}$. So $H$ has no
+pole in the disc $\abs{s-\sigma}<L+\varepsilon$ (Steps 4, 5), and by Step~3(A) its Taylor series
+at $\sigma$ has radius of convergence at least $L+\varepsilon$.
+
+\emph{Step 7 (complex centres).} Let $\theta-\varepsilon<\Re\rho\le\theta$ and
+$z=\sigma+i\Im\rho$. By \eqref{eq:radius} and Step~6 the Taylor series of $H$ at $z$ has radius
+of convergence at least $L+\varepsilon$, and $H$ is holomorphic at $z$. By Step~3(B), $H$ has no
+pole in the disc $\abs{s-z}<L+\varepsilon$, which contains $\rho$ because
+$\abs{\rho-z}=\sigma-\Re\rho<L+\varepsilon$. With Step~4, $H$ has no pole in
+$\Re s>\theta-\varepsilon$; so $\max(\beta,\theta-\varepsilon)\in S$ is smaller than
+$\theta=\inf S$, a contradiction. Hence $\theta=\beta$.
+\end{proof}
+
+\Lean \lean{TwinLadder.two_rail_function}, \rpath{TwinLadder/TwoRailPolar.lean}, as stated
+(Step~0: \lean{exists_majorant}). Steps 1 to 7 are the statement about $\mu$ and $H$,
+\lean{TwinLadder.two_rail}, \rpath{TwinLadder/TwoRail.lean}, with \eqref{eq:deriv} as
+\lean{iteratedDeriv_transform_real}, \lean{norm_iteratedDeriv_transform_le} and Step~3 as
+\lean{taylor_of_removable}, \lean{removable_of_le_radius}. The form applied below is
+\lean{TwinLadder.IsPolar.two_rail}, which has the statement of the library declaration
+\lean{New.IsPolar.landau} of \texttt{grh-lean}; the file of that declaration is not imported.
+
+\section{The passage to the zeros}\label{sec:zeros}
+
+Let $d$ be an odd prime and $q\ge1$ prime to $d$. For $s\in\C$ put
+$n(s)=\sum_{\psi\bmod q}\ord_s\Lent(\cdot,\psi)$ and
+$n_d(s)=\sum_{\psi\bmod q}\ord_s\Lent(\cdot,\psi\chid)$, sums of orders of vanishing.
+
+\begin{lemma}[Mellin transform of the remainder]\label{lem:transform}
+Assume \textup{\ref{C1}}, \textup{\ref{C2}}. Let $d$ be an odd prime and $q\ge1$ prime to $d$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item\label{tr:growth} $\abs{\Rq(e^{\tau})}\le(3+\abs{\cq})(1+\tau)^{2}$ for $\tau\ge0$.
+\item\label{tr:formula} For $\Re s>1$ the integral below converges absolutely, and
+\begin{equation}\label{eq:M}
+\int_1^{\infty}\Rq(y)\,y^{-s}\dd y=\frac{\Gq(s)/s-\cq}{s-1}.
+\end{equation}
+\item\label{tr:poles} The right side $\cM(s)$ of \eqref{eq:M} is meromorphic on $\C$. For every
+$\rho$ with $\Re\rho>0$ the limit $r(\rho)$ of $(z-\rho)\cM(z)$ at $\rho$ exists; $r(1)=0$, and
+for $\rho\ne1$
+\[r(\rho)=\frac{n(\rho)-n_d(\rho)}{\varphi(q)\,\rho\,(1-\rho)} .\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Preliminaries.} As $d$ is odd and prime to $q$, there is $n\equiv1$ modulo $q$ with
+$\chid(n)=-1$; so no $\psi\chid$ is principal, and $\Lent(s,\psi\chid)=L(s,\psi\chid)$. For a
+character $\chi$ write $\ell_\chi=\Lent(\cdot,\chi)'/\Lent(\cdot,\chi)$, a meromorphic function
+with simple poles at the zeros of $\Lent(\cdot,\chi)$ and residues their orders. So $\Gq$ is
+meromorphic with at most simple poles and $\Res_\rho\Gq=(n_d(\rho)-n(\rho))/\varphi(q)$. It is
+holomorphic at $1$ by \ref{C1}(ii) and \ref{C2}. And $\Gq(1)$ is real, that is $\cq=\Gq(1)$: by
+\ref{C1}(iii), $\overline{\ell_\chi(1)}=\ell_{\bar\chi}(1)$, the map $\psi\mapsto\bar\psi$
+permutes the characters modulo $q$, and $\overline{\psi\chid}=\bar\psi\chid$.
+
+\ref{tr:growth} Let $y=e^{\tau}$. From $0\le\lam\le2\Lambda$, $\Lambda(n)\le\log y$ for $n\le y$
+and $\sum_{n\le y}1/n\le1+\log y$: $0\le\sum_{n\le y}\lam(n)(1/n-1/y)\le2\tau(1+\tau)$. Hence
+$\abs{\Rq(y)}\le2\tau(1+\tau)+\tau+\abs{\cq}\le(3+\abs{\cq})(1+\tau)^{2}$.
+
+\ref{tr:formula} Absolute convergence follows from \ref{tr:growth}. For $n\ge1$ and $\Re s>1$,
+$\int_n^{\infty}(1/n-1/y)\,y^{-s}\dd y=n^{-s}/(s(s-1))$. Summing over $n$ (the exchange of sum
+and integral is justified by domination by the terms at $\Re s$, which are non-negative), and
+using $\int_1^{\infty}(\log y)\,y^{-s}\dd y=(s-1)^{-2}$, $\int_1^{\infty}y^{-s}\dd y=(s-1)^{-1}$:
+\begin{equation}\label{eq:M1}
+\int_1^{\infty}\Rq(y)\,y^{-s}\dd y=\frac{\mathcal D(s)}{s(s-1)}-\frac{1}{\varphi(q)(s-1)^{2}}-\frac{\cq}{s-1},
+\qquad\mathcal D(s)=\sum_{n\ge1}\lam(n)n^{-s}.
+\end{equation}
+By \ref{C1}(v) and (i), for $\Re s>1$,
+$\mathcal D(s)=\varphi(q)^{-1}\sum_{\psi}\bigl(\frac{L'}{L}(s,\psi\chid)-\frac{L'}{L}(s,\psi)\bigr)$.
+Here $L'/L=\ell$ except for the principal character $\psi_0$, where $L'/L=\ell_{\psi_0}-1/(s-1)$.
+Therefore
+\[\mathcal D(s)=\Gq(s)+\frac1{\varphi(q)}+\frac{1}{\varphi(q)(s-1)}=\Gq(s)+\frac{s}{\varphi(q)(s-1)},\]
+and inserting this into \eqref{eq:M1} gives \eqref{eq:M}.
+
+\ref{tr:poles} $\cM$ is meromorphic because $\Gq$ is. At $s=1$ the numerator $\Gq(s)/s-\cq$ is
+holomorphic and vanishes, so $\cM$ is holomorphic at $1$ and $r(1)=0$. At $\rho\ne1$ with
+$\Re\rho>0$ the factors $1/s$ and $1/(s-1)$ are holomorphic and non-zero, so $\cM$ has at most a
+simple pole with residue $\Res_\rho\Gq/(\rho(\rho-1))$.
+\end{proof}
+
+\Lean \lean{TwinLadder.isPolar_centredResponse}, \rpath{TwinLadder/Transform.lean}, \textbf{in a
+narrower form}. Machine-checked are: the bound
+$\abs{\Rq(e^{\tau})}\le2(3+\abs{\cq})e^{\tau}$ for $\tau\ge0$, proved through \ref{tr:growth}; the
+formula \eqref{eq:M} for $\Re s>2$; and \ref{tr:poles} as stated. The formula \eqref{eq:M} and
+the convergence of the integral for $1<\Re s\le2$ are proved in the text only; the proof of
+\cref{thm:criterion} uses \eqref{eq:M} for $\Re s>2$ only. The declaration has the conclusion of
+\lean{New.isPolar_primeRemainder} of the development under the hypothesis $d\ne2$ in place of
+$d\bmod8=7$.
+
+\begin{theorem}[one-sided criterion for the zeros]\label{thm:criterion}
+Assume Import~\textup{\ref{imp:7}}, \textup{\ref{C1}} and \textup{\ref{C2}}. Let $\qz\ge1$ with
+$8\mid\qz$, $d_0$ a natural number prime to $\qz$ with $d_0\bmod8=7$, and $\beta>1/2$. Suppose
+that for every prime $d\equiv d_0$ modulo $\qz$,
+\[\Rq[\qz](y)\le y^{\beta-1}\qquad\text{for all sufficiently large real }y .\]
+Then $L(\rho,\psi)\ne0$ for every Dirichlet character $\psi$ modulo $\qz$ and every $\rho\in\C$
+with $\Re\rho>\beta$ and $\rho\ne1$.
+\end{theorem}
+
+\begin{proof}
+Fix $\psi$ and $\rho$.
+\emph{Step 1 (the prime).} A prime $d\equiv d_0$ modulo $\qz$ has $d\equiv7$ modulo $8$, because
+$8\mid\qz$, and is prime to $\qz$. So Import~\ref{imp:7} applies with $N=\qz$, $\alpha$ the class
+of $d_0$ and $H=\abs{\Im\rho}$: there is a prime $d\equiv d_0$ modulo $\qz$ with
+\begin{equation}\label{eq:box}
+L(s,\xi\chid)\ne0\qquad\text{for all }\xi\bmod\qz\text{ and all }s\text{ with }\Re s\ge\beta,\
+\abs{\Im s}\le\abs{\Im\rho} .
+\end{equation}
+Fix this $d$; it is odd and prime to $\qz$, and $n_d(s)=0$ for $s$ in the box of \eqref{eq:box}.
+
+\emph{Step 2 (the transform).} Put $g(\tau)=e^{\tau}\Rq[\qz](e^{\tau})$, a measurable function. By
+\cref{lem:transform}\ref{tr:growth} and $(1+\tau)^{2}\le2e^{\tau}$,
+$\abs{g(\tau)}\le Ke^{2\tau}\le Ke^{a\tau}$ for $\tau\ge0$, with $K=2(3+\abs{\cq[\qz]})$ and
+$a=\beta+2$. The substitution $y=e^{\tau}$ gives
+$\int_0^{\infty}g(\tau)e^{-s\tau}\dd\tau=\int_1^{\infty}\Rq[\qz](y)y^{-s}\dd y$, which is
+$\cM(s)$ for $\Re s>a$ by \eqref{eq:M}.
+
+\emph{Step 3 (the hypotheses of \cref{thm:landau}).} $\beta<a$. \ref{T1} holds with $C=1$: for
+large $\tau$, $g(\tau)\le e^{\tau}e^{(\beta-1)\tau}$. \ref{T2} holds by
+\cref{lem:transform}\ref{tr:poles}, because $\beta>0$. \ref{T3}: a real $x>\beta$ lies in the
+box, so $n_d(x)=0$. If $x<1$, $r(x)=n(x)/(\varphi(\qz)\,x\,(1-x))\ge0$. If $x=1$, $r(x)=0$. If
+$x>1$, $n(x)=0$ by \ref{C1}(i), and $r(x)=0$.
+
+\emph{Step 4.} By \cref{thm:landau}, $\cM$ has no pole at $\rho$, so $r(\rho)=0$; as
+$\rho\ne0,1$, $n(\rho)=n_d(\rho)$, and $n_d(\rho)=0$ because $\rho$ lies in the box. So
+$\Lent(\rho,\psi)\ne0$, and since $\rho\ne1$, $L(\rho,\psi)\ne0$.
+\end{proof}
+
+\Lean \lean{TwinLadder.criterion}, \rpath{TwinLadder/Criterion.lean}; the statement is that of
+\lean{New.LFunction_ne_zero_of_primeRemainder_le}.
+
+The sign in \ref{T3} is where $1-\chid(n)\ge0$ is used a second time: the residues are
+differences of orders of zeros of $L(s,\psi)$ and of the twists $L(s,\psi\chid)$, and $d$ is
+chosen so that the twists contribute nothing in the box. The prime depends on the height of
+$\rho$, which is why the hypothesis is asked for every prime of the class.
+
+\begin{theorem}[zero-free half-plane, given the Imports]\label{thm:R}
+Assume Imports~\textup{\ref{imp:1}--\ref{imp:8}}. Let $N\ge1$, $\chi$ a Dirichlet character
+modulo $N$ and $s\in\C$ with $\Re s>1/2$, and suppose that $\chi$ is not principal or $s\ne1$.
+Then $L(s,\chi)\ne0$.
+\end{theorem}
+
+\begin{proof}
+If $s=1$, then $\chi$ is not principal and \ref{C2} applies. Let $s\ne1$. Choose $\beta$ with
+$1/2<\beta<\Re s$, and put $\qz=18480\,N$, $d_0=9240\,N-1$. Then $8\mid\qz$; $d_0\bmod8=7$;
+$\qz=2(d_0+1)$ and $d_0$ is odd, so $\gcd(d_0,\qz)=1$; and $d_0=\qz/2-1$. For every prime
+$d\equiv d_0$ modulo $\qz$, \cref{thm:onesided} with $\varepsilon=\beta-1/2$ gives
+$\Rq[\qz](y)\le y^{\beta-1}$ for all large $y$. By \cref{thm:criterion}, $L(s,\psi)\ne0$ for the
+character $\psi$ modulo $\qz$ induced by $\chi$. By \ref{C1}(iv),
+$L(s,\psi)=L(s,\chi)\prod_{p\mid\qz}(1-\chi(p)p^{-s})$, and $s\ne1$ is not a pole of
+$L(\cdot,\chi)$; hence $L(s,\chi)\ne0$.
+\end{proof}
+
+\Lean \lean{TwinLadder.theorem_R}, \rpath{TwinLadder/Final.lean}, with the same $\qz$ and $d_0$.
+Its type is the proposition \lean{DirichletLNonvanishingRightOfHalf} of the file
+\rpath{Statements.lean} of \texttt{grh-lean}. In Lean the Imports are theorems, so the declaration has no
+hypothesis.
+
+\begin{corollary}[zeros in the strip]\label{cor:line}
+Assume Imports~\textup{\ref{imp:1}--\ref{imp:8}}. Let $\chi$ be a Dirichlet character modulo
+$N\ge1$ and $0<\Re s<1$ with $L(s,\chi)=0$. Then $\Re s=1/2$.
+\end{corollary}
+
+\begin{proof}
+Let $\chi^{*}$ be the primitive character inducing $\chi$. By \ref{C1}(iv), and because
+$\abs{\chi^{*}(p)p^{-s}}<1$ for $\Re s>0$, $L(s,\chi^{*})=0$. \Cref{thm:R} gives $\Re s\le1/2$. By
+\ref{C4}(i), $L(1-s,\overline{\chi^{*}})=0$, and \cref{thm:R} gives $\Re(1-s)\le1/2$.
+\end{proof}
+
+\Lean \lean{TwinLadder.zeros_on_line}, same file, of type \lean{DirichletLZerosOnLine}; final
+declarations \lean{TwinLadder.LFunction_eq_zero_re} and, for primitive characters,
+\lean{TwinLadder.LFunction_eq_zero_re_of_isPrimitive}.
+
+\begin{corollary}[the case of $\zeta$]\label{cor:zeta}
+Assume Imports~\textup{\ref{imp:1}--\ref{imp:8}}. \textup{(i)} $\zeta(s)\ne0$ for $\Re s>1/2$,
+$s\ne1$. \textup{(ii)} If $\zeta(s)=0$, $s\ne1$, and $s$ is not of the form $-2(n+1)$ with a
+natural number $n\ge0$, then $\Re s=1/2$.
+\end{corollary}
+
+\begin{proof}
+(i) is the case $N=1$ of \cref{thm:R}. (ii) By \ref{C4}(ii), $s\ne0$, so $\zeta(1-s)=0$, and
+$1-s\ne1$. By (i) for $s$ and for $1-s$: $\Re s\le1/2$ and $\Re(1-s)\le1/2$.
+\end{proof}
+
+\Lean \lean{TwinLadder.zeta_zeros_on_line}, same file, of type \lean{RiemannZetaZerosOnLine};
+(ii) is the proposition that Mathlib names \lean{RiemannHypothesis}, and the final declaration is
+\lean{TwinLadder.riemannHypothesis}. That the five final declarations have the five types of
+the final declarations of \texttt{grh-lean} is checked by Lean (file \rpath{Check/Axioms.lean}).
+
+\begin{remark}[what the corollaries say and do not say]\label{rem:status}
+\Cref{thm:R} and its corollaries are implications from the Imports. What the machine check
+establishes is that the Lean kernel accepted the five final declarations, the Imports being
+theorems of \texttt{grh-lean} accepted by the same build. Whether the Imports hold as
+mathematics is the question of the correctness of Theorems A, B, C and of the library of
+\texttt{grh-lean}, which this note does not examine. \emph{Not formalised} (a remark).
+\end{remark}
+
+\subsection*{Count}
+Numbered statements with proofs: $14$ (\ref{lem:hadamard}, \ref{lem:sizes}, \ref{prop:star},
+\ref{lem:pospart}, \ref{prop:remainder}, \ref{prop:onedatum}, \ref{lem:floor}, \ref{thm:onesided},
+\ref{thm:landau}, \ref{lem:transform}, \ref{thm:criterion}, \ref{thm:R}, \ref{cor:line},
+\ref{cor:zeta}). Each has a
+declaration of \texttt{TwinLadder} accepted by the Lean kernel: twelve with the printed
+statement, two in a narrower form (\cref{lem:hadamard}(i): absolute values;
+\cref{lem:transform}: \eqref{eq:M} for $\Re s>2$ and the growth bound in exponential form). The
+parts not formalised are not used in the chain to \cref{thm:R}. Not formalised: the one remark,
+the explanatory paragraphs, and Appendix~\ref{app:dictionary}. The three definitions are definitions of
+\texttt{grh-lean}; the Imports are theorems of \texttt{grh-lean}; \ref{C1}--\ref{C4} are theorems
+of Mathlib and of the library of \texttt{grh-lean}.
+
+\subsection*{Licence}
+Text: CC BY 4.0. The Lean statements paraphrased or quoted here are from \texttt{grh-lean},
+Copyright 2026 Anthropic, PBC, Apache License, Version~2.0. The Lean package \texttt{TwinLadder}:
+MIT.
+
+\appendix
+\section{Translation to the terms of the paper \cite{twinladder}}\label{app:dictionary}
+
+The paper \cite{twinladder} states the same deduction in a vocabulary of its own. Section numbers are
+those of its PDF.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\toprule
+this note&the paper \cite{twinladder}&there\\
+\midrule
+the measure $\sum_n\lam(n)\delta_{\log n}$ on the line with coordinate $\tau=\log x$&the
+\emph{ladder} $\mu_{d,q}$; its atoms are the \emph{rungs}&\S3.1\\
+the function $\tau\mapsto\pos{e^{\tau}-1}$&the \emph{ramp} $E$&\S3.1\\
+$\sum_{n\le e^{\tau}}\lam(n)(e^{\tau}/n-1)$&the \emph{response} $E*\mu_{d,q}$ of the ladder&\S3.1\\
+$g(\tau)=e^{\tau}\Rq(e^{\tau})$ (proof of \cref{thm:criterion})&the \emph{centred response}
+$g_{d,q}$&\S3.1\\
+\cref{lem:pospart}&\emph{ramp form of the remainder} (Corollary~3.4), from the \emph{ramp
+identity} (Lemma~3.2)&\S3.1\\
+the functions $1$ and $e^{-i\omega\tau}$ in $L^{2}$ of a positive measure&the two
+\emph{rails}&\S3.2\\
+the triangle inequality in \eqref{eq:deriv}&the \emph{bridge inequality} (Corollary~3.7)&\S3.2\\
+\cref{lem:hadamard}&Lemma~3.5(ii) and Lemma~3.9&\S3.2, \S3.3\\
+Imports 1 to 8; \ref{C1}--\ref{C4}&Imports J1 to J8; Classical facts C1 to C4&\S4.3, \S4.5\\
+\cref{lem:sizes}; \cref{prop:star}; \cref{prop:remainder}&Propositions 5.1, 5.2, 5.3&\S5.1--5.3\\
+\cref{prop:onedatum}; \cref{lem:floor}; \cref{thm:onesided}&Proposition 5.4, Lemma 5.5,
+Theorem~5.6&\S5.4\\
+\cref{lem:transform}&Lemma 6.1, the \emph{transform of the ladder response}&\S6.1\\
+\cref{thm:landau}; real centre and complex centres (Steps 5, 7)&Theorem 6.2, the \emph{two-rail
+criterion}; \emph{one rail} and \emph{two rails}&\S6.2\\
+\cref{thm:criterion}; \cref{thm:R}&Theorem 6.4; Theorem R&\S6.3, \S6.4\\
+\cref{cor:line}; \cref{cor:zeta}&Corollaries 6.5, 6.6&\S6.5\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{AlpogeRelease} L.~Alp\"oge, Lean~4 release with final theorem
+\texttt{riemannHypothesis}, announced 20~November 2026. Cited for its status only.
+\bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by
+H.~L.~Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.
+\bibitem{grhlean} L.~Sernau and colleagues (Anthropic), with Claude, after L.~Alp\"oge
+\cite{AlpogeRelease}, \texttt{grh-lean}: a Lean~4 proof of the Generalized Riemann Hypothesis
+for Dirichlet $L$-functions, readable edition, repository \texttt{lsernau/grh-lean}, commit
+\texttt{\grhcommit}, folder \texttt{grh/}; Apache License 2.0.
+\bibitem{Landau1905} E.~Landau, \"Uber einen Satz von Tschebyschef, Math. Ann. 61 (1905),
+527--550.
+\bibitem{MontgomeryVaughan} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative Number
+Theory I. Classical Theory}, Cambridge University Press, 2007.
+\bibitem{readers} J.~Gomila, \emph{A reader's edition of \texttt{grh-lean}, the short Lean~4
+formalisation of the Riemann Hypothesis for Dirichlet $L$-functions (after Alp\"oge): the argument, following
+the readable edition}, version~2, 1~December 2026; a reader's edition prepared by machine reading from the
+Lean development \cite{grhlean}; in the folder \texttt{short-proof/} of the repository of this note. Its Part~1
+states the declarations of the development that the present deduction replaces.
+\bibitem{RubinsteinOutline} M.~O.~Rubinstein, \emph{An outline of the shortened proof of the Riemann
+hypothesis}, version~1.5.7, 29~November 2026, 49~pages,
+\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}.
+\bibitem{twinladder} J.~Gomila, \emph{The twin ladder: a geometric reduction of the Riemann Hypothesis
+for Dirichlet $L$-functions to stated theorems of \texttt{grh-lean} (after Alp\"oge)}, with the
+Lean package \texttt{TwinLadder}; the file \texttt{Twin\_Ladder\_Geometric\_Reduction\_v2.pdf} and
+the folder \texttt{lean/} beside this note.
+\end{thebibliography}
+
+\end{document}

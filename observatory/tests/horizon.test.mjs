@@ -45,6 +45,19 @@ test('cells inside the window are skipped; fade is 1 at the window and 0 at the 
   assert.equal(horizonFadeAt(-HORIZON_SCENE.side/HORIZON_SCENE.width,.5),0);
 });
 
+test('ξ far-field relief follows each row’s size past the window; ζ gets none; values unchanged',async()=>{
+  const {horizonRowOffsets}=await import('../dist/display-field.js');
+  const xi={...plane,function:'xi'},h=sampleHorizon(xi),before=Float64Array.from(h.logAbs);
+  const lift=horizonRowOffsets(h,'xi');
+  assert.equal(lift.length,h.nv);
+  for(let j=0;j<h.nv;j++)if(h.v[j]>=0&&h.v[j]<=1)assert.equal(lift[j],0,'rows level with the window are not lifted');
+  const firstUp=h.v.findIndex(x=>x>1);
+  assert.equal(lift[firstUp],0,'continuous at the seam');
+  assert.ok(lift.at(-1)<-100,'far up the strip ξ has fallen by e^100 or more, and the offset says so');
+  assert.deepEqual(h.logAbs,before,'stored samples are not changed');
+  assert.ok(horizonRowOffsets(sampleHorizon(plane),'zeta').every(x=>x===0));
+});
+
 test('far-field cache key ignores display settings',()=>{
   assert.equal(horizonKey(plane),horizonKey({...plane,height:2,colorMode:'modulus',farField:true}));
   assert.notEqual(horizonKey(plane),horizonKey({...plane,tMax:40}));

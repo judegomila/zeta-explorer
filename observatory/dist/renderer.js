@@ -1,4 +1,4 @@
-import {displayLogMagnitude,displayVisibility,edgeFadeWeights,cellInWindow,horizonFadeAt} from './display-field.js';
+import {displayLogMagnitude,displayVisibility,edgeFadeWeights,cellInWindow,horizonFadeAt,horizonRowOffsets} from './display-field.js';
 import * as THREE from './vendor/three.module.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { liftPoint, continueMaskedHeights } from './geometry.js';
@@ -260,12 +260,15 @@ export class ZetaScene {
     if (!on) { this.needsRender = true; return; }
     const { nu, nv, u, v } = h, n = nu * nv;
     const positions = new Float32Array(3 * n), colors = new Float32Array(3 * n), bg = new THREE.Color(0x080e19);
-    const heights = Float64Array.from(h.valid, (ok, k) => ok ? this.heightPolar(h.logAbs[k], h.arg[k]) : 0);
+    // ξ and Hτ: relief past the window follows each row's typical size (display only).
+    const lift = horizonRowOffsets(h, this.state.function);
+    const shown = (k) => h.logAbs[k] - lift[Math.floor(k / nu)];
+    const heights = Float64Array.from(h.valid, (ok, k) => ok ? this.heightPolar(shown(k), h.arg[k]) : 0);
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
       const k = j * nu + i;
       positions[3 * k] = (u[i] - .5) * 12; positions[3 * k + 1] = heights[k]; positions[3 * k + 2] = (v[j] - .5) * 16;
       if (!h.valid[k]) continue;
-      const c = this.colorPolar(h.logAbs[k], h.arg[k], NaN, h.sigma[k], h.t[k]).clone();
+      const c = this.colorPolar(shown(k), h.arg[k], NaN, h.sigma[k], h.t[k]).clone();
       // Slightly dimmer than the window, so the window stays the focus.
       c.multiplyScalar(.92).lerp(bg, 1 - horizonFadeAt(u[i], v[j]));
       colors[3 * k] = c.r; colors[3 * k + 1] = c.g; colors[3 * k + 2] = c.b;

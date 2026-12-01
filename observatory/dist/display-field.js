@@ -61,6 +61,33 @@ export function horizonFadeAt(u,v,{reach=HORIZON_SCENE.reach,side=HORIZON_SCENE.
 }
 
 /**
+ * Far-field relief offset per row, display only. The completed functions
+ * (ξ and Hτ) shrink roughly like e^(−πt/4) up the strip, so measured against
+ * one reference their far relief collapses to a flat sheet. For those, each
+ * row past the window is lifted by how much its typical size (the median of
+ * log|F| over the window's σ columns) has fallen since the seam; rows level
+ * with the window get 0, so the join is continuous. ζ has no such trend and
+ * gets no offset. Returned per row; stored values never change.
+ */
+export function horizonRowOffsets(h,kind){
+  const out=new Float64Array(h?.nv||0);
+  if(!h||(kind!=='xi'&&kind!=='heat'))return out;
+  const {nu,nv,u,v,logAbs,valid}=h,med=new Float64Array(nv).fill(NaN),row=[];
+  for(let j=0;j<nv;j++){
+    if(v[j]>=0&&v[j]<=1)continue;
+    row.length=0;
+    for(let i=0;i<nu;i++){const k=j*nu+i;if(u[i]>=0&&u[i]<=1&&valid[k]&&Number.isFinite(logAbs[k]))row.push(logAbs[k]);}
+    if(row.length){row.sort((a,b)=>a-b);const m=row.length>>1;med[j]=row.length%2?row[m]:(row[m-1]+row[m])/2;}
+  }
+  // Each side starts at 0 on its first row past the window and follows the trend outward.
+  const side=(start,end,step)=>{let base=NaN,last=0;for(let j=start;j!==end;j+=step){if(Number.isFinite(med[j])){if(!Number.isFinite(base))base=med[j];last=med[j]-base;}out[j]=last;}};
+  let top=0;while(top<nv&&v[top]<=1)top++;
+  let bottom=nv-1;while(bottom>=0&&v[bottom]>=0)bottom--;
+  side(top,nv,1);side(bottom,-1,-1);
+  return out;
+}
+
+/**
  * Edge fade, display only. The drawn surface stops where the computed window
  * stops (the edges of the plane chart) or where samples are left out (the cap
  * or hole at s = infinity); the function itself continues. This returns a

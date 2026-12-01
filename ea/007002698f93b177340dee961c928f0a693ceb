@@ -1,0 +1,26 @@
+observatory/dist/methods.html
+  s_449e409164e9ab::t_d172606658d558 211
+observatory/dist/renderer.js
+  s_449e409164e9ab::t_3220eea958772a 1
+  s_449e409164e9ab::t_79784dc074041b 263-266,271
+observatory/dist/display-field.js
+  s_449e409164e9ab::t_1cf321a8fed69b 64-89
+observatory/tests/horizon.test.mjs
+  s_449e409164e9ab::t_23b6a512b714c6 48-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "ea007002698f93b177340dee961c928f0a693ceb",
+  "prompts": {},
+  "sessions": {
+    "s_449e409164e9ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a0f55f69-39ba-405e-af21-a4712a469f2a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jude Gomila <jude.gomila@gmail.com>"
+    }
+  }
+}

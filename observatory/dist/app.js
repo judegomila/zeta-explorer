@@ -94,6 +94,17 @@ function normalizeViewExtensions(s){
 function validate(input){const s={...defaults};for(const key in defaults){const v=input?.[key];if(v===undefined)continue;if(enums[key]){if(enums[key].includes(v))s[key]=v;}else if(typeof defaults[key]==='boolean'){if(typeof v==='boolean')s[key]=v;}else if(typeof defaults[key]==='string'&&typeof v==='string'){s[key]=v.slice(0,128);}else if(typeof v==='number'&&Number.isFinite(v)){s[key]=limits[key]?Math.max(limits[key][0],Math.min(limits[key][1],v)):v;}}if(s.sigmaMax-s.sigmaMin<.05)s.sigmaMax=Math.min(129,s.sigmaMin+.05);if(s.tMax-s.tMin<.05)s.tMax=Math.min(2000,s.tMin+.05);if(input?.heightLocked===undefined&&s.heightReference>0){s.heightLocked=true;s.heightLogReference=Math.log(s.heightReference);}if(s.heatStart>=s.heatEnd){s.heatStart=defaults.heatStart;s.heatEnd=defaults.heatEnd;}const dynamics=normalizeDynamicsConfig(s);for(const key of Object.keys(DYNAMICS_DEFAULTS))s[key]=dynamics[key];const research=normalizeResearchConfig(s);for(const key of Object.keys(RESEARCH_DEFAULTS))s[key]=research[key];const models=normalizeModelsConfig(s);for(const key of Object.keys(MODELS_DEFAULTS))s[key]=models[key];const channels=normalizeChannelsConfig(s);for(const key of Object.keys(CHANNELS_DEFAULTS))s[key]=channels[key];if(s.modelsMode!=='off'){s.channelsMode='off';s.researchMode='off';s.dynamicsMode='off';s.infinityMode='off';s.dualMode='off';s.geometry='plane';s.projective=false;s.fiberMode='off';s.autoRotate=false;s.packets=false;s.displayDamping=false;}if(s.channelsMode!=='off'){s.researchMode='off';s.dynamicsMode='off';s.geometry='plane';s.projective=false;s.fiberMode='off';s.autoRotate=false;s.packets=false;}if(s.researchMode!=='off')s.dynamicsMode='off';if(s.dynamicsMode!=='off'||s.researchMode!=='off'){s.projective=false;s.fiberMode='off';s.autoRotate=false;s.packets=false;}if(s.fiberMode!=='off')s.projective=true;if(s.projective&&s.geometry==='plane')s.geometry='torus';s.playing=false;return normalizeQuotient(normalizeViewExtensions(s));}
 const viewConfig={defaults,presets,validate,defaultProbe};
 const incomingView=decodeViewURL(location.href,viewConfig);
+// First visit: show the plane running to the horizon where the device can carry
+// it (about 156k extra evaluations in a worker, after the window is drawn).
+// Phones, low-memory machines and data-saver keep the window only; the toggle stays.
+function canAffordFarField(){
+ try{
+  if(navigator.connection?.saveData)return false;
+  if((navigator.hardwareConcurrency||4)<4||(navigator.deviceMemory??8)<4)return false;
+  return matchMedia('(pointer: fine)').matches&&matchMedia('(min-width: 900px)').matches;
+ }catch{return false;}
+}
+if(!incomingView.matched)state={...state,farField:canAffordFarField()};
 try{
  if(incomingView.valid){state=incomingView.session.state;pendingCamera=incomingView.session.camera||null;sharedCamera=pendingCamera;probe=incomingView.session.probe||{...defaultProbe};pinned=true;}
  else if(!incomingView.matched){const saved=localStorage.getItem('zeta-observatory-last');if(saved)state=validate(JSON.parse(saved));}
@@ -164,7 +175,7 @@ function syncUI(){
  $('controls').querySelector('.panel-heading h1').textContent=researchActive?'Explore the bridge.':dynamicsActive?'Shape the motion.':'Explore the field.';
  $('inspector').querySelector('.panel-heading h2').textContent=researchActive?'Read the experiment.':dynamicsActive?'Watch the mechanics.':'Follow a point.';
  dynamicsPanel?.update(state);
- const presetMatch=Object.entries(presets).find(([,p])=>Object.keys(defaults).filter(k=>!['playing','autoRotate','packetPaused','heightReference','heightLocked','heightLogReference'].includes(k)).every(k=>p.settings[k]===state[k]));
+ const presetMatch=Object.entries(presets).find(([,p])=>Object.keys(defaults).filter(k=>!['playing','autoRotate','packetPaused','heightReference','heightLocked','heightLogReference','farField'].includes(k)).every(k=>p.settings[k]===state[k]));
  $('preset').value=presetMatch?presetMatch[0]:'custom';$('presetNote').textContent=presetMatch?presetMatch[1].note:'Your current chart, function and layers. Save this view to keep the experiment.';
  document.body.dataset.geometry=state.geometry;document.body.dataset.projective=String(state.projective);
  $('projectiveSection').hidden=!state.projective;$('projectiveWorkbench').hidden=!state.projective;

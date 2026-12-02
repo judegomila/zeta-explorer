@@ -1,4 +1,4 @@
-# OUTLINE: short edition (about 250 pages) of the argument of grh-lean, readable edition
+# OUTLINE: the argument edition (at the time of writing called the short edition; planned at about 250 pages) of the argument of grh-lean, readable edition
 
 Subject: the folder `src/New` of lsernau/grh-lean @72fead10, `grh/` (57 reading units G001 to G057, 192,036 lines, 9,190 declarations). Sources for writers: the checked unit readings `G0NN.md` with their checker reports `G0NN.check.md`, `GLOSSARY.md`, `SCOPE.md`, `order_new.json`, and the Lean files (read only). The conventions are in `STYLE.md`; the shared macros are in `tex/preamble.tex`.
 

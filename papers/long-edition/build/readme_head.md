@@ -1,4 +1,6 @@
-# grh-lean: reader's edition of every declaration (long edition; sample-checked; quotations program-checked)
+# Reader's edition of grh-lean: declaration by declaration (sample-checked; quotations program-checked)
+
+Formerly called the long edition; the PDFs of version 2 still carry the earlier wording on their title pages; the names change at the next version. Short label: declaration-by-declaration edition. The earlier name caused confusion with "the short Lean proof", which is `grh-lean` (L. Sernau and colleagues, Anthropic, with Claude; after L. Alpöge) and is not the author's work; `grh-lean` describes itself as "A short Lean 4 proof of the Generalized Riemann Hypothesis". The directory name `long-edition/` and the file names are unchanged, so that existing links keep working.
 
 > **Status (1 December 2026, version 2).** A SAMPLE-CHECKED edition whose quotations are PROGRAM-CHECKED. The
 > text was produced by machine reading of the Lean source. Independent checkers compared 3,911 of the 23,841

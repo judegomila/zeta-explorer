@@ -1,0 +1,140 @@
+
+===== d = 7, K = Q(sqrt(-7)), class number 1 =====
+[A1] PASS  diff=1.4e-41  (tol 1.0e-30)  Lambda(w)=Lambda(1-w), w=0.3+4.7i
+[A2] PASS  diff=1.99e-41  (tol 1.0e-30)  Lambda(w,chi)=Lambda(1-w,chi)
+[A3] PASS  diff=0.0  (tol 1.0e-30)  Q(w)=Q(1-w), Q=Lambda/Lambda(chi)
+[A4] PASS  diff=1.77e-39  (tol 1.0e-25)  (1/w_K) sum over forms of the lattice sums = zeta(12) L(12,chi)
+[C1] PASS  diff=7.17e-41  (tol 1.0e-25)  CM period: sum_forms E*(z_Q,s) = (w_K/2) Lambda_K(s) = Lambda Lambda_chi /(2 sqrt d) * (w_K/2), s=(0.3 + 7.0j)
+[C2] PASS  diff=1.18e-39  (tol 1.0e-25)  split period: 2 int_1^oo NC(y) dy/y - 2 Lambda(2s)/s - 2 Lambda(2s-1)/(1-s) = Lambda(s)^2
+[C3] PASS  diff=1.12e-39  (tol 1.0e-25)  Q(s) = (w_K/(4 sqrt d)) P_split(s)/P_CM(s)
+[C1] PASS  diff=3.92e-41  (tol 1.0e-25)  CM period: sum_forms E*(z_Q,s) = (w_K/2) Lambda_K(s) = Lambda Lambda_chi /(2 sqrt d) * (w_K/2), s=(0.75 + 3.1j)
+[C2] PASS  diff=1.56e-41  (tol 1.0e-25)  split period: 2 int_1^oo NC(y) dy/y - 2 Lambda(2s)/s - 2 Lambda(2s-1)/(1-s) = Lambda(s)^2
+[C3] PASS  diff=4.75e-41  (tol 1.0e-25)  Q(s) = (w_K/(4 sqrt d)) P_split(s)/P_CM(s)
+[L1] PASS  diff=1.07e-41  (tol 1.0e-30)  p=2 (split): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=4.38e-42  (tol 1.0e-30)  p=3 (inert): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=1.15e-41  (tol 1.0e-30)  p=5 (inert): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=1.19e-41  (tol 1.0e-30)  p=7 (ramified): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=0.0  (tol 1.0e-30)  p=11 (split): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=8.85e-44  (tol 1.0e-30)  p=13 (inert): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=1.8e-43  (tol 1.0e-30)  p=23 (split): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=0.0  (tol 1.0e-30)  p=29 (split): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L2] PASS  diff=2.73e-41  (tol 1.0e-25)  real place, weight 0: int cos^(2s-2) = Gamma_R(2s-1)/Gamma_R(2s)
+[L3] PASS  diff=1.83e-41  (tol 1.0e-25)  real place, weight 1 (sign character): int cos^(2s-1) = Gamma_R(2s)/Gamma_R(2s+1)
+[L4] PASS  diff=1.74e-41  (tol 1.0e-25)  complex place: int_C (1+|x|^2)^(-2s) 2dA = Gamma_C(2s-1)/Gamma_C(2s) = 2pi/(2s-1)
+[L5] PASS  diff=1.62e-41  (tol 1.0e-30)  Gamma_C(w) = Gamma_R(w) Gamma_R(w+1), w=2s
+[G0] PASS  diff=4.09e-40  (tol 1.0e-25)  Lambda_Q Lambda_chi = 2 sqrt(d) Lambda_K (Lambda_K from the CM/Bessel side), w=0.3+4.7i
+[G1] PASS  diff=1.15e-41  (tol 1.0e-30)  (a) c_Q/c_chi = Q(2s-1)/Q(2s), s=(0.5 + 2.5j)
+[G2] PASS  diff=2.07e-40  (tol 1.0e-22)  (b) c_K = c_Q c_chi and c_Q^2/c_K = Q(2s-1)/Q(2s) (c_K from the CM/Bessel side)
+[G3] PASS  diff=0.0  (tol 1.0e-28)  rho(s) rho(1-s) = 1
+[G1] PASS  diff=0.0  (tol 1.0e-30)  (a) c_Q/c_chi = Q(2s-1)/Q(2s), s=(0.8 + 6.2j)
+[G2] PASS  diff=4.76e-40  (tol 1.0e-22)  (b) c_K = c_Q c_chi and c_Q^2/c_K = Q(2s-1)/Q(2s) (c_K from the CM/Bessel side)
+[G3] PASS  diff=2.29e-41  (tol 1.0e-28)  rho(s) rho(1-s) = 1
+[G1] PASS  diff=2.64e-42  (tol 1.0e-30)  (a) c_Q/c_chi = Q(2s-1)/Q(2s), s=(0.31 + 10.1j)
+[G2] PASS  diff=2.6e-41  (tol 1.0e-22)  (b) c_K = c_Q c_chi and c_Q^2/c_K = Q(2s-1)/Q(2s) (c_K from the CM/Bessel side)
+[G3] PASS  diff=4.88e-41  (tol 1.0e-28)  rho(s) rho(1-s) = 1
+[G4] PASS  diff=3.9e-29  (tol 1.0e-24)  Euler product over p<=6000 of the local relative factors = finite part of rho, s=4.5+3.5i
+[G5] PASS  diff=1.71e-41  (tol 1.0e-30)  rho = [Gamma_R(2s-1)Gamma_R(2s+1)/Gamma_R(2s)^2] * sqrt(d) * finite part
+[T1] PASS  diff=4.54e-28  (tol 1.0e-24)  sum_{n<=6000} Lambda(n)(1-chi(n)) n^-w = -zeta'/zeta(w) + L'/L(w,chi), w=8+3i
+[T2] PASS  diff=3.59e-43  (tol 1.0e-25)  -Q'/Q(w) = D(w) + A(w), A = (1/2)log d + (1/2)[psi((w+1)/2)-psi(w/2)]
+[T3] PASS  diff=3.43e-28  (tol 1.0e-23)  (1/2) rho'/rho(s) = -sum lam(n)(n^-(2s-1) - n^-2s) - [A(2s-1)-A(2s)], s=4.5+3.5i
+[T4] PASS  diff=0.0  (tol 1.0e-30)  unitary axis: |rho(1/2+it/2)| = 1, t=5.0
+[T5] PASS  diff=0.0  (tol 1.0e-25)  time delay: -d/dt arg rho(1/2+it/2) = -2 Re D(1+it) - 2 Re A(1+it)
+[T6] PASS  diff=0.0  (tol 1.0e-25)            = 2 Re Q'/Q(1+it)
+[T4] PASS  diff=0.0  (tol 1.0e-30)  unitary axis: |rho(1/2+it/2)| = 1, t=14.134725
+[T5] PASS  diff=4.59e-41  (tol 1.0e-25)  time delay: -d/dt arg rho(1/2+it/2) = -2 Re D(1+it) - 2 Re A(1+it)
+[T6] PASS  diff=0.0  (tol 1.0e-25)            = 2 Re Q'/Q(1+it)
+[T4] PASS  diff=1.15e-41  (tol 1.0e-30)  unitary axis: |rho(1/2+it/2)| = 1, t=40.0
+[T5] PASS  diff=0.0  (tol 1.0e-25)  time delay: -d/dt arg rho(1/2+it/2) = -2 Re D(1+it) - 2 Re A(1+it)
+[T6] PASS  diff=0.0  (tol 1.0e-25)            = 2 Re Q'/Q(1+it)
+[R00] PASS  diff=0.0  (tol 1.0e-35)  L(1,chi_d) from digamma values = pi h/sqrt(d) (class number formula, w_K = 2)
+[R01] PASS  diff=5.04e-15  (tol 1.0e-12)  L'(1,chi_d) from Stieltjes constants against mpmath's derivative at 1+1e-15 (expected agreement ~1e-14)
+      relative time delay at t=0: tau_rel(0) = -2.209044560359578960640038
+[T7] PASS  diff=7.48e-37  (tol 1.0e-20)  c_{d,1} = -1 - (1/2) log(4d) - tau_rel(0)/2  (constant of the reduction from the time delay at zero energy)
+      c_{d,1} = L'/L(1,chi_d) - gamma - 1 = -1.56157997490781
+[R0] PASS  diff=2.19e-12  (tol 1.0e-11)  c_{7,1} against the value -1.56157997491 printed in the reduction paper
+[R1] PASS  diff=0.0  (tol 1.0e-30)  D(w) = G(w) + w/(w-1) (q=1), w=8+3i
+[R2] PASS  diff=2.85e-14  (tol 1.0e-10)  G(1+h) -> c, h=1e-12 (holomorphic at 1)
+      (S): min of L(x,chi) on the grid = 1.1465857, max partial sum P = 2, margin = 1.14291
+[S1] PASS  diff=0.875  (tol 1.0e+1)  L(x,chi_d) > 0 for 1/2<=x<=1: grid minimum minus (h/2)(4P/e) > 0  [diff printed = 1/margin]
+      zeros with |Im|<= 120: zeta 76, L(chi_7) 148 (found by sign changes on the line); difference 72; (T/pi) log d = 74.3283
+[E0] PASS  diff=2.33  (tol 5.0)  signed count: N_L(T) - N_zeta(T) = 72 against (T/pi) log d = 74.3283, T=120 (difference allowed: O(log T), tol 5)
+      R_(d,1)(1.0e+4) direct = 0.000626729987,  sum over divisor of Q (|Im|<= 120) = 0.0006152926129
+[E1] PASS  diff=1.14e-5  (tol 0.0004)  explicit formula for R(y), y=1e4, zeros to height 120 (truncation ~ y^(-1/2) * 2 log T/(pi T) scale)
+
+===== d = 23, K = Q(sqrt(-23)), class number 3 =====
+[A1] PASS  diff=1.4e-41  (tol 1.0e-30)  Lambda(w)=Lambda(1-w), w=0.3+4.7i
+[A2] PASS  diff=7.19e-41  (tol 1.0e-30)  Lambda(w,chi)=Lambda(1-w,chi)
+[A3] PASS  diff=6.21e-41  (tol 1.0e-30)  Q(w)=Q(1-w), Q=Lambda/Lambda(chi)
+[A4] PASS  diff=5.23e-39  (tol 1.0e-25)  (1/w_K) sum over forms of the lattice sums = zeta(12) L(12,chi)
+[C1] PASS  diff=7.46e-41  (tol 1.0e-25)  CM period: sum_forms E*(z_Q,s) = (w_K/2) Lambda_K(s) = Lambda Lambda_chi /(2 sqrt d) * (w_K/2), s=(0.3 + 7.0j)
+[C2] PASS  diff=1.18e-39  (tol 1.0e-25)  split period: 2 int_1^oo NC(y) dy/y - 2 Lambda(2s)/s - 2 Lambda(2s-1)/(1-s) = Lambda(s)^2
+[C3] PASS  diff=1.18e-39  (tol 1.0e-25)  Q(s) = (w_K/(4 sqrt d)) P_split(s)/P_CM(s)
+[C1] PASS  diff=4.01e-40  (tol 1.0e-25)  CM period: sum_forms E*(z_Q,s) = (w_K/2) Lambda_K(s) = Lambda Lambda_chi /(2 sqrt d) * (w_K/2), s=(0.75 + 3.1j)
+[C2] PASS  diff=1.56e-41  (tol 1.0e-25)  split period: 2 int_1^oo NC(y) dy/y - 2 Lambda(2s)/s - 2 Lambda(2s-1)/(1-s) = Lambda(s)^2
+[C3] PASS  diff=4.12e-40  (tol 1.0e-25)  Q(s) = (w_K/(4 sqrt d)) P_split(s)/P_CM(s)
+      zero of s -> E*(z_1,s), z_1=(-1+i sqrt 23)/2: (0.953260474794660686250509013566 + 16.2902157203903907929631726452j)
+[H1] PASS  diff=5.4e-40  (tol 1.0e-33)  E*(z_1, s0) = 0 at s0 = 0.95326047479466068625... + 16.29021572039039079296... i (residual of E*/(pi^-s Gamma(s)))
+[H2] PASS  diff=2.65e-24  (tol 1.0e-23)  s0 agrees with the value found by the search script epstein_d23.py to 24 digits
+      at s0: |sum over the 3 Heegner points| / |pi^-s Gamma(s)| = 3.351528191 (not zero: Lambda_K(s0) != 0)
+      single CM values / Lambda_K(s) at s=0.3+7i: ['(0.29212373 + 0.49758631j)', '(0.35393813 - 0.24879315j)', '(0.35393813 - 0.24879315j)'] (not constant multiples of Lambda_K; only the sum is)
+[L1] PASS  diff=1.07e-41  (tol 1.0e-30)  p=2 (split): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=1.45e-42  (tol 1.0e-30)  p=3 (split): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=1.15e-41  (tol 1.0e-30)  p=5 (inert): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=2.29e-41  (tol 1.0e-30)  p=7 (inert): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=2.25e-41  (tol 1.0e-30)  p=11 (inert): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=0.0  (tol 1.0e-30)  p=13 (split): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=1.8e-43  (tol 1.0e-30)  p=23 (ramified): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L1] PASS  diff=0.0  (tol 1.0e-30)  p=29 (split): shell sums = local coefficients; c_K,p = c_p * c_p(chi)
+[L2] PASS  diff=2.73e-41  (tol 1.0e-25)  real place, weight 0: int cos^(2s-2) = Gamma_R(2s-1)/Gamma_R(2s)
+[L3] PASS  diff=1.83e-41  (tol 1.0e-25)  real place, weight 1 (sign character): int cos^(2s-1) = Gamma_R(2s)/Gamma_R(2s+1)
+[L4] PASS  diff=1.74e-41  (tol 1.0e-25)  complex place: int_C (1+|x|^2)^(-2s) 2dA = Gamma_C(2s-1)/Gamma_C(2s) = 2pi/(2s-1)
+[L5] PASS  diff=1.62e-41  (tol 1.0e-30)  Gamma_C(w) = Gamma_R(w) Gamma_R(w+1), w=2s
+[G0] PASS  diff=1.09e-40  (tol 1.0e-25)  Lambda_Q Lambda_chi = 2 sqrt(d) Lambda_K (Lambda_K from the CM/Bessel side), w=0.3+4.7i
+[G1] PASS  diff=0.0  (tol 1.0e-30)  (a) c_Q/c_chi = Q(2s-1)/Q(2s), s=(0.5 + 2.5j)
+[G2] PASS  diff=0.0  (tol 1.0e-22)  (b) c_K = c_Q c_chi and c_Q^2/c_K = Q(2s-1)/Q(2s) (c_K from the CM/Bessel side)
+[G3] PASS  diff=0.0  (tol 1.0e-28)  rho(s) rho(1-s) = 1
+[G1] PASS  diff=2.19e-41  (tol 1.0e-30)  (a) c_Q/c_chi = Q(2s-1)/Q(2s), s=(0.8 + 6.2j)
+[G2] PASS  diff=1.14e-40  (tol 1.0e-22)  (b) c_K = c_Q c_chi and c_Q^2/c_K = Q(2s-1)/Q(2s) (c_K from the CM/Bessel side)
+[G3] PASS  diff=3.68e-41  (tol 1.0e-28)  rho(s) rho(1-s) = 1
+[G1] PASS  diff=1.42e-41  (tol 1.0e-30)  (a) c_Q/c_chi = Q(2s-1)/Q(2s), s=(0.31 + 10.1j)
+[G2] PASS  diff=1.12e-39  (tol 1.0e-22)  (b) c_K = c_Q c_chi and c_Q^2/c_K = Q(2s-1)/Q(2s) (c_K from the CM/Bessel side)
+[G3] PASS  diff=4.64e-42  (tol 1.0e-28)  rho(s) rho(1-s) = 1
+[G4] PASS  diff=4.13e-29  (tol 1.0e-24)  Euler product over p<=6000 of the local relative factors = finite part of rho, s=4.5+3.5i
+[G5] PASS  diff=3.76e-41  (tol 1.0e-30)  rho = [Gamma_R(2s-1)Gamma_R(2s+1)/Gamma_R(2s)^2] * sqrt(d) * finite part
+[T1] PASS  diff=4.74e-28  (tol 1.0e-24)  sum_{n<=6000} Lambda(n)(1-chi(n)) n^-w = -zeta'/zeta(w) + L'/L(w,chi), w=8+3i
+[T2] PASS  diff=3.59e-43  (tol 1.0e-25)  -Q'/Q(w) = D(w) + A(w), A = (1/2)log d + (1/2)[psi((w+1)/2)-psi(w/2)]
+[T3] PASS  diff=3.64e-28  (tol 1.0e-23)  (1/2) rho'/rho(s) = -sum lam(n)(n^-(2s-1) - n^-2s) - [A(2s-1)-A(2s)], s=4.5+3.5i
+[T4] PASS  diff=0.0  (tol 1.0e-30)  unitary axis: |rho(1/2+it/2)| = 1, t=5.0
+[T5] PASS  diff=4.59e-41  (tol 1.0e-25)  time delay: -d/dt arg rho(1/2+it/2) = -2 Re D(1+it) - 2 Re A(1+it)
+[T6] PASS  diff=0.0  (tol 1.0e-25)            = 2 Re Q'/Q(1+it)
+[T4] PASS  diff=1.15e-41  (tol 1.0e-30)  unitary axis: |rho(1/2+it/2)| = 1, t=14.134725
+[T5] PASS  diff=5.74e-41  (tol 1.0e-25)  time delay: -d/dt arg rho(1/2+it/2) = -2 Re D(1+it) - 2 Re A(1+it)
+[T6] PASS  diff=0.0  (tol 1.0e-25)            = 2 Re Q'/Q(1+it)
+[T4] PASS  diff=2.3e-41  (tol 1.0e-30)  unitary axis: |rho(1/2+it/2)| = 1, t=40.0
+[T5] PASS  diff=0.0  (tol 1.0e-25)  time delay: -d/dt arg rho(1/2+it/2) = -2 Re D(1+it) - 2 Re A(1+it)
+[T6] PASS  diff=0.0  (tol 1.0e-25)            = 2 Re Q'/Q(1+it)
+[R00] PASS  diff=2.34e-41  (tol 1.0e-35)  L(1,chi_d) from digamma values = pi h/sqrt(d) (class number formula, w_K = 2)
+[R01] PASS  diff=7.54e-16  (tol 1.0e-12)  L'(1,chi_d) from Stieltjes constants against mpmath's derivative at 1+1e-15 (expected agreement ~1e-14)
+      relative time delay at t=0: tau_rel(0) = -2.523115351169079937404766
+[T7] PASS  diff=7.48e-37  (tol 1.0e-20)  c_{d,1} = -1 - (1/2) log(4d) - tau_rel(0)/2  (constant of the reduction from the time delay at zero energy)
+      c_{d,1} = L'/L(1,chi_d) - gamma - 1 = -1.99933661293998
+[R1] PASS  diff=0.0  (tol 1.0e-30)  D(w) = G(w) + w/(w-1) (q=1), w=8+3i
+[R2] PASS  diff=3.28e-13  (tol 1.0e-10)  G(1+h) -> c, h=1e-12 (holomorphic at 1)
+      (S): min of L(x,chi) on the grid = 1.9652021, max partial sum P = 5, margin = 1.95601
+[S1] PASS  diff=0.511  (tol 1.0e+1)  L(x,chi_d) > 0 for 1/2<=x<=1: grid minimum minus (h/2)(4P/e) > 0  [diff printed = 1/margin]
+      zeros with |Im|<= 120: zeta 76, L(chi_23) 194 (found by sign changes on the line); difference 118; (T/pi) log d = 119.767
+[E0] PASS  diff=1.77  (tol 5.0)  signed count: N_L(T) - N_zeta(T) = 118 against (T/pi) log d = 119.767, T=120 (difference allowed: O(log T), tol 5)
+      R_(d,1)(1.0e+4) direct = -0.000959198481,  sum over divisor of Q (|Im|<= 120) = -0.0009735705304
+[E1] PASS  diff=1.44e-5  (tol 0.0004)  explicit formula for R(y), y=1e4, zeros to height 120 (truncation ~ y^(-1/2) * 2 log T/(pi T) scale)
+
+===== residue classes: sum over n = 1 mod q =====
+[Q1] PASS  diff=4.38e-27  (tol 1.0e-22)  d=7, q=3: sum_(n=1 mod q, n<=4000) lam(n) n^-w = (1/phi(q)) sum_psi [L'/L(w,psi chi_d) - L'/L(w,psi)], w=8+3i
+[Q1] PASS  diff=4.63e-27  (tol 1.0e-22)  d=7, q=4: sum_(n=1 mod q, n<=4000) lam(n) n^-w = (1/phi(q)) sum_psi [L'/L(w,psi chi_d) - L'/L(w,psi)], w=8+3i
+[Q1] PASS  diff=2.22e-27  (tol 1.0e-22)  d=7, q=5: sum_(n=1 mod q, n<=4000) lam(n) n^-w = (1/phi(q)) sum_psi [L'/L(w,psi chi_d) - L'/L(w,psi)], w=8+3i
+[Q1] PASS  diff=4.37e-27  (tol 1.0e-22)  d=23, q=3: sum_(n=1 mod q, n<=4000) lam(n) n^-w = (1/phi(q)) sum_psi [L'/L(w,psi chi_d) - L'/L(w,psi)], w=8+3i
+[Q1] PASS  diff=3.98e-27  (tol 1.0e-22)  d=23, q=4: sum_(n=1 mod q, n<=4000) lam(n) n^-w = (1/phi(q)) sum_psi [L'/L(w,psi chi_d) - L'/L(w,psi)], w=8+3i
+[Q1] PASS  diff=2.44e-27  (tol 1.0e-22)  d=23, q=5: sum_(n=1 mod q, n<=4000) lam(n) n^-w = (1/phi(q)) sum_psi [L'/L(w,psi chi_d) - L'/L(w,psi)], w=8+3i
+
+      smallest primes d = 9239 mod 18480: [9239, 46199, 64679, 138599] ; 7 mod 18480 = 7 , 23 mod 18480 = 23
+
+TOTAL: 117 passed, 0 failed, of 117

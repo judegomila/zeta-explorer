@@ -1,0 +1,1955 @@
+% The twin ladder as a spinor pair with intertwiner (1 December 2026; Section 8, the twistor case, added 2 December 2026).
+% Build (from geometric-v2/intertwiner-form/):
+%   latexmk -pdf -outdir=build -jobname=Twin_Ladder_Intertwiner_Form main.tex
+%   cp build/Twin_Ladder_Intertwiner_Form.pdf . ; rm -rf build
+\documentclass[10pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=26mm,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\tolerance=1800
+\emergencystretch=3em
+\hfuzz=0.6pt
+\allowdisplaybreaks[1]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{import}{Import}
+\renewcommand{\theimport}{J\arabic{import}}
+\newtheorem{problem}{Problem}
+\renewcommand{\theproblem}{O\arabic{problem}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\AtBeginEnvironment{lemma}{\crefalias{theorem}{lemma}}
+\AtBeginEnvironment{proposition}{\crefalias{theorem}{proposition}}
+\AtBeginEnvironment{corollary}{\crefalias{theorem}{corollary}}
+\AtBeginEnvironment{definition}{\crefalias{theorem}{definition}}
+\AtBeginEnvironment{remark}{\crefalias{theorem}{remark}}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{import}{Import}{Imports}
+\crefname{problem}{Problem}{Problems}
+\crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{table}{Table}{Tables}
+\crefname{equation}{}{}
+
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\/\do\_\do\:\do\.}
+\makeatother
+\DeclareUrlCommand\rpath{\def\UrlFont{\normalfont\ttfamily}}
+\DeclareUrlCommand\leanurl{\def\UrlFont{\normalfont\ttfamily}}
+\newcommand{\leanmath}[1]{\text{\leanurl{#1}}}
+\DeclareRobustCommand{\lean}{\ifmmode\expandafter\leanmath\else\expandafter\leanurl\fi}
+\newcommand{\grhcommit}{72fead10}
+
+% labels
+\newcommand{\LT}{\textsc{theorem}}
+\newcommand{\LI}{\textsc{identity}}
+\newcommand{\LM}{\textsc{import}}
+\newcommand{\LA}{\textsc{analogy}}
+\newcommand{\LO}{\textsc{open}}
+\newcommand{\mm}{\textup{[M]}}
+\newcommand{\vv}{\textup{[V]}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dv}{\operatorname{div}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\GR}{\Gamma_{\R}}
+\newcommand{\GC}{\Gamma_{\C}}
+\newcommand{\chid}{\chi_{d}}
+\newcommand{\lam}[1][q]{\lambda_{d,#1}}
+\newcommand{\Rq}[1][q]{R_{d,#1}}
+\newcommand{\cq}[1][q]{c_{d,#1}}
+\newcommand{\Gq}[1][q]{\cG_{d,#1}}
+\newcommand{\Dq}[1][q]{\cD_{d,#1}}
+\newcommand{\Qq}[1][q]{Q^{\circ}_{d,#1}}
+\newcommand{\Lent}{L^{\circ}}
+\newcommand{\qz}{q_{0}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Lchi}{\Lambda(\,\cdot\,,\chid)}
+\newcommand{\rel}{\varrho}
+\newcommand{\Psp}{P_{\mathrm{split}}}
+\newcommand{\Pcm}{P_{\mathrm{CM}}}
+
+\title[The twin ladder as a spinor pair with intertwiner]{The twin ladder as a spinor pair with
+intertwiner: a geometric form of the last step of the proof of the Riemann Hypothesis for
+Dirichlet $L$-functions (after Alp\"oge and \texttt{grh-lean})}
+\author[J.~Gomila]{Jude Gomila}
+\thanks{1 December 2026, with \cref{sec:twistor} added on 2 December 2026; draft, not refereed. Use of AI: the reading of the sources, the text,
+the numerical checks and the typesetting were produced by an AI system under the author's
+direction; no person has checked the paper. The Lean development \texttt{grh-lean} is by
+L.~Sernau and colleagues at Anthropic, with Claude, after L.~Alp\"oge; it is not the author's
+work. The title names the proof formalised in that development; this paper is a reduction to
+named statements of it and does not state in its own voice that the Riemann Hypothesis is
+proved (\cref{sec:status})}
+\date{1 December 2026; Section~8 added 2 December 2026; released 3 December 2026 with \cref{app:related}}
+\subjclass[2020]{Primary 11M26; Secondary 11F70, 11F67, 11M20, 22E50}
+\keywords{Dirichlet $L$-functions, Eisenstein series, intertwining operators, torus periods,
+Landau's lemma, formal verification}
+\hypersetup{pdftitle={The twin ladder as a spinor pair with intertwiner: a geometric form of the
+last step of the proof of the Riemann Hypothesis for Dirichlet L-functions (after Alpöge and
+grh-lean)},pdfauthor={Jude Gomila}}
+
+\begin{document}
+
+\begin{abstract}
+The last step of the Lean~4 development \texttt{grh-lean} passes from three theorems on
+automorphic forms (Theorems A, B, C) to a one-sided bound $R_{d,q}(y)\le y^{-1/2+\varepsilon}$
+for the remainder of a prime sum with the weights $\Lambda(n)(1-\chi_K(n))$, $K=\Q(\sqrt{-d})$,
+and from there, by a criterion of Landau's type, to the absence of zeros of Dirichlet
+$L$-functions in $\Re s>1/2$. That passage is machine-checked (package \texttt{TwinLadder}).
+The weights are those of the logarithmic derivative of $Q=\Lambda_{\Q}/\Lambda(\cdot,\chi_K)
+=\mathrm{const}\cdot\Lambda_{\Q}^2/\Lambda_K$. This paper decides in what sense $Q$ belongs to a
+pair of induced representations joined by a Knapp--Stein intertwiner. Results. (a), (b): the
+intertwiner coefficients of $\mathrm{GL}(2)$ over $\Q$, of its twist by $\chi_K$, and of
+$\mathrm{GL}(2)$ over $K$ (arms on the real projective line and on the Riemann sphere of
+spinors) satisfy $c_K=c_{\Q}c_{\chi}$, and the relative coefficient is
+$\varrho(s)=c_{\Q}(s)/c_{\chi}(s)=c_{\Q}(s)^2/c_K(s)=Q(2s-1)/Q(2s)$: the coboundary of $Q$ with
+shift $1$, not $Q$. We prove that $Q$ itself is not a product of intertwiner coefficients
+(its divisor has signed density $-(T/\pi)\log d$; that of every coefficient is $0$). The
+rungs of the relative pair are exactly the rungs of the ladder of the reduction (split primes
+cancel place by place), and on the unitary axis the relative time delay is
+$-2\Re\sum\Lambda(n)(1-\chi_K(n))n^{-1-it}$ plus an explicit archimedean term; the constant
+$c_{d,1}$ of the reduction is $-1-\tfrac12\log(4d)-\tfrac12\tau_{\mathrm{rel}}(0)$. (c): $Q(s)$
+is $w_K/(4\sqrt d)$ times the ratio of the split-torus period to the CM period of the
+completed Eisenstein series at the parameter $s$ itself (Hecke); for class number $3$ ($d=23$)
+the value at one Heegner point has zeros off the line (the lowest found: $0.95326\ldots+16.29021\ldots i$),
+so the statement below is not a property of the geometry alone. Theorem: for fixed $(d,q)$,
+the one-sided bound with exponent $\beta-1$, together with the absence of poles of
+$\varrho$ on a real segment, is equivalent to the relative coefficient having neither zeros
+nor poles in $\Re s>(1+\beta)/2$ apart from $s=1$, and to the two-sided bound; the forward
+direction is an instance of two machine-checked declarations, the converse and the
+intertwiner vocabulary are text only. The region concerned is off the unitary axis in every
+reading (bridge thickness $0<a<\tfrac12$ or $1<a<\tfrac32$ for the coefficients,
+$\tfrac12<a<\tfrac32$ for the periods). A further section treats $\mathrm{GL}(4)$.
+Projective twistor space $\PP^3$ and its dual, joined by the intertwiner whose kernel is a
+power of the incidence pairing, have the spherical coefficient $\Lambda(4s-3)/\Lambda(4s)$,
+$\Lambda(w)=\pi^{-w/2}\Gamma(w/2)\zeta(w)$: one ratio of the same completed zeta function with
+shift $3$, at bridge thickness $\tfrac32$ (proved place by place, the rungs being the shells
+of $\Q_p^3$ with volumes $p^{3m}(1-p^{-3})$, and from Epstein's functional equation). The
+Grassmannian of twistor lines has
+$\Lambda(4s-3)\Lambda(4s-2)/(\Lambda(4s-1)\Lambda(4s))$; no spherical coefficient of $\mathrm{GL}(4)$
+reaches a thickness strictly between $0$ and $\tfrac12$. The restriction of the twistor arm to
+one twistor line is the rank-one arm at the parameter $2s$, and the twistor coefficient is
+the product $c_{\Q}(2s)\,c_{\Q}(2s-\tfrac12)\,c_{\Q}(2s-1)$ of rank-one coefficients (one
+line, then the plane of lines through a point), not an integral of the rank-one coefficient
+over the base. The three imported theorems are not touched, the
+reformulation reaches no declaration of \texttt{grh-lean}, and all identities were checked
+numerically to more than $20$ digits (for $d=7$ and $d=23$; in the section on
+$\mathrm{GL}(4)$ for the lattice $\Z^4$ and a random quaternary form).
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%======================================================================
+\section{Status of this document}\label{sec:status}
+
+The reduction to which this paper belongs is that of \cite{gv2}. Its status is stated here in
+the words of the public release of \cite{gv2}; ``it'' and ``the manuscript'' refer to the
+reduction, of which the present paper is a second description of one step.
+
+\emph{Status (1 December 2026).} Draft, not refereed. A reduction: it imports eight named,
+Lean-checked statements of the Lean~4 development \texttt{grh-lean} and proves the passage
+from them to the statement that no Dirichlet $L$-function vanishes in $\Re s>1/2$. That passage
+is formalised in Lean~4 (package \texttt{TwinLadder}) and compiled against \texttt{grh-lean}.
+The manuscript is not a proof independent of \texttt{grh-lean}, examines none of the imported
+proofs, and does not state in its own voice that the Riemann Hypothesis is proved. Prepared by
+an AI system under the author's direction. No human referee has read \texttt{grh-lean}, the
+package or the manuscript.
+
+\emph{What is added here.} The passage just described is that of the paper \cite{gv2} and of
+its companion note \cite{deduction}; nothing in it is changed. This paper adds a second
+description of its last step, in the language of induced representations and intertwining
+operators (\cref{sec:dictionary,sec:relative,sec:theorem}), and a section on the case of
+$\mathrm{GL}(4)$, the group of projective twistor space (\cref{sec:twistor}). All of this is
+proved in the text and checked numerically; it is \emph{not} formalised in Lean, and it is not a step of the
+machine-checked chain. Where a statement of this paper is an instance of a declaration of
+\texttt{TwinLadder}, the declaration is named.
+
+\emph{Verification record (version 2, 1 December 2026).}
+Two Lean artefacts are to be kept apart.
+\emph{(i) Alp\"oge's release} (L.~Alp\"oge, with Claude; 20~November 2026; 175,187 files). The joint statement
+of the Lean FRO and the Mathlib Initiative of 21~November 2026 says of this release: ``We hereby certify that
+both the statement and the proof of the Riemann Hypothesis are correct''; the statement meant is Mathlib's
+\texttt{RiemannHypothesis}, and the criteria named are reproduced compilation, comparison of the statement by
+Comparator and by \texttt{con-leche -{}-compare}, and acceptance of the exported proof by Lean's kernel,
+\texttt{con-leche}, \texttt{con-ron} and third-party checkers. The joint statement names the Riemann
+Hypothesis only; it was issued before \texttt{grh-lean} existed and says nothing about it. The checks of all
+five final theorems of that release, the three on Dirichlet $L$-functions included, are recorded by
+A.~V.~Sutherland (MIT; page last updated 27~November 2026) and, for compilation, axioms, kernel replay and
+\texttt{nanoda}, by M.~O.~Rubinstein (Waterloo; 21~November 2026).
+\emph{(ii) \texttt{grh-lean}} (L.~Sernau and colleagues at Anthropic, with Claude; after Alp\"oge; one commit,
+\texttt{72fead10}, 25~November 2026; a readable and a compact edition), the development that the present
+documents follow in its readable edition. Its README says: ``The proof has passed machine checks only \dots\
+No mathematician has read it through, and no paper comes with it''; no maintainer has replied to any of the
+eight issues opened on the repository up to 30~November 2026. Independent checks of \texttt{grh-lean}:
+Sutherland's second page reports, for both editions and the same five theorems, compilation, the axioms
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only, kernel replay of every module, and
+\texttt{lake comparator -{}-paranoid} (Lean v4.35.0) ending with ``Your solution is okay!''; for the readable
+edition that run finished on 26~November 2026 on one machine and includes \texttt{lean4lean}, which accepted
+the readable export on the same day with 332~GB of memory (on a second machine with 128~GB it was stopped
+without a verdict). Rubinstein's second page (26~November 2026) reports \texttt{lake comparator -{}-paranoid}
+on the compact edition, run without the sandbox.
+\emph{Our own runs}, beside these: an offline build of commit \texttt{72fead10} (readable edition) on
+26~November 2026, with the three axioms only; on 30~November 2026 (UTC) the official replay tool
+\texttt{leanchecker} (also in its paranoid, fresh and from-export modes), \texttt{nanoda}, \texttt{con-leche}
+and \texttt{con-ron} accepted both \texttt{grh-lean} (readable edition) and the package \texttt{TwinLadder};
+our \texttt{lean4lean} run gave no verdict (stopped at 60~GiB of memory), and we did not run Comparator, so
+for \texttt{TwinLadder} neither of these two checks has been done.
+No human referee report on the mathematics has been published, for either artefact. Each sentence above
+reports what named programs accepted or what named persons state; the present document does not state in its
+own voice that the Riemann Hypothesis is proved.
+Sources (read on 30~November 2026):
+\url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/};
+\url{https://math.mit.edu/~drew/grh/} and \url{https://math.mit.edu/~drew/shortgrh/};
+\url{https://mrubinst.github.io/grh-lean-verification/} and
+\url{https://mrubinst.github.io/grh-lean-compact-check/};
+\url{https://github.com/lsernau/grh-lean} (README and issues);
+our record: \texttt{geometric-v2/lean/CHECKERS.md} in the repository of this document.
+(This record is the paragraph used in the public release of \cite{gv2}; it was not re-read
+against its sources for the present paper, which was prepared without network access.)
+
+\emph{Labels.} Every numbered statement carries one of the following labels.
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \LT: proved. The label says where: \emph{here} (in the text of this paper, not in Lean);
+\emph{classical} (a published theorem, cited; the citation is marked \mm{} when it is given
+from memory and the source was not re-read for this paper, and \vv{}, in \cref{sec:twistor}
+only, when its bibliographic data were confirmed by a web search on 2~December 2026 and the
+source itself was not read); \emph{machine-checked} (a
+declaration of \texttt{TwinLadder}, named, accepted by the Lean kernel from the Imports).
+\item \LI{} (digits): an exact formula proved here by a short computation and checked
+numerically for $d=7$ and $d=23$ (in \cref{sec:twistor}: for the primes, the lattice $\Z^4$
+and the random forms named in the checks W1--W12, E4); the number of matching digits is in
+\cref{app:checks}.
+\item \LM{} (Lean name): a statement of \texttt{grh-lean}, quoted, not proved here.
+\item \LA: a correspondence of vocabulary that is not an identity; the place where it stops is
+stated.
+\item \LO: not decided here.
+\end{itemize}
+A negative result that is proved is a \LT{} and is called an obstruction in its title.
+
+\emph{What was not verified} is listed in \cref{ssec:notverified}.
+
+%======================================================================
+\section{Results}\label{sec:results}
+
+Throughout, $d$ is a prime with $d\equiv3$ modulo $4$, $K=\Q(\sqrt{-d})$ is the imaginary
+quadratic field of discriminant $-d$, and $\chi_K=\chid$ is its quadratic character, the Legendre
+symbol modulo $d$. (The primes of the reduction have $d\equiv7$ modulo $8$.) The letter $w$
+is the variable of $L$-functions and $s$ the parameter of induced representations.
+Completed functions:
+\[\Lam(w)=\GR(w)\zeta(w),\qquad\Lam(w,\chid)=(d/\pi)^{(w+1)/2}\Gamma\bigl(\tfrac{w+1}2\bigr)L(w,\chid),\qquad
+\Lam_K(w)=\Bigl(\frac{\sqrt d}{2\pi}\Bigr)^{w}\Gamma(w)\zeta_K(w),\]
+with $\GR(w)=\pi^{-w/2}\Gamma(w/2)$; they are invariant under $w\mapsto1-w$, and
+$\Lam(w)\Lam(w,\chid)=2\sqrt d\,\Lam_K(w)$. The function of this paper is
+\begin{equation}\label{eq:Q}
+\begin{gathered}
+Q(w)=Q_d(w)=\frac{\Lam(w)}{\Lam(w,\chid)}=\frac{\Lam(w)^2}{2\sqrt d\,\Lam_K(w)},\\
+-\frac{Q'}{Q}(w)=\sum_{n\ge1}\Lambda(n)\bigl(1-\chid(n)\bigr)n^{-w}+A_d(w)\quad(\Re w>1),
+\end{gathered}
+\end{equation}
+where $\Lambda(n)$ is the von Mangoldt function and
+$A_d(w)=\tfrac12\log d+\tfrac12\bigl[\psi\bigl(\tfrac{w+1}2\bigr)-\psi\bigl(\tfrac w2\bigr)\bigr]$,
+$\psi=\Gamma'/\Gamma$. The weights $\Lambda(n)(1-\chid(n))$ are the weights $\lam[1](n)$ of the
+reduction (\cref{def:remainder}).
+
+The question was: is $Q$ the intertwiner coefficient, or scattering coefficient, of a natural
+pair of induced representations? \Cref{tab:verdicts} gives the answer for the three
+candidates.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+candidate&verdict\\
+\midrule
+(a) twist by $\chi_K$: $I(s)$ against $I(s,\chi_K)$ on $\PP^1(\R)$&
+\LT{} (\cref{thm:global,prop:relative}): $c_{\chi}(s)=\kappa\,\Lam(2s-1,\chid)/\Lam(2s,\chid)$ with
+a constant $\kappa$, and
+$\rel(s):=c_{\Q}(s)/(\kappa^{-1}c_{\chi}(s))=Q(2s-1)/Q(2s)$. The relative coefficient is the
+coboundary of $Q$ with shift $1$. $Q$ itself is not a product of intertwiner coefficients:
+\LT{} (obstruction, \cref{prop:obstruction}).\\
+(b) base change: $\mathrm{GL}(2)$ over $K$, arms on $\C\PP^1$ (spinors)&
+\LT{} (\cref{thm:global,prop:relative}): $c_K(s)=\Lam_K(2s-1)/\Lam_K(2s)=c_{\Q}(s)\,\kappa^{-1}c_{\chi}(s)$,
+place by place, and $c_{\Q}(s)^2/c_K(s)=\rel(s)$: the same relative coefficient as in (a).\\
+(c) torus periods of the Eisenstein series&
+\LT{} (Hecke; \cref{thm:periods}): $Q(s)=\dfrac{w_K}{4\sqrt d}\,\dfrac{\Psp(s)}{\Pcm(s)}$, the
+ratio of the regularised split-torus period $\Lam(s)^2$ to the CM period
+$\tfrac{w_K}2\Lam_K(s)$ of $E^{*}(\cdot,s)$, at the parameter $s=w$ with no shift. Not an
+intertwiner coefficient. For class number $>1$ the period over one Heegner point has zeros
+off the line (\LI, $d=23$, \cref{prop:epstein}).\\
+\bottomrule
+\end{tabularx}
+\caption{Verdicts on the three candidates.}\label{tab:verdicts}
+\end{table}
+
+\emph{Where the prime sum of the reduction appears} (\cref{prop:twoladders,prop:delay}). For
+$\Re s>1$,
+\[-\tfrac12\,\frac{\rel'}{\rel}(s)=\sum_{n}\lam[1](n)\bigl(n^{-(2s-1)}-n^{-2s}\bigr)+A_d(2s-1)-A_d(2s),\]
+the difference of the ladder of the reduction on the two arms $2s-1$ and $2s$; and on the
+unitary axis $s=\tfrac12+\tfrac{it}2$, where $\abs{\rel}=1$,
+\[\tau_{\mathrm{rel}}(t):=-\frac{\dd}{\dd t}\arg\rel\bigl(\tfrac12+\tfrac{it}2\bigr)
+=-2\Re\cD_d(1+it)-2\Re A_d(1+it),\qquad\cD_d(w)=\frac{L'}{L}(w,\chid)-\frac{\zeta'}{\zeta}(w),\]
+where $\cD_d$ is the continuation of $\sum_n\lam[1](n)n^{-w}$. So the weighted prime sum of the
+reduction is minus one half of the non-archimedean part of the relative time delay, exactly
+at bridge thickness $a=\tfrac12$, on the line $\Re w=1$.
+
+\emph{Where the reduction works.} It needs $\cD_d$ in $\tfrac12<\Re w<1$. With the rank-one
+dictionary $2s=\tfrac12+a+it$ this is the thickness $0<a<\tfrac12$ (direct arm, $w=2s$) or
+$1<a<\tfrac32$ (dual arm, $w=2s-1$) in (a), (b), and $\tfrac12<a<\tfrac32$ in (c), where
+$w=s$. In no reading is it the unitary axis $a=\tfrac12$ (\cref{tab:thickness}).
+
+\emph{The theorem} (\cref{thm:main}). Fix $d$ and $\tfrac12\le\beta<1$, and suppose that $\rel$ has
+no pole on the real segment $\tfrac{1+\beta}2<s<1$ (equivalently $L(x,\chid)\ne0$ for
+$\beta<x<1$; this holds for $d=7$ and $d=23$ with $\beta=\tfrac12$, \cref{lem:signcheck}).
+Then the following are equivalent: the one-sided bound $\Rq[1](y)\le y^{\beta-1+\varepsilon}$
+for every $\varepsilon>0$ and all large $y$; the two-sided bound; the relative coefficient
+$\rel$ has neither zero nor pole in $\Re s>\tfrac{1+\beta}2$ other than its simple pole at $s=1$;
+the ratio of periods $\Psp/\Pcm$ has neither zero nor pole in $\beta<\Re s<1$. The same holds
+with a residue class modulo $q$, for the pair of fields $F=\Q(\mu_q)$ and $FK$. The step from
+the one-sided bound to the divisor is an instance of the declarations
+\lean{TwinLadder.isPolar_centredResponse} and \lean{TwinLadder.IsPolar.two_rail}; the converse is
+proved in the text by a contour shift. The statement concerns the difference of the divisors
+of $\zeta$ and $L(\cdot,\chid)$, not the zeros of either; the passage to the zeros needs
+\cref{imp:7} as in the Lean proof (\cref{sec:end}).
+
+\emph{The twistor case} (\cref{sec:twistor}). For $\mathrm{GL}(4)$, with the degenerate series
+normalised as functions of degree $-4s$ on $T\smallsetminus0$, $T$ of dimension $4$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \LT{} (\cref{thm:tw13}). The intertwiner from projective twistor space $\PP T$ to its
+dual, with kernel $\abs{\langle u,v\rangle}^{4s-4}$, has the spherical coefficient
+$\Lam(4s-3)/\Lam(4s)$; the local factor at $p$ is
+$1+(1-p^{-3})\sum_{m\ge1}p^{3m}p^{-4ms}$, a sum over the shells of $\Q_p^3$. One ratio of
+completed zeta functions with shift $3$: bridge thickness $a=\tfrac32$.
+\item \LT{} (\cref{thm:tw22,thm:twthick}, \cref{tab:twthick}). The Grassmannian
+$\operatorname{Gr}(2,4)$ has the coefficient $\Lam(4s-3)\Lam(4s-2)/(\Lam(4s-1)\Lam(4s))$; the
+Borel subgroup gives six ratios with shift $1$. Every spherical coefficient of $\mathrm{GL}(4)$ has
+thicknesses in $\{\tfrac12,1,\tfrac32\}$, and none equals the scattering function of the ladder
+of $\xi$ at a thickness $a$ with $2a\notin\Z$, in particular for $0<a<\tfrac12$.
+\item \LT{} (\cref{thm:fibre}). The restriction of the arm $I_{1,3}(s)$ to a twistor line (a
+$2$-plane $L\subset T$) is the rank-one arm $I_L(2s)$; the twistor intertwiner is the rank-one
+bridge on the lines through one point followed by the intertwiner of $\mathrm{GL}(3)$ on the
+plane of those lines, and
+$\Lam(4s-3)/\Lam(4s)=c_{\Q}(2s)\,c_{\Q}(2s-\tfrac12)\,c_{\Q}(2s-1)$. This is the sense in which
+the rank-one picture is one fibre; the coefficient is a product, not an integral over the
+base.
+\item \LT{} for the linear algebra, \LA{} for the rest (\cref{prop:twann}): the matched data of
+the exchange identity of \texttt{grh-lean} are related by the annihilator map between
+complementary Grassmannians, which for $n=4$ is the incidence between a twistor and the dual
+twistors; the proof uses $n$ of the order of $x^5$ over finite rings, no intertwiner and no
+parameter $s$.
+\end{itemize}
+
+%======================================================================
+\section{The reduction: what is imported and what is machine-checked}\label{sec:reduction}
+
+This section restates, from \cite{gv2,deduction}, the statements used below. Nothing in it is
+new.
+
+\begin{definition}[weights, remainder; definitions of \texttt{grh-lean}]\label{def:remainder}
+Let $d$ be a prime, $\chid$ the Legendre symbol modulo $d$, $q\ge1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item $\lam(n)=\Lambda(n)(1-\chid(n))$ if $n\equiv1$ modulo $q$, and $\lam(n)=0$ otherwise;
+$\Dq(w)=\sum_n\lam(n)n^{-w}$ for $\Re w>1$.
+\item $\Lent(w,\chi)$ is $L(w,\chi)$ for $\chi$ not principal and $(w-1)L(w,\chi)$ for $\chi$
+principal;
+$\Gq(w)=\varphi(q)^{-1}\bigl(\sum_{\psi\bmod q}\bigl[\tfrac{\Lent(\cdot,\psi\chid)'}{\Lent(\cdot,\psi\chid)}(w)
+-\tfrac{\Lent(\cdot,\psi)'}{\Lent(\cdot,\psi)}(w)\bigr]-1\bigr)$ and $\cq=\Re\Gq(1)$.
+\item $\Rq(x)=\sum_{n\le x}\lam(n)\bigl(\tfrac1n-\tfrac1x\bigr)-\dfrac{\log x}{\varphi(q)}-\cq$ for real $x>0$.
+\item $n(w)=\sum_{\psi\bmod q}\ord_w\Lent(\cdot,\psi)$, $n_d(w)=\sum_{\psi\bmod q}\ord_w\Lent(\cdot,\psi\chid)$, and
+\[\Qq(w)=\prod_{\psi\bmod q}\frac{\Lent(w,\psi)}{\Lent(w,\psi\chid)},\qquad\ord_w\Qq=n(w)-n_d(w),\qquad
+\Gq=-\frac1{\varphi(q)}\Bigl(\frac{(\Qq)'}{\Qq}+1\Bigr).\]
+\end{enumerate}
+Lean: \lean{New.lambdaKResidueClass}, \lean{New.logDerivMean}, \lean{New.primeRemainder}
+(\rpath{New/Reduction/Zeros/PrimeError.lean}). Item (iv) is notation of this paper.
+\end{definition}
+
+In the vocabulary of \cite{gv2}: the measure $\mu_{d,q}=\sum_n\lam(n)\delta_{\log n}$ on the line
+with coordinate $\tau=\log x$ is the \emph{ladder}, its atoms are the \emph{rungs},
+$\sum_{n\le e^{\tau}}\lam(n)(e^{\tau}/n-1)$ is its \emph{response} to the ramp
+$\pos{e^{\tau}-1}$, and $e^{\tau}\Rq(e^{\tau})$ is the centred response.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
+\toprule
+&Lean declaration of \texttt{grh-lean} (namespace \lean{New})&content\\
+\midrule
+J1&\lean{Data.span_short_integralRamified_eq_top}&Theorem A(a): short integral forms span\\
+J2&\lean{Data.indexLe_normalizedPoincare}&Theorem A(b): the index\\
+J3&\lean{Data.enough_forms}&Theorem B: enough forms\\
+J4&\lean{Data.integral_forms_long}&Theorem C: integral forms are long\\
+J5&\lean{eventually_exists_data}&existence of the data\\
+J6&\lean{eventually_abs_primeRemainder_le}&$\abs{\Rq(y)}\le(\log y)^{-B}$ for large $y$\\
+J7&\lean{exists_entireL_quadTwist_ne_zero}&a prime $d$ in a class with $\Lent(w,\xi\chid)\ne0$
+in a box\\
+J8&\lean{Data.scale_inequalities}, \lean{Data.le_constantBound}, \lean{Data.cast_a},
+\lean{Data.cast_weight}, \lean{Data.card_aPlaces}, \lean{Data.f_eq_card_aPlaces_mul},
+\lean{Data.card_filter_mem_bPlaces}, \lean{Data.mainAmount_nonneg},
+\lean{Data.normSqAt_targetLattice}, and the finite dimension of the target forms&the data
+lemmas\\
+\bottomrule
+\end{tabularx}
+\caption{The eight Imports (\LM). Statements: \cite[Section~3]{deduction}; Lean text:
+\cite[Appendix~A]{gv2}. Their proofs were compiled and not read.}\label{tab:imports}
+\end{table}
+
+\setcounter{import}{6}
+\begin{import}[\LM{} \lean{New.exists_entireL_quadTwist_ne_zero}]\label{imp:7}
+Let $N\ge1$, $\beta>1/2$ and $H$ be real and $\alpha$ a unit of $\Z/N$ such that every prime
+$d\equiv\alpha$ modulo $N$ has $d\bmod8=7$ and is prime to $N$. Then there is a prime
+$d\equiv\alpha$ modulo $N$ with $\Lent(w,\xi\chid)\ne0$ for every Dirichlet character $\xi$
+modulo $N$ and every $w$ with $\Re w\ge\beta$, $\abs{\Im w}\le H$.
+\end{import}
+
+The other Imports are used only through the following theorem; their statements are in
+\cite[Section~3]{deduction}.
+
+\begin{theorem}[one-sided bound; \LT, machine-checked: \lean{TwinLadder.one_sided_bound},
+from \textup{J1--J6}, \textup{J8}]\label{thm:onesided}
+Let $\qz\ge1$ with $18480\mid\qz$, $d$ a prime with $d\equiv\qz/2-1$ modulo $\qz$, and
+$\varepsilon>0$. Then $\Rq[\qz](y)\le y^{-1/2+\varepsilon}$ for all sufficiently large real $y$.
+\end{theorem}
+Its proof \cite[Sections~4, 5]{deduction} consists of the main inequality
+$m\cdot\mathrm{rem}\le f\,a\,(\log b)^5$ (\lean{TwinLadder.main_inequality}; from Theorems A, B,
+C by Hadamard's inequality for one Gram determinant), the remainder identity
+(\lean{TwinLadder.totalRemainder_eq'}), the bound for one datum
+$\Rq[\qz](x)\le\varphi(\qz)(\log b)^{6}/m+\dots$ (\lean{TwinLadder.one_datum}; the formal proof of
+\lean{one_sided_bound} gives $C\,x^{-1/2+6\delta}$ at integers with $C=64\varphi(\qz)+3$,
+\lean{eventually_at_integers}), and the passage from integers to reals.
+
+\begin{lemma}[transform of the remainder; \LT, machine-checked in the form stated after the
+lemma: \lean{TwinLadder.isPolar_centredResponse}]\label{lem:transform}
+Let $d$ be an odd prime and $q\ge1$ prime to $d$. Then $\abs{\Rq(e^{\tau})}\le C e^{\tau}$ for
+$\tau\ge0$; for $\Re w>1$
+\begin{equation}\label{eq:M}
+\cM_{d,q}(w):=\frac{\Gq(w)/w-\cq}{w-1}=\int_1^{\infty}\Rq(y)\,y^{-w}\dd y=\int_0^{\infty}\Rq(e^{\tau})\,e^{(1-w)\tau}\dd\tau;
+\end{equation}
+$\cM_{d,q}$ is meromorphic on $\C$, and for every $\rho$ with $\Re\rho>0$ the limit of
+$(z-\rho)\cM_{d,q}(z)$ at $\rho$ exists and equals
+\begin{equation}\label{eq:residue}
+r(\rho)=\frac{n(\rho)-n_d(\rho)}{\varphi(q)\,\rho\,(1-\rho)}=\frac{\ord_{\rho}\Qq}{\varphi(q)\,\rho\,(1-\rho)}\quad(\rho\ne1),\qquad r(1)=0 .
+\end{equation}
+\end{lemma}
+Machine-checked: the growth bound, \eqref{eq:M} for $\Re w>2$, and \eqref{eq:residue}; this
+is the proposition \lean{New.IsPolar} for $E(v)=\Rq(e^{v})$ and the function $r$. The formula
+\eqref{eq:M} for $1<\Re w\le2$ is proved in the text of \cite{deduction} only.
+
+\begin{theorem}[criterion of Landau's type; \LT, machine-checked]\label{thm:landau}
+\textup{(}Declaration \lean{TwinLadder.IsPolar.two_rail}.\textup{)}
+Let $E\colon\R\to\R$ and $r\colon\C\to\C$ satisfy \lean{New.IsPolar}: $E$ is measurable,
+$\abs{E(v)}\le Ce^{v}$ for $v\ge0$, and a meromorphic function $\Phi$ equals
+$\int_0^{\infty}E(v)e^{(1-w)v}\dd v$ for $\Re w>2$ and has $(z-\rho)\Phi(z)\to r(\rho)$ at every
+$\rho$ with $\Re\rho>0$. Let $\beta>0$ with
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=2.8em,itemsep=1pt]
+\item\label{T1} $E(v)\le e^{(\beta-1)v}$ for all sufficiently large $v$;
+\setcounter{enumi}{2}
+\item\label{T3} $\Re r(x)\ge0$ for every real $x>\beta$.
+\end{enumerate}
+Then $r(\rho)=0$ for every $\rho$ with $\Re\rho>\beta$.
+\end{theorem}
+(The numbering follows \cite{deduction}, where \textup{(T2)} is the condition on simple poles
+that \lean{IsPolar} contains. The declaration is deduced in the package from
+\lean{TwinLadder.two_rail_function}, the form of the criterion printed in \cite{deduction}.)
+
+\begin{theorem}[criterion for the zeros; \LT, machine-checked: \lean{TwinLadder.criterion},
+from \textup{J7}, \cref{lem:transform,thm:landau}]\label{thm:criterion}
+Let $\qz\ge1$ with $8\mid\qz$, $d_0$ prime to $\qz$ with $d_0\bmod8=7$, and $\beta>1/2$.
+Suppose that for every prime $d\equiv d_0$ modulo $\qz$, $\Rq[\qz](y)\le y^{\beta-1}$ for all
+large $y$. Then $L(\rho,\psi)\ne0$ for every Dirichlet character $\psi$ modulo $\qz$ and
+every $\rho\ne1$ with $\Re\rho>\beta$.
+\end{theorem}
+
+\begin{theorem}[zero-free half-plane, given the Imports; \LT, machine-checked:
+\lean{TwinLadder.theorem_R}]\label{thm:R}
+Assume the Imports \textup{J1--J8}. Let $\chi$ be a Dirichlet character modulo $N\ge1$ and
+$\Re w>1/2$, with $\chi$ not principal or $w\ne1$. Then $L(w,\chi)\ne0$.
+\end{theorem}
+The formal proof takes $\qz=18480N$, $d_0=9240N-1$ and applies
+\cref{thm:onesided,thm:criterion}. In Lean the Imports are theorems of \texttt{grh-lean}, so
+\lean{TwinLadder.theorem_R} has no hypothesis; its type is
+\lean{DirichletLNonvanishingRightOfHalf} of \texttt{grh-lean}. \Cref{sec:status} says what
+this does and does not establish.
+
+%======================================================================
+\section{The dictionary}\label{sec:dictionary}
+
+The dictionary for $\mathrm{GL}(2)$ over $\Q$ was established in the earlier exploration
+\cite{earliernote}: arms $=$ the induced representations $I(s)$, $I(1-s)$ on the real projective
+line; bridge $=$ the Knapp--Stein operator; rungs $=$ shells of the $p$-adic intertwining
+integral; rails and time delay $=$ scattering data of the modular surface, at bridge thickness
+$a=\tfrac12$ only. This section recalls it in the form needed and adds the two other members
+of the pair: the twist by $\chi_K$ and the field $K$. The correspondence of variables is that
+of \cite{earliernote}:
+\begin{equation}\label{eq:variables}
+2s=\tfrac12+a+it\ \ (\text{direct arm}),\qquad2s-1=\tfrac12-a+it\ \ (\text{dual arm}),\qquad
+\text{unitary axis }\Re s=\tfrac12\iff a=\tfrac12 .
+\end{equation}
+
+\subsection{Arms}\label{ssec:arms}
+Let $k$ be $\R$ or $\C$ with its normalised absolute value ($\abs\lambda_{\R}=\abs\lambda$,
+$\abs\lambda_{\C}=\abs\lambda^2$), and let $\mathrm{SL}(2,k)$ act on row vectors
+$u=(u_1,u_2)\in k^2\smallsetminus0$ from the right. For $s\in\C$ and a character $\eta$ of
+$k^{\times}$ of absolute value $1$,
+\[I_k(s,\eta)=\bigl\{F\in C^{\infty}(k^2\smallsetminus0):\ F(\lambda u)=\eta(\lambda)\abs\lambda_k^{-2s}F(u)\
+(\lambda\in k^{\times})\bigr\},\qquad(gF)(u)=F(ug),\]
+and $I_k(s)=I_k(s,1)$. This is the space of sections of a homogeneous line bundle over the
+projective line $\PP^1(k)$, the flag variety of $\mathrm{SL}(2,k)$. We use $k=\R$ with $\eta=1$
+and $\eta=\operatorname{sgn}$, and $k=\C$ with $\eta=1$.
+
+\begin{proposition}[spinors; \LT, classical \mm{} \cite{PenroseRindler}]\label{prop:spinors}
+\textup{(i)} The map $u\mapsto u^{*}u$ ($u^{*}$ the conjugate transpose of the row $u$) sends
+$\C^2\smallsetminus0$ onto the forward null cone $\{X\ge0,\ \det X=0,\ X\ne0\}$ of the space of
+Hermitian $2\times2$ matrices with the quadratic form $\det$ (signature $(1,3)$); its fibres
+are the orbits of the phases $u\mapsto e^{i\theta}u$; and $(ug)^{*}(ug)=g^{*}(u^{*}u)g$, so the
+map intertwines $\mathrm{SL}(2,\C)$ with its action on Minkowski space through
+$\mathrm{SL}(2,\C)\to\mathrm{SO}_0(1,3)$. The rays of the cone are the points of $\C\PP^1$, and
+the sheet $\det X=1$, $X>0$ of the hyperboloid is hyperbolic $3$-space $\HH^3$.
+\textup{(ii)} $I_{\C}(s)$ is the space of functions on the forward null cone that are
+homogeneous of degree $-2s$. \textup{(iii)} Restricting to real $u$ and real symmetric $X$
+gives the same statements for $\R^2\smallsetminus0$, the null cone of signature $(1,2)$
+\textup{(}fibres $\pm u$\textup{)}, $\PP^1(\R)$ and the hyperbolic plane $\HH^2\subset\HH^3$; and
+$I_{\R}(s)$ is the space of functions of degree $-s$ on that cone.
+\end{proposition}
+\begin{proof}
+$u^{*}u$ is Hermitian of rank one and non-negative, and every such matrix is of this form,
+with $u$ unique up to a phase. Homogeneity: $(\lambda u)^{*}(\lambda u)=\abs\lambda^2u^{*}u$ and
+$\abs\lambda^{-4s}=(\abs\lambda^2)^{-2s}$; in the real case $\abs\lambda^{-2s}=(\lambda^2)^{-s}$.
+\end{proof}
+So the coordinates $(u_1,u_2)$ are spinor coordinates in the literal sense: for $K$ the arm is
+a line bundle on the sphere of $2$-spinors up to scale, the boundary of $\HH^3$; for $\Q$ it is
+the real circle $\PP^1(\R)\subset\C\PP^1$, the boundary of $\HH^2$. The word ``twistor'' is not
+used for these objects in this paper: twistor space is $\C\PP^3$, and its relation to the
+present pair is the \LA{} recorded in \cite{earliernote} (an intertwiner of the same type, a
+different group). The group of twistor space, $\mathrm{GL}(4)$, is treated in
+\cref{sec:twistor}; the exact relation to the present pair is \cref{thm:fibre}.
+
+\begin{proposition}[the dual arm; \LT, classical]\label{prop:dual}
+Let $\omega=u_1\dd u_2-u_2\dd u_1$ and let $\mu_{\R}=\abs\omega$, $\mu_{\C}=i\,\omega\wedge\overline\omega$.
+For $F_1\in I_k(s,\eta)$ and $F_2\in I_k(1-s,\eta^{-1})$ the form $F_1F_2\,\mu_k$ is invariant
+under scaling, hence a density on $\PP^1(k)$, and
+$\langle F_1,F_2\rangle=\int_{\PP^1(k)}F_1F_2\,\mu_k$ is $\mathrm{SL}(2,k)$-invariant. On
+$\Re s=\tfrac12$, $I_k(1-s,\eta^{-1})$ is the complex conjugate of $I_k(s,\eta)$ and the pairing
+is the unitary structure.
+\end{proposition}
+\begin{proof}
+$\omega$ is homogeneous of degree $2$ and $\mathrm{SL}(2)$-invariant, so $\mu_k$ scales by
+$\abs\lambda_k^{2}$, and $F_1F_2$ by $\abs\lambda_k^{-2s-2(1-s)}=\abs\lambda_k^{-2}$.
+\end{proof}
+In the chart $u=(x,1)$, $\mu_{\R}=\dd x$ and $\mu_{\C}=2\dd A(x)$, twice the Lebesgue measure of
+$\C$, which is the Haar measure self-dual for the character $e^{-2\pi i(x+\overline x)}$.
+
+\subsection{Bridge}\label{ssec:bridge}
+\begin{proposition}[Knapp--Stein operator and its scalars; \LT, classical \cite{KnappStein}; the
+three integrals: \LI{} \textup{(}checks \textup{L2--L5)}]\label{prop:KS}
+For $\Re s>\tfrac12$,
+\[(M(s)F)(v)=\int_{\PP^1(k)}\eta\bigl(\det(u,v)\bigr)\,\abs{\det(u,v)}_k^{2s-2}\,F(u)\,\mu_k(u)\]
+defines an $\mathrm{SL}(2,k)$-map $M(s)\colon I_k(s,\eta)\to I_k(1-s,\eta)$ \textup{(}for the
+three cases used here, $\eta=\eta^{-1}$\textup{)}. On the vectors
+\[F^{\circ}_{\R}(u)=\abs u^{-2s},\qquad F^{1}_{\R}(u)=(u_1+iu_2)\abs u^{-2s-1}\in I_{\R}(s,\operatorname{sgn}),\qquad
+F^{\circ}_{\C}(u)=\abs u^{-4s},\]
+where $\abs u^2=\abs{u_1}^2+\abs{u_2}^2$, it acts by the scalars
+\[c_{\R}(s)=\frac{\GR(2s-1)}{\GR(2s)},\qquad c_{\R}^{\operatorname{sgn}}(s)=-i\,\frac{\GR(2s)}{\GR(2s+1)},\qquad
+c_{\C}(s)=\frac{\GC(2s-1)}{\GC(2s)}=\frac{2\pi}{2s-1},\]
+with $\GC(w)=2(2\pi)^{-w}\Gamma(w)=\GR(w)\GR(w+1)$. In particular
+$c_{\C}(s)=i\,c_{\R}(s)\,c^{\operatorname{sgn}}_{\R}(s)$.
+\end{proposition}
+\begin{proof}
+The integrand is homogeneous of degree $0$ in $u$ (the factor $\eta(\lambda)^2=1$), the result
+has the homogeneity of $I_k(1-s,\eta)$ in $v$, and $\det(ug,vg)=\det(u,v)$. Each of the three
+vectors spans the line of its type under the maximal compact subgroup, so it is mapped to a
+multiple of the corresponding vector of $I_k(1-s,\eta)$; evaluate at $v=(1,0)$, where
+$\det(u,v)=-u_2$. Real, $\eta=1$: in the chart $u=(x,1)$ the value is
+$\int_{\R}(1+x^2)^{-s}\dd x=\sqrt\pi\,\Gamma(s-\tfrac12)/\Gamma(s)$. Real, $\eta=\operatorname{sgn}$:
+with $u=(\cos\theta,\sin\theta)$, $0<\theta<\pi$, where $\mu_{\R}=\dd\theta$, the value is
+$-\int_0^{\pi}\sin^{2s-2}\theta\,e^{i\theta}\dd\theta=-i\int_0^{\pi}\sin^{2s-1}\theta\dd\theta
+=-i\sqrt\pi\,\Gamma(s)/\Gamma(s+\tfrac12)$. Complex: $\int_{\C}(1+\abs x^2)^{-2s}\,2\dd A(x)
+=4\pi\int_0^{\infty}r(1+r^2)^{-2s}\dd r=2\pi/(2s-1)$. The last identity is the duplication
+formula.
+\end{proof}
+The bridge is the Fourier transform of $k^2$ restricted to one homogeneity degree: proved in
+\cite[Proposition~3.3]{earliernote} for $k=\R$, $\eta=1$, by Tate's local functional equation along
+a ray; for $k=\C$ and for $\eta=\operatorname{sgn}$ the statement is classical \mm{}
+\cite{JacquetLanglands} with the corresponding local gamma factor, and was not re-derived here.
+
+\subsection{Rungs}\label{ssec:rungs}
+Let $p$ be a prime, $\Q_p$ with $\operatorname{vol}(\Z_p)=1$, and $\eta_p$ the local component
+at $p$ of the idele class character of $\chid$: for $p\ne d$ it is unramified with
+$\eta_p(p)=\chid(p)$; for $p=d$ it is ramified of conductor $p$. $I_p(s,\eta)$ and $M_p(s)$ are
+defined as in \cref{ssec:arms,ssec:bridge} with $k=\Q_p$.
+
+\begin{proposition}[shell expansion; \LT, here; algebra checked: \LI{} \textup{(}check
+\textup{L1)}]\label{prop:shells}
+Let $\Re s>\tfrac12$ and $z=p^{1-2s}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item\label{sh:unram} $p\ne d$. Let $\eta$ be the trivial character or $\eta_p$, and
+$e_\eta=1$ or $\chid(p)$ accordingly, so that $\eta(x)=e_\eta^{m}$ for $\abs x=p^{m}$. The
+spherical vector of $I_p(s,\eta)$ is $F^{\circ}(u)=\eta(u_{*})\max(\abs{u_1},\abs{u_2})^{-2s}$,
+with $u_{*}$ a coordinate of maximal absolute value \textup{(}well defined because $\eta$ is
+trivial on units\textup{)}. Then
+\[(M_p(s)F^{\circ})(1,0)=\int_{\abs x\le1}\dd x+\int_{\abs x>1}\eta(x)\abs x^{-2s}\dd x
+=1+\Bigl(1-\frac1p\Bigr)\sum_{m\ge1}(e_\eta z)^{m}=\frac{1-e_\eta p^{-2s}}{1-e_\eta p^{1-2s}}=:c_p(s,\eta),\]
+where the $m$-th term is the integral over the shell $\abs x=p^{m}$.
+\item\label{sh:ram} $p=d$, $\eta=\eta_d$. Put $F_B(u)=\eta_d(u_2)\abs{u_2}^{-2s}$ for
+$\abs{u_1}<\abs{u_2}$ and $0$ otherwise, and $F'_A(v)=\eta_d(v_1)\abs{v_1}^{2s-2}$ for
+$\abs{v_1}\ge\abs{v_2}$ and $0$ otherwise. Then $F_B\in I_d(s,\eta_d)$,
+$F'_A\in I_d(1-s,\eta_d)$ and $M_d(s)F_B=\eta_d(-1)\,d^{-1}F'_A$: no shell contributes.
+\item\label{sh:K} For a place $v$ of $K$ over $p$ with residue field of $q_v$ elements, the
+coefficient of the spherical vector of $\mathrm{GL}(2,K_v)$ is
+$c_v(s)=(1-q_v^{-2s})/(1-q_v^{1-2s})$, and
+\begin{equation}\label{eq:localfactor}
+\prod_{v\mid p}c_v(s)=c_p(s,1)\cdot c_p(s,\eta_p)\qquad(p\ne d),\qquad c_v(s)=\frac{1-d^{-2s}}{1-d^{1-2s}}=:c_d(s,1)\quad(p=d).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\ref{sh:unram} In the chart $u=(x,1)$, $\det(u,(1,0))=-1$ and $\eta(-1)=1$; the coordinate of
+maximal absolute value of $(x,1)$ is $1$ for $\abs x\le1$ and $x$ for $\abs x>1$. The shell
+$\abs x=p^{m}$ has volume $p^{m}(1-1/p)$, and on it the integrand is $e_\eta^{m}p^{-2ms}$. Sum the
+geometric series.
+\ref{sh:ram} Homogeneity is clear. For $v=(1,t)$, $\abs t\le1$: $\det((x,1),(1,t))=xt-1\equiv-1$
+modulo $d$ for $\abs x<1$, so the integral is $\eta_d(-1)\operatorname{vol}(d\Z_d)=\eta_d(-1)/d$.
+For $v=(t,1)$, $\abs t<1$: the integral is $\int_{d\Z_d}\eta_d(x-t)\abs{x-t}^{2s-2}\dd x
+=\int_{d\Z_d}\eta_d(x)\abs x^{2s-2}\dd x=0$, because $\eta_d$ is non-trivial on the units and each
+shell is one orbit of the units. \ref{sh:K} The computation of \ref{sh:unram} for the trivial character, with $p$
+replaced by $q_v$. If $p$ splits there are two places with $q_v=p$, and $\chid(p)=1$; if $p$ is
+inert, one place with $q_v=p^2$, $\chid(p)=-1$, and
+$(1-p^{-4s})/(1-p^{2-4s})=\tfrac{1-p^{-2s}}{1-p^{1-2s}}\cdot\tfrac{1+p^{-2s}}{1+p^{1-2s}}$; if $p=d$,
+one place with $q_v=d$.
+\end{proof}
+Each shell is one orbit of the units; rung $m$ of the prime $p$, at the logarithmic length
+$m\log p$, sits at shell $m$, with the sign $\chid(p)^m$ in the twisted arm. As in
+\cite{earliernote}, the weights $\log p$ of the ladder appear only after a logarithmic derivative.
+
+\subsection{The global bridge: three coefficients}\label{ssec:global}
+\begin{theorem}[\LT, classical: Langlands, Jacquet--Langlands \mm{} \cite{Langlands,JacquetLanglands};
+local factors by \cref{prop:KS,prop:shells}]\label{thm:global}
+For $\Re s>1$ the adelic intertwiner is the product of the local ones on factorisable vectors,
+and it continues meromorphically to $\C$. With the vectors of \cref{prop:KS,prop:shells}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item on $F^{\circ}_{\R}\otimes\bigotimes_pF^{\circ}_p$ \textup{(}trivial character\textup{)}:
+$c_{\Q}(s)=\dfrac{\Lam(2s-1)}{\Lam(2s)}$;
+\item on $F^{1}_{\R}\otimes F_B\otimes\bigotimes_{p\ne d}F^{\circ}_p$ \textup{(}character
+$\chid$\textup{)}: $c_{\chi}(s)=\kappa\,\dfrac{\Lam(2s-1,\chid)}{\Lam(2s,\chid)}$ with the
+constant $\kappa=i/\sqrt d$;
+\item on the spherical vector of $\mathrm{GL}(2,\A_K)$:
+$c_K(s)=\sqrt d\,\dfrac{\Lam_K(2s-1)}{\Lam_K(2s)}$ for the Haar measures with
+$\operatorname{vol}(\cO_v)=1$, and $\Lam_K(2s-1)/\Lam_K(2s)$ for the self-dual measures.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof of the formulas from the local factors]
+(i) $c_{\R}(s)\prod_pc_p(s,1)=\GR(2s-1)\zeta(2s-1)/(\GR(2s)\zeta(2s))$. (ii) The product is
+$-i\,\tfrac{\GR(2s)}{\GR(2s+1)}\cdot\tfrac{\eta_d(-1)}{d}\cdot\tfrac{L(2s-1,\chid)}{L(2s,\chid)}$;
+here $\eta_d(-1)=\operatorname{sgn}(-1)^{-1}\prod_{p\ne d}\eta_p(-1)^{-1}=-1$, and
+$\Lam(2s-1,\chid)/\Lam(2s,\chid)=d^{-1/2}\,\tfrac{\GR(2s)}{\GR(2s+1)}\,\tfrac{L(2s-1,\chid)}{L(2s,\chid)}$.
+(iii) $c_{\C}(s)\prod_vc_v(s)=\tfrac{2\pi}{2s-1}\,\zeta_K(2s-1)/\zeta_K(2s)$, and
+$\Lam_K(2s-1)/\Lam_K(2s)=\tfrac{2\pi}{\sqrt d\,(2s-1)}\,\zeta_K(2s-1)/\zeta_K(2s)$.
+\end{proof}
+The constants $\kappa$ and $\sqrt d$ depend on the normalisation of vectors and measures and
+play no role below; with other normalisations (cusp widths of $\Gamma_0(d)$) the coefficient in
+(ii) acquires a factor $d^{\alpha s}$, which changes the time delay by a constant. Classical
+forms: (i) is the scattering coefficient of $\mathrm{PSL}(2,\Z)\backslash\HH^2$; (ii) is an
+off-diagonal entry of the scattering matrix for $\Gamma_0(d)$ with nebentypus $\chid$ in odd
+weight (the intertwiner exchanges the two characters, hence the two cusps) \mm; (iii), for class
+number one, is the scattering coefficient of the Bianchi orbifold
+$\mathrm{PSL}(2,\cO_K)\backslash\HH^3$, in the form
+$\tfrac{2\pi}{(\sigma-1)\sqrt d}\,\zeta_K(\sigma-1)/\zeta_K(\sigma)$, $\sigma=2s$
+\cite{EGM} \mm. For class number $h>1$ the adelic quotient has $h$ components and the
+scattering matrix of one orbifold is an $h\times h$ matrix \cite{EfratSarnak} \mm; only the
+coefficient (iii) of the adelic spherical vector is used here.
+
+\subsection{Rails and time delay}\label{ssec:rails}
+For $\Q$, at $a=\tfrac12$, the rails are the Cauchy data of the constant term
+$\Lam(1+it)y^{(1+it)/2}+\Lam(1-it)y^{(1-it)/2}$ of the completed Eisenstein series and the time
+delay is $-\tfrac{\dd}{\dd t}\arg c_{\Q}(\tfrac{1+it}2)$ up to an elementary term
+\cite[Propositions~3.6, 3.7]{earliernote} (\LI{} there, at $a=\tfrac12$ only). For
+$2a\notin\Z$ the scattering function of the ladder of $\xi$ is not a product of such
+coefficients \cite[Proposition~4.5]{earliernote}. Neither statement is re-derived or changed
+here. The corresponding statements for the relative pair are
+\cref{prop:delay,prop:obstruction}.
+
+Two different pairs of objects are called rails in the author's documents, and they are to be
+kept apart. (1) The rails of the two-rail model of $\xi$: the real and imaginary parts of the
+function on the arm; at $a=\tfrac12$ they are the constant-term data just described (\LI{} of
+\cite{earliernote}). (2) The rails of the criterion of \cite{gv2} (\cref{thm:landau} above): the two
+vectors $1$ and $e^{-i\omega\tau}$ of $L^{2}$ of the positive measure
+$(Ce^{\beta\tau}-e^{\tau}\Rq(e^{\tau}))\dd\tau$ on the line with coordinate $\tau=\log y$. Their
+relation to the constant term or to the intertwiner is an \LA{} of vocabulary only: the measure
+in (2) lives on the cut-off variable of the prime sum, no induced representation acts on its
+$L^{2}$ space, and \cref{ssec:landau} records that the proof of the criterion uses no property
+of an intertwiner coefficient. The time delay of the relative pair, which is exact, is
+\cref{prop:delay}.
+
+%======================================================================
+\section{The relative pair $(\Q,K)$}\label{sec:relative}
+
+\subsection{The relative coefficient}
+\begin{proposition}[\LT, here, from \cref{thm:global}; \LI{} \textup{(}checks
+\textup{G0--G5)}]\label{prop:relative}
+Put $\tilde c_{\chi}=\kappa^{-1}c_{\chi}$ and $\tilde c_K=\Lam_K(2s-1)/\Lam_K(2s)$. Then
+\begin{equation}\label{eq:relative}
+\tilde c_K(s)=c_{\Q}(s)\,\tilde c_{\chi}(s),\qquad
+\rel(s):=\frac{c_{\Q}(s)}{\tilde c_{\chi}(s)}=\frac{c_{\Q}(s)^2}{\tilde c_K(s)}=\frac{Q(2s-1)}{Q(2s)} ,
+\end{equation}
+and the first identity holds place by place up to the constants of \cref{thm:global}
+\textup{(}\cref{prop:KS} at the archimedean place, \eqref{eq:localfactor} at $p\ne d$; at $p=d$
+the factor of $\tilde c_\chi$ is constant\textup{)}.
+Moreover $\rel(s)\rel(1-s)=1$, $\overline{\rel(\overline s)}=\rel(s)$, and $\abs{\rel(s)}=1$ on
+$\Re s=\tfrac12$.
+\end{proposition}
+\begin{proof}
+$\Lam(w)\Lam(w,\chid)=2\sqrt d\,\Lam_K(w)$: by $\zeta_K=\zeta L(\cdot,\chid)$ and
+$\pi^{-w/2}\Gamma(\tfrac w2)\,(d/\pi)^{(w+1)/2}\Gamma(\tfrac{w+1}2)=2\sqrt d\,(\sqrt d/2\pi)^{w}\Gamma(w)$
+(duplication formula). This gives the first identity, and
+$c_{\Q}/\tilde c_\chi=\tfrac{\Lam(2s-1)}{\Lam(2s-1,\chid)}\cdot\tfrac{\Lam(2s,\chid)}{\Lam(2s)}$. The
+symmetries follow from $Q(w)=Q(1-w)$ and from $Q$ being real on the real axis.
+\end{proof}
+The relative coefficient is therefore the same in candidates (a) and (b), and it is not $Q$:
+it is the quotient of the values of $Q$ on the two arms. Its local factor at a prime $p\ne d$
+is $c_p(s,1)/c_p(s,\eta_p)$:
+\begin{equation}\label{eq:localrel}
+\rel_p(s)=1\ \ (p\text{ split}),\qquad
+\rel_p(s)=\frac{(1-p^{-2s})(1+p^{1-2s})}{(1-p^{1-2s})(1+p^{-2s})}\ \ (p\text{ inert}),\qquad
+\rel_d(s)=\frac{1-d^{-2s}}{1-d^{1-2s}} .
+\end{equation}
+
+\begin{proposition}[the rungs of the relative pair are the rungs of the reduction; \LT, here;
+\LI{} \textup{(}checks \textup{T1--T3)}]\label{prop:twoladders}
+For $\Re s>1$,
+\begin{equation}\label{eq:twoladders}
+-\frac12\,\frac{\dd}{\dd s}\log\rel(s)=\sum_{n\ge1}\lam[1](n)\bigl(n^{-(2s-1)}-n^{-2s}\bigr)+A_d(2s-1)-A_d(2s),
+\end{equation}
+and the sum is the sum over the places: the prime $p$ contributes
+$\sum_{m\ge1}\lam[1](p^m)(p^{-m(2s-1)}-p^{-2ms})$, which is $0$ for $p$ split, has the terms with
+$m$ odd and the weights $2\log p$ for $p$ inert, and all terms with the weights $\log d$ for
+$p=d$. The constant $\tfrac12\log d$ of $A_d$ cancels.
+\end{proposition}
+\begin{proof}
+\eqref{eq:Q} and \eqref{eq:relative}; or the logarithmic derivative of \eqref{eq:localrel}.
+\end{proof}
+So the ladder $\mu_{d,1}$ of the reduction (\cref{def:remainder}) is the ladder of rungs of the
+relative pair: the same atoms $\log n$, the same weights
+$\Lambda(n)(1-\chid(n))$, on each of the two arms. A split prime gives equal local
+intertwiners in the two members of the pair and is invisible; this is the place-by-place
+meaning of the factor $1-\chi_K$. As for $\Q$ \cite{earliernote}, the weights $\log p$ appear after
+the logarithmic derivative and not in the shell expansion.
+
+\subsection{The time delay on the unitary axis}
+\begin{proposition}[\LT, here; \LI{} \textup{(}checks \textup{T4--T7)}]\label{prop:delay}
+Let $\cD_d(w)=\tfrac{L'}{L}(w,\chid)-\tfrac{\zeta'}{\zeta}(w)$, the meromorphic continuation of
+$\cD_{d,1}$. For real $t\ne0$,
+\begin{equation}\label{eq:delay}
+\tau_{\mathrm{rel}}(t):=-\frac{\dd}{\dd t}\arg\rel\Bigl(\frac{1+it}2\Bigr)=2\Re\frac{Q'}{Q}(1+it)
+=-2\Re\cD_d(1+it)-2\Re A_d(1+it) ,
+\end{equation}
+$\tau_{\mathrm{rel}}$ extends continuously to $t=0$, and
+\begin{equation}\label{eq:czero}
+\cq[1]=-1-\tfrac12\log(4d)-\tfrac12\,\tau_{\mathrm{rel}}(0) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\tfrac{\dd}{\dd t}\log\rel(\tfrac{1+it}2)=i\bigl[\tfrac{Q'}{Q}(it)-\tfrac{Q'}{Q}(1+it)\bigr]$, and
+$Q(w)=Q(1-w)$ with $Q$ real on the real axis gives
+$\tfrac{Q'}{Q}(it)=-\overline{\tfrac{Q'}{Q}(1+it)}$. Taking imaginary parts:
+$\tfrac{\dd}{\dd t}\arg\rel=-2\Re\tfrac{Q'}{Q}(1+it)$, and \eqref{eq:Q} continues to
+$-Q'/Q=\cD_d+A_d$. Near $w=1$, $\cD_d(w)=\Gq[1](w)+\tfrac w{w-1}=\tfrac1{w-1}+\Gq[1](w)+1$ with
+$\Gq[1]$ holomorphic at $1$ and $\Gq[1](1)=\cq[1]$ (\cref{def:remainder}; the formula is
+\cite[proof of Lemma~7.1]{deduction} for $q=1$). As $\Re\tfrac1{it}=0$,
+$\Re\cD_d(1+it)\to\cq[1]+1$ for $t\to0$; and $A_d(1)=\tfrac12\log d+\log2$ because
+$\psi(1)-\psi(\tfrac12)=2\log2$.
+\end{proof}
+This answers the question of the weighted prime sum: $\sum_n\Lambda(n)(1-\chi_K(n))n^{-w}$,
+continued to the line $\Re w=1$, is minus one half of the non-archimedean part of the time
+delay of the relative pair, exactly on the unitary axis $a=\tfrac12$ of \eqref{eq:variables}
+(direct arm $w=2s$). The pole of $\cD_d$ at $w=1$ is the pole of $\rel$ at $s=1$, the
+bound state of the first member of the pair (the constant function); it does not contribute to
+the time delay, and the constant $\cq[1]$ of the reduction, in Lean the real part of
+\lean{New.logDerivMean} at $(d,1,1)$, is by \eqref{eq:czero} minus one half of the relative time
+delay at zero energy, up to the explicit terms $-1-\tfrac12\log(4d)$.
+The series itself converges only conditionally on $\Re w=1$; \eqref{eq:delay} is an identity
+for the continued function.
+
+\begin{remark}[\LA]\label{rem:scattering}
+``Scattering coefficient'' and ``time delay'' are exact for $c_{\Q}$ (automorphic wave equation
+on the modular surface, Faddeev--Pavlov, Lax--Phillips; \cite[Theorem~3.8]{earliernote}) and for
+$\tilde c_K$ when $h_K=1$ (the same theory on the Bianchi orbifold \cite{EGM} \mm). For the
+quotient $\rel$ they are an analogy: no single wave equation is exhibited whose scattering
+coefficient is $\rel$. What is exact is that $\rel$ is a quotient of two such coefficients,
+that it has modulus $1$ on $\Re s=\tfrac12$, and that its phase derivative is \eqref{eq:delay}.
+The analogy stops at passivity: $c_{\Q}$ has in $\Re s>\tfrac12$ the single pole $s=1$, while
+$\rel$ has infinitely many poles in $\tfrac12<\Re s<1$, at the points $\tfrac{1+w_0}2$ with
+$w_0$ a zero of $L(\cdot,\chid)$ not cancelled by a zero of $\zeta$ (\cref{lem:divisor};
+infinitely many by \cref{prop:obstruction}(ii)).
+\end{remark}
+
+\subsection{Obstruction: $Q$ is not an intertwiner coefficient}
+\begin{lemma}[divisors; \LT, here, from the classical location of zeros]\label{lem:divisor}
+\textup{(i)} $Q$ is meromorphic with $Q(w)=Q(1-w)$; its divisor is
+$\dv\zeta^{\mathrm{nt}}-\dv L(\cdot,\chid)^{\mathrm{nt}}-[0]-[1]$, where $^{\mathrm{nt}}$ denotes
+the divisor of the non-trivial zeros; it lies in $0\le\Re w\le1$, and $Q$ is holomorphic and
+without zeros in $\Re w>1$. \textup{(ii)} In $\Re s>\tfrac12$ the divisor of $\rel$ is the image
+of the divisor of $Q$ in $\Re w>0$ under $w\mapsto s=\tfrac{1+w}2$: a simple pole at $s=1$, a
+zero of order $k$ at $\tfrac{1+w_0}2$ when $\ord_{w_0}Q=k>0$, a pole when $k<0$. In
+$0<\Re s<\tfrac12$ it is minus the image of the divisor of $Q$ in $0<\Re w<1$ under
+$w\mapsto\tfrac w2$. \textup{(iii)} In $\Re w>0$, $\dv\Qq[1]=\dv Q+[1]$.
+\end{lemma}
+\begin{proof}
+(i) $\Lam$ has simple poles at $0$, $1$ and the non-trivial zeros of $\zeta$ as zeros;
+$\Lam(\cdot,\chid)$ is entire and its zeros are the non-trivial zeros of $L(\cdot,\chid)$.
+(ii) $\rel(s)=Q(2s-1)/Q(2s)$; for $\Re s>\tfrac12$ the factor $Q(2s)$ is holomorphic without
+zeros, for $\Re s<\tfrac12$ the factor $Q(2s-1)=Q(2-2s)$ is. (iii) $\Qq[1](w)=(w-1)\zeta(w)/L(w,\chid)$
+differs from $(w-1)Q(w)$ by the quotient of the gamma factors, which has no zero or pole in
+$\Re w>0$.
+\end{proof}
+
+\begin{proposition}[obstruction; \LT, here]\label{prop:obstruction}
+Let $\mathcal F$ be the set of meromorphic functions on $\C$ whose zeros and poles off the real
+axis lie in some vertical strip of finite width; for $F\in\mathcal F$ and $T>0$ put
+$N_F(T)=\sum_{0<\abs{\Im w_0}\le T}\ord_{w_0}F$, a finite sum. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item for $F\in\mathcal F$, real $n\ne0$ and real $\tau$, the function
+$f(w)=F(nw-\tau-1)/F(nw-\tau)$ has $N_f(T)=0$ for every $T$;
+\item $N_Q(T)=-\dfrac T\pi\log d+O(\log T)$; the same holds for $\zeta/L(\cdot,\chid)$ and for
+$\Lam^2/\Lam_K$;
+\item consequently there are no $F_1,\dots,F_r\in\mathcal F$, real $n_i\ne0$, real $\tau_i$,
+signs $\varepsilon_i$ and a meromorphic function $R$ with finitely many zeros and poles off the
+real axis such that
+\[Q(w)=R(w)\prod_{i=1}^{r}\Bigl[\frac{F_i(n_iw-\tau_i-1)}{F_i(n_iw-\tau_i)}\Bigr]^{\varepsilon_i}.\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The zeros of $f$ off the real axis are the points $w$ with $nw-\tau-1=w_0$ and the poles
+those with $nw-\tau=w_0$, for $w_0$ in the divisor of $F$; both have $\Im w=\Im w_0/n$, so each
+$w_0$ with $0<\abs{\Im w_0}\le\abs nT$ contributes $\ord_{w_0}F-\ord_{w_0}F=0$. (ii) By
+\cref{lem:divisor}(i) the points of the divisor of $Q$ off the real axis are the non-trivial
+zeros of $\zeta$ and of $L(\cdot,\chid)$ with $\Im\ne0$, so
+$N_Q(T)=N_\zeta(T)-N_{\chid}(T)$ with the classical counts
+$N_\zeta(T)=\tfrac T\pi\log\tfrac T{2\pi}-\tfrac T\pi+O(\log T)$ and
+$N_{\chid}(T)=\tfrac T\pi\log\tfrac{dT}{2\pi}-\tfrac T\pi+O(\log dT)$ of the zeros with
+$0<\abs{\Im}\le T$ \cite[\S\S15, 16]{Davenport}. The other two functions have the same divisor
+off the real axis. (iii) $N$ is additive on products, so the right side has
+$N(T)=N_R(T)$, which is bounded, and the left side is unbounded for $d>1$.
+\end{proof}
+Every coefficient of \cref{thm:global} is of the form excluded: $F(w-1)/F(w)$ at $w=2s$. So
+are the factors $\Lambda(\langle\lambda,\alpha^\vee\rangle)/\Lambda(\langle\lambda,\alpha^\vee\rangle+1)$
+of the constant terms of Borel Eisenstein series along a real line of parameters, with or
+without characters (Gindikin--Karpelevich, Langlands \mm), and the factors
+$L(js,r_j)/L(js+1,r_j)$ of the Langlands--Shahidi method \mm. An intertwiner coefficient
+carries one function on two arms at distance $1$ and has signed density zero; $Q$ carries two
+functions of conductors $1$ and $d$ on one arm and has the signed density $-\tfrac1\pi\log d$.
+Hence: $\zeta/L(\cdot,\chi_K)$, in any of its three forms, is not the intertwiner coefficient of
+an induced pair of this kind, and \eqref{eq:relative} is the exact sense in which it comes
+from one. The count was confirmed numerically (\cref{app:checks}, line E0).
+
+\subsection{Candidate (c): $Q$ as a ratio of torus periods}\label{ssec:periods}
+Let $E^{*}(z,s)=\Lam(2s)\sum_{(m,n)=1,\ \bmod\pm1}y^s\abs{mz+n}^{-2s}$ be the completed
+Eisenstein series of $\mathrm{PSL}(2,\Z)$; it is the sum over the lattice of the spherical
+vector of $I(s)$, it satisfies $E^{*}(z,s)=E^{*}(z,1-s)$, and
+$E^{*}(z,s)=\Lam(2s)y^s+\Lam(2s-1)y^{1-s}+N(z,s)$ with
+$N(z,s)=4\sqrt y\sum_{n\ge1}n^{s-1/2}\sigma_{1-2s}(n)K_{s-1/2}(2\pi ny)\cos(2\pi nx)$
+\cite[Theorem~3.5]{earliernote}. For a reduced positive definite form $[a,b,c]$ of discriminant
+$-d$ let $z_{[a,b,c]}=(-b+i\sqrt d)/(2a)$ be its Heegner point, and $w_K$ the number of roots
+of unity of $K$.
+
+\begin{theorem}[periods; \LT, classical \mm{} \cite{Hecke,Zagier}, proved here; \LI{}
+\textup{(}checks \textup{C1--C3)}]\label{thm:periods}
+\textup{(}The method of torus periods is Hecke's; both formulas are in Zagier's paper.\textup{)}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item \emph{CM period.} $\Pcm(s):=\sum_{[a,b,c]}E^{*}(z_{[a,b,c]},s)=\dfrac{w_K}2\,\Lam_K(s)$, the
+sum over the $h_K$ reduced forms.
+\item \emph{Split period.} For $\Re u$ large,
+$\int_0^{\infty}N(iy,s)\,y^{u}\,\tfrac{\dd y}y=\Lam(s+u)\Lam(1-s+u)$; the left side continues
+meromorphically in $u$, and its value at $u=0$ is
+\[\Psp(s):=2\int_1^{\infty}N(iy,s)\,\frac{\dd y}y-\frac{2\Lam(2s)}{s}-\frac{2\Lam(2s-1)}{1-s}=\Lam(s)^2 .\]
+\item Consequently, as meromorphic functions of $s$,
+\begin{equation}\label{eq:periodratio}
+Q(s)=\frac{\Lam(s)}{\Lam(s,\chid)}=\frac{w_K}{4\sqrt d}\cdot\frac{\Psp(s)}{\Pcm(s)},
+\qquad Q(s)=Q(1-s)\ \text{ from }\ E^{*}(\cdot,s)=E^{*}(\cdot,1-s).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) For $z=z_{[a,b,c]}$: $\abs{mz+n}^2=(an^2-bmn+cm^2)/a$ and $y=\sqrt d/(2a)$, so
+$E^{*}(z,s)=\tfrac12(\sqrt d/2\pi)^s\Gamma(s)\sum_{(m,n)\ne0}(am^2+bmn+cn^2)^{-s}$, and the sum
+over the classes of the lattice sums is $w_K\zeta_K(s)$. (ii) Termwise, with
+$\int_0^{\infty}K_\nu(2\pi ny)y^{u+1/2}\tfrac{\dd y}y=\tfrac14(\pi n)^{-u-1/2}\Gamma(\tfrac{u+1/2+\nu}2)\Gamma(\tfrac{u+1/2-\nu}2)$
+and $\sum_nn^{s-1-u}\sigma_{1-2s}(n)=\zeta(u+1-s)\zeta(u+s)$. For the continuation split the
+integral at $y=1$ and use $E^{*}(i/y,s)=E^{*}(iy,s)$, that is
+$N(i/y,s)=N(iy,s)+C(y)-C(1/y)$ with $C(y)=\Lam(2s)y^s+\Lam(2s-1)y^{1-s}$:
+\begin{multline*}\int_0^{\infty}N(iy,s)y^u\frac{\dd y}y=\int_1^{\infty}N(iy,s)(y^u+y^{-u})\frac{\dd y}y\\
++\Lam(2s)\Bigl[\frac1{u-s}-\frac1{u+s}\Bigr]+\Lam(2s-1)\Bigl[\frac1{u+s-1}-\frac1{u+1-s}\Bigr].\end{multline*}
+At $u=0$ this is $\Psp(s)$, and $\Lam(s)\Lam(1-s)=\Lam(s)^2$. (iii) From (i), (ii) and
+$\Lam\,\Lam(\cdot,\chid)=2\sqrt d\,\Lam_K$.
+\end{proof}
+Both periods are functionals on the single arm $I(s)$, evaluated on the Eisenstein series: the
+integral over the split torus (the geodesic from $0$ to $i\infty$, regularised) and the sum
+over the orbit of the non-split torus $K^{\times}$ (the Heegner points). So in (c) the variable
+of $Q$ is the parameter of the arm itself, $w=s$, with no shift; $Q$ is a ratio of two
+periods of one automorphic form, not a ratio of two intertwiner coefficients, and
+\cref{prop:obstruction} does not apply to it. The critical line $\Re w=\tfrac12$ is here the
+unitary axis $\Re s=\tfrac12$, and the functional equation of $Q$ is the intertwining relation
+$E^{*}(\cdot,s)=E^{*}(\cdot,1-s)$ applied to both periods (Hecke's proof of the functional
+equation of $\zeta_K$).
+
+\begin{proposition}[class number and zeros off the line; \LI{} \textup{(}checks \textup{H1,
+H2)}; the theorem of Davenport--Heilbronn is cited \mm]\label{prop:epstein}
+For $d=23$ \textup{(}$h_K=3$, forms $[1,1,6]$, $[2,\pm1,3]$\textup{)} and
+$z_1=(-1+i\sqrt{23})/2$, the function $s\mapsto E^{*}(z_1,s)$, which is the CM period over the
+single class of the principal form and equals
+$\tfrac12(\sqrt{23}/2\pi)^s\Gamma(s)\sum_{(m,n)\ne0}(m^2+mn+6n^2)^{-s}$, satisfies
+$E^{*}(z_1,s)=E^{*}(z_1,1-s)$ and vanishes at
+\[s_0=0.95326047479466068625\ldots+16.29021572039039079296\ldots\,i ,\]
+and at four further points with $\tfrac12<\Re s<1$, $0<\Im s<60$ found by the search of
+\cref{app:checks}; $\Lam_K(s_0)\ne0$. For $d=7$ \textup{(}$h_K=1$\textup{)} the single Heegner
+value is $\Lam_K(s)$.
+\end{proposition}
+This is the bearing of the earlier observation \cite[Section~4.4]{earliernote} (zeros off the line
+of the Epstein zeta function of $m^2+5n^2$; Davenport--Heilbronn \cite{DavenportHeilbronn} for
+class number $>1$) on candidate (c): the induced representation, the intertwiner, the
+functional equation, the type of the torus and the split period are the same for the period
+over one class and for the period over the whole class group; the former has zeros in the
+region with which \cref{thm:main} is concerned and the latter, given the Imports, has none.
+The difference is the Euler product, that is the sum over the class group with the trivial
+character. No statement of the form of \cref{thm:main}\ref{m:periods} follows from the
+geometry of the pair alone.
+
+\subsection{Residue classes: the pair of fields $(F,FK)$}\label{ssec:classes}
+The reduction uses $\Rq$ with $q=\qz$ a multiple of $18480$, not $q=1$.
+\begin{proposition}[\LT, classical \cite{Washington} \mm; the Dirichlet series: \LI{}
+\textup{(}check \textup{Q1)}]\label{prop:classes}
+Let $q\ge1$ be prime to $d$, $F=\Q(\mu_q)$, and let $^{(q)}$ denote removal of the Euler factors
+at the primes dividing $q$. Then
+\[\prod_{\psi\bmod q}L(w,\psi)=\zeta_F^{(q)}(w),\qquad\prod_{\psi\bmod q}L(w,\psi\chid)=\frac{\zeta_{FK}^{(q)}(w)}{\zeta_F^{(q)}(w)},\qquad
+\Dq(w)=-\frac1{\varphi(q)}\frac{\dd}{\dd w}\log\frac{\zeta_F^{(q)}(w)^2}{\zeta^{(q)}_{FK}(w)} ,\]
+and $\Qq(w)=(w-1)\,\zeta_F^{(q)}(w)^2/\zeta_{FK}^{(q)}(w)$. The removed Euler factors have their
+zeros on $\Re w=0$. A prime power $n=p^m$ prime to $q$ is $\equiv1$ modulo $q$ exactly when it
+is the norm of a power of a prime ideal of $F$ above $p$, and
+$\varphi(q)\lam(n)$ is the sum of the weights $\log N\fp\cdot(1-\chi_{FK/F}(\fp)^k)$ over the
+powers $\fp^k$ of prime ideals of $F$ with $N\fp^{k}=n$.
+\end{proposition}
+\begin{proof}
+For $p\nmid q$ of order $f$ modulo $q$, $\prod_\psi(1-\psi(p)p^{-w})=(1-p^{-fw})^{\varphi(q)/f}$,
+which is the Euler factor of $\zeta_F$ at $p$ ($\varphi(q)/f$ primes of norm $p^f$); the
+second product is the same computation for the quadratic character
+$\chi_{FK/F}=\chid\circ N_{F/\Q}$ of $F$, and $\zeta_{FK}=\zeta_F\,L(\cdot,\chi_{FK/F})$. The
+logarithmic derivative gives $\Dq$ by orthogonality of characters. Finally $p^{m}\equiv1$
+modulo $q$ if and only if $f\mid m$; then there are $\varphi(q)/f$ ideals $\fp^{m/f}$ of norm
+$p^m$, each with the weight $f\log p\,(1-\chid(p)^{m})$, of sum $\varphi(q)\lam(p^m)$. Here
+$FK\ne F$ because $K\subset\Q(\mu_d)$ and $\Q(\mu_d)\cap\Q(\mu_q)=\Q$.
+\end{proof}
+So for the parameters of the reduction the relative pair is that of $\mathrm{GL}(2)$ over
+$F=\Q(\mu_{\qz})$ and over $FK$: with $c_F(s)=\Lam_F(2s-1)/\Lam_F(2s)$ (\cref{thm:global}(iii)
+for a general number field, \cite{Langlands} \mm),
+\begin{equation}\label{eq:relF}
+\rel_{F,d}(s):=\frac{c_F(s)^2}{c_{FK}(s)}=\frac{Q_{F,d}(2s-1)}{Q_{F,d}(2s)},\qquad Q_{F,d}=\frac{\Lam_F^2}{\Lam_{FK}},
+\qquad\dv Q_{F,d}=\dv\Qq-[1]\ \text{ in }\Re w>0 .
+\end{equation}
+The field $F$ is totally complex of degree $\varphi(\qz)\ge\varphi(18480)=3840$; the arms are
+line bundles on products of $\varphi(\qz)/2$ spinor spheres for $F$ and of $\varphi(\qz)$ for
+$FK$, and the rungs are the logarithms of the norms of the prime ideal powers of $F$ at which
+$\chi_{FK/F}\ne1$. The archimedean and conductor terms of $-Q_{F,d}'/Q_{F,d}$ were not
+computed here; the divisor statement in \eqref{eq:relF} uses only that the gamma factors and the
+removed Euler factors have no zero or pole in $\Re w>0$.
+
+\subsection{Where the region of the proof lies}\label{ssec:thickness}
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}lll>{\raggedright\arraybackslash}X@{}}
+\toprule
+reading&$w$&$\Re s$ for $\tfrac12<\Re w<1$&thickness $a$&the unitary axis $a=\tfrac12$ is\\
+\midrule
+(a), (b), direct arm&$2s$&$(\tfrac14,\tfrac12)$&$(0,\tfrac12)$&$\Re w=1$\\
+(a), (b), dual arm&$2s-1$&$(\tfrac34,1)$&$(1,\tfrac32)$&$\Re w=0$\\
+(c), periods&$s$&$(\tfrac12,1)$&$(\tfrac12,\tfrac32)$&$\Re w=\tfrac12$\\
+\bottomrule
+\end{tabularx}
+\caption{The half-strip $\tfrac12<\Re w<1$ of the reduction in the three readings, with
+$2s=\tfrac12+a+it$. \LT{} (arithmetic of \eqref{eq:variables}).}\label{tab:thickness}
+\end{table}
+The region in which the reduction obtains information is off the unitary axis in each reading.
+In (a), (b) it lies strictly between the critical line of the arm ($a=0$) and the unitary axis,
+or beyond $a=1$; this is the range $0<a<\tfrac12$ in which, for the ladder of $\xi$, the
+earlier exploration proved that no product of intertwiner coefficients gives the scattering
+function \cite[Proposition~4.5]{earliernote}. What lies on the unitary axis in (a), (b) is the
+line $\Re w=1$: there the statements are the time-delay formula \eqref{eq:delay}, the
+non-vanishing of $\zeta$ and $L(\cdot,\chid)$, and the prime number theorem, which is the
+content of Import~J6 ($\abs{\Rq(y)}\le(\log y)^{-B}$). In (c) the region is the half
+$\tfrac12<\Re s<1$ of the strip of the Eisenstein series, bounded by the unitary axis, which is
+there the critical line itself; the reduction approaches it from one side, and the reflection
+to the other side (the corollary on zeros in the strip, \lean{TwinLadder.zeros_on_line}) uses
+the functional equation, that is the intertwiner.
+
+%======================================================================
+\section{The one-sided bound in intertwiner form}\label{sec:theorem}
+
+\subsection{The remainder as a function on the scaling fibre}
+By \cref{def:remainder}(iii) and \cref{prop:delay},
+\begin{equation}\label{eq:riesz}
+\Rq[1](y)=\sum_{n\le y}\frac{\lam[1](n)}n\Bigl(1-\frac ny\Bigr)-\log y-\cq[1] :
+\end{equation}
+the first sum is the first Riesz mean, at the cut-off $y$, of the series
+$\sum_n\lam[1](n)n^{-1}$ of the rungs of the relative time delay at $t=0$; it diverges like
+$\log y$ because of the bound state $s=1$, and $\cq[1]$ is the regularised value
+\eqref{eq:czero}. So $\Rq[1](y)$ is the error of the ramp-smoothed rung sum of the relative
+time delay at zero energy, as a function of the cut-off $\tau=\log y$ on the scaling fibre. Its
+Laplace transform is, by \eqref{eq:M} and \eqref{eq:twoladders}, for $\Re s>1$ and $w=2s-1$,
+\begin{equation}\label{eq:laplace}
+\int_0^{\infty}\Rq[1](e^{\tau})\,e^{-2(s-1)\tau}\dd\tau=\cM_{d,1}(2s-1)
+=\frac{-1}{(2s-1)(2s-2)}\cdot\frac12\frac{\rel'}{\rel}(s)+k(s),
+\end{equation}
+where $k(s)=\bigl(\cD_d(2s)+A_d(2s)-A_d(2s-1)\bigr)/((2s-1)(2s-2))-\tfrac1{(2s-2)^2}-\tfrac{\cq[1]}{2s-2}$
+is holomorphic in $\Re s>\tfrac12$ except at $s=1$. The variable dual to $\tau$ is $2(s-1)$,
+twice the distance from the bound state. (The coordinate $\tau=\log y$ is the logarithm of the
+norm on the scaling fibre of \cite[Theorem~3.9]{earliernote}: the rungs are its points $\log n$.
+That the cut-off is made in this coordinate is exact; calling $\Rq[1](e^\tau)$ a function on
+the fibre is vocabulary and is used for nothing.) This is an \LI{} (algebra from \eqref{eq:M},
+\eqref{eq:twoladders} and $\cD_d=\Gq[1]+\tfrac w{w-1}$; the ingredients are checks T3, R1, R2).
+
+\subsection{The theorem}
+For $\tfrac12\le\beta<1$ consider the condition
+\begin{enumerate}[label=\textup{(S$_\beta$)},leftmargin=3em]
+\item\label{S} $n(x)\ge n_d(x)$ for every real $x$ with $\beta<x<1$.
+\end{enumerate}
+For $q=1$ it says that $L(x,\chid)\ne0$ for $\beta<x<1$ (as $\zeta(x)\ne0$ for $0<x<1$), that is:
+$\rel$ has no pole on the real segment $\tfrac{1+\beta}2<s<1$.
+
+\begin{theorem}[\LT; \textup{(i)}$+$\textup{(S$_\beta$)}$\Rightarrow$\textup{(iii)}: an
+application of the machine-checked \cref{lem:transform,thm:landau}; the rest: here, text
+only]\label{thm:main}
+Let $d$ be an odd prime, $q\ge1$ prime to $d$, and $\tfrac12\le\beta<1$. Consider:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=1pt]
+\item\label{m:one} for every $\varepsilon>0$: $\Rq(y)\le y^{\beta-1+\varepsilon}$ for all
+sufficiently large $y$;
+\item\label{m:two} for every $\varepsilon>0$: $\abs{\Rq(y)}\le y^{\beta-1+\varepsilon}$ for all
+sufficiently large $y$;
+\item\label{m:div} $\ord_w\Qq=0$, that is $n(w)=n_d(w)$, for every $w$ with $\Re w>\beta$;
+\item\label{m:rho} \textup{(}$d\equiv3$ modulo $4$\textup{)} the relative coefficient
+$\rel_{F,d}$ of \eqref{eq:relF}, $F=\Q(\mu_q)$ \textup{(}for $q=1$: $\rel=c_{\Q}/\tilde c_\chi=c_{\Q}^2/\tilde c_K$\textup{)}, has
+neither zero nor pole in the half-plane $\Re s>\tfrac{1+\beta}2$ other than its simple pole at
+$s=1$; equivalently, it has neither zero nor pole in the strip $\tfrac\beta2<\Re s<\tfrac12$;
+\item\label{m:periods} \textup{(}$q=1$, $d\equiv3$ modulo $4$\textup{)} the ratio of periods
+$\Psp(s)/\Pcm(s)$ of $E^{*}(\cdot,s)$ has neither zero nor pole in $\beta<\Re s<1$.
+\end{enumerate}
+Then \ref{m:two}$\iff$\ref{m:div}$\iff$\ref{m:rho}$\iff$\ref{m:periods}, and
+\ref{m:two}$\Rightarrow$\ref{m:one}. If \ref{S} holds, then \ref{m:one}$\Rightarrow$\ref{m:div},
+so all five are equivalent. Without \ref{S}, \ref{m:one} implies: either \ref{m:div}, or there
+is a real $\theta$ with $\beta<\theta<1$, $n(\theta)<n_d(\theta)$, and $n(w)=n_d(w)$ for all
+$w$ with $\Re w>\theta$.
+\end{theorem}
+
+\emph{Scope.} The analytic content of \cref{thm:main} is classical: \ref{m:two}$\iff$\ref{m:div}
+is the equivalence between a bound for a remainder and the absence of singularities of its
+Mellin transform (explicit formula), and \ref{m:one}$\Rightarrow$\ref{m:div} is Landau's theorem
+on integrals of one sign. What is specific to this paper is \ref{m:rho} and \ref{m:periods}: the
+identification of the function whose divisor is concerned.
+
+For $\beta=\tfrac12$, by $Q(w)=Q(1-w)$, condition \ref{m:rho} says that every zero and pole of
+the relative coefficient in $0<\Re s<1$ lies on one of the lines $\Re s=\tfrac14$,
+$\Re s=\tfrac34$ (thickness $a=0$ and $a=1$: the critical line seen from the direct and from
+the dual arm), and \ref{m:periods} says that every zero and pole of the ratio of periods in
+$0<\Re s<1$ lies on the unitary axis.
+
+\begin{proof}
+\ref{m:div}$\iff$\ref{m:rho}$\iff$\ref{m:periods}: for $\Re w\ge1$ both $n(w)$ and $n_d(w)$
+vanish, so \ref{m:div} concerns $\beta<\Re w<1$ only; then \cref{lem:divisor}(ii), (iii) and
+\eqref{eq:periodratio} for $q=1$; \eqref{eq:relF} and the same argument for general $q$ (the
+divisor of $Q_{F,d}$ lies in $0\le\Re w\le1$ and is symmetric under $w\mapsto1-w$, and
+$Q_{F,d}$ has a simple pole at $w=1$).
+
+\ref{m:two}$\Rightarrow$\ref{m:div}. By \ref{m:two} the integral $\int_1^{\infty}\Rq(y)y^{-w}\dd y$
+converges absolutely and is holomorphic in $\Re w>\beta$; by \eqref{eq:M} it equals $\cM_{d,q}$
+for $\Re w>1$, so the meromorphic function $\cM_{d,q}$ has no pole in $\Re w>\beta$, and by
+\eqref{eq:residue} $n(\rho)=n_d(\rho)$ there for $\rho\ne1$; at $\rho=1$ both vanish.
+
+\ref{m:div}$\Rightarrow$\ref{m:two}. Let $0<\varepsilon<1-\beta$ and $\sigma_0=\beta+\varepsilon$. For
+$c>1$ and $y>0$, $\tfrac1{2\pi i}\int_{(c)}\tfrac{(y/n)^{w}}{w(w-1)}\dd w=\pos{y/n-1}$, hence,
+the series $\Dq$ converging absolutely on $\Re w=2$,
+\[\sum_{n\le y}\lam(n)\Bigl(\frac1n-\frac1y\Bigr)=\frac1{2\pi i}\int_{(2)}\Dq(w)\,\frac{y^{w-1}}{w(w-1)}\dd w .\]
+By \cite[proof of Lemma~7.1]{deduction}, $\Dq(w)=\Gq(w)+\tfrac{w}{\varphi(q)(w-1)}$, and by
+\ref{m:div} and \cref{def:remainder}(iv) the function $\Gq$ is holomorphic in $\Re w>\beta$.
+Bound for $\Gq$: each $\Lent(\cdot,\chi)'/\Lent(\cdot,\chi)$ is, for the primitive character
+$\chi^{*}$ of conductor $k$ inducing $\chi$ and for $-1\le\Re w\le2$, $\abs{\Im w}\ge2$, equal
+to $\sum_{\abs{\Im w-\gamma}\le1}(w-\rho)^{-1}+O(\log k(\abs{\Im w}+2))$, the sum over the
+non-trivial zeros $\rho=\beta_\rho+i\gamma$ of $L(\cdot,\chi^{*})$, of which there are
+$O(\log k(\abs{\Im w}+2))$, plus the logarithmic derivative of finitely many factors
+$1-\chi^{*}(p)p^{-w}$, bounded in $\Re w\ge\sigma_0$ \cite[\S\S15, 16]{Davenport}. In $\Gq$ the
+terms with $\Re\rho>\beta$ cancel, with multiplicity, by \ref{m:div}; the others have
+$\abs{w-\rho}\ge\varepsilon$ on $\Re w\ge\sigma_0$. Hence
+$\abs{\Gq(w)}\le C_\varepsilon\log(\abs{\Im w}+2)$ for $\sigma_0\le\Re w\le2$ (for $\abs{\Im w}\le2$
+by compactness, $\Gq$ being holomorphic there). Move the line of integration to
+$\Re w=\sigma_0$; the horizontal segments tend to $0$, and the only pole crossed is $w=1$, where
+$\Dq(w)\tfrac{y^{w-1}}{w(w-1)}=\bigl(\tfrac{\Gq(w)}{w(w-1)}+\tfrac1{\varphi(q)(w-1)^2}\bigr)y^{w-1}$
+has the residue $\Gq(1)+\tfrac{\log y}{\varphi(q)}=\cq+\tfrac{\log y}{\varphi(q)}$. Therefore
+\[\Rq(y)=\frac1{2\pi i}\int_{(\sigma_0)}\Dq(w)\,\frac{y^{w-1}}{w(w-1)}\dd w,\qquad
+\abs{\Rq(y)}\le y^{\beta-1+\varepsilon}\cdot\frac1{2\pi}\int_{(\sigma_0)}\frac{\abs{\Dq(w)}}{\abs{w(w-1)}}\abs{\dd w},\]
+and the last integral is finite. Replacing $\varepsilon$ by $\varepsilon/2$ gives \ref{m:two}.
+
+\ref{m:one}$+$\ref{S}$\Rightarrow$\ref{m:div}. Let $\varepsilon>0$ with $\beta'=\beta+\varepsilon<1$.
+Apply \cref{thm:landau} to $E(v)=\Rq(e^{v})$ and the function $r$ of \eqref{eq:residue}, which
+satisfy \lean{IsPolar} by \cref{lem:transform}, with $\beta'$ in place of $\beta$. \ref{T1} is
+\ref{m:one}. \ref{T3}: for real $x$ with $\beta'<x<1$, $r(x)=(n(x)-n_d(x))/(\varphi(q)x(1-x))\ge0$
+by \ref{S}; $r(1)=0$; and for $x>1$, $n(x)=n_d(x)=0$. So $r(\rho)=0$, that is
+$n(\rho)=n_d(\rho)$, for $\Re\rho>\beta'$, $\rho\ne1$. Let $\varepsilon\to0$.
+
+Without \ref{S}. With $\beta'$ as before put $g(\tau)=e^{\tau}\Rq(e^{\tau})$; by
+\ref{m:one} and the growth bound there is $C$ with $h(\tau)=Ce^{\beta'\tau}-g(\tau)\ge0$ for
+$\tau>0$, and $H(w)=C/(w-\beta')-\cM_{d,q}(w)=\int_0^{\infty}h(\tau)e^{-w\tau}\dd\tau$ for
+$\Re w>2$. By Landau's lemma \cite[Lemma~15.1]{MontgomeryVaughan}, if $H$ is holomorphic on a
+real segment $(\theta,\infty)$, the integral converges and $H$ is holomorphic in $\Re w>\theta$.
+The real poles of $\cM_{d,q}$ in $[\beta',1]$ are finite in number, and it has none on
+$[1,\infty)$. If there is none in
+$(\beta',1)$, then $\cM_{d,q}$ has no pole in $\Re w>\beta'$. Otherwise let $\theta$ be the
+largest; $H$ is holomorphic in $\Re w>\theta$, positive on the real axis there, and has a
+simple pole at $\theta$, so its residue $-r(\theta)$ is positive and $n(\theta)<n_d(\theta)$.
+The point $\theta$ does not depend on $\varepsilon$ once $\beta+\varepsilon<\theta$.
+\end{proof}
+
+\begin{lemma}[the condition \ref{S} for $d=7$ and $d=23$; \LI{} \textup{(}computation, check
+\textup{S1)}]\label{lem:signcheck}
+For $d\in\{7,23\}$ and $q=1$, $L(x,\chid)>0$ for $\tfrac12\le x\le1$; so \textup{(S$_{1/2}$)}
+holds.
+\end{lemma}
+\begin{proof}
+For $x\ge\tfrac12$, by partial summation $\abs{L'(x,\chid)}\le P\int_1^{\infty}\abs{\tfrac{\dd}{\dd u}(u^{-x}\log u)}\dd u
+=2P/(ex)\le4P/e$, where $P=\max_k\abs{\sum_{n\le k}\chid(n)}$ (the values of $P$ are in \cref{app:checks}). On the grid of step $h=1/400$ in $[\tfrac12,1]$ the minimum
+of $L(x,\chid)$, given in \cref{app:checks} for both $d$, exceeds $\tfrac h2\cdot\tfrac{4P}e$ by more
+than $1$. The value at $x=1$ is taken from the class number formula $L(1,\chid)=\pi h_K/\sqrt d$.
+The evaluation is in floating point with $20$ digits; it is a
+computation, not a machine-checked proof.
+\end{proof}
+
+\subsection{The Landau step in intertwiner language}\label{ssec:landau}
+The implication \ref{m:one}$+$\ref{S}$\Rightarrow$\ref{m:rho}, for $q=1$, reads:
+
+\begin{corollary}[\LT: an application of the machine-checked \cref{lem:transform,thm:landau};
+the translation is text only]\label{cor:landau}
+Let $d\equiv3$ modulo $4$ be a prime and $\tfrac12\le\beta<1$. Suppose that
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item the error $\Rq[1](e^{\tau})$ of the ramp-smoothed rung sum of the relative time delay at
+zero energy \eqref{eq:riesz} is at most $e^{(\beta-1+\varepsilon)\tau}$ for every $\varepsilon>0$
+and all large $\tau$, and
+\item the relative coefficient $\rel$ has no pole on the real segment
+$\tfrac{1+\beta}2<s<1$.
+\end{enumerate}
+Then $\rel$ has neither zero nor pole in the half-plane $\Re s>\tfrac{1+\beta}2$, apart from the
+simple pole at $s=1$.
+\end{corollary}
+The dictionary between the two statements, term by term:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Lean (\lean{TwinLadder}; machine-checked)&intertwiner form (text only), $w=2s-1$\\
+\midrule
+the function $E$: \lean{New.primeRemainder} at $(d,1,e^{v})$&$\Rq[1](e^{\tau})$,
+\eqref{eq:riesz}\\
+the function $\Phi$ of \lean{IsPolar}, by \lean{integral_centredResponse}&\eqref{eq:laplace}:
+$-\tfrac12\rel'/\rel$ divided by $(2s-1)(2s-2)$, plus a term holomorphic off $s=1$\\
+the residue function of \lean{isPolar_centredResponse}: \eqref{eq:residue}&$\ord_{(1+w)/2}\rel$
+divided by $w(1-w)$ (\cref{lem:divisor}): zeros of $\rel$ count positively, poles negatively\\
+hypothesis \lean{hr}: $0\le\Re r(x)$ for real $x>\beta$&(b): no pole of $\rel$ on the real
+segment\\
+hypothesis \lean{hE_le}: $E(v)\le e^{(\beta-1)v}$ eventually&(a)\\
+conclusion: $r(\rho)=0$ for $\Re\rho>\beta$&trivial divisor of $\rel$ in
+$\Re s>\tfrac{1+\beta}2$, off $s=1$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Three remarks on what the translation shows. First, the criterion is not a statement that a
+scattering coefficient ``has no poles in a half-plane'': the hypothesis excludes poles on the
+real axis, the one-sided bound then excludes \emph{zeros and poles} off it. A one-sided bound
+alone cannot exclude a real pole of $\rel$, that is a real zero of the twist
+$L(\cdot,\chid)$ in $(\beta,1)$: such a zero makes $\Rq[1]$ large and negative, in agreement
+with the bound (last sentence of \cref{thm:main}). Second, the proof of \cref{thm:landau}
+(positivity of the Taylor coefficients of a Laplace transform of a positive measure at a real
+centre, and comparison with a complex centre; the two ``rails'' of \cite{gv2}) uses no property
+of $\rel$ as an intertwiner coefficient; the unitarity $\abs{\rel}=1$ on $\Re s=\tfrac12$ and
+the relation $\rel(s)\rel(1-s)=1$ are not used. Third, the composition of the two declarations
+for a fixed $d$ under the hypothesis \ref{S} is not itself a declaration of the package: the
+package composes them in \lean{TwinLadder.criterion}, where \ref{S} is supplied by
+\cref{imp:7}.
+
+%======================================================================
+\section{The end-to-end statement}\label{sec:end}
+
+\begin{theorem}[\LT, given the Imports; machine-checked: \lean{TwinLadder.theorem_R} and the
+declarations named in the steps; the items marked \emph{reading} are text only]\label{thm:end}
+Assume the Imports \textup{J1--J8} of \cref{tab:imports}. Let $N\ge1$, $\qz=18480N$,
+$F=\Q(\mu_{\qz})$, and for a prime $d\equiv\qz/2-1$ modulo $\qz$ let $K_d=\Q(\sqrt{-d})$ and
+$\rel_{F,d}=c_F^2/c_{FK_d}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item\label{e:1} \textup{(J1--J4, J8} $\Rightarrow$ main inequality;
+\lean{TwinLadder.main_inequality}\textup{.)} For all data $D$:
+$m\cdot\mathrm{rem}\le f\,a\,(\log b)^5$.
+\item\label{e:2} \textup{(}\ref{e:1}, \textup{J5, J6} and Chebyshev's bound $\Rightarrow$ one-sided bound;
+\lean{TwinLadder.one_sided_bound}\textup{.)} For every such $d$ and every $\varepsilon>0$:
+$\Rq[\qz](y)\le y^{-1/2+\varepsilon}$ for large $y$.
+\emph{Reading:} $\varphi(\qz)\Rq[\qz]$ is the remainder of the ramp-smoothed sum over the rungs of
+the relative pair $(F,FK_d)$ \textup{(}\cref{prop:classes}\textup{)}, with the exponent $w=1$,
+a point of the line that is the unitary axis for the direct arm.
+\item\label{e:3} \textup{(J7; \lean{TwinLadder.isPolar_centredResponse},
+\lean{TwinLadder.IsPolar.two_rail}, composed in \lean{TwinLadder.criterion}.)} Let
+$\tfrac12<\beta<1$ and $H\ge0$. There is a prime $d\equiv\qz/2-1$ modulo $\qz$ with
+$n_d(w)=0$ for $\Re w\ge\beta$, $\abs{\Im w}\le H$; for it \textup{(S$_\beta$)} holds, and by
+\ref{e:2} and \cref{thm:landau}, $n(w)=n_d(w)$ for all $w\ne1$ with $\Re w>\beta$.
+\emph{Reading:} for this $d$ the relative coefficient $\rel_{F,d}$ has no pole in the box
+$\Re s\ge\tfrac{1+\beta}2$, $\abs{\Im s}\le\tfrac H2$ other than $s=1$, and, by the one-sided
+bound, neither zero nor pole in the half-plane $\Re s>\tfrac{1+\beta}2$ other than $s=1$
+\textup{(}\cref{thm:main}, \ref{m:one}$+$\ref{S}$\Rightarrow$\ref{m:rho}\textup{)}.
+\item\label{e:4} \textup{(}\ref{e:3} $\Rightarrow$ zeros; \lean{TwinLadder.criterion},
+\lean{TwinLadder.theorem_R}\textup{.)} In the box, $n=n_d=0$: no $L(w,\psi)$, $\psi$ modulo
+$\qz$, vanishes at a point $w\ne1$ with $\Re w>\beta$, $\abs{\Im w}\le H$. As $\beta$ and $H$ are
+arbitrary and every character modulo $N$ induces one modulo $\qz$: no Dirichlet $L$-function
+vanishes in $\Re w>\tfrac12$, apart from the excluded case of the pole.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\ref{e:1}, \ref{e:2}: \cref{thm:onesided} and the declarations named. \ref{e:3}:
+\cref{imp:7} with $N=\qz$ and $\alpha$ the class of $\qz/2-1$ (for $18480\mid\qz$ every prime of
+this class is $\equiv7$ modulo $8$ and prime to $\qz$); the real points $x>\beta$ lie in the
+box, so $n_d(x)=0\le n(x)$; then \cref{lem:transform,thm:landau}. The readings are
+\cref{prop:classes}, \eqref{eq:relF} and \cref{lem:divisor}(ii) for $Q_{F,d}$. \ref{e:4}:
+\cref{thm:criterion,thm:R}.
+\end{proof}
+
+\emph{What is machine-checked and what is not.} The four implications of \cref{thm:end}, in
+the form without the readings, are the declarations named, accepted by the Lean kernel from the
+Imports; the composite is \lean{TwinLadder.theorem_R}. The readings, and with them
+\cref{sec:dictionary,sec:relative,sec:theorem,sec:twistor} of this paper, are proved in the text and
+checked numerically; no Lean declaration states them, and the Lean chain does not pass through
+them. In particular the existence of the intertwining operators, their meromorphic
+continuation, \cref{thm:global} and the period formulas are classical theorems cited, not
+formalised. In \ref{e:3} the prime $d$, hence the field $K_d$ and the relative pair, depends on
+the height $H$: the conclusion is not a statement about one relative pair but about a family
+of them, one for each box, and the divisor of the relative coefficient is transferred to the
+divisor of $\prod_\psi L(\cdot,\psi)$ by the emptiness of the other half of it in the box
+(\cref{imp:7}).
+
+%======================================================================
+\section{The twistor case: $\mathrm{GL}(4)$, projective twistor space and its dual}\label{sec:twistor}
+
+This section answers three questions put by the author: does the completed zeta function
+carry the full twistor; is zeta a single fibre of the twistor; what is the $4\times4$ case.
+It is independent of \cref{sec:relative,sec:theorem,sec:end}, uses the trivial character
+only, and nothing in it is formalised in Lean. The function $\Lam(w)=\GR(w)\zeta(w)$ is that of
+\cref{sec:results}. The answers are \cref{thm:tw13} with the paragraph on thickness after it,
+\cref{thm:fibre} with the paragraph after it, and \cref{thm:tw22,thm:twthick,tab:twthick};
+they are summarised in \cref{sec:results}.
+
+\subsection{Set-up}\label{ssec:twsetup}
+Let $k$ be $\R$ or $\Q_p$, $T=k^4$ the space of rows $u=(u_1,\dots,u_4)$, $T^{*}$ the space of
+columns $v$, and $\langle u,v\rangle=uv=\sum_iu_iv_i$. The group $G=\mathrm{GL}(4,k)$ acts by
+$u\mapsto ug$ and $v\mapsto g^{-1}v$, so that $\langle ug,g^{-1}v\rangle=\langle u,v\rangle$.
+
+\begin{definition}[the spaces]\label{def:twspaces}
+$\PP T=\PP^3(k)$ is the set of lines $[u]$ of $T$ (\emph{projective twistor space}, in its form
+over $k$); $\PP T^{*}$ is the set of lines $[v]$ of $T^{*}$, equivalently of hyperplanes
+$\ker v$ of $T$ (\emph{dual projective twistor space}); $\cM=\operatorname{Gr}(2,T)$ is the set
+of $2$-planes $L\subset T$, equivalently of projective lines $\PP(L)\subset\PP T$ (\emph{twistor
+lines}). The incidence varieties are
+$\{([u],[v]):\langle u,v\rangle=0\}\subset\PP T\times\PP T^{*}$ and
+$\{([u],L):u\in L\}\subset\PP T\times\cM$. The fibre of the second over $L$ is the line
+$\PP(L)\cong\PP^1(k)$; its fibre over $[u]$ is the set of twistor lines through $[u]$, the
+projective plane $\PP(T/ku)$ \textup{(}an $\alpha$-plane of $\cM$\textup{)}. The stabilisers in $G$ of a point of $\PP T$, of $\PP T^{*}$ and
+of $\cM$ are the maximal parabolic subgroups $P_{1,3}$, $P_{3,1}$, $P_{2,2}$, with Levi
+factors $\mathrm{GL}(1)\times\mathrm{GL}(3)$, $\mathrm{GL}(3)\times\mathrm{GL}(1)$,
+$\mathrm{GL}(2)\times\mathrm{GL}(2)$; $P_{1,3}$ and $P_{3,1}$ are associate and not conjugate,
+$P_{2,2}$ is associate to itself. The adelic objects are the restricted products over
+$k=\R,\Q_2,\Q_3,\dots$; the rational points are $\PP^3(\Q)$, its dual, and
+$\operatorname{Gr}(2,\Q^4)$.
+\end{definition}
+
+\emph{Classical facts and the real form} (\LT, classical \mm{}
+\cite{PenroseRindler2,AHS}; not used in the proofs below). The Pl\"ucker map
+$L=\operatorname{span}(u,u')\mapsto[u\wedge u']$ identifies $\cM$ with the quadric
+$\{\omega\wedge\omega=0\}$ in $\PP(\Lambda^2T)=\PP^5$; two twistor lines meet if and only if
+$\omega\wedge\omega'=0$; $L\mapsto\operatorname{ann}(L)$ identifies $\operatorname{Gr}(2,T)$ with
+$\operatorname{Gr}(2,T^{*})$. Over $\C$, $\PP T=\C\PP^3$ is Penrose's projective twistor space,
+$\cM$ is compactified complexified Minkowski space, and two points of it are null separated if
+and only if their lines meet. The real forms are: $\mathrm{SU}(2,2)$, for which the real
+points of $\cM$ are compactified Minkowski space of signature $(1,3)$; $\mathrm{SL}(2,\HH)$
+(quaternions), for which they are the sphere $S^4$, with the fibration $\C\PP^3\to S^4$ whose
+fibres are twistor lines; and $\mathrm{SL}(4,\R)$, for which $\cM=\operatorname{Gr}(2,\R^4)$ is
+the conformal compactification of $\R^{2,2}$ and the quadric has signature $(3,3)$. The groups
+of this section belong to the third, the split form: for $k=\R$ the space called $\cM$ here
+is the split-signature form of Minkowski space, and $\PP T=\R\PP^3$. The Lorentzian form over
+$\Q$ would be a unitary group in four variables, which is not treated (\cref{O4}).
+
+\begin{definition}[the three degenerate series; normalisation]\label{def:twseries}
+For $s\in\C$,
+\begin{align*}
+I_{1,3}(s)&=\{F\in C^{\infty}(T\smallsetminus0):F(\lambda u)=\abs\lambda^{-4s}F(u)\},&(gF)(u)&=F(ug),\\
+I_{3,1}(s)&=\{F'\in C^{\infty}(T^{*}\smallsetminus0):F'(\lambda v)=\abs\lambda^{-4s}F'(v)\},&(gF')(v)&=F'(g^{-1}v),\\
+I_{2,2}(s)&=\{\Phi\in C^{\infty}(\mathrm{M}_{2\times4}^{\mathrm{rk}\,2}(k)):\Phi(hX)=\abs{\det h}^{-4s}\Phi(X),\ h\in\mathrm{GL}(2,k)\},&(g\Phi)(X)&=\Phi(Xg)
+\end{align*}
+\textup{(}smooth means locally constant for $k=\Q_p$\textup{)}. The normalisation is fixed by
+the degree $-4s$: for $k=\R$ these are the sections of $\abs{\cO(-4s)}$, the bundle of
+densities to the power $s$ on $\PP T$, $\PP T^{*}$ and $\cM$ \textup{(}the density bundle of
+each is $\abs{\cO(-4)}$, for $\cM$ in the Pl\"ucker embedding\textup{)}. The unitary axis is $\Re s=\tfrac12$
+\textup{(}half-densities; degree $-2$\textup{)}, and $s\mapsto1-s$ exchanges a series with its
+dual.
+\end{definition}
+With $\mu_4=\sum_i(-1)^{i}u_i\dd u_1\wedge\dots\widehat{\dd u_i}\dots\wedge\dd u_4$, of degree $4$,
+the product $F_1F_2\abs{\mu_4}$ is a density on $\PP T$ for $F_1\in I_{1,3}(s)$,
+$F_2\in I_{1,3}(1-s)$, and $\int_{\PP T}F_1F_2\abs{\mu_4}$ is invariant under $\mathrm{SL}(4,k)$,
+exactly as in \cref{prop:dual}. All equivariance statements below are for $\mathrm{SL}(4,k)$;
+for $\mathrm{GL}(4,k)$ they hold up to a power of $\abs{\det g}$, which is not written.
+
+\subsection{The twistor intertwiner}\label{ssec:tw13}
+\begin{proposition}[\LT; the operator is that of Knapp and Stein \cite{KnappStein} for the
+pair $P_{1,3}$, $P_{3,1}$; the structure of the series is in \cite{HoweLee} \vv]\label{prop:twKS}
+For $\Re s>\tfrac34$,
+\[(A(s)F)(v)=\int_{\PP T}\abs{\langle u,v\rangle}^{4s-4}F(u)\,\abs{\mu_4(u)}\]
+defines an $\mathrm{SL}(4,k)$-map $A(s)\colon I_{1,3}(s)\to I_{3,1}(1-s)$. At $v=e^{4}$ \textup{(}the
+last coordinate\textup{)}, $(A(s)F)(e^4)=\int_{k^3}F(x_1,x_2,x_3,1)\dd x$, the integral over the
+unipotent radical of $P_{3,1}$.
+\end{proposition}
+\begin{proof}
+The integrand has degree $(4s-4)-4s+4=0$ in $u$; the result has degree $4s-4=-4(1-s)$ in $v$;
+the pairing and $\abs{\mu_4}$ are invariant. In the chart $u=(x,1)$ one has
+$\langle u,e^4\rangle=1$ and $\abs{\mu_4}=\dd x$; the complement of the chart is the plane
+$\PP(\ker e^4)$, of measure $0$. The kernel is locally integrable for $\Re(4s-4)>-1$.
+\end{proof}
+\emph{Relation to the twistor transform} (\LA). Penrose's twistor transform sends cohomology
+classes on a region of $\C\PP^3$ with coefficients in $\cO(-n-2)$ to classes on the dual region
+of the dual space with coefficients in $\cO(n-2)$, and commutes with $\mathrm{SU}(2,2)$
+\cite{EPW,EastwoodGinsberg} (\vv{} for the references, \mm{} for this description). The two
+degrees add to $-4$, as do $-4s$ and $4s-4$ here ($n=4s-2$), and in both cases the operator
+joins the line bundles of the associate parabolic subgroups $P_{1,3}$, $P_{3,1}$ of forms of
+one complex group. Where it stops: there, holomorphic bundles, first cohomology, integer
+degrees and the form $\mathrm{SU}(2,2)$; here, smooth sections over the real or $p$-adic
+points, a complex parameter and the split form. No theorem of \cite{EPW,EastwoodGinsberg} is
+used.
+
+\begin{theorem}[coefficient of projective twistor space. \LT: local factors here; the
+factorisation and continuation of the adelic operator are classical \mm{} \cite{Langlands};
+the functional equation in \textup{(iv)} is Epstein's \cite{Epstein} \mm, \cite{Terras} \vv. \LI{}
+\textup{(}checks \textup{W1--W6)}]\label{thm:tw13}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item\label{tw:real} $k=\R$, $F^{\circ}(u)=\abs u^{-4s}$ \textup{(}Euclidean norm\textup{)}:
+$A(s)F^{\circ}=c_{\R}^{1,3}(s)\,F'^{\circ}$ with $F'^{\circ}(v)=\abs v^{4s-4}$ and
+\[c_{\R}^{1,3}(s)=\int_{\R^3}(1+\abs x^2)^{-2s}\dd x=\pi^{3/2}\,\frac{\Gamma(2s-\tfrac32)}{\Gamma(2s)}=\frac{\GR(4s-3)}{\GR(4s)} .\]
+\item\label{tw:padic} $k=\Q_p$, $F^{\circ}(u)=\max_i\abs{u_i}^{-4s}$: with the shells
+$\{x\in\Q_p^3:\max_i\abs{x_i}=p^m\}$, of volume $p^{3m}(1-p^{-3})$,
+\[c_p^{1,3}(s)=\int_{\Q_p^3}\max(1,\abs x)^{-4s}\dd x=1+\bigl(1-p^{-3}\bigr)\sum_{m\ge1}p^{3m}\,p^{-4ms}
+=\frac{1-p^{-4s}}{1-p^{3-4s}} .\]
+Equivalently $c_p^{1,3}(s)=\sum_{x\in(\Q_p/\Z_p)^3}(\text{order of }x)^{-4s}$, and there are
+$p^{3m}-p^{3m-3}$ points of order $p^m$.
+\item\label{tw:global} On the adelic spherical vector, for $\Re s>1$ and then by continuation,
+\[c_{1,3}(s)=c^{1,3}_{\R}(s)\prod_pc_p^{1,3}(s)=\frac{\Lam(4s-3)}{\Lam(4s)},\qquad
+\abs{c_{1,3}(s)}=1\ \text{ on }\Re s=\tfrac12,\qquad c_{1,3}(s)\,c_{1,3}(1-s)=1 ;\]
+the second factor, $\Lam(1-4s)/\Lam(4-4s)=\Lam(4s)/\Lam(4s-3)$, is the coefficient of the
+operator $I_{3,1}(1-s)\to I_{1,3}(s)$ defined by the same kernel.
+\item\label{tw:epstein} For $g\in\mathrm{GL}(4,\R)$ let
+$E(g,s)=\sum_{u}\abs{ug}^{-4s}$ over the primitive $u\in\Z^4$ modulo $\pm1$ \textup{(}the rational
+points of $\PP T$\textup{)} and $E^{\vee}(g,s)=\sum_v\abs{g^{-1}v}^{-4s}$ over the primitive columns
+modulo $\pm1$ \textup{(}the rational points of $\PP T^{*}$\textup{)}. With $Y=gg^{t}$, $Y[x]=xYx^{t}$ and the
+Epstein zeta function $Z_Y(\sigma)=\sum_{x\in\Z^4\smallsetminus0}Y[x]^{-\sigma}$ one has
+$Z_Y(2s)=2\zeta(4s)E(g,s)$, and Epstein's functional equation
+$\pi^{-\sigma}\Gamma(\sigma)Z_Y(\sigma)=(\det Y)^{-1/2}\pi^{\sigma-2}\Gamma(2-\sigma)Z_{Y^{-1}}(2-\sigma)$
+is
+\[E(g,s)=\abs{\det g}^{-1}\,\frac{\Lam(4s-3)}{\Lam(4s)}\,E^{\vee}(g,1-s).\]
+\item\label{tw:ct} \textup{(}constant term\textup{)} Let $Y'$ be a positive ternary form, $B>0$,
+$h\in\R^3$ and $Y_h[(x',x_4)]=Y'[x'+x_4h]+Bx_4^2$. Then, as meromorphic functions of $\sigma$,
+\[\int_{(\R/\Z)^3}Z_{Y_h}(\sigma)\dd h=Z_{Y'}(\sigma)+2\zeta(2\sigma)\cdot\frac{\Lam(2\sigma-3)}{\Lam(2\sigma)}\cdot(\det Y')^{-1/2}B^{3/2-\sigma}.\]
+The first term is the sum over the rational points of the plane $\PP(\ker e^4)$; the second
+is, for $\sigma=2s$ and $Y_h=gg^{t}$, $2\zeta(4s)\,c_{1,3}(s)\abs{\det g}^{-1}$ times the value
+$\abs{g^{-1}e^4}^{4s-4}=B^{2-2s}$ of the spherical vector of $I_{3,1}(1-s)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\ref{tw:real}, \ref{tw:padic}: $F^{\circ}$ is invariant under the maximal compact subgroup
+($\mathrm O(4)$, $\mathrm{GL}(4,\Z_p)$), which is transitive on $\PP T^{*}$, so $A(s)F^{\circ}$ is
+a multiple of $F'^{\circ}$; evaluate at $e^4$ by \cref{prop:twKS}. Real: polar coordinates,
+$4\pi\int_0^{\infty}r^2(1+r^2)^{-2s}\dd r=2\pi B(\tfrac32,2s-\tfrac32)$, and
+$\GR(4s-3)/\GR(4s)=\pi^{3/2}\Gamma(2s-\tfrac32)/\Gamma(2s)$. $p$-adic: on the shell $m\ge1$ the
+integrand is $p^{-4ms}$, and $1+(1-p^{-3})z/(1-z)=(1-p^{-3}z)/(1-z)$ with $z=p^{3-4s}$. The
+integrand is invariant under translation by $\Z_p^3$, which has volume $1$; this gives the
+sum over $(\Q_p/\Z_p)^3$. \ref{tw:global}: the product of \ref{tw:real} and \ref{tw:padic} over
+all $p$, convergent for $\Re(4s-3)>1$; the two relations follow from $\Lam(w)=\Lam(1-w)$ and
+$\overline{\Lam(w)}=\Lam(\overline w)$: on $\Re s=\tfrac12$, $4s-3=1-\overline{4s}$.
+\ref{tw:epstein}: every $x\ne0$ is $n$ times a primitive vector, $n\ge1$, and
+$\tfrac12\pi^{-2s}\Gamma(2s)\cdot2\zeta(4s)=\Lam(4s)$; so the functional equation reads
+$\Lam(4s)E(g,s)=\abs{\det g}^{-1}\Lam(4-4s)E^{\vee}(g,1-s)$, and $\Lam(4-4s)=\Lam(4s-3)$.
+\ref{tw:ct}: for $\Re\sigma>2$ the terms with $x_4=0$ give $Z_{Y'}(\sigma)$. For fixed
+$x_4\ne0$, the translates of the cube $x_4[0,1)^3$ by $\Z^3$ cover $\R^3$ exactly $\abs{x_4}^3$
+times, so $\sum_{x'\in\Z^3}\int_{[0,1)^3}\varphi(x'+x_4h)\dd h=\int_{\R^3}\varphi$ for
+$\varphi(y)=(Y'[y]+Bx_4^2)^{-\sigma}$, and
+$\int_{\R^3}\varphi=(\det Y')^{-1/2}(Bx_4^2)^{3/2-\sigma}\pi^{3/2}\Gamma(\sigma-\tfrac32)/\Gamma(\sigma)$
+by \ref{tw:real}. Summing over $x_4\ne0$ gives
+$2\zeta(2\sigma-3)\,\tfrac{\GR(2\sigma-3)}{\GR(2\sigma)}(\det Y')^{-1/2}B^{3/2-\sigma}$. Both sides
+are meromorphic in $\sigma$.
+\end{proof}
+The three derivations of the coefficient (place by place; from Epstein's functional
+equation, given Langlands' relation $E(F)=E^{\vee}(A(s)F)$ \mm; as a constant term) agree, and
+\ref{tw:epstein}, \ref{tw:ct} were confirmed numerically for a random form in the strip
+$0<\Re\sigma<2$ (checks W5, W6: more than $20$ digits). For $\mathrm{GL}(n)$ the same
+computation gives $\Lam(ns-n+1)/\Lam(ns)$, as quoted in \cite[Proposition~4.4]{earliernote}.
+\emph{Rungs:} the $m$-th rung of the prime $p$ is again the shell $m$, at the logarithmic
+length $m\log p$; it lies in the $3$-dimensional radical, has the weight
+$p^{3m}(1-p^{-3})p^{-4ms}$ in place of $p^{m}(1-p^{-1})p^{-2ms}$ (\cref{prop:shells}), and is one
+orbit of $\mathrm{GL}(3,\Z_p)$, not of the units alone.
+
+\emph{Thickness; answer to the first question.} Put $w=4s$. The two arguments of the
+coefficient are $w$ and $w-3$, at distance $3$. In the convention \eqref{eq:variables}
+(direct arm $\tfrac12+a+it$, dual arm $\tfrac12-a+it$, distance $2a$) this is
+\[w=4s=\tfrac12+a+it,\qquad w-3=\tfrac12-a+it,\qquad a=\tfrac32,\]
+and the two arms are placed symmetrically exactly on the unitary axis $\Re s=\tfrac12$
+($\Re w=2$, $\Re(w-3)=-1$). So the projective twistor pair sits at bridge thickness
+$a=\tfrac32$, against $a=\tfrac12$ for the spinor pair. The completed zeta function carries
+the spherical coefficient of the twistor pair completely, as one ratio; no second
+$L$-function and no product appears other than the telescoping
+$\Lam(w-3)/\Lam(w)=\prod_{j=0}^{2}\Lam(w-j-1)/\Lam(w-j)$. What it does not carry: the
+coefficients on the other types of the maximal compact subgroup (ratios of Gamma factors
+\cite{HoweLee}, not computed here), and anything at a thickness below $\tfrac12$
+(\cref{thm:twthick}).
+
+\subsection{The Grassmannian and the flag variety; the table of thicknesses}\label{ssec:tw22}
+For $2\times4$ matrices $X$, $X'$ of rank $2$ let $\binom{X}{X'}$ be the $4\times4$ matrix
+with these rows, and $\lVert X\rVert$ the norm of the vector of the six $2\times2$ minors of
+$X$ (Euclidean for $k=\R$, maximum for $k=\Q_p$). $\det\binom{X}{X'}$ is the pairing
+$\omega\wedge\omega'$ of the Pl\"ucker vectors; it vanishes if and only if the two twistor
+lines meet.
+\begin{theorem}[\LT, classical: Gindikin--Karpelevich, Langlands \mm{}
+\cite{GindikinKarpelevich,Langlands}; equivariance here; local factors: \LI{}
+\textup{(}checks \textup{W7--W9)}]\label{thm:tw22}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item\label{g:op} For $\Re s>\tfrac34$,
+$(A_{2,2}(s)\Phi)(X')=\int_{\cM}\abs{\det\tbinom{X}{X'}}^{4s-4}\Phi(X)\dd\mu(X)$ is an
+$\mathrm{SL}(4,k)$-map $I_{2,2}(s)\to I_{2,2}(1-s)$; at $X'=(1_2,0)$ it is
+$\int_{\mathrm M_2(k)}\Phi(x,1_2)\dd x$.
+\item\label{g:loc} On $\Phi^{\circ}(X)=\lVert X\rVert^{-4s}$ it acts by
+\[c^{2,2}_{\R}(s)=\int_{\mathrm M_2(\R)}\det(1+xx^{t})^{-2s}\dd x=\frac{\GR(4s-3)\GR(4s-2)}{\GR(4s-1)\GR(4s)},\qquad
+c^{2,2}_p(s)=\frac{(1-p^{-4s})(1-p^{1-4s})}{(1-p^{2-4s})(1-p^{3-4s})} .\]
+Shell form: $c^{2,2}_p(s)=\sum_{k\ge0}N_kp^{-4ks}$, where $N_k$ is the number of
+$x\in\mathrm M_2(\Q_p/\Z_p)$ whose rows generate a subgroup of order $p^{k}$ of $(\Q_p/\Z_p)^2$,
+and $\sum_kN_kt^{k}=(1-t)(1-pt)/((1-p^2t)(1-p^3t))$; $N_1=p^3+p^2-p-1$.
+\item\label{g:glob} Globally
+$c_{2,2}(s)=\dfrac{\Lam(4s-3)\,\Lam(4s-2)}{\Lam(4s-1)\,\Lam(4s)}$; with $2s'=4s-1$ this is
+$\dfrac{\Lam(2s'-2)\Lam(2s'-1)}{\Lam(2s')\Lam(2s'+1)}$.
+\item\label{g:borel} \textup{(}blocks; Borel\textup{)} Let $c_1(x)=\Lam(x)/\Lam(x+1)$, so that
+$c_{\Q}(s)=c_1(2s-1)$. For a parabolic subgroup of $\mathrm{GL}(n)$ with blocks
+$n_1,\dots,n_r$ and the character $\prod_i\abs{\det g_i}^{z_i}$ of its Levi factor
+\textup{(}normalised so that the unitary axis is $\Re z_i=0$\textup{)}, the coefficient of the
+spherical vector under the operator attached to a permutation of the blocks is
+\[\prod_{(i,j)}\ \prod_{k=0}^{n_i-1}\prod_{l=0}^{n_j-1}c_1\bigl(z_i-z_j-\tfrac{n_i-n_j}2+k-l\bigr)
+=\prod_{(i,j)}\ \prod_{k=0}^{n_i-1}\frac{\Lam\bigl(z_i-z_j-\tfrac{n_i-n_j}2+k-n_j+1\bigr)}{\Lam\bigl(z_i-z_j-\tfrac{n_i-n_j}2+k+1\bigr)},\]
+the outer product over the pairs $i<j$ of blocks whose order is inverted. For the Borel
+subgroup \textup{(}all $n_i=1$\textup{)} and the longest permutation this is
+$\prod_{i<j}\Lam(z_i-z_j)/\Lam(z_i-z_j+1)$, six factors for $n=4$. \Cref{thm:tw13} is the case
+$(1,3)$ with $z_1-z_2=4s-2$; \ref{g:glob} is the case $(2,2)$ with $z_1-z_2=4s-2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\ref{g:op}: the integrand has degree $(4s-4)-4s+4=0$ in $X$ under $\mathrm{GL}(2,k)$, where
+$\dd\mu$ is the form of degree $4$ in $\det h$ on $\cM$ equal to $\dd x$ in the chart
+$X=(x,1_2)$; $\det\binom{Xg}{X'g}=\det\binom{X}{X'}$ for $\det g=1$; and
+$\det\binom{(x,1_2)}{(1_2,0)}=\pm1$. \ref{g:loc}: the minors of $(x,1_2)$ are $1$, $\pm x_{ij}$ and
+$\det x$, so $\lVert(x,1_2)\rVert^2=1+\sum x_{ij}^2+(\det x)^2=\det(1+xx^{t})$ over $\R$, and
+$\lVert(x,1_2)\rVert=\max(1,\abs{x_{ij}},\abs{\det x})$ over $\Q_p$, which is invariant under
+$x\mapsto x+\mathrm M_2(\Z_p)$ and equals the order of the group generated by the rows of
+$x$ modulo $\Z_p^2$. The values of the two integrals are the formula of Gindikin and
+Karpelevich for the four roots $e_i-e_j$, $i\le2<j$ (item \ref{g:borel}); they were not
+re-derived, and were confirmed as follows: $N_k$ by exact enumeration for $p=2$, $k\le5$;
+$p=3$, $k\le3$; $p=5$, $k\le2$ (check W7); the real integral by quadrature in the singular
+values $a\ge b\ge0$ of $x$, with $\dd x=4\pi^2(a^2-b^2)\dd a\dd b$ (check W8, $20$ digits).
+\ref{g:glob}: the product over the places. \ref{g:borel}: the degenerate series lies in the
+series induced from the Borel subgroup with the parameter
+$\lambda=(z_i-\tfrac{n_i-1}2+k)_{i;\,0\le k<n_i}$, and the formula of Gindikin--Karpelevich and
+Langlands gives $\prod c_1(\lambda_a-\lambda_b)$ over the pairs of positions inverted; the
+product over $l$ telescopes. The general formula is quoted \mm{} and its conventions were
+fixed by the two cases computed here, $(1,3)$ \textup{(}\cref{thm:tw13}\textup{)} and
+$(2,2)$ \textup{(}checks \textup{W7, W8)}; no other case was verified.
+\end{proof}
+The Eisenstein series of $I_{2,2}(s)$ is the sum of $\lVert Xg\rVert^{-4s}$ over the rational
+points of $\cM$, that is over the primitive sublattices of rank $2$ of $\Z^4$ (Koecher's zeta
+function \cite{Koecher} \vv, up to the factor $\zeta(4s)\zeta(4s-1)$ \mm); it was not
+computed here.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+pair of spaces&coefficient of the spherical vector&ratios $\Lam(x-2a)/\Lam(x)$: distance $2a$ and thickness $a$\\
+\midrule
+$\PP^1$, $\mathrm{GL}(2)$ (spinors, \cref{thm:global})&$\Lam(2s-1)/\Lam(2s)$&one ratio, $2a=1$: $a=\tfrac12$\\
+$\PP^2$ and its dual, $\mathrm{GL}(3)$&$\Lam(3s-2)/\Lam(3s)$&one ratio, $2a=2$: $a=1$\\
+$\PP T$ and $\PP T^{*}$, $\mathrm{GL}(4)$, $P_{1,3}$&$\Lam(4s-3)/\Lam(4s)$&one ratio, $2a=3$: $a=\tfrac32$\\
+$\cM=\operatorname{Gr}(2,4)$, $P_{2,2}$&$\dfrac{\Lam(4s-3)\Lam(4s-2)}{\Lam(4s-1)\Lam(4s)}$&two ratios with $2a=2$ ($a=1$, centred at $0$ and at $1$ on the unitary axis); paired symmetrically about $\tfrac12$: $a=\tfrac32$ and $a=\tfrac12$\\
+partial flags, blocks $(2,1,1)$, $(1,2,1)$, $(1,1,2)$&products of $c_1$ by \cref{thm:tw22}\ref{g:borel}&blocks $(1,1)$: $a=\tfrac12$; blocks $(1,2)$ or $(2,1)$: $a=1$\\
+full flags, Borel subgroup&$\prod_{i<j}\Lam(z_i-z_j)/\Lam(z_i-z_j+1)$&six ratios, each with $2a=1$: $a=\tfrac12$\\
+\bottomrule
+\end{tabularx}
+\caption{Coefficients of $\mathrm{GL}(4)$ (and of $\mathrm{GL}(2)$, $\mathrm{GL}(3)$ for
+comparison) and the thicknesses reached. A pair of blocks of sizes $n_i$, $n_j$ gives $n_i$
+ratios with $2a=n_j$ (equivalently $n_j$ ratios with $2a=n_i$). \LT{}
+(\cref{thm:tw13,thm:tw22}).}\label{tab:twthick}
+\end{table}
+
+\begin{theorem}[no thickness strictly between $0$ and $\tfrac12$; \LT, here, from
+{\cite[Proposition~4.5(b)]{earliernote}}]\label{thm:twthick}
+Every coefficient of \cref{thm:tw22}\ref{g:borel} for $\mathrm{GL}(4)$, for every parabolic
+subgroup \textup{(}the Borel subgroup included\textup{)} and every permutation, is a finite
+product of factors $c_1(x)=\Lam(x)/\Lam(x+1)$, each a ratio at distance $1$; after telescoping,
+its ratios have distances $2a\in\{1,2,3\}$, that is $a\in\{\tfrac12,1,\tfrac32\}$. Moreover, let
+$a>0$ with $2a\notin\Z$, in particular $0<a<\tfrac12$, and let the parameters run over a real
+line $z_i=m_iw+\tau_i$ with real $m_i$, $\tau_i$. Then
+$S_a(w)=\xi(w)/\xi(w-2a)$, $\xi(w)=\tfrac12w(w-1)\Lam(w)$, is not of the form
+$R(w)\prod_{\nu}C_\nu(w)^{\pm1}$ with finitely many such coefficients $C_\nu$ and a meromorphic
+function $R$ all of whose zeros and poles are real.
+\end{theorem}
+\begin{proof}
+The first assertion is \cref{thm:tw22}\ref{g:borel} with $n_j\le3$. On the line, each factor is
+$\Lam(mw+\tau)/\Lam(mw+\tau+1)$ with real $m$, $\tau$; a factor with $m=0$ is a constant and is put
+into $R$ \textup{(}the lines on which such a constant is $0$ or $\infty$ are excluded\textup{)}. The product is then of the form excluded by
+\cite[Proposition~4.5(b)]{earliernote}, whose proof compares the divisors on the horizontal lines
+through the lowest zero of $\zeta$.
+\end{proof}
+The statement concerns the spherical vector, parameters on real lines and the trivial
+character. For other vectors the local coefficients are multiplied by rational functions of
+$p^{-s}$ or by Gamma quotients, the first of which have non-real zeros; these cases are not
+covered. As in \cite{earliernote}, the range $0<a<\tfrac12$ is the one in which the statement on
+zeros lies (\cref{tab:thickness}); the range $a\ge\tfrac12$ reached here is the one in which, as
+recorded in \cite{earliernote}, the properties of the ladder of $\xi$ are unconditional.
+
+\subsection{One twistor line: is zeta a single fibre?}\label{ssec:twfibre}
+For a $2$-plane $L\subset T$ let $I_L(s')$ be the space of smooth functions on
+$L\smallsetminus0$ of degree $-2s'$: the arm of \cref{ssec:arms} for the plane $L$, with the
+bridge $M_L(s')\colon I_L(s')\to I_L(1-s')$ of \cref{prop:KS}; in a basis $(e,f)$ of $L$,
+$(M_L(s')\varphi)(e)=\int_k\varphi(xe+f)\dd x$.
+\begin{theorem}[restriction to a twistor line and factorisation along the lines through a
+point; \LT, here; \LI{} \textup{(}checks \textup{W9--W11)}]\label{thm:fibre}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item\label{f:res} \textup{(}restriction\textup{)} For every $L\in\cM$, $F\mapsto F|_{L}$ maps
+$I_{1,3}(s)$ onto $I_L(2s)$ and commutes with the stabiliser of $L$ in $G$, which acts on
+$L$ through $\mathrm{GL}(L)\cong\mathrm{GL}(2,k)$. The parameter is doubled: the degree $-4s$ is
+$-2s'$ with $s'=2s$. Likewise $I_{3,1}(1-s)$ restricts, on every $2$-plane $L'\subset T^{*}$,
+onto $I_{L'}(2-2s)=I_{L'}(1-s')$ with $s'=2s-1$.
+\item\label{f:fact} \textup{(}factorisation\textup{)} Let $e\in T\smallsetminus0$ and
+$\overline T=T/ke$. For $F\in I_{1,3}(s)$, $\Re s>\tfrac34$, put
+\[(B_e(s)F)(\overline f)=\int_kF(xe+f)\dd x=\bigl(M_{L_f}(2s)\,F|_{L_f}\bigr)(e),\qquad L_f=ke+kf,\]
+the rank-one bridge on the twistor line through $[e]$ and $[f]$, in the basis $(e,f)$. Then
+$B_e(s)F$ is a function on $\overline T\smallsetminus0$ of degree $1-4s$, that is an element of
+the series $I^{\overline T}_{1,2}(s'')$ of $\mathrm{GL}(3)$ \textup{(}degree $-3s''$\textup{)} with
+$s''=(4s-1)/3$, and for every $v\in T^{*}$ with $\langle e,v\rangle=0$
+\[(A(s)F)(v)=\bigl(A^{\overline T}(s'')\,B_e(s)F\bigr)(v),\]
+where $A^{\overline T}(s'')$ is the operator of \cref{prop:twKS} for the $3$-dimensional space
+$\overline T$ and $v$ is regarded as an element of $\overline T^{*}=\operatorname{ann}(e)$. The
+base of the second integration is the plane $\PP(\overline T)$ of the twistor lines through
+$[e]$.
+\item\label{f:coef} \textup{(}coefficients\textup{)} On the spherical vectors, with $e$ a unit
+vector \textup{(}$k=\R$\textup{)} or a primitive vector \textup{(}$k=\Q_p$\textup{)},
+$B_e(s)F^{\circ}=c_k(2s)\,F^{\circ}_{\overline T}$, the rank-one coefficient of
+\cref{prop:KS,prop:shells} at the parameter $2s$ times the spherical vector of
+$I^{\overline T}_{1,2}(s'')$; the same constant on every line. Hence, place by place and
+globally,
+\[\frac{\Lam(4s-3)}{\Lam(4s)}=\underbrace{\frac{\Lam(4s-1)}{\Lam(4s)}}_{c_{\Q}(2s):\ \text{one twistor line}}\cdot
+\underbrace{\frac{\Lam(4s-3)}{\Lam(4s-1)}}_{\text{the plane of lines through a point}}
+=c_{\Q}(2s)\,c_{\Q}\bigl(2s-\tfrac12\bigr)\,c_{\Q}(2s-1),\]
+the last form by applying \ref{f:fact} to $\overline T$ and then to its quotient
+$T/(ke+ke')$. The first factor is the bridge $I_L(2s)\to I_L(1-2s)$ on a twistor line
+$L\ni e$; the third is the bridge $I(2s-1)\to I(2-2s)$ on the plane $T/(ke+ke')$, whose dual is
+the $2$-plane $L'=\operatorname{ann}(e,e')$ of $T^{*}$; after the identification of a plane
+with its dual by the determinant, its values are the restriction of $A(s)F$ to $L'$, a line
+of the dual twistor space.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\ref{f:res}: degrees; for $g$ in the stabiliser, $(gF)|_L(u)=F(ug)$ with $ug\in L$. Onto: for
+$\varphi\in I_L(2s)$ and a linear projection $\pi\colon T\to L$, the function
+$\varphi(\pi u)\psi(u)$, with $\psi$ smooth of degree $0$, equal to $1$ on $L$ and supported
+where $\pi u\ne0$, restricts to $\varphi$. \ref{f:fact}: the substitution $x\mapsto\lambda x$
+gives $(B_eF)(\lambda f)=\abs\lambda^{1-4s}(B_eF)(f)$, and $B_eF$ does not change when a
+multiple of $e$ is added to $f$. Choose coordinates with $e=e_1$ and $v=e^4$. By
+\cref{prop:twKS}, $(A(s)F)(e^4)=\int_{k^2}\bigl(\int_kF(x_1,x_2,x_3,1)\dd x_1\bigr)\dd x_2\dd x_3$
+(Fubini; absolute convergence for $\Re s>\tfrac34$), and the outer integral is the operator of
+\cref{prop:twKS} for $\overline T$ at the parameter $s''$, evaluated at $e^4$, because
+$3s''-3=4s-4$. \ref{f:coef}: real place, $e$ a unit vector, $f\perp e$:
+$\int_{\R}(x^2+\abs f^2)^{-2s}\dd x=c_{\R}(2s)\abs f^{1-4s}$. $p$-adic place, $e=e_1$:
+$\int_{\Q_p}\max(\abs x,\abs f)^{-4s}\dd x=\abs f^{1-4s}c_p(2s,1)$. Then
+$c_{\Q}(2s)=\Lam(4s-1)/\Lam(4s)$, and the coefficient of $\mathrm{GL}(3)$ at $s''$ is
+$\Lam(3s''-2)/\Lam(3s'')=\Lam(4s-3)/\Lam(4s-1)$; for $\mathrm{GL}(3)$ the same argument gives
+$c_{\Q}(\tfrac{3s''}2)\,c_{\Q}(\tfrac{3s''-1}2)$.
+\end{proof}
+
+\emph{Answer to the second question.} In what sense the rank-one picture is one fibre:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item \LT. For every twistor line $\PP(L)$, that is for every point $L$ of $\cM$, the
+restriction of the twistor arm $I_{1,3}(s)$ is the arm $I_L(2s)$ of \cref{sec:dictionary} on
+the projective line $\PP(L)$; the rank-one bridge $M_L(2s)$ and the dual arm $I_L(1-2s)$ on
+that line are the first step of the twistor intertwiner, which is the rank-one bridge on
+each of the lines through one point, followed by the bridge of the plane of those lines. On the spherical vector the rank-one coefficient
+$\Lam(4s-1)/\Lam(4s)$ is the same on every line and is one of the three rank-one factors of
+$\Lam(4s-3)/\Lam(4s)$.
+\item \LT{} (negative). The coefficient of the twistor pair is not the rank-one coefficient
+integrated or averaged over the base: the base contributes its own factor
+$\Lam(4s-3)/\Lam(4s-1)$, the coefficient of $\mathrm{GL}(3)$, and the composition is a
+product. Only the first of the three rank-one operators acts on restrictions of $F$ to
+twistor lines.
+\item \LT{} (negative). $\PP T$ is not fibred by twistor lines: through each point pass a
+plane of them (\cref{def:twspaces}), and the Eisenstein series of $\PP T$ is not a sum of
+rank-one Eisenstein series over the rational points of $\cM$, since every rational point of
+$\PP T$ lies on infinitely many rational lines (the sum over pairs point $\in$ line is the
+series of the parabolic subgroup with blocks $(1,1,2)$). A fibration needs an additional
+structure (\cref{rem:Kfibre}).
+\item \LT. When the twistor pair is on its unitary axis $\Re s=\tfrac12$, the pair on a twistor
+line is at $\Re s'=1$, not on the unitary axis $\Re s'=\tfrac12$ of the line: its direct arm is
+on $\Re w=2$ and its dual arm on $\Re w=1$. The three rank-one factors have their direct arms
+on $\Re w=2,1,0$; only the middle one, $\Lam(4s-2)/\Lam(4s-1)$, is on its own unitary axis.
+\end{enumerate}
+So ``zeta is a single fibre of the twistor'' is correct in the sense of (a) and (d): one
+twistor line carries one copy of the rank-one arm with its bridge, at the doubled parameter
+and off its axis, and contributes one of the three rank-one factors, all of the same function
+$\Lam$. It is not correct in the senses excluded by (b) and (c).
+
+\begin{remark}[a fibration by twistor lines over $\Q$, and two reductions to rank two;
+\LT, elementary, except where marked]\label{rem:Kfibre}
+(1) Let $K$ be the quadratic field of \cref{sec:results} and $T=K^2$, a space of dimension $4$
+over $\Q$. Every $u\ne0$ lies in exactly one $K$-line $Ku$, a $2$-plane over $\Q$. So
+$\PP^3(\Q)\to\PP^1(K)$, $[u]\mapsto Ku$, is a fibration of the rational points of projective
+twistor space by pairwise disjoint twistor lines $\PP(Ku)\cong\PP^1(\Q)$; at the real place it
+is $\R\PP^3\to\C\PP^1=S^2$ with fibres $\R\PP^1$. It is the counterpart, for the split form, of
+the fibration $\C\PP^3\to S^4$ of the quaternionic form (\LA{} for this comparison: the group
+there is $\mathrm{SL}(2,\HH)$, here $\mathrm{GL}(2,K)\subset\mathrm{GL}(4,\Q)$). On the base
+$\PP^1(K)$ lives the pair (b) of \cref{tab:verdicts}; on each fibre the pair of
+$\mathrm{GL}(2)$ over $\Q$. The function $\abs u^{-4s}$ on $\C^2=\R^4$ is at once the spherical
+vector of $I_{1,3}(s)$ and the vector $F^{\circ}_{\C}$ of \cref{prop:KS}, and the Epstein zeta
+function of the lattice $\cO_K^2$ is at once $2\zeta(4s)$ times an Eisenstein series of
+$\mathrm{GL}(4)$ over $\Q$ (coefficient $\Lam(4s-3)/\Lam(4s)$, along a radical of dimension
+$3$) and, for class number one, $\zeta_K(2s)$ times the sum of $\abs u^{-4s}$ over the
+primitive vectors of $\cO_K^2$, an Eisenstein series of $\mathrm{GL}(2)$ over $K$
+(coefficient $\Lam_K(2s-1)/\Lam_K(2s)$, \cref{thm:global}). The two coefficients are
+different functions: they are constant terms of one function along different subgroups. No
+identity between them is claimed.
+(2) If $Y=Y_1\oplus Y_2$ with binary forms $Y_i$, and $\cM_i(z)=\pi^{-z}\Gamma(z)Z_{Y_i}(z)$, then
+$\pi^{-\sigma}\Gamma(\sigma)Z_Y(\sigma)=\cM_1(\sigma)+\cM_2(\sigma)+\frac1{2\pi i}\int_{\Re z=c}\cM_1(z)\cM_2(\sigma-z)\dd z$
+for $1<c<\Re\sigma-1$, because $\theta_Y-1=(\theta_1-1)+(\theta_2-1)+(\theta_1-1)(\theta_2-1)$ for
+$\theta(t)=\sum_xe^{-\pi tY[x]}$ and the Mellin transform of a product is a convolution (check
+W12, $Y_i=x^2+y^2$). So the Epstein zeta function of rank $4$ of an orthogonal sum is a Mellin
+convolution of those of rank $2$, not a product; for other forms no such formula is stated.
+\end{remark}
+
+\subsection{Relation to the proof, and what the $4\times4$ case adds}\label{ssec:twproof}
+\begin{proposition}[annihilator duality; \LT{} {\cite[Proposition~5.3]{earliernote}}, the first
+assertion being the declaration \lean{invLastRows_mul_firstCols} of \texttt{grh-lean}; for
+$n=4$: \LI{} \textup{(}check \textup{E4}, exact\textup{)}]\label{prop:twann}
+Let $\cO$ be a commutative ring, $n=a+b$ and $k\in\mathrm{GL}_n(\cO)$. The product of the last
+$a$ rows of $k^{-1}$ with the first $b$ columns of $k$ is $0$; the rows span a direct summand
+$A_k$ of rank $a$ of $(\cO^n)^{*}$, the columns a direct summand $B_k$ of rank $b$ of $\cO^n$,
+and $A_k=\operatorname{ann}(B_k)$. For $n=4$, calling the space of columns twistor space for
+this statement: with $(a,b)=(3,1)$, $B_k$ is a point of projective twistor space and $A_k$
+the plane, in the dual space, of the hyperplanes through it; with $(1,3)$ the roles are
+exchanged; with $(2,2)$, $B_k$ is a twistor line and $A_k$ the line $\operatorname{ann}(B_k)$
+of the dual space.
+\end{proposition}
+\begin{proof}
+$k^{-1}k=1$, and the rows of $k^{-1}$ are the basis dual to the columns of $k$
+\cite[Proposition~5.3]{earliernote}.
+\end{proof}
+The matched data of the exchange identity of \texttt{grh-lean} (\lean{New.AreMatched}) are
+functions on the frames of $A_k$ and of $B_k$ whose values differ by $\chi(\det k)$
+\cite[Section~5]{earliernote}. \Cref{prop:twann} is the only exact statement connecting the
+twistor geometry of this section with the proof. Everything else is an \LA, and it stops at
+the following points. (1) In the proof $n$ is the rank of a Hermitian space, of the order of
+$x^5$ with $a-b=2e$, and the Grassmannians are over finite rings $\cO_E/\mathfrak m$
+\cite{earliernote}; $n=4$ does not occur. (2) The annihilator relation is the incidence relation
+$\langle u,v\rangle=0$; the kernel of the intertwiner $A(s)$ is a function of
+$\langle u,v\rangle$ on the pairs in general position and is singular on the incidence
+variety. The matched data sit on the graph of the annihilator map, and no operator of this
+section is applied to them in Lean. (3) Lean defines no induced representation, no complex
+parameter $s$ and no intertwining operator \cite{earliernote}; the coefficients
+$\Lam(4s-3)/\Lam(4s)$ and $c_{2,2}$ occur nowhere in \texttt{grh-lean}. (4) The groups of the
+proof are unitary groups \cite{earliernote}, which are $\mathrm{GL}(n)$ only at the split places.
+
+\emph{What the $4\times4$ case adds.} (i) A classical, exact statement that ties the author's
+twistor picture to zeta: projective twistor space and its dual have the spherical coefficient
+$\Lam(4s-3)/\Lam(4s)$, the Grassmannian has $c_{2,2}$, the rungs are shells of $\Q_p^3$ and of
+$\mathrm M_2(\Q_p)$, and all thicknesses are $\tfrac12$, $1$ or $\tfrac32$ (\cref{tab:twthick}).
+(ii) The single-fibre statement, \cref{thm:fibre}: the rank-one arm of this paper is the
+restriction of the twistor arm to one twistor line, at the parameter $2s$, and its
+coefficient is one of three rank-one factors.
+
+\emph{What it cannot add.} (i) Anything at a thickness $0<a<\tfrac12$: \cref{thm:twthick}.
+The region of the reduction, $\tfrac12<\Re w<1$, is not reached by any coefficient of
+$\mathrm{GL}(4)$, exactly as for $\mathrm{GL}(2)$ (\cref{ssec:thickness}). (ii) Any reach into
+Theorems A, B, C of \texttt{grh-lean}: this section proves no bound, replaces no declaration
+and removes no Import; its reach, measured as in \cref{sec:limits}(6), is $0$ declarations.
+(iii) Any information on zeros: the computations are place by place and do not involve the
+zeros, and the relations $\abs c=1$ on the axis and $c(s)c(1-s)=1$ hold with $\Lam$ replaced by
+any function that is real on the real axis and symmetric under $w\mapsto1-w$, whatever its
+zeros.
+
+%======================================================================
+\section{What the geometry does not do}\label{sec:limits}
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=3pt]
+\item \emph{The three imported theorems.} The one-sided bound is obtained from Theorems A, B, C
+of \texttt{grh-lean} (\cref{tab:imports}, J1--J4), which are statements on automorphic forms on
+unitary groups, theta lifts and integrality. Nothing in
+\cref{sec:dictionary,sec:relative,sec:theorem} bounds $\Rq$, proves any part of these theorems or
+shortens them. \Cref{thm:main} converts a bound into a statement on a divisor and back; it
+supplies no bound, and its analytic content is classical. The earlier findings stand: inside \texttt{grh-lean} there is no
+intertwining operator with a complex parameter, and the constant of its exchange identity is
+not the normalising factor of an intertwining operator \cite{earliernote}.
+\item \emph{Thickness other than the unitary axis.} The identities that tie the ladder of the
+reduction to the relative pair as a scattering system (\cref{prop:delay}) hold on the unitary
+axis $a=\tfrac12$, that is on $\Re w=1$ (and \cref{prop:twoladders} holds in the range of
+absolute convergence, $a>\tfrac32$). The region where the reduction obtains its
+information is off that axis in every reading (\cref{tab:thickness}). There the relative
+coefficient is a meromorphic function with the divisor of \cref{lem:divisor} and nothing more:
+no unitarity, no time delay, no positivity is available, and the three positivities examined
+in \cite[Theorem~4.7]{earliernote} are blind to the horizontal position of zeros. The relations
+$\abs\rel=1$ on the axis and $\rel(s)\rel(1-s)=1$ hold for $F(2s-1)/F(2s)$ with any $F$ real on
+the real axis and symmetric under $w\mapsto1-w$, whatever its zeros.
+\item \emph{$Q$ is not an intertwiner coefficient} (\cref{prop:obstruction}); it is the ratio of
+two periods on one arm (\cref{thm:periods}), and for periods the geometry does not decide the
+location of zeros (\cref{prop:epstein}: class number $3$, one Heegner point, zeros off the
+line at height $16.29$).
+\item \emph{The statement obtained is about a difference of divisors.} \Cref{thm:main} concerns
+$n-n_d$. A common zero of $\prod_\psi L(\cdot,\psi)$ and $\prod_\psi L(\cdot,\psi\chid)$ of equal
+multiplicity is invisible to the relative coefficient and to the one-sided bound. The passage
+to the zeros of the $L$-functions is made by Import~J7, a statement of a different kind (the
+existence of a prime $d$ in a class whose twists do not vanish in a box; its proof was not
+examined), and it makes the relative pair depend on the height.
+\item \emph{The parameters.} For the reduction the relative pair is over the cyclotomic field
+$\Q(\mu_{\qz})$ of degree at least $3840$ (\cref{ssec:classes}), not over $\Q$. The numerical
+checks of this paper are for $q\le5$ and $d\in\{7,23\}$; these $d$ are not primes of the
+reduction (a prime $d\equiv\qz/2-1$ modulo $\qz$ with $18480\mid\qz$ is at least $9239$),
+and for them the
+one-sided bound is not supplied by \cref{thm:onesided}. The checks test identities; none tests
+a statement about zeros in the half-plane, and none is evidence for the conclusion of
+\cref{thm:R}.
+\item \emph{Measured reach.} The intertwiner form restates three declarations of
+\texttt{TwinLadder} (\lean{isPolar_centredResponse}, \lean{IsPolar.two_rail}, \lean{criterion}) in
+another vocabulary. It replaces no declaration of \texttt{grh-lean} beyond those already
+replaced in \cite{gv2} ($26$ of $9{,}190$ declarations of \rpath{src/New}), removes no Import,
+and adds no Lean code. Its reach into \texttt{grh-lean}, measured as in \cite{earliernote}, is $0$
+declarations and $0$ lines.
+\item \emph{The twistor case.} \Cref{sec:twistor} computes coefficients at the thicknesses
+$\tfrac12$, $1$, $\tfrac32$ and proves that $\mathrm{GL}(4)$ reaches no other
+(\cref{thm:twthick}); it gives no statement in $0<a<\tfrac12$ and none on zeros. Its only exact
+contact with the proof is the linear algebra of \cref{prop:twann}, which was already in
+\cite{earliernote}. The names ``twistor'' and ``Minkowski space'' are used there for the split
+real form and for its $p$-adic and adelic versions; the Lorentzian form is not treated.
+\end{enumerate}
+
+%======================================================================
+\section{Open}\label{sec:open}
+
+\begin{problem}[\LO]\label{O1}
+Is there a single scattering system (a wave equation with incoming and outgoing
+representations in the sense of Lax--Phillips) whose scattering coefficient is the relative
+coefficient $\rel$? \Cref{rem:scattering} records that $\rel$ is a quotient of two scattering
+coefficients on spaces of different dimension ($\HH^2$ and $\HH^3$); a relative determinant in
+the sense of Birman--Krein is defined for two operators on one space, and none is exhibited
+here.
+\end{problem}
+\begin{problem}[\LO]\label{O2}
+The weights $\Lambda(n)(1-\chi_K(n))$ enter \texttt{grh-lean} through local heights at the
+primes that do not split in $K$ \cite[Section~8 and pairing~(e)]{gv2}; in candidate (c) they are
+the weights of the logarithmic derivative of a ratio of a split to a non-split torus period.
+Is there a statement inside Theorems A, B, C that is a period identity of this kind? None was
+found; the earlier exploration found the upper and lower bounds to be the two inputs of a
+product-formula inequality, not of a period or intertwining identity \cite{earliernote}.
+\end{problem}
+\begin{problem}[\LO]\label{O3}
+A formal proof of \cref{thm:main}, \ref{m:div}$\Rightarrow$\ref{m:two} (the contour shift, with
+the classical bounds for logarithmic derivatives), and of the classical inputs of
+\cref{sec:dictionary,sec:relative}. Not attempted.
+\end{problem}
+
+\begin{problem}[\LO]\label{O4}
+The Lorentzian real form of twistor space belongs to $\mathrm{SU}(2,2)$; over $\Q$ this is a
+unitary group in four variables for the field $K$, and the stabiliser of a point of
+compactified Minkowski space is its Siegel parabolic subgroup. The coefficient of the
+corresponding intertwiner is expected to be a product of ratios of $\Lam$ and of
+$\Lam(\cdot,\chid)$ \mm; it was not computed here, and whether the relative coefficient $\rel$
+of \cref{sec:relative} occurs in it was not examined. Also not computed: the coefficients of
+\cref{sec:twistor} on vectors other than the spherical one.
+\end{problem}
+
+%======================================================================
+\appendix
+\section{Numerical checks}\label{app:checks}
+
+Scripts: \rpath{checks/check_intertwiner.py} (log \rpath{checks/check_intertwiner.log.txt}),
+\rpath{checks/epstein_d23.py} (log \rpath{checks/epstein_d23.log.txt}) and, for \cref{sec:twistor},
+\rpath{checks/check_twistor.py} (log \rpath{checks/check_twistor.log.txt}; $34$ digits); Python with
+mpmath at $40$ digits ($20$ to $30$ where stated), run under a memory cap of $8$~GB. The checks were run for
+$d=7$ (class number $1$) and $d=23$ (class number $3$); H1, H2 concern $d=23$ only and R0
+$d=7$ only. \input{checks-summary}
+
+\subsection{What was not verified}\label{ssec:notverified}
+\begin{enumerate}[label=\textup{(N\arabic*)},leftmargin=2.8em,itemsep=1pt]
+\item The classical theorems cited with the mark \mm{} were quoted from memory; the sources
+were not re-read (no network access): the existence, factorisation and continuation of the
+adelic intertwiner and \cref{thm:global} beyond the local computations made here; the
+identification of the coefficients with scattering matrices of $\Gamma_0(d)$ and of Bianchi
+orbifolds; the theorems of Gindikin--Karpelevich, Langlands--Shahidi, Efrat--Sarnak and
+Davenport--Heilbronn; the page references to \cite{Davenport,MontgomeryVaughan,Washington}.
+\item Numbers of statements cited from \cite{deduction,gv2} refer to the versions of
+1~December 2026 (release version~2). The earlier working note \cite{earliernote} is not
+published; the statements cited from it (its Theorems~3.5, 3.8, 3.9 and~4.7,
+Propositions~3.3, 3.6, 3.7, 4.4, 4.5 and~5.3, and its Sections~4.4 and~5) cannot be checked by
+a reader of this paper. \Cref{thm:twthick} and \cref{prop:twann} carry such a citation in
+their headers.
+\item The archimedean and conductor terms for the pair $(F,FK)$ with $F=\Q(\mu_q)$, $q>1$, were
+not computed, and no numerical check was made of \eqref{eq:relF}; only the Dirichlet series
+identity of \cref{prop:classes} was checked ($q=3,4,5$).
+\item The time-delay identity \eqref{eq:delay} was checked for the continued functions; the
+conditionally convergent series on $\Re w=1$ was not summed.
+\item \Cref{lem:signcheck} is a floating-point computation with an analytic bound for the
+derivative; it was not done in interval arithmetic.
+\item The search for zeros off the line for $d=23$ covered $0.55\le\Re s\le1.3$,
+$0<\Im s<60$ on a grid; it does not prove that the list of five zeros is complete.
+\item The Lean package was not rebuilt for this paper; the statements of its declarations were
+read from the files in \rpath{geometric-v2/lean/TwinLadder/}.
+\item For \cref{sec:twistor}: the references marked \vv{}
+\cite{EPW,EastwoodGinsberg,HoweLee,Koecher,Terras} were confirmed as bibliographic entries by
+a web search on 2~December 2026; none was read, and what is said of their contents is from
+memory. From memory without any check: \cite{AHS,Epstein,GindikinKarpelevich,PenroseRindler2},
+the description of the twistor transform, the real forms of \cref{ssec:twsetup}, the general
+block formula of \cref{thm:tw22}\ref{g:borel} (verified here for the blocks $(1,3)$ and $(2,2)$
+only), Langlands' relation $E(F)=E^{\vee}(A(s)F)$ for $\mathrm{GL}(4)$, and the statement on
+Koecher's zeta function. The two local integrals of \cref{thm:tw22}\ref{g:loc} were confirmed
+numerically and by enumeration ($p\le5$, low order), not proved here. The Eisenstein series of
+the Grassmannian was not computed. \Cref{thm:twthick} rests on
+\cite[Proposition~4.5(b)]{earliernote}, whose proof was re-read but not re-derived, and which uses
+the classical fact that $\zeta$ has exactly one zero with $0<\Im\le14.1347\ldots$
+\item No person has read this paper.
+\end{enumerate}
+
+\section{Related expositions}\label{app:related}
+
+This appendix was added for the public release of 3~December 2026. The list below is the one
+printed in the other documents of the repository of this paper (the reduction \cite{gv2}, the two
+reader's editions of \texttt{grh-lean} and the nucleus paper), in its state of 2~December 2026;
+it is reproduced without change. In it, ``the first release of this document'' means the first
+release of those documents, 30~November 2026; the present paper was first released on
+3~December 2026, after every text of group~(a). The list was not taken again for this paper.
+
+\input{related}
+
+\medskip\noindent\textbf{What the present paper is, relative to these.} It is not an exposition
+of either Lean development. It gives a second description, in the language of induced
+representations and intertwining operators, of the last step of the reduction \cite{gv2} (the
+passage from the one-sided bound to the absence of zeros), which the texts above that follow
+\texttt{grh-lean} prove by hand in the language of analytic number theory, and it proves an
+obstruction: the function $Q$ is not a product of intertwiner coefficients, and no spherical
+coefficient of $\mathrm{GL}(4)$ reaches a bridge thickness strictly between $0$ and $\tfrac12$.
+It shortens no proof and adds no Lean code. It was prepared by an AI system under the author's
+direction, read once more by a second AI run (file \rpath{REFEREE_SELF.md} beside this paper),
+and no person has checked it.
+
+\begin{thebibliography}{99}
+\bibitem{AHS} M.~F.~Atiyah, N.~J.~Hitchin and I.~M.~Singer, Self-duality in four-dimensional
+Riemannian geometry, Proc. Roy. Soc. London Ser.~A 362 (1978), 425--461.
+\bibitem{DavenportHeilbronn} H.~Davenport and H.~Heilbronn, On the zeros of certain Dirichlet
+series, J. London Math. Soc. 11 (1936), 181--185 and 307--312.
+\bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., revised by
+H.~L.~Montgomery, Graduate Texts in Mathematics 74, Springer, 2000.
+\bibitem{deduction} J.~Gomila, \emph{The deduction of the zero-free half-plane from Theorems A,
+B, C of \texttt{grh-lean}, in standard notation}, 1~December 2026, 11~pages; companion note of
+\cite{gv2}.
+\bibitem{EastwoodGinsberg} M.~G.~Eastwood and M.~L.~Ginsberg, Duality in twistor theory, Duke
+Math. J. 48 (1981), 177--196.
+\bibitem{EPW} M.~G.~Eastwood, R.~Penrose and R.~O.~Wells, Jr., Cohomology and massless fields,
+Comm. Math. Phys. 78 (1981), 305--351.
+\bibitem{EfratSarnak} I.~Efrat and P.~Sarnak, The determinant of the Eisenstein matrix and
+Hilbert class fields, Trans. Amer. Math. Soc. 290 (1985), 815--824.
+\bibitem{EGM} J.~Elstrodt, F.~Grunewald and J.~Mennicke, \emph{Groups Acting on Hyperbolic
+Space}, Springer, 1998, Chapter~8.
+\bibitem{Epstein} P.~Epstein, Zur Theorie allgemeiner Zetafunctionen, Math. Ann. 56 (1903),
+615--644.
+\bibitem{GindikinKarpelevich} S.~G.~Gindikin and F.~I.~Karpelevich, Plancherel measure for
+symmetric Riemannian spaces of non-positive curvature, Dokl. Akad. Nauk SSSR 145 (1962),
+252--255.
+\bibitem{grhlean} L.~Sernau and colleagues (Anthropic), with Claude, after L.~Alp\"oge,
+\texttt{grh-lean}: a Lean~4 proof of the Generalized Riemann Hypothesis for Dirichlet
+$L$-functions, readable edition, repository \texttt{lsernau/grh-lean}, commit
+\texttt{\grhcommit}; Apache License 2.0.
+\bibitem{gv2} J.~Gomila, \emph{The twin ladder: a geometric reduction of the Riemann Hypothesis
+for Dirichlet $L$-functions to stated theorems of \texttt{grh-lean} (after Alp\"oge)},
+version~2, with the Lean package \texttt{TwinLadder}; released in the folder
+\texttt{geometric-v2/} beside the folder of this document.
+\bibitem{Hecke} E.~Hecke, \"Uber die Kroneckersche Grenzformel f\"ur reelle quadratische
+K\"orper und die Klassenzahl relativ-Abelscher K\"orper, Verh. Naturforsch. Ges. Basel 28
+(1917), 363--372.
+\bibitem{HoweLee} R.~Howe and S.~T.~Lee, Degenerate principal series representations of
+$\mathrm{GL}_n(\C)$ and $\mathrm{GL}_n(\R)$, J. Funct. Anal. 166 (1999), 244--309.
+\bibitem{JacquetLanglands} H.~Jacquet and R.~P.~Langlands, \emph{Automorphic Forms on
+$\mathrm{GL}(2)$}, Lecture Notes in Mathematics 114, Springer, 1970.
+\bibitem{KnappStein} A.~W.~Knapp and E.~M.~Stein, Intertwining operators for semisimple groups,
+Ann. of Math. 93 (1971), 489--578.
+\bibitem{Koecher} M.~Koecher, \"Uber Dirichlet-Reihen mit Funktionalgleichung, J. reine angew.
+Math. 192 (1953), 1--23.
+\bibitem{Langlands} R.~P.~Langlands, \emph{On the Functional Equations Satisfied by Eisenstein
+Series}, Lecture Notes in Mathematics 544, Springer, 1976.
+\bibitem{MontgomeryVaughan} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative Number
+Theory I. Classical Theory}, Cambridge University Press, 2007.
+\bibitem{PenroseRindler} R.~Penrose and W.~Rindler, \emph{Spinors and Space-Time}, vol.~1,
+Cambridge University Press, 1984.
+\bibitem{PenroseRindler2} R.~Penrose and W.~Rindler, \emph{Spinors and Space-Time}, vol.~2:
+\emph{Spinor and Twistor Methods in Space-Time Geometry}, Cambridge University Press, 1986.
+\bibitem{Terras} A.~Terras, Bessel series expansions of the Epstein zeta function and the
+functional equation, Trans. Amer. Math. Soc. 183 (1973), 477--486.
+\bibitem{earliernote} J.~Gomila, an earlier working note of the author, not published
+(26~November 2026, 24~pages): an exploration of the rank-one case, not refereed. The statements
+cited from it are used here as stated there; their proofs are not reproduced in this paper and
+are not available to the reader.
+\bibitem{Washington} L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed.,
+Graduate Texts in Mathematics 83, Springer, 1997, Chapter~4.
+\bibitem{Zagier} D.~Zagier, Eisenstein series and the Riemann zeta function, in
+\emph{Automorphic Forms, Representation Theory and Arithmetic} (Bombay, 1979), Springer, 1981,
+275--301.
+\end{thebibliography}
+
+\end{document}

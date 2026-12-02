@@ -282,6 +282,8 @@ export default function KeyResultsPage() {
         <GroupedView />
 
         <div style={{ marginTop: 30, fontSize: 13.5 }}>
+          <Link to="/how-the-proof-works">How the proof works →</Link>
+          {SEP}
           <Link to="/results">Graded results →</Link>
           {SEP}
           <Link to="/what-we-know">What we know →</Link>

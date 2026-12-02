@@ -10,6 +10,7 @@ export const EDITORIAL_ROUTES = new Set([
   '/no-gos',
   '/results',
   '/key-results',
+  '/how-the-proof-works',
   '/threads',
   '/state-of-field',
   '/permutation-architecture',

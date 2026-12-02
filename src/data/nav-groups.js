@@ -14,6 +14,7 @@ const RAW = [
           { to: '/', label: 'Home' },
           { to: '/key-results', label: 'Key results' },
           { to: '/guide', label: 'Guide to the Riemann Hypothesis' },
+          { to: '/how-the-proof-works', label: 'How the Lean proof works' },
           { to: '/blog', label: 'RH for non-specialists' },
           { to: '/concepts', label: 'Concepts (explained from the start)' },
         ],

@@ -244,6 +244,9 @@ export default function PapersDownloadPage() {
             the ready papers (PAPERS_RELEASE_MANIFEST_ASSERTIONS).
           </div>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <Link to="/how-the-proof-works" style={{ color: 'var(--brass)', textDecoration: 'none' }}>
+              → How the proof works
+            </Link>
             <Link to="/improvement-queue" style={{ color: 'var(--brass)', textDecoration: 'none' }}>
               → Live improvement queue
             </Link>

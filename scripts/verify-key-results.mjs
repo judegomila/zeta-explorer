@@ -8,14 +8,20 @@
 //   3. Every item has a unique id, a known group and a status from the fixed set.
 //   4. The review fields are null or of the documented type, and the ranked
 //      view orders items by rank.
-//   4b. Stress test of 2026-11-21: every item has a rank (1..n, no repeats), a
-//      tier from KEY_RESULT_TIERS, a verification label, a novelty label and
-//      both scores; rank order agrees with tier order; the ranked view lists
-//      every tier, empty ones included; each item's VERDICT.md and REFEREE.md
-//      and the ranking report exist in the repository; a "withdrawn" status
-//      goes with the tier "not established" and the reverse; the page has
-//      the "How to read this" paragraph, and neither the page nor the item
-//      notes narrate a change ("Corrected", "earlier wording").
+//   4b. Ranking: every item has a rank (1..n, no repeats), a tier from
+//      KEY_RESULT_TIERS, a verification label, a novelty label and both
+//      scores; rank order agrees with tier order; the ranked view lists
+//      every tier, empty ones included; a "withdrawn" status goes with the
+//      tier "not established" and the reverse; the page has the "How to read
+//      this" paragraph, and neither the page nor the item notes narrate a
+//      change ("Corrected", "earlier wording").
+//   4c. Provenance: an item of the stress test of 2026-11-21 has its
+//      VERDICT.md and REFEREE.md in the repository; an item assessed on
+//      2026-12-02 has none and the assessment record exists. Every item has a
+//      one-sentence statement and an evidence line; an importance of 3 or
+//      more carries its reason; "in preparation" and the tier of that name go
+//      together; every direction of KEY_RESULT_GROUPS has an item; Observatory
+//      links name an existing view; no text names a path outside the repository.
 //   5. The data module imports nothing, and the page does not reach
 //      src/data/zeros-to-1e6.js.
 //   6. /key-results is registered as a route, as an editorial route and in the
@@ -32,6 +38,7 @@ import {
   KEY_RESULT_STATUSES,
   KEY_RESULT_TIERS,
   STRESS_TEST_REPORT,
+  ASSESSMENT_REPORT,
   hasRanking,
   rankedSections,
 } from '../src/data/key-results.js';
@@ -110,6 +117,10 @@ for (const r of KEY_RESULTS) {
 {
   const tiers = KEY_RESULT_TIERS.map((t) => t.tier);
   const n = KEY_RESULTS.length;
+  const observatoryViews = new Set(
+    [...read('observatory/dist/models.js').matchAll(/MODELS_VIEW_NAMES=Object\.freeze\(\{([^}]*)\}/g)]
+      .flatMap((m) => [...m[1].matchAll(/'([A-Za-z0-9]+)'/g)].map((x) => x[1])),
+  );
   const ranks = KEY_RESULTS.map((r) => r.rank).sort((a, b) => a - b);
   if (JSON.stringify(ranks) !== JSON.stringify(Array.from({ length: n }, (_, i) => i + 1))) {
     fail(`ranks must be exactly 1..${n} with no repeats`);
@@ -123,11 +134,34 @@ for (const r of KEY_RESULTS) {
     if ((r.status === 'withdrawn') !== (r.tier === 'not established')) {
       fail(`${at}: status "withdrawn" and tier "not established" must go together`);
     }
-    for (const k of ['verdict', 'referee']) {
-      const f = r.review && r.review[k];
-      if (!f || !fs.existsSync(path.join(ROOT, f))) fail(`${at}: review file ${f} does not exist`);
-      else if (fs.statSync(path.join(ROOT, f)).size > 200 * 1024) fail(`${at}: review file ${f} is over 200 KB`);
+    if (r.assessed === 'stress-test') {
+      for (const k of ['verdict', 'referee']) {
+        const f = r.review && r.review[k];
+        if (!f || !fs.existsSync(path.join(ROOT, f))) fail(`${at}: review file ${f} does not exist`);
+        else if (fs.statSync(path.join(ROOT, f)).size > 200 * 1024) fail(`${at}: review file ${f} is over 200 KB`);
+      }
+    } else if (r.assessed === 'december') {
+      if (r.review !== null) fail(`${at}: an item assessed on 2026-12-02 has no review files`);
+    } else fail(`${at}: assessed must be "stress-test" or "december"`);
+    if (!r.evidence) fail(`${at}: evidence is missing`);
+    if (r.statement.length > 340) fail(`${at}: statement is ${r.statement.length} characters; one sentence of at most 340`);
+    if (r.importance >= 3 && !r.why) fail(`${at}: importance ${r.importance} needs a reason (why)`);
+    if (r.inPreparation !== (r.tier === 'in preparation')) fail(`${at}: inPreparation and the tier "in preparation" must go together`);
+    if (r.inPreparation && r.assessed !== 'december') fail(`${at}: only items assessed on 2026-12-02 can be in preparation`);
+    const text = [r.title, r.statement, r.evidence, r.statusNote, r.detail, r.afterProof, r.why,
+      ...r.links.map((l) => l.label), ...r.external.map((l) => `${l.href} ${l.label}`), ...r.repo.map((l) => `${l.path} ${l.label}`)].join(' ');
+    if (/\/Users\/|\/home\/|~\//.test(text)) fail(`${at}: text names a path outside the repository`);
+    for (const l of r.external) {
+      const m = /^\.\/observatory\/\?view=([A-Za-z0-9]+)$/.exec(l.href);
+      if (m && !observatoryViews.has(m[1])) fail(`${at}: Observatory view "${m[1]}" is not defined in observatory/dist/models.js`);
+      else if (!m && l.href !== './observatory/') fail(`${at}: external link ${l.href} is not an Observatory address this script can check`);
     }
+  }
+  for (const g of KEY_RESULT_GROUPS) {
+    if (!KEY_RESULTS.some((r) => r.group === g.id)) fail(`direction "${g.id}" has no item`);
+  }
+  if (KEY_RESULTS.some((r) => r.assessed === 'december') && !fs.existsSync(path.join(ROOT, ASSESSMENT_REPORT))) {
+    fail(`${ASSESSMENT_REPORT} does not exist`);
   }
   const byRank = [...KEY_RESULTS].sort((a, b) => a.rank - b.rank);
   for (let i = 1; i < byRank.length; i += 1) {
@@ -144,6 +178,8 @@ for (const r of KEY_RESULTS) {
   const pageSrc = read('src/pages/KeyResultsPage.jsx');
   if (/being added/.test(pageSrc)) fail('the page carries a "being added" line');
   if (!/both AI agents/.test(pageSrc)) fail('the page must say that both reviewers were AI agents');
+  if (!/one AI agent/.test(pageSrc) || !/not re-run/.test(pageSrc)) fail('the page must say how the later items were assessed');
+  if (!/KEY_RESULT_GROUPS/.test(pageSrc)) fail('the page must group the items by KEY_RESULT_GROUPS');
   for (const r of KEY_RESULTS) {
     if (/Correct(ed|ion)\b|earlier wording|previously (said|stated|listed)/.test(`${r.statement} ${r.statusNote}`)) {
       fail(`item "${r.id}": statement or note narrates a change`);

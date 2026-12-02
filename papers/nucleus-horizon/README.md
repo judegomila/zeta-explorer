@@ -11,7 +11,7 @@ Author: Jude Gomila.
 
 | path | what |
 |---|---|
-| `nucleus-horizon-twin-ladder.pdf` | the paper, 108 pages, version 2 of 1 December 2026 (text of 29 November 2026) |
+| `nucleus-horizon-twin-ladder.pdf` | the paper, 109 pages, version 2 of 1 December 2026 (text of 29 November 2026) with the correction of 2 December 2026 to the list of related expositions |
 | `From_Nucleus_To_Horizon.pdf` | standalone copy of Section 14 ("From one nucleus to a horizon"), 24 pages |
 | `main.tex`, `sec_*.tex`, `v2_*.tex`, `refs.tex`, `From_Nucleus_To_Horizon.tex`, `figs/` | LaTeX sources and figures |
 | `scripts/` | 175 scripts, one subdirectory per section of the paper; `scripts/README.md` maps each script to its output and to the figure, table or number it produces |
@@ -45,6 +45,14 @@ Version 1 (released 30 November 2026) remains available, unchanged, at the tag `
 - Title page: version line. PDF metadata of both PDFs: title and Author "Jude Gomila" (empty in version 1).
 - No other sentence, formula, number, table or figure was changed; 108 pages (106 in version 1).
   `From_Nucleus_To_Horizon.pdf` (Section 14): 24 pages, text unchanged.
+
+Correction (2 December 2026), in `v2_related.tex` and `nucleus-horizon-twin-ladder.pdf`: the list of related
+expositions in Section 1.6 named Baiying Liu in group (b), without a title and under the address of the companion
+text. The entry is now in group (a): Baiying Liu, *On a complete written proof of the Riemann Hypothesis*,
+603 pages, arXiv:2611.38136v1 (27 November 2026); it follows the readable edition of `grh-lean` and treats the
+zeta function; its companion on Dirichlet L-functions (698 pages) was first posted at
+`hexagonmath.org/2611.01218` and has been version 2 of the same arXiv identifier since 1 December 2026. The PDF
+was rebuilt and now has 109 pages (108 before); no other text was changed. `From_Nucleus_To_Horizon.pdf` does not contain the list and was not rebuilt.
 
 ## How it was produced and checked
 

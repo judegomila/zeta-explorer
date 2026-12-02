@@ -1,0 +1,156 @@
+% Concordance: B. Liu's written proof (arXiv:2611.38136v1), grh-lean (readable edition), short reader's edition.
+% Build (pdfLaTeX): latexmk -pdf -jobname=Concordance_Liu_Lean_Readers_Edition main.tex
+% rows.tex is written from ../concordance.tsv by make_rows.py (python3 make_rows.py).
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[a4paper,landscape,left=14mm,right=14mm,top=16mm,bottom=17mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={A concordance between B. Liu's written proof of the Riemann Hypothesis (arXiv:2611.38136v1), the Lean development grh-lean, and the short reader's edition},pdfauthor={Jude Gomila},pdfsubject={Table of correspondences between three texts; a reading aid; not a review}}
+\tolerance=2500
+\emergencystretch=3em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\grhlean}{\texttt{grh-lean}}
+\begin{document}
+\begin{center}
+{\Large\bfseries A concordance between B.~Liu's ``On a complete written proof of the Riemann Hypothesis'',\\[2pt]
+the Lean development \grhlean, and the short reader's edition\par}
+\medskip
+{\large Jude Gomila\footnote{Not refereed. Use of AI: the comparison, the table and this text were prepared by an AI system
+(Claude, Anthropic) under the author's direction; no person has checked them. The author is not an author of
+the paper compared here or of \grhlean. No e-mail address is given; corrections can be sent as issues on the
+repository that holds this file.}}\par
+\smallskip
+2~December 2026
+\end{center}
+
+\section*{1. What this document is}
+A table of correspondences between three texts, for a reader who has two of them open and wants to find the
+matching place in the third. For 66 passages it gives: the statement number and page in the paper; the name,
+file and line of the matching declaration of \grhlean; the number of the matching statement in the short
+reader's edition; and the result of placing the statements side by side.
+
+It is a reading aid produced by machine comparison and checked row by row as described in Section~3. It is not
+a review of any of the three texts and contains no assessment of them. It certifies nothing about any of them:
+no proof was verified, in the paper, in the Lean development or in the reader's edition, and an entry
+``agree'' says only that two written statements have the same hypotheses, conclusion and constants as far as
+they were compared. None of the three texts is refereed. The paper is an unrefereed preprint. \grhlean{} has
+passed machine checks; its README says that no mathematician has read it through. The reader's edition was
+produced by machine reading and no person has checked it. This document does not state that the Riemann
+Hypothesis is proved.
+
+\section*{2. The three texts}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{The paper.} Baiying Liu, \emph{On a complete written proof of the Riemann Hypothesis},
+arXiv:2611.38136v1 [math.NT], 27~November 2026, 603~pages, \url{https://arxiv.org/abs/2611.38136v1}. Statement
+numbers and page numbers are those of this version; the printed page numbers equal the page numbers of the
+PDF. Since 1~December 2026 the current version of the same arXiv identifier (version~2, 698~pages) is the
+author's companion text \emph{On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet
+$L$-Functions}; the numbers below do not refer to it, and it was not read.
+\item \textbf{The Lean development.} \grhlean{} (L.~Sernau and colleagues at Anthropic, with Claude; after
+L.~Alp\"oge), \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead10}, readable edition (folder
+\texttt{grh}). File paths are relative to \texttt{grh/src}; the number after the colon is the line of the
+declaration. Names are given in full, with the namespace \texttt{New}.
+\item \textbf{The short reader's edition.} J.~Gomila, \emph{A reader's edition of grh-lean, the short Lean~4
+formalisation of the Riemann Hypothesis for Dirichlet $L$-functions (after Alp\"oge): the argument, following
+the readable edition}, version~2 (1~December 2026) as rebuilt on 2~December 2026, 386~pages, file
+\texttt{papers/short-proof/Short\_Proof\_Readers\_Edition.pdf} of the repository that holds this document.
+Statement numbers are those of that PDF; the numbers of version~1 were not checked and may differ. The reader's edition
+prints Lean names without the prefix \texttt{New}.
+\end{itemize}
+
+\section*{3. How the table was made and checked}
+A first table of 67 rows was produced on 1~December 2026 by machine reading of the paper beside the Lean files
+and the reader's edition. On 2~December 2026 every row was checked again against the three texts, and
+corrected or dropped where it could not be confirmed:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Paper.} The statement number and the page of each row were checked against the text of the PDF
+page by program (the label must occur on the cited page), and the statement was read on that page. Where
+the extracted text of a formula was unclear the page was rendered as an image and read (pages 32, 70, 182,
+341 and 534); the other pages were read in the text layer of the PDF only.
+\item \emph{Lean.} Each declaration was located in the cited file by program (the declaration with that full
+name must begin at the cited line), and its statement and docstring were read beside the statement of the
+paper. Nothing of the Lean development was compiled or run for this document.
+\item \emph{Reader's edition.} The number of each statement was taken from the label that the tagged Lean
+name receives when the edition is built, and the heading with that number was confirmed in the text of the
+built PDF.
+\end{itemize}
+After the check the table has 66 rows. One row of the first table was dropped (Proposition~D.1 of the paper:
+no single Lean declaration was identified for it). In the other 66 rows the check changed the Lean declarations
+cited in 10 rows, the statement numbers of the reader's edition in 22 rows, the pages cited in 15 rows and the
+class of the comparison in 24 rows; the wording of the comparison was rewritten in all rows. The first table
+had 39 rows marked agree, 6 with a stated difference, 8 in content only, 10 differ and 4 not compared.
+
+\textbf{Classes of the comparison.}
+\emph{agree}: the two statements were read side by side and have the same hypotheses, conclusion and constants
+(20 rows).
+\emph{agree with a stated difference}: the same, except for the difference written in the row (21 rows).
+\emph{agree in content only}: matched by subject; the forms of the statements differ and they were not
+compared clause by clause (16 rows).
+\emph{differ}: a constant or the form of the statement differs, as written in the row (7 rows).
+\emph{not compared}: the row records the pairing only (2 rows).
+Differences are written as ``Liu: \dots; Lean: \dots''. In every row the reader's edition states what the Lean
+declaration states, so the column for the reader's edition carries a statement number only.
+
+\section*{4. Limits}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item 190 of the 603 pages of the paper were read in full. Of its 77 numbered statements (1~theorem,
+39~propositions, 37~lemmas), 52 occur in the table; 54 rows concern numbered statements and 12 rows concern
+passages without a number (identified by section and page). The 25 numbered statements without a row are
+Lemmas 6.1, 7.5, 7.6, 7.9, 10.1, 10.2, 12.2, 13.1, 14.2, 14.3, 15.1, 17.1, 17.2, 17.3, 18.2, 31.1, 35.1,
+37.1, 40.1, 41.1, A.1, B.1 and Propositions 18.1, D.1, E.1. Most of the argument of the paper is in running
+text without numbered statements and is not covered.
+\item Statements were compared, not proofs. Where a row mentions a proof, it reports a sentence or a formula
+that occurs in it.
+\item The notations of the three texts differ. A row marked ``agree'' identifies the quantities by their
+defining formulas where these were read (for example $L=faB^4$ with $B=\log b$ in the paper and
+\texttt{D.f * D.a * D.logB \textasciicircum{} 4} in Lean); a symbol whose definition was not traced is quoted as
+printed.
+\item Formulas are written in plain text (\texttt{x\textasciicircum{}99} for $x^{99}$, \texttt{<=} for $\le$,
+\texttt{!=} for $\ne$). The same rows are in the file \texttt{concordance.tsv} beside this document.
+\item The table was made and checked by an AI system; no person has checked it.
+\end{itemize}
+
+\section*{5. Licence}
+The text and the table of this document: CC~BY~4.0, by the policy of the repository for \texttt{papers/}
+(\texttt{LICENSES.md} at its root). Statements of the paper are identified by number and page and by short
+quotations of formulas, as needed for identification; the paper is the work of its author and is not
+reproduced here. Lean names and file names are from \grhlean, Copyright 2026 Anthropic, PBC, Apache License,
+Version~2.0.
+
+\section*{6. The table}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{5mm}>{\raggedright\arraybackslash}p{31mm}>{\raggedright\arraybackslash}p{78mm}>{\raggedright\arraybackslash}p{25mm}>{\raggedright\arraybackslash}p{111mm}@{}}
+\toprule
+ & \textbf{Liu: statement, page} & \textbf{\grhlean: declaration, file and line} & \textbf{Reader's edition} & \textbf{Comparison}\\
+\midrule
+\endfirsthead
+\toprule
+ & \textbf{Liu: statement, page} & \textbf{\grhlean: declaration, file and line} & \textbf{Reader's edition} & \textbf{Comparison}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{rows}
+\end{longtable}
+}
+
+\section*{References}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item B.~Liu, \emph{On a complete written proof of the Riemann Hypothesis}, arXiv:2611.38136v1 [math.NT],
+27~November 2026, 603~pages. \url{https://arxiv.org/abs/2611.38136v1}. Unrefereed preprint.
+\item L.~Sernau and colleagues (Anthropic), with Claude, after L.~Alp\"oge, \grhlean, commit
+\texttt{72fead10}, 25~November 2026. \url{https://github.com/lsernau/grh-lean}.
+\item J.~Gomila, \emph{A reader's edition of grh-lean, the short Lean~4 formalisation of the Riemann Hypothesis
+for Dirichlet $L$-functions (after Alp\"oge): the argument, following the readable edition}, version~2,
+1~December 2026. \url{https://github.com/judegomila/zeta-explorer/tree/main/papers/short-proof}.
+\end{itemize}
+\end{document}

@@ -57,6 +57,16 @@ and its unit files.
   was changed. Left as they are: reader remarks in nine units that say the heading "keeps the list's name" (listed
   in `FIXES_V2.md`), and the version-1 names in three check files and the errata lines derived from them.
 
+Correction (2 December 2026), in the repository files only (`build/v2/related.tex`, `build/tex/vol00.tex`,
+`Long_Edition_Vol00_Front.pdf`): the list of related expositions in volume 0 named Baiying Liu in group (b),
+without a title and under the address of the companion text. The entry is now in group (a): Baiying Liu, *On a
+complete written proof of the Riemann Hypothesis*, 603 pages, arXiv:2611.38136v1 (27 November 2026); it follows
+the readable edition of `grh-lean` and treats the zeta function; its companion on Dirichlet L-functions
+(698 pages) was first posted at `hexagonmath.org/2611.01218` and has been version 2 of the same arXiv identifier
+since 1 December 2026. Volume 0 was rebuilt from `build/tex/vol00.tex` (61 pages, as before). The release assets
+of version 2 (tag `papers-2026-12-01-v2`), volume 0 among them, were not changed and carry the earlier list; the
+other eleven volumes do not contain the list.
+
 Relative to the other expositions: this is a statement-level reference text on the readable edition, produced by
 machine reading with the stated checks, without motivation, examples or figures, and with no human check.
 

@@ -21,6 +21,8 @@ Version 1 (released 30 November 2026) remains available, unchanged, at the tag `
 - Program check of the Lean names (30 November 2026, `../long-edition/quotecheck/quotecheck.py`): of the 798 tags `\lean`/`\leanalso`, 797 name a declaration of the cited file; one, `Data.filling.IsAdmissible` in part 5, names an unnamed instance, as the text there says. The program checks names and files, not the prose statements.
 - No numbered statement, proof outline, table or formula of Sections 0 to 10 was changed.
 
+Correction (2 December 2026), in `tex/v2-related.tex` and the PDF: the list of related expositions named Baiying Liu in group (b), without a title and under the address of the companion text. The entry is now in group (a): Baiying Liu, *On a complete written proof of the Riemann Hypothesis*, 603 pages, arXiv:2611.38136v1 (27 November 2026); it follows the readable edition of `grh-lean` and treats the zeta function; its companion on Dirichlet L-functions (698 pages) was first posted at `hexagonmath.org/2611.01218` and has been version 2 of the same arXiv identifier since 1 December 2026. The PDF was rebuilt (386 pages, as before); no other text was changed. A table matching 66 passages of that paper with Lean declarations and with the statements of this edition is in [`../concordance-liu/`](../concordance-liu/README.md).
+
 Relative to the other expositions: this is a statement-level text on the readable edition, produced by machine reading with the checks stated below, without motivation, examples or figures, and with no human check.
 
 ## What the document is

@@ -138,11 +138,14 @@ Each item is a theorem or identity; none constrains zeros inside the critical st
  \EQV.
 \item Where the prime ladder sits in the Hamiltonian: $c_a(n)/2a\to\Lambda(n)$ (Section~\ref{sec:ham}).
 \item Why the reduced widths are regular where nuclear widths are random: they are values of an arithmetic
- function with small mean-square fluctuation $V(a)$ (Section~\ref{sec:widths}).
+ function with small mean-square fluctuation $V(a)$ (Section~\ref{sec:widths}). The regularity is that of any
+ spectrum whose resonances all have the same width: it reflects uniform absorption, not a property of the
+ zeros and not a channel vector fixed by the primes (Section~\ref{sec:sykopen}).
 \item The threshold $a=\tfrac12$ has a fourth description: it is the limiting inverse temperature $\beta=1$ of
  the primon gas (Section~\ref{sec:lim-rail}). This also restates that $\zeta$ has no zero with $\re s\ge1$.
 \item Why the system is ``black'' at large height: the ratio of width to spacing grows as
- $(a/\pi)\log(t/2\pi)$ (Section~\ref{sec:heavy-overlap}).
+ $(a/\pi)\log(t/2\pi)$ (Section~\ref{sec:heavy-overlap}); the absorption is the same on every level and is
+ not the coupling of the levels to one channel (Section~\ref{sec:sykopen-reading}).
 \item What the system does as the overlap grows: one smooth crossover from separate peaks of the time delay to a
  prime-sum fluctuation on a growing mean, with no instability along the way, in contrast with the path of
  nuclear matter towards a horizon (Section~\ref{sec:path-verdicts}).
@@ -203,8 +206,9 @@ and the shifted ratio $S_a$, $a\ne0$, in which the zeros do not cancel: arithmet
 imposed identification; continuous spectrum; no black-hole quantity is computed independently and found to
 equal a zero\\[0.3em]
 Compound nucleus / GOE R-matrix~\cite{LaneThomas,VWZ} & Herglotz R-function from a Hamiltonian given in advance
-\THM & Wrong symmetry class ($\beta=1$), wrong density law, random instead of arithmetic widths, many channels
-(the measured neutron channel is lossy).
+\THM & Wrong symmetry class ($\beta=1$), wrong density law, widths that fluctuate from level to level (one
+channel with a random vector) instead of one common width (uniform absorption,
+Section~\ref{sec:sykopen-reading}), many channels (the measured neutron channel is lossy).
 An interior $H$ and channel vector $w$ with $w^\dagger(H-z)^{-1}w=-\Xi'/\Xi$, defined without the zeros, is the
 Hilbert--P\'olya problem unchanged\\[0.3em]
 Author's synchronisation model (two ladders, conservative coupling $C$, damping $K$) & A dissipative coupled
@@ -227,7 +231,7 @@ The property it lacks is the Euler product. No statement for $T\to\infty$ is pro
 
 None of these tests RH: every zeta computation lies inside the verified height, where positivity is already a
 consequence of verification (Proposition~\ref{prop:window}). Rows P1 to P12 are the tests of
-Sections~\ref{sec:ham}--\ref{sec:nucleus}; their outcomes are all \NUM. Rows P13 to P61 list the tests,
+Sections~\ref{sec:ham}--\ref{sec:nucleus}; their outcomes are all \NUM. Rows P13 to P91 list the tests,
 comparisons and falsifiers stated in Sections~\ref{sec:vacuum}--\ref{fs:strings}, one row each, with the label
 and the outcome given in the section named in the last column; no statement is added to those sections. A
 test that was refuted is entered as refuted, a statement that is false as \FAL, and a test that was stated
@@ -243,7 +247,7 @@ P1 & As $a\to0$, $a\gamma_a(t)\to\gamma_0(t)$ & \IDN\ at the level of Weyl funct
 P2 & Positivity of the lumped string fails exactly when $a$ is below the displacement of an off-line zero inside the window & \THM\ for the full function in the form (HB) (Theorem~\ref{thm:C}); finite window observed & Confirmed on three controls (Section~\ref{sec:control})\\
 P3 & Suzuki's determinant formula and the zero-based string give the same $\gamma_a$ & \THM\ for $a>1$ & Confirmed at $a=2$: $7\times10^{-5}$ ($t\le0.3$), $2.3\times10^{-3}$ ($t\le0.7$). Not tested for other $a$\\
 P4 & $\gamma_a$ loses smoothness at $t=\tfrac12\log n$ with first-order weight $\Lambda(n)$ & \THM\ for $a>1$ that only $n\le\e^{2t}$ enter; first-order identity & Partly confirmed: $n=2,3$ clear, $n=4,5$ weaker, $n\ge6$ not resolved (Section~\ref{sec:rungs})\\
-P5 & Every resonance of $S_a$ has width $2a$ (verified range); $H_{\rm eff}$ reproduces $g_n-\ii a$ & \IDN & Confirmed as a consistency check: 649 zeros, worst error $1.6\times10^{-6}$ ($a=\tfrac14$) (Section~\ref{sec:heff})\\
+P5 & Every resonance of $S_a$ has width $2a$ (verified range); $H_{\rm eff}$ reproduces $g_n-\ii a$ & \IDN & Confirmed as a consistency check: 649 zeros, worst error $1.6\times10^{-6}$ ($a=\tfrac14$) (Section~\ref{sec:heff}). The one-channel $H_{\rm eff}$ is a representation of $S_a$; the common width is uniform absorption, not a coupling of each level to the channel (Section~\ref{sec:sykopen-reading})\\
 P6 & Reduced widths are regular, relative variance $V(a)/\varphi_s'^2$ falling like $1/\log^2t$ & mean-square of a Dirichlet series for $a>\tfrac12$; uniform mean at $a=\tfrac12$ \THM\ and for $a<\tfrac12$ conditional (Proposition~\ref{prop:lim-var}); at the poles observed only & Confirmed within 7\,\% for $a=1,2$ from $t=1000$; observed at $a=\tfrac12$. Not specific to zeta (Section~\ref{sec:widths})\\
 P7 & Strength function \eqref{eq:optical} & derived with the zeta ratio set to 1; no error term & Confirmed to about 4 digits for $t>1000$ (Section~\ref{sec:optical})\\
 P8 & Lorentzian energy average of $S$ equals $S$ at complex energy iff passive & \THM\ (Poisson integral) & Confirmed: $\xi$ at $a=\tfrac12$ to $1.3\times10^{-5}$; Davenport--Heilbronn holds at $a=0.4$, fails by $0.569$ at $a=0.2$\\
@@ -314,15 +318,60 @@ P58 & (S1) Degree as mass: the observables are the same functions of $\kappa=(a/
 P59 & (S2) $T^*(a)$ is finite for the Davenport--Heilbronn function at every $a<\tfrac12$ & made as \SPEC; finiteness \THM\ (Davenport and Heilbronn, quoted); values \NUM & Run on 29 November 2026: $T^*(a)=$ $2442.530$ for $0.37\le a<0.39775$; $20011.160$ for $0.39775\le a<0.40022$; $24415.479$ for $0.40022\le a<0.41860$; $49688.343$ for $0.41860\le a<0.43706$; no zero with displacement above $0.45$ below $t=50000$, so $T^*(0.45)$ and $T^*(0.49)$ exceed $50000$ and are not known; not a rigorous zero count (Section~\ref{sec:path-shows})\\
 P60 & (S3) No precursor: window statistics of $\tau_a$ below an off-line zero equal those of the on-line case at the same $\kappa$ & made as \SPEC; after the test \NUM\ (one window) & Run on 29 November 2026 at $a=0.25$, window $[20,84]$ (38 zeros): the four statistics of the Davenport--Heilbronn function lie $-1.3$, $-0.5$, $-1.0$ and $0.3$ standard deviations from the mean of 35 comparison windows of $\zeta$ and of the two $L$-functions mod 5: no precursor seen\\
 P61 & (S4) A weight $\lambda\ne1$ of the prime rail gives a largest passive height & made as \SPEC; after the test \NUM\ for $T\le10^6$ & Run on 29 November 2026 for $T\le10^6$: not supported (failed). $\lambda_-$ binds at $t=0$ and $\lambda_+$ at $t\approx17.7$ for every $T$ from 18 to $10^6$ ($\lambda_+=1.02289$, $1.28271$, $3.59060$ at $a=0.05$, $\tfrac12$, $2$); the smallest ratio in each decade of $t$ rises with height ($1.0478$, $1.0562$, $1.0637$ at $a=0.05$). Not settled above $10^6$\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Forces, strings and the ladder (Section~\ref{sec:forces}; added 1 December 2026)}}\\
+P62 & Crossing-symmetric Veneziano amplitude $=$ three bridge factors~\eqref{eq:forces-three} & \IDN\ (classical; Proposition~\ref{prop:forces-three}) & Relative error below $10^{-50}$ at seven points; $2\times10^{-31}$ at 30 digits in the recheck of 1 December 2026\\
+P63 & One channel of the $p$-adic amplitude is the geometric series over the rungs $m\log p$~\eqref{eq:forces-padic}; weighted sum over primes $=-\zeta'/\zeta$ for $\re a>1$~\eqref{eq:forces-sum} & \IDN\ (Proposition~\ref{prop:forces-padic}); the second is the Euler product & Sum over residues modulo $p^n$, $p=2,3,5,7$: below $10^{-50}$; primes below $10^6$: $3\times10^{-19}$ at $a=4$. No content for thickness below $\tfrac12$\\
+P64 & Bethe level count of one equidistant fermion ladder $=$ partition count of one oscillator & \IDN\ (idealised model); \ANA\ for the real nucleus & Enumeration to $n=8$; ratio of the Bethe formula to $p(n)$: $1.145$, $1.046$, $1.014$ at $n=10$, $100$, $1000$. The zeros follow no such law (local exponent $1.52$ to $1.04$)\\
+P65 & (F1) The rungs have the spacing statistics of a Regge ladder & made as \SPEC; after the test \NUM & Fails: spacing variance 0 (one trajectory, one prime), $0.62$ to $0.71$ (all rungs, between the orthogonal class and Poisson), $0.145$ (zeros 1 to 1200), $0.180$ and $0.286$ (unitary and orthogonal classes) (Table~\ref{tab:forces-stats})\\
+P66 & (F2) A dimensionless number at the limiting temperature is shared by the hadron gas and the primon gas & made as \SPEC; after the test \NUM, with \IDN\ for the coefficient $\tfrac{27}8$ in~\eqref{eq:forces-U} & Fails: logarithmic term $-\tfrac{27}8\log v$ absent from the primon gas; constant $-12.5$ to $+3.5$ with the fit against $-\gE$; residue proportional to the volume. $\sqrt{3/2\pi}=0.69099$ against $\log2=0.69315$: coincidence ($0.31\,\%$ apart, different quantities)\\
+P67 & (F3) A string quantity gives a bridge thickness for a nucleus & \SPEC & (a) T-duality radius: not testable (no compact direction). (b) Intercept~\eqref{eq:forces-thick}, an identity for intercept 1 only and an \ANA\ for the $\rho$ trajectory: $0.93$, $1.48$; no nuclear number. (c) Width over spacing: no number transfers. Fails\\
+P68 & (F5) The $\rho$ trajectory is the prime gas without the prime 2 & \IDN\ if the intercept is $\tfrac12$; made as \SPEC & Fails: fitted intercept $0.427$ ($J\le4$), $0.466$ ($J\le6$); a relabelling without dynamical content\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Surface tension (Section~\ref{sec:surface}; added 1 December 2026)}}\\
+P69 & Earlier work: flux of $\nabla\log|\zeta|$ through a closed curve is $2\pi$ per zero; ``$\oint|\nabla\log|\zeta||=2\pi$'' & \THM\ (argument principle) for the signed flux; \FAL\ with the absolute value & $6.283185307179586$ (one zero), $12.566370614359172$ (two), $-1.6\times10^{-21}$ (none); absolute value: $6.350$, $7.376$, $18.70$, $1.513$ (Table~\ref{tab:surface-earlier})\\
+P70 & Earlier work: Laplacian ``blows up'' near a zero; bubble-radius ratio $0.99$; free-energy minimum at $\sigma=\tfrac12$; on-line zeros are the ground state of the functional $H$ & \FAL\ (three; the last for $H$ as recorded, with a quadratic one-body term), \NUM\ not reproduced (one) & Stencil error $-0.2582/\varepsilon^2$, true value 0; ratio $0.753\pm0.185$ and $0.733\pm0.264$; stationary point is a barrier; Hessian of $H$ has lowest eigenvalue $-40.06$ for zeros 601 to 800 (a property of $H$, not of the zeros)\\
+P71 & Stored energy $W_h$ is odd in the thickness, with no thickness-independent term~\eqref{eq:surface-W}; mean time delay independent of thickness & \IDN; \THM\ for the mean & $W_h/h\to L(t)$ with relative difference $1.6\times10^{-7}$ at $h=10^{-3}$, $t=17$; mean of $\tau_a$ on $[1000,1060]$: $5.059$ to $5.104$ for $a=0.1$ to 1 against $5.099$\\
+P72 & Maass--Selberg boundary term $=$ time delay~\eqref{eq:surface-MS} & \IDN & Differences below $6\times10^{-18}$ at $r=3$, $7.0685$, $10$\\
+P73 & $N(T)$ has no power-law surface term; the main term of $N(2T)$ is the cusp term of the Weyl law of the modular surface (Proposition~\ref{prop:surface-cusp}) & \THM\ (expansion of the gamma factor; Weyl law quoted); \NUM; \IDN & Fitted terms $T^{1/3}$, $T^{1/2}$, $T^{2/3}$, $\log T$ contribute at most $0.0036$ at $T=10^6$, each within one standard error of zero (a drop-like term would be $1.45\times10^4$); mean constant $0.875118$; $M(1000)=1516.118$, 1517 zeros below 2000\\
+P74 & (M1) The cusp-form count shows its boundary term early & \SPEC & Not run (test: fit~\eqref{eq:surface-weyl} to published Maass-form eigenvalues)\\
+P75 & (M2) The density $L(t)$ has a mean per zero & \SPEC & Not run (test: window averages of $L$ against those of $\Xi^2$)\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Hawking radiation, the interior, statistics (Section~\ref{sec:hawking}; added 1 December 2026)}}\\
+P76 & Planck factor without its classical part has Mellin transform $\Gamma(s)\zeta(s)$ in the strip~\eqref{eq:hawking-planck}; it vanishes at the zeros & \IDN\ (classical); a restatement of the definition of the zeros & Residual $2\times10^{-28}$ at $s=\tfrac12+3\ii$; modulus $1.2\times10^{-28}$ at the first zero against $|\Gamma(s)|=5.7\times10^{-10}$ (30 digits, 1 December 2026)\\
+P77 & The model is lossless on the real axis; a horizon exterior absorbs & \IDN\ (model); \CLA\ (greybody factors) & $T=0.909$, $0.130$, $8.7\times10^{-4}$ at $M\omega=0.2$ for $(s,l)=(0,0)$, $(1,1)$, $(2,2)$ (Table~\ref{tab:hawking-grey}); model transmission 0 at real energy; power-law against exponential approach to 1 on a line $\im z=h$\\
+P78 & Nucleon pairing has a counterpart in zeros or primes (alternation of spacings) & \NOC\ after the test \NUM & Alternation statistic in units of its error: $-0.02$, $1.60$, $1.28$ (zeros), $1.13$ (\U{238}), $0.40$ (prime gaps), $-44.1$ (reference with alternation $0.3$); twin fraction $0.334$, $0.208$, $0.153$ at $10^4$, $10^6$, $10^8$\\
+P79 & Effective number of rungs~\eqref{eq:hawking-neff} & \IDN\ for the limits; \NUM & $11.461$, $43.18$, $447.7$ at $a=\tfrac12$, $\tfrac14$, $0.1$; $0.01180/a^4$ as $a\to0$ (the entropy $1.049\times10^{77}$ would need $a=1.8\times10^{-20}$); $9380$ at $a=0$, $T=10^{10}$ against $9513$ from the asymptotic form (Table~\ref{tab:hawking-neff}). No relation to $A/4$\\
+P80 & The widths of the horizon's resonances are the bridge thickness & \FAL\ for the tower of overtones; \ANA\ for the light-ring family & Ratio of the spread of imaginary parts to that of real parts: $8.3$ (tower, 11 modes), $0.0006$ (family $l=2$ to 40), 0 (model); family: width over spacing $0.9998$ at $l=40$, picket fence, $\lambda=0.19245/M$ against $\kappa_{\rm g}=0.25/M$ (Table~\ref{tab:hawking-qnm})\\
+P81 & Negative thickness: $S_{-a}=1/S_a$, $\tau_{-a}=-\tau_a$, $S_0=1$ & \IDN & Residual $4\times10^{-27}$; $\tau_{\pm a}$ at the first zero $\pm10.03$, $\pm20.01$, $\pm40.01$, $\pm200.00$ for $a=0.2$ to $0.01$. Time reversal; no counterpart of an interior\\
+P82 & s-wave resonances beyond uranium are in the orthogonal class; widths Porter--Thomas & \CLA; \NUM\ (evaluated files carry the laws as a guide) & Pu, Cm, Cf pooled: $\langle r\rangle=0.530\pm0.012$ over the lower halves of the files (unitary excluded at $5.6$ standard deviations) and $0.555\pm0.012$ over the full ranges ($3.7$; $2.0$ above orthogonal); width variance $2.01$, $1.75$, $2.03$, $1.86$ in the four large files, $0.82$ to $1.70$ and $7.23$ ($^{252}$Cf) in the six small ones (Table~\ref{tab:hawking-r})\\
+P83 & SYK takes the orthogonal, unitary, symplectic class for $N$ mod $8=0$; $2,6$; $4$ & \CLA; \NUM & $0.5307$, $0.5305$; $0.6000$, $0.5996$, $0.6003$; $0.6751$, $0.6745$ for $N=20$ to 32. Agreement with zeros or nuclei at short range follows the class, not the horizon\\
+P84 & (N1) Long-range statistics of a horizon model line up with those of the zeros & \SPEC & Negative for SYK, $N=30$, 32: at $L=100$ zeros $0.480$, SYK $0.949$ (ensemble) or $0.812$ (slow modes removed), class $0.813$; at $L=1000$: $0.478$, $14$ or $0.93$ (the removal lowers the Gaussian control as well), $1.046$. Zeros below their class (primes), SYK ensemble above it\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{SYK with open channels and the reading of the bridge thickness (Section~\ref{sec:sykopen}; added 2 December 2026)}}\\
+P85 & In SYK with one or more channels the time delay is positive, the phase advances by $2\pi$ per closed level, and the mean time delay is $2\pi\rho$ at every coupling & \THM\ (self-adjoint $H$, anti-Hermitian part of $H_{\rm eff}\le0$); unconditional, unlike (T) for $a<\tfrac12$ & No value $\tau\le0$ in more than $5\times10^8$ grid values; phase advance $2\pi$ within $1.6\times10^{-8}$ ($N\le30$); grid mean $1.0017\pm0.0017$ at $g=\tfrac12$, $N=26$ (Section~\ref{sec:sykopen-theorems})\\
+P86 & The reduced widths of the two-rail system are those of a chaotic system with one open channel & \NUM; refuted & SYK, one channel: $\chi^2_\nu$, relative variance $1.990\pm0.018$, $0.9985\pm0.0064$, $0.4996\pm0.0028$ for $\nu=1,2,4$; two-rail: $4\times10^{-5}$ to $0.015$ (Tables~\ref{tab:sykopen-one}, \ref{tab:sykopen-picket})\\
+P87 & The equal widths of the two-rail system occur in a chaotic system with one open channel at some coupling or for some channel vector & \THM\ (law of Fyodorov and Sommers, unitary class; quoted from memory); \NUM; refuted & Relative variance of the widths at least $2/\nu$ at every coupling ($1.02$ to $20$ in the unitary class); Kolmogorov--Smirnov distance to the law $0.002$ to $0.005$ ($98\,000$ resonances, $N=26$); constructed flat vector: $0.043$ at $\langle\Gamma\rangle/D=0.35$; two-rail: 0 (Table~\ref{tab:sykopen-one})\\
+P88 & With $M$ equivalent weak channels the relative variance of the widths is $(2/\beta M)(1-M/n)$; the two-rail system is the limit $M\to\infty$ (uniform absorption) & \THM\ for the formula and the limit; \NUM\ for the approach & $0.0090$ to $0.0132$ at $M=100$ against $0.0090$ ($N=22$, $\kappa=0.2$ to 4); time-delay variance and maxima per level converge to the values for equal widths (Table~\ref{tab:sykopen-multi})\\
+P89 & Equal widths on SYK levels reproduce the reduced-width statistics and the time-delay statistics of the two-rail system & \NUM; holds for $\kappa\le0.34$, fails above & Reduced widths: $7\times10^{-5}$ to $0.016$ against $4\times10^{-5}$ to $0.015$ (within 6 to $15\,\%$ for $\kappa=0.2$ to 1). Time-delay variance of the two-rail system over the sine-kernel value for equal widths: $0.996$, $0.987$, $0.970$ at $\kappa=0.1$, $0.2$, $0.34$; $0.934$, $0.885$, $0.787$, $0.606$ at $\kappa=0.6$, $1$, $2$, $4$ (the SYK levels with equal widths are within $2\,\%$ of that value). Maxima per level within $2.5\,\%$ at every $\kappa$ (Tables~\ref{tab:sykopen-multi}, \ref{tab:sykopen-picket})\\
+P90 & Map between the conventions: $g=\tanh(\pi\kappa/2M)$; strength of the reduced widths at the rail zeros $\pi\rho\langle w\rangle=\tanh(\pi\kappa/2)$ & \IDN\ (within the leading-order form~\eqref{eq:optical}); \NUM & $0.1563$, $0.4916$, $0.9243$ against $0.1558$, $0.4885$, $0.9172$ at $\kappa=0.1$, $0.34$, $1$; within $1\,\%$ at seven values of $\kappa$~\eqref{eq:sykopen-map}\\
+P91 & Uniform absorption on a unitary-class spectrum has the long-range statistics of the two-rail system & \NUM; refuted (as P84) & Number variance of the zeros near $t=5\times10^5$: $0.31$ to $0.45$ for $L=5$ to 200 (class: $0.58$ at $L=10$, $0.88$ at $L=200$); SYK, $N=30$: $0.92$ at $L=100$, $3.2$ at $L=1000$ (cubic unfolding). Opposite directions (Section~\ref{sec:sykopen-many})\\
 \bottomrule
 \end{longtable}
 }
 
-\noindent The table has 61 rows: 12 from Sections~\ref{sec:ham}--\ref{sec:nucleus} and 49 from
-Sections~\ref{sec:vacuum}--\ref{fs:strings} (6 for the single-rail energies, 3 for the balance, 4 for the heavy
+\noindent The table has 91 rows. Seven (P85 to P91) are from Section~\ref{sec:sykopen}, added on 2 December
+2026: P85 is a check of theorems, P86, P87 and P91 record a comparison in which the two-rail system differs from
+the model, P88 a limit, P89 an agreement at small overlap that fails at large overlap, and P90 an identity. Of the
+other 84, 12 are from Sections~\ref{sec:ham}--\ref{sec:nucleus}, 49 (P13 to P61) from
+the sections present on 29 November 2026, and 23 (P62 to P84) from Sections~\ref{sec:forces}--\ref{sec:hawking},
+added on 1 December 2026 (7 for the forces and strings, 7 for the surface tension, 9 for the horizon
+questions). Of the 23, 6 record a statement that is \FAL\ or a test that failed (P65 to P68, P70, and the
+tower in P80), P69 a theorem beside a false form, P84 a negative test, and 2 a test stated and not run (P74,
+P75). The 49 rows of 29 November are distributed as follows (6 for the single-rail energies, 3 for the balance, 4 for the heavy
 limit, 7 for the limiting temperature, 14 for the fluid and the horizon, 7 for strings, 8 for the path in
 mass). Rows P39 to P46 and P51 to P53 are the class~(B) statements B1 to B12 of
-Table~\ref{fs:tab:classB} and Section~\ref{fs:classB-strings}, B8 with B9 and B11 with B12 sharing a row. Of the 49 added rows,
+Table~\ref{fs:tab:classB} and Section~\ref{fs:classB-strings}, B8 with B9 and B11 with B12 sharing a row. Of these 49 rows,
 3 are \FAL\ or \NONE\ (P18, P20, P50), 9 record a refuted statement (P31, P39 to P45, P52), 4 record a test
 that was stated and not run (P30, P32, P51, and the falsifier of P37). Of the four tests run on 29 November 2026,
 P58 holds in degree 1 and fails for products in the isolated regime, P59 gives values for $0.37\le a<0.437$ only, P60
@@ -350,7 +399,11 @@ reads $1.105$ to $1.13$ against $0.998$ for sampled GUE under the same code.
  $t=0.5$ and $1.6$ at $a=2$), and the behaviour as $t\to0$ for $a<1$.
 \item \SPEC\ A one-channel self-adjoint system, defined by geometry or arithmetic and not by zeta's zeros, whose
  scattering matrix is $S_a$ for some $a<\tfrac12$. Test: exhibit it and prove self-adjointness by other means.
- For $a=\tfrac12$ the modular surface is such a system; for $a>1$ Suzuki's formula gives one.
+ For $a=\tfrac12$ the modular surface is such a system; for $a>1$ Suzuki's formula gives one. By
+ Section~\ref{sec:sykopen} such a system is not a generic system with one channel: all its resonances have the
+ same width, which a chaotic system with one open channel has at no coupling (the resonances of the modular
+ surface at $s=\rho/2$ have one common width for zeros on the line). The physical reading of $S_a$ is uniform
+ absorption on the levels $g_n$.
 \item A stability theorem for the coupling of the archimedean and prime rails that uses the Euler product and
  fails for the Davenport--Heilbronn function. Section~\ref{sec:explain} lists what it cannot be based on.
 \item Proof of the mean-square formula for the reduced widths at the poles, and its extension to $a\le\tfrac12$.
@@ -367,7 +420,7 @@ reads $1.105$ to $1.13$ against $0.998$ for sampled GUE under the same code.
  diagonal form $\mathrm{diag}(1/\gamma_a,\gamma_a)$ with a function $\gamma_a$ on $[0,\infty)$.
 \item Whether the zero-radius Wigner bound \eqref{eq:wignerbound} for all $a>0$ implies RH.
 \item Source of the unitary symmetry class of the zeros in any operator picture: the two-rail object is
- one-channel and carries no symmetry-class information.
+ a scalar function (one-channel as a function class) and carries no symmetry-class information.
 \item The 10\,\% excess of the form factor in $1<\tau<1.5$ at low height.
 \item From Sections~\ref{sec:vacuum}--\ref{fs:strings}: an error term for the jitter energy~\eqref{eq:J-rail} and
  its range $0<a\le\tfrac12$ (Section~\ref{sec:balance-controls}); a check of the virial
@@ -430,6 +483,26 @@ on 29 November 2026); no dynamical collapse was computed; the tests (S1) to (S4)
 Section~\ref{sec:path-shows} were run on 29 November 2026, without a primitive $L$-function of degree above 1 and
 without interval certification. Its own list of limits is
 Section~\ref{sec:path-limits}. The table of tests in Section~\ref{sec:explain} was extended on 29 November 2026 from 12 to 61 rows, with one row per test stated in Sections~\ref{sec:vacuum}--\ref{fs:strings}.
+
+\paragraph{Sections~\ref{sec:forces}--\ref{sec:hawking}.} Added on 1 December 2026 from four working notes of
+30 November and 1 December 2026; where two notes gave different reference values (spacing variance and
+spacing ratio of the Gaussian ensembles) the values were recomputed. Not done: the constant of the compact
+string gas; tests (M1), (M2) of Section~\ref{sec:surface-summary}; widths of the SYK model in a channel (computed since: Section~\ref{sec:sykopen}); any
+horizon model other than SYK with four-fermion couplings for test (N1); verification of the meson masses
+and of the formulas marked ``from memory''; interval certification of any number. The evaluated resonance
+files carry the Wigner and Porter--Thomas laws as a guide of the evaluators. The table of tests was extended
+from 61 to 84 rows and the dictionary from 54 to 74 rows. No person has checked these sections.
+
+\paragraph{Section~\ref{sec:sykopen}.} Added on 2 December 2026 from a study of 1 December 2026. With it the
+reading of the bridge thickness was corrected wherever the earlier text read the common width $2a$ as the
+coupling of each level to one channel (Sections~\ref{sec:intro}, \ref{sec:passive}, \ref{sec:nucleus},
+\ref{sec:explain}, \ref{sec:open}, \ref{sec:heavy}, \ref{sec:path}, \ref{sec:forces}, \ref{sec:hawking}, the table
+of tests and the dictionary); no identity, theorem or number of those sections changed. Not done: many channels
+in the symplectic class; a closed formula for the one-channel widths in the orthogonal and symplectic classes
+(a Gaussian control was used); more than two realisations at $N=32$; the fluctuation of the radiative width from
+level to level in the \U{238} file; a check of the formula of Fyodorov and Sommers against its source (it is
+quoted from memory); interval certification of any number. The table of tests was extended from 84 to 91 rows
+and the dictionary from 74 to 79 rows. No person has checked this section.
 
 \paragraph{Scope.} The model is a dictionary plus numerics inside the region where RH is verified. It does not
 construct an operator independent of the zeros, does not bound $\Delta$, and gives no information about zeros.

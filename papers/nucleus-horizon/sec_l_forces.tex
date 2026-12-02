@@ -1,0 +1,370 @@
+% =====================================================================
+\section{Forces in the nucleus, strings, and the ladder}\label{sec:forces}
+
+This section answers two questions. What holds a heavy nucleus together, and how do those forces lead to the
+object that the paper compares with the two-rail system? And does the string description of the strong force
+give anything that can be attached to the ladder: a number, a statistic, a prediction? The first part is
+established physics \CLA\ with numbers for \U{238}. The second part contains six exact statements \IDN\ and
+five candidate connections that were stated as \SPEC\ and tested; none of the five survived. No statement of
+this section gives information on the location of zeros: every identity below follows from the functional
+equation, from the Euler product where it converges, or from counting, and holds equally for functions with
+zeros off the line. The earlier findings stand (common class of R-functions; different statistics; no nuclear
+counterpart of the primes) and are not reopened. One reading in the chain of Section~\ref{sec:forces-plain}
+was corrected on 2 December 2026: the chain ends at the function class, and the width that a level has through
+its one channel is not the counterpart of the bridge thickness (step 6 below; Section~\ref{sec:sykopen-reading}). Section~\ref{fs:strings} already has T-duality, the limiting
+temperature of the string gas and the adelic product; the Veneziano amplitude, Regge trajectories, flux tubes
+and holographic models of the strong force are new here.
+
+\subsection{What holds a nucleus together}\label{sec:forces-plain}
+
+\CLA\ Four effects fix the energy of a heavy nucleus. Numbers are for \U{238} ($Z=92$, $N=146$) with the
+liquid-drop coefficients of Section~\ref{sec:heavy-nuclei}, $(a_V,a_S,a_C,a_{\rm sym})=(15.75,17.8,0.711,23.7)$~MeV.
+\begin{enumerate}
+\item \emph{The strong force between neighbours.} Nucleons are colour-neutral; the force between two of them
+ is what is left of the colour force after cancellation, as the van der Waals force is left between neutral
+ atoms. Its range is that of pion exchange, $\hbar/m_\pi c=1.41$~fm, it is attractive at $1$ to $2$~fm and
+ repulsive below about $0.5$~fm. Because the range is short, each nucleon binds only to its neighbours and the
+ energy is proportional to the number of nucleons: $a_VA=3748.5$~MeV. The scale of the colour force itself is
+ the string tension, about $0.9$ to $1.0$~GeV per fm; the $8$~MeV of binding per nucleon is $0.85\,\%$ of the
+ nucleon mass, a small remainder.
+\item \emph{The surface.} A nucleon at the surface has fewer neighbours. The cost is $a_SA^{2/3}=683.6$~MeV,
+ $18\,\%$ of the volume term, a surface tension of about $1$~MeV\,fm$^{-2}$ (Section~\ref{sec:surface}).
+\item \emph{The electric repulsion of the protons.} It has long range, so every pair counts:
+ $a_CZ^2/A^{1/3}=971.1$~MeV. It grows faster than the surface energy; their ratio, the fissility
+ $x=E_C/2E_S=0.71$, measures how close the drop is to splitting~\cite{BohrWheeler}.
+\item \emph{The exclusion principle.} Protons and neutrons fill levels separately; an excess of 54 neutrons
+ costs $a_{\rm sym}(N-Z)^2/A=290.4$~MeV. Like nucleons also gain energy by forming pairs of spin zero: the
+ pairing gap is about $12/\sqrt A=0.78$~MeV~\cite{BMP58,BohrMottelson} (the mass formula of
+ Section~\ref{sec:heavy-nuclei} uses $11.18/\sqrt A=0.72$~MeV); it is the reason why \U{238}, with even $Z$ and
+ even $N$, has $J^\pi=0^+$.
+\end{enumerate}
+The sum, $3748.5-683.6-971.1-290.4+0.7=1804.2$~MeV, is within $0.14\,\%$ of the measured binding energy
+$1801.69$~MeV. Shell corrections of a few MeV~\cite{Strutinsky} are the remainder. An $\alpha$ particle inside
+\U{238} sees a Coulomb barrier of about $28$~MeV \EST\ and is emitted by tunnelling with a decay energy of
+$4.27$~MeV ($4.20$~MeV carried by the $\alpha$ particle), which is why
+the half-life is $4.468\times10^9$~yr.
+
+\paragraph{From the forces to the object of the comparison.} The chain is the following; every step is
+established \CLA, and steps 3 to 5 are the content of R-matrix theory (Section~\ref{sec:rmatrix}).
+\begin{enumerate}
+\item \emph{Forces give a Hamiltonian.} The four effects above are the leading terms of the energy of a
+ self-adjoint many-body operator for 239 nucleons.
+\item \emph{The Hamiltonian gives levels.} At the excitation energy reached when \U{238} captures a slow
+ neutron, $S_n=4806.38$~keV, the $J^\pi=\tfrac12^+$ levels of \U{239} are $21.19$~eV apart on average. The
+ spacing is so small because the number of ways of sharing $4.8$~MeV among 239 nucleons is about
+ $\e^{2\sqrt{a_{\rm LD}U}}=\e^{24}$~\cite{Bethe36} (Section~\ref{sec:heavy-density}). The pairing gap and the
+ shell structure fix the ground state and shift this count; they do not show in the sequence of spacings
+ (Section~\ref{sec:hawking-pairs}).
+\item \emph{Short range gives a channel.} Because the strong force ends at a radius of $8.4$~fm, a slow
+ neutron outside is a free wave; at these energies only the wave with zero orbital angular momentum reaches
+ the surface. If capture $\gamma$ rays are ignored this is one open channel.
+\item \emph{A real Hamiltonian conserves flux.} What goes in comes out: the collision function has modulus 1
+ on the real axis, and causality puts its poles in one half-plane.
+\item \emph{Flux conservation gives an R-function.} The interior enters only through
+ $R(E)=\sum_\lambda\gamma_\lambda^2/(E_\lambda-E)$ with real $E_\lambda$ and $\gamma_\lambda^2\ge0$, a function
+ with positive imaginary part in the upper half-plane.
+\item \emph{The two-rail system is an object of the same class.} $m_a=B_a/A_a$ has the same form
+ \IDN\ (Section~\ref{sec:passive}): by theorem for $a\ge\tfrac12$; for $0<a<\tfrac12$ the positivity of its
+ residues is the statement equivalent to RH \EQV, and nothing in steps 1 to 5 supplies it. The identity is one
+ of function class and goes no further (corrected 2 December 2026). In steps 3 to 5 the width of each level is
+ its coupling to the one channel of step 3: a property of the level, which fluctuates from level to level. The
+ common width $2a$ of the two-rail system is not such a coupling. It is the same absorption on every level:
+ $R_\zeta$ read at complex energy $t+\ii a$, or infinitely many weak channels; on the shifted line the system
+ is passive when $\tau_a>0$, which is the same statement as before (Section~\ref{sec:sykopen-reading}).
+\end{enumerate}
+The direction of the chain is the point of the comparison. For the nucleus the forces come first, the
+Hamiltonian is real and self-adjoint because of them, and losslessness follows; this is the idealisation
+without capture, and the measured \U{238}${}+n$ system loses $94\,\%$ of the width of its first resonance to
+$\gamma$ rays (Section~\ref{sec:rmatrix}). For $\zeta$ there are no forces and no Hamiltonian given in
+advance: losslessness (passivity for $0<a<\tfrac12$) is the statement to be proved, and it is equivalent to
+RH (Theorems~\ref{thm:A}--\ref{thm:D}). \NOC\ Nothing in the two-rail system corresponds to the strong force,
+the Coulomb force, the surface or the pairing: the forces explain why the nuclear R-function is in its class,
+and the two-rail system has nothing that plays that part. In particular the short range of the force, which
+gives the nucleus its one neutron channel (step 3), has no counterpart: the continuum of the two-rail system is
+coupled to every level in the same way.
+
+\subsection{The strong force as a string: established physics}\label{sec:forces-string}
+
+\CLA\ \emph{Flux tube.} The energy of a static quark and antiquark at separation $r$ rises linearly,
+$V(r)=\sigma r+{\rm const}-c/r$: the colour field is confined to a tube of fixed tension. The conventional
+value is $\sqrt\sigma=420$ to $440$~MeV ($\sigma=0.18$~GeV$^2=0.91$~GeV/fm); a lattice computation with light
+and strange quarks gives $\sqrt\sigma=445(3)(6)$~MeV~\cite{Bulava24}. With light quarks the tube breaks by
+pair creation at about $1.2$ to $1.3$~fm ($1.22$ and $1.29$~fm for light and strange quarks in the 2019
+computation of the same group, as quoted in~\cite{Bulava24}; search of 1 December 2026).
+
+\CLA\ \emph{Regge trajectories.} Hadrons of fixed flavour lie on lines $J=\alpha_0+\alpha'M^2$. A rotating
+relativistic string of tension $\sigma$ has $\alpha'=1/(2\pi\sigma)$ \THM\ (classical string), which is
+$0.884$~GeV$^{-2}$ for $\sigma=0.18$~GeV$^2$. A fit made here to the $\rho$, $a_2$, $\rho_3$, $a_4$ masses
+($775.3$, $1318.2$, $1688.8$, $1967$~MeV~\cite{PDG24}; the first and third confirmed through a secondary source,
+the fourth, $1967\pm16$~MeV, by a search of 1 December 2026, the second from memory) gives $\alpha_0=0.427$, $\alpha'=0.915$~GeV$^{-2}$, hence
+$\sigma=0.174$~GeV$^2=0.88$~GeV/fm; with $\rho_5(2350)$ (mass $2330\pm35$~MeV) and $a_6(2450)$ (mass $2450\pm130$~MeV; a state listed as needing
+confirmation) added, $\alpha_0=0.466$, $\alpha'=0.888$~GeV$^{-2}$, $\sigma=0.179$~GeV$^2$. \NUM\ The tension from
+the spectrum ($\sqrt\sigma=417$ to $423$~MeV) is within $3\,\%$ of the conventional value $0.18$~GeV$^2$ and
+$10$ to $12\,\%$ below the lattice value $(445~\text{MeV})^2=0.198$~GeV$^2$ of~\cite{Bulava24} ($5$ to $6\,\%$ in
+$\sqrt\sigma$, three to four of its standard errors): agreement with the convention, not with that
+computation.
+
+\CLA\ \emph{Veneziano amplitude.} The formula
+$A(s,t)=\Gamma(-\alpha(s))\Gamma(-\alpha(t))/\Gamma(-\alpha(s)-\alpha(t))$ with $\alpha(x)=\alpha_0+\alpha'x$
+was written in 1968 to describe hadron resonances~\cite{Veneziano68}; it is the tree amplitude of the open
+bosonic string. It has poles at $\alpha(s)=n=0,1,2,\dots$, and the same function is a sum over the poles in
+$s$ or a sum over the poles in $t$ (channel duality). It is not hadron physics as it stands: its poles have
+zero width, it needs intercept 1 and 26 dimensions, and it falls exponentially at fixed angle where the data
+fall as a power. Quantum chromodynamics replaced it as the theory of hadrons; the flux tube is what remains.
+
+\CLA\ \emph{Limiting temperature.} An exponential mass spectrum gives a limiting
+temperature~\cite{Hagedorn65}. Fits to the hadron spectrum give $T_H=174\pm11$~MeV with density
+$c\,(m^2+m_0^2)^{-5/4}\e^{m/T_H}$, $c=0.16\pm0.02$~GeV$^{3/2}$, $m_0=0.5$~GeV, and a range of $141$ to $340$~MeV
+with other prefactors~\cite{CleymansWorku} (the central value is in the abstract; the range and the constants
+were not confirmed there in the referee's search of 1 December 2026). A free string in four dimensions has
+$T_H=\sqrt{3\sigma/2\pi}=0.691\sqrt\sigma=293$~MeV \THM; this describes the glueball gas of pure SU(3) gauge
+theory without a free parameter~\cite{CaselleNadaPanero}. With quarks there is a crossover at
+$156.5\pm1.5$~MeV~\cite{HotQCD19} (Section~\ref{sec:lim-phys}).
+
+\CLA\ \emph{Holographic models.} In the Sakai--Sugimoto model~\cite{SakaiSugimoto} mesons are modes of a
+five-dimensional gauge field and baryons are its instantons~\cite{HSSY}. The force between two nucleons is
+then the exchange of whole towers of mesons, with a repulsive core proportional to
+$1/r^2$~\cite{HashimotoSS}. In the original model the force is repulsive at all distances considered, and an
+attractive channel needs a modified arrangement of branes~\cite{KaplunovskySonnenschein}. Soft-wall
+models~\cite{KKSS} give $m^2$ linear in radial number and spin; the linearity is put in through the profile
+of a background field. These models hold for a large number of colours $N_c$ and strong coupling. There,
+nuclear matter is a crystal and not a liquid, because the potential energy grows as $N_c$ and the kinetic
+energy falls as $1/N_c$~\cite{Witten79,KMS12}. So the models give meson masses and couplings to
+$10$ to $30\,\%$ and the form of the short-range repulsion, and they do not give the deuteron, the saturation
+at $8$~MeV per nucleon, the shell structure, or any compound-nucleus quantity of this paper
+($D_0$, $\Gamma_\gamma$, the strength function, the Porter--Thomas law, the orthogonal statistics). No
+computation of a compound-level spacing or width from a string model is known to us (from memory; no search
+result contradicts it).
+
+\CLA\ \emph{Statistics of the hadron spectrum.} The spacings of meson and baryon masses below $2.5$~GeV at
+fixed quantum numbers follow the orthogonal-class distribution~\cite{Pascalutsa}, and so do holographic
+hadron spectra~\cite{PandoZayasReichmann}. The measured hadron spectrum is in the class of the nucleus, not
+of the zeros.
+
+\subsection{Exact statements}\label{sec:forces-exact}
+
+Notation: $\zeta_p(s)=(1-p^{-s})^{-1}$, $\zeta_\infty(s)=\pi^{-s/2}\Gamma(s/2)$,
+$\Gamma_v(s)=\zeta_v(s)/\zeta_v(1-s)$, so that the site bridge of Section~\ref{sec:ladder} is
+$\chi(s)=1/\Gamma_\infty(s)$. For the four-tachyon amplitude of the open string put $a_1=-\alpha(s)$,
+$a_2=-\alpha(t)$, $a_3=-\alpha(u)$, with $a_1+a_2+a_3=1$.
+
+\begin{proposition}[the real amplitude is three bridges; \IDN, classical]\label{prop:forces-three}
+For $a_1+a_2+a_3=1$,
+\begin{equation}\label{eq:forces-three}
+B(a_1,a_2)+B(a_2,a_3)+B(a_3,a_1)=\Gamma_\infty(a_1)\,\Gamma_\infty(a_2)\,\Gamma_\infty(a_3)
+=\frac1{\chi(a_1)\chi(a_2)\chi(a_3)} .
+\end{equation}
+\end{proposition}
+\noindent This is the Gel'fand--Graev form of the crossing-symmetric Veneziano amplitude, the starting point
+of~\cite{FSFreundWitten}. Checked at seven real and complex points, relative error below $10^{-50}$, and
+again for this revision at $a_1=0.2+0.7\ii$, $a_2=0.5-1.1\ii$ ($2\times10^{-31}$ at 30 digits). In the
+language of this paper: the crossing-symmetric amplitude is the product of the reciprocals of three bridge
+factors, one for each channel, and contains nothing else. The identity is classical; only this reading is
+added here.
+
+\begin{proposition}[the $p$-adic amplitude contains the ladder of $p$; \IDN]\label{prop:forces-padic}
+For the amplitude $A_p(a_1,a_2)=\int_{\mathbb Q_p}|x|_p^{a_1-1}|1-x|_p^{a_2-1}\,\dd x$,
+\begin{equation}\label{eq:forces-padic}
+A_p=\Bigl(1-\frac1p\Bigr)\sum_{j=1}^{3}\ \sum_{m\ge1}\e^{-a_j\,m\log p}+\frac{p-2}{p}
+=\Gamma_p(a_1)\Gamma_p(a_2)\Gamma_p(a_3),
+\end{equation}
+and for $\re a>1$
+\begin{equation}\label{eq:forces-sum}
+\sum_p\frac{\log p}{1-1/p}\Bigl[\Bigl(1-\frac1p\Bigr)\sum_{m\ge1}p^{-ma}\Bigr]=\sum_p\sum_{m\ge1}(\log p)\,p^{-ma}
+=-\frac{\zeta'}{\zeta}(a).
+\end{equation}
+\end{proposition}
+\noindent The first equality of~\eqref{eq:forces-padic} (convergent series for $\re a_j>0$, $j=1,2,3$;
+continuation otherwise) was checked by summing over the residues modulo $p^n$
+($p=2,3,5,7$; $n=12,8,5,4$) with exact tails, relative error below $10^{-50}$;~\eqref{eq:forces-sum} with the
+primes below $10^6$ (difference $3\times10^{-19}$ at $a=4$). This is the exact sense in which the rungs of a
+prime occur in a string amplitude: the part of the $p$-adic amplitude that belongs to one channel is the
+geometric series over the rungs $m\log p$ of that prime, with the channel variable as the conjugate variable.
+Its poles are at $a_j=2\pi\ii k/\log p$ (spacing $9.065$, $5.719$, $3.904$, $3.229$ for $p=2,3,5,7$):
+imaginary and periodic, with no mass spectrum. The real place has the equally spaced ladder of integers with
+real poles; the finite places have the prime-power ladders with imaginary poles.
+Equation~\eqref{eq:forces-sum} is the Euler product. It holds only for $\re a>1$, that is at thickness above
+$\tfrac12$ in the variable of~\eqref{eq:forces-thick}, where passivity is already a theorem; it says nothing
+for $0<a<\tfrac12$.
+
+\paragraph{The product over all places.} \THM~\cite{FSFreundWitten} $A_\infty\prod_pA_p=1$, the product of the
+$\Gamma_p$ being understood as $\zeta(s)/\zeta(1-s)$ (Section~\ref{fs:adelic}). \IDN\ Recomputed with $\zeta$
+by Euler--Maclaurin summation, without the functional equation, at seven points: $|A_\infty A_{\rm fin}-1|$
+between $4\times10^{-50}$ and $3\times10^{-40}$. \NUM\ The product over primes itself converges for no
+kinematics: at $a_1=a_2=a_3=\tfrac13$ the partial products times $A_\infty$ are $6.3\times10^{3}$,
+$6.8\times10^{10}$, $1.4\times10^{34}$, $4.6\times10^{116}$ for the primes up to $10$, $10^2$, $10^3$, $10^4$.
+The formula is a statement about analytic continuation: the functional equation used three times.
+
+\paragraph{Thickness and intercept.} \IDN\ By~\eqref{fs:eq:adelic}, $\Gamma_v(s)$ is the local factor of
+$S_a$ at thickness $\tfrac12-s$ and zero energy. With $s=-\alpha(x)$,
+\begin{equation}\label{eq:forces-thick}
+\text{thickness}=\tfrac12+\alpha(x):
+\end{equation}
+the line $\re\alpha=-\tfrac12$ is the critical line of each channel and $\alpha\to-1-\alpha$ is the reflection
+$s\to1-s$. The Regge variable and the bridge thickness are one variable up to the shift $\tfrac12$, but only
+on the zero-energy locus of the model, where the zeros cancel (Section~\ref{fs:adelic}), and only for the
+amplitude of~\eqref{eq:forces-three}, whose trajectory has intercept 1, so that
+$\alpha(s)+\alpha(t)+\alpha(u)=-1$. For a hadronic trajectory with another intercept the constraint
+$a_1+a_2+a_3=1$ fails ($\rho$ exchange in $\pi\pi$ scattering: $\sum\alpha\approx+1.4$), and
+\eqref{eq:forces-thick} is then a formula carried over \ANA, not an identity.
+
+\paragraph{Zeta values in the amplitude.} \IDN\ For $|a|,|b|,|a+b|<1$,
+\begin{equation}\label{eq:forces-zetak}
+\frac{\Gamma(1-a)\Gamma(1-b)}{\Gamma(1-a-b)}=\exp\Bigl(\sum_{k\ge2}\frac{\zeta(k)}k\bigl(a^k+b^k-(a+b)^k\bigr)\Bigr)
+\end{equation}
+(checked to $10^{-41}$ at three points). The low-energy expansion of the Veneziano amplitude has the values
+$\zeta(k)$, $k\ge2$, as coefficients, because $\zeta(k)=\sum_nn^{-k}$ is the $k$-th inverse power sum of the
+integer pole ladder. Only values at real integers enter; the critical strip does not
+(compare Section~\ref{sec:zeta3}).
+
+\paragraph{The level count of a nucleus is a string count.} \IDN\ (idealised model.) One species of fermion
+on an equidistant ladder of spacing $d$ has exactly $p(n)$ excitations of energy $nd$, where $p(n)$ is the
+number of partitions of $n$ (checked by enumeration, $n\le8$): the states of one oscillator ladder, that is
+of one direction of a string. The one-component Bethe formula $\e^{2\sqrt{a_{\rm LD}U}}/(\sqrt{48}\,U)$ with
+$a_{\rm LD}=\pi^2/6d$ is the Hardy--Ramanujan formula; its ratio to the exact $p(n)$ is $1.145$, $1.046$,
+$1.014$ at $n=10$, $100$, $1000$. For \U{239} at $S_n$ with $a_{\rm LD}=A/8$~MeV$^{-1}$ this places the
+compound nucleus at level number $n\approx87$ of such a ladder ($2\sqrt{a_{\rm LD}U}=23.96$). \ANA\ for the
+real nucleus: pairing, shells and the back-shift change the count, and below $S_n$ the measured density has
+the constant-temperature form (Section~\ref{sec:heavy-density}).
+
+\paragraph{Duality and the two arms.} \ANA\ Channel duality exchanges the two variables of one amplitude; the
+two arms of the model are exchanged by $s\to1-s$ in one variable. What they share exactly
+is~\eqref{eq:forces-three}: each channel carries one bridge factor, which is the ratio of the dual arm to the
+direct arm of the gamma factors. The reading ``poles in $s$ are the direct ladder, poles in $t$ the dual
+ladder'' breaks at three places: duality equates two expansions of one function, the functional equation
+equates a function with its reflection; the Veneziano poles are the poles of $\Gamma$, the trivial side of
+$\zeta$, and no channel has a pole at a nontrivial zero; with the primes included the product is 1 and has no
+poles at all. An amplitude with poles at the zeros has been constructed~\cite{Remmen}; it is not a string
+amplitude or a hadron model, and its condition that the masses be real restates RH.
+
+\subsection{What can be hooked to the ladder: five candidates, tested}\label{sec:forces-hooks}
+
+Each candidate was stated as a \SPEC\ with a test; the outcome follows.
+
+\paragraph{(F1) ``The rungs have the spacing statistics of a Regge ladder.''} Test: variance of the
+normalised spacing and mean ratio $\langle r\rangle$ of consecutive spacings (Table~\ref{tab:forces-stats}).
+\NUM\ Fails. One prime's ladder and one Regge trajectory are both equally spaced, which is true of any single
+arithmetic progression. The union over primes lies between the orthogonal class and a Poisson sequence and
+moves towards Poisson with height (variance $0.62$, $0.69$, $0.71$ and $\langle r\rangle=0.465$, $0.455$, $0.450$,
+against $1$ and $0.386$; the Poisson limit is conjectural, and equal gaps between integers raise
+$\langle r\rangle$); the zeros are in the unitary class; measured hadrons and nuclei are in the orthogonal
+class~\cite{Pascalutsa}: four different kinds of sequence. The trajectory row has five spacings and carries no
+statistical weight, and the first 1200 zeros have $\langle r\rangle$ about two standard errors ($0.007$ to
+$0.009$) above the unitary value.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+sequence & variance of spacing & $\langle r\rangle$ & number of spacings\\
+\midrule
+Veneziano poles $\alpha(s)=n$; one prime's rungs $m\log p$ & 0 & 1 & exact\\
+$\rho$/$a_2$ trajectory in $M^2$, $J=1$ to 6 & 0.085 & 0.73 & 5\\
+all prime-power rungs $q$, $10^5\le q\le2\times10^5$ & 0.623 & 0.465 & 8\,419\\
+the same, $10^6\le q\le2\times10^6$ & 0.685 & 0.455 & 70\,500\\
+the same, $10^7\le q\le2\times10^7$ & 0.706 & 0.450 & 606\,204\\
+zeta zeros 1 to 1200 & 0.145 & 0.617 & 1\,199\\
+unitary ensemble (sampled; reference $0.180$, $0.5996$) & 0.179 & 0.600 & 119\,600\\
+orthogonal ensemble (sampled; reference $0.286$, $0.5307$) & 0.287 & 0.531 & 119\,600\\
+Poisson & 1 & 0.386 & exact\\
+\bottomrule
+\end{tabular}
+\caption{Spacing statistics. Rungs are unfolded by their density $\e^x/x$ in $x=\log q$; their variance rises
+with height towards the Poisson value 1 (expected under the Hardy--Littlewood conjecture~\cite{Gallagher76}).
+The first 1200 zeros are more rigid than the unitary limit, the known effect of low height
+(Table~\ref{tab:r}). Ensemble rows: 400 matrices of size 600, central half, sampled for this revision; an
+earlier run with 60 matrices and a moving-average unfolding gave $0.184$, $0.593$ and $0.283$, $0.537$. \NUM}
+\label{tab:forces-stats}
+\end{table}
+
+\paragraph{(F2) ``A dimensionless number at the limiting temperature is shared.''} Tests. (a) Ratios. The
+free string has $T_H/\sqrt\sigma=\sqrt{3/\pi d}$ for $d$ transverse directions: $0.691$ ($D=4$), $0.199$
+($D=26$); hadron fits give $0.33$ to $0.80$. The primon gas has one scale only, $T_H=1$, and no counterpart
+of $\sigma$ \NOC; its dimensionless numbers are the lowest excitation over $T_H$, $\log2=0.6931$, and the
+constant $-\gE$. Hadrons: $m_\pi/T_H=0.80$ for $T_H=174$~MeV ($0.41$ to $0.99$ over the range of the fits;
+$0.89$ with the crossover temperature in place of $T_H$). No match. One near-coincidence is recorded so that it
+is not found again and taken for a result: $\sqrt{3/2\pi}=0.69099$ and $\log2=0.69315$ differ by $0.31\,\%$;
+they are different quantities (temperature over root tension; gap over temperature) and they are not equal.
+(b) The constant beside the pole. For the relativistic gas with Hagedorn's density and $v=\beta/\beta_H-1$,
+\begin{equation}\label{eq:forces-U}
+\beta_HU=k\Bigl[\frac1v-\frac{27}8\log v+C+o(1)\Bigr],\qquad k=Vc\Bigl(\frac{T_H}{2\pi}\Bigr)^{3/2},
+\end{equation}
+\IDN\ for the coefficient $\tfrac{27}8=\tfrac{15}8+\tfrac32$ (confirmed numerically: the bracket minus the
+first two terms is constant to $10^{-4}$ between $v=10^{-5}$ and $10^{-6}$). \NUM\ $C=-10.06$ for the central
+fit, $-10.45$ with masses from $m_\pi$, $-12.54$ for $T_H=141$~MeV, $+3.49$ for $m_0=T_H$. The primon gas has
+$U=1/v-\gE+O(v)$ (Proposition~\ref{prop:lim}). Fails on three counts: the hadron gas has a logarithmic term
+and the primon gas has none, because $\zeta$ is meromorphic at 1; $C$ ranges from $-12.5$ to $+3.5$ with the
+fit and nothing selects $-0.577$; the residue $k$ is proportional to the volume ($k=1$ at $V=10.4$~fm$^3$
+\EST) and the primon residue is 1. This closes, for the hadron gas, the comparison left open in
+Section~\ref{sec:lim-phys}; the compact string gas at one radius is a different computation and remains open.
+
+\paragraph{(F3) ``A string quantity gives the bridge thickness of a nucleus.''} (a) T-duality radius: the
+thickness is conjugate to $\log(R^2/\alpha')$ (Proposition~\ref{fs:prop:twoarms}); a nucleus has no compact
+direction and no winding states. Not testable \NOC. (b) Intercept: \ANA, because the identity
+behind~\eqref{eq:forces-thick} needs intercept 1 and the formula is carried over to another trajectory. With
+it the $\rho$ trajectory has thickness $0.93$ at $s=0$, $1.48$ at $s=m_\rho^2$, $0$ at $s=-1.01$~GeV$^2$. These are numbers
+for a hadronic channel on the zero-energy locus; a nucleus is not a point of a Regge trajectory. Fails to
+give a nuclear number. (c) Width over spacing: $\im\alpha=\alpha'M\Gamma$ is $0.105$ ($\rho$), $0.129$
+($a_2$), $0.25$ ($\rho_3$), $0.58$ ($a_4$) (the $a_4$ width, $324$~MeV, confirmed by a search of 1 December
+2026; those of $a_2$ and $\rho_3$ from memory), against
+$\Gamma_\gamma/D_0=1.2\times10^{-3}$ for \U{239} and $\kappa=(a/\pi)\log(t/2\pi)$ for the model. \ANA: the
+overlap rises with excitation in all three. It breaks at the law of the rise (a rise with $M^2$, four points;
+$\e^{2\sqrt{a_{\rm LD}U}}$; logarithmic), and no number transfers.
+
+\paragraph{(F4) ``The level densities follow one law.''} Table~\ref{tab:forces-growth}. \IDN\ (idealised)
+for nucleus and string in the level variable, as above. \ANA\ for the exponent only: hadrons and strings in
+the mass variable, the integers and the rungs all have entropy linear in the energy. Fails for the zeros,
+which match no exponential law: the local exponent $\dd\log N/\dd\log T$ is $1.52$, $1.16$, $1.09$, $1.04$ at
+$T=10^2$, $10^4$, $10^6$, $10^{12}$. The counting function of the zeros is on the side of the bridge (the
+gamma factor), not on the side of a level density (Section~\ref{sec:density}).
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{llll}
+\toprule
+system & $\log$(number of states below $E$) & power of $E$ & label\\
+\midrule
+nucleus, Fermi gas & $2\sqrt{a_{\rm LD}U}$ & $\tfrac12$ & \CLA\\
+string, in the level number $n$ & $4\pi\sqrt n$ (24 oscillators); $2\pi\sqrt{n/6}$ (one) & $\tfrac12$ & \THM\\
+string or hadrons, in the mass & $4\pi\sqrt{\alpha'}M$; $M/T_H$ & 1 & \THM; \CLA\\
+integers (primon gas) & $E$ & 1 & \THM\\
+prime-power rungs & $E-\log E$ & 1 & \THM\\
+zeta zeros & $\log\bigl(\tfrac T{2\pi}\log\tfrac T{2\pi\e}\bigr)$ & 0 (logarithm) & \THM\\
+black hole (formal count) & $4\pi GM^2/\hbar c$ & 2 & \CLA\\
+\bottomrule
+\end{tabular}
+\caption{Growth of the number of states. The nucleus has power $\tfrac12$ because its energy is linear in the
+level number, while the mass of a string is the square root of its level number.}
+\label{tab:forces-growth}
+\end{table}
+
+\paragraph{(F5) ``The $\rho$ trajectory is the prime gas without the prime 2.''} \IDN\ For
+$M_n^2=(n-\alpha_0)/\alpha'$, $\sum_n(\alpha'M_n^2)^{-s}$ is the Hurwitz zeta function $\zeta(s,1-\alpha_0)$;
+at $\alpha_0=\tfrac12$ it is $(2^s-1)\zeta(s)$ (checked to $10^{-40}$), the ladder of odd integers. Test:
+intercept exactly $\tfrac12$. The fits give $0.427$ and $0.466$. Fails as an exact statement. As an
+approximate one it has no dynamical content: writing a level number as a product of primes is a relabelling,
+and no hadronic process factorises a state of level 6 into states of levels 2 and 3. \NOC\ for the primes as
+hadronic objects, in agreement with the earlier finding for the nucleus.
+
+\subsection{Summary of the section}\label{sec:forces-summary}
+
+\begin{enumerate}
+\item The forces give the nucleus a self-adjoint Hamiltonian, and with it the losslessness that the two-rail
+ system is asked to have. The model has no counterpart of the forces \NOC. The chain from the forces ends at
+ the function class; the bridge thickness is uniform absorption and not the width of a level in one channel
+ (Section~\ref{sec:sykopen-reading}).
+\item Exact \IDN\ (the identities for the real and the $p$-adic amplitude, the Euler product and the expansion
+ in $\zeta(k)$ are classical; what is added here is their reading in the variables of the model): the real
+ four-point amplitude is the product of the reciprocals of three bridge factors \eqref{eq:forces-three}; one channel of the $p$-adic amplitude is the geometric series over the rungs of $p$
+ \eqref{eq:forces-padic}; their weighted sum over primes is $-\zeta'/\zeta$ for $\re a>1$
+ \eqref{eq:forces-sum}; thickness is $\tfrac12$ plus the Regge variable on the zero-energy locus, for
+ intercept 1 \eqref{eq:forces-thick}; the expansion coefficients are $\zeta(k)$ \eqref{eq:forces-zetak}; the Bethe count
+ is a partition count.
+\item No prediction for nuclei from the ladder through strings survived its test: (F1), (F2), (F3b), (F3c),
+ (F5) fail, (F3a) is not testable, and (F4) holds only as an identity of an idealised count that does not
+ involve the zeros.
+\end{enumerate}
+Limits: the mass and width of $a_2$ and the width of $\rho_3$ are from memory (the masses of $a_4$, $\rho_5$,
+$a_6$ and the width of $a_4$ were confirmed by a search of 1 December 2026; the script uses a width of
+$400$~MeV for $\rho_5$ where the listing has $260\pm70$~MeV, a number that enters no statement of this
+section); the constant of the compact string gas was not computed; references flagged [U] were not re-read.

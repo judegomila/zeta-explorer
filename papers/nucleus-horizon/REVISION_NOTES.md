@@ -465,3 +465,325 @@ label; widest overfull box 8.8 pt (the earlier one). No build by-products are le
 - The licence file of the TALYS repository was not re-read; Odlyzko's page carries no licence statement.
 - 90 MB of result files is large for a source repository; `scripts/README.md` (Size) names the groups of
   intermediate arrays that could be dropped and regenerated.
+
+## 2026-12-01: Sections 15 to 17 added (forces and strings; surface tension; Hawking radiation, interior, statistics)
+
+Written by an AI system (Claude) from four working notes of 30 November and 1 December 2026 (strings and forces;
+surface tension; Hawking radiation and the horizon; statistics). No person has checked the new sections. Nothing
+was committed.
+
+### Brought in from the released version 2
+
+Before the additions, this folder was brought to the text of version 2 of 1 December 2026 (the released copy):
+`main.tex` (date line and PDF fields), `sec_a.tex` (Section 1.5: the sentence on the certification of the Lean 4
+proof as a formal statement and proof on 21 November 2026, with no human referee report published),
+`v2_record.tex`, `v2_related.tex`, `v2_verification.tex` (Section 1.6), `From_Nucleus_To_Horizon.tex` and
+`From_Nucleus_To_Horizon.pdf`. The author line and the status wording are those of version 2 and were not edited.
+The date line and the PDF title now read "Draft of 1 December 2026 after version 2"; the draft is not a released
+version and has no version number.
+
+### New files
+
+- `sec_l_forces.tex`: Section 15, "Forces in the nucleus, strings, and the ladder". Plain account of what holds
+  U-238 together (3748.5 - 683.6 - 971.1 - 290.4 + 0.7 = 1804.2 MeV against 1801.69 MeV); the chain forces ->
+  Hamiltonian -> levels -> one open channel -> flux conservation -> R-function -> two-rail system, with the
+  statement that the forces explain losslessness for the nucleus while for zeta losslessness is the statement
+  to be proved. Flux tube, Regge trajectories, Veneziano amplitude, limiting temperature, holographic models
+  (established physics). Exact statements: the crossing-symmetric Veneziano amplitude as three bridge factors;
+  one channel of the p-adic amplitude as the geometric series over the rungs of p; thickness = 1/2 + Regge
+  variable on the zero-energy locus; zeta(k) in the expansion; Bethe count = partition count. Five candidate
+  connections (F1) to (F5), stated as speculation and tested: none survived.
+- `sec_m_surface.tex`: Section 16, "Surface tension". The earlier work (imp-142, imp-143 of 4 April 2026;
+  imp-138, imp-147, imp-914, imp-2323, the route map of 19 June 2026, imp-2673, imp-2696, imp-2859, imp-34813,
+  imp-34790) with a recomputation of each claim: the 2 pi per zero is the argument principle; the absolute-value
+  form, the Laplacian "blow-up", the free-energy minimum and the ground-state claim for the functional H are
+  not reproduced or false as stated; the bubble-radius ratio 0.99 is not reproduced (0.75). Nuclear surface
+  tension (0.98 to 1.08 MeV/fm^2). Five candidates for a surface energy of the two-rail system, all without
+  counterpart; Proposition 16.1 (the main term of N(2T) is the cusp term of the Weyl law of the modular
+  surface). Two speculations with tests not run, (M1) and (M2).
+- `sec_n_hawking.tex`: Section 17, "Hawking radiation, the interior, and black-hole statistics", organised by
+  seven questions, each answered in one labelled paragraph before the detail. One speculation with a test, (N1),
+  negative for SYK at N = 30 and 32.
+- `figs/stat_fig1_spacing_ratio.png`, `figs/stat_fig3_number_variance.png` (Figures 13 and 14).
+- `scripts/sec_l_forces/` (7 scripts), `scripts/sec_m_surface/` (3), `scripts/sec_n_hawking/` (15), with
+  `data/sec_l_forces/` (7 files), `data/sec_m_surface/` (2), `data/sec_n_hawking/` (47): 25 scripts and 56 data
+  files, 1.2 MB. Absolute paths, the address of the server and the name of its job launcher were removed; inputs
+  are located relative to the script or passed as an argument. `scripts/README.md` has a table of directory
+  against section number and one block per new section.
+
+### Changed files
+
+- `main.tex`: three `\input` lines after `sec_k_path`; one paragraph added to the abstract (items 8 to 10); the
+  count of tests 61 -> 84; date line and PDF title as stated above.
+- `sec_a.tex`: one paragraph in Section 1.1 on the three new sections; items 16 to 18 in the summary of findings;
+  the list of labels and the note on bibliographic flags name the new sections.
+- `sec_c.tex`: rows P62 to P84 in the table of tests (7 + 7 + 9) and the paragraph after it; one paragraph in
+  "What was not done".
+- `sec_d.tex`: rows 55 to 74 in the full dictionary (7 + 5 + 8); one paragraph in "Data provenance".
+- `refs.tex`: 40 entries in a separate block at the end ("Entries added on 1 December 2026"), no duplicate key;
+  works already in the bibliography are cited under their existing keys.
+- `scripts/README.md`: as above.
+
+### Section numbers
+
+The new sections are 15, 16, 17. The former Sections 15 (limiting temperature), 16 (fluid) and 17 (strings) are
+now 18, 19 and 20; all cross-references in the text are symbolic and follow. The script directories
+`s15_limiting`, `s16_fluid`, `s17_strings` were not renamed (the mapping is in `scripts/README.md`). Table and
+figure numbers after Section 14 moved: the new tables are 21, 22, 24 to 29 and the new figures 13 and 14.
+
+### Differences between the working notes, and how they were settled
+
+- Spacing variance and spacing ratio of the Gaussian ensembles: one note had 0.184 and 0.593 (unitary) and 0.283
+  and 0.537 (orthogonal) from 60 matrices with a moving-average unfolding and quoted 0.178 as the unitary limit
+  (that is the Wigner surmise); another had 0.180, 0.5996 and 0.286, 0.5307. Recomputed with 400 matrices of size
+  600 (`sec_l_forces/crosscheck.py`): 0.179, 0.600 and 0.287, 0.531. Table 21 uses the recomputed values and
+  quotes the reference values 0.180, 0.5996, 0.286, 0.5307.
+- Error of the U-238 spacing ratio in 0 to 2.5 keV: one note quoted 0.020; the paper's value 0.029 is kept.
+- Pairing: one note used 12/sqrt(A) = 0.78 MeV for the gap; the mass formula of the paper has 11.18/sqrt(A) =
+  0.72 MeV. Both are stated in Section 15.1.
+- Fissility of U-238: 0.710 with the coefficients of the paper, 0.711 with (Z^2/A)/50 in Table 9, 0.770 with the
+  Myers-Swiatecki surface energy; Section 16.2 states which is which.
+- Planck transform in the strip: recomputed at 30 digits (residual 2e-28; 1.2e-28 at the first zero); the note's
+  values (1.9e-18, 1.8e-19) were from a quadrature of lower accuracy. The paper quotes the recomputation.
+- One note stated that all SYK spectra are reproducible from the seeds in the driver script. The driver holds
+  the seeds for N = 30, 32 and the controls only; the paper and the README say so.
+
+### Checks of 1 December 2026
+
+- `crosscheck.py`: liquid-drop terms of U-238 and surface modes (1.27, 3.58, 6.18 MeV), one point of the
+  three-bridge identity (2e-31), flux 6.283185307179586, C_4 = 5.29665707, N_eff limits 11.4607, 43.176, 447.73,
+  V(1/2) = 0.402605, Bethe ratios 1.145, 1.046, 1.014, psi''(1/2) + 14 zeta(3) = 3e-30, one-solar-mass mode
+  frequencies (1412 Hz, 6219 Hz, 51.19 microseconds).
+- Run from the repository copy with identical output: `s06_regge`, `s02_veneziano`, `q5_qnm`, `q1_identities`,
+  `q3_pairing`, `nuclei_stats`.
+- References: 9 records confirmed by web search on 1 December 2026 (Veneziano 1968; Sakai-Sugimoto 2005;
+  Hashimoto-Sakai-Sugimoto, arXiv record; Bohr-Mottelson-Pines 1958; Hartnoll-Herzog-Horowitz 2008; Penington
+  2020; Jia-Verbaarschot 2020 and You-Ludwig-Xu 2017; Rudnick 2005); the search for Witten 1979 returned no
+  record and the entry is flagged [U]. The other new entries carry the flags of the notes (30 November 2026).
+
+### Build
+
+`latexmk -pdf -outdir=<temporary directory> main.tex`; PDF copied in place.
+`nucleus-horizon-twin-ladder.pdf`: 134 pages (108 in version 2, 106 in version 1). No undefined reference or
+citation, no multiply defined label; widest overfull box 8.8 pt (the earlier one). No build by-products are left
+in the directory.
+
+### Not done
+
+- `From_Nucleus_To_Horizon.pdf` is the released version 2 (24 pages) and was not rebuilt against this draft; a
+  trial build against the draft's label file compiles (26 pages, no undefined reference) and then shows the
+  draft's numbers 18 to 20 for the former Sections 15 to 17.
+- Not rerun from the repository copy: `s01_adelic`, `s03_spacings`, `s04_hagedorn`, `s05_growth`, `st_compute`,
+  `st_compute2`, `q4_neff`, `q26_lossless_interior`, `zeros_longrange`, `syk_stats`, `make_figs`, the SYK runs.
+- Tests (M1), (M2) not run; the constant of the compact string gas not computed; SYK widths in a channel not
+  computed; no horizon model other than SYK with four-fermion couplings examined for (N1).
+- Meson masses and widths other than rho(770) and rho_3(1690), and the formulas marked "from memory" in
+  Sections 15 to 17, were not verified.
+- The seeds of the SYK runs for N = 20 to 28 were not recorded.
+- The public copy of the paper was not changed.
+
+---
+
+## Revision of 2 December 2026 (2026-12-02): Section 18 added; the reading of the bridge thickness corrected
+
+Made by an AI system (Claude). No person has checked it. Nothing in this revision is evidence for or against the
+Riemann Hypothesis; no identity, theorem, equivalence or number of the earlier sections was changed.
+
+### What was done
+
+- New Section 18, `sec_o_syk_open.tex` ("One open channel in the SYK model against the two-rail system"), placed
+  after `sec_n_hawking.tex`. Its Sections 18.1 to 18.4 and 18.6 are the text and tables of the study of
+  1 December 2026 (a working note of the author, not published), with the numbers unchanged. Section 18.5 ("The
+  reading of the bridge thickness") was written for the paper.
+- The framing that the study overturns was corrected in every place found (list below). What is unchanged: the
+  function class. `m_a` is a one-channel R-function and `S_a` its Cayley transform, with the exact algebra of
+  one-channel R-matrix theory. What changed: the physical reading of the bridge thickness. In a system with one
+  open channel a width is a property of each level (its coupling to the channel) and fluctuates; in the two-rail
+  system the common shift `a` is uniform absorption: the unshifted function `R_zeta = -Xi'/Xi` read at complex
+  energy `t + ia`, with `tau_a(t) = 2 Im R_zeta(t + ia)`; equivalently `diag(g_n) - ia`; equivalently infinitely many
+  weak channels. Both descriptions are the same function: an R-function read off the real axis has `|S| < 1` there
+  (absorption), and "passive on the shifted line" is condition (T), so the passivity theorems (Theorems A to D) are
+  as before. The nuclear counterpart of `a` is the radiative width in the Reich-Moore denominators
+  (`a <-> Gamma_gamma/2`, labelled ANALOGY), not the neutron width.
+- Abstract, summary of findings (item 19 new; items 1, 5, 16 changed), table of tests (P85 to P91 new; P5 changed;
+  84 -> 91 rows) and dictionary (rows 75 to 79 new; rows 4, 5, 8, 9, 24, 25, 55, 68, 71, 72 changed; 74 -> 79 rows)
+  updated.
+- Bibliography: seven entries moved from the commented block at the end of the study's TeX file into `refs.tex`
+  (FyodorovSommers97, GoparMelloButtiker96, LSSS95, Lyuboshitz77, SavinFyodorovSommers01, Simonius74,
+  SokolovZelevinsky89), with the flags of the study. None of the seven was already present under another key. The
+  other works cited by the section (Moldauer67, MahauxWeidenmuller, VWZ, Wigner55, Smith60, Atas, GGV16,
+  JiaVerbaarschot) were already in the list.
+- Figures: the six `sykopen_fig*.png` files of the study copied into `figs/`; Section 18 uses two (Figures 15, 16).
+- Scripts and data: `scripts/sec_o_syk_open/` (12 files) and `data/sec_o_syk_open/` (22 files), with the table of
+  `scripts/README.md` extended. Changes to the copies are listed there: output paths; `queue.sh` takes the ssh
+  destination, the working directory and the job wrapper from environment variables; the timing line with a local
+  path removed from `zeta_side.log`; one file renamed `units_and_store.txt`. The copies contain no
+  absolute local path, machine name, address or user-and-host string (checked by search).
+- `ANSWERS_2026-12-01.md`: a note of correction appended (the answer of 1 December on the forces read "one lossless
+  channel" without the distinction made here).
+- Author line and status wording (the footnote of the title, "not released") unchanged. The date line and the PDF
+  title field now say "Draft of 2 December 2026 after version 2" and name Section 18 and the correction.
+
+### Changed passages, in the order of the files (before and after, one line each)
+
+"..." marks text left out; formulas are written in plain text.
+
+1. `main.tex`, PDF title field. Before: Draft of 1 December 2026 after version 2 After: Draft of 2 December 2026 after version 2
+2. `main.tex`, date line. Before: Draft of 1 December 2026 ...: Sections 15-17 added ... (not released; ... applied to these three sections) After: Draft of 2 December 2026 ...: Sections 15-17 (1 December) and Section 18 (2 December) added ..., and the reading of the bridge thickness corrected (not released; ... applied to Sections 15-17)
+3. `main.tex`, abstract, paragraph 2 (definition of the objects). Before: ... and the bridge kernel K_a is a stored-energy form. At a given a ... After: ... stored-energy form. These are identities of function class. The thickness a is not a width of the one-channel kind ...: it is the same absorption on every level, the unshifted function read at complex energy t + ia. At a given a ...
+4. `main.tex`, abstract, paragraph 3 (nucleus). Before: shares the function class and the algebra ... in the elastic one-channel idealisation, and nothing else; the measured ... After: ... and nothing else: in a system with one channel the width of a level is its coupling to the channel and fluctuates ..., whereas the common width 2a is uniform absorption, whose nuclear counterpart is the radiative width and not the neutron width; the measured ...
+5. `main.tex`, abstract, item (8). Before: ... the losslessness is the statement to be proved, and the forces have no counterpart. After: ... and the forces have no counterpart; the chain ends at the function class, and the width that a level has in that channel is not the counterpart of the bridge thickness (item 11).
+6. `main.tex`, abstract, new paragraph (11) before the closing paragraph. Before: (no paragraph on Section 18) After: new paragraph (11): SYK with one and with M channels; one channel differs (Porter-Thomas, Fyodorov-Sommers); two-rail system = limit M to infinity = uniform absorption; 3 % for kappa <= 0.34, 0.93 to 0.61 for kappa = 0.6 to 4; function class unchanged, thickness read as uniform absorption
+7. `main.tex`, abstract, count of tests. Before: records 84 tests and comparisons (12 ... and 72 from the later ones) After: records 91 tests and comparisons (12 ... and 79 from the later ones)
+8. `main.tex`, list of input files. Before: \input{sec_n_hawking} After: \input{sec_n_hawking} \input{sec_o_syk_open}
+9. `sec_a.tex`, Section 1.1, part (i) of the answer. Before: ... The model is this reading; it is defined from xi and adds no input to it. After: ... adds no input to it. "One-channel" names the function class (S_a is a scalar). It does not mean that the width of each resonance is the coupling of its level to one channel: the shift a is the same absorption on every level.
+10. `sec_a.tex`, Section 1.1, paragraph on the sections added later. Before: (no paragraph on Section 18) After: new paragraph: Section 18 added on 2 December 2026; function class unchanged; the bridge thickness is uniform absorption, not the width a level has through its coupling to one channel
+11. `sec_a.tex`, Section 1.3, paragraph "The two-rail system". Before: ... S_a is the object compared with an S-matrix. For a >= 1/2 ... After: ... compared with an S-matrix. The comparison is one of function class; the common width 2a of the resonances of S_a is uniform absorption and not a coupling of each level to a channel. For a >= 1/2 ...
+12. `sec_a.tex`, Section 1.4 (summary of findings), item 1. Before: item 1 ends: ... (stored energy) (Section 4). After: item 1 adds: This is a statement of function class. The thickness a is not the width that a level has through its coupling to one channel: it is uniform absorption, tau_a(t) = 2 Im R_zeta(t + ia).
+13. `sec_a.tex`, Section 1.4, item 5. Before: differ in symmetry class, in width statistics, in level density law and in transmission coefficient; they share ... After: differ in symmetry class, in width statistics, in level density law, in transmission coefficient and in the way the continuum is coupled (one channel with a random vector against the same absorption on every level); they share ...
+14. `sec_a.tex`, Section 1.4, item 16 (forces). Before: ... the forces have no counterpart. The crossing-symmetric ... After: ... the forces have no counterpart. The chain ends at the function class: the width that a nuclear level has in its one channel is not the counterpart of the bridge thickness (item 19). The crossing-symmetric ...
+15. `sec_a.tex`, Section 1.4, new item 19. Before: (18 items) After: new item 19: SYK with one channel (Porter-Thomas, Fyodorov-Sommers) differs from the two-rail system; M channels: (2/(beta M))(1 - M/n); two-rail system = uniform absorption; 3 % for kappa <= 0.34 and 0.93, 0.89, 0.79, 0.61 for kappa = 0.6 to 4; corrected reading of the thickness
+16. `sec_b.tex`, Section 4.1, after the paragraph "Resonances": new paragraph. Before: (no such paragraph; the text read the common width 2a beside one-channel widths without comment) After: new paragraph: the one-channel objects are an identity of function class; the width 2a is not the coupling of a level to a channel; tau_a(t) = 2 Im R_zeta(t + ia); the bridge thickness is uniform absorption (complex energy t + ia; diag(g_n) - ia; infinitely many weak channels); passivity statements unchanged
+17. `sec_b.tex`, Section 4.4, text under the table of four vocabularies. Before: ... positivity is the statement equivalent to RH. After: ... equivalent to RH. The rows are statements of function class. In the second row "one-channel" describes the class of m_a and S_a; it does not say that the width 2a is the coupling of each level to one channel.
+18. `sec_b.tex`, Section 4.6 (optical model), new closing paragraph. Before: (subsection ended with the falsifier; "black" was read as strong coupling to one channel) After: new paragraph: the thickness is the absorption of the optical model (collision function read at complex energy; tau_a = 2 Im R_zeta(t + ia)); |S| < 1 off the axis is absorption; passive on the shifted line is (T); transmission = Moldauer relation for many weak channels; one-channel coupling is tanh(pi kappa/2) < 1
+19. `sec_b.tex`, Section 4.7 (effective Hamiltonian), sentence on the realisation. Before: ... consistency check of the realisation "real levels plus one decay channel": ... not an independent computation of zeros. After: ... not an independent computation of zeros. The rank-one matrix is one representation of S_a. Another is diag(g_n) - ia, the same width on every level, and that one is the physical reading: in the rank-one form e_n and w_n are tied to each other by the common width; an independent channel vector gives fluctuating widths.
+20. `sec_b.tex`, Figure 4 (effective Hamiltonian), caption. Before: Left: eigenvalues of H_eff = diag(e_n) - i v v^T against g_n - ia. Right: ... After: Left: ... against g_n - ia (a one-channel representation of S_a; the common depth a is uniform absorption). Right: ...
+21. `sec_b.tex`, Section 5.2, paragraph "The idealisation", fourth item. Before: ... Its counterpart on the zeta side is S_a read on a horizontal line Im z = c > 0 ... ANALOGY. After: ... ANALOGY. The Reich-Moore denominators are the shift E -> E + i Gamma_gamma/2, the same for every level, and Gamma_gamma is a sum over many weak photon channels. The bridge thickness is a shift of this kind, a <-> Gamma_gamma/2 (ANALOGY).
+22. `sec_b.tex`, Section 5.2, the correspondence (after the display for R_zeta). Before: (the correspondence listed R <-> m_a, gamma^2 <-> w_n, U <-> S_a and the causality bound; the width 2a was left to be read as a one-channel width) After: new paragraph: the width of a resonance is not in this list; Gamma_lambda = 2 P gamma_lambda^2 is the coupling of a level to the channel; 2a is the shift of R_zeta to Im z = a, the same for every level; nuclear counterpart Gamma_gamma/2, not the neutron width
+23. `sec_b.tex`, Section 5.2, "Where the correspondence breaks", item (d). Before: (d) The nucleus has many channels; the two-rail system has one, so the symmetry of the S-matrix is empty. After: (d) The nucleus has many channels; S_a is a scalar, so the symmetry of the S-matrix is empty. The scalar is a determinant: ... the same absorption on every level (limit of infinitely many weak channels), not one channel to which each level is coupled with a strength of its own.
+24. `sec_b.tex`, Section 5.2, "Where the correspondence breaks", item (f), last sentence. Before: ... the two-rail system is strongly coupled at every height above the first few zeros. After: ... the two-rail system absorbs strongly at every height above the first few zeros. This is not strong coupling of the levels to one channel: T = 1 - exp(-2 pi kappa) is the summed transmission of the weak channels of uniform absorption; the one-channel coupling tanh(pi kappa/2) stays below 1.
+25. `sec_b.tex`, Table 4 (reduced widths), caption. Before: ... The nuclear widths are elastic partial widths from a Reich-Moore fit. After: ... Reich-Moore fit. The w_n are the residues of m_a in its one-channel form; they are not couplings of independent levels to a channel, and their regularity follows from the common width 2a.
+26. `sec_b.tex`, Section 5.4, paragraph after the variance formula. Before: The widths are deterministic arithmetic functions of position: the nuclear channel vector is random relative to the eigenvectors, the ladder's is fixed by the primes. After: The widths are deterministic arithmetic functions of position. The earlier wording ... is corrected: the w_n are not couplings of independent levels to a channel; their near-uniformity follows from the common width 2a (SYK levels with equal widths: 7e-5 to 0.016 against 4e-5 to 0.015). The difference from the nucleus is in the way the continuum is coupled.
+27. `sec_c.tex`, Section 8.2, item on the reduced widths. Before: ... values of an arithmetic function with small mean-square fluctuation V(a). After: ... V(a). The regularity is that of any spectrum whose resonances all have the same width: it reflects uniform absorption, not a property of the zeros and not a channel vector fixed by the primes.
+28. `sec_c.tex`, Section 8.2, item on "black". Before: ... the ratio of width to spacing grows as (a/pi) log(t/2 pi). After: ... grows as (a/pi) log(t/2 pi); the absorption is the same on every level and is not the coupling of the levels to one channel.
+29. `sec_c.tex`, Table 6 (candidate realisations), row "Compound nucleus". Before: ... wrong density law, random instead of arithmetic widths, many channels ... After: ... wrong density law, widths that fluctuate from level to level (one channel with a random vector) instead of one common width (uniform absorption), many channels ...
+30. `sec_c.tex`, Section 8.4, text above the table of tests: range of rows. Before: Rows P13 to P84 list the tests After: Rows P13 to P91 list the tests
+31. `sec_c.tex`, Section 8.4, table of tests, row P5. Before: P5 outcome: Confirmed as a consistency check: 649 zeros, worst error 1.6e-6. After: P5 outcome adds: The one-channel H_eff is a representation of S_a; the common width is uniform absorption, not a coupling of each level to the channel.
+32. `sec_c.tex`, Section 8.4, table of tests, new rows P85 to P91. Before: (table ended at P84) After: new rows P85 to P91: theorems checked on SYK; reduced widths (differs); widths of one channel (differs); M channels and the limit; equal widths on SYK levels (agrees for kappa <= 0.34, 0.93 to 0.61 above); map g = tanh(pi kappa/2M); long range (differs)
+33. `sec_c.tex`, Section 8.4, text below the table of tests: count of rows. Before: The table has 84 rows: 12 from ... After: The table has 91 rows. Seven (P85 to P91) are from Section 18, added on 2 December 2026: ... Of the other 84, 12 are from ...
+34. `sec_c.tex`, Section 9 (open questions), item 5. Before: ... For a = 1/2 the modular surface is such a system; for a > 1 Suzuki's formula gives one. After: ... gives one. By Section 18 such a system is not a generic system with one channel: all its resonances have the same width, which a chaotic system with one open channel has at no coupling ... The physical reading of S_a is uniform absorption on the levels g_n.
+35. `sec_c.tex`, Section 9 (open questions), item 14. Before: ... the two-rail object is one-channel and carries no symmetry-class information. After: ... the two-rail object is a scalar function (one-channel as a function class) and carries no symmetry-class information.
+36. `sec_c.tex`, Section 10 (what was not done), paragraph on Sections 15 to 17. Before: Not done: ... widths of the SYK model in a channel; ... After: Not done: ... widths of the SYK model in a channel (computed since: Section 18); ...
+37. `sec_c.tex`, Section 10 (what was not done), new paragraph on Section 18. Before: (no paragraph on Section 18) After: new paragraph: Section 18 added on 2 December 2026; the reading of the bridge thickness corrected in the sections listed; no identity, theorem or number changed; what was not done; tests 84 -> 91 rows, dictionary 74 -> 79 rows
+38. `sec_d.tex`, Appendix A (data provenance), new paragraph on Section 18. Before: (no paragraph on Section 18) After: new paragraph: provenance of the SYK runs with channels (one graphics processor, 16 jobs, 3.6 hours, seeds 1000 + N), the zeros used, and the script and data directories
+39. `sec_d.tex`, Appendix C (dictionary), introduction. Before: Rows 55 to 74 were added on 1 December 2026 ..., with the same conventions. After: ... with the same conventions. Rows 75 to 79 were added on 2 December 2026 for Section 18; row 75 is the corrected reading of the bridge thickness, and rows 4, 5, 8, 9, 24, 25, 55, 68, 71 and 72 were changed with it (the function class of row 2 is unchanged).
+40. `sec_d.tex`, Dictionary, row 4 (resonance poles), last column. Before: Ladder widths all equal; nuclear widths random; ... After: Ladder widths all equal; nuclear neutron widths random. The common width is uniform absorption, not the coupling of each level to a channel (row 75); ...
+41. `sec_d.tex`, Dictionary, row 5 (reduced widths), last column. Before: The nuclear channel vector is random relative to the eigenvectors; the ladder's is fixed by the primes After: The nuclear channel vector is random relative to the eigenvectors. The ladder's w_n are not couplings of independent levels to a channel: their uniformity follows from the common width (rows 75, 78)
+42. `sec_d.tex`, Dictionary, row 8 (effective Hamiltonian). Before: ... one channel; eigenvalues g_n - ia to 1.6e-6 | ... | The ladder's H_eff is assembled from xi itself After: ... to 1.6e-6. The same poles from diag(g_n) - ia (row 75) | ... | ... assembled from xi itself. The rank-one form is a representation of S_a; it does not say that each level is coupled to one channel with a strength of its own
+43. `sec_d.tex`, Dictionary, row 9 (optical model), last column. Before: The ladder tends to complete absorption; the nucleus is weakly coupled to its neutron channel at these energies After: ... at these energies. The ladder's transmission is the summed transmission of the weak channels of uniform absorption (row 75), not that of one strongly coupled channel
+44. `sec_d.tex`, Dictionary, row 24 (overlapping resonances), last column. Before: ... one channel, equal widths; overlap grows logarithmically, not exponentially After: ... a scalar S_a with equal widths, which is uniform absorption and not one channel (row 75); overlap grows logarithmically, not exponentially
+45. `sec_d.tex`, Dictionary, row 25 ("fluid"), second column. Before: ... a nearly black one-channel absorber After: ... a nearly black absorber, the same absorption on every level (row 75)
+46. `sec_d.tex`, Dictionary, row 55 (forces), last column. Before: ... for the ladder nothing does After: ... for the ladder nothing does. The chain from the forces ends at the function class: the width of a level in the one nuclear channel is not the counterpart of the thickness (row 75)
+47. `sec_d.tex`, Dictionary, row 68 (losslessness). Before: |S_a| = 1 on the real axis; |S_a| < 1 on Im z = h > 0 After: |S_a| = 1 on the real axis; |S_a| < 1 on Im z = h > 0; the thickness a is itself a shift of this kind, applied to R_zeta (row 75)
+48. `sec_d.tex`, Dictionary, row 68, last column. Before: ... one channel and no entropy against e^S states After: ... a scalar function and no entropy against e^S states
+49. `sec_d.tex`, Dictionary, row 71 (compound levels and widths), second column. Before: Poles g_n - ia: many real parts, one width After: Poles g_n - ia: many real parts, one width (uniform absorption, row 75)
+50. `sec_d.tex`, Dictionary, row 72 (interior), last column. Before: ... one channel, no entangled state After: ... a scalar S_a, no entangled state
+51. `sec_d.tex`, Dictionary, new rows 75 to 79. Before: (dictionary ended at row 74; no row stated what the bridge thickness is physically) After: new rows 75 to 79; row 75 (corrected reading): bridge thickness a is not a coupling of each level to one channel but uniform absorption, R_zeta read at complex energy t + ia; nuclear counterpart Gamma_gamma/2, not the neutron width
+52. `sec_g_heavy.tex`, Section 13.5, paragraph "Absorption". Before: ... this is Moldauer's relation with Gamma/D = kappa. At kappa = 1 it is 0.9981. After: ... with Gamma/D = kappa. In that relation 2 pi Gamma/D is the sum of the transmission coefficients of the open channels. A width 2a common to all levels is the limit of infinitely many channels of vanishing transmission with the sum fixed, that is, uniform absorption; it is not one channel of transmission 1 - exp(-2 pi kappa). At kappa = 1 it is 0.9981.
+53. `sec_g_heavy.tex`, Section 13.5, paragraph "Verdict", item (iii). Before: (iii) There is one channel and all widths are equal; there is no Porter-Thomas law. After: (iii) S_a is a scalar and all widths are equal; there is no Porter-Thomas law. Equal widths are not what one open channel gives: ... relative variance at least 2/nu at every coupling, and equal widths are the limit of infinitely many weak channels, uniform absorption.
+54. `sec_g_heavy.tex`, Table 13 (three systems in the limit of large size), row "what fluid means". Before: ... a nearly black one-channel absorber; no bulk ... After: ... a nearly black absorber with the same absorption on every level; no bulk ...
+55. `sec_k_path.tex`, Table 19 (the physical path against the model path), row 1-2, last column. Before: widths equal against Porter-Thomas; one channel; the measured neutron channel is lossy; ... After: widths equal against Porter-Thomas, that is, uniform absorption against one channel; the measured neutron channel is lossy; ...
+56. `sec_l_forces.tex`, Section 15, opening paragraph. Before: ... and are not reopened. After: ... and are not reopened. One reading in the chain of Section 15.1 was corrected on 2 December 2026: the chain ends at the function class, and the width that a level has through its one channel is not the counterpart of the bridge thickness.
+57. `sec_l_forces.tex`, Section 15.1, chain "from the forces to the object of the comparison", step 6. Before: step 6: ... the positivity of its residues is the statement equivalent to RH, and nothing in steps 1 to 5 supplies it. After: step 6 adds: The identity is one of function class and goes no further. In steps 3 to 5 the width of each level is its coupling to the one channel ... The common width 2a is not such a coupling. It is the same absorption on every level: R_zeta read at complex energy t + ia, or infinitely many weak channels; passive on the shifted line when tau_a > 0.
+58. `sec_l_forces.tex`, Section 15.1, paragraph after the chain. Before: ... and the two-rail system has nothing that plays that part. After: ... plays that part. In particular the short range of the force, which gives the nucleus its one neutron channel (step 3), has no counterpart: the continuum of the two-rail system is coupled to every level in the same way.
+59. `sec_l_forces.tex`, Section 15.5 (summary), item 1. Before: ... The model has no counterpart of the forces. After: ... no counterpart of the forces. The chain from the forces ends at the function class; the bridge thickness is uniform absorption and not the width of a level in one channel.
+60. `sec_n_hawking.tex`, Section 17.2, "Which side the model matches", item (ii). Before: ... a greybody factor exponentially (...). After: ... exponentially (...). The thickness a is itself a shift of this kind, applied to R_zeta: uniform absorption.
+61. `sec_n_hawking.tex`, Section 17.2, item (iii). Before: It breaks because the model has one channel and no entropy, ... After: It breaks because S_a is a scalar function with no entropy, ...
+62. `sec_n_hawking.tex`, Section 17.5, verdict (ii). Before: ... not e^S microstates. After: ... not e^S microstates. A width common to all members is not what a model of a horizon with one decay channel gives: in the light-ring family it is one classical decay rate, in the model uniform absorption.
+63. `sec_n_hawking.tex`, Table 28 (interior against the model), row on the reflections. Before: ... one channel and no entangled state. After: ... a scalar S_a and no entangled state.
+64. `sec_n_hawking.tex`, Section 17.8, limits. Before: ... were not computed. After: ... were not computed in this section (computed since: Section 18).
+65. `sec_n_hawking.tex`, Section 17.8, computations that could be done next, item (a). Before: (a) Open one channel in SYK ... (the comparison of Section 5.4, for a horizon model). After: (a) ... for a horizon model); done, Section 18.
+66. `refs.tex`, note on verification. Before: ... begin with FS. After: ... begin with FS. The seven entries for Section 18 were added on 2 December 2026 at the end of the list, with the flags of the study (searches of 1 December 2026).
+67. `refs.tex`, seven new entries at the end. Before: (seven works not in the list) After: added: FyodorovSommers97, GoparMelloButtiker96, LSSS95, Lyuboshitz77, SavinFyodorovSommers01, Simonius74, SokolovZelevinsky89 (none was already present under another key)
+
+New files: `sec_o_syk_open.tex`; `figs/sykopen_fig1_reduced_widths.png`, `sykopen_fig2_widths_one_channel.png`,
+`sykopen_fig3_time_delay.png`, `sykopen_fig4_many_channels.png`, `sykopen_fig5_autocorrelation.png`,
+`sykopen_fig6_maxima_rigidity.png`; `scripts/sec_o_syk_open/*`; `data/sec_o_syk_open/*`.
+
+### Changes made to the text of the study when it became Section 18
+
+68. Opening sentence. Before: "... the computation proposed at the end of Section 17.7 (statistics) ..." After: "... proposed at the end of Section 17.8 (summary, limits, and computations not done) ...", where the proposal is; the name of the model written out; a sentence added that the outcome corrects one reading of Sections 4, 5, 13 and 15.
+69. Answer paragraph. Before: ends "... more rigid than a unitary-class spectrum." After: adds "The bridge thickness is therefore read as uniform absorption and not as the coupling of each level to one channel (Section 18.5)."
+70. Section 18.3, last sentence. Before: "by (f) one channel gives equal widths only on a picket fence." After: "By (f) equal reduced widths give equal widths on a picket fence. On levels that are not equally spaced, one channel gives equal widths only when the closed levels and the reduced widths are tied to each other as in Table 33, which no vector chosen independently of the levels provides." (The earlier sentence contradicted Table 33 and the two-rail system itself, both of which are one-channel forms with equal widths on levels that are not equally spaced.)
+71. Section 18.4. Before: "The picket on SYK levels has the sine-kernel variance ... within its errors." After: "... within 2 % (+1.3, +1.6, +1.5, 0.0, -1.3 % at kappa = 0.2, 0.34, 1, 2, 4; up to 3 standard errors; its realised overlap is 0.6 % below the nominal kappa)." (0.918 +- 0.004 against 0.906 is 3 standard errors.)
+72. Verdict 3. Before: "... agree with the two-rail system within 3 %, 1 % and 3 % for kappa <= 0.34; for kappa >= 0.6 the two-rail variance is lower by the factor 0.934 to 0.606". After: the same, with "the variance being compared with the sine-kernel value (against the measured row of Table 32 the two-rail variance is lower by 2.6 % at kappa = 0.2 and 4.6 % at kappa = 0.34)" and "lower than the sine-kernel value by the factor 0.934 to 0.606".
+73. New Section 18.5 "The reading of the bridge thickness" (unchanged function class; corrected reading in three equivalent forms; consistency of the two descriptions with the passivity theorems and the optical model; the corrected dictionary row). New heading 18.6 "Limits and falsifiers" over the existing paragraph; labels added to the subsections.
+74. The header comment and the commented bibliography block of the study's file were not carried over (the entries are in `refs.tex`).
+
+### The corrected dictionary row (row 75, as written)
+
+Nucleus: "Width of a level. Neutron width Gamma_(lambda n) = 2 P gamma_lambda^2: the coupling of that level to the one
+neutron channel, a property of the level, Porter-Thomas distributed. Radiative width Gamma_gamma (mean 23.3 meV): a
+sum over many weak photon channels; in the Reich-Moore form it is the shift E -> E + i Gamma_gamma/2 of every level."
+Twin ladder: "Bridge thickness a: not a property of a level and not a coupling of each level to one channel. It is
+uniform absorption: the function R_zeta = -Xi'/Xi = sum 1/(g_n - z) read at complex energy t + ia,
+tau_a(t) = 2 Im R_zeta(t + ia); equivalently S_a = det S for H_eff = diag(g_n) - ia; equivalently the limit M -> infinity
+of weak channels with total transmission 2 pi kappa. |S| < 1 off the real axis is absorption, and 'passive on the
+shifted line' is tau_a > 0 (theorem for a >= 1/2; for all a > 0 equivalent to RH). The one-channel form m_a,
+diag(e_n) - i v v^T (rows 2, 8) is another representation of the same function." Horizon column: "SYK with M
+equivalent channels: relative variance of the widths (2/(beta M))(1 - M/n), zero in the limit; a black hole coupled
+to a bath through a few operators is on the few-channel side." N-T: "IDENTITY of function class (row 2), unchanged.
+ANALOGY a <-> Gamma_gamma/2; the reading 2a <-> Gamma_(lambda n) is withdrawn." T-H: "THEOREM for the limit; NUMERICAL
+OBSERVATION for the approach." Where it breaks: "'Infinitely many channels' is only the displacement of the line by
+a: it restates the definition of S_a and carries no information on the zeros. Photon channels are countable decay
+modes with Gamma_gamma/D of about 1e-3; the fluctuation of Gamma_gamma in the file was not examined."
+
+### Section, table and equation numbers
+
+The new section is 18. The former Sections 18 (limiting temperature), 19 (fluid) and 20 (strings) are now 19, 20
+and 21; all cross-references are symbolic and follow. New tables 30 to 33 and figures 15, 16; new equations (80) to
+(84). The script directories were not renamed (mapping in `scripts/README.md`).
+
+### Build
+
+`latexmk -pdf -outdir=<temporary directory> main.tex`; PDF copied in place.
+`nucleus-horizon-twin-ladder.pdf`: 145 pages (134 in the draft of 1 December 2026). No undefined reference or
+citation, no multiply defined label; widest overfull box 8.8 pt (the earlier one). No build by-products are left
+in the directory.
+
+### Found and not resolved
+
+- `summary.json` of the study (read by `make_figs.py` and `report_numbers.py`) is not among the files of the study,
+  nor are the `one_*.npz` files for N = 16 to 28 and the controls and the `multi_*.npz` files; so the figures and
+  Tables 31 and 32 cannot be regenerated from the repository alone. Not copied from elsewhere.
+- The same three wordings corrected in items 70 to 72 remain in the study's own files (the working note
+  and its TeX section, not published), which were not edited.
+- The formula of Fyodorov and Sommers for one channel is quoted from memory (flag in `refs.tex`); it was not
+  compared with the source.
+- The fluctuation of the radiative width from level to level in the U-238 file was not examined, so
+  `a <-> Gamma_gamma/2` is labelled ANALOGY and carries no number.
+- The standalone copies of earlier sections (not part of this release; for example that of the heavy-nucleus section: "one channel and all widths are equal",
+  "a nearly black one-channel absorber") are dated originals of sections of the paper and were not edited.
+- `From_Nucleus_To_Horizon.pdf` (released version 2, standalone copy of Section 14) was not rebuilt; its row 1-2
+  still reads "widths equal against Porter-Thomas; one channel". Its source inputs `sec_k_path.tex`, which now
+  carries one reference to Section 18.5, and its preface names references to Sections 1 to 13 and 15 to 17 only.
+- Not rerun: any script of Section 18 (the copies compile; `queue.sh` passes a syntax check).
+
+---
+
+## Release as version 3 (3 December 2026)
+
+Made by an AI system (Claude) at the author's request. No person has checked it.
+
+- The text of the draft of 2 December 2026 is released as version 3. Changed for the release: the date line and
+  the PDF title field of `main.tex` ("Version 3, 3 December 2026" in place of "Draft of 2 December 2026 after
+  version 2 ... not released"); a paragraph "Changes since version 2" at the head of Section 1.6
+  (`v2_record.tex`, whose title is now "Versions 2 and 3: ..."); one source comment in `sec_o_syk_open.tex`.
+  No other sentence, formula, number, table or figure of the draft was changed.
+- `v2_related.tex` is the list of version 2 with the correction of 2 December 2026 (entry for Baiying Liu), as
+  already published; the working copy of the draft still had the list before that correction.
+- `nucleus-horizon-twin-ladder.pdf` rebuilt: 145 pages, no undefined reference or citation, no multiply defined
+  label.
+- `From_Nucleus_To_Horizon.pdf` (Section 14 alone) rebuilt, because its source `sec_k_path.tex` changed in the
+  revision of 2 December 2026 (rows 1-2 of the table: "one channel" replaced by the reading as uniform
+  absorption, with a reference to Section 18.5): 26 pages (24 in version 2; the two pages are the longer list
+  of references, which is that of the paper). Version line and preface updated; section, equation, table and
+  figure numbers equal those of the paper (Section 14, equations 65 to 68, Tables 14 to 20, Figures 11, 12).
+- `ANSWERS_2026-12-01.md` and `REFEREE_2026-12-01.md` are released as `ANSWERS.md` and `REFEREE.md`, each with a
+  head note; the status sentence of `ANSWERS.md` was brought to the wording of the verification record.
+- Scripts and data of Sections 15 to 18: released as described at the head of `scripts/README.md`. Not stored:
+  18 run logs, the eleven ENDF/B-VIII.0 extracts (third-party data; fetch command and SHA-256 values given),
+  `data/sec_o_syk_open/zeta_side.npz` (regenerable in 8 s).
+- References to the unpublished working note of the open-channel study were reworded in this file (4 places) and
+  in `scripts/README.md` (2 places); the note itself is not released, and only what was taken into Section 18 is.
+- Not done: no script was rerun for the release; no person has read the new sections.

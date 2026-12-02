@@ -2,7 +2,34 @@
 
 `scripts/` holds the programs that produced the numbers, tables and figures of
 `nucleus-horizon-twin-ladder.pdf` (and of the standalone copy of Section 14, `From_Nucleus_To_Horizon.pdf`).
-`data/` holds the result files they wrote. Both are organised by section of the paper: `sNN_name` is Section NN.
+`data/` holds the result files they wrote. Both are organised by section of the paper. `sNN_name` is Section NN of the 106-page and 108-page versions
+(versions 1 and 2; 29 November and 1 December 2026). In the draft of 1 December 2026 three sections were inserted after Section 14,
+and in the draft of 2 December 2026 a fourth after them; the text of the draft of 2 December 2026 is version 3 of the paper (3 December 2026, 145 pages);
+their directories are named after their source files (`sec_l_forces`, `sec_m_surface`, `sec_n_hawking`,
+`sec_o_syk_open`), and the directories `s15_limiting`, `s16_fluid`, `s17_strings` were not renamed:
+
+| directory | section in the 106- and 108-page versions | section in the draft of 1 December 2026 (134 pages) | section in version 3 (the draft of 2 December 2026, 145 pages) |
+|---|---|---|---|
+| `s02_model_checks` .. `s14_path` | 2 .. 14 | 2 .. 14 | 2 .. 14 |
+| `sec_l_forces` | - | 15 (forces in the nucleus, strings, and the ladder) | 15 |
+| `sec_m_surface` | - | 16 (surface tension) | 16 |
+| `sec_n_hawking` | - | 17 (Hawking radiation, the interior, and black-hole statistics) | 17 |
+| `sec_o_syk_open` | - | - | 18 (one open channel in the SYK model against the two-rail system) |
+| `s15_limiting` | 15 | 18 | 19 |
+| `s16_fluid` | 16 | 19 | 20 |
+| `s17_strings` | 17 | 20 | 21 |
+
+Section, table and figure numbers quoted below under the headings of 1 December 2026 are those of that draft; in the
+draft of 2 December 2026 (version 3) the tables after Table 29 and the figures after Figure 14 moved by four and by two.
+
+Public copy of version 3 (3 December 2026). Of the four `sec_*` directories the public copy holds the scripts and
+the result files, with these exceptions: the run logs (`*.log`, 18 files) are not stored; the eleven extracts of
+ENDF/B-VIII.0 in `data/sec_n_hawking/endf_mf2/` are not stored (third-party data; fetch command under Section 17
+below; SHA-256 values in `data/PUBLIC_INPUTS.sha256`); `data/sec_o_syk_open/zeta_side.npz` is not stored
+(regenerated in 8 s by `zeta_side.py`; listed in `data/OMITTED_FILES.txt`). The two arrays
+`data/sec_o_syk_open/one_syk30.npz` and `one_syk32.npz` (0.4 MB together) are stored, because regenerating them
+needs a graphics processor with 85 GB of memory.
+
 Nothing here tests the Riemann Hypothesis; all zeta computations are inside the verified range of zeros.
 
 Added to the repository on 30 November 2026 from the working folder of the computations. The file contents of
@@ -206,6 +233,151 @@ agrees with the stored `out/casimir_check.json` to 19 digits (the check itself i
 | `strings_checks.py`, `strings_checks2.py`, `strings_checks3.py` | `data/s17_strings/strings_checks*.json` | identities of Section 17 (Mellin transforms of the momentum-winding sum, theta kernel) | 11 s, 2 s, seconds |
 | `stl_theta_bridge.py`, `stl_adelic_vacuum_density.py` | `stl_*.json` | Section 17: E_a E_a^# and K_a as Mellin transforms; T-duality a -> -a | 6 s |
 
+### Section 15 of the draft of 1 December 2026 (forces, strings, and the ladder): `sec_l_forces`
+
+Section, table, figure and equation numbers in this and the next two blocks are those of the 134-page draft. Each script
+prints its result; the stored `.txt` files are the printed output of the original runs (30 November 2026).
+
+| script | output | produces | time |
+|---|---|---|---|
+| `s01_adelic.py` | `data/sec_l_forces/s01_adelic.txt` | three-bridge identity (69), p-adic amplitude and its channel series (70), sum over primes (71), adelic product at seven points, divergence of the Euler product | under 2 min |
+| `s02_veneziano.py` | `s02_veneziano.txt` | pole ladder and residues of the Veneziano amplitude, zeta values in the expansion (73), Hurwitz zeta of a trajectory (F5) | 2 s |
+| `s03_spacings.py` | `s03_spacings.txt` | Table 21 (spacing statistics), first version; needs `sympy` | 1 min |
+| `s04_hagedorn.py` | `s04_hagedorn.txt` | (F2): ratios at the limiting temperature, coefficient 27/8 and constant C of (74) | under 2 min |
+| `s05_growth.py` | `s05_growth.txt` | Table 22 (growth laws), Bethe formula against partitions | seconds |
+| `s06_regge.py` | `s06_regge.txt` | fit of the rho/a2 trajectory; thickness values of (F3) | 2 s |
+| `crosscheck.py [zeros.npy]` | `crosscheck.json` | recomputation of 1 December 2026: Gaussian ensemble rows of Table 21, zeros 1 to 1200, one point of (69), flux 2 pi, Planck transform (78) at 1/2+3i and at the first zero, limits of Table 26, liquid-drop terms and surface modes of U-238, Bethe ratios, mode frequencies for one solar mass | 16 s |
+
+### Section 16 of the draft (surface tension): `sec_m_surface`
+
+| script | output | produces | time |
+|---|---|---|---|
+| `st_compute.py zeros_1e6.npy` | `data/sec_m_surface/st_A.json` | Table 24 (recomputation of the earlier claims): flux through circles, stencil values, bubble-radius ratio, free-energy barrier, Hessian of the functional H | minutes |
+| `st_compute2.py zeros_1e6.npy` | `st_BC.json` | nuclear surface numbers; the five candidates of Section 16.3: ring energy, W_h and L(t), Maass-Selberg identity (76), time delay across a = 1/2, fit for a surface term in N(T), M(1000) | minutes |
+| `rerun.mjs <dir>/` | printed | runs the two modules of the earlier work (not stored here) and prints their own test output; needs node | seconds |
+
+`zeros_1e6.npy` is the input listed under "Input that is not stored".
+
+### Section 17 of the draft (Hawking radiation, the interior, statistics): `sec_n_hawking`
+
+| script | output | produces | time |
+|---|---|---|---|
+| `q1_identities.py` | `data/sec_n_hawking/q1_identities.out` | identities of Section 17.1 (gamma-factor moduli, Planck Mellin transforms, constants, one-solar-mass numbers) | 4 s |
+| `q26_lossless_interior.py` | `q26.json` | Table 25 (greybody factors; modulus of S_a off the real axis); Section 17.6 (V(a), S_0, tau at negative a) | minutes |
+| `q3_pairing.py` | `q3_pairing.json` | Section 17.3: alternation statistic, twin fraction, two-point function; reads `data/s05_nucleus/` | 2 s |
+| `q4_neff.py` | `q4_neff.json` | Table 26 (effective number of rungs), C_4 | minutes |
+| `q5_qnm.py` | `q5_qnm.json` | Table 27 (quasi-normal modes by Leaver's continued fraction), orientation statistic | 2 s |
+| `fetch_endf.py outdir tags`, `parse_endf_mf2.py dir` | `endf_mf2/*.csv`, `meta.json` | MF=2 sections of ten actinide evaluations (HTTP range requests to the NNDC archive) and their s-wave rows | minutes (network) |
+| `nuclei_stats.py` | `nuclei_stats.json` | nuclear rows of Table 29, width variances, missing-level Monte Carlo | 55 s |
+| `syk_ed.py N nreal seed out.npy [--cpu] [--test]`, `rmt_control.py`, `run_syk.sh` | raw spectra (not stored, 99 MB) | SYK spectra for N = 20 to 32 and Gaussian controls; needs `cupy` and a graphics processor with 48 GB or more for N = 32 (`--cpu` for small N; `--test` checks the construction for N = 8 to 16) | 7 jobs, 2.0 h in total |
+| `syk_stats.py label beta in.npy out.json` | `syk{20..32}_stats.json`, `{gue1024,goe4096,gue16384,goe32768}_stats.json` and `.log` | SYK rows of Table 29; number variance and form factor under the three unfoldings | minutes each |
+| `zeros_longrange.py zeros_1e6.npy` | `zeros_longrange.json` | number variance of the zeros to large L with Berry's prime sum | minutes |
+| `rmt_r_reference.py` | `rmt_r_reference.json` | spacing ratio of sampled matrices of the three classes | seconds |
+| `make_figs.py` | `fig/fig1..fig4*.png`, `comparison_table.json` | Fig. 13 (`fig1_spacing_ratio`), Fig. 14 (`fig3_number_variance`); needs `matplotlib` | seconds |
+
+The seeds of the SYK runs for N = 30, 32 and of the controls are in `run_syk.sh`; the seeds of the runs for
+N = 20 to 28 were not recorded, so those spectra can be regenerated only as new samples of the same ensemble.
+
+Public input data of this section, NOT STORED in the public copy (regenerate with
+`python scripts/sec_n_hawking/fetch_endf.py <dir> Th_232 U_234 U_236 U_238 Pu_240 Pu_242 Cm_244 Cm_246 Cm_248 Cf_250 Cf_252`
+and `python scripts/sec_n_hawking/parse_endf_mf2.py <dir>`; `data/PUBLIC_INPUTS.sha256` holds the SHA-256 of the
+files used in the original runs; `endf_mf2/meta.json`, a summary written by the parser, is stored):
+`data/sec_n_hawking/endf_mf2/*.csv` (11 files, 0.3 MB): s-wave and
+p-wave resonance rows of Th-232, U-234, U-236, U-238, Pu-240, Pu-242, Cm-244, Cm-246, Cm-248, Cf-250, Cf-252 from
+ENDF/B-VIII.0 (D. A. Brown et al., Nucl. Data Sheets 148 (2018) 1; https://www.nndc.bnl.gov/endf-b8.0/ ;
+retrieved 30 November 2026); distributed by the National Nuclear Data Center without a licence file; cite the
+evaluation. `nuclei_stats.py` and `make_figs.py` read these files.
+
+Tests of 1 December 2026 from the repository copy (8 GB cap): `s06_regge`, `s02_veneziano` (printed output
+identical to the stored text); `q5_qnm`, `q1_identities`, `q3_pairing`, `nuclei_stats` (output files identical
+to the stored ones, byte for byte); `crosscheck` (run in place). Not rerun from the repository copy:
+`s01_adelic`, `s03_spacings`, `s04_hagedorn`, `s05_growth`, `st_compute`, `st_compute2`, `q4_neff`,
+`q26_lossless_interior`, `zeros_longrange`, `syk_stats`, `make_figs`, and the SYK runs.
+
+### Section 18 of the draft of 2 December 2026 (SYK with open channels): `sec_o_syk_open`
+
+Added on 2 December 2026 from the study of 1 December 2026 (a working note of the author, not published; its
+full tables are in `data/sec_o_syk_open/tables.md`). Nothing here is evidence for or against the Riemann Hypothesis.
+
+| script | output | produces | time |
+|---|---|---|---|
+| `syk_open_gen.py N nreal seed out.npz [--M 100] [--nA 50] [--cpu] [--test]` | store files (not stored, 587 MB) | SYK (q = 4) even-parity block for N = 16 to 32: eigenvalues and channel overlaps, one `npz` per N; needs `cupy` and a graphics processor (85 GB of its memory for N = 32; `--cpu` for small N) | 16 jobs, 3.6 h in total with the three rows below |
+| `rmt_open_gen.py beta n nreal seed out.npz` | store files (not stored) | Gaussian controls (GOE with real channel vectors, GUE) in the same format | |
+| `syk_open_one.py store.npz out_prefix [...]` | `data/sec_o_syk_open/one_syk30.npz`, `one_syk32.npz` (the files for N = 16 to 28 and the controls, 17 MB, are not stored) | one channel: resonances, widths, time delays, reduced widths, checks of the theorems (Table 31, Fig. 15, Section 18.2) | |
+| `syk_open_multi.py store.npz out_prefix [...]` | `multi_*.npz` (not stored, 2 MB) | M equivalent channels at fixed overlap by full complex diagonalisation, and equal widths on the same levels (Table 32, Fig. 16) | |
+| `syk_open_nv.py store.npz out.json` | `nv_syk{16..32}.json`, `nv_gue1024.json`, `nv_goe2048.json` | spacing ratio (Table 30) and number variance of the stored spectra | seconds each |
+| `openlib.py` | - | library: conventions, root finder (continuation and Ehrlich-Aberth), time delay, reference laws | - |
+| `zeta_side.py zeros_1e6.npy [tau grids of data/s14_path for a cross-check]` | `zeta_side.json` (stored); `zeta_side.npz`, `zeta_side.log` (not stored) | two-rail system at the same overlaps in two windows of length 3000 (two-rail rows of Tables 32 and 33; number variance of verdict 4) | 8 s |
+| `picket_local.py store/syk22.npz 60` | `picket_local_syk22.json` | equal widths on SYK levels read as one channel (right half of Table 33); needs the store file of N = 22 | minutes |
+| `summarise.py`, `report_numbers.py` | `tables.md` (stored), `summary.json` (not stored, 0.7 MB) | all tables of the study from the `one_*`, `multi_*`, `nv_*` and `zeta_side` files; compact print of the quoted numbers | seconds |
+| `make_figs.py` | `data/sec_o_syk_open/fig/fig1..fig6*.png` | the six figures of the study, of which `figs/sykopen_fig2_widths_one_channel.png` is Fig. 15 and `figs/sykopen_fig4_many_channels.png` is Fig. 16 (the other four are in `figs/` and are not used in the text); needs `matplotlib` and `summary.json` | seconds |
+| `queue.sh "<units>" job ...` | `queue.log` (not stored) | driver that started the jobs on the server, at most two at a time, with a temperature check | - |
+
+Other stored files: `runs.json` (runs, seeds and the text fragments on the compute), `units_and_store.txt` (duration
+of each job; size and sha256 prefix of each store file), `tables.md` (the
+full tables, 620 lines). The temperature log `gpu_temp.log` (one reading per minute) is not stored.
+
+Seeds. SYK: `seed = 1000 + N`; realisation `r` uses `numpy.random.default_rng([seed, r, 0])` for the couplings
+(variance 6/N^3, in the term order of `sec_n_hawking/syk_ed.py`) and `default_rng([seed, r, 1])` for the channel
+vectors and the four Fock-state indices. Controls: seed 2001 (GUE, n = 1024, 200 matrices), 2002 (GOE, n = 2048,
+100 matrices), same rule. `syk_open_nv.py` uses `default_rng(7)` for window origins, `zeta_side.py` uses
+`default_rng(1)`, `summarise.py` uses `default_rng(11)` for the bootstrap and the sampled delay law. Every store
+file can therefore be regenerated; the commands of the original runs were
+
+    python syk_open_gen.py 16 400 1016 store/syk16.npz --nA 50
+    python syk_open_gen.py 18 400 1018 store/syk18.npz --nA 50
+    python syk_open_gen.py 20 400 1020 store/syk20.npz --nA 50
+    python syk_open_gen.py 22 300 1022 store/syk22.npz --nA 100
+    python syk_open_gen.py 24 200 1024 store/syk24.npz --nA 60
+    python syk_open_gen.py 26 100 1026 store/syk26.npz --nA 30
+    python syk_open_gen.py 28 40 1028 store/syk28.npz --M 8 --nA 2
+    python syk_open_gen.py 30 16 1030 store/syk30.npz --M 8 --nA 2
+    python syk_open_gen.py 32 2 1032 store/syk32.npz --M 8 --nA 1
+    python rmt_open_gen.py 2 1024 200 2001 store/gue1024.npz --nA 30
+    python rmt_open_gen.py 1 2048 100 2002 store/goe2048.npz --nA 20
+    python syk_open_one.py store/syk16.npz res/one_syk16 --check 2
+    python syk_open_one.py store/syk18.npz res/one_syk18 --check 2 --maxreal 300
+    python syk_open_one.py store/syk20.npz res/one_syk20 --check 2 --maxreal 300
+    python syk_open_one.py store/syk22.npz res/one_syk22 --check 1
+    python syk_open_one.py store/syk24.npz res/one_syk24 --check 1 --maxreal 100
+    python syk_open_one.py store/syk26.npz res/one_syk26 --check 1 --maxreal 60
+    python syk_open_one.py store/syk28.npz res/one_syk28 --check 1
+    python syk_open_one.py store/syk30.npz res/one_syk30 --check 1 --maxreal 10 --nch 1
+    python syk_open_one.py store/syk32.npz res/one_syk32 --check 1 --nch 1 --only WGT,FLAT --fac 1.3
+    python syk_open_one.py store/gue1024.npz res/one_gue1024 --check 1
+    python syk_open_one.py store/goe2048.npz res/one_goe2048 --check 1 --maxreal 60
+    python syk_open_multi.py store/syk18.npz res/multi_syk18 --maxreal 50
+    python syk_open_multi.py store/syk22.npz res/multi_syk22 --maxreal 30
+    python syk_open_multi.py store/syk24.npz res/multi_syk24 --maxreal 6
+    python syk_open_multi.py store/syk26.npz res/multi_syk26 --maxreal 6
+    python syk_open_multi.py store/gue1024.npz res/multi_gue1024 --maxreal 12
+    for f in syk16 ... syk32 gue1024 goe2048; do python syk_open_nv.py store/$f.npz res/nv_$f.json; done
+
+(on the server each group of lines ran as one job with 32 GB and 8 cores and a limit of 2600 s; the two runs for
+N = 18 and 20 without the graphics processor, with 16 GB), and locally, with an 8 GB cap,
+
+    python zeta_side.py zeros_1e6.npy data/s14_path/tau_a0.05_t1e4.npz data/s14_path/tau_a0.1_t1e4.npz
+    python picket_local.py store/syk22.npz 60
+    python summarise.py ; python report_numbers.py ; python make_figs.py
+
+`zeros_1e6.npy` is the input listed under "Input that is not stored".
+
+Changes made to the copies (2 December 2026). The scripts write to `data/sec_o_syk_open/` (and its `fig/`
+subdirectory) instead of the study's `data/` and `figs/`. `queue.sh` takes the ssh destination, the working
+directory and the job wrapper of the server from the environment variables `SYK_HOST`, `SYK_DIR`, `SYK_RUNNER`
+(and `SYK_GPU`); the original had them written in. One file of durations and store sizes was renamed
+`units_and_store.txt`, and the two mentions of the name inside `runs.json` were changed. No number was changed.
+Not copied: the working note of the study and its source files, the script that only fills the tables of the
+note and of the TeX section, and the script README of the study, whose content is in this section.
+
+Not stored: `summary.json` (read by `make_figs.py` and `report_numbers.py`; written by
+`summarise.py`, which needs all `one_*.npz` and `multi_*.npz` files), the `one_*.npz` files other than those for
+N = 30 and 32, and the `multi_*.npz` files. They are on the machine of the original runs; the tables made from
+them are in `tables.md`. The figures and Tables 31 and 32 can therefore not be regenerated from this copy alone.
+
+Tests of 2 December 2026 from the repository copy: the eleven python files compile; `queue.sh` passes `bash -n`.
+No script was run again.
+
 Sections 8, 9, 10 and Appendix C contain no computation of their own.
 
 ## Tests of 30 November 2026
@@ -233,7 +405,7 @@ python-flint 0.9.0) and their outputs compared with the stored files.
 
 ## Size
 
-In the working copy: 175 scripts (1 MB) and 656 data files (90 MB on disk). In the public copy `data/` holds the
+In the working copy before 1 December 2026: 175 scripts (1 MB) and 656 data files (90 MB on disk). In the public copy `data/` holds the
 small result files only (see the note at the head of this file). The largest groups, all intermediate arrays that the analysis and
 figure scripts read, are omitted from the public copy and can be regenerated with the scripts named above: `data/s03_hamiltonian/server/` (14 MB),
 `data/s12_balance/*_{A,B}.txt` (16 MB), `data/s14_path/tau_*.npz` and `rev1129/` (19 MB),

@@ -1,0 +1,15 @@
+J=1..4: alpha0=0.4269 alpha'=0.9153 GeV^-2  rms(J)=0.028  sigma=1/(2 pi alpha')=0.1739 GeV^2 = 0.881 GeV/fm  sqrt(sigma)=417.0 MeV
+J=1..6: alpha0=0.4661 alpha'=0.8884 GeV^-2  rms(J)=0.149  sigma=1/(2 pi alpha')=0.1792 GeV^2 = 0.908 GeV/fm  sqrt(sigma)=423.3 MeV
+state        M      Gamma   Gamma/M   M*Gamma*alpha' (width/spacing in J)   Im alpha / same-signature spacing
+rho(770)    0.7753 0.1474  0.190     0.105                                 0.052
+a2(1320)    1.3182 0.1070  0.081     0.129                                 0.065
+rho3(1690)  1.6888 0.1610  0.095     0.249                                 0.124
+a4(1970)    1.9670 0.3240  0.165     0.583                                 0.292
+rho5(2350)  2.3300 0.4000  0.172     0.853                                 0.427
+a6(2450)    2.4500 0.4000  0.163     0.897                                 0.448
+thickness dictionary a = 1/2 + alpha(s) (Freund-Witten variable a_FW=-alpha, paper: a_i=1/2-z_i):
+   s=0        alpha(s)=0.427  a=0.927
+   s=m_rho^2  alpha(s)=0.977  a=1.477
+   s=4 m_N^2  alpha(s)=3.650  a=4.150
+   a=0 at alpha(s)=-1/2: s=-1.013 GeV^2 (spacelike)
+sigma=0.18 GeV^2: alpha'=1/(2 pi sigma)=0.8842 GeV^-2; 0.912 GeV/fm; sqrt(sigma)=424.3 MeV

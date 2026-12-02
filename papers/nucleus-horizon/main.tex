@@ -58,9 +58,9 @@
 \author{Jude Gomila\thanks{This paper was prepared by an AI system (Claude, Anthropic) under the author's
 direction. No person has yet checked it. It has not been refereed. All computations, proofs, literature
 statements and bibliographic flags are those of the AI system and should be read with that in mind.}}
-\hypersetup{pdftitle={A heavy nucleus, a horizon, and the twin ladder: the Riemann Hypothesis as passivity of a coupled system. Version 2},
+\hypersetup{pdftitle={A heavy nucleus, a horizon, and the twin ladder: the Riemann Hypothesis as passivity of a coupled system. Version 3},
  pdfauthor={Jude Gomila}}
-\date{Version 2, 1 December 2026 (changes since version~1 of 29 November 2026: Section~\ref{sec:v2-record}). Text of 29 November 2026 (draft; revised after two internal referee reports; Sections~\ref{sec:vacuum}--\ref{fs:strings} added, Section~\ref{sec:path} on 27 November; tables of tests and dictionary extended and the four tests of Section~\ref{sec:path-shows} run on 29 November)}
+\date{Version 3, 3 December 2026 (changes since version~2: Section~\ref{sec:v2-record}): Sections~\ref{sec:forces}--\ref{sec:hawking} (1 December) and Section~\ref{sec:sykopen} (2 December) added to the text of version~2, with the corresponding rows of the tables of tests and of the dictionary, and the reading of the bridge thickness corrected (Section~\ref{sec:sykopen-reading}); the corrections of an internal (AI) referee pass of 1 December 2026 are applied to Sections~\ref{sec:forces}--\ref{sec:hawking}. Version 2, 1 December 2026 (changes since version~1 of 29 November 2026: Section~\ref{sec:v2-record}). Text of 29 November 2026 (draft; revised after two internal referee reports; Sections~\ref{sec:vacuum}--\ref{fs:strings} added, Section~\ref{sec:path} on 27 November; tables of tests and dictionary extended and the four tests of Section~\ref{sec:path-shows} run on 29 November)}
 
 \begin{document}
 \maketitle
@@ -76,7 +76,10 @@ Riemann $\xi$-function, split into an even rail $A_a$ and an odd rail $B_a$, wit
 bridge thickness) as coupling and with the prime-power ladder $\sum_n\Lambda(n)\delta_{\log n}$ entering
 through $\zeta'/\zeta$. We write this object in the language of resonance theory: $m_a=B_a/A_a$ is an
 R-function in Wigner's sense, $S_a=E_a^{\#}/E_a$ is a one-channel S-matrix, $\tau_a=2\re(\xi'/\xi)(\tfrac12+a+\ii t)$
-is a Wigner--Smith time delay, and the bridge kernel $K_a$ is a stored-energy form. At a given $a$ the
+is a Wigner--Smith time delay, and the bridge kernel $K_a$ is a stored-energy form. These are identities of
+function class. The thickness $a$ is not a width of the one-channel kind, which would be the coupling of each
+level to the channel: it is the same absorption on every level, the unshifted function read at complex energy
+$t+\ii a$. At a given $a$ the
 Hermite--Biehler inequality $|E_a^{\#}|<|E_a|$ in the upper half-plane holds exactly when no zero of $\xi$ has
 displacement above $a$. When $E_a$ and $E_a^{\#}$ have no common zero in the upper half-plane it is equivalent
 to each of ``$S_a$ has no growing mode'', ``$m_a$ has real poles and positive reduced widths'' and ``$K_a$ is a
@@ -90,7 +93,9 @@ drops below the displacement of the zero (bracketed to $\pm10^{-5}$).
 
 The object is compared with two physical systems. Against the neutron resonances of $^{238}$U (ENDF/B-VIII.0)
 it shares the function class and the algebra of R-matrix theory in the elastic one-channel idealisation, and
-nothing else; the measured $^{238}$U${}+n$ system is not lossless in the neutron channel (radiative capture
+nothing else: in a system with one channel the width of a level is its coupling to the channel and fluctuates
+from level to level, whereas the common width $2a$ of the two-rail system is uniform absorption, whose nuclear
+counterpart is the radiative width and not the neutron width; the measured $^{238}$U${}+n$ system is not lossless in the neutron channel (radiative capture
 carries 94\,\% of the width of the 6.674~eV resonance). Nuclei are in the orthogonal symmetry class by Dyson's
 classification and the nuclear data ensemble; the $^{238}$U file is compatible with that and is not independent
 evidence for it (spacing ratio $0.509\pm0.029$ for the 114 s-wave rows in 0--2.5~keV; $0.485$ for the 91
@@ -143,10 +148,57 @@ none of which uses the zeros, and every conditional statement about horizons is 
 string on a circle, with $a$ conjugate to the logarithm of the radius and T-duality acting as $a\to-a$; these
 identities hold for any even kernel.
 
+Three sections were added on 1 December 2026; none of their statements gives information on the location of
+zeros. (8) The forces that hold a nucleus together (strong force, Coulomb repulsion, surface, exclusion
+principle and pairing; $3748.5-683.6-971.1-290.4+0.7$~MeV for $^{238}$U against $1801.69$~MeV measured) give it
+a self-adjoint Hamiltonian, hence one lossless channel and an R-function; for $\zeta$ the losslessness is the
+statement to be proved, and the forces have no counterpart; the chain ends at the function class, and the width
+that a level has in that channel is not the counterpart of the bridge thickness (item 11). On the string side the crossing-symmetric
+Veneziano amplitude equals the product of the reciprocals of three bridge factors (a classical identity), and
+one channel of the $p$-adic amplitude is
+the geometric series over the rungs $m\log p$ of the prime $p$; five candidate connections from strings to
+the ladder (spacing statistics of Regge ladders, a shared number at the limiting temperature, a thickness for
+a nucleus, a common level-density law, the $\rho$ trajectory as a prime gas) were tested and none survived.
+(9) Surface tension was examined with $\zeta$ in the author's earlier work of April 2026; of that work the
+count of $2\pi$ per zero is the argument principle and five recorded numbers or claims are false as stated or
+are not reproduced.
+The nuclear surface tension is $0.98$ to $1.08$~MeV\,fm$^{-2}$; the two-rail system has no surface energy in
+any of five places examined, and in the modular-surface realisation the main term of the count of zeros is
+the cusp term of the Weyl law (a boundary term by analogy only). (10) At a horizon the Planck factor has Mellin transform
+$\Gamma(s)\zeta(s)$, which after removal of its classical part holds in the critical strip and vanishes at
+the zeros; this is a restatement. The exterior of a horizon absorbs (greybody factors computed) and the model
+does not. Nucleon pairing has no counterpart in the primes or the zeros. The rungs are infinitely many and
+the number that carry the fluctuation is $11.5$ at $a=\tfrac12$ and $0.0118/a^4$ as $a\to0$, with no relation
+to the horizon entropy. The tower of quasi-normal modes governed by the surface gravity is not the
+counterpart of the fixed-width poles; the family of modes of the light ring is a partial one. Negative
+thickness is the time-reversed system, not an interior. The s-wave resonances of ten actinide targets up to
+$^{252}$Cf are in the orthogonal class (pooled transuranium spacing ratio $0.530\pm0.012$ over the lower halves
+of the evaluated files and $0.555\pm0.012$ over their full ranges, against $0.5307$ and $0.5996$ for the
+orthogonal and unitary classes); the
+Sachdev--Ye--Kitaev model, diagonalised for 20 to 32 fermions, takes the orthogonal, unitary and symplectic
+class in turn, so that short-range statistics agree by symmetry class only, and at long range the zeros are
+more rigid than their class and the model ensemble less rigid.
+
+One section was added on 2 December 2026; none of its statements gives information on the location of zeros.
+(11) One decay channel, and then $M$ channels, were opened in the Sachdev--Ye--Kitaev model (16 to 32 fermions).
+A chaotic system with one open channel has reduced widths that follow the Porter--Thomas law of its class and
+resonance widths that are broadly distributed (the law of Fyodorov and Sommers; relative variance at least
+$2$, $1$, $\tfrac12$ in the orthogonal, unitary and symplectic class at every coupling), and the two-rail system
+has neither. With $M$ equivalent weak channels on $n$ levels the relative variance of the widths falls as
+$(2/\beta M)(1-M/n)$ ($\beta=1,2,4$ by class), and the two-rail system, with all resonances at the same
+depth $a$ and nearly uniform reduced widths, is the limit $M\to\infty$: uniform absorption. Equal widths on the
+levels of the model reproduce its reduced-width statistics, and its time-delay variance is within $3\,\%$ of the
+value for equal widths on a unitary-class spectrum for overlap $\kappa\le0.34$ and at $0.93$, $0.89$, $0.79$,
+$0.61$ of it for $\kappa=0.6$, $1$, $2$, $4$; at long range the zeros are more rigid than their class and the
+model less. The comparison with the nucleus is corrected accordingly throughout: the function class (one-channel
+R-functions) is unchanged, and the bridge thickness is read as uniform absorption, not as the coupling of each
+level to one channel.
+
 The paper states in what sense ``RH holds because the coupled system is passive'' is a reformulation, lists
 what a physical explanation would have to supply (an operator defined without the zeros whose
-self-adjointness or dissipativity is proved independently), and records 61 tests and comparisons (12 from
-the first ten sections and 49 from the later ones), all zeta computations inside the verified range of zeros, none of
+self-adjointness or dissipativity is proved independently), and records 91 tests and comparisons (12 from
+the first ten sections and 79 from the later ones), all zeta computations at heights where the zeros are verified to be on the line, except two blocks of Odlyzko's
+zeros near the $10^{21}$-st and $10^{22}$-nd zero used for spacing statistics, none of
 which tests RH. A machine-checked proof of RH announced on 20 November 2026
 is recorded with its reported verification status in Section~\ref{sec:alpoge-intro}; it was not examined here
 and no statement of this paper depends on it.
@@ -161,6 +213,10 @@ and no statement of this paper depends on it.
 \input{sec_f_balance}
 \input{sec_g_heavy}
 \input{sec_k_path}
+\input{sec_l_forces}
+\input{sec_m_surface}
+\input{sec_n_hawking}
+\input{sec_o_syk_open}
 \input{sec_j_limiting}
 \input{sec_h_fluid}
 \input{sec_i_strings}

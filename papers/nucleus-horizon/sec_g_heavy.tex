@@ -244,7 +244,11 @@ transmission coefficient is
 1-|\langle S_a\rangle|^2=1-\Bigl(\frac t{2\pi}\Bigr)^{-2a}=1-\e^{-2\pi\kappa}
 \end{equation}
 \IDN\ (algebra, within the leading-order form~\eqref{eq:optical}): this is Moldauer's
-relation~\eqref{eq:moldauer} with $\Gamma/D=\kappa$. At $\kappa=1$ it is $0.9981$. \NUM: Hann-weighted
+relation~\eqref{eq:moldauer} with $\Gamma/D=\kappa$. In that relation $2\pi\Gamma/D$ is the sum of the
+transmission coefficients of the open channels. A width $2a$ common to all levels is the limit of infinitely many
+channels of vanishing transmission with the sum $2\pi\kappa$ fixed, that is, uniform absorption; it is not one
+channel of transmission $1-\e^{-2\pi\kappa}$ (corrected 2 December 2026; Section~\ref{sec:sykopen-reading}). At
+$\kappa=1$ it is $0.9981$. \NUM: Hann-weighted
 window averages of $S_a=\e^{2\ii\varphi_a}$ give $|\langle S_a\rangle|=0.155,\,0.0239,\,5.72\times10^{-4}$ at
 $t=10^4$ for $a=\tfrac14,\tfrac12,1$ against $(t/2\pi)^{-a}=0.155,\,0.0239,\,5.71\times10^{-4}$;
 $0.0500,\,2.51\times10^{-3},\,6.28\times10^{-6}$ at $t=10^6$ against $0.0501,\,2.51\times10^{-3},\,6.28\times10^{-6}$;
@@ -348,8 +352,10 @@ differs from a nucleus in the overlapping regime in four ways. (i) The fluctuati
 fixed almost periodic function~\eqref{eq:tau-fluct}, a sum over prime powers; it is not random and has no
 ensemble. (ii) Its absolute size $2\sqrt{V(a)}$ does not change with height; only the mean grows. In a nucleus
 the relative size of Ericson fluctuations is fixed by the number of channels and does not fall with
-$\Gamma/D$. (iii) There is one channel and all widths are equal; there is no Porter--Thomas law
-(Section~\ref{sec:widths}). (iv) The overlap grows logarithmically and not exponentially.
+$\Gamma/D$. (iii) $S_a$ is a scalar and all widths are equal; there is no Porter--Thomas law
+(Section~\ref{sec:widths}). Equal widths are not what one open channel gives: a chaotic system with one channel
+has widths of relative variance at least $2/\nu$ at every coupling, and equal widths are the limit of infinitely
+many weak channels, uniform absorption (Section~\ref{sec:sykopen}). (iv) The overlap grows logarithmically and not exponentially.
 
 \subsection{Stability in the limit}\label{sec:heavy-stability}
 
@@ -385,7 +391,7 @@ statistics & GOE and Porter--Thomas within $J^\pi$ while isolated; not resolvabl
  zeros: GUE at short range, saturated by primes at long range; overlapping regime: fixed almost periodic prime sum, relative size $2\sqrt{V(a)}/\log(t/2\pi)$ (\THM\ $a\ge\tfrac12$; conditional for $a<\tfrac12$, Proposition~\ref{prop:lim-var}; windows \NUM) &
  random-matrix statistics in models (SYK, JT gravity); not observable\\
 what ``fluid'' means & saturated Fermi liquid (bulk); optical-model absorber for $\Gamma/D>1$; hydrodynamics for hot or large systems (established) &
- averaged $S$-matrix of modulus $(t/2\pi)^{-a}$: a nearly black one-channel absorber; no bulk, no density, no equation of state \ANA &
+ averaged $S$-matrix of modulus $(t/2\pi)^{-a}$: a nearly black absorber with the same absorption on every level (Section~\ref{sec:sykopen-reading}); no bulk, no density, no equation of state \ANA &
  membrane paradigm: viscous two-dimensional fluid describing the exterior response, $\eta/s=\hbar/4\pi k_B$; no stationary interior fluid\\
 what limits growth & fission: barrier of the charged drop gone at $Z\approx120$ to 140; with gravity instead of charge, the maximum neutron-star mass, about 2.0 to $2.3\,\Msun$, then collapse to a horizon (established) &
  nothing known: passive for $a\ge\tfrac12$ at all heights \THM; for $a<\tfrac12$ \EQV; the only possible failure is an off-line zero &

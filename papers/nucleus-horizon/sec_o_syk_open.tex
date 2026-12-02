@@ -1,0 +1,375 @@
+% =====================================================================
+% SYK with open decay channels against the two-rail system (added 2 December 2026).
+% Text and tables of Sections 18.1 to 18.4 from the study of 1 December 2026 (a working note of the author, not published); numbers
+% unchanged. Subsection "The reading of the bridge thickness" written for the paper on 2 December 2026.
+% =====================================================================
+\section{One open channel in the SYK model against the two-rail system}\label{sec:sykopen}
+
+This section carries out the computation proposed at the end of Section~\ref{sec:hawking-summary}: one decay channel
+is opened in the Sachdev--Ye--Kitaev (SYK) model, and its resonance widths and time delays are compared with those of the two-rail
+system. Its outcome corrects one reading used in Sections~\ref{sec:passive}, \ref{sec:nucleus}, \ref{sec:heavy}
+and~\ref{sec:forces}: the function class of the two-rail system (one-channel R-functions) stands, and the
+physical reading of the bridge thickness as a width of the one-channel kind does not
+(Section~\ref{sec:sykopen-reading}). Nothing below is evidence for or against RH; the zeta computations use the zeros below height $10^6$, inside
+the verified range. The SYK model enters as the standard solvable model of black-hole level statistics, and no
+statement is made about real black holes. Every realisation is stored with its seed.
+
+\noindent\textbf{Answer.} \NUM/\IDN\ The two-rail system is not, statistically, a one-channel random system at any
+coupling. Within the family ``chaotic levels plus $M$ equivalent channels'' it is the limit $M\to\infty$ of weak
+channels at fixed total strength, that is, the same absorption $a$ on every level, and it differs from that limit
+only at long range, where the zeros are more rigid than a unitary-class spectrum. The bridge thickness is
+therefore read as uniform absorption and not as the coupling of each level to one channel
+(Section~\ref{sec:sykopen-reading}).
+
+\subsection{Set-up}\label{sec:sykopen-setup}
+
+\CLA\ Effective Hamiltonian of a closed chaotic system coupled to $M$ channels~\cite{MahauxWeidenmuller,VWZ,SokolovZelevinsky89}:
+\begin{equation}\label{eq:sykopen-heff}
+H_{\rm eff}=H-\frac{\ii}2\gamma\sum_{c=1}^{M}|c\rangle\langle c|,\qquad
+K(E)=\frac\gamma2\,C^\dagger(E-H)^{-1}C,\qquad S(E)=\frac{1-\ii K}{1+\ii K},
+\end{equation}
+with orthonormal channel vectors (columns of $C$). For one channel $K=(\gamma/2)\sum_nw_n/(E-E_n)$ with
+$w_n=|\langle n|c\rangle|^2$; in the convention of~\eqref{eq:S}, $m_a=-K$, and the reduced widths~\eqref{eq:w}
+correspond to $(\gamma/2)w_n$. Resonances are the eigenvalues $\varepsilon_m-\ii\Gamma_m/2$ of $H_{\rm eff}$, and
+\begin{equation}\label{eq:sykopen-tau}
+\tau(E)=-\ii\frac{\dd}{\dd E}\log\det S(E)=\sum_m\frac{\Gamma_m}{(E-\varepsilon_m)^2+\Gamma_m^2/4}\qquad\IDN,
+\end{equation}
+the form of~\eqref{eq:lorentz} with $\Gamma_m=2a$. Coupling constant and transmission:
+\begin{equation}\label{eq:sykopen-g}
+g=\frac\pi2\gamma\rho\,\overline w,\qquad\langle S\rangle=\frac{1-g}{1+g},\qquad T=\frac{4g}{(1+g)^2},\qquad
+\frac{\langle\Gamma\rangle}{D}=-\frac M{2\pi}\ln(1-T)=\frac M\pi\ln\frac{1+g}{|1-g|}
+\end{equation}
+($\rho$ level density, $\overline w$ mean of $w_n$; the last relation is that of Moldauer and
+Simonius~\cite{Moldauer67,Simonius74}). $g=1$ is perfect coupling; above it one broad state
+separates~\cite{SokolovZelevinsky89}.
+
+\THM\ used below. (a) $|S|=1$ on the real axis. (b) $\tau(E)>0$ for real $E$, since $\Gamma_m\ge0$
+(\cite{Wigner55,Smith60}; the anti-Hermitian part of $H_{\rm eff}$ is $\le0$). (c) For one channel the phase of $S$
+advances by exactly $2\pi$ between consecutive closed levels, and for any $M$ the integral of $\tau$ over the real
+line is $2\pi n$: the mean time delay is $2\pi\rho$ at every coupling~\cite{Lyuboshitz77,LSSS95,FyodorovSommers97}.
+(d) One channel, unitary class~\cite{FyodorovSommers97}: with $y=\pi\Gamma/D$ and $g_{\rm FS}=(g+1/g)/2$,
+$P(y'>y)=\e^{-g_{\rm FS}y}\sinh y/y$. (e) One channel, any class~\cite{GoparMelloButtiker96,SavinFyodorovSommers01}:
+in units of $2\pi\rho$, $\tau=\tau_0/(g_{\rm FS}+\sqrt{g_{\rm FS}^2-1}\cos\phi)$ with $\phi$ uniform and $1/\tau_0$
+Gamma-distributed with shape $\beta/2+1$ and mean $1+2/\beta$; hence $\langle1/\tau\rangle=(1+2/\beta)g_{\rm FS}$
+and an infinite variance of $\tau$ for $\beta\le2$. (f) Elementary: for equally spaced closed levels with equal
+$w_n$, all widths are equal, $\Gamma/D=(1/\pi)\ln[(1+g)/|1-g|]$. (g) Elementary: $M=n$ orthonormal channels give
+$H_{\rm eff}=H-\ii\gamma/2$, every pole at the same depth; for $M<n$ weak equivalent channels
+$\Gamma_n=\gamma\sum_c|\langle n|c\rangle|^2$ has relative variance $(2/\beta M)(1-M/n)$.
+
+\paragraph{Runs.} SYK with $q=4$, even-parity block, $N=16$ to 32 (Table~\ref{tab:sykopen-runs}; code of
+Section~\ref{sec:hawking-stats}), on one graphics processor (3.6 hours in total). Channel vectors: complex
+Gaussian vectors; single Fock states; for $N\bmod8=0$ their time-reversal-symmetrised versions $(c+Tc)/\sqrt2$ with
+$T=K\prod_k\chi_{2k}$. A Majorana operator acting on a Gaussian state of the other parity block is again a Gaussian
+vector \THM\ and was not run separately. Statistics use the central $20\,\%$ of the levels, where the density
+varies by $3\,\%$; $g$ is set at the band centre for each realisation. One channel: all roots of
+$1+(\ii\gamma/2)\sum_nw_n/(z-E_n)=0$ by continuation in $\gamma$ with an Ehrlich--Aberth corrector, checked by the
+sum rules $\sum z_m=\operatorname{tr}H-\ii\gamma/2$, $\sum z_m^2=\operatorname{tr}H_{\rm eff}^2$ (defect at most
+$2\times10^{-10}$) and against full diagonalisation for $n\le4096$ ($7\times10^{-10}D$). $M$ channels: full
+diagonalisation. Gaussian controls (GUE of size 1024, GOE of size 2048 with real channel vectors) went through
+the same code.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rlrrrrl}
+\toprule
+$N$ & class & levels & stored & one channel & $M$ channels & $\langle r\rangle$ (class value)\\
+\midrule
+16 & orthogonal & 128 & 400 & 400 & - & $0.5319\pm0.0018$ (0.5307)\\
+18 & unitary & 256 & 400 & 300 & 50 & $0.6009\pm0.0012$ (0.5996)\\
+20 & symplectic & 256 & 400 & 300 & - & $0.6762\pm0.0010$ (0.6744)\\
+22 & unitary & 1024 & 300 & 300 & 30 & $0.5996\pm0.0007$ (0.5996)\\
+24 & orthogonal & 2048 & 200 & 100 & 6 & $0.5306\pm0.0006$ (0.5307)\\
+26 & unitary & 4096 & 100 & 60 & 6 & $0.5997\pm0.0006$ (0.5996)\\
+28 & symplectic & 4096 & 40 & 40 & - & $0.6748\pm0.0007$ (0.6744)\\
+30 & unitary & 16384 & 16 & 10 & - & $0.6008\pm0.0007$ (0.5996)\\
+32 & orthogonal & 32768 & 2 & 2 & - & $0.5306\pm0.0003$ (0.5307)\\
+\bottomrule
+\end{tabular}
+\caption{Runs. ``Levels'': distinct levels of the even-parity block (doublets merged for $N\bmod8=4$). ``Stored'': realisations with seed, spectrum and channel overlaps kept; the next two columns give the numbers analysed. $\langle r\rangle$: spacing ratio of the stored spectra, with the value of the class~\cite{Atas}. \NUM}
+\label{tab:sykopen-runs}
+\end{table}
+
+\subsection{The theorems, checked}\label{sec:sykopen-theorems}
+
+\NUM\ No value $\tau\le0$ occurred on any grid (more than $5\times10^8$ values; smallest value $6.6\times10^{-4}$ of the
+mean). The phase advance per closed level, computed from the roots and from the closed levels independently, is
+$2\pi$ within $1.6\times10^{-8}$ for $N\le30$ ($7\times10^{-5}$ at $N=32$). The quadrature of $\tau$ over the real line gives $2\pi n$ within
+$1.5\times10^{-3}$ (accuracy of the quadrature). The grid mean of $\tau/2\pi\rho$ is $1.0017\pm0.0017$ at $g=\tfrac12$,
+$N=26$. In the vocabulary of Section~\ref{sec:passive} this is passivity; here it is unconditional, whereas for the
+two-rail system below $a=\tfrac12$ it is the statement equivalent to RH.
+
+\subsection{One channel}\label{sec:sykopen-one}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & reduced widths: & \multicolumn{2}{c}{rel.\ var.\ of $\Gamma$} & KS, $g=\tfrac12$ & $\langle2\pi\rho/\tau\rangle$, $g=1$ & maxima,\\
+system & vector & rel.\ var.\ ($2/\nu$) & $g=0.1$ & $g=0.5$ & (to) & (law) & $g=1$\\
+\midrule
+$N=24$, orth. & Gaussian, $T$-sym. & $1.990\pm0.018$ (2) & $2.08$ & $4.09$ & 0.0040 (GOE) & $3.027\pm0.013$ (3.0) & $0.867\pm0.001$\\
+ & Fock, $T$-sym. & $2.005\pm0.016$ (2) & $2.11$ & $4.15$ & -- & $3.045\pm0.011$ (3.0) & $0.868\pm0.001$\\
+ & Gaussian, not sym. & $1.009\pm0.009$ (1) & $1.05$ & $2.07$ & 0.0305 (FS) & $2.183\pm0.008$ (--) & $0.837\pm0.001$\\
+$N=32$, orth. & Gaussian, $T$-sym. & $2.006\pm0.003$ (2) & $2.12$ & $4.26$ & 0.0057 (GOE) & $3.046\pm0.034$ (3.0) & $0.866\pm0.001$\\
+$N=26$, unit. & Gaussian & $0.998\pm0.006$ (1) & $1.02$ & $1.90$ & 0.0021 (FS) & $2.014\pm0.004$ (2.0) & $0.847\pm0.001$\\
+ & Fock & $1.005\pm0.006$ (1) & $1.03$ & $1.95$ & 0.0015 (FS) & $2.024\pm0.005$ (2.0) & $0.848\pm0.001$\\
+$N=30$, unit. & Gaussian & $0.993\pm0.010$ (1) & $1.02$ & $1.90$ & 0.0032 (FS) & $2.008\pm0.007$ (2.0) & $0.845\pm0.001$\\
+$N=28$, sympl. & Gaussian & $0.500\pm0.003$ (0.5) & $0.51$ & $0.83$ & -- & $1.504\pm0.002$ (1.5) & $0.834\pm0.001$\\
+ & Fock & $0.508\pm0.003$ (0.5) & $0.51$ & $0.84$ & -- & $1.514\pm0.003$ (1.5) & $0.838\pm0.001$\\
+GUE & Gaussian & $0.994\pm0.007$ (1) & $1.01$ & $1.85$ & 0.0019 (FS) & $2.006\pm0.005$ (2.0) & $0.844\pm0.001$\\
+GOE & real Gaussian & $1.981\pm0.022$ (2) & $2.07$ & $4.04$ & -- & $3.019\pm0.015$ (3.0) & $0.866\pm0.001$\\
+\bottomrule
+\end{tabular}
+\caption{SYK with one open channel (orth., unit., sympl.: orthogonal, unitary, symplectic class; GUE, GOE: Gaussian controls; ``maxima'': maxima of the time delay per level). Reduced widths $|\langle n|c\rangle|^2$ and resonance widths in the central $20\,\%$ of the band; the broad state is excluded at $g>1$. KS: Kolmogorov--Smirnov distance of the pooled width distribution at $g=\tfrac12$ to the Fyodorov--Sommers law (FS, unitary class) or to the GOE control. The unsymmetrised vectors at $N=24$ are a mixed case (orthogonal-class levels, $\nu=2$) for which no law is quoted. \NUM}
+\label{tab:sykopen-one}
+\end{table}
+
+\NUM\ (Table~\ref{tab:sykopen-one}, Figure~\ref{fig:sykopen-widths}.) (i) Reduced widths follow the $\chi^2$ law of
+the class with $\nu=1,2,4$ degrees of freedom for the orthogonal (time-reversal-symmetric vector), unitary and
+symplectic class, for Gaussian vectors and Fock states alike; a vector that is not time-reversal symmetric gives
+$\nu=2$ on orthogonal-class levels. (ii) The resonance widths of the unitary class follow (d) at every coupling
+(Kolmogorov--Smirnov distance $0.002$ to $0.005$ for $98\,000$ resonances at $N=26$); the orthogonal class agrees
+with the GOE control ($0.003$ to $0.005$). The relative variance of the widths is never below $2/\nu$ within errors; it is largest
+at $g=1$. (iii) The time delay follows (e) in the three classes: $\langle2\pi\rho/\tau\rangle$ within $1\,\%$ of
+$(1+2/\beta)g_{\rm FS}$, distributions within $0.005$. (iv) The number of maxima of $\tau$ per level never falls
+below $0.83$: narrow resonances are present at every coupling. (v) Above $g=1$ one broad state carries
+$\Gamma/\gamma=0.28$ ($g=1.2$) to $0.999$ ($g=30$), and the others return to the statistics of the coupling
+$1/g$~\cite{SokolovZelevinsky89}. No choice of vector or coupling makes the widths equal. The constructed vector
+with $w_n=1/n$ gives equal widths at first order only (relative variance $0.043\pm0.001$ at
+$\langle\Gamma\rangle/D=0.35$, $0.42$ at $0.8$). By (f) equal reduced widths give equal widths on a picket fence.
+On levels that are not equally spaced, one channel gives equal widths only when the closed levels and the reduced
+widths are tied to each other as in Table~\ref{tab:sykopen-picket}, which no vector chosen independently of the
+levels provides.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{sykopen_fig2_widths_one_channel.png}
+\caption{Left: resonance widths of SYK ($N=26$) with one channel at four couplings (histograms) against the
+Fyodorov--Sommers law (dashed); vertical bars: the single width of a picket at the same $\langle\Gamma\rangle/D$.
+Right: relative variance of the widths in the window against the coupling, for the three classes and for the
+constructed flat vector; the two-rail system has the value 0. \NUM}
+\label{fig:sykopen-widths}
+\end{figure}
+
+\subsection{The map, many channels, and the comparison}\label{sec:sykopen-many}
+
+\IDN\ (between the conventions.) By~\eqref{eq:T-kappa}, $|\langle S_a\rangle|=\e^{-\pi\kappa}$ with $\kappa$
+of~\eqref{eq:kappa}; for $M$ equivalent channels $|\langle\det S\rangle|=(|1-g|/(1+g))^M$. Equating them, which is
+the same as equating $\langle\Gamma\rangle/D$ in~\eqref{eq:sykopen-g} to $\kappa$,
+\begin{equation}\label{eq:sykopen-map}
+g=\tanh\frac{\pi\kappa}{2M},\qquad\text{one channel: }g=\tanh\Bigl(\frac a2\log\frac t{2\pi}\Bigr).
+\end{equation}
+Every finite $\kappa$ maps to $g<1$; the branch $g>1$ and its broad state have no counterpart. \NUM: the strength
+$\pi\rho\langle w\rangle$ of the reduced widths~\eqref{eq:w} at the rail zeros equals $\tanh(\pi\kappa/2)$ within
+$1\,\%$ at the seven values of $\kappa$ from $0.1$ to $4$ (near $t=5\times10^5$: $0.1563$, $0.4916$, $0.9243$
+against $0.1558$, $0.4885$, $0.9172$ at $\kappa=0.1$, $0.34$, $1$).
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+$\kappa$ & $0.2$ & $0.34$ & $1$ & $2$ & $4$\\
+\midrule
+\multicolumn{6}{l}{\emph{relative variance of the widths}}\\
+SYK, $M=1$ & $1.1885$ & $1.6794$ & $10.0117$ & $19.7339$ & $20.3814$\\
+SYK, $M=2$ & $0.5281$ & $0.6141$ & $1.7941$ & $7.2288$ & $12.5713$\\
+SYK, $M=5$ & $0.2105$ & $0.2223$ & $0.3566$ & $0.8931$ & $3.4453$\\
+SYK, $M=20$ & $0.0491$ & $0.0498$ & $0.0571$ & $0.0808$ & $0.1833$\\
+SYK, $M=100$ & $0.0090$ & $0.0090$ & $0.0092$ & $0.0101$ & $0.0132$\\
+$(2/\beta M)(1-M/n)$, $M=100$ & $0.0090$ & $0.0090$ & $0.0090$ & $0.0090$ & $0.0090$\\
+two-rail & 0 & 0 & 0 & 0 & 0\\
+\midrule
+\multicolumn{6}{l}{\emph{relative variance of the time delay}}\\
+SYK, $M=1$ & $7.6$ & $5.3$ & $3.9$ & $3.9$ & $3.9$\\
+SYK, $M=2$ & $2.5312$ & $1.4539$ & $0.7238$ & $0.6664$ & $0.6641$\\
+SYK, $M=5$ & $1.3301$ & $0.6488$ & $0.1678$ & $0.1017$ & $0.0867$\\
+SYK, $M=20$ & $0.9970$ & $0.4405$ & $0.0694$ & $0.0229$ & $0.0096$\\
+SYK, $M=100$ & $0.9318$ & $0.4012$ & $0.0542$ & $0.0141$ & $0.0039$\\
+SYK levels, all widths equal & $0.918\pm0.004$ & $0.393\pm0.003$ & $0.0513\pm0.0008$ & $0.0127\pm0.0002$ & $0.00313\pm0.00008$\\
+sine kernel (formula) & $0.90605$ & $0.38649$ & $0.05057$ & $0.01267$ & $0.00317$\\
+two-rail, $t\approx5\times10^5$ & $0.894\pm0.002$ & $0.375\pm0.002$ & $0.0448\pm0.0002$ & $0.00996\pm0.00003$ & $0.001918\pm0.000005$\\
+two-rail, $t\approx3\times10^4$ & $0.888\pm0.002$ & $0.370\pm0.001$ & $0.0432\pm0.0001$ & $0.00922\pm0.00003$ & $0.001555\pm0.000007$\\
+\midrule
+\multicolumn{6}{l}{\emph{maxima of the time delay per level}}\\
+SYK, $M=1$ & $0.968$ & $0.919$ & $0.838$ & $0.837$ & $0.836$\\
+SYK, $M=5$ & $0.984$ & $0.955$ & $0.681$ & $0.532$ & $0.492$\\
+SYK, $M=20$ & $0.988$ & $0.970$ & $0.707$ & $0.413$ & $0.268$\\
+SYK, $M=100$ & $0.989$ & $0.979$ & $0.756$ & $0.379$ & $0.196$\\
+SYK levels, all widths equal & $0.991\pm0.001$ & $0.984\pm0.002$ & $0.784\pm0.004$ & $0.368\pm0.004$ & $0.179\pm0.002$\\
+two-rail, $t\approx5\times10^5$ & $0.999\pm0.000$ & $0.994\pm0.001$ & $0.803\pm0.003$ & $0.371\pm0.002$ & $0.179\pm0.001$\\
+\midrule
+\multicolumn{6}{l}{\emph{autocorrelation of the time delay: half width over $\Gamma$}}\\
+SYK, $M=1$ & $0.102$ & $0.063$ & $0.023$ & $0.011$ & $0.006$\\
+SYK, $M=100$ & $0.652$ & $0.564$ & $0.471$ & $0.452$ & $0.435$\\
+SYK levels, all widths equal & $0.660$ & $0.572$ & $0.484$ & $0.479$ & $0.483$\\
+two-rail, $t\approx5\times10^5$ & $0.649$ & $0.556$ & $0.460$ & $0.442$ & $0.389$\\
+\bottomrule
+\end{tabular}
+\caption{$M$ equivalent channels on SYK levels ($N=22$, unitary class, 1024 levels, 30 realisations; central $20\,\%$ of the band) at fixed overlap $\kappa=\langle\Gamma\rangle/D$, against the two-rail system at the same $\kappa$ (windows of length 3000 at $t=5\times10^5$ and $3\times10^4$, $a=\pi\kappa/\log(t/2\pi)$; errors from 10 blocks). Sine kernel: $(1-\e^{-2\pi\kappa})/2\pi^2\kappa^2$. Errors of the SYK rows without an error are 1 to $5\,\%$ for $M\ge2$ (Table in the data files); for $M=1$ the variance of the time delay is infinite in theory and the entry is a window value. For $M=1,2$ the measured $\langle\Gamma\rangle/D$ saturates near 1.1 and 2.1. \NUM}
+\label{tab:sykopen-multi}
+\end{table}
+
+\NUM\ (Table~\ref{tab:sykopen-multi}, Figure~\ref{fig:sykopen-multi}.) With $M$ equivalent channels at fixed
+$\kappa$ ($g_c=\tanh(\pi\kappa/2M)$) the relative variance of the widths follows (g) for weak coupling per channel
+and falls as $1/M$ at every $\kappa$; the variance of the time delay and the number of its maxima converge to the
+values of the picket, the system with all widths equal on the same levels. The picket on SYK levels has the
+sine-kernel variance $(1-\e^{-2\pi\kappa})/(2\pi^2\kappa^2)$ of Section~\ref{sec:heavy-observables} within $2\,\%$
+($+1.3$, $+1.6$, $+1.5$, $0.0$, $-1.3\,\%$ at $\kappa=0.2$, $0.34$, $1$, $2$, $4$; up to 3 standard errors; its
+realised overlap $\langle\Gamma\rangle/D$ is $0.6\,\%$ below the nominal $\kappa$).
+The two-rail system is at $0.996$, $0.987$, $0.970$ of that value for $\kappa=0.1$, $0.2$, $0.34$ and at $0.934$,
+$0.885$, $0.787$, $0.606$ for $\kappa=0.6$, $1$, $2$, $4$ (window $[5\times10^5,5\times10^5+3000]$), equal within
+$0.3\,\%$ to $4V(a)/\log^2(t/2\pi)$ of~\eqref{eq:tau-fluct} for $\kappa\ge1$. Its count of maxima per zero agrees with
+the picket on SYK levels within $2.5\,\%$ at every $\kappa$; the observation of Table~\ref{tab:path-model} (one
+maximum per zero for $\kappa\le0.34$, then $c(a)/\kappa$ of~\eqref{eq:path-rice}) is therefore a property of any
+unitary-class spectrum with equal widths.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{two-rail, $t\approx5\times10^5$} & \multicolumn{3}{c}{equal widths on SYK levels ($N=22$)}\\
+$\kappa$ & $\tanh(\pi\kappa/2)$ & $\pi\rho\langle w\rangle$ & rel.\ var.\ of $w$ & spacing var. & $\pi\rho\langle w\rangle$ & rel.\ var.\ of $w$ & spacing var.\\
+\midrule
+$0.1$ & $0.1558$ & $0.1563$ & $0.000036\pm0.000002$ & $0.1613$ & $0.1553$ & $0.000069\pm0.000003$ & $0.1743$\\
+$0.2$ & $0.3042$ & $0.3055$ & $0.00042\pm0.00001$ & $0.1497$ & $0.3036$ & $0.00049\pm0.00002$ & $0.1618$\\
+$0.34$ & $0.4885$ & $0.4916$ & $0.00222\pm0.00005$ & $0.1268$ & $0.4882$ & $0.00240\pm0.00007$ & $0.1377$\\
+$0.6$ & $0.7364$ & $0.7430$ & $0.0084\pm0.0001$ & $0.0832$ & $0.7377$ & $0.0089\pm0.0002$ & $0.0917$\\
+$1$ & $0.9172$ & $0.9243$ & $0.0148\pm0.0001$ & $0.0400$ & $0.9202$ & $0.0160\pm0.0003$ & $0.0455$\\
+$2$ & $0.9963$ & $0.9976$ & $0.00929\pm0.00003$ & $0.0094$ & $0.9988$ & $0.0112\pm0.0002$ & $0.0118$\\
+$4$ & $1.0000$ & $1.0000$ & $0.001954\pm0.000005$ & $0.0019$ & $1.0036$ & $0.00311\pm0.00007$ & $0.0030$\\
+\bottomrule
+\end{tabular}
+\caption{The one-channel reading of a system with all widths equal. Closed levels: points where the phase of $S$ is $\pi/2$ modulo $\pi$ (for the two-rail system, the zeros of the rail $A_a$); reduced widths $w=1/\varphi^\prime$ there; ``spacing var.'': variance of the unfolded spacings of the closed levels (unitary class: 0.18; picket fence: 0). Two-rail: 5389 levels; SYK: 60 realisations, 12\,200 levels. One random channel on the same SYK levels has relative variance 1 of $w$. \NUM}
+\label{tab:sykopen-picket}
+\end{table}
+
+\NUM\ (Table~\ref{tab:sykopen-picket}.) When all widths are set equal on the SYK levels and the result is read as
+one channel (closed levels where the phase is $\pi/2$ modulo $\pi$, reduced widths $1/\varphi'$, as for the rails),
+the reduced widths are as uniform as those of the two-rail system. The near-uniform reduced widths of
+Table~\ref{tab:widths} are thus a consequence of the equality of the total widths and not a separate property of
+the zeros; what separates the two-rail system from the statistical model of the nucleus and from SYK with one
+channel is the way the continuum is coupled, the same absorption on every level against one random vector.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{sykopen_fig4_many_channels.png}
+\caption{SYK ($N=22$, unitary class) with $M$ equivalent channels at fixed overlap $\kappa$. Left: relative
+variance of the widths against $M$. Middle: relative variance of the time delay; squares: all widths equal on the SYK
+levels; dashed: sine-kernel value; red: two-rail system at the same $\kappa$. Right: maxima of the time delay per
+level. \NUM}
+\label{fig:sykopen-multi}
+\end{figure}
+
+\paragraph{Verdicts at matched overlap.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Reduced widths. One random channel: $\chi^2_\nu$, relative variance $1.990\pm0.018$, $0.9985\pm0.0064$, $0.4996\pm0.0028$
+($\nu=1,2,4$). Two-rail: $4\times10^{-5}$ to $0.015$. \emph{Differs} \NUM. Equal widths on SYK levels: $7\times10^{-5}$
+to $0.016$; \emph{agrees} within 6 to $15\,\%$ for $\kappa=0.2$ to 1 \NUM.
+\item Widths. One channel: relative variance $\ge2/\nu$ at every coupling; two-rail: 0. \emph{Differs} \NUM.
+$M$ channels: $(2/\beta M)(1-M/n)\to0$; \emph{agrees in the limit} $M\to\infty$ (\THM\ (g) for the limit, \NUM\ for
+the approach).
+\item Time delay. One channel: power-law tail, infinite variance for $\beta\le2$ \THM; \emph{differs}. Equal widths on
+SYK levels: variance, maxima per level and autocorrelation width \emph{agree} with the two-rail system within
+$3\,\%$, $1\,\%$ and $3\,\%$ for $\kappa\le0.34$, the variance being compared with the sine-kernel value (against
+the measured row of Table~\ref{tab:sykopen-multi} the two-rail variance is lower by $2.6\,\%$ at $\kappa=0.2$ and
+$4.6\,\%$ at $\kappa=0.34$); for $\kappa\ge0.6$ the two-rail variance is lower than the sine-kernel value by the factor
+$0.934$ to $0.606$ and its autocorrelation oscillates with the period $2\pi/\log2$ of the prime 2: \emph{differs} \NUM.
+\item Long-range rigidity. Number variance of the zeros near $t=5\times10^5$: $0.31$ to $0.45$ for $L=5$ to 200
+(unitary class: $0.58$ at $L=10$, $0.88$ at $L=200$); SYK at $N=30$: $0.92$ at $L=100$ and $3.2$ at $L=1000$
+with cubic unfolding, $0.98$ at $L=1000$ after a degree-8 refit~\cite{GGV16,JiaVerbaarschot}. \emph{Differs}, in
+opposite directions, as in Section~\ref{sec:hawking-stats} \NUM.
+\end{enumerate}
+
+\paragraph{One channel or infinitely many weak channels?} \IDN\ $S_a$ is a scalar of modulus 1, and for any $M$,
+$\det S(E)=\prod_m(E-\bar z_m)/(E-z_m)$: $S_a$ is the determinant of the $S$-matrix of every system with poles
+$g_n-\ii a$, whatever its number of channels; the simplest is $H_{\rm eff}=\mathrm{diag}(g_n)-\ii a$, and the
+one-channel form of Section~\ref{sec:heff} is another representation of the same function. The number of channels is
+a property of the ensemble with which $S_a$ is compared. \NUM\ Against the one-channel random ensemble it differs in
+every width and delay statistic. Against the $M$-channel ensemble at fixed $\kappa$ it is approached monotonically as
+$M$ grows, and it is the limit $M\to\infty$, $T\to0$, $MT\to2\pi\kappa$: uniform absorption. It lies on that family
+at no finite $M$, and it differs from the limit by the rigidity of the zeros at long range, which no ensemble of the
+three classes has. \ANA, where it breaks: in SYK the channels are vectors and $M$ counts decay modes; in the
+two-rail system ``infinitely many channels'' is only the displacement of the line by $a$, which restates the
+definition of $S_a$ and carries no information on the zeros. A black hole coupled to a bath through a few operators
+is on the few-channel side.
+
+\subsection{The reading of the bridge thickness}\label{sec:sykopen-reading}
+
+Sections~\ref{sec:passive}, \ref{sec:rmatrix}, \ref{sec:heavy-observables} and~\ref{sec:forces-plain} set the
+two-rail system beside a nucleus with one open channel. Two statements have to be kept apart.
+
+\paragraph{Unchanged: the function class.} \IDN\ $m_a=B_a/A_a$ is a one-channel R-function (\THM\ for
+$a\ge\tfrac12$; for all $a>0$ \EQV), $S_a$ is its Cayley transform, and the algebra of one-channel R-matrix theory
+holds for the pair without change: \eqref{eq:m}--\eqref{eq:pf}, Theorems~\ref{thm:A}--\ref{thm:D}, the effective
+Hamiltonian of Section~\ref{sec:heff}. No statement labelled \IDN, \THM\ or \EQV\ in the earlier sections is
+altered.
+
+\paragraph{Corrected: what the thickness is.} In a system with one open channel the width of a resonance is the
+coupling of that level to the channel. It is a property of the level, and in a chaotic system it fluctuates from
+level to level: relative variance at least $2/\nu$ at every coupling (Table~\ref{tab:sykopen-one}). In the
+two-rail system the width is $2a$ for every resonance (for zeros on the line: without hypothesis below the
+verified height, \EQV\ above it), and it is fixed before any level is named. It is not a coupling of each level
+to a channel. It is \emph{uniform absorption}, in three equivalent forms.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{Complex energy.} \IDN\ With $R_\zeta(z)=-\Xi'(z)/\Xi(z)=\sum_n1/(g_n-z)$, the limit object of
+ Section~\ref{sec:rmatrix},
+ \begin{equation}\label{eq:sykopen-shift}
+ \tau_a(t)=2\,\im R_\zeta(t+\ii a),\qquad S_a(z)=\frac{\Xi(z-\ii a)}{\Xi(z+\ii a)}:
+ \end{equation}
+ the two-rail quantities are those of the unshifted function read on the line $\im z=a$. For zeros on the
+ line this is~\eqref{eq:lorentz}: $\tau_a/2\pi$ is the density of zeros averaged with a Lorentzian of half
+ width $a$.
+\item \emph{One width for all levels.} \IDN\ $S_a$ is the determinant of the S-matrix of
+ $H_{\rm eff}=\mathrm{diag}(g_n)-\ii a$, in which every level decays at the same rate into a channel of its own
+ (for zeros on the line; in general the poles are at $g-\ii(a\mp b)$, and the determinant is the ratio of the
+ two Hadamard products).
+\item \emph{Infinitely many weak channels.} \THM\ (g)/\NUM\ For $M$ equivalent channels of transmission $T$ with
+ $MT\to2\pi\kappa$ the relative variance of the widths is $(2/\beta M)(1-M/n)\to0$
+ (Table~\ref{tab:sykopen-multi}), and the relation of Moldauer and Simonius~\eqref{eq:sykopen-g} gives
+ $|\langle\det S\rangle|=(1-T)^{M/2}\to\e^{-\pi\kappa}=(t/2\pi)^{-a}$, the modulus of~\eqref{eq:optical}
+ and~\eqref{eq:T-kappa}.
+\end{enumerate}
+
+\paragraph{The two descriptions are consistent.} \IDN\ They are one function written in two ways. In the
+uniform-absorption form the levels are the $g_n$ and the lossless object is $R_\zeta$, an R-function with unit
+reduced widths exactly when the $g_n$ are real. An R-function read off the real axis has
+$\im R_\zeta(t+\ii a)>0$, and every collision function built from it,
+$U_\lambda=(1+\ii\lambda R_\zeta)/(1-\ii\lambda R_\zeta)$ with $\lambda>0$, has $|U_\lambda(t+\ii a)|<1$: at
+complex energy flux is removed. This is the language of the optical model: by the averaging theorem of
+Section~\ref{sec:optical}, the value of a bounded analytic collision function at $t+\ii a$ is its Lorentzian
+energy average of half width $a$, and $1-|\langle S_a\rangle|^2=1-\e^{-2\pi\kappa}$ has the form of Moldauer's
+relation~\eqref{eq:moldauer} with $\Gamma/D=\kappa$, where $2\pi\kappa$ is the summed transmission of the weak
+channels. The system on the shifted line is
+passive, that is, it absorbs and nowhere emits, exactly when $\im R_\zeta(t+\ii a)>0$ for every real $t$. By
+\eqref{eq:sykopen-shift} this is $\tau_a>0$, condition (T) of Section~\ref{sec:central}. Its half-plane form is
+(S), $|S_a|<1$ for $\im z>0$, with the flux balance~\eqref{eq:flux}; (S) implies (T) at a given $a$, and for all
+$a>0$ together the two are equivalent (Theorems~\ref{thm:A}, \ref{thm:D}). The passivity theorem of the paper
+(Theorem~\ref{thm:B} for $a\ge\tfrac12$; for all $a>0$ \EQV, Theorem~\ref{thm:D}) is thus the statement that
+uniform absorption of strength $a$ on the levels $g_n$ removes flux at every real energy and supplies none. This
+is a restatement and gives no information on the zeros. In the one-channel form the same function has other
+closed levels, the zeros $e_n$ of $A_a$, and reduced widths $w_n$; $|S_a|=1$ on the real axis because $S_a$ is a
+determinant over all channels (form 2), in which the flux removed from one channel is delivered to the others.
+The $e_n$ and $w_n$ are not independent data of an interior system: equal widths force them
+(Table~\ref{tab:sykopen-picket}), and the near-uniform reduced widths of Section~\ref{sec:widths} are a
+consequence of the common width.
+
+\paragraph{The corrected dictionary row.} \ANA\ In the nucleus the quantity of this kind is not the neutron
+width $\Gamma_{\lambda n}$, which is the coupling of one level to the one neutron channel and follows the
+Porter--Thomas law. It is the radiative width $\Gamma_\gamma$, a sum over many weak photon channels: in the
+Reich--Moore form (Section~\ref{sec:rmatrix}) it enters as the shift $E\to E+\ii\Gamma_\gamma/2$ of every level
+denominator. So $a\leftrightarrow\Gamma_\gamma/2$, and the correspondence $2a\leftrightarrow\Gamma_{\lambda n}$
+that the earlier text implied is withdrawn (dictionary row 75). The fluctuation of $\Gamma_\gamma$ from level to
+level in the \U{238} file was not examined. Where it breaks: the photon channels are decay modes that can be
+counted and observed, with $\Gamma_\gamma/D\approx10^{-3}$; ``infinitely many channels'' of the two-rail system is
+only the displacement of the line by $a$, which restates the definition of $S_a$. The statistics of the levels
+under the absorption also differ at long range (verdict 4 above).
+
+\subsection{Limits and falsifiers}\label{sec:sykopen-limits}
+
+\paragraph{Limits.} $N=32$ has two realisations. Many channels were not run in the symplectic class. No closed formula was evaluated
+for one-channel widths in the orthogonal and symplectic classes (control ensemble instead). Statistics near $g=1$
+depend on the matrix size (the mean width diverges there). Only the centre of the SYK band was examined. Two windows
+on the zeta side; the tabulated zeros are accurate to $10^{-6}$. The formula (d) is quoted from memory and is
+supported by its limits, its mean and the agreement found. \emph{Falsifiers}: a coupling or channel vector in SYK with
+one channel whose widths have relative variance below $2/\nu$; a window of zeros above height $5\times10^5$ with $\kappa\le0.2$ in which the
+delay variance differs from the sine-kernel value by more than $3\,\%$ (measured: $0.4\,\%$ and $1.3\,\%$).

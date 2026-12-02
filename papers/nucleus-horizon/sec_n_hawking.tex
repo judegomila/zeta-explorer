@@ -1,0 +1,491 @@
+% =====================================================================
+\section{Hawking radiation, the interior, and black-hole statistics}\label{sec:hawking}
+
+This section is organised by seven questions about the horizon. Each is answered in one labelled paragraph;
+the detail follows. Section~\ref{sec:horizon} is not reopened: the horizon supplies the gamma factor and
+nothing that contains the zeros; the model has no gravity, no instability and no collapse; several rows
+proposed for the horizon were refuted (Section~\ref{fs:classB}). Nothing below is evidence for or against
+RH. The zeta computations use zeros below height $3\times10^{12}$, where all zeros are verified to be on the
+line~\cite{FSPlattTrudgian}, with one exception: Odlyzko's blocks near the $10^{21}$-st and $10^{22}$-nd zero
+(heights $1.4\times10^{20}$ and $1.4\times10^{21}$) lie above that height; they were computed on the critical
+line, are not covered by the verification, and enter the spacing statistics only. Units $G=c=1$ in the mode tables;
+physical numbers are for one solar mass ($T_H=6.170\times10^{-8}$~K, $S_{\rm BH}=1.0489\times10^{77}k_B$,
+$GM/c^3=4.925~\mu$s, $\kappa_{\rm g}/c=5.076\times10^4$~s$^{-1}$).
+
+\subsection{How does Hawking radiation connect to RH at the horizon?}\label{sec:hawking-q1}
+
+\noindent\textbf{Answer.} \IDN/\ANA\ There are two exact contacts, and neither contains information on where
+the nontrivial zeros are. The scattering phase of the near-horizon dilation model of
+Section~\ref{sec:horizon} (not of the complete exterior, whose transmission is in
+Table~\ref{tab:hawking-grey}) is the gamma factor of $\zeta$, in which the zeros cancel; and the Mellin transform of the Planck factor is
+$\Gamma(s)\zeta(s)$, which uses $\zeta$ as a sum over the occupation numbers of one mode, without the primes.
+Every construction in the literature that brings in the nontrivial zeros inserts arithmetic by hand. No
+derivation of RH from a horizon exists in the literature read, and none is given here.
+
+\paragraph{Established physics.} \CLA\ $T_H=\hbar c^3/8\pi GMk_B$~\cite{Hawking75}. The spectrum emitted in a
+mode is the thermal factor times the greybody factor, the probability of transmission through the curvature
+barrier~\cite{Page76}.
+
+\paragraph{The exact contacts.}
+(a) \IDN\ $S_{\rm even}(E)=\Gamma_\R(\tfrac12+\ii E)/\Gamma_\R(\tfrac12-\ii E)=1/\chi(\tfrac12+\ii E)
+=\zeta(\tfrac12-\ii E)/\zeta(\tfrac12+\ii E)$ \eqref{eq:Seven}, \eqref{eq:ratio} (rechecked: $2\times10^{-31}$
+to $3\times10^{-30}$ at $E=3.7$, $14.1347$, $50$). Its poles are at $E=\ii(2n+\tfrac12)$ whether or not RH
+holds.
+(b) \IDN\ $|\Gamma(\ii E)|^2=\pi/(E\sinh\pi E)$ and $|\Gamma(\tfrac12+\ii E)|^2=\pi/\cosh\pi E$: the Bose and
+Fermi factors of the horizon, with inverse temperature $2\pi$ in boost units, are moduli of the same gamma
+function.
+(c) \IDN\ For $\re s>1$, $\int_0^\infty x^{s-1}(\e^x-1)^{-1}\dd x=\Gamma(s)\zeta(s)$. The sum
+$\zeta(s)=\sum n^{-s}$ arises from $1/(\e^x-1)=\sum_n\e^{-nx}$: $n$ is the occupation number of one mode. At
+$s=4$ this is the Stefan--Boltzmann constant ($\pi^4/15$), at $s=3$ the photon number ($2\zeta(3)$;
+Section~\ref{sec:zeta3}), at $s=2$ the Hawking flux of one chiral boson in $1+1$ dimensions,
+$\pi T^2/12$ \CLA. $T_H$ and $S_{\rm BH}$ themselves contain no zeta value, and with greybody factors the
+transform is no longer $\Gamma(s)\zeta(s)$: the zeta values belong to the ideal Planck factor, not to the
+horizon.
+(d) \IDN\ (classical~\cite{Titchmarsh}, \S2.7). In the critical strip the Rayleigh--Jeans part must be
+removed: for $0<\re s<1$,
+\begin{equation}\label{eq:hawking-planck}
+\int_0^\infty x^{s-1}\Bigl[\frac1{\e^x-1}-\frac1x\Bigr]\dd x=\Gamma(s)\zeta(s).
+\end{equation}
+Checked for this revision at 30 digits: residual $2\times10^{-28}$ at $s=\tfrac12+3\ii$; at the first zero
+the integral is $1.2\times10^{-28}$ in modulus while $|\Gamma(s)|=5.7\times10^{-10}$. So the nontrivial zeros
+are the dilation frequencies at which the quantum part of the Planck spectrum has zero Mellin amplitude.
+This restates the definition of the zeros; ``all such frequencies have $\re s=\tfrac12$'' is RH in other
+words \EQV\ (by construction), and no thermal or horizon principle is known that fixes the real part. \ANA\
+with the zeros as an absorption spectrum~\cite{Connes99}; it breaks because that construction needs all
+places, and a horizon supplies only the real one.
+
+\paragraph{Operator programmes.} \ANA\ in each case. The dilation operator $xp$ with a semiclassical
+regularisation reproduces the smooth count of zeros and no self-adjoint operator~\cite{BerryKeating};
+modified $xp$ models and a Rindler fermion with a boundary need arithmetic input in the boundary
+data~\cite{Sierra16}; for the operator of~\cite{BBM} the criticism~\cite{Bellissard} stands and the authors'
+reply states that reality of the eigenvalues is not proved~\cite{BBMreply}; in~\cite{BGP20} the discrete
+spectrum comes from an imposed identification (Section~\ref{sec:horizon}).
+
+\subsection{Is the fluid at the horizon lossless, like the idealised nucleus?}\label{sec:hawking-q2}
+
+\noindent\textbf{Answer.} \NOC/\ANA\ No for the horizon seen from outside: it absorbs. The model on the real
+axis returns all flux ($|S_a|=1$), which matches the idealised nucleus and, as a formal analogy only, the
+assumption that the complete process of formation and evaporation is unitary. It does not match the absorbing
+exterior, and no information passes in either direction.
+
+\paragraph{Greybody factors.} \CLA/\NUM\ Computed here for the Regge--Wheeler potential
+(Table~\ref{tab:hawking-grey}; reflection plus transmission equals 1 to six digits). At low frequency
+$T\to16M^2\omega^2$ for the scalar $l=0$ wave (cross-section equal to the horizon area): $0.0074$ against
+$0.0064$ at $M\omega=0.02$. This fills the entry ``greybody factors (not computed)'' of dictionary row 9.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrr}
+\toprule
+$M\omega$ & $T$ ($s=0$, $l=0$) & $T$ ($s=1$, $l=1$) & $T$ ($s=2$, $l=2$)\\
+\midrule
+0.05 & 0.0593 & $6.8\times10^{-5}$ & $<10^{-6}$\\
+0.10 & 0.3245 & 0.00198 & $3\times10^{-6}$\\
+0.20 & 0.9089 & 0.1300 & $8.7\times10^{-4}$\\
+0.30 & 0.9936 & 0.8259 & 0.0548\\
+0.40 & 0.99954 & 0.9910 & 0.6899\\
+0.60 & 0.999997 & 0.99997 & 0.99934\\
+\bottomrule
+\end{tabular}
+\caption{Transmission through the Schwarzschild barrier (greybody factors). \CLA\ (computed here; far-field
+tail not corrected).}
+\label{tab:hawking-grey}
+\end{table}
+
+\paragraph{Which side the model matches.}
+(i) \NOC\ A classical horizon has transmission tending to 1 above the barrier; the model has none at any real
+energy. The fluid of the membrane paradigm is dissipative (Section~\ref{sec:fluid}).
+(ii) \ANA\ The absorbing exterior corresponds to $S_a$ read on a line $\im z=h>0$, as for the Reich--Moore
+nucleus: $|S_a|=0.9505$, $0.5681$ at $h=0.1$ and $0.8057$, $0.2594$ at $h=0.5$ ($a=\tfrac14$; $t=20$,
+$1000$). It breaks at the functional form: the averaged model transmission $1-(E/2\pi)^{-2a}$ tends to 1 as a
+power ($0.333$, $0.749$, $0.975$ at $E=14.13$, $100$, $10^4$ for $a=\tfrac14$), a greybody factor
+exponentially ($1-T=4.6\times10^{-4}$, $3\times10^{-6}$ at $M\omega=0.4$, $0.6$). The thickness $a$ is itself
+a shift of this kind, applied to $R_\zeta$: uniform absorption (Section~\ref{sec:sykopen-reading}).
+(iii) \ANA\ Losslessness of the model is the same kind of statement as unitarity of the complete S-matrix of
+a black hole, which is assumed in~\cite{tHooft96} and supported by the Page-curve
+computations~\cite{Penington,AEMM}, against the semiclassical result~\cite{Hawking76}. The model has
+$|S_a|=1$ on the real axis by the functional equation, without hypothesis; that $S_a$ is inner in the
+half-plane for $0<a<\tfrac12$ is equivalent to RH \EQV\ and is not asserted here. Neither statement is a
+result about black holes. It breaks because $S_a$ is a scalar function with no entropy, while unitarity of evaporation concerns
+$\e^S$ states.
+
+\subsection{Are nucleons pairing up like primes?}\label{sec:hawking-pairs}
+
+\noindent\textbf{Answer.} \NOC\ No: the two uses of ``pair'' share a word and not a mechanism, and no
+holographic statement links them. Nucleons pair by attraction, with an energy gap ($0.78$~MeV at $A=238$) and
+a fixed particle number. Primes and zeros have pair \emph{statistics}: twin primes thin out as
+$4C_2/\log X$, and the pair correlation of the zeros is a repulsion. The one exact number in common is a
+value of the polygamma function that appears in both gamma factors.
+
+\paragraph{The nuclear side.} \CLA\ Like nucleons couple to pairs of spin zero through the short-range
+attraction~\cite{BMP58}. Gap $12/\sqrt A=0.78$~MeV; odd--even differences from the neutron separation
+energies of $^{237,238,239}$U ($5.126$, $6.154$, $4.806$~MeV, the first two from memory): $0.51$ and
+$0.67$~MeV. The gap is $3.7\times10^4$ times the level spacing $D_0=21.19$~eV at neutron threshold.
+
+\paragraph{The zeta side.} Twin primes: conjectured density $2C_2x/\log^2x$; infinitude unproved. The
+explicit formula is linear in the prime powers; pairs $(n,n+h)$ enter the two-point function of the
+zeros~\cite{BogomolnyKeating}, and the prime-pair conjecture and the pair-correlation formula imply each
+other heuristically~\cite{KeatingSmith}. Montgomery's density $1-(\sin\pi u/\pi u)^2$~\cite{Montgomery}
+vanishes at $u=0$.
+
+\paragraph{Tests.} \NUM\ (i) A paired sequence alternates short and long spacings. The mean of
+$(-1)^ns_n$ over normalised spacings, in units of its standard error, is $-0.02$, $1.60$, $1.28$ for three
+blocks of $10^4$ zeros (near the $10^{12}$-th, $10^{21}$-th and $10^{22}$-th zero), $1.13$ for the 113
+s-wave spacings of \U{238} below $2.5$~keV, $0.40$ for $2\times10^5$ prime gaps near $10^7$, and $-44.1$ for
+a reference sequence with $30\,\%$ alternation. No sequence is dimerised. (The standard error used neglects
+the correlation of neighbouring spacings, $-0.32$ at lag 1 for the zeros, which enlarges it by a factor of
+about $1.2$; the values in units of the error are then smaller.) Nuclear pairing does not show in
+the compound levels either: it acts on the ground-state masses, 5 to 6~MeV below. (ii) The fraction of primes
+in a twin pair is $0.334$, $0.208$, $0.153$ at $X=10^4$, $10^6$, $10^8$ (leading term $4C_2/\log X$:
+$0.287$, $0.191$, $0.143$): it falls with $X$, where the paired fraction near a Fermi surface does not fall
+with $A$; and no energy is attached to a twin pair. (iii) The two-point function of the zeros near
+$2.7\times10^{11}$ differs from Montgomery's formula by $0.016$ (root mean square, $0<u<3$) and has no excess
+at any distance; attraction would give an excess at small $u$.
+
+\paragraph{One constant in common.} \IDN\ The coefficient $7\zeta(3)/8\pi^2=0.1065696$ of the theory of
+superconductivity and pairing contains $\psi''(\tfrac12)=-14\zeta(3)$ (residual $3\times10^{-30}$), from a sum
+over odd integers; the same value is the third-order coefficient of the gamma factor
+(Section~\ref{sec:zeta3}). It carries no information on zeros or primes and is not a mechanism.
+
+\paragraph{Holography.} \CLA\ Paired condensates at horizons exist in holographic
+superconductors~\cite{HHH08}: a charged black hole in anti-de~Sitter space grows scalar hair, dual to a
+paired phase. No zeta function and no primes enter.
+
+\subsection{How many rungs are there at the horizon?}\label{sec:hawking-rungs}
+
+\noindent\textbf{Answer.} \THM/\NUM/\NOC\ Infinitely many: the rungs are the prime powers, for every
+thickness. The number that carry the fluctuation is finite for every $a>0$: $11.5$ at $a=\tfrac12$, $43$ at
+$a=\tfrac14$, $448$ at $a=0.1$; at $a=0$ it grows without bound, as the fourth power of the logarithm of the
+height. No relation to the horizon entropy $A/4$ is derived, and none is suggested by the numbers.
+
+\paragraph{Effective number.} The fluctuating time delay~\eqref{eq:tau-fluct} is a sum over rungs with
+mean-square weights $w_n=\Lambda(n)^2n^{-1-2a}$, $\sum_nw_n=2V(a)$. Define the participation number
+$N_{\rm eff}(a,T)=(\sum w_n)^2/\sum w_n^2$ over $n\le T/2\pi$ (Table~\ref{tab:hawking-neff}). \IDN\ With
+$C_4=\sum_n\Lambda(n)^4n^{-2}=5.2966571$:
+\begin{equation}\label{eq:hawking-neff}
+N_{\rm eff}(a,\infty)=\frac{(2V(a))^2}{\sum_n\Lambda(n)^4n^{-2-4a}}\ \longrightarrow\ \frac{0.01180}{a^4}\quad(a\to0),
+\qquad N_{\rm eff}(0,T)\sim\frac{\log^4(T/2\pi)}{4C_4}.
+\end{equation}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$T$ & rungs below $T/2\pi$ & $a=0$ & $0.05$ & $0.1$ & $0.25$ & $0.5$ & $1$\\
+\midrule
+$10^2$ & 9 & 6.89 & 6.98 & 7.04 & 6.96 & 6.09 & 3.80\\
+$10^4$ & 278 & 135 & 104 & 78.0 & 32.7 & 11.3 & 4.12\\
+$10^6$ & $14\,733$ & 932 & 428 & 207 & 41.5 & 11.46 & 4.12\\
+$10^{10}$ & $79\,057\,604$ & 9380 & 1521 & 380 & 43.15 & 11.46 & 4.12\\
+$\infty$ & infinite & infinite & 3944 & 447.7 & 43.18 & 11.461 & 4.121\\
+\bottomrule
+\end{tabular}
+\caption{Effective number of rungs $N_{\rm eff}(a,T)$. The limits at $a=0.1$, $0.25$, $0.5$ were recomputed
+for this revision ($447.73$, $43.176$, $11.4607$). \NUM}
+\label{tab:hawking-neff}
+\end{table}
+
+\paragraph{The horizon.} \CLA\ The field modes at a horizon are infinitely many; the entropy is finite only
+with a cutoff at the Planck scale~\cite{FStHooftBrick}. \EST\ To make a model count equal to
+$1.049\times10^{77}$ one would need $a=1.8\times10^{-20}$ (first form of~\eqref{eq:hawking-neff}), or
+$\log(T/2\pi)=3.9\times10^{19}$ at $a=0$, or $T=1.2\times10^{80}$ for the raw number of rungs. The three
+answers differ by tens of orders of magnitude and nothing in the model or in the geometry selects one. The
+cutoff of the model is $a$, a continuous number without dimension; that of the horizon is the Planck area.
+The counting laws differ in kind (Table~\ref{tab:forces-growth}). \NOC.
+
+\subsection{Are the compound levels the zeros, and is the width of the horizon's resonances the bridge
+thickness?}\label{sec:hawking-q5}
+
+\noindent\textbf{Answer.} \IDN/\FAL/\ANA\ ``Compound levels are the zeros'' holds for the class of functions
+and fails for the statistics, as before. ``The widths of the horizon's resonances are the bridge thickness''
+is false for the tower of modes governed by the surface gravity: that tower has one real part and many
+widths, the model many real parts and one width. One family of black-hole modes does have equally spaced real
+parts and a common width, in the limit of large $l$ (at $l=2$ the width is $8\,\%$ below the limit); it belongs to the light ring at $r=3GM/c^2$, not to the horizon, and its width is
+set by the instability of the circular photon orbit, not by the surface gravity.
+
+\paragraph{Modes computed.} \CLA\ Leaver's continued fraction~\cite{Leaver}, gravitational perturbations
+(Table~\ref{tab:hawking-qnm}). The overtones tend to $\ln3/8\pi-\ii(n+\tfrac12)/4$~\cite{Motl,FSMotlNeitzke}:
+for one solar mass a real part of $1.41$~kHz and damping rates spaced by $\kappa_{\rm g}$. The fundamental
+modes at large $l$ tend to $(l+\tfrac12)\Omega_c-\ii\lambda/2$ with $\Omega_c=\lambda=1/(3\sqrt3M)$, the
+frequency and the Lyapunov exponent of the circular photon orbit~\cite{Cardoso09}: spacing $6.22$~kHz per
+unit of $l$, damping time $51.2~\mu$s.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rl@{\qquad\qquad}rlr}
+\toprule
+\multicolumn{2}{l}{overtones, $l=2$}&\multicolumn{3}{l}{fundamental mode, by $l$}\\
+$n$ & $M\omega$ & $l$ & $M\omega$ & width over spacing\\
+\midrule
+0 & $0.373672-0.088962\,\ii$ & 2 & $0.373672-0.088962\,\ii$ & 0.9245\\
+1 & $0.346711-0.273915\,\ii$ & 5 & $1.012295-0.094871\,\ii$ & 0.9859\\
+2 & $0.301053-0.478277\,\ii$ & 10 & $1.996788-0.095864\,\ii$ & 0.9962\\
+3 & $0.251505-0.705148\,\ii$ & 20 & $3.933001-0.096131\,\ii$ & 0.9990\\
+5 & $0.169299-1.195608\,\ii$ & 40 & $7.788045-0.096201\,\ii$ & 0.9998\\
+11 & $0.082598-2.815442\,\ii$ & $\infty$ & $0.19245\,(l+\tfrac12)-0.096225\,\ii$ & 1\\
+$\infty$ & $0.043712-\ii(n+\tfrac12)/4$ &&&\\
+\bottomrule
+\end{tabular}
+\caption{Quasi-normal modes of Schwarzschild. Left: the tower of overtones. Right: the family of fundamental
+modes; the last column is $2|\im\omega|$ over the spacing of the real parts. The seeds for $n\ge1$ were taken
+from memory of published tables and refined by the solver. \CLA}
+\label{tab:hawking-qnm}
+\end{table}
+
+\paragraph{Orientation.} \NUM\ Let $\mathcal R$ be the standard deviation of the imaginary parts of a set of
+poles over that of the real parts. Model: $0$ (inside the verified range). Tower of overtones (the 11 modes
+computed): $8.3$, growing without bound with the number of modes. Family in $l$ ($l=2$ to 40): $0.0006$.
+
+\paragraph{Verdicts.}
+(i) \FAL\ as a dictionary row for the tower. Turned by hand through a right angle it would be a sequence of
+equally spaced levels (spacing $\kappa_{\rm g}$) with common half-width $T_H\ln3$ and width over spacing
+$\ln3/\pi=0.350$: a picket fence (spacing ratio 1, against $0.600$ for the zeros), and the model has
+$\Gamma/D=0.350$ at one height only for each $a$. The tower matches the poles of the gamma factor in $|\im|$
+(Section~\ref{sec:horizon}): the trivial zeros, not the nontrivial ones.
+(ii) \ANA\ (new row). For the family in $l$ the bridge thickness would correspond to half the Lyapunov
+exponent, $a\leftrightarrow\lambda/2$. It breaks in four places: the family belongs to the light ring and
+$\lambda=0.19245/M$ is not $\kappa_{\rm g}=0.25/M$; the real parts are a picket fence with multiplicity
+$2l+1$ and constant density, against unitary statistics and density $\tfrac1{2\pi}\log(t/2\pi)$; width over
+spacing is 1 for all $l$, while the model has $(a/\pi)\log(t/2\pi)$, equal to 1 at one height ($t=3364$ for
+$a=\tfrac12$); and these are classical modes, of order one per multipole, not $\e^S$ microstates. A width common to all
+members is not what a model of a horizon with one decay channel gives (Section~\ref{sec:sykopen}): in the
+light-ring family it is one classical decay rate, in the model uniform absorption.
+(iii) \IDN/\NUM\ ``Compound levels are the zeros'': unchanged (Sections~\ref{sec:rmatrix},
+\ref{sec:stats}).
+
+\subsection{What does the model say deeper than the horizon?}\label{sec:hawking-interior}
+
+\noindent\textbf{Answer.} \IDN/\NOC\ The model does not go past a horizon. Its only inward parameter is the
+thickness $a$. At $a=0$ the fluctuation of the time delay diverges as a pure power law and the scattering
+disappears ($S_0=1$). Beyond it, $S_{-a}=1/S_a$ and $\tau_{-a}=-\tau_a$: negative thickness is the same
+scatterer with time reversed, not a new region. Timelike radius, the singularity, the finite proper time,
+the instability of an inner horizon and the Page curve have no counterpart.
+
+\paragraph{What the model says exactly.} \IDN\ (i) $V(a)=\tfrac12\sum\Lambda(n)^2n^{-1-2a}
+=1/(8a^2)-0.786576+6.02404\,a+\dots$ (Section~\ref{sec:limiting}): $8a^2V=0.805$, $0.898$, $0.967$,
+$0.989$, $0.9994$ at $a=0.5$, $0.25$, $0.1$, $0.05$, $0.01$; the root mean square of the fluctuation of
+$\tau_a$ is $1/(\sqrt2\,a)$ in the limit (status of the limit as in Proposition~\ref{prop:lim-var}). The mean
+delay stays $\log(t/2\pi)$. (ii) $S_0\equiv1$. The delay becomes a row of spikes: $\tau_a$ at the first zero
+is $10.03$, $20.01$, $40.01$, $200.00$ for $a=0.2$, $0.1$, $0.05$, $0.01$ ($2/a$), and midway to the second
+zero $0.092$, $0.046$, $0.023$, $0.0046$. (iii) $S_{-a}=1/S_a$ (residual $4\times10^{-27}$),
+$\tau_{-a}=-\tau_a$. The functional equation exchanges the direct and the dual arm; every damped resonance at
+$g_n-\ii a$ becomes a growing one at $g_n+\ii a$. Nothing new appears at negative $a$.
+
+\paragraph{Against a real interior.} Table~\ref{tab:hawking-interior}.
+
+{\small
+\begin{longtable}{>{\raggedright}p{0.36\textwidth}>{\raggedright}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}}
+\caption{Black-hole interior against the model.}\label{tab:hawking-interior}\\
+\toprule
+black-hole fact \CLA & model & label; where it breaks\\
+\midrule
+\endfirsthead
+\toprule
+black-hole fact \CLA & model & label; where it breaks\\
+\midrule
+\endhead
+Nothing local happens at the horizon of a large hole; the divergences there are those of static observers
+(local temperature $\hbar c/2\pi k_B\ell$ at proper distance $\ell$) & variance $4V(a)\to1/(2a^2)$ as $a\to0$
+(root mean square $0.707/a$) & \ANA:
+a power law of exponent $-1$ from scale invariance in both. Breaks: coefficient $0.707$ against
+$1/2\pi=0.159$; the mean delay stays finite while the delay to a horizon diverges; $a$ is not a distance\\
+Local temperature reaches the Hagedorn temperature one string length from the
+horizon~\cite{FSSusskind} (heuristic) & double pole of $V$ at $a=0$ $=$ energy variance of the primon gas at
+its limiting temperature & \SPEC, as already labelled (Section~\ref{fs:classB-strings}, B1); test not run\\
+Inside, $r$ is timelike; every worldline ends within $\pi GM/c^3=15.5~\mu$s; no stationary spectrum & $a$ is
+a parameter, not a time; $S_a$ is stationary for every $a$ & \NOC\\
+Curvature singularity at $r=0$ & $S_a$ is meromorphic in $a$; the double pole of $V$ is at $a=0$, the
+``horizon'', not deeper & \NOC\\
+The reflections of the extended geometry map the exterior to a second exterior, and the black-hole interior
+to a white-hole interior; none maps outside to inside & $a\to-a$ is time reversal & \ANA\ with the pair black
+hole, white hole and with the two exteriors of the eternal hole~\cite{Israel76,Maldacena01}, $a=0$ as the
+bifurcation surface. Breaks: neither is the interior; a scalar $S_a$ and no entangled state. ``Inside is the
+mirror image of outside'': \NOC\\
+The inner horizon of a charged or rotating hole is unstable~\cite{FSPoissonIsrael} & for $a<0$ all poles are
+growing modes & \ANA\ (weak): the instability of the model is the time reverse of its stability; mass
+inflation is a nonlinear effect at a second horizon\\
+Page curve; after the Page time the interior is encoded in the radiation~\cite{Penington,AEMM} & $S_a$
+unitary at each $a$; no entropy, no state, no evolution & \NOC; ``$a<0$ determined by $a>0$'' resembles it in
+wording only\\
+Hawking flux, evaporation, negative specific heat & none & \NOC\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Do the statistics line up beyond uranium and at the horizon?}\label{sec:hawking-stats}
+
+\noindent\textbf{Answer.} \NUM/\ANA\ At short range each system is in one of the three Wigner--Dyson
+classes, and the classes do not sort ``nucleus'' against ``horizon''. Nuclei beyond uranium have the
+statistics of uranium (orthogonal class), at a significance that depends on which part of each evaluated
+file is used. The Sachdev--Ye--Kitaev (SYK) model, the standard solvable model of
+a black-hole spectrum, takes all three classes in turn as its size changes, so it agrees with the zeros for
+some sizes and with nuclei for others. That agreement is the universality of random-matrix statistics: it
+shows the symmetry class and no shared mechanism. At long range the statistics do not line up: the zeros
+become more rigid than their class because of the primes, the SYK ensemble less rigid. Quasi-normal modes
+are not a spectrum of this kind and cannot be compared.
+
+\paragraph{Data.} Zeros: as in Section~\ref{sec:stats}. Nuclei: s-wave resonances of the even--even targets
+$^{232}$Th, $^{234,236,238}$U, $^{240,242}$Pu, $^{244,246,248}$Cm, $^{252}$Cf from
+ENDF/B-VIII.0~\cite{ENDF8} (resolved range, one $J^\pi$ sequence each; retrieved 30 November 2026). SYK:
+$H=\sum_{i<j<k<l}J_{ijkl}\chi_i\chi_j\chi_k\chi_l$ with $N$ Majorana fermions and Gaussian couplings, exact
+diagonalisation of one parity block (dimension $2^{N/2-1}$) for $N=20$ to 32 on one graphics processor of the
+author's Linux server (2.0 hours in total; 16 to 2000 realisations), with Gaussian matrices of the same sizes
+run through the same code as controls. Statistic: $\langle r\rangle$, the mean ratio of the smaller to the
+larger of consecutive spacings (reference values $0.5307$, $0.5996$, $0.6744$, $0.3863$ for the orthogonal,
+unitary and symplectic classes and for Poisson~\cite{Atas}; the symplectic value is quoted from memory).
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{>{\raggedright}p{0.3\textwidth}>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}}
+\toprule
+system & levels & $\langle r\rangle$ & class\\
+\midrule
+zeros, $n$ near $10^{12}$; $10^{21}$; $10^{22}$ & $10^4$ each & $0.6000$; $0.5972$; $0.6019$ ($\pm0.003$) & unitary\\
+$^{232}$Th, 0 to 4~keV & 242 & $0.543\pm0.020$ & orthogonal\\
+$^{234}$U, 0 to 1.5~keV & 118 & $0.453\pm0.029$ & $2.7$ s.d.\ below: levels missing\\
+$^{236}$U, 0 to 1.5~keV & 81 & $0.513\pm0.035$ & orthogonal\\
+$^{238}$U, 0 to 20~keV & 895 & $0.521\pm0.010$ & orthogonal\\
+$^{240}$Pu, 0 to 5.7~keV (lower half) & 428 (214) & $0.564\pm0.016$ ($0.531\pm0.021$) & lower half orthogonal; full range $2.1$ s.d.\ above orthogonal, $2.2$ below unitary (upper half $0.596$)\\
+$^{242}$Pu, 0 to 0.92~keV & 52 & $0.499\pm0.043$ & orthogonal\\
+$^{244}$Cm; $^{246}$Cm; $^{248}$Cm; $^{252}$Cf & 67; 17; 33; 36 & $0.563$; $0.491$; $0.535$; $0.564$ ($\pm0.04$ to $0.08$) & not separated singly\\
+Pu, Cm, Cf pooled, lower halves (full ranges) & 400 (621) ratios & $0.530\pm0.012$ ($0.555\pm0.012$) & orthogonal; unitary excluded at $5.6$ ($3.7$) s.d.; full ranges $2.0$ s.d.\ above orthogonal\\
+\midrule
+SYK $N=24$; $32$ ($N$ mod $8=0$) & $1000\times2048$; $16\times32768$ & $0.5307$; $0.5305$ & orthogonal\\
+SYK $N=22$; $26$; $30$ ($N$ mod $8=2,6$) & $1500\times1024$; $600\times4096$; $120\times16384$ & $0.6000$; $0.5996$; $0.6003$ & unitary\\
+SYK $N=20$; $28$ ($N$ mod $8=4$) & $2000\times256$; $220\times4096$ & $0.6751$; $0.6745$ & symplectic\\
+\bottomrule
+\end{tabular}
+\caption{Short-range statistics. Errors of the SYK rows are $2$ to $4\times10^{-4}$. Nuclear errors: standard
+deviation over samples of the orthogonal ensemble of the same length; pooled: bootstrap (blocks of ten ratios
+for the full ranges). The pooled lower-half sample takes the lower half of a file of 120 or more levels, the
+first 60 levels of a file of 60 to 119, and all levels of a shorter file; the choice was made because
+evaluators assign and add levels in the upper part of a resolved range, and the pooled value moves by two of
+its standard errors when the full ranges are used, almost all of it from the upper half of the $^{240}$Pu
+file. Values are for the full resolved range unless a lower half is stated; the lower halves of $^{232}$Th, $^{234}$U and $^{238}$U give
+$0.501$, $0.467$ and $0.538$. \NUM}
+\label{tab:hawking-r}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{stat_fig1_spacing_ratio.png}
+\caption{Mean spacing ratio for the zeros, for the s-wave resonances of ten actinide targets, and for the
+SYK model with $N=20$ to 32. For the nuclides with 60 or more levels the point is the lower half of the
+resolved range.}
+\label{fig:hawking-r}
+\end{figure}
+
+\paragraph{Beyond uranium.} \NUM/\CLA\ The transuranium resonances are in the orthogonal class, with no
+significant trend between $A=232$ and $252$ (weighted slope $+0.0026\pm0.0019$ per mass unit; $\chi^2=6.9$ for the
+ten lower-half values about $0.5307$, and $15.3$ for the ten full-range values, of which $7.3$ from $^{234}$U
+and $4.4$ from $^{240}$Pu, probability $0.12$ for ten degrees of freedom; about the unitary value $\chi^2$ is
+$64$ and $114$). The unitary class is excluded for the pooled transuranium sample at $5.6$ standard deviations
+with the lower halves and at $3.7$ with the full ranges. This is expected: the nuclear
+Hamiltonian is invariant under time reversal, and mass enters only through the mean spacing ($13$ to $45$~eV
+in these files)~\cite{HPB,BHP83}. Limits: the files are evaluations in which weak levels were assigned, and in
+places added, with the Wigner and Porter--Thomas laws as a guide, so the agreement is partly built in
+(Section~\ref{sec:stats}); missing levels lower $\langle r\rangle$ (a sample with $10$, $20$, $30\,\%$ of its
+levels removed has $0.518$, $0.513$, $0.498$, each $\pm0.022$ for 200 levels), which goes in the direction of
+$^{234}$U without accounting for all of it: $0.453\pm0.029$ is $1.5$ standard deviations below the value for
+$30\,\%$ of missing levels (levels of another partial wave in the sequence would lower it further; not
+examined). Widths: the relative variance
+of the reduced neutron widths is $2.01$, $1.75$, $2.03$, $1.86$ for $^{232}$Th, $^{238}$U, $^{240}$Pu,
+$^{242}$Pu (Porter--Thomas: 2; sampling error about $\sqrt{56/n}$, that is $0.5$, $0.25$, $0.4$, $1.0$). The
+other files give $1.70$ ($^{234}$U), $1.13$ ($^{236}$U), $1.34$, $1.02$, $0.82$ ($^{244,246,248}$Cm) and $7.23$
+($^{252}$Cf, 36 levels): the values below 2 are what missing weak levels produce, and the last is 4 sampling
+errors above 2 and is not explained here. That the widths follow the Porter--Thomas law is therefore
+supported by the four large files and by the literature, not by every file. The earlier finding is unchanged: nuclear
+widths follow the Porter--Thomas law, zeta widths are nearly uniform (Section~\ref{sec:widths}).
+
+\paragraph{Black-hole models.} \CLA\ A black hole has no measured list of levels; the statements are about
+models: SYK~\cite{SachdevYe,Kitaev15,MaldacenaStanford} and Jackiw--Teitelboim gravity~\cite{SSS,StanfordWitten}
+(Section~\ref{sec:horizon}). The class of SYK by $N$ mod 8 is known~\cite{YouLudwigXu,GGV16}. \NUM\ The
+diagonalisation reproduces it at every $N$ from 20 to 32, within $0.0007$ of the reference value of the
+class (Table~\ref{tab:hawking-r}). \ANA, not promoted: ``the horizon has the statistics of the zeros'' is
+true for a model without time-reversal symmetry and false for one with it; the class is a property of the
+symmetry of the model, not of the presence of a horizon. It breaks because universality makes every chaotic
+system of a class agree at short range, so agreement cannot identify a mechanism; because these are
+ensembles with level density $\e^S$ and the zeros one sequence with density $\tfrac1{2\pi}\log(E/2\pi)$; and
+because nothing in SYK selects the ordinates of the zeros or the primes.
+
+\paragraph{Long range.} \NUM\ The number variance $\Sigma^2(L)$ (variance of the number of levels in an
+interval of $L$ mean spacings) separates the systems (Figure~\ref{fig:hawking-nv}).
+\begin{itemize}
+\item Zeros: $\Sigma^2$ leaves the unitary value by $10\,\%$ at $L=8$ near the $10^{12}$-th zero and beyond
+ $L\approx\log(E/2\pi)/\log2=35$ oscillates between $0.37$ and $0.54$ about a mean of $0.45$ to $0.47$ (range measured for $L\ge71$; between
+ $0.47$ and $0.60$ about $0.53$ near the $10^{22}$-th, beyond $L\approx68$); the ratio to the
+ unitary value is $0.59$ at $L=100$ and $0.46$ at $L=1000$ (block near the $10^{12}$-th zero, $10^4$ zeros).
+ Berry's prime sum~\cite{Berry88}, a semiclassical formula and not a theorem, reproduces the
+ curve with no fitted number (root-mean-square difference $0.003$ to $0.005$).
+\item SYK: $\Sigma^2$ leaves the value of its class \emph{upwards}, by $10\,\%$ at $L=37$ to $86$ for
+ $N=22$ to 32, with an excess $cL^2$ whose coefficient equals the measured variance of the energy scale from
+ one sample to the next (within $20\,\%$ of $1/2\binom N4$ for $N\le30$ \EST). With the scale of each sample
+ removed the $10\,\%$ point moves to $L=122$ to $437$; with eight slow modes removed the SYK curve is not
+ distinguishable from the Gaussian control up to $L\approx900$ ($N=30$). This is the known
+ picture~\cite{GGV16,JiaVerbaarschot}.
+\item At $L=100$: zeros $0.480$ (block near the $10^{12}$-th zero), SYK ($N=30$) $0.949$ or $0.812$ after
+ removal, unitary value $0.813$. At $L=1000$: zeros $0.478$, SYK $14$ or $0.93$ (at $L=934$; $2.0$ with only the
+ scale of each sample removed), unitary value $1.046$. The removal of eight modes itself lowers the value: the
+ Gaussian control has $0.92$ against $1.17$ at $L=3277$, so ``$0.93$'' is not evidence of rigidity beyond the
+ class.
+\end{itemize}
+The scale on which the zeros leave their class is logarithmic in the height (to have it at $L=1000$ the
+height would have to be $2\pi\,2^{1000}\approx10^{302}$); for SYK it is a power of the dimension, or
+exponential in $N$ after the removal. The cause is arithmetic for the zeros (periods $m\log p$, fixed in
+absolute time) and a fluctuation of a few collective variables of the couplings for SYK. The form factor of
+SYK shows no lines of the kind the primes make in that of the zeros \NOC.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{stat_fig3_number_variance.png}
+\caption{Number variance. Left: zeros in three ranges with Berry's prime sum (lines) and the saturation
+scale (dotted). Middle: ratio to the value of the class for SYK (solid: one unfolding for the ensemble;
+dotted: scale of each sample removed) and for the zeros. Right: SYK against its class and against the
+zeros.}
+\label{fig:hawking-nv}
+\end{figure}
+
+\paragraph{Quasi-normal modes.} \NOC\ They are poles of a dissipative problem, not eigenvalues of a
+self-adjoint operator; they are not complete and they are unstable under small
+perturbations~\cite{Jaramillo21}. Spacing statistics of a real sequence are not defined for them, and the
+asymptotic overtones are an equally spaced ladder.
+
+\paragraph{A statement with a test.} \SPEC\ (N1) If some model of a horizon had a number variance that
+saturates below the value of the unitary class at $L$ proportional to the logarithm of the energy, with
+oscillations at arithmetic periods, the long-range statistics would line up with those of the zeros. Test:
+$\Sigma^2(L)$ of single realisations after unfolding each sample, for $L$ from 10 to 1000. For SYK with
+four-fermion couplings at $N=30$ and 32 the test is negative (this section). No such model is known to us.
+
+\subsection{Summary, limits, and computations not done}\label{sec:hawking-summary}
+
+\begin{enumerate}
+\item New exact statements \IDN: \eqref{eq:hawking-planck} in the strip, vanishing at the zeros;
+ \eqref{eq:hawking-neff}; $\psi''(\tfrac12)=-14\zeta(3)$ in both gamma factors; $S_0=1$,
+ $\tau_{-a}=-\tau_a$.
+\item New computations \NUM/\CLA: greybody factors (Table~\ref{tab:hawking-grey}); the two families of
+ modes and their orientation (Table~\ref{tab:hawking-qnm}); $N_{\rm eff}$ (Table~\ref{tab:hawking-neff});
+ tests for alternation; statistics of ten actinides and of SYK for $N=20$ to 32
+ (Table~\ref{tab:hawking-r}).
+\item Verdicts: no derivation of RH from a horizon; the model matches a unitary description and not the
+ absorbing exterior; nucleon pairing has no counterpart; the number of rungs is not an entropy; the
+ horizon tower is not the counterpart of the fixed-width poles \FAL, the photon-sphere family is a partial
+ one \ANA; the model has no interior; short-range statistics agree by symmetry class only and long-range
+ statistics do not agree.
+\end{enumerate}
+Limits. The Odlyzko blocks have $10^4$ zeros each, and two of them lie above the height to which the zeros
+are verified. The SYK spectra for $N\ge24$ could not be recomputed in the referee pass of 1 December 2026 (the
+raw spectra are not stored); the class by $N$ mod 8 was reproduced on a processor with the same driver for
+$N=16$, $18$, $20$, $22$ ($\langle r\rangle=0.5295\pm0.0012$, $0.6004\pm0.0008$, $0.6738\pm0.0007$,
+$0.6000\pm0.0009$), and the long-range numbers were re-read from the stored statistics. The greybody factors
+were not compared with a published table. The evaluators of the \U{238} file state that the levels
+above $2.5$~keV should not be used for statistics. $N=32$ rests on 16 realisations. The original tables of
+the SYK classes were not opened (secondary sources and abstracts). SYK eigenvectors, and so the distribution
+of widths in a channel, were not computed in this section (computed since: Section~\ref{sec:sykopen}).
+
+Computations that the same hardware could do next, in the order of their relation to the objects of this
+paper; none bears on RH. (a) Open one channel in SYK and compute its R-function: the distribution of reduced
+widths and of the time delay, to be set against the Porter--Thomas law and the nearly uniform widths of
+$m_a$ (the comparison of Section~\ref{sec:widths}, for a horizon model); done, Section~\ref{sec:sykopen}. (b) Test (N1) on other horizon
+models (complex or supersymmetric SYK; $N=34$ needs an iterative solver, the dense matrix is 69~GB).
+(c) Test (S1) of Section~\ref{sec:path-shows} for primitive $L$-functions of degree above 1, and test (M1) of
+Section~\ref{sec:surface-summary}; these need processors, not a graphics card.

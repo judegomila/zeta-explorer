@@ -1,0 +1,76 @@
+{
+ "file": "syk22.npz",
+ "nreal": 60,
+ "rows": [
+  {
+   "kappa": 0.1,
+   "mean_g": 0.15534820923196013,
+   "tanh": 0.15580032922161896,
+   "redwidth_relvar": 6.934720159654078e-05,
+   "redwidth_relvar_se": 2.8745435116870133e-06,
+   "rail_spacing_var": 0.17431609389465524,
+   "rail_spacing_var_se": 0.002183690300094809,
+   "levels": 12210
+  },
+  {
+   "kappa": 0.2,
+   "mean_g": 0.30355166681666806,
+   "tanh": 0.3042161928867445,
+   "redwidth_relvar": 0.0004940424656674724,
+   "redwidth_relvar_se": 1.9718445020957568e-05,
+   "rail_spacing_var": 0.16184556975177394,
+   "rail_spacing_var_se": 0.001974564377961399,
+   "levels": 12217
+  },
+  {
+   "kappa": 0.34,
+   "mean_g": 0.4881671967286197,
+   "tanh": 0.4884866406057982,
+   "redwidth_relvar": 0.002402430777685005,
+   "redwidth_relvar_se": 6.77532095229509e-05,
+   "rail_spacing_var": 0.1377097642635148,
+   "rail_spacing_var_se": 0.0016270622683633837,
+   "levels": 12216
+  },
+  {
+   "kappa": 0.6,
+   "mean_g": 0.7377016326359297,
+   "tanh": 0.7363585995164269,
+   "redwidth_relvar": 0.008895096292826903,
+   "redwidth_relvar_se": 0.00017250008803449952,
+   "rail_spacing_var": 0.09172805158133412,
+   "rail_spacing_var_se": 0.0010578457150263844,
+   "levels": 12218
+  },
+  {
+   "kappa": 1.0,
+   "mean_g": 0.9201633642477796,
+   "tanh": 0.9171523356672744,
+   "redwidth_relvar": 0.016036839650889017,
+   "redwidth_relvar_se": 0.00025905256261242416,
+   "rail_spacing_var": 0.045540494772438635,
+   "rail_spacing_var_se": 0.0005538439948714796,
+   "levels": 12217
+  },
+  {
+   "kappa": 2.0,
+   "mean_g": 0.9988028087913626,
+   "tanh": 0.99627207622075,
+   "redwidth_relvar": 0.011205284497563202,
+   "redwidth_relvar_se": 0.00019142256073913534,
+   "rail_spacing_var": 0.011791529038236643,
+   "rail_spacing_var_se": 0.00019655144864682764,
+   "levels": 12209
+  },
+  {
+   "kappa": 4.0,
+   "mean_g": 1.0035759406764004,
+   "tanh": 0.9999930253396107,
+   "redwidth_relvar": 0.0031076538826246888,
+   "redwidth_relvar_se": 7.017556929880319e-05,
+   "rail_spacing_var": 0.0030081335800658062,
+   "rail_spacing_var_se": 6.913460566769976e-05,
+   "levels": 12197
+  }
+ ]
+}

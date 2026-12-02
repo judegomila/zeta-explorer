@@ -16,7 +16,9 @@ The answer given here has four parts.
 \item A \emph{model}: the two-rail system $(A_a,B_a)$ read as a lossless one-channel scattering system with
  R-function $m_a$, S-matrix $S_a$, time delay $\tau_a$, energy form $K_a$ and canonical-system Hamiltonian
  $H_a(t)$ (Sections~\ref{sec:ladder}--\ref{sec:passive}). The model is this reading; it is defined from $\xi$
- and adds no input to it.
+ and adds no input to it. ``One-channel'' names the function class ($S_a$ is a scalar). It does not mean that
+ the width of each resonance is the coupling of its level to one channel: the shift $a$ is the same absorption
+ on every level (Section~\ref{sec:sykopen-reading}).
 \item \emph{Exact dictionaries} between that system, the R-matrix theory of compound-nucleus resonances
  (Section~\ref{sec:nucleus}) and the dilation scattering of a horizon (Section~\ref{sec:horizon}), with the
  point at which each correspondence breaks.
@@ -39,6 +41,22 @@ limiting temperature of the gas with one oscillator per prime and its place in t
 matter at a horizon (Section~\ref{fs:fluid}); and the free string (Section~\ref{fs:strings}). They use the
 definitions and theorems of Sections~\ref{sec:ladder}--\ref{sec:horizon} and the same labels.
 Sections~\ref{sec:explain}--\ref{sec:notdone} refer forward to them where their content is affected.
+
+\noindent Sections~\ref{sec:forces}--\ref{sec:hawking} were added on 1 December 2026, after
+Section~\ref{sec:path}. They take up three further groups of questions: which forces hold a nucleus
+together, how they lead to the R-function of the comparison, and whether the string description of the
+strong force gives anything that can be attached to the ladder (Section~\ref{sec:forces}); whether the
+two-rail system has a surface tension, with an account of the author's earlier work on that question
+(Section~\ref{sec:surface}); and seven questions about Hawking radiation, pairing, the number of rungs, the
+resonances of a horizon, the interior, and the statistics of nuclei beyond uranium and of black-hole models
+(Section~\ref{sec:hawking}), each answered in one labelled paragraph before the detail.
+
+\noindent Section~\ref{sec:sykopen} was added on 2 December 2026, after Section~\ref{sec:hawking}. It opens
+decay channels in the Sachdev--Ye--Kitaev model and compares the widths and time delays with those of the
+two-rail system. Its result changes one reading of the earlier sections, and the affected sentences, table
+rows and captions were corrected on that date: the two-rail system is in the function class of one-channel
+R-functions, as before, but the bridge thickness is not the kind of width that a level has through its coupling
+to one channel; it is uniform absorption (Section~\ref{sec:sykopen-reading}).
 
 \noindent\textbf{What this paper is not.} Nothing here is a proof of RH, evidence for RH, or a physical
 derivation of RH. No statement gives information about the location of zeta zeros beyond what is already
@@ -64,13 +82,14 @@ a reference or proof in a theorem environment.
 \item[\NOC] used in dictionary tables where one system has no object corresponding to the other's.
 \item[\FAL] (Sections~\ref{sec:vacuum}, \ref{sec:balance}) a stated equality that was tested and fails, with the
  refuting numbers.
-\item[\CLA] (Sections~\ref{sec:path}, \ref{fs:fluid}, \ref{fs:strings}) established physics that does not involve $\zeta$, with
+\item[\CLA] (Sections~\ref{sec:path}--\ref{sec:hawking}, \ref{fs:fluid}, \ref{fs:strings}) established physics that does not involve $\zeta$, with
  references. \lab{ESTIMATE} marks an order-of-magnitude number there, and \lab{NONE} a place where no
  correspondence was found.
 \end{description}
 An analogy is never used as a step of an argument. Bibliographic entries carry a flag [V] (record or text
 confirmed by web search, or read, on 24 November 2026, or on 27 November 2026 for the entries of
-Section~\ref{sec:path}) or [U] (not verified); see the note at the head of the
+Section~\ref{sec:path}, or on 30 November and 1 December 2026 for the entries of
+Sections~\ref{sec:forces}--\ref{sec:hawking}) or [U] (not verified); see the note at the head of the
 bibliography.
 
 \subsection{The three systems}
@@ -78,7 +97,9 @@ bibliography.
 \paragraph{The two-rail system.} With $\xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and
 $\Xi(z)=\xi(\tfrac12+\ii z)$, put $E_a(z)=\Xi(z+\ii a)$ for $a>0$. Its even and odd parts $A_a$, $B_a$ are, on
 the real axis, the real and imaginary parts of $\xi(\tfrac12+a+\ii t)$. The ratio $m_a=B_a/A_a=\tan\arg\xi$ is
-the object compared with a nuclear R-function; $S_a=E_a^{\#}/E_a$ is the object compared with an S-matrix. For
+the object compared with a nuclear R-function; $S_a=E_a^{\#}/E_a$ is the object compared with an S-matrix. The
+comparison is one of function class; the common width $2a$ of the resonances of $S_a$ is uniform absorption and
+not a coupling of each level to a channel (Section~\ref{sec:sykopen-reading}). For
 $a\ge\tfrac12$ everything is unconditional. The regime $0<a<\tfrac12$ is the critical strip.
 
 \paragraph{The nucleus.} \U{238} (Z = 92, N = 146, $J^\pi=0^+$) has binding energy 1801.69~MeV and decays by
@@ -102,7 +123,10 @@ discrete spectrum, number $\e^{S}$ with $S=1.0489\times10^{77}k_B$ for one solar
 \item \IDN\ The bridge objects of the framework are, without change, the objects of one-channel resonance
  theory: $m_a$ (R-function), $S_a$ (collision function), $2\re\xi'/\xi$ (time delay), $1/\re(\xi'/\xi)$ at the
  zeros of $A_a$ (reduced widths), $\pi K_a(t,t)=\tfrac12|E_a|^2\tau_a$ (stored energy)
- (Section~\ref{sec:passive}).
+ (Section~\ref{sec:passive}). This is a statement of function class. The thickness $a$ is not the width that a
+ level has through its coupling to one channel: it is uniform absorption,
+ $\tau_a(t)=2\im R_\zeta(t+\ii a)$ with $R_\zeta=-\Xi'/\Xi$ (corrected on 2 December 2026;
+ Section~\ref{sec:sykopen-reading}).
 \item \THM/\EQV\ Passivity of this one-port in any of its forms is a theorem for $a\ge\tfrac12$. The
  Hermite--Biehler form (HB) holds at a given $a$ exactly when $a\ge\Delta$ (no zero has displacement above
  $a$); the other forms are equivalent to it when $E_a$ and $E_a^{\#}$ have no common zero in the upper
@@ -117,7 +141,8 @@ discrete spectrum, number $\e^{S}$ with $S=1.0489\times10^{77}k_B$ for one solar
  is positive at $a=\delta+10^{-5}$ and has one negative mass and one negative length at $a=\delta-10^{-5}$
  (Section~\ref{sec:control}).
 \item \NUM\ The nucleus and the two-rail system differ in symmetry class, in width statistics, in level
- density law and in transmission coefficient; they share the function class, and only in the elastic
+ density law, in transmission coefficient and in the way the continuum is coupled (one channel with a vector
+ random relative to the levels, against the same absorption on every level; item 19); they share the function class, and only in the elastic
  one-channel idealisation of the nucleus: the measured \U{238}${}+n$ system loses flux to radiative capture
  (Section~\ref{sec:nucleus}).
 \item \IDN\ The horizon supplies the archimedean factor exactly. That factor equals the ratio
@@ -176,6 +201,49 @@ discrete spectrum, number $\e^{S}$ with $S=1.0489\times10^{77}k_B$ for one solar
  interchangeable with the height there (test (S1); the outcomes of the four tests (S1) to (S4) are in
  Section~\ref{sec:path-shows}). The isolated and overlapping regimes correspond to the nucleus \ANA; the gap, the onset of
  gravity, the maximum mass, the collapse and the entropy jump have no counterpart \NOC\ (Section~\ref{sec:path}).
+\item \CLA/\IDN/\NOC\ (added 1 December 2026) The energy of \U{238} is the sum of a volume term ($3748.5$~MeV),
+ a surface term ($-683.6$), the Coulomb repulsion ($-971.1$), the symmetry term ($-290.4$) and pairing
+ ($+0.7$~MeV). These forces give a self-adjoint Hamiltonian, levels, one open channel, conservation of flux
+ and so an R-function; for $\zeta$ the losslessness is the statement to be proved, and the forces have no
+ counterpart. The chain ends at the function class: the width that a nuclear level has in its one channel is
+ not the counterpart of the bridge thickness (item 19). The crossing-symmetric Veneziano amplitude is a product of three bridge factors
+ (reciprocals; a classical identity, Proposition~\ref{prop:forces-three}); one channel of the $p$-adic amplitude is the geometric series over
+ the rungs of $p$ (Proposition~\ref{prop:forces-padic}); the Bethe level count of an equidistant fermion
+ ladder is the partition count of one string oscillator. Five connections from strings to the ladder were
+ stated as \SPEC\ and tested; none survived (Section~\ref{sec:forces}).
+\item \THM/\FAL/\NOC/\IDN\ (added 1 December 2026) The author's earlier work on a surface tension of $\zeta$
+ (April to July 2026) contains one theorem, the argument principle ($2\pi$ per zero), and five recorded
+ numbers or claims that are false as stated or that recomputation does not reproduce. The two-rail system has no surface energy: the
+ winding energy is logarithmic, the stored energy $W_h$ is odd in the thickness with no constant term, the
+ Maass--Selberg boundary term is the time delay, nothing is discontinuous at $a=\tfrac12$, and $N(T)$ has no
+ power-law surface term. In the modular-surface realisation the main term of $N(2T)$ is the cusp term of the
+ Weyl law (a boundary term by analogy only) (Proposition~\ref{prop:surface-cusp}; Section~\ref{sec:surface}).
+\item \IDN/\NUM/\ANA/\FAL/\NOC\ (added 1 December 2026) The Planck factor without its classical part has
+ Mellin transform $\Gamma(s)\zeta(s)$ in the critical strip~\eqref{eq:hawking-planck}, a restatement of the
+ definition of the zeros. The horizon exterior absorbs and the model does not. Nucleon pairing has no
+ counterpart among primes or zeros (no alternation of spacings in any sequence tested). The effective number
+ of rungs is finite for $a>0$~\eqref{eq:hawking-neff} and unrelated to the horizon entropy. The quasi-normal
+ tower set by the surface gravity is \FAL\ as counterpart of the fixed-width poles; the light-ring family is
+ an \ANA\ that breaks in four places. $a\to-a$ is time reversal; the interior has no counterpart. Actinide
+ resonances up to $^{252}$Cf are in the orthogonal class (the unitary class is excluded at $5.6$ standard
+ deviations with the lower halves of the evaluated files and at $3.7$ with their full ranges); the Sachdev--Ye--Kitaev model takes all three
+ classes with $N$ mod 8; long-range statistics of zeros and of that model deviate from their class in
+ opposite directions (Section~\ref{sec:hawking}).
+\item \NUM/\THM/\IDN/\ANA\ (added 2 December 2026) In the Sachdev--Ye--Kitaev model with one open channel the
+ reduced widths follow the $\chi^2$ law of the class (relative variance $1.990\pm0.018$, $0.9985\pm0.0064$,
+ $0.4996\pm0.0028$ in the orthogonal, unitary and symplectic class), the resonance widths follow the law of
+ Fyodorov and Sommers with relative variance at least $2/\nu$ at every coupling ($\nu=1,2,4$ by class), and the time delay has a
+ power-law tail. The two-rail system has none of these: its widths are all $2a$ and its reduced widths have
+ relative variance $4\times10^{-5}$ to $0.015$. With $M$ equivalent channels at fixed overlap $\kappa$ the
+ relative variance of the widths is $(2/\beta M)(1-M/n)$ on $n$ levels, $\beta=\nu$ (\THM\ for weak channels; \NUM\ $0.0090$ at $M=100$), and
+ the two-rail system is the limit $M\to\infty$ of weak channels, that is, uniform absorption. Levels of the
+ model with all widths set equal have reduced widths as uniform as those of the two-rail system; the two-rail
+ time-delay variance is within $3\,\%$ of the sine-kernel value for equal widths when $\kappa\le0.34$ and at
+ $0.93$, $0.89$, $0.79$, $0.61$ of it for $\kappa=0.6$, $1$, $2$, $4$; at long range the two differ in opposite
+ directions. Consequence for the dictionary \IDN/\ANA: the function class of items 1 and 5 is unchanged; the
+ bridge thickness is not the coupling of each level to one channel but uniform absorption, $R_\zeta$ read at
+ complex energy $t+\ii a$, and its nuclear counterpart is the radiative width, not the neutron width. This
+ restates the definition of $S_a$ and gives no information on the zeros (Section~\ref{sec:sykopen}).
 \end{enumerate}
 
 \subsection{The machine-checked proof of RH announced on 20 November 2026}\label{sec:alpoge-intro}

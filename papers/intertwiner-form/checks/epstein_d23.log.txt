@@ -1,0 +1,9 @@
+functional equation E*(z1,s)=E*(z1,1-s) at 0.3+4.7i: rel diff 7.3e-31
+lattice sum at s=10 against 2 (2/sqrt23)^s f(s): rel diff 5.13e-30
+local minima: 49
+off-line zero of E*(z_1, s): (0.953260474794660686250509 + 16.29021572039039079296317j)  |f| = 1.34e-30
+off-line zero of E*(z_1, s): (0.7823785766777295641155892 + 46.96099366990746807778427j)  |f| = 7.62e-30
+off-line zero of E*(z_1, s): (0.6636516788595986098265549 + 33.65010058252733512337454j)  |f| = 8.94e-30
+off-line zero of E*(z_1, s): (0.8099915314971334217017831 + 43.85866436500447817928429j)  |f| = 1.65e-30
+off-line zero of E*(z_1, s): (0.7979971571786801862221945 + 29.55176109862911477071554j)  |f| = 2.95e-30
+off-line zeros found with 1/2 < Re s, 0 < Im s < 60.0 : 5

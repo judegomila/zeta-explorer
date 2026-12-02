@@ -1,0 +1,44 @@
+src/New: 192304 lines, 9220 declarations
+src/Lib: 285583 lines, 14700 declarations
+
+== 1. the combination layer: files restated by Section 2-5 of 01-slopes.md
+   New/Reduction/Lattices/Colength.lean               265 lines   15 declarations
+   New/Reduction/Lattices/Heights.lean                235 lines   14 declarations
+   New/Reduction/Lattices/TwistedLattice.lean         517 lines   35 declarations
+   New/Reduction/IntegralTargetForms.lean             121 lines    7 declarations
+   New/Reduction/ShortAndEnough.lean                  458 lines   30 declarations
+   New/Reduction/MainInequality.lean                  159 lines    1 declarations
+   New/Determinant/Twist/LongForms.lean               251 lines    8 declarations
+   total 2006 lines, 110 declarations = 1.04% of src/New, 0.42% of src
+
+== 2. the declarations that Theorem 3.1-3.3 of 01-slopes.md prove in bundle language
+   Reduction/Lattices/Heights.lean                  nonneg_of_one                              33
+   Reduction/Lattices/Heights.lean                  neg_le_of_norm_map_le                       8
+   Reduction/Lattices/TwistedLattice.lean           norm_det_mul_det_gram_le_one               13
+   Reduction/Lattices/TwistedLattice.lean           exists_matrix_elim_mem_lattice             21
+   Reduction/Lattices/TwistedLattice.lean           norm_pow_mul_det_gram_le                   37
+   Reduction/Lattices/TwistedLattice.lean           heightLe_pow_mul_det_gram                  22
+   Reduction/Lattices/TwistedLattice.lean           covolumeLe_of_normSqAt_le                  10
+   Reduction/Lattices/TwistedLattice.lean           CovolumeLe.sumElim                         28
+   Reduction/Lattices/TwistedLattice.lean           covolume_add_index_nonneg                  50
+   Determinant/Twist/LongForms.lean                 mul_completion_cost_le                     15
+   Determinant/Twist/LongForms.lean                 integral_forms_long                        41
+   Reduction/MainInequality.lean                    star_inequality                            75
+   total 12 declarations, 353 lines = 0.184% of src/New
+
+== 3. declarations of src/New whose STATEMENT uses the vocabulary of lattices and heights
+   HeightLe                  24 declarations    626 lines
+   IndexLe                   11 declarations    233 lines
+   CovolumeLe                 6 declarations    156 lines
+   ColengthDvd               22 declarations    571 lines
+   IsOntoUpToColength         7 declarations    311 lines
+   GaugeLe                   16 declarations    625 lines
+   normSqAt                  20 declarations    477 lines
+   relLength                 21 declarations   1021 lines
+   Carries                    3 declarations     62 lines
+   any of them              117 declarations   3612 lines = 1.88% of src/New
+      Congruences       18 declarations    936 lines
+      Determinant        9 declarations    249 lines
+      OneLift           16 declarations    555 lines
+      Reduction         48 declarations    768 lines
+      UpperBound        26 declarations   1104 lines

@@ -1,4 +1,6 @@
-# Short proof, reader's edition
+# Reader's edition of grh-lean: the argument
+
+Formerly called the short edition; the PDFs of version 2 still carry the earlier wording on their title pages; the names change at the next version. Short label: argument edition. The earlier name caused confusion with "the short Lean proof", which is `grh-lean` (L. Sernau and colleagues, Anthropic, with Claude; after L. Alpöge) and is not the author's work; `grh-lean` describes itself as "A short Lean 4 proof of the Generalized Riemann Hypothesis". The directory name `short-proof/` and the file names are unchanged, so that existing links keep working.
 
 > **Status (1 December 2026, version 2).** An exposition. It restates in prose the statements and the proof structure of
 > part of the Lean 4 development `grh-lean`; it adds no verification beyond the comparison of its statements
@@ -122,4 +124,4 @@ Licence. The new prose of this document is released under CC BY 4.0, by this rep
 
 Changes made for the release of 30 November 2026 are listed in `../RELEASE_NOTES.md` (in the document itself: the sentence on the licence of the new prose in the licence notice; 381 pages before and after); those of version 2 in `../RELEASE_NOTES_V2.md`.
 
-The companion edition that reads every declaration, including the library, is in `../long-edition/`.
+The companion edition, the reader's edition of grh-lean: declaration by declaration, which reads every declaration, including the library, is in `../long-edition/`.

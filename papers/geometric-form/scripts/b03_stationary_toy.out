@@ -1,0 +1,4 @@
+d=1: sign(w_i) = [1, -1, 1]..  equals eps_i*sign(w_0): True; max |Gram entry off (d,d)| = 1.15e-41; Gram(d,d) = 1.0
+d=2: sign(w_i) = [1, -1, 1, -1, 1]..  equals eps_i*sign(w_0): True; max |Gram entry off (d,d)| = 8.44e-40; Gram(d,d) = 1.0
+d=4: sign(w_i) = [1, -1, 1, -1, 1]..  equals eps_i*sign(w_0): True; max |Gram entry off (d,d)| = 7.57e-39; Gram(d,d) = 1.0
+d=7: sign(w_i) = [1, -1, 1, -1, 1]..  equals eps_i*sign(w_0): True; max |Gram entry off (d,d)| = 1.52e-34; Gram(d,d) = 1.0

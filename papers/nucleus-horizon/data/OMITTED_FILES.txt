@@ -155,3 +155,5 @@ s14_path/tau_a0.1_t1e2.npz
 s14_path/tau_a0.1_t1e4.npz
 s14_path/tau_a0.1_t1e6.npz
 s14_path/tau_a0.1_t1e8.npz
+# Added with version 3 (3 December 2026): regenerable array of Section 18 (scripts/sec_o_syk_open/zeta_side.py, 8 s).
+sec_o_syk_open/zeta_side.npz

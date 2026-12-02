@@ -1,4 +1,4 @@
-# Concordance: B. Liu's written proof, grh-lean, and the short reader's edition
+# Concordance: B. Liu's written proof, grh-lean, and the reader's edition of grh-lean: the argument
 
 > **Status (2 December 2026).** A table of correspondences between three texts, not a review. It is a reading aid
 > produced by machine comparison and checked row by row as described below. It certifies nothing about any of the
@@ -31,7 +31,7 @@ Author: Jude Gomila. The author is not an author of the paper compared here or o
   <https://github.com/lsernau/grh-lean>, commit `72fead10`, readable edition (folder `grh`). File paths are
   relative to `grh/src`; the number after the colon is the line of the declaration. Names are given in full, with
   the namespace `New`.
-- **The short reader's edition.** [`../short-proof/`](../short-proof/README.md), version 2 (1 December 2026) as
+- **The argument edition** ("Reader's edition of grh-lean: the argument"; formerly called the short edition, and still so called in the PDF of this concordance, on the title page of the edition and in the column name `short_edition_statement` of the table). [`../short-proof/`](../short-proof/README.md), version 2 (1 December 2026) as
   rebuilt on 2 December 2026, 386 pages. Statement numbers are those of
   `../short-proof/Short_Proof_Readers_Edition.pdf`; the numbers of version 1 were not checked and may differ. The
   reader's edition prints Lean names without the prefix `New`.
@@ -39,7 +39,7 @@ Author: Jude Gomila. The author is not an author of the paper compared here or o
 ## What a row says
 
 For one statement or passage of the paper: its number and page; the matching declaration of `grh-lean` (name,
-file, line); the number of the matching statement of the short reader's edition; and the comparison of the
+file, line); the number of the matching statement of the argument edition; and the comparison of the
 paper's statement with the Lean statement, in one of five classes:
 
 | class | meaning | rows |

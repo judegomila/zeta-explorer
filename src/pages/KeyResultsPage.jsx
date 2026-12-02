@@ -19,7 +19,7 @@ import {
 import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
 import { LambdaAfterProofNote } from '../components/ProgramStatus.jsx';
 
-/* /key-results — what the project has found as of 2 December 2026. Static and
+/* /key-results — what the project has found as of 3 December 2026. Static and
    import-light: all content is in src/data/key-results.js.
 
    The page has three parts. (1) How the items were assessed: the two-stage
@@ -200,10 +200,13 @@ function HowToRead() {
       <p style={{ fontSize: 14.5, color: 'var(--ink)', lineHeight: 1.6, margin: 0 }}>
         {earlier} items come from the review of 21 November 2026, in which each was re-run and checked by two
         independent reviewers, both AI agents; their statements, limits and scores are those of that review.
-        {' '}{later} items cover work released or written from 24 November to 1 December 2026. They were assessed
-        on 2 December 2026 by one AI agent from the documents each item links to, with the same scales, and were
-        not re-run or given a second reviewer; {pending} of them rest on texts that are not yet in the repository
-        and are marked in preparation. None of this is external peer review.
+        {' '}{later} items cover work released or written from 24 November to 2 December 2026. They were assessed
+        on 2 December 2026 (one of them, the geometric form of the argument, on 3 December) by one AI agent from
+        the documents each item links to, with the same scales, and were not re-run or given a second reviewer;
+        {pending === 0
+          ? ' the texts of all of them are in the repository, and no item is marked in preparation.'
+          : ` ${pending} of them rest on texts that are not yet in the repository and are marked in preparation.`}
+        {' '}None of this is external peer review.
       </p>
       <p style={{ fontSize: 14, color: 'var(--ink-soft)', lineHeight: 1.6, margin: '8px 0 0' }}>
         Each item gives one sentence saying what holds, the kind of result, the evidence, the limits and the links.

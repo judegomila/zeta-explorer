@@ -50,6 +50,30 @@ python-flint; at most four processes, 8~GB cap each; about 20 minutes of process
 small output files are in the directories \texttt{scripts/} and \texttt{data/} of the repository that holds this
 paper's source (see Appendix~\ref{app:methods}).
 
+\paragraph{Sections~\ref{sec:forces}--\ref{sec:hawking} (added 1 December 2026).} Resonance parameters of
+$^{232}$Th, $^{234,236}$U, $^{240,242}$Pu, $^{244,246,248}$Cm, $^{250,252}$Cf: ENDF/B-VIII.0~\cite{ENDF8}, neutron
+sublibrary, section MF=2 extracted by HTTP range requests from the archive named above on 30 November 2026;
+s-wave rows inside the resolved range only ($^{250}$Cf has 3 levels and is not used). Zeros: the list of
+$1\,747\,336$ ordinates below $1.0001\times10^6$ computed for Section~\ref{sec:path}, and the three Odlyzko blocks
+(the two near the $10^{21}$-st and $10^{22}$-nd zero lie above the height $3\times10^{12}$ to which the zeros
+are verified to be on the line~\cite{FSPlattTrudgian}; they are used for spacing statistics only).
+Meson masses: $\rho(770)$ and $\rho_3(1690)$ from~\cite{PDG24} through a secondary source, the others from memory.
+The author's earlier records on surface tension were read in the project repository and not changed. Compute:
+local runs as above (mpmath, numpy, scipy; one process, 8~GB cap); the SYK spectra and the Gaussian controls of
+Section~\ref{sec:hawking-stats} ran on one graphics processor of the author's Linux server (cupy, dense
+Hermitian solver, complex double precision; seven runs, about 2.0 hours in total, memory cap 32~GB); the raw
+spectra (99~MB) are not stored; the seeds for $N=30$, $32$ and for the controls are in the driver script,
+those for $N=20$ to $28$ were not recorded.
+
+\paragraph{Section~\ref{sec:sykopen} (added 2 December 2026).} SYK spectra with channel overlaps for $N=16$ to
+32 and two Gaussian controls: one graphics processor of the author's Linux server (cupy; 16 jobs, 3.6 hours in
+total, memory cap 32~GB), on 1 December 2026; the seed of each run is $1000+N$ and every realisation is
+regenerated from the seed and its index. The stored spectra and overlaps (587~MB) are not in the repository.
+Zeros: the list of $1\,747\,336$ ordinates below $1.0001\times10^6$ computed for Section~\ref{sec:path}, inside
+the verified range; windows $[5\times10^5,5\times10^5+3000]$ and $[3\times10^4,3\times10^4+3000]$. Local runs as
+above (numpy, scipy, mpmath; one process, 8~GB cap). Scripts and small output files:
+\texttt{scripts/sec\_o\_syk\_open/} and \texttt{data/sec\_o\_syk\_open/}.
+
 % =====================================================================
 \section{Numerical methods and precision}\label{app:methods}
 
@@ -156,7 +180,10 @@ rows 18 to 23 belong to Section~\ref{sec:path}; rows 24 to 54 were added on 29 N
 correspondences of Sections~\ref{sec:vacuum}--\ref{fs:strings}, one row per entry, with the label and the verdict
 stated in the section named in the row. In rows 24 to 54 the first column is the physical or reference object
 of that section (not always the nucleus) and the fourth column is a horizon or a string object; ``N--T'' and
-``T--H'' are then the labels of the first--second and second--third correspondences. No row adds a statement
+``T--H'' are then the labels of the first--second and second--third correspondences. Rows 55 to 74 were added on 1 December 2026 for Sections~\ref{sec:forces}--\ref{sec:hawking}, with the
+same conventions. Rows 75 to 79 were added on 2 December 2026 for Section~\ref{sec:sykopen}; row 75 is the
+corrected reading of the bridge thickness, and rows 4, 5, 8, 9, 24, 25, 55, 68, 71 and 72 were changed with it
+(the function class of row 2 is unchanged). No row adds a statement
 to those sections, and no row is information on the location of zeros.
 
 {\scriptsize
@@ -194,13 +221,15 @@ radius zero\\[0.4em]
 4 & Resonance poles $E_\lambda-\ii\Gamma_\lambda/2$, widths fluctuating, $\Gamma/D=1.2\times10^{-3}$ to
 $4.5\times10^{-3}$ & Poles of $S_a$ at $g_n-\ii a$: common width $2a$ under RH; $\Gamma/D=(a/\pi)\log(t/2\pi)$,
 above 1 for $a=\tfrac12$, $t>3364$ & Quasi-normal modes: $l=2$ fundamental $M\omega=0.37367-0.08896\ii$;
-overtones damped at $\kappa(n+\tfrac12)$ & ANALOGY & ANALOGY & Ladder widths all equal; nuclear widths random;
+overtones damped at $\kappa(n+\tfrac12)$ & ANALOGY & ANALOGY & Ladder widths all equal; nuclear neutron widths random. The common width is uniform
+absorption, not the coupling of each level to a channel (row 75);
 horizon damping rates form a tower that matches in $|\im|$ the poles of the gamma factor of both parities
 together (opposite half-plane in the convention used; QNM real part $T_H\ln3$), not the zeros\\[0.4em]
 5 & Reduced widths $\gamma_\lambda^2$: Porter--Thomas, relative variance 2 &
 $w_n=1/\re(\xi'/\xi)(\tfrac12+a+\ii t_n)$: arithmetic, relative variance $2\times10^{-4}$ to $2\times10^{-2}$ for
 $t>1000$ & none & NO COUNTERPART (statistics); IDENTITY of definition & NO COUNTERPART & The nuclear channel
-vector is random relative to the eigenvectors; the ladder's is fixed by the primes\\[0.4em]
+vector is random relative to the eigenvectors. The ladder's $w_n$ are not couplings of independent levels to a
+channel: their uniformity follows from the common width (rows 75, 78)\\[0.4em]
 6 & Wigner causality bound $\dd\delta/\dd k\ge-a_c+\sin(2(\delta+ka_c))/2k$; at $a_c=0$:
 $\dd\delta/\dd k\ge\sin(2\delta)/2k$ & $\varphi_a'(t)\ge\sin(2\varphi_a)/2t$ (theorem under (W)); separately
 $\tau_a(t)\ge0$ (theorem $a\ge\tfrac12$; all $a$ iff RH) & Time delay of the gamma factor alone: $2\theta'(E)$ =
@@ -212,13 +241,16 @@ $\tfrac14A_h^2m_h'$ (Foster) & Positive conserved energy of exterior perturbatio
 one-port; ANALOGY with the nucleus (whose neutron port is lossy) & ANALOGY & For the Schwarzschild exterior the
 positive energy is proved and implies stability; for the ladder the sign is the statement to be proved\\[0.4em]
 8 & Effective Hamiltonian $H-\ii\pi WW^\dagger$, GOE $H$, many channels & $H_{\rm eff}=\mathrm{diag}(e_n)-\ii vv^T$,
-one channel; eigenvalues $g_n-\ii a$ to $1.6\times10^{-6}$ & none & IDENTITY of form (rank one) & NO COUNTERPART &
-The ladder's $H_{\rm eff}$ is assembled from $\xi$ itself\\[0.4em]
+one channel; eigenvalues $g_n-\ii a$ to $1.6\times10^{-6}$. The same poles from $\mathrm{diag}(g_n)-\ii a$
+(row 75) & none & IDENTITY of form (rank one) & NO COUNTERPART &
+The ladder's $H_{\rm eff}$ is assembled from $\xi$ itself. The rank-one form is a representation of $S_a$; it
+does not say that each level is coupled to one channel with a strength of its own\\[0.4em]
 9 & Optical model: neutron transmission coefficient $T\approx2\pi S_0\sqrt{E/\text{eV}}=6.4\times10^{-4}$ (1~eV),
 $2.0\times10^{-2}$ (1~keV), $9.1\times10^{-2}$ (20~keV) & $\langle S_a\rangle\to(E/2\pi)^{-a}\e^{\ii\pi a/2}$;
 $T=1-(E/2\pi)^{-2a}\to1$ (``black'') & Absorption cross-section / greybody factors (not computed) & IDENTITY of
 the averaging theorem; ANALOGY otherwise & ANALOGY & The ladder tends to complete absorption; the nucleus is
-weakly coupled to its neutron channel at these energies\\[0.4em]
+weakly coupled to its neutron channel at these energies. The ladder's transmission is the summed transmission
+of the weak channels of uniform absorption (row 75), not that of one strongly coupled channel\\[0.4em]
 10 & Level density: Bethe $\exp(2\sqrt{a_{\rm LD}U})$ (fitted model; the cited source finds constant-temperature
 behaviour); $\dd\ln N/\dd\ln E\approx10$ to 12 at $S_n$; $D_0=21.19\pm0.55$~eV (evaluated, missing-level
 corrected; $20.3\pm0.6$~eV in the other evaluation) &
@@ -296,10 +328,11 @@ $1-\e^{-2\pi\kappa}$; fixed almost periodic prime sum of variance $4V(a)$ (theor
 $0<a<\tfrac12$ theorem under a zero-free condition implied by RH, Proposition~\ref{prop:lim-var}; finite windows
 numerical observation) & Damping rate of quasi-normal modes $\sim c^3/GM$ against spacing $\sim\e^{-S}$: always
 overlapping (if microstates exist) & IDENTITY for Moldauer's relation (algebra); ANALOGY otherwise & ANALOGY &
-The prime sum is not random and has no ensemble; its absolute size does not change with height; one channel,
-equal widths; overlap grows logarithmically, not exponentially\\[0.4em]
+The prime sum is not random and has no ensemble; its absolute size does not change with height; a scalar
+$S_a$ with equal widths, which is uniform absorption and not one channel (row 75); overlap grows logarithmically,
+not exponentially\\[0.4em]
 25 & ``Fluid'': saturated Fermi liquid in the bulk; optical-model absorber for $\Gamma/D>1$ & Averaged S-matrix of
-modulus $(t/2\pi)^{-a}$: a nearly black one-channel absorber & Membrane paradigm for the exterior response,
+modulus $(t/2\pi)^{-a}$: a nearly black absorber, the same absorption on every level (row 75) & Membrane paradigm for the exterior response,
 $\eta/s=\hbar/4\pi k_B$; no stationary interior fluid & ANALOGY (spectral sense only) & ANALOGY; ``black
 absorber'' not adopted (row 45) & The model has no bulk, no density and no equation of state\\[0.4em]
 26 & What limits growth: fission (barrier of the charged drop gone at $Z\approx120$ to 140); with gravity, the
@@ -434,7 +467,156 @@ equation of state inside a horizon and no role for the primes\\[0.4em]
 \multicolumn{7}{l}{\emph{Row 54: the one line of Table~\ref{tab:path-verdicts} not covered by rows 3, 4, 18--26 and 45.}}\\[0.2em]
 54 & Collapse on a time scale of $0.1$ to $1$~ms beyond the turning point & none: the system is stationary; $t$ is a
 frequency variable, not a time & Horizon forms within about a millisecond of the onset (estimate) & NO
-COUNTERPART & NO COUNTERPART & --\\
+COUNTERPART & NO COUNTERPART & --\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 55--61: forces and strings (Section~\ref{sec:forces}; added 1 December 2026). First column: the nucleus or the hadron spectrum; fourth column: a string object.}}\\[0.2em]
+55 & Strong force (range $1.41$~fm), Coulomb repulsion, surface, exclusion principle and pairing:
+$3748.5-683.6-971.1-290.4+0.7$~MeV for \U{238}. They give a self-adjoint Hamiltonian, levels, one open channel,
+flux conservation and an R-function & none: no forces and no Hamiltonian given in advance; losslessness for
+$0<a<\tfrac12$ is the statement to be proved (EQUIVALENT TO RH) & Flux tube of tension $0.9$ to $1.0$~GeV/fm (the
+confining force; nuclear binding is $0.85\,\%$ of the nucleon mass) & NO COUNTERPART for the forces; IDENTITY of
+the resulting function class (row 2) & NO COUNTERPART & For the nucleus the forces explain the losslessness (in the
+idealisation without capture); for the ladder nothing does. The chain from the forces ends at the function
+class: the width of a level in the one nuclear channel is not the counterpart of the thickness (row 75)\\[0.4em]
+56 & Hadron four-point amplitude of Veneziano (written for resonances; zero-width poles at $\alpha(s)=n$) &
+Bridge $\chi$: the crossing-symmetric amplitude is $1/\chi(a_1)\chi(a_2)\chi(a_3)$~\eqref{eq:forces-three} &
+Tree amplitude of the open string & -- & IDENTITY ($10^{-50}$) & The poles are those of the gamma function (the
+trivial side); no channel has a pole at a nontrivial zero; duality relates two expansions of one function, the
+functional equation a function and its reflection\\[0.4em]
+57 & -- & Rungs $m\log p$ of one prime: one channel of the $p$-adic amplitude is $(1-1/p)\sum_m\e^{-a_jm\log p}$
+\eqref{eq:forces-padic}; weighted sum over primes $=-\zeta'/\zeta$ for $\re a>1$ & $p$-adic string amplitude;
+adelic product 1 (theorem, quoted; row 51) & -- & IDENTITY ($10^{-50}$) & Poles imaginary and periodic: no mass
+spectrum. The sum over primes converges only at thickness above $\tfrac12$; the product over primes converges
+for no kinematics\\[0.4em]
+58 & Regge trajectory $J=\alpha_0+\alpha'M^2$; $\rho$: $\alpha_0=0.43$ to $0.47$, $\alpha'=0.89$ to
+$0.92$~GeV$^{-2}$; width over spacing $0.1$ to $0.6$ ($\rho$ to $a_4$), rising with $M^2$ & Thickness $=\tfrac12+\alpha(x)$
+\eqref{eq:forces-thick} on the zero-energy locus; overlap $(a/\pi)\log(t/2\pi)$ & Rotating string,
+$\alpha'=1/2\pi\sigma$ (tension from the spectrum within $3\,\%$ of the conventional $0.18$~GeV$^2$, $10$ to
+$12\,\%$ below the lattice value $0.198$~GeV$^2$) & no number for a nucleus
+(SPECULATION F3: fails) & IDENTITY for intercept 1 on the zero-energy locus only; ANALOGY for the $\rho$
+trajectory & A nucleus is not a point of a trajectory and
+has no compact direction; the zeros cancel on that locus. ``$\rho$ trajectory $=$ odd-integer ladder'' needs
+intercept $\tfrac12$: fails\\[0.4em]
+59 & Bethe level count $\e^{2\sqrt{a_{\rm LD}U}}$; \U{239} at $S_n$: exponent $23.96$ & Zeros: count
+$(T/2\pi)\log(T/2\pi\e)$, local exponent $1.52$ to $1.04$; integers and rungs: $\e^E$, $\e^E/E$ & One oscillator
+ladder: partitions $p(n)$, $\e^{2\pi\sqrt{n/6}}$; string in the mass variable: $\e^{M/T_H}$ & nucleus--zeros: NO
+COUNTERPART (row 10) & nucleus--string: IDENTITY for the idealised count; rungs--string in mass: ANALOGY (exponent
+1) & Real nuclei: pairing, shells, back-shift. The count of zeros is on the side of the gamma factor, not of a
+level density\\[0.4em]
+60 & Hadron gas with Hagedorn's density: $\beta_HU=k[1/v-\tfrac{27}8\log v+C]$, $C=-12.5$ to $+3.5$, $k\propto V$
+& Primon gas: $U=1/v-\gE+O(v)$ & Free string: $T_H/\sqrt\sigma=0.691$ ($D=4$) & SPECULATION (F2): fails & -- &
+Logarithmic term absent from the primon gas; no selected constant; the primon gas has no tension.
+$\sqrt{3/2\pi}=0.6910$ against $\log2=0.6931$ is a coincidence\\[0.4em]
+61 & Hadron masses at fixed quantum numbers: orthogonal class (as nuclei) & One prime's rungs: equally spaced;
+all rungs: variance $0.62$ to $0.71$, towards Poisson; zeros: unitary class & One Regge trajectory, Veneziano
+poles: equally spaced & SPECULATION (F1): fails & fails & Four different kinds of sequence; the rungs lie
+between the orthogonal class and Poisson ($\langle r\rangle=0.45$ to $0.47$)\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 62--66: surface tension (Section~\ref{sec:surface}; added 1 December 2026). Fourth column: the modular surface or another reference system.}}\\[0.2em]
+62 & Surface tension $0.98$ to $1.08$~MeV\,fm$^{-2}$; surface energy $683.6$~MeV ($18\,\%$ of the volume term);
+thickness $2.3$ to $2.4$~fm; vanishes at $T_c=17.9$~MeV & none: no quantity with a term proportional to a boundary
+beside a volume term, in five places examined & Membrane paradigm: a surface with viscosity, no tension computed
+here & NO COUNTERPART & -- & $a=\tfrac12$ is the edge of what is proved, not an interface: every quantity is smooth
+across it\\[0.4em]
+63 & Vortex in a superfluid film: quantised circulation, energy $\propto\log(L/a)$ & Zero of $\xi$: flux $2\pi$
+(argument principle); energy $2\pi\log(R/r_0)+1.0627$ around the first zero & -- & ANALOGY (the earlier name
+``surface tension'' for the $2\pi$ was a misnomer) & -- & No area or perimeter term; no second phase inside the
+curve\\[0.4em]
+64 & Slab between two faces: energy $2\gamma+h\varepsilon$ & Bridge of thickness $h$: $W_h=hL(t)+O(h^3)$, odd in
+$h$~\eqref{eq:surface-W}; mean time delay independent of thickness & -- & NO COUNTERPART (IDENTITY for the
+expansion) & -- & The thickness is a coupling strength, not an amount of material\\[0.4em]
+65 & Mode count of a cavity: volume, surface and curvature terms; ratio $A^{-1/3}=0.161$ for \U{238} & $N(T)$:
+no power-law surface term (fitted terms within one standard error of zero at $T=10^6$); constant $\tfrac78$ &
+Modular surface: cusp forms carry the volume term $T^2/12$; the main term of $N(2T)$ is the cusp term of the
+Weyl law (Proposition~\ref{prop:surface-cusp}); Maass--Selberg boundary term $=$ time delay
+\eqref{eq:surface-MS} & NO COUNTERPART (theorem and numerical observation) & IDENTITY for the cusp term; ANALOGY
+for calling it a boundary & In that realisation the zeta count is all cusp term and no volume term; the cusp
+term is $T\log T$, not a surface power\\[0.4em]
+66 & Shell correction to the liquid-drop energy (sum over orbits of the mean field) & $S(T)$: formal sum over
+prime powers, root mean square $0.439$ below $10^6$ & -- & ANALOGY & -- & No mean field and no particle number on
+the zeta side\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 67--74: Hawking radiation, the interior, statistics (Section~\ref{sec:hawking}; added 1 December 2026).}}\\[0.2em]
+67 & Thermal radiation of a hot nucleus (evaporation spectra; not treated) & $\Gamma(s)\zeta(s)$ as the Mellin
+transform of the Planck factor: $\re s>1$, and $0<\re s<1$ after removal of the classical
+part~\eqref{eq:hawking-planck}; zeros $=$ frequencies of zero amplitude (a restatement) & Hawking spectrum
+$=$ Planck factor $\times$ greybody factor; $T_H$, $S_{\rm BH}$ contain no zeta value & -- & IDENTITY for the ideal
+Planck factor; ANALOGY for every programme that brings in the zeros & $\zeta$ enters as a sum over occupation
+numbers, without the primes; with greybody factors the transform is not $\Gamma\zeta$; no principle fixes
+$\re s$\\[0.4em]
+68 & Lossless one-channel idealisation (measured system: capture) & $|S_a|=1$ on the real axis; $|S_a|<1$ on
+$\im z=h>0$; the thickness $a$ is itself a shift of this kind, applied to $R_\zeta$ (row 75) & Exterior: absorption $0.909$ at $M\omega=0.2$ ($s=0$, $l=0$); complete evaporation assumed unitary
+& IDENTITY of class (row 2) & NO COUNTERPART for the exterior; ANALOGY for an assumed unitary S-matrix & Power-law
+against exponential approach of the transmission to 1; a scalar function and no entropy against $\e^S$ states\\[0.4em]
+69 & Pairing: attraction, gap $0.78$~MeV at $A=238$ ($3.7\times10^4$ level spacings), fixed particle number &
+Twin primes (fraction falling as $4C_2/\log X$); pair correlation of the zeros (repulsion); no alternation of
+spacings (statistic $-0.02$ to $1.6$ standard errors) & Holographic superconductors: paired condensate at a
+charged horizon, no $\zeta$ & NO COUNTERPART & NO COUNTERPART & One common constant, $\psi''(\tfrac12)=-14\zeta(3)$,
+from the gamma factors; not a mechanism\\[0.4em]
+70 & Number of levels below $S_n$: about $\e^{24}$ & Rungs: countably infinite; effective number $11.46$
+($a=\tfrac12$), $43.2$ ($\tfrac14$), $0.0118/a^4$ ($a\to0$), $\log^4(T/2\pi)/21.2$ at $a=0$ & Entropy
+$1.049\times10^{77}$; modes infinite without a Planck cutoff & NO COUNTERPART & NO COUNTERPART & Matching the
+entropy needs $a=1.8\times10^{-20}$ or $T=\e^{3.9\times10^{19}}$ or $T=1.2\times10^{80}$, by three different rules; nothing selects
+one\\[0.4em]
+71 & Compound levels: real parts dense, widths random & Poles $g_n-\ii a$: many real parts, one width (uniform absorption, row 75) & Overtone
+tower: one real part ($T_H\ln3$), widths $\kappa_{\rm g}(n+\tfrac12)$. Light-ring family: real parts
+$(l+\tfrac12)\Omega_c$, one width $\lambda/2$ & (row 4) & FALSE for the tower (spread ratio $8.3$ against 0);
+ANALOGY for the light-ring family ($0.0006$) & The family belongs to $r=3GM/c^2$, not the horizon; picket fence;
+width over spacing 1 at every $l$; $\lambda\ne\kappa_{\rm g}$; classical modes\\[0.4em]
+72 & -- & $a\to0$: variance $4V\to1/2a^2$, $S_0=1$; $a\to-a$: $S_{-a}=1/S_a$, $\tau_{-a}=-\tau_a$ (time reversal) &
+Interior: timelike $r$, end of every worldline within $15.5~\mu$s, singularity, unstable inner horizon, Page
+curve & -- & NO COUNTERPART for the interior; ANALOGY of $a\to0$ with the divergences seen by static observers,
+and of $a\to-a$ with the white hole or the second exterior & $a$ is not a distance or a time; coefficient $0.707$
+against $0.159$; a scalar $S_a$, no entangled state\\[0.4em]
+73 & s-wave resonances of Th, U, Pu, Cm, Cf: orthogonal class ($0.530\pm0.012$ for Pu, Cm, Cf pooled over the
+lower halves of the files, $0.555\pm0.012$ over the full ranges); widths Porter--Thomas in the four large files
+(relative variance $1.75$ to $2.03$; $0.8$ to $1.7$ and $7.2$ in the small ones) & Zeros: unitary class ($0.6000\pm0.0029$); widths nearly uniform & SYK: orthogonal, unitary,
+symplectic for $N$ mod $8=0$; $2,6$; $4$ ($0.5307$; $0.6000$; $0.6751$) & different classes (rows 5, 11) &
+ANALOGY: agreement for $N$ mod $8=2,6$ only, by universality & The class follows the symmetry of the model, not
+the presence of a horizon; ensembles with density $\e^S$ against one sequence\\[0.4em]
+74 & Long range: level sets too short & Number variance saturates at $L\approx\log(E/2\pi)/\log2$ below the
+unitary value ($0.59$ of it at $L=100$ near the $10^{12}$-th zero): the primes & SYK: above the class value, excess
+$cL^2$ from fluctuations of the couplings; at or below the class value after removal of slow modes (the
+removal lowers the Gaussian control as well); quasi-normal
+modes: not a spectrum of this kind & -- & does not line up (SPECULATION N1: negative for SYK) & Opposite sign;
+logarithmic against power-law scale; no prime lines in the model\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 75--79: open channels and the reading of the bridge thickness (Section~\ref{sec:sykopen}; added 2 December 2026). Fourth column: the SYK model with decay channels.}}\\[0.2em]
+75 & Width of a level. Neutron width $\Gamma_{\lambda n}=2P\gamma_\lambda^2$: the coupling of that level to the
+one neutron channel, a property of the level, Porter--Thomas distributed. Radiative width $\Gamma_\gamma$ (mean
+$23.3$~meV): a sum over many weak photon channels; in the Reich--Moore form it is the shift
+$E\to E+\ii\Gamma_\gamma/2$ of every level &
+Bridge thickness $a$: not a property of a level and not a coupling of each level to one channel. It is uniform
+absorption: the function $R_\zeta=-\Xi'/\Xi=\sum1/(g_n-z)$ read at complex energy $t+\ii a$,
+$\tau_a(t)=2\im R_\zeta(t+\ii a)$; equivalently $S_a=\det S$ for $H_{\rm eff}=\mathrm{diag}(g_n)-\ii a$;
+equivalently the limit $M\to\infty$ of weak channels with total transmission $2\pi\kappa$. $|S|<1$ off the real
+axis is absorption, and ``passive on the shifted line'' is $\tau_a>0$ (theorem for $a\ge\tfrac12$; for all $a>0$
+equivalent to RH). The one-channel form $m_a$, $\mathrm{diag}(e_n)-\ii vv^T$ (rows 2, 8) is another
+representation of the same function &
+SYK with $M$ equivalent channels: relative variance of the widths $(2/\beta M)(1-M/n)$, zero in the limit; a
+black hole coupled to a bath through a few operators is on the few-channel side &
+IDENTITY of function class (row 2), unchanged. ANALOGY $a\leftrightarrow\Gamma_\gamma/2$; the reading
+$2a\leftrightarrow\Gamma_{\lambda n}$ is withdrawn &
+THEOREM for the limit; NUMERICAL OBSERVATION for the approach &
+``Infinitely many channels'' is only the displacement of the line by $a$: it restates the definition of $S_a$
+and carries no information on the zeros. Photon channels are countable decay modes with
+$\Gamma_\gamma/D\approx10^{-3}$; the fluctuation of $\Gamma_\gamma$ in the file was not examined\\[0.4em]
+76 & Reduced widths: Porter--Thomas (row 5) & $w_n$: relative variance $4\times10^{-5}$ to $0.015$ at
+$\kappa=0.1$ to 4 & SYK, one channel: $\chi^2_\nu$ with $\nu=1,2,4$ by class; relative variance
+$1.990\pm0.018$, $0.9985\pm0.0064$, $0.4996\pm0.0028$ & (row 5) & differs (NUMERICAL OBSERVATION) & SYK with one
+channel is on the side of the nucleus, not of the ladder\\[0.4em]
+77 & Widths of the levels in one channel fluctuate (row 4) & One width $2a$: relative variance 0 & One channel:
+law of Fyodorov and Sommers (unitary class), relative variance at least $2/\nu$ at every coupling. $M$ channels:
+$(2/\beta M)(1-M/n)$, $0.0090$ at $M=100$ & (row 4) & differs for one channel; agrees in the limit $M\to\infty$
+& The ladder lies on the family at no finite $M$; the branch above perfect coupling (one broad state) has no
+counterpart\\[0.4em]
+78 & -- & Time delay at overlap $\kappa$: relative variance $0.894$, $0.375$, $0.0448$, $0.00996$, $0.00192$ at
+$\kappa=0.2$, $0.34$, $1$, $2$, $4$ ($t\approx5\times10^5$) & SYK levels with all widths equal: $0.918$, $0.393$,
+$0.0513$, $0.0127$, $0.00313$ (sine-kernel value within $2\,\%$); reduced widths $7\times10^{-5}$ to $0.016$. One
+channel: power-law tail of the time delay & -- & agrees for $\kappa\le0.34$ (ladder within $3\,\%$ of the
+sine-kernel value); ladder at $0.93$, $0.89$, $0.79$, $0.61$ of it for $\kappa=0.6$, $1$, $2$, $4$: differs
+(NUMERICAL OBSERVATION) & At large overlap the ladder's variance is the prime sum $4V(a)/\log^2(t/2\pi)$, and its
+autocorrelation oscillates with the period $2\pi/\log2$\\[0.4em]
+79 & Long range: level sets too short (row 74) & Number variance of the zeros near $t=5\times10^5$: $0.31$ to
+$0.45$ for $L=5$ to 200 (unitary class: $0.58$ at $L=10$, $0.88$ at $L=200$) & SYK, $N=30$: $0.92$ at $L=100$,
+$3.2$ at $L=1000$ (cubic unfolding), $0.98$ at $L=1000$ after a degree-8 refit & -- & differs, in opposite
+directions (row 74) & Uniform absorption on a unitary-class spectrum is not the ladder at long range\\
 \bottomrule
 \end{longtable}
 }

@@ -1,0 +1,260 @@
+% =====================================================================
+\section{Surface tension}\label{sec:surface}
+
+The surface term of Section~\ref{sec:forces-plain} raises two questions. Was surface tension examined with the
+zeta function in the author's earlier work, and what is the status of that work? And does the two-rail
+system have a quantity with the role of a surface energy? Answers: yes, in April 2026, and one statement of
+that work is a theorem (the argument principle), which counts zeros and is not a tension; and no, in each of
+five places where a surface energy could sit. One exact statement in the opposite direction is recorded: in
+the one self-adjoint realisation the paper has, the main term of the count of zeros is itself the cusp
+term of a Weyl law (a boundary term only by analogy). Nothing in this section is information on the location of zeros.
+
+In addition to the labels of Section~\ref{sec:intro}, two words are used in the table of the earlier work:
+``definition'' (a quantity fixed by hand, with no content to test) and ``refuted'' (a recorded number or
+claim that the recomputation does not reproduce; the label \FAL).
+
+\subsection{The earlier work and its present status}\label{sec:surface-earlier}
+
+The records are items of the author's project log (identifiers ``imp-$n$''), read for this section without
+change. Dates are those of the records.
+
+{\small
+\begin{longtable}{>{\raggedright}p{0.2\textwidth}>{\raggedright}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}}
+\toprule
+item & date & content\\
+\midrule
+\endhead
+imp-143 & 4 April 2026 & ``Surface tension Hamiltonian'': the Laplacian of $\log|\zeta|$ named a surface
+ tension; a functional $H=\sum_\rho(\sigma_\rho-\tfrac12)^2+\sum\log(1/|\rho-\rho'|)$ on
+ configurations of zeros (form of the record, which does not say whether a pair is counted once or twice;
+ the module counts each pair once and has the one-body term $|\sigma_\rho-\tfrac12|$, coded as $|0.5-0.5|$);
+ the de~Bruijn--Newman time read as an annealing temperature\\
+imp-142 & 4 April 2026 & ``Zeros as vacuum bubbles'': bubble radius defined as half the gap to the nearest
+ zero; free energy $F(R)=4\pi R^2\gamma-\tfrac43\pi R^3\Delta P$ with $\gamma=1$ and
+ $\Delta P=(\sigma-\tfrac12)^2$ put in by hand; ``surface tension quantised at $2\pi$ per bubble''\\
+imp-138, imp-147 & 4 April 2026 & cite imp-143 (in a note on duality; as one of seven frameworks)\\
+imp-914 & 24 April 2026 & cross-check of imp-143; finds a sign error that the absolute value hides, and that
+ the one-body term of $H$ is identically zero in the code; it keeps the reading of the numbers as a blow-up of
+ the Laplacian and the ground-state statement\\
+imp-2323 & 1 June 2026, corrected 3 July & survey on a grid in $\sigma$: no discontinuity and no jump of an
+ order parameter inside $(\tfrac12,1)$\\
+route map & 19 June 2026 (date of the file; the entry cites imp-34813 of 6 July) & ``bulk order parameter empirically eliminated''; ``topological surface tension
+ $=$ quantised winding: closed''\\
+imp-2673, imp-2696, imp-2859 & 25 to 26 June 2026 & winding of the phase under the heat flow is
+ non-increasing; no improvement of the bound on $\Lambda$\\
+imp-34813 & 6 July 2026 & corrects the three items above: the flow used is the de~Bruijn flow at negative
+ time, the monotonicity is classical~\cite{FSdeBruijn}, no new bound\\
+imp-34790 & (not dated here) & the divergence of the ``curvature'' at $\sigma\to\tfrac12$ comes from the pole
+ of $\zeta$ at 1 seen through $2\sigma$; it carries no information on zeros\\
+\bottomrule
+\end{longtable}
+}
+
+\noindent No page of the project's site shows the surface-tension idea under that name; it is visible only
+through a glossary entry ``vacuum bubbles'' and, for the winding, through the pages on the winding count.
+The project's own closing verdict is that the bulk thermodynamics has no transition and that the only
+content kept is the topological count.
+
+\paragraph{Recomputation.} Each claim of imp-142 and imp-143 was recomputed for this section
+(Table~\ref{tab:surface-earlier}).
+
+{\small
+\begin{longtable}{>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.5\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}}
+\caption{The claims of the earlier work, recomputed.}\label{tab:surface-earlier}\\
+\toprule
+claim in the records & recomputed & status\\
+\midrule
+\endfirsthead
+\toprule
+claim in the records & recomputed & status\\
+\midrule
+\endhead
+$\log|\zeta|$ is harmonic off the zeros; each zero is a point source of strength $2\pi$ & flux of
+ $\nabla\log|\zeta|$ through circles: $6.283185307179586$ for radius $0.5$ and $2$ around the first zero;
+ $12.566370614359172$ for a circle holding two zeros; $-1.6\times10^{-21}$ for a circle with none; $-2\pi$
+ around the pole at 1 & \THM\ (argument principle): a count of zeros minus poles\\
+``surface tension $=\oint|\nabla\log|\zeta||\,\dd l=2\pi$, independent of the radius'' & with the absolute
+ value as written: $6.350$, $7.376$ (radius $0.5$, $2$), $18.70$ (two zeros; $4\pi=12.57$), $1.513$ around no
+ zero & \FAL\ as written; true only for the signed flux of the first row\\
+it is a surface tension & $2\pi$ has no dimension and does not depend on the size or shape of the curve; a
+ tension is an energy per area. The physical counterpart of a quantised closed-curve integral is the
+ circulation of a vortex or an enclosed charge & misnamed\\
+``the Laplacian blows up as $\varepsilon^{-2}$ near a zero'' ($-7.13$, $-31.46$, $-151.1$, $-1258$ at
+ $\varepsilon=0.2$ to $0.02$) & the same stencil with exact $\zeta$ gives $-6.454$, $-25.82$, $-103.3$,
+ $-645.4$, identical to the stencil applied to $\log|s-\rho|$; with a step 25 times smaller it gives $-0.010$
+ to $-1.000$ & \FAL: truncation error of the stencil (and of a 2000-term series); the Laplacian there is 0\\
+``bubble radius matches $\pi/\log(t/2\pi)$, mean ratio $0.99\pm0.3$'' & $0.753\pm0.185$ for the first 50
+ zeros; $0.733\pm0.264$ for zeros $100\,001$ to $200\,000$. The author's module, run unchanged on 1 December
+ 2026, itself returns $0.753\pm0.185$ & \NUM; recorded number not reproduced, also not by the module it
+ cites; the ratio is below 1 by construction\\
+``free-energy minimum at $\sigma=\tfrac12$'' & at the stationary radius $F=16\pi\gamma^3/3\Delta P^2$:
+ $10\,472$ at $\sigma=0.3$, $167\,552$ at $0.4$, infinite at $\tfrac12$; the second derivative is $-8\pi$, a
+ maximum in $R$. The module, which cuts $R$ off at 100, returns $10\,472$, $83\,776$, $115\,192$, $125\,664$ at
+ $\sigma=0.3$, $0.4$, $0.45$, $0.5$: its largest value is at $\tfrac12$ & definition, and \FAL: $\Delta P$ was given its zero at $\tfrac12$ by hand, and the
+ stationary point is a barrier\\
+``the ground state of $H$ is the zeros on the line; RH is the ground state'' & Hessian of $H$ in the
+ $\sigma$ directions at the on-line configuration: lowest eigenvalue $+1.199$ (first 12 zeros), $-1.179$
+ (first 50), $-40.06$ with 120 negative modes of 200 (zeros 601 to 800), $-118.6$ near the $10^5$-th zero.
+ A uniform chain is stable for spacing above $\pi/2$ and unstable below; the mean spacing of the zeros falls
+ below $\pi/2$ at $t=2\pi\e^4=343$. (Quadratic one-body term as in the record, each pair counted once as in
+ the module. With each pair counted twice the threshold is $\pi/\sqrt2$, reached at $t=2\pi\e^{2\sqrt2}=106$.
+ With the module's one-body term $|\sigma-\tfrac12|$ the on-line configuration is a local minimum at every
+ spacing, because a cost linear in the displacement exceeds a quadratic gain) & \FAL\ for $H$ as recorded
+ (the zigzag instability of a confined chain with logarithmic repulsion); locally true, for a trivial reason,
+ for the form in the module; in both cases a property of the chosen functional, which says nothing about
+ the zeros\\
+``$\Lambda$ is an annealing temperature; $\Lambda<0$ is a frozen phase'' & not a computation;
+ $\Lambda\ge0$ is a theorem~\cite{FSRodgersTao}. The comments of the two modules also have the direction of
+ the flow reversed: the zeros of $H_t$ are all real for $t\ge\Lambda$, not below $\Lambda$ (corrected in
+ imp-34813) & \ANA\ only; there is no phase with $\Lambda<0$\\
+phases in $\sigma$ & imp-2323: no transition in $(\tfrac12,1)$ & names without a transition\\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{The nuclear surface: established physics}\label{sec:surface-nuclear}
+
+\CLA\ unless marked; coefficients as in Section~\ref{sec:forces-plain}.
+\begin{itemize}
+\item Surface energy of \U{238}: $683.6$~MeV, $18.2\,\%$ of the volume term. Surface tension
+ $a_S/4\pi r_0^2=0.98$~MeV\,fm$^{-2}$ for $r_0=1.2$~fm and $1.08$~MeV\,fm$^{-2}$ for $r_0=1.143$~fm (the value
+ for $n_0=0.16$~fm$^{-3}$) \EST.
+\item Thickness of the surface (from $90\,\%$ to $10\,\%$ of the central density): $4\ln3$ times the
+ diffuseness, $2.3$ to $2.4$~fm~\cite{Hofstadter}.
+\item Pressure of the surface on the interior, $2\sigma/R$: $0.26$ to $0.31$~MeV\,fm$^{-3}$ for \U{238}
+ ($R=7.44$ to $7.08$~fm), a few per cent of $Kn_0/9=4.1$~MeV\,fm$^{-3}$ \EST.
+\item Against the Coulomb energy ($971.1$~MeV): fissility $x=0.710$ ($0.770$ with the surface energy of
+ Myers and Swiatecki, Section~\ref{sec:heavy-nuclei}); the drop is unstable at
+ $x=1$~\cite{BohrWheeler}.
+\item Curvature term $a_{\rm curv}A^{1/3}$: $12.1$~MeV in the Thomas--Fermi model ($75$~MeV for
+ $A=238$)~\cite{Moller95}. Whether fits to masses require the term is not settled: the mass formula
+ of~\cite{Moller95} sets its coefficient to zero (from memory), while~\cite{MorettoLakePhair} argue from a fit
+ that it should be kept (their abstract; the fitted coefficient was not read).
+\item Temperature: $\sigma(T)=\sigma(0)\bigl[(T_c^2-T^2)/(T_c^2+T^2)\bigr]^{5/4}$~\cite{RPL83}; with
+ $T_c=17.9$~MeV (a representative model value, from memory; published values lie between about 14 and 20~MeV;
+ the exponent $\tfrac54$ was confirmed by a search of 1 December 2026, the form of the bracket was not) the
+ factor is $0.97$, $0.82$, $0.30$ at $2$, $5$, $12$~MeV and $0$ at $T_c$. The surface
+ tension vanishes at the liquid--gas critical point, where the two phases become the same.
+\item Surface modes of a charged drop~\cite{BohrMottelson} (formula from memory): restoring constant
+ $C_\lambda=(\lambda-1)(\lambda+2)R^2\sigma-\tfrac3{2\pi}\tfrac{\lambda-1}{2\lambda+1}Z^2e^2/R$. For \U{238}:
+ $C_2=217.6-156.5=61.1$~MeV and, with the irrotational mass, $\hbar\omega_2=1.27$~MeV,
+ $\hbar\omega_3=3.58$~MeV, $\hbar\omega_4=6.18$~MeV \EST\ (model numbers: the irrotational mass is too small
+ by a factor of several, and \U{238} is deformed in its ground state).
+\item Origin in a count of states. The smoothed number of modes of a cavity has a volume term, a surface
+ term and a curvature term~\cite{BalianBloch}: for a sphere with vanishing wave function at the wall,
+ $N(k)=\tfrac{2}{9\pi}(kR)^3-\tfrac14(kR)^2+\tfrac{2}{3\pi}kR$ (coefficients from memory). Filling such a
+ count with fermions gives a kinetic part of $a_S$~\cite{HillWheeler}. Successive terms differ by a factor
+ $1/kR\sim A^{-1/3}$.
+\end{itemize}
+
+\subsection{Does the two-rail system have a surface energy?}\label{sec:surface-test}
+
+A surface energy requires: two coexisting phases; an energy of a region with a term proportional to the size
+of its boundary beside the term proportional to its volume; positivity, and vanishing at a critical point.
+A candidate is accepted only if it has the second property. Five candidates were computed.
+
+\paragraph{(1) The cost of the winding around a zero.} The count is $2\pi$ per zero \THM. The energy
+$\int|\nabla\log|\xi||^2$ in the ring $r_0<|s-\rho_1|<1$ is $15.520$, $29.998$, $44.465$ for
+$r_0=10^{-1}$, $10^{-2}$, $10^{-3}$: it is $2\pi\log(1/r_0)+1.0627$ \NUM\ (the logarithm with coefficient
+$2\pi$ is an \IDN\ for a simple zero). There is no term proportional to the perimeter or the area, and no
+second phase inside the curve: it is the self-energy of a point charge in two dimensions, of the same form as
+the energy of a vortex in a superfluid film \ANA. \NOC\ for surface tension.
+
+\paragraph{(2) The energy of the bridge per unit thickness.} With $W_h(t)=|\xi(s)|^2\re(\xi'/\xi)(s)$ at
+$s=\tfrac12+h+\ii t$ (the stored energy of Section~\ref{sec:passive}),
+\begin{equation}\label{eq:surface-W}
+W_h(t)=\tfrac12\,\partial_\sigma|\xi(\sigma+\ii t)|^2,\qquad W_{-h}=-W_h,\qquad
+W_h(t)=h\,L(t)+O(h^3),\quad L(t)=\Xi'(t)^2-\Xi(t)\Xi''(t)
+\end{equation}
+\IDN\ (from $\xi(s)=\xi(1-s)$; checked at $t=17$: $L=7.134819\times10^{-8}$ and
+$W_h/h=7.1815$, $7.1465$, $7.134935$, $7.134820\times10^{-8}$ at $h=0.2$, $0.1$, $0.01$, $0.001$). A slab of
+material of thickness $h$ between two faces has energy $2\gamma+h\varepsilon$. Here the term independent of
+the thickness is identically zero: the stored energy at small thickness is proportional to the thickness,
+with density $L(t)$. ($L\ge0$ on the real axis is Laguerre's inequality, a consequence of RH and not
+equivalent to it; it was evaluated at two points only and nothing is concluded from it.) Divided by the
+flux, the stored energy is the time delay, whose mean does not depend on the thickness \THM\
+(Section~\ref{sec:heavy-observables}): over $[1000,1060]$ the mean is $5.059$, $5.085$, $5.096$, $5.099$,
+$5.101$, $5.104$ at $a=0.1$, $0.25$, $0.4$, $0.5$, $0.6$, $1$, against $\log(t/2\pi)=5.099$ \NUM; only the
+variance depends on $a$ ($31.5$, $7.00$, $2.76$, $1.71$, $1.14$, $0.333$). \NOC: the bridge is not a slab
+with a bulk and two faces; its thickness is a coupling strength.
+
+\paragraph{(3) The boundary term of the Maass--Selberg relation.} For the Eisenstein series of the modular
+surface cut off at height $Y$, the squared norm at $s=\tfrac12+\ii r$ is
+$2\log Y-(\varphi'/\varphi)(\tfrac12+\ii r)$ plus an oscillating term~\cite{Iwaniec} \THM\ (quoted from
+memory). \IDN\ With $\varphi(s)=\Lambda(2s-1)/\Lambda(2s)$,
+\begin{equation}\label{eq:surface-MS}
+-\frac{\varphi'}{\varphi}\bigl(\tfrac12+\ii r\bigr)=2\,\tau_{1/2}(2r)-\frac{4}{1+4r^2}
+\end{equation}
+(checked to $6\times10^{-18}$ at $r=3$, $7.0685$, $10$: values $0.0050838$, $8.1150497$, $1.7726787$); the
+last term is the bound-state factor of~\eqref{eq:modular}. The term that grows with the retained region is
+$2\log Y$, the length of the retained cusp, with a coefficient independent of $r$. The finite boundary term
+is the time delay, already in the dictionary. In one-channel scattering the boundary of the channel is a
+point, and the boundary term has no area to be proportional to. \NOC\ as a surface energy.
+
+\paragraph{(4) The thickness $a=\tfrac12$ as a surface.} At $a=\tfrac12$ passivity changes from a theorem to
+a statement equivalent to RH. Over $[1000,1060]$ the minimum of $\tau_a$ is $1.826$, $2.023$, $2.210$,
+$2.388$, $2.556$ and its variance $2.757$, $2.147$, $1.708$, $1.382$, $1.136$ at $a=0.4$, $0.45$, $0.5$,
+$0.55$, $0.6$ \NUM\ (one finite window inside the verified range). Every quantity is smooth across
+$a=\tfrac12$, as it must be because $\xi$ is entire \THM. \NOC: $a=\tfrac12$ is the edge of what is proved
+without a hypothesis, not an interface between phases; nothing is discontinuous there and no energy is
+localised there. The earlier items imp-2323 and imp-34790 say the same.
+
+\paragraph{(5) A surface term in the count of zeros.} \THM~\cite{Titchmarsh}
+$N(T)=\tfrac T{2\pi}\log\tfrac T{2\pi\e}+\tfrac78+S(T)+\tfrac1{48\pi T}+O(T^{-3})$. \NUM\ With the
+$1\,747\,146$ zeros below $10^6$: the mean of $N(T)-\tfrac T{2\pi}\log\tfrac T{2\pi\e}$ on a uniform grid is
+$0.875118$; the mean of $S$ is $0.00012$ and its root mean square $0.439$; a least-squares term $b\,f(T)$
+with $f=T^{1/3}$, $T^{1/2}$, $T^{2/3}$, $\log T$ has $bf(10^6)=0.0014$, $0.0012$, $0.0011$, $0.0036$, each
+within one standard error of zero. A term of liquid-drop type with unit coefficient would be
+$N^{2/3}=1.45\times10^4$ there. So $N(T)$ has no power-law surface term (\THM\ for the expansion of the gamma
+factor; \NUM\ at the level $10^{-7}$ of that size). What it has instead is the expansion of a
+one-dimensional system: a ``volume'' that is a length, a constant ($\tfrac78$) where a one-dimensional system
+has its boundary points, and an oscillating part $S(T)$, a formal sum over prime powers, which is the
+counterpart of the shell correction of a nucleus~\cite{Strutinsky} and not of its surface term \ANA\ (it
+breaks because the shell correction is a sum over orbits in a mean field, and the prime sum has no mean
+field and no particle number). Ratio of successive terms: $A^{-1/3}=0.161$ for the nucleus;
+$1/\log(T/2\pi)=0.083$ at $T=10^6$ between the first two terms of $N(T)$, then a drop of five orders.
+
+\begin{proposition}[the count of zeros is the cusp term; \THM\ quoted, \IDN]\label{prop:surface-cusp}
+For the modular surface, Selberg's form of the Weyl law reads
+\begin{equation}\label{eq:surface-weyl}
+N_{\rm cusp}(T)+M(T)=\frac{T^2}{12}-\frac1\pi T\log T+O(T),\qquad
+M(T)=-\frac1{4\pi}\int_{-T}^{T}\frac{\varphi'}{\varphi}\bigl(\tfrac12+\ii r\bigr)\dd r ,
+\end{equation}
+where $N_{\rm cusp}$ counts the cusp forms and $M$ is the winding of the scattering
+phase~\cite{MuellerWeyl,RudnickCLT}. By~\eqref{eq:surface-MS}, $M(T)=\tfrac T\pi\log\tfrac T\pi-\tfrac T\pi$
+plus lower order, which is the main term of $N(2T)$.
+\end{proposition}
+\noindent Both are $1516.118$ at $T=1000$, and the list has $1517$ zeros below $2000$. (The form $N+M$ and
+the leading terms were confirmed in the sources, and again by the referee's search of 1 December 2026, where
+the cusp term appears as $-(1/\pi)T\log(2T/\e)$ with remainder $O(T/\log T)$; the coefficient of the linear
+term is not used.) In this system the volume term $T^2/12$ ($83\,333$ at $T=1000$) belongs to the cusp forms, which have
+no counterpart in the two-rail system; the whole count of the zeta resonances is in the $T\log T$ term, the
+term of the cusp. \ANA\ for the reading of the cusp as a boundary of infinite length: with it the zeta
+spectrum is, in this realisation, all boundary and no volume, the opposite of a drop with a small surface
+correction. It breaks because the cusp term is $T\log T$, not a power of $T$ one below the volume term, and
+no energy per unit of boundary is defined; the exact content is~\eqref{eq:surface-weyl}
+with~\eqref{eq:surface-MS}.
+
+\subsection{Summary and two open tests}\label{sec:surface-summary}
+
+\begin{enumerate}
+\item Surface tension with $\zeta$ was examined in the earlier work (imp-142, imp-143; closed by imp-2323,
+ the route map of 19 June 2026 and imp-34813). What is true in it is the argument principle; five recorded
+ numbers or claims are false as stated or are not reproduced (Table~\ref{tab:surface-earlier}: the integral
+ with the absolute value, the blow-up of the Laplacian, the ratio $0.99$, the free-energy minimum, and the
+ ground state for the functional as recorded).
+\item The nuclear surface tension is $0.98$ to $1.08$~MeV\,fm$^{-2}$ \CLA.
+\item The two-rail system has no surface energy in any of the five places examined \NOC. The exact
+ statements found on the way are~\eqref{eq:surface-W}, \eqref{eq:surface-MS} and
+ Proposition~\ref{prop:surface-cusp}; the word ``boundary'' for the cusp term is an \ANA.
+\end{enumerate}
+\SPEC\ (M1) The cusp-form count of the modular surface is the one zeta-related count with a volume term and
+a boundary term by theorem, and the boundary coefficient comes from the zeta scattering phase. Test:
+tabulate $N_{\rm cusp}(T)$ from published eigenvalues of Maass forms ($r_1=9.5337$, \dots) and fit the terms
+of~\eqref{eq:surface-weyl}; the outcome only measures how early the expansion holds. Not run.
+\SPEC\ (M2) The density $L(t)$ of~\eqref{eq:surface-W} has a mean per zero. Test: the average of $L$ against
+that of $\Xi^2$ over long windows. Not run; no claim is attached.
+
+Limits: formulas marked ``from memory'' were not re-read; the earlier records were read, not rerun, except
+for the recomputations of Table~\ref{tab:surface-earlier}; the fit for a surface term uses one list of zeros
+below $10^6$.

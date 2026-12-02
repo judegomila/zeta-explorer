@@ -30,6 +30,18 @@ exact dictionary). The ratio of width
 to spacing is $\Gamma/D=(a/\pi)\log(t/2\pi)$: $0.13$ at $t=g_1$ and $0.81$ at $t=10^3$ for $a=\tfrac12$; the
 resonances overlap ($\Gamma>D$) above $t=2\pi\e^{2\pi}=3364$ for $a=\tfrac12$.
 
+\paragraph{Reading of the common width (corrected 2 December 2026).} The objects \eqref{eq:m}--\eqref{eq:pf}
+are those of a system with one open channel, and that is an identity of function class. It does not make the
+width $2a$ a width of the one-channel kind. In a system with one open channel the width of a resonance is the
+coupling of that level to the channel, a property of the level, and in a chaotic system it fluctuates from level
+to level at every coupling strength (Section~\ref{sec:sykopen-one}). Here the width is the same for every
+resonance and is set by the shift alone: with $R_\zeta=-\Xi'/\Xi=\sum_n1/(g_n-z)$,
+$\tau_a(t)=2\im R_\zeta(t+\ii a)$ \IDN~\eqref{eq:sykopen-shift}. The bridge thickness is \emph{uniform
+absorption}: the unshifted function read at complex energy $t+\ii a$; equivalently the effective Hamiltonian
+$\mathrm{diag}(g_n)-\ii a$; equivalently the limit of infinitely many weak channels of fixed total transmission.
+Both descriptions are the same function, and the passivity statements of Section~\ref{sec:central} are unchanged
+(Section~\ref{sec:sykopen-reading}).
+
 \subsection{Energy forms}
 
 The bridge kernel is the de Branges kernel of $E_a$:
@@ -209,7 +221,9 @@ every Hermite--Biehler function (de Branges)\\
 \end{center}
 Each row is an exact rewriting (\IDN\ between vocabularies; Theorem~\ref{thm:A}). In the right-hand column
 positivity is the consequence of an operator given in advance. For $E_a$ with $a<\tfrac12$ no such operator is
-given, and positivity is the statement equivalent to RH.
+given, and positivity is the statement equivalent to RH. The rows are statements of function class. In the
+second row ``one-channel'' describes the class of $m_a$ and $S_a$; it does not say that the width $2a$ is the
+coupling of each level to one channel (Section~\ref{sec:sykopen-reading}).
 
 \paragraph{Wigner's causality bound at zero channel radius.} Wigner's bound for s-waves is
 $\dd\delta/\dd k\ge-a_c+\sin(2(\delta+ka_c))/(2k)$ (Section~\ref{sec:rmatrix}). At $a_c=0$ it reads
@@ -277,6 +291,20 @@ $\pi\sum w_n/\text{length}$ against the average of $(1-|S|^2)/|1+S|^2$ at $t+3\i
 coefficient $1-|\langle S\rangle|^2=1-(t/2\pi)^{-2a}$ tends to 1: the two-rail system becomes ``black'' as $t$
 grows, with limit strength $\pi s=1$. \emph{Falsifier}: a systematic deviation growing with $t$.
 
+\paragraph{The thickness as the absorption of the optical model (added 2 December 2026).} \IDN\ The averaging
+theorem above reads a collision function at complex energy $t+\ii I$; in the optical model the imaginary part
+$I$ is an absorption that is the same for every level. The bridge thickness is a shift of exactly this kind,
+applied to the unshifted function: $\tau_a(t)=2\im R_\zeta(t+\ii a)$, and for zeros on the line $\tau_a/2\pi$
+is the density of zeros averaged with a Lorentzian of half width $a$~\eqref{eq:lorentz}. For an R-function
+$R$ (real poles, positive residues) and $\lambda>0$, $\im R(t+\ii a)>0$ and $|(1+\ii\lambda R)/(1-\ii\lambda R)|<1$ at
+$t+\ii a$: off the real axis flux is removed, and ``passive on the shifted line'' is $\im R_\zeta(t+\ii a)>0$
+for all real $t$, which is (T). The transmission $1-(t/2\pi)^{-2a}=1-\e^{-2\pi\kappa}$ has the form of
+Moldauer's relation~\eqref{eq:moldauer}; in that relation $2\pi\Gamma/D$ is the sum of the transmission
+coefficients of the open channels, and a width common to all levels is the limit of many channels of small
+transmission with the sum fixed. The strength $\pi s\to1$ is therefore not the coupling of the levels to one
+strongly coupled channel: in the one-channel representation the coupling is $\tanh(\pi\kappa/2)<1$ at every
+height~\eqref{eq:sykopen-map} (Section~\ref{sec:sykopen-reading}).
+
 \subsection{An explicit effective Hamiltonian}\label{sec:heff}
 
 For rank-one coupling, $S=(1+\ii m)/(1-\ii m)$ with $m=v^{T}(H-E)^{-1}v$ has its poles at the eigenvalues of
@@ -290,7 +318,11 @@ with strength from \eqref{eq:optical} (matrix size 4234), every eigenvalue with 
 $1.6\times10^{-6}$ ($a=\tfrac14$) or $5.2\times10^{-5}$ ($a=\tfrac12$) of $g_n-\ii a$, one per zero (649 zeros);
 imaginary parts between $-0.2500009$ and $-0.2499984$ for $a=\tfrac14$ (Figure~\ref{fig:heff}). This is a
 consistency check of the realisation ``real levels plus one decay channel'': the $e_n$ and $w_n$ were computed
-from $\xi$ itself, so it is not an independent computation of zeros. \emph{Falsifier}: a missing or extra
+from $\xi$ itself, so it is not an independent computation of zeros. The rank-one matrix is one representation
+of the function $S_a$. Another is $\mathrm{diag}(g_n)-\ii a$, the same width on every level, and that one is
+the physical reading (corrected 2 December 2026): in the rank-one form the $e_n$ and $w_n$ are tied to each
+other by the common width, whereas a channel vector chosen independently of the levels gives widths that
+fluctuate from level to level (Section~\ref{sec:sykopen}). \emph{Falsifier}: a missing or extra
 eigenvalue, or one off the line $\im E=-a$ beyond truncation error.
 
 \begin{figure}[t]
@@ -298,7 +330,8 @@ eigenvalue, or one off the line $\im E=-a$ beyond truncation error.
 \includegraphics[width=0.49\textwidth]{horizon_model_fig2_resonances.png}\hfill
 \includegraphics[width=0.49\textwidth]{coupled_fig3_time_delay_DH.png}
 \caption{Left: eigenvalues of the effective Hamiltonian $H_{\rm eff}=\mathrm{diag}(e_n)-\ii vv^T$ against
-$g_n-\ii a$. Right: time delay $\tau_a(t)$ of the Davenport--Heilbronn two-rail system near its first off-line
+$g_n-\ii a$ (a one-channel representation of $S_a$; the common depth $a$ is uniform absorption,
+Section~\ref{sec:sykopen-reading}). Right: time delay $\tau_a(t)$ of the Davenport--Heilbronn two-rail system near its first off-line
 zero ($g=85.6993$, displacement $b=0.30852$): negative at the zero for $a<b$, positive for $a>b$. \NUM}
 \label{fig:heff}
 \end{figure}
@@ -490,7 +523,10 @@ for \emph{every} such Hamiltonian; they say nothing about where the $E_\lambda$ 
  one-channel R-function with capture neglected.
 \item The Reich--Moore reduced R-function still has $\im R>0$ in the closed upper half-plane, including the
  real axis: it is passive but lossy. Its counterpart on the zeta side is $S_a$ read on a horizontal line
- $\im z=c>0$, where $|S_a|<1$ strictly, not $S_a$ on the real axis \ANA.
+ $\im z=c>0$, where $|S_a|<1$ strictly, not $S_a$ on the real axis \ANA. The Reich--Moore denominators are the
+ shift $E\to E+\ii\Gamma_\gamma/2$, the same for every level when $\Gamma_\gamma$ is, and $\Gamma_\gamma$ is a
+ sum over many weak photon channels. The bridge thickness is a shift of this kind, $a\leftrightarrow\Gamma_\gamma/2$
+ \ANA\ (Section~\ref{sec:sykopen-reading}).
 \end{itemize}
 The correspondence ``lossless one-port'' therefore holds between the two-rail system and the formal
 one-channel R-matrix theory, not between the two-rail system and the measured nucleus.
@@ -508,12 +544,22 @@ $\tau_a\ge0$ of (T), and it is not shown here to be an equivalent of RH. The lim
 \EQV\ (classical; cf.~\cite{Lagarias99}). This is the bridge-kernel diagonal in another normalisation and
 carries no information beyond RH.
 
+The width of a resonance is not in this list (corrected 2 December 2026). In the one-channel theory the width
+of an isolated level is $\Gamma_\lambda=2P\gamma_\lambda^2$ with the penetration factor $P$: the coupling of the
+level $\lambda$ to the channel. The common width $2a$ of the two-rail system is not of that kind. It is the
+shift of $R_\zeta$ to the line $\im z=a$~\eqref{eq:sykopen-shift}, the same for every level, and what corresponds
+to it in the nucleus is the radiative width in the Reich--Moore denominators, $a\leftrightarrow\Gamma_\gamma/2$
+\ANA, not the neutron width (Section~\ref{sec:sykopen-reading}).
+
 \paragraph{Where the correspondence breaks.} (a) Direction of implication: in the nucleus the operator is given
 first and the Herglotz property follows; for $E_a$ with $a<\tfrac12$ the Herglotz property is the open statement
 and the operator would follow. (b) The function class is generic: any real entire function with real zeros
 gives a Herglotz ratio. (c) $z$ is a wave number, not an energy; the poles of $m_a$ are symmetric under
 $t\to-t$ and unbounded in both directions, whereas a nuclear spectrum is bounded below. (d) The nucleus has many
-channels; the two-rail system has one, so the symmetry of the S-matrix is empty. (e) Loss: the neutron channel
+channels; $S_a$ is a scalar, so the symmetry of the S-matrix is empty. The scalar is a determinant: read
+physically, the two-rail system has the same absorption on every level (the limit of infinitely many weak
+channels), not one channel to which each level is coupled with a strength of its own
+(Section~\ref{sec:sykopen-reading}). (e) Loss: the neutron channel
 of \U{238}${}+n$ is lossy because of capture, and the data come from a Reich--Moore fit (paragraph ``The
 idealisation'' above); the two-rail system on the real axis is lossless. (f) Coupling strength. Numbers for
 \U{238} with ENDF conventions ($a_c=8.401$~fm): $\gamma_\lambda^2=0.157,\,0.600,\,1.509,\,0.813,\,0.056,\,1.904$~eV
@@ -525,7 +571,10 @@ $T\approx2\pi S_0\sqrt{E/\text{eV}}=6.4\times10^{-4}$ at 1~eV, $2.0\times10^{-2}
 20~keV ($\pi ka_cs=1.7\times10^{-4}$, $5.5\times10^{-3}$, $2.5\times10^{-2}$). Two-rail system:
 $T=1-(t/2\pi)^{-2a}$ (Section~\ref{sec:optical}), which is $0.55$ at $t=g_1$ and $0.99$ at $t=10^3$ for
 $a=\tfrac12$ and tends to 1. The nucleus is weakly coupled to its neutron channel at these energies; the
-two-rail system is strongly coupled at every height above the first few zeros.
+two-rail system absorbs strongly at every height above the first few zeros. This is not strong coupling of the
+levels to one channel: $T=1-\e^{-2\pi\kappa}$ is the summed transmission of the weak channels of uniform
+absorption, and in the one-channel representation the coupling $\tanh(\pi\kappa/2)$ stays below
+1~\eqref{eq:sykopen-map}.
 
 \paragraph{Stability and positive energy for a nucleus.} The nuclear Hamiltonian is bounded below. \U{238} is
 bound against neutron emission ($S_n=6.154$~MeV), proton emission and single $\beta$ decay
@@ -670,7 +719,9 @@ fitted number of degrees of freedom are bootstrap standard deviations (2000 resa
 a parametric bootstrap (4000 Porter--Thomas samples, each normalised to its own mean, as the data are), which
 corrects the upward bias of the standard Kolmogorov--Smirnov $p$-value when the mean is estimated from the
 same sample (uncorrected values: $0.93$ and $0.67$). The nuclear widths are elastic partial widths $\Gamma_n^0$ from a
-Reich--Moore fit. \NUM}
+Reich--Moore fit. The $w_n$ are the residues of $m_a$ in its one-channel form; they are not couplings of
+independent levels to a channel, and their regularity follows from the common width $2a$
+(Section~\ref{sec:sykopen}). \NUM}
 \label{tab:widths}
 \end{table}
 
@@ -699,8 +750,14 @@ measured against $0.00586$ and $0.00452$ at $t=10^8,10^9$, $a=\tfrac12$. For $a<
 rises with height while $\Gamma/D<1$ (maximum $0.0148$ near $10^7$ at $a=\tfrac14$). \emph{Falsifier}: a window at
 larger height where the variance at fixed $a$ grows towards order 1.
 
-The widths are deterministic arithmetic functions of position: the nuclear channel vector is random relative
-to the eigenvectors, the ladder's is fixed by the primes \NOC\ (for the statistics). The Davenport--Heilbronn
+The widths are deterministic arithmetic functions of position \NOC\ (for the statistics). The earlier wording,
+``the nuclear channel vector is random relative to the eigenvectors, the ladder's is fixed by the primes'', is
+corrected (2 December 2026): the $w_n$ are not couplings of independent levels to a channel. Their
+near-uniformity follows from the common width $2a$: levels of the Sachdev--Ye--Kitaev model with all widths set
+equal, read as one channel in the same way, have reduced widths of relative variance $7\times10^{-5}$ to
+$0.016$, against $4\times10^{-5}$ to $0.015$ for the two-rail system at the same overlaps
+(Table~\ref{tab:sykopen-picket}). The difference from the nucleus is in the way the continuum is coupled: one
+channel with a vector random relative to the levels, against the same absorption on every level. The Davenport--Heilbronn
 control, where its system is passive, has widths at least as regular (variance $0.0136$ against $0.0186$ for
 zeta at $a=\tfrac12$ in matched windows). So regularity of the widths separates the two-rail system from the
 statistical model of the nucleus and does not separate zeta from a function with off-line zeros. The \U{238}

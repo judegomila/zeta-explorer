@@ -26,8 +26,8 @@ import '../styles/how-the-proof-works.css';
 
    Rules of the page:
    - every statement is taken from the documents under papers/ of this
-     repository (short reader's edition, geometric reduction, companion note,
-     concordance) and from the Lean files they cite; the list is at the end;
+     repository (reader's edition of grh-lean: the argument, geometric reduction,
+     companion note, concordance, geometric form of the argument) and from the Lean files they cite; the list is at the end;
    - "Theorem" means: statement of a declaration of grh-lean accepted by the
      Lean kernel. The page does not state in its own voice that the Riemann
      Hypothesis, or any statement on zeros, is proved;
@@ -42,6 +42,7 @@ const GRH_SRC = `${GRH}/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/`;
 const PDF_SHORT = `${REPO}papers/short-proof/Short_Proof_Readers_Edition.pdf`;
 const PDF_NOTE = `${REPO}papers/geometric-v2/Deduction_From_ABC_Standard_Notation.pdf`;
 const PDF_GEO = `${REPO}papers/geometric-v2/Twin_Ladder_Geometric_Reduction_v2.pdf`;
+const PDF_FORM = `${REPO}papers/geometric-form/Geometric_Form_Of_The_Argument.pdf`;
 const RUBINSTEIN = 'https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf';
 const LIU = 'https://arxiv.org/abs/2611.38136v1';
 
@@ -236,7 +237,7 @@ export default function HowTheProofWorksPage() {
             analogy="none in this step."
           />
           <More>
-            <li><Ext href={PDF_SHORT}>Short reader’s edition (PDF, 386 pages)</Ext>: Introduction; Section 1.1; Theorem 1.57 in Section 1.8.</li>
+            <li><Ext href={PDF_SHORT}>Reader’s edition of grh-lean: the argument (PDF, 386 pages; below, “argument edition”)</Ext>: Introduction; Section 1.1; Theorem 1.57 in Section 1.8.</li>
             <li><Ext href={`${REPO}papers/geometric-v2/lean/CHECKERS.md`}>Record of checker runs</Ext>: what each program accepted, on which input.</li>
             <RubinsteinLine />
             <LiuLine where="Theorem 1.1" />
@@ -316,7 +317,7 @@ export default function HowTheProofWorksPage() {
             analogy="none in this step."
           />
           <More>
-            <li><Ext href={PDF_SHORT}>Short reader’s edition</Ext>: Section 1.2 (Definition 1.6, Theorem 1.8) and Section 1.8 (Theorem 1.56).</li>
+            <li><Ext href={PDF_SHORT}>Argument edition</Ext>: Section 1.2 (Definition 1.6, Theorem 1.8) and Section 1.8 (Theorem 1.56).</li>
             <li><Ext href={PDF_NOTE}>Companion note in standard notation (PDF, 11 pages)</Ext>: Section 2 (notation) and Section 5 (the one-sided bound).</li>
             <RubinsteinLine />
             <LiuLine where="Proposition 47.1" />
@@ -403,7 +404,7 @@ export default function HowTheProofWorksPage() {
             analogy="none in this step."
           />
           <More>
-            <li><Ext href={PDF_SHORT}>Short reader’s edition</Ext>: Introduction (“The data and their scales”, “Forms, lifts and the target lattice”); Sections 1.3 and 1.4; Section 3 for the spaces and the chain.</li>
+            <li><Ext href={PDF_SHORT}>Argument edition</Ext>: Introduction (“The data and their scales”, “Forms, lifts and the target lattice”); Sections 1.3 and 1.4; Section 3 for the spaces and the chain.</li>
             <li><Ext href={PDF_NOTE}>Companion note</Ext>: Section 2, Definitions of twisted lattice, covolume, index and data.</li>
             <RubinsteinLine />
             <LiuLine where="Section 5; Proposition 23.1" />
@@ -503,7 +504,7 @@ export default function HowTheProofWorksPage() {
             analogy="none in this step."
           />
           <More>
-            <li><Ext href={PDF_SHORT}>Short reader’s edition</Ext>: Section 1.6 (Theorems 1.46 and 1.48); Section 2 (Taylor coefficients of theta functions); Sections 3 and 4 (the seesaw identity, divisibility, size).</li>
+            <li><Ext href={PDF_SHORT}>Argument edition</Ext>: Section 1.6 (Theorems 1.46 and 1.48); Section 2 (Taylor coefficients of theta functions); Sections 3 and 4 (the seesaw identity, divisibility, size).</li>
             <li><Ext href={PDF_GEO}>The geometric reduction (PDF, 43 pages)</Ext>: Section 3 (Lemma 3.2, the ramp identity) and Section 8 (the exponent at one prime).</li>
             <RubinsteinLine />
             <LiuLine where="Proposition 5.1, first and second claims; Proposition 22.1" />
@@ -559,7 +560,7 @@ export default function HowTheProofWorksPage() {
             analogy="“variance”: the second moment controls how unevenly the translates cover the target, as a variance controls the spread of a distribution."
           />
           <More>
-            <li><Ext href={PDF_SHORT}>Short reader’s edition</Ext>: Section 1.6 (Theorem 1.49); Section 5 (the second moment and its unfolding); Section 6 (the remaining terms, the main term); Section 10 (discrete series).</li>
+            <li><Ext href={PDF_SHORT}>Argument edition</Ext>: Section 1.6 (Theorem 1.49); Section 5 (the second moment and its unfolding); Section 6 (the remaining terms, the main term); Section 10 (discrete series).</li>
             <RubinsteinLine />
             <LiuLine where="Proposition 5.1, third claim; Proposition 16.2" />
           </More>
@@ -654,7 +655,7 @@ export default function HowTheProofWorksPage() {
             analogy="the picture in the plane. A lattice in the plane has one norm and one notion of integrality; the target lattice has a norm at every conjugate and integrality at every prime, with a twist that may change from prime to prime."
           />
           <More>
-            <li><Ext href={PDF_SHORT}>Short reader’s edition</Ext>: Section 1.3 (Theorem 1.23); Section 7 (Theorem 7.12, the determinant); Section 8 (one lift); Section 9 (congruences, Selmer groups); Section 0 for the statements taken from the library.</li>
+            <li><Ext href={PDF_SHORT}>Argument edition</Ext>: Section 1.3 (Theorem 1.23); Section 7 (Theorem 7.12, the determinant); Section 8 (one lift); Section 9 (congruences, Selmer groups); Section 0 for the statements taken from the library.</li>
             <RubinsteinLine />
             <LiuLine where="Proposition 5.2, with its proof in Section 45; Proposition 23.1" />
           </More>
@@ -722,7 +723,7 @@ export default function HowTheProofWorksPage() {
             analogy="the picture of step 5: in a lattice of covolume V, n independent lattice vectors satisfy V ≤ |det(y)| ≤ |y₁|···|yₙ|, so an upper bound for the lengths and a lower bound for V collide."
           />
           <More>
-            <li><Ext href={PDF_SHORT}>Short reader’s edition</Ext>: Introduction (“The main inequality: how the main terms cancel”); Section 1.7 (Theorem 1.51).</li>
+            <li><Ext href={PDF_SHORT}>Argument edition</Ext>: Introduction (“The main inequality: how the main terms cancel”); Section 1.7 (Theorem 1.51).</li>
             <li><Ext href={PDF_NOTE}>Companion note</Ext>: Section 4, with the Lean declaration of each step.</li>
             <RubinsteinLine where="Sections 9 and 10 for the deduction from Theorems A, B, C" />
             <LiuLine where="Proposition 5.3" />
@@ -817,7 +818,7 @@ export default function HowTheProofWorksPage() {
             analogy="none in this step."
           />
           <More>
-            <li><Ext href={PDF_SHORT}>Short reader’s edition</Ext>: Section 1.2 (Theorem 1.8); Section 1.5 (Lemma 1.38); Section 1.8 (Theorems 1.56 and 1.57); Input 0.3.</li>
+            <li><Ext href={PDF_SHORT}>Argument edition</Ext>: Section 1.2 (Theorem 1.8); Section 1.5 (Lemma 1.38); Section 1.8 (Theorems 1.56 and 1.57); Input 0.3.</li>
             <li><Ext href={PDF_NOTE}>Companion note</Ext>: Sections 5, 6 and 7, each statement with its machine-checked declaration.</li>
             <li><Ext href={PDF_GEO}>The geometric reduction</Ext>: Section 6 (Theorem 6.2) for the second form of the criterion.</li>
             <RubinsteinLine where="Section 3 for the criterion" />
@@ -833,7 +834,7 @@ export default function HowTheProofWorksPage() {
             rest is the proofs of Theorems A, B and C. Beneath the argument lies the library{' '}
             <code>src/Lib</code>, {fmt(285088)} lines in 495 files, which the argument assumes.
           </p>
-          <Fig caption="Lines of Lean in the folders of src/New, with the theorem each serves, from the table of the short reader’s edition. Reduction includes the files Statements, Main and New/Main. The total is 192,036 lines in 308 files; src/New alone has 191,998 lines in 306 files.">
+          <Fig caption="Lines of Lean in the folders of src/New, with the theorem each serves, from the table of the argument edition. Reduction includes the files Statements, Main and New/Main. The total is 192,036 lines in 308 files; src/New alone has 191,998 lines in 306 files.">
             <FolderBarsDiagram />
           </Fig>
           <h3>The inputs under each theorem</h3>
@@ -877,7 +878,7 @@ export default function HowTheProofWorksPage() {
           <Precise label="The library by folder">
             <p>
               Lines of all files of each folder of <code>src/Lib</code>, comments and blank lines included, from
-              Section 0 of the short reader’s edition: Analytic 3,545; General 28,299; Adelic 27,345; Weil 34,175;
+              Section 0 of the argument edition: Analytic 3,545; General 28,299; Adelic 27,345; Weil 34,175;
               SiegelWeil 14,943; DiscreteSeries 24,620; GLn 8,353; LocalGL 9,565; CM 8,818; ClassField 23,657;
               Cyclotomic 3,760; GaloisRep 19,133; PadicHodge 17,003; Cohomology 20,590; PadicComparison 11,766;
               Shimura 29,422. These sum to 284,994; two further files have 94 lines.
@@ -893,7 +894,7 @@ export default function HowTheProofWorksPage() {
             analogy="none in this step."
           />
           <More>
-            <li><Ext href={PDF_SHORT}>Short reader’s edition</Ext>: Leitfaden (dependence of the main statements; table of folders); Section 0 (inputs from the library, table of theories).</li>
+            <li><Ext href={PDF_SHORT}>Argument edition</Ext>: Leitfaden (dependence of the main statements; table of folders); Section 0 (inputs from the library, table of theories).</li>
             <li><Ext href={`${REPO}papers/concordance-liu/README.md`}>Concordance</Ext>: 66 passages of B. Liu’s text set beside the Lean declarations and the reader’s edition; a reading aid, not a review.</li>
             <RubinsteinLine />
             <LiuLine where="603 pages; six parts and five appendices" />
@@ -904,8 +905,9 @@ export default function HowTheProofWorksPage() {
         <Step id="contribution" n={9} title="What this project contributed, and what it did not">
           <p>
             <strong>Reader’s editions.</strong> Two expositions of the readable edition of <code>grh-lean</code>,
-            prepared by machine reading with Claude: a text of 386 pages with 541 numbered statements, each tied to
-            its Lean declaration, and twelve volumes with an entry for every declaration. They add no mathematics
+            prepared by machine reading with Claude: the reader’s edition of grh-lean: the argument, a text of 386
+            pages with 541 numbered statements, each tied to its Lean declaration, and the reader’s edition of
+            grh-lean: declaration by declaration, twelve volumes with an entry for every declaration. They add no mathematics
             and no verification beyond comparison with the Lean text.
           </p>
           <p>
@@ -918,9 +920,16 @@ export default function HowTheProofWorksPage() {
             <Link to="/key-results">key-results page</Link> this item is scored 2 of 5 for importance.
           </p>
           <p>
-            <strong>A description of the rest.</strong> This page, and Section 9 of the geometric reduction,
-            describe Theorems A, B, C in the language of lattices. The description reaches the proofs of the three
-            theorems at the level of statements only. No proof is shortened by it.
+            <strong>A geometric form of the argument.</strong> The manuscript{' '}
+            <Ext href={PDF_FORM}>A geometric form of the argument of grh-lean: degrees, frames and the theta chain</Ext>{' '}
+            (31 pages) restates Theorems A, B, C and the main inequality in the language of lattices and their
+            degrees, and proves Theorems B and C and the main inequality by hand from named lower declarations of{' '}
+            <code>grh-lean</code>. Measured on the Lean text and reproduced by its referee, a second AI pass:
+            with it, 0.98 percent of the lines of the argument are proved by hand, 1.24 percent with the
+            restatements, and 0.41 percent of the three blocks that prove the theorems. The proofs given are the
+            Lean proofs retold; this is not machine-checked, and it is counted apart from the 816 lines above.
+            This page, and Section 9 of the geometric reduction, use the same description. It reaches the proofs
+            of the three theorems at the level of statements only. No proof is shortened by it.
           </p>
           <Fig caption="The measured share. Of the 191,998 lines of src/New, the statements proved again and machine-checked by this project stand for 816 lines.">
             <ShareOfArgumentDiagram />
@@ -942,7 +951,8 @@ export default function HowTheProofWorksPage() {
           <More>
             <li><Ext href={PDF_GEO}>The geometric reduction</Ext>: Section 9 (“What the geometry does and does not do”; Section 9.2, the measured share).</li>
             <li><Ext href={`${REPO}papers/geometric-v2/lean/README.md`}>The Lean package</Ext>: what is proved, what is imported, the checks.</li>
-            <li><Ext href={`${REPO}papers/short-proof/README.md`}>Short reader’s edition, README</Ext>: how it was produced and checked, and its limits.</li>
+            <li><Ext href={`${REPO}papers/geometric-form/README.md`}>The geometric form of the argument, README</Ext>, with its <Ext href={`${REPO}papers/geometric-form/SUMMARY.md`}>summary</Ext> and the <Ext href={`${REPO}papers/geometric-form/REFEREE.md`}>referee report</Ext> (an AI pass): what was achieved, what was not, the measured reach.</li>
+            <li><Ext href={`${REPO}papers/short-proof/README.md`}>Reader’s edition of grh-lean: the argument, README</Ext>: how it was produced and checked, and its limits.</li>
             <li><Link to="/key-results">Key results</Link>: the assessment of each item, with its limits.</li>
           </More>
         </Step>
@@ -958,8 +968,8 @@ export default function HowTheProofWorksPage() {
                 <tr><td>Alpöge’s release (L. Alpöge, with Claude), 20 November 2026</td><td className="num">175,187 files</td><td>verification record of the papers</td></tr>
                 <tr><td>Certification by the Lean FRO and the Mathlib Initiative</td><td className="num">21 November 2026</td><td>their joint statement; it names Mathlib’s RiemannHypothesis and Alpöge’s release</td></tr>
                 <tr><td><code>grh-lean</code>, readable edition, commit 72fead10</td><td className="num">25 November 2026</td><td>repository of grh-lean</td></tr>
-                <tr><td>The argument, <code>src/New</code></td><td className="num">306 files · 191,998 lines</td><td>short reader’s edition; 9,190 declarations by a text count</td></tr>
-                <tr><td>The library, <code>src/Lib</code></td><td className="num">495 files · 285,088 lines</td><td>short reader’s edition</td></tr>
+                <tr><td>The argument, <code>src/New</code></td><td className="num">306 files · 191,998 lines</td><td>argument edition; 9,190 declarations by a text count</td></tr>
+                <tr><td>The library, <code>src/Lib</code></td><td className="num">495 files · 285,088 lines</td><td>argument edition</td></tr>
                 <tr><td>Number of theta lifts in the chain</td><td className="num">√x ≤ m ≤ 2√x</td><td>field of the data</td></tr>
                 <tr><td>Share of the target spanned (Theorem B)</td><td className="num">≥ 1 − 4/b²</td><td>statement of Theorem B</td></tr>
                 <tr><td>Checks of <code>grh-lean</code> by A. V. Sutherland (both editions)</td><td>compilation; axioms propext, Classical.choice, Quot.sound only; kernel replay; Comparator; lean4lean on the readable edition</td><td>verification record (his page, as read on 30 November 2026)</td></tr>
@@ -967,7 +977,7 @@ export default function HowTheProofWorksPage() {
                 <tr><td>This project’s runs on <code>grh-lean</code> and <code>TwinLadder</code>, 30 November 2026</td><td>accepted by leanchecker, nanoda, con-leche, con-ron; lean4lean gave no verdict; Comparator not run</td><td>CHECKERS.md</td></tr>
                 <tr><td>Package <code>TwinLadder</code></td><td className="num">2,226 lines · 103 declarations</td><td>README of the package</td></tr>
                 <tr><td>Share of the argument that <code>TwinLadder</code> proves again</td><td className="num">816 lines · 0.42%</td><td>geometric reduction, Section 9.2</td></tr>
-                <tr><td>Short reader’s edition</td><td className="num">386 pages · 541 statements</td><td>its README</td></tr>
+                <tr><td>Reader’s edition of grh-lean: the argument</td><td className="num">386 pages · 541 statements</td><td>its README</td></tr>
                 <tr><td>Written proof in conventional language (B. Liu, zeta function)</td><td className="num">603 pages</td><td>arXiv:2611.38136v1; unrefereed</td></tr>
                 <tr><td>Human referee report on the mathematics</td><td>none published</td><td>verification record</td></tr>
               </tbody>
@@ -1079,8 +1089,9 @@ export default function HowTheProofWorksPage() {
               Anthropic, PBC; Apache License 2.0. Lean names and file names on this page are from it.
             </li>
             <li>
-              <Ext href={PDF_SHORT}>A reader’s edition of grh-lean: the argument, following the readable edition</Ext>{' '}
-              (386 pages, version 2, 1 December 2026), with its <Ext href={`${REPO}papers/short-proof/README.md`}>README</Ext>.
+              <Ext href={PDF_SHORT}>Reader’s edition of grh-lean: the argument</Ext>{' '}
+              (386 pages, version 2, 1 December 2026; formerly called the short edition, and its title page still
+              carries the earlier wording), with its <Ext href={`${REPO}papers/short-proof/README.md`}>README</Ext>.
               Source of the statements, statement numbers, the leitfaden and the line counts.
             </li>
             <li>
@@ -1095,7 +1106,7 @@ export default function HowTheProofWorksPage() {
               ramp identity, the second form of the criterion, the measured share and the verification record.
             </li>
             <li>
-              <Ext href={`${REPO}papers/concordance-liu/README.md`}>Concordance: B. Liu’s written proof, grh-lean, and the short reader’s edition</Ext>.
+              <Ext href={`${REPO}papers/concordance-liu/README.md`}>Concordance: B. Liu’s written proof, grh-lean, and the reader’s edition of grh-lean: the argument</Ext>.
               Source of the references to statements of B. Liu’s text.
             </li>
             <li>
@@ -1110,8 +1121,11 @@ export default function HowTheProofWorksPage() {
               not read for this page.
             </li>
             <li>
-              Unpublished working notes of this project on the lattice form of Theorems A, B, C, with an internal
-              check of 2 December 2026. Source of the frame picture in step 4, of the wording on Taylor
+              <Ext href={PDF_FORM}>A geometric form of the argument of grh-lean: degrees, frames and the theta chain (after Alpöge)</Ext>{' '}
+              (31 pages, 2 December 2026, released 3 December 2026), with its{' '}
+              <Ext href={`${REPO}papers/geometric-form/README.md`}>README</Ext> and the{' '}
+              <Ext href={`${REPO}papers/geometric-form/REFEREE.md`}>report of its internal check</Ext> of
+              2 December 2026 (a second AI pass, not a person). Source of the frame picture in step 4, of the wording on Taylor
               coefficients in step 3, and of the sentences that say what the description is not (steps 5 and 6).
             </li>
           </ol>

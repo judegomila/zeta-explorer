@@ -1,4 +1,4 @@
-# STYLE: conventions for the writers of the short edition
+# STYLE: conventions for the writers of the argument edition (at the time of writing called the short edition)
 
 Read with `OUTLINE.md` (what each part must state, takes and exports) and `tex/preamble.tex` (macros). A writer produces one file `tex/pNN.tex` (or `front.tex`, `inputs.tex`) and nothing else. No `\usepackage`, no `\newcommand`, no `\documentclass` in a part; a missing macro is requested from the editor of the preamble.
 

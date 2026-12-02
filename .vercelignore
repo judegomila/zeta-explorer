@@ -31,3 +31,7 @@ zprobe*.mjs
 /papers/geometric-v2/
 /papers/short-proof/
 /papers/long-edition/
+
+# Papers released 2026-12-03 (papers/RELEASE_NOTES_V3.md): not needed by `vite build`.
+/papers/intertwiner-form/
+/papers/geometric-form/

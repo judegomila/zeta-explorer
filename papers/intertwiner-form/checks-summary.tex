@@ -1,0 +1,51 @@
+The log ends with: \texttt{TOTAL: 117 passed, 0 failed, of 117}. 
+\Cref{tab:checks} gives, for each group of checks, the largest difference found over $d=7$ and $d=23$ (relative, or absolute for sums); every identity of \cref{sec:dictionary,sec:relative} agrees to more than $20$ digits.
+
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}\toprule
+check&statement and test&largest difference\\\midrule
+A1--A3&functional equations of $\Lambda$, $\Lambda(\cdot,\chi_d)$, $Q$ at $w=0.3+4.7i$&$7.2\cdot10^{-41}$\\
+A4&lattice sums of the reduced forms against $w_K\zeta(12)L(12,\chi_d)$&$5.2\cdot10^{-39}$\\
+L1&\cref{prop:shells}: shell sums and \eqref{eq:localfactor}, $p\in\{2,3,5,7,11,13,23,29\}$, $s=1.3+0.7i$&$2.3\cdot10^{-41}$\\
+L2--L5&\cref{prop:KS}: the three archimedean integrals by quadrature; $\Gamma_{\C}=\Gamma_{\R}\Gamma_{\R}(\cdot+1)$&$2.7\cdot10^{-41}$\\
+G0&$\Lambda\Lambda(\cdot,\chi_d)=2\sqrt d\,\Lambda_K$, with $\Lambda_K$ from the Heegner values of $E^{*}$ (Bessel expansion)&$4.1\cdot10^{-40}$\\
+G1--G3&\eqref{eq:relative} and $\varrho(s)\varrho(1-s)=1$ at three points, with $c_K$ from the Heegner values&$1.1\cdot10^{-39}$\\
+G4, G5&Euler product of \eqref{eq:localrel} over $p\le6000$ at $s=4.5+3.5i$; archimedean factor of $\varrho$&$4.1\cdot10^{-29}$\\
+T1--T3&\eqref{eq:Q} and \eqref{eq:twoladders}: Dirichlet series over $n\le6000$ at $w=8+3i$, $s=4.5+3.5i$ (tails $\approx10^{-27}$)&$4.7\cdot10^{-28}$\\
+T4--T6&\cref{prop:delay}: $\lvert\varrho\rvert=1$ and \eqref{eq:delay} at $t=5$, $14.1347\ldots$, $40$&$5.7\cdot10^{-41}$\\
+T7&\eqref{eq:czero}: $c_{d,1}$ against $\tau_{\mathrm{rel}}(0)$, the latter by extrapolation in $t^2$ from eight values $t=2^{k}/2048$&$7.5\cdot10^{-37}$\\
+C1--C3&\cref{thm:periods}: CM period, split period (quadrature of the Bessel series), \eqref{eq:periodratio}, at $s=0.3+7i$, $0.75+3.1i$&$1.2\cdot10^{-39}$\\
+H1, H2&\cref{prop:epstein}: residual of $E^{*}(z_1,s_0)/(\pi^{-s_0}\Gamma(s_0))$; agreement of $s_0$ between the two scripts ($d=23$)&$2.6\cdot10^{-24}$\\
+R00&$L(1,\chi_d)$ from digamma values against the class number formula $\pi h_K/\sqrt d$&$2.3\cdot10^{-41}$\\
+R1, R2&$\mathcal D_d=\mathcal G_{d,1}+w/(w-1)$ at $w=8+3i$; $\mathcal G_{d,1}(1+10^{-12})$ against $c_{d,1}$ (cancellation limits the second to $10^{-13}$)&$3.3\cdot10^{-13}$\\
+Q1&\cref{prop:classes}: $\mathcal D_{d,q}$ over $n\le4000$ against the characters, $q=3,4,5$, $w=8+3i$&$4.6\cdot10^{-27}$\\
+\bottomrule\end{tabularx}
+\caption{Identity checks, $40$ digits.}\label{tab:checks}\end{table}
+
+\emph{Values.} $c_{7,1}=-1.5615799749078\ldots$ (the value $-1.56157997491$ printed in \cite{gv2} agrees, check R0), $c_{23,1}=-1.9993366129399\ldots$; $\tau_{\mathrm{rel}}(0)=-2.2090445603595789606\ldots$ for $d=7$ and $-2.5231153511690799374\ldots$ for $d=23$.
+
+\emph{Checks that are not identities to $20$ digits.} (S1) \cref{lem:signcheck}, at $20$ digits: grid minimum of $L(x,\chi_d)$ on $[\tfrac12,1]$ equal to $1.1465857$ ($d=7$, $P=2$) and $1.9652021$ ($d=23$, $P=5$); margins after subtracting $\tfrac h2\cdot\tfrac{4P}e$: $1.14291$ and $1.95601$. 
+(R01) $L'(1,\chi_d)$ from the Stieltjes constants of the Hurwitz zeta function against mpmath's derivative at $1+10^{-15}$: difference at most $5.0\cdot10^{-15}$ (expected size $10^{-14}$). 
+(E0) \cref{prop:obstruction}(ii): zeros with $0<\lvert\Im\rvert\le120$, found by sign changes on the critical line: $76$ of $\zeta$ and $148$ of $L(\cdot,\chi_7)$, difference $72$ against $(T/\pi)\log7=74.3283$; $76$ and $194$ for $d=23$, difference $118$ against $119.767$. 
+(E1) The residue formula \eqref{eq:residue} summed over the divisor of $Q$ up to height $120$ (the trivial zeros and $w=0$ included) against the direct value: $R_{7,1}(10^4)=0.000626729987$ against $0.0006152926129$; $R_{23,1}(10^4)=-0.000959198481$ against $-0.0009735705304$; the differences are of the size of the truncated tail. This is a consistency check of signs and of \eqref{eq:residue} to a few digits, not a test of any bound.
+
+\emph{Checks of \cref{sec:twistor}.} The log \rpath{checks/check_twistor.log.txt} ends with: \texttt{TOTAL: 52 passed, 0 failed, of 52}. \Cref{tab:twchecks} gives the largest relative difference in each group; $0$ means an exact integer check.
+The coefficient extracted in W6 is $-0.3099634269293607814421999-0.9118746761285266717745046i$, equal to $\Lambda(2\sigma-3)/\Lambda(2\sigma)$ at $\sigma=0.8+2.3i$ to all digits printed.
+
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}\toprule
+check&statement and test&largest difference\\\midrule
+W1, W2&\cref{thm:tw13}\ref{tw:real}, \ref{tw:padic}: shell sums in $\Q_p^3$, $p\le13$, at $s=1.3+0.7i$; exact count of the points of order $p^m$ of $(\Q_p/\Z_p)^3$ (W1b: $p=2,3,5$); the integral over $\R^3$ by quadrature&$2.4\cdot10^{-35}$\\
+W3&\cref{thm:tw13}\ref{tw:global}: $c_{\R}^{1,3}\prod_{p\le6000}c_p^{1,3}$ against $\Lambda(4s-3)/\Lambda(4s)$ at $s=2.5+1.5i$ (tail $\approx10^{-25}$)&$2.9\cdot10^{-25}$\\
+W4&$\Z^4$: direct lattice sum at $\sigma=16$ and the continued Epstein zeta function (split theta integral) at $\sigma=0.8+2.3i$, $1+5i$, $3.7$ against $8(1-4^{1-\sigma})\zeta(\sigma)\zeta(\sigma-1)$; \cref{thm:tw13}\ref{tw:epstein} for $g=1$&$1.6\cdot10^{-27}$\\
+W5&random positive quaternary form: direct lattice sum at $\sigma=18$; independence of the splitting point; Epstein's functional equation and \cref{thm:tw13}\ref{tw:epstein} at $\sigma=0.8+2.3i$, $1+5i$, $1.6-3.1i$, the two sides computed with different splitting points&$4.1\cdot10^{-27}$\\
+W6&\cref{thm:tw13}\ref{tw:ct}: the coefficient extracted from the mean of $Z_{Y_h}(\sigma)$ over $h\in(\tfrac15\Z/\Z)^3$ ($63$ forms; random $Y'$, $B=7$, $\sigma=0.8+2.3i$; predicted discretisation error $10^{-35}$) against $\Lambda(2\sigma-3)/\Lambda(2\sigma)$&$1.4\cdot10^{-29}$\\
+W7&\cref{thm:tw22}\ref{g:loc}: the numbers $N_k$ by enumeration of $\mathrm M_2(p^{-M}\Z/\Z)$, $(p,M)=(2,5),(3,3),(5,2)$, against the generating function (exact)&$0$\\
+W8&\cref{thm:tw22}\ref{g:loc}: the integral over $\mathrm M_2(\R)$ by quadrature in the singular values, $s=1.6$ and $1.4+0.5i$ ($26$ digits); normalisation of the measure&$3.7\cdot10^{-27}$\\
+W9&block formula of \cref{thm:tw22}\ref{g:borel} for $(1,3)$, $(3,1)$, $(2,2)$; products of rank-one factors; $\lvert c_{1,3}\rvert=\lvert c_{2,2}\rvert=1$ at $4s=2+it$, $t=5$, $14.1347\ldots$&$2.4\cdot10^{-35}$\\
+W10, W11&\cref{thm:fibre}\ref{f:coef}: the fibre integral for general $e$, $f$ and the integral over the base (real place); fibre shells times base shells equal the shells of $\Q_p^3$, $p=2,3,7$&$1.3\cdot10^{-35}$\\
+W12&\cref{rem:Kfibre}(2): Mellin convolution for $\Z^2\oplus\Z^2$ at $\sigma=5$, contour $\Re z=2.5$&$1.7\cdot10^{-35}$\\
+E4&\cref{prop:twann}, $n=4$: $200$ random $k\in\mathrm{GL}_4(\Z)$, $(a,b)=(1,3),(2,2),(3,1)$ (exact)&$0$\\
+\bottomrule\end{tabularx}
+\caption{Checks of \cref{sec:twistor}, $34$ digits.}\label{tab:twchecks}\end{table}
+

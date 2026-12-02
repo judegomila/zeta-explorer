@@ -1,0 +1,17 @@
+(T1),(T2): defect formula and degree, n' = 0
+  D=3 M=3: exp(c+2delta+b_vol) = 32080896                     = prod p^(2len+disc): True ; 2deg(F)=-5.262178, h_fin(Z1/Ztheta)=-5.262178, sum disc log p=0.000000  ok
+  D=3 M=5: exp(c+2delta+b_vol) = 8230188402                   = prod p^(2len+disc): True ; 2deg(F)=-7.020204, h_fin(Z1/Ztheta)=-6.327057, sum disc log p=0.693147  ok
+  D=4 M=4: exp(c+2delta+b_vol) = 628103844                    = prod p^(2len+disc): True ; 2deg(F)=-4.585319, h_fin(Z1/Ztheta)=-4.585319, sum disc log p=0.000000  ok
+  D=4 M=6: exp(c+2delta+b_vol) = 343170221805                 = prod p^(2len+disc): True ; 2deg(F)=-6.911421, h_fin(Z1/Ztheta)=-3.104758, sum disc log p=3.806662  ok
+  D=5 M=7: exp(c+2delta+b_vol) = 64116158939809344            = prod p^(2len+disc): True ; 2deg(F)=-11.442671, h_fin(Z1/Ztheta)=-5.661927, sum disc log p=5.780744  ok
+  D=5 M=5: exp(c+2delta+b_vol) = 1489292289419711004900       = prod p^(2len+disc): True ; 2deg(F)=-1.263244, h_fin(Z1/Ztheta)=-1.263244, sum disc log p=0.000000  ok
+  D=6 M=8: exp(c+2delta+b_vol) = 10267566998130301957696      = prod p^(2len+disc): True ; 2deg(F)=-15.746356, h_fin(Z1/Ztheta)=-15.746356, sum disc log p=0.000000  ok
+  D=4 M=7: exp(c+2delta+b_vol) = 1523731225                   = prod p^(2len+disc): True ; 2deg(F)=-10.486206, h_fin(Z1/Ztheta)=-10.486206, sum disc log p=0.000000  ok
+(T3): covolume_add_index_nonneg with completion, n' > 0
+  D=4 M=4 n=3 n'=1: c=11.1487 2delta=17.4966 n'(b_short+b_denom)=8.0240 b_vol=-0.1996  sum=36.4698 >= 0  ok
+  D=5 M=7 n=3 n'=2: c=16.0164 2delta=13.1585 n'(b_short+b_denom)=33.2117 b_vol=-7.7520  sum=54.6346 >= 0  ok
+  D=6 M=8 n=4 n'=2: c=15.4523 2delta=24.4529 n'(b_short+b_denom)=34.8640 b_vol=-7.2646  sum=67.5047 >= 0  ok
+  D=6 M=6 n=5 n'=1: c=18.7769 2delta=36.5334 n'(b_short+b_denom)=14.9234 b_vol=-3.7245  sum=66.5093 >= 0  ok
+  D=5 M=5 n=2 n'=3: c=6.9930 2delta=11.3672 n'(b_short+b_denom)=49.0283 b_vol=-3.2355  sum=64.1530 >= 0  ok
+
+all checks passed

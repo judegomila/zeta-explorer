@@ -1,4 +1,4 @@
-# MAPPING: the owner's constructions against the short proof (grh-lean)
+# MAPPING: the owner's constructions against grh-lean (L. Sernau and colleagues, Anthropic, with Claude; after L. Alpöge)
 
 Date 2026-11-26. Sources read: `short-proof/tex/front.tex`, `p01.tex` (in full), `OUTLINE.md`, the openings of `p02.tex` to `p10.tex`, `inputs.tex` (the two inputs used); the Lean files of `grh-lean` @72fead10 that hold the statements quoted below (read only; nothing built or run); the earlier draft of this reduction and the author's catalogue of his constructions (both unreleased), `nucleus-horizon/sec_b.tex`, and `src/math/twin-ladder.js` of this repository.
 
@@ -113,6 +113,6 @@ p02 proves divisibility of jets of theta functions of CM elliptic curves at non-
 
 ## 6. What this means for the cut
 
-The identities (a1), (d), (e-formula) are all partial summation on the prime-sum side. They let the twin-ladder language carry the top of the proof: the remainder identity, the transform, the passage to zeros. Together with Hadamard for the main inequality this replaces 26 declarations and 816 lines of `src/New` (0.28% and 0.42%) and the library file of Landau's lemma. No pairing reaches the proofs of Theorems A, B, C: (b), (c), (e-theorems) are analogy or no contact. So the honest answer to "does the twin ladder replace a real segment of the short proof" is: a measured segment of 0.42%, the top; the three theorems are imported whole.
+The identities (a1), (d), (e-formula) are all partial summation on the prime-sum side. They let the twin-ladder language carry the top of the proof: the remainder identity, the transform, the passage to zeros. Together with Hadamard for the main inequality this replaces 26 declarations and 816 lines of `src/New` (0.28% and 0.42%) and the library file of Landau's lemma. No pairing reaches the proofs of Theorems A, B, C: (b), (c), (e-theorems) are analogy or no contact. So the honest answer to "does the twin ladder replace a real segment of `grh-lean`" is: a measured segment of 0.42%, the top; the three theorems are imported whole.
 
 Note of 2026-11-30. The sentence above is corrected by Section 8 of the paper (Proposition 8.4): the archimedean side also meets the ladder. The term that centres the ramp response of the ladder with weights Lambda(n)(1 - chi_d(n)) equals the size log(y!/Omega^y) of a jet, up to terms without primes, through the Lean statement `re_logDerivMean_one` (c_1 = -1 - c_CS). This is text only, numerically checked, and not formalised.

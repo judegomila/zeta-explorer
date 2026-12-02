@@ -167,3 +167,10 @@ author's.
 - The texts of group (b) of the related expositions were not read.
 - The site page that renders the manifest was not changed; the verification record is shown in the entry of the
   twin-ladder reduction and referred to from the other entries.
+
+## 9. Correction of 2 December 2026
+
+The entry for Baiying Liu in the lists of related expositions (section 3) was in group (b) with the address of
+the companion text; it is now in group (a) as arXiv:2611.38136v1 (27 November 2026). The release assets of
+version 2 carry the earlier list; the correction is in the repository files. Details, the list of rebuilt PDFs
+and the concordance added on the same day: `RELEASE_NOTES.md`, section "Corrections".

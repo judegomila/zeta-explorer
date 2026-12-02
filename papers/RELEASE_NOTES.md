@@ -542,3 +542,93 @@ The repository's policy in `LICENSES.md` applies without addition.
 6. The release is a draft with target `main`: publishing it after the merge creates the tag `papers-2026-11-30` on
    `main`.
 
+
+## Corrections
+
+### 2 December 2026: the entry for Baiying Liu in the lists of related expositions; a concordance added
+
+Made by an AI system (Claude) at the author's request; a reviewer checks the pull request before it is merged.
+No release, tag or release asset was created or changed.
+
+**What was wrong.** The lists "Related expositions" of version 2 (short edition, volume 0 of the long edition,
+Appendix C of the twin-ladder paper, Section 1.6 of the nucleus paper) named "Baiying Liu" in group (b), the
+texts that came to our attention after the first release and were not read, without a title and with the address
+`hexagonmath.org/2611.01218`. That address is the author's companion text on Dirichlet L-functions. The text on
+the Riemann zeta function is arXiv:2611.38136v1, dated 27 November 2026, before the first release of
+30 November 2026, and it has since been read in part.
+
+**The entry as it now stands, in group (a) (available before the first release of 30 November 2026).** Baiying
+Liu (Purdue University), *On a complete written proof of the Riemann Hypothesis*, 603 pages, version 1 (read on
+1 and 2 December 2026). Follows `grh-lean` with the constants of the readable edition; zeta only.
+arXiv:2611.38136v1, <https://arxiv.org/abs/2611.38136v1>; also <https://hexagonmath.org/2611.01134>. 27 November
+2026. Text with proofs in conventional language, in six parts and five appendices, with 78 references. Its
+companion on Dirichlet L-functions by the same author, *On a complete written proof of the Generalized Riemann
+Hypothesis for Dirichlet L-Functions*, 698 pages, was first posted at <https://hexagonmath.org/2611.01218>
+(27 November 2026) and has been version 2 of the same arXiv identifier since 1 December 2026
+(<https://arxiv.org/abs/2611.38136v2>); the companion was not read. Each list also carries a paragraph
+"Correction (2 December 2026)" that says what the earlier entry was.
+
+**Sources of the identifiers and dates.** The arXiv abstract pages of versions 1 and 2, read on 2 December 2026:
+version 1, Fri 27 Nov 2026 18:52:49 UTC, title "On a complete written proof of the Riemann Hypothesis"; version
+2, Tue 1 Dec 2026 18:50:33 UTC, title "On a complete written proof of the Generalized Riemann Hypothesis for
+Dirichlet L-Functions"; the comment fields of the two versions name `hexagonmath.org/2611.01134` for the text on
+the Riemann Hypothesis and `hexagonmath.org/2611.01218` for the companion. Page counts: the PDF files of the two
+arXiv versions (603 and 698 pages). The date of the companion at its first address is the one its author gives
+in the comment field of version 2 ("completed on November 27, 2026"). Because the current version of the arXiv
+identifier is now the companion, the citation names the version (v1) and links to it.
+
+**Files changed.**
+
+- Lists: `short-proof/tex/v2-related.tex`, `long-edition/build/v2/related.tex` and the generated
+  `long-edition/build/tex/vol00.tex`, `geometric-v2/sections/v2-related.tex`, `nucleus-horizon/v2_related.tex`
+  (the four list files are identical).
+- The two paragraphs that name the texts proving the same deduction by hand now also name this text, with its
+  statement numbers (Proposition 5.3, Proposition 47.1, Lemma 46.1 with Proposition 46.2):
+  `geometric-v2/sections/v2-related-ours.tex` (paper) and `geometric-v2/sections/v2-related-short.tex`
+  (companion note).
+- READMEs: `short-proof/`, `long-edition/` (and `long-edition/build/readme_head.md`, from which the build writes
+  it), `geometric-v2/`, `nucleus-horizon/`, and the papers section of the top-level README.
+- Site manifest `src/data/papers-release-manifest.js`: size, page count, date and SHA-256 of the five rebuilt
+  PDFs; one new entry (the concordance).
+
+**PDFs rebuilt** (only those whose LaTeX source changed; no undefined reference in any build):
+
+| PDF | pages before, after | engine |
+|---|---|---|
+| `short-proof/Short_Proof_Readers_Edition.pdf` | 386, 386 | pdfLaTeX (latexmk) |
+| `geometric-v2/Twin_Ladder_Geometric_Reduction_v2.pdf` | 43, 43 | pdfLaTeX (latexmk) |
+| `geometric-v2/Deduction_From_ABC_Standard_Notation.pdf` | 11, 11 | pdfLaTeX (latexmk) |
+| `nucleus-horizon/nucleus-horizon-twin-ladder.pdf` | 108, 109 | pdfLaTeX (latexmk) |
+| `long-edition/Long_Edition_Vol00_Front.pdf` | 61, 61 | XeLaTeX, four runs of `build/tex/vol00.tex` |
+
+Not rebuilt: `nucleus-horizon/From_Nucleus_To_Horizon.pdf` (it does not contain the list) and volumes 1 to 11 of
+the long edition (they do not contain the list). The version line of each document is unchanged ("version 2,
+1 December 2026"); the correction is dated inside the list.
+
+**Long edition: release assets.** The release assets of version 2 (tag `papers-2026-12-01-v2`: the twelve PDF
+volumes, `long-edition-units.tar.gz`, `SHA256SUMS.txt`) were not rebuilt or replaced. Volume 0 among those
+assets carries the earlier list; the correction of 2 December 2026 is in the repository files
+(`long-edition/build/v2/related.tex`, `long-edition/build/tex/vol00.tex`, `long-edition/Long_Edition_Vol00_Front.pdf`).
+The repository copy of volume 0 therefore differs from the asset of the same name, and its SHA-256 is not the
+one in `SHA256SUMS.txt` of the release.
+
+**Added: `concordance-liu/`.** A table of 66 correspondences between the statements of the paper
+(arXiv:2611.38136v1), the declarations of the readable edition of `grh-lean` and the statements of the short
+reader's edition: `Concordance_Liu_Lean_Readers_Edition.pdf` (9 pages), `concordance.tsv`, LaTeX source and
+`README.md`. It is a reading aid produced by machine comparison, not a review; it certifies nothing about any of
+the three texts. A first table of 67 rows (39 agree, 6 agree with a stated difference, 8 agree in content only,
+10 differ, 4 not compared) was checked again row by row against the PDF of the paper, the Lean files and the
+built PDF of the short edition: 1 row was dropped (no single Lean declaration identified); the Lean declarations
+cited changed in 10 rows, the statement numbers of the short edition in 22, the pages cited in 15 and the class
+in 24. Result: 66 rows (20 agree, 21 agree with a stated difference, 16 agree in content only, 7 differ, 2 not
+compared). Method and limits: `concordance-liu/README.md`.
+
+**Scan.** The rules of sections 4 to 6 were applied to every changed or new file: the text files by pattern
+search, the six PDFs by their extracted text (`pdftotext`), their metadata (`pdfinfo -meta`) and their raw
+strings. Patterns: absolute home and system paths; names of the working repositories, of the local clone
+directory and of the machines; IPv4 addresses; e-mail addresses; key and token prefixes; names of unreleased
+documents. Result: no match in the changed or new content. The repository checks
+(`scripts/check-commit-hygiene.sh`, `scripts/engine-guard.mjs`) pass on the staged changes.
+
+**Not done.** No person has checked the correction or the concordance. The companion text was not read. The
+dates of first appearance of the other entries of the lists were not taken again.

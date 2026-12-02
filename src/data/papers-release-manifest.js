@@ -275,10 +275,10 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'record and list of related expositions added; no formula or number changed). Sources, ' +
       'scripts and result files: papers/nucleus-horizon/ in the repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf',
-    fileSizeBytes: 3523604,
-    pageCount: 108,
-    builtAt: '2026-12-01',
-    pdfSha256: 'bac47a36e0b3dd0d9eaa2d648066204345157ee3627c22dc60db2411c4bd0960',
+    fileSizeBytes: 3526707,
+    pageCount: 109,
+    builtAt: '2026-12-02',
+    pdfSha256: '466f54a69a65cfdcd19d77705e1a7ed9137b62ed06200ef9f8fa87e49ff4b38f',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -307,10 +307,10 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'against grh-lean. Sources, Lean package and checker logs: papers/geometric-v2/ in the ' +
       'repository. ' + PAPERS_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/geometric-v2/Twin_Ladder_Geometric_Reduction_v2.pdf',
-    fileSizeBytes: 924654,
+    fileSizeBytes: 926517,
     pageCount: 43,
-    builtAt: '2026-12-01',
-    pdfSha256: '214c848b0e06188970a7e7082c95b85fe477c127bd5ea17fb48c6b07ce4561f4',
+    builtAt: '2026-12-02',
+    pdfSha256: 'ff0858aea5aef65809e21536d3dc78a9f42de1fb4bf71e4abf11d916305bb364',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -340,10 +340,10 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'Anthropic, PBC); not prepared or reviewed by its authors. Sources and notes: ' +
       'papers/short-proof/ in the repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/short-proof/Short_Proof_Readers_Edition.pdf',
-    fileSizeBytes: 2955190,
+    fileSizeBytes: 2956407,
     pageCount: 386,
-    builtAt: '2026-12-01',
-    pdfSha256: 'f2b662674e902e6d6f40aa86f892e5c6c1cda5a739b7ff329cd8087c17072f2d',
+    builtAt: '2026-12-02',
+    pdfSha256: 'eda0501042275d0c5eeb05ddfc3d289fdb320ac4da8f86863eb0d2d8c68063d5',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -379,10 +379,10 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'the tag papers-2026-11-30); inventory, method and quotation check: papers/long-edition/ ' +
       'in the repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/long-edition/Long_Edition_Vol00_Front.pdf',
-    fileSizeBytes: 420650,
+    fileSizeBytes: 422056,
     pageCount: 61,
-    builtAt: '2026-12-01',
-    pdfSha256: '10428a9e9c4b073b9917ad212a0ca48dd26b9cd2206c6809eaa073a4f32e95c6',
+    builtAt: '2026-12-02',
+    pdfSha256: '0a7862fa0d3f5ed82d02bbf4b3dfc278922dc2223e00a3510b05c652e85e75f4',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -414,15 +414,54 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'an AI system under the author\'s direction; no person has checked it. Source: ' +
       'papers/geometric-v2/deduction/ in the repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/geometric-v2/Deduction_From_ABC_Standard_Notation.pdf',
-    fileSizeBytes: 605181,
+    fileSizeBytes: 606367,
     pageCount: 11,
-    builtAt: '2026-12-01',
-    pdfSha256: 'a2bd167bc94e3500e882079a1c2f27c2a197696434d6f638eca9353c1d3b2b5d',
+    builtAt: '2026-12-02',
+    pdfSha256: 'd5c9a10d5c234c87ce47cebeeecd2ebed6edb5ef9d20effc4e14beddaa7f72c4',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
       'The imported statements are theorems of grh-lean; their proofs were compiled, not read',
       'No human referee has read grh-lean, the Lean package or the note',
+    ]),
+    relatedTickets: Object.freeze([]),
+  }),
+
+  // Added 2026-12-02 (papers/RELEASE_NOTES.md, section "Corrections"): a table of
+  // correspondences, not a paper of results. The five PDFs above were rebuilt on the same day
+  // for the corrected entry of B. Liu in their lists of related expositions.
+  Object.freeze({
+    id: 'concordance-liu-grh-lean-readers-edition-2026-12',
+    releaseOrder: 10,
+    status: 'draft',
+    title:
+      'A concordance between B. Liu\'s "On a complete written proof of the Riemann ' +
+      'Hypothesis", the Lean development grh-lean, and the short reader\'s edition',
+    authors: ['Jude Gomila'],
+    abstractSummary:
+      'READING AID, 2 December 2026. A table of 66 correspondences between three texts: ' +
+      'B. Liu\'s unrefereed preprint arXiv:2611.38136v1 (27 November 2026, 603 pages), the ' +
+      'readable edition of grh-lean (commit 72fead10) and the short reader\'s edition. Each ' +
+      'row gives the statement number and page in the paper, the Lean declaration with file ' +
+      'and line, the statement number in the reader\'s edition, and the comparison of the ' +
+      'statements (20 agree, 21 agree with a stated difference, 16 agree in content only, ' +
+      '7 differ, 2 not compared). It is not a review and certifies nothing about any of the ' +
+      'three texts; no proof was verified; none of the three texts is refereed. 190 of the ' +
+      '603 pages of the paper were read in full, and 52 of its 77 numbered statements occur ' +
+      'in the table. Produced by machine comparison and checked row by row by an AI system ' +
+      'under the author\'s direction; no person has checked it. It does not state that the ' +
+      'Riemann Hypothesis is proved. Table as TSV and sources: papers/concordance-liu/ in the ' +
+      'repository.' + SEE_VERIFICATION_RECORD,
+    pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/concordance-liu/Concordance_Liu_Lean_Readers_Edition.pdf',
+    fileSizeBytes: 360854,
+    pageCount: 9,
+    builtAt: '2026-12-02',
+    pdfSha256: 'ae26e980bed4dbb86deca2ca73fab6edad91aa9da3e165a5aecd3abba013c176',
+    citationKey: null,
+    bibtexSuggestion: null,
+    blockers: Object.freeze([
+      'Statements were compared, not proofs; 413 of the 603 pages of the paper were not read in full',
+      'No person has checked the table; none of the three texts is refereed',
     ]),
     relatedTickets: Object.freeze([]),
   }),

@@ -38,12 +38,23 @@ in the title of the paper counts versions of the reduction; "release version 2" 
 M. O. Rubinstein's outline (An outline of the shortened proof of the Riemann hypothesis, version 1.5.7,
 29 November 2026, <https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf>) proves the same
 deduction from Theorems A, B, C by hand in a few pages, in standard notation (its Sections 9, 10 and 3); so do
-D. Wei's exposition (for the compact edition) and J. Adriazola's "canonical" manuscript. This paper does not
-differ from them in the mathematics of the deduction; it differs in being written in Lean and compiled against
-the readable edition of `grh-lean`, and in its vocabulary. Appendix C of the paper lists the related
+D. Wei's exposition (for the compact edition), J. Adriazola's "canonical" manuscript and, for the Riemann zeta
+function, B. Liu's text (arXiv:2611.38136v1, 27 November 2026; Proposition 5.3, Proposition 47.1, Lemma 46.1
+with Proposition 46.2). This paper does not differ from them in the mathematics of the deduction; it differs in
+being written in Lean and compiled against the readable edition of `grh-lean`, and in its vocabulary. Appendix C of the paper lists the related
 expositions known to us in two groups, those available before the first release of 30 November 2026 (with the
 date each first appeared) and those that came to our attention after, without evaluation and without any claim
 of priority.
+
+Correction (2 December 2026), in `sections/v2-related.tex`, `sections/v2-related-ours.tex`,
+`sections/v2-related-short.tex` and both PDFs: the list of Appendix C named Baiying Liu in group (b), without a
+title and under the address of the companion text. The entry is now in group (a): Baiying Liu, *On a complete
+written proof of the Riemann Hypothesis*, 603 pages, arXiv:2611.38136v1 (27 November 2026); it follows the
+readable edition of `grh-lean` and treats the zeta function; its companion on Dirichlet L-functions (698 pages)
+was first posted at `hexagonmath.org/2611.01218` and has been version 2 of the same arXiv identifier since
+1 December 2026. The paragraphs that name the texts proving the same deduction by hand (Appendix C of the paper,
+introduction of the companion note) now name this text as well. Both PDFs were rebuilt (43 and 11 pages, as
+before); no other text was changed.
 
 ## What is here
 

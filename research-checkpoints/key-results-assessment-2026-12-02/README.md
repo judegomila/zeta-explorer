@@ -35,9 +35,8 @@ Arbitrariness is unchanged: 1 = canonical, no choices; 5 = an artefact of the pr
 
 ## Outcome
 
-- importance 5: 0; importance 4: 0; importance 3: 1; importance 2: 15; importance 1: 22.
-- One item is scored 3: the Lean 4 reduction of the last step of grh-lean (`twin-ladder-lean`). Reason:
-  Scored 3: it is machine-checked to closed theorems of the standard statement types, accepted by four checkers, usable by a reader who has built grh-lean, and differs from the hand-written versions of the same deduction in being compiled against the readable edition of grh-lean. Not 4: the deduction is classical and is proved by hand elsewhere, it is 0.42 per cent of the argument, and no party outside the project has run it.
+- importance 5: 0; importance 4: 0; importance 3: 0; importance 2: 16; importance 1: 22.
+- No item is scored 3 or above. The Lean 4 reduction of the last step of grh-lean (`twin-ladder-lean`) was first scored 3 and is set to 2 on the strict reading, by the owner's decision of 2 December 2026: the deduction is classical, proved by hand elsewhere, and already contained in grh-lean.
 - Nothing is scored 4 or 5. No item is a new theorem checked outside the project, none settles an open question,
   and none changes a refereed bound.
 - No item gives new information on the location of zeros of ζ.
@@ -46,7 +45,7 @@ Arbitrariness is unchanged: 1 = canonical, no choices; 5 = an artefact of the pr
 
 | Rank | Item (id) | Direction | Kind | Imp. | Arb. | Assessed | Statement |
 |---|---|---|---|---|---|---|---|
-| 1 | Lean 4 reduction of the last step of grh-lean (package TwinLadder) (`twin-ladder-lean`) | Compressed routes | machine-checked theorem | 3 | 2 | 2 Dec | From eight imported statements of grh-lean, among them its Theorems A, B and C, a separately written Lean 4 development proves that no Dirichlet L-function vanishes in Re s > 1/2. |
+| 1 | Lean 4 reduction of the last step of grh-lean (package TwinLadder) (`twin-ladder-lean`) | Compressed routes | machine-checked theorem | 2 | 2 | 2 Dec | From eight imported statements of grh-lean, among them its Theorems A, B and C, a separately written Lean 4 development proves that no Dirichlet L-function vanishes in Re s > 1/2. |
 | 2 | Interval certificate for pole-free Weil positivity, support width up to ln 3 (`toeplitz-krein`) | Alternative routes | interval-arithmetic certificate | 2 | 2 | 21 Nov | For h in L²(−a, a) with 2a ≤ ln 3 and ĥ(±i/2) = 0, Weil’s quadratic form with the archimedean term and the prime 2 satisfies W(h) ≥ 8.2045e-4 ‖h‖². |
 | 3 | Semilocal Sonine trace identity for S = {∞, 2} (`semilocal-sonine`) | Alternative routes | theorem proved in text, unrefereed | 2 | 2 | 21 Nov | For S = {∞, 2}: Tr(ϑ(f) P P̂_S P) = W_∞(f) + W_2(f) + D_S(f), with an explicit remainder kernel that has logarithmic singularities at ρ = 2^k. |
 | 4 | Finite Lee-Yang stage theorem and a Lean formalisation of the circle theorem (`lee-yang`) | Results that stand independently of RH | machine-checked theorem | 2 | 3 | 21 Nov | Lean 4 proofs of the multivariate Lee-Yang circle theorem and of parts (i) to (iii) of a finite stage theorem for Dirichlet polynomials. |

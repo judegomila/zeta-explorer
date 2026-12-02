@@ -154,11 +154,11 @@ const RAW = [
     verification: 'machine-checked; build and checker logs in the repository',
     novelty: 'formalisation, by a different argument, of a deduction that is known',
     arbitrariness: 2,
-    importance: 3,
+    importance: 2,
     statement: 'From eight imported statements of grh-lean, among them its Theorems A, B and C, a separately written Lean 4 development proves that no Dirichlet L-function vanishes in Re s > 1/2.',
     evidence: '2,226 lines and 103 declarations, with no sorry, no new axiom and no native_decide (axioms propext, Classical.choice, Quot.sound only). Accepted on 30 November 2026 by the Lean kernel (leanchecker, also in its paranoid, fresh and from-export modes) and by nanoda, con-leche and con-ron. The five final theorems are closed and have the types of grh-lean’s Statements; the first is Mathlib’s RiemannHypothesis. A dependency check finds no reference to the modules of grh-lean that the package replaces, and a negative test shows that the check detects one.',
     statusNote: 'A reduction, not a proof independent of grh-lean: the imports are used as theorems, and their proofs were compiled, not read. The steps proved here replace 26 of the 9,190 declarations and 816 of the 191,998 lines of the argument of grh-lean (0.28 and 0.42 per cent); the rest is imported. The same deduction is proved by hand in standard notation in M. O. Rubinstein’s outline and in the expositions of D. Wei and J. Adriazola; the mathematics does not differ, the Lean form compiled against the readable edition does. Comparator was not run on TwinLadder and lean4lean gave no verdict (stopped at 60 GiB of memory). No third party has run the package and no human referee has read it.',
-    why: 'Scored 3: it is machine-checked to closed theorems of the standard statement types, accepted by four checkers, usable by a reader who has built grh-lean, and differs from the hand-written versions of the same deduction in being compiled against the readable edition of grh-lean. Not 4: the deduction is classical and is proved by hand elsewhere, it is 0.42 per cent of the argument, and no party outside the project has run it.',
+    why: 'Scored 2 on the strict reading: the deduction it proves is classical, is proved by hand in other expositions, and is already contained in grh-lean, and it is 0.42 per cent of the argument. What it adds is that this version is machine-checked to closed theorems of the standard statement types, accepted by four checkers, and compiled against the readable edition of grh-lean. No party outside the project has reviewed it.',
     links: [
       { to: '/twin-ladder', label: 'Twin-ladder explorer' },
     ],

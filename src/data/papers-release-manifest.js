@@ -271,14 +271,18 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'DRAFT. A physical analogy model with exact dictionaries and numerical comparisons ' +
       '(U-238 resonances, horizons, dense matter). It is not a proof of the Riemann Hypothesis, ' +
       'not evidence for it and not a physical derivation of it. Prepared by an AI system under ' +
-      'the author\'s direction; no person has checked it. Version 2, 1 December 2026 (verification ' +
-      'record and list of related expositions added; no formula or number changed). Sources, ' +
-      'scripts and result files: papers/nucleus-horizon/ in the repository.' + SEE_VERIFICATION_RECORD,
+      'the author\'s direction; no person has checked it. Version 3, 3 December 2026 (145 pages): ' +
+      'new sections on forces and strings, surface tension, Hawking radiation and black-hole ' +
+      'statistics, and an open-channel SYK study; the reading of the bridge thickness is ' +
+      'corrected to uniform absorption in 67 passages. No theorem, identity or equivalence of ' +
+      'the earlier sections was changed. Sections 15 to 17 were refereed by a second AI pass, ' +
+      'not by a person. Sources, scripts and result files: papers/nucleus-horizon/ in the ' +
+      'repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf',
-    fileSizeBytes: 3526707,
-    pageCount: 109,
+    fileSizeBytes: 4279552,
+    pageCount: 145,
     builtAt: '2026-12-02',
-    pdfSha256: '466f54a69a65cfdcd19d77705e1a7ed9137b62ed06200ef9f8fa87e49ff4b38f',
+    pdfSha256: '98db755f2e67c1e3f9fa152c92fa7d4bc827a687b82e608f9d3cd817e845e4a6',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([
@@ -324,16 +328,15 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     id: 'grh-lean-readers-edition-short-2026-11',
     releaseOrder: 7,
     status: 'draft',
-    title:
-      'A reader\'s edition of grh-lean, the short Lean 4 formalisation of the Riemann ' +
-      'Hypothesis for Dirichlet L-functions (after Alpöge): the argument, following the ' +
-      'readable edition',
+    // Renamed on 2026-12-03 (papers/RELEASE_NOTES_V3.md). The PDF of version 2 still carries the
+    // earlier wording on its title page; the id is kept so that links do not change.
+    title: 'Reader\'s edition of grh-lean: the argument',
     authors: ['Jude Gomila'],
     abstractSummary:
       'EXPOSITION, version 2 (1 December 2026). A reader\'s edition prepared by the author, by ' +
       'machine reading with Claude, from the Lean development grh-lean (L. Sernau and ' +
-      'colleagues, Anthropic, with Claude; after L. Alpöge). "Short" describes grh-lean, the ' +
-      'shorter Lean development, not this text. Restates in prose the statements and the proof ' +
+      'colleagues, Anthropic, with Claude; after L. Alpöge). Formerly called the short edition; the PDF of version 2 still ' +
+      'carries the earlier wording on its title page. Restates in prose the statements and the proof ' +
       'structure of the folder src/New of the readable edition of grh-lean (commit 72fead10). It adds no verification beyond the comparison of ' +
       'its statements with the Lean text and does not state in its own voice that the Riemann ' +
       'Hypothesis is proved. A derived work of grh-lean (Apache License 2.0, Copyright 2026 ' +
@@ -357,12 +360,14 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     id: 'grh-lean-readers-edition-long-2026-11',
     releaseOrder: 8,
     status: 'draft',
+    // Renamed on 2026-12-03 (papers/RELEASE_NOTES_V3.md); id kept.
     title:
-      'grh-lean, reader\'s edition of every declaration (long edition; sample-checked; ' +
+      'Reader\'s edition of grh-lean: declaration by declaration (sample-checked; ' +
       'quotations program-checked): volume 0, front matter',
     authors: ['Jude Gomila'],
     abstractSummary:
-      'SAMPLE-CHECKED; QUOTATIONS PROGRAM-CHECKED. Version 2 (1 December 2026). A reader\'s ' +
+      'SAMPLE-CHECKED; QUOTATIONS PROGRAM-CHECKED. Version 2 (1 December 2026). Formerly called ' +
+      'the long edition; the PDFs of version 2 still carry the earlier wording. A reader\'s ' +
       'edition prepared by the author, by machine reading with Claude, from the Lean ' +
       'development grh-lean (L. Sernau and colleagues, Anthropic, with Claude; after ' +
       'L. Alpöge). Twelve volumes, 7,593 pages: each of the 23,841 declarations of ' +
@@ -436,12 +441,14 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     status: 'draft',
     title:
       'A concordance between B. Liu\'s "On a complete written proof of the Riemann ' +
-      'Hypothesis", the Lean development grh-lean, and the short reader\'s edition',
+      'Hypothesis", the Lean development grh-lean, and the reader\'s edition of grh-lean: ' +
+      'the argument',
     authors: ['Jude Gomila'],
     abstractSummary:
       'READING AID, 2 December 2026. A table of 66 correspondences between three texts: ' +
       'B. Liu\'s unrefereed preprint arXiv:2611.38136v1 (27 November 2026, 603 pages), the ' +
-      'readable edition of grh-lean (commit 72fead10) and the short reader\'s edition. Each ' +
+      'readable edition of grh-lean (commit 72fead10) and the reader\'s edition of grh-lean: ' +
+      'the argument (called the short reader\'s edition in the PDF). Each ' +
       'row gives the statement number and page in the paper, the Lean declaration with file ' +
       'and line, the statement number in the reader\'s edition, and the comparison of the ' +
       'statements (20 agree, 21 agree with a stated difference, 16 agree in content only, ' +
@@ -462,6 +469,77 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
     blockers: Object.freeze([
       'Statements were compared, not proofs; 413 of the 603 pages of the paper were not read in full',
       'No person has checked the table; none of the three texts is refereed',
+    ]),
+    relatedTickets: Object.freeze([]),
+  }),
+
+  // Added 2026-12-03 (papers/RELEASE_NOTES_V3.md): two further papers of the author.
+  Object.freeze({
+    id: 'twin-ladder-intertwiner-form-2026-12',
+    releaseOrder: 11,
+    status: 'draft',
+    title:
+      'The twin ladder as a spinor pair with intertwiner: a geometric form of the last step ' +
+      'of the proof of the Riemann Hypothesis for Dirichlet L-functions (after Alpöge and ' +
+      'grh-lean)',
+    authors: ['Jude Gomila'],
+    abstractSummary:
+      'DRAFT, 3 December 2026. A second description, in the language of induced ' +
+      'representations and intertwining operators, of the last step of the twin-ladder ' +
+      'reduction, with a proved obstruction: the function Q is not a product of intertwiner ' +
+      'coefficients (the relative coefficient is its coboundary), and no spherical coefficient ' +
+      'of GL(4), the group of projective twistor space, reaches a bridge thickness strictly ' +
+      'between 0 and 1/2. The title names the proof formalised in grh-lean (L. Sernau and ' +
+      'colleagues, Anthropic, with Claude; after L. Alpöge); the paper does not state in its ' +
+      'own voice that the Riemann Hypothesis is proved. Text and numerical checks only: not ' +
+      'formalised, no Lean code added, reach into grh-lean 0 lines. Ten statements are cited ' +
+      'from an unpublished working note of the author. Prepared by an AI system under the ' +
+      'author\'s direction and read by a second AI run, not by a person. Sources and checks: ' +
+      'papers/intertwiner-form/ in the repository.' + SEE_VERIFICATION_RECORD,
+    pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/intertwiner-form/Twin_Ladder_Intertwiner_Form.pdf',
+    fileSizeBytes: 847411,
+    pageCount: 27,
+    builtAt: '2026-12-02',
+    pdfSha256: 'd5b063bc4d9ff2ee16c823576d591c2dc6fab1bd3b21a2d0b1676ab9d308255b',
+    citationKey: null,
+    bibtexSuggestion: null,
+    blockers: Object.freeze([
+      'Statements cited from an unpublished working note cannot be checked by a reader',
+      'No person has read the paper; not refereed; not formalised',
+    ]),
+    relatedTickets: Object.freeze([]),
+  }),
+
+  Object.freeze({
+    id: 'geometric-form-of-the-argument-2026-12',
+    releaseOrder: 12,
+    status: 'draft',
+    title:
+      'A geometric form of the argument of grh-lean: degrees, frames and the theta chain ' +
+      '(after Alpöge)',
+    authors: ['Jude Gomila'],
+    abstractSummary:
+      'WORKING MANUSCRIPT, 3 December 2026. A geometric restatement of the argument of ' +
+      'grh-lean (L. Sernau and colleagues, Anthropic, with Claude; after L. Alpöge): ' +
+      'Theorems A, B, C and the inequality that combines them in the language of hermitian ' +
+      'lattices and their degrees, with hand proofs of the restated steps from named lower ' +
+      'declarations. It shortens no proof. Measured reach on the Lean text: 0.98 percent of ' +
+      'the lines proved by hand, 1.24 percent with restatements, 0.41 percent inside the three ' +
+      'blocks that prove the theorems. The combination is not an instance of Bost\'s slope ' +
+      'inequality; the descent hypothesis it uses for Arakelov degrees is open. It does not ' +
+      'state that the Riemann Hypothesis is proved. Refereed by a second AI pass, not by a ' +
+      'person; the referee report and the four working notes, with dated corrections, are ' +
+      'released with it: papers/geometric-form/ in the repository.' + SEE_VERIFICATION_RECORD,
+    pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/geometric-form/Geometric_Form_Of_The_Argument.pdf',
+    fileSizeBytes: 645085,
+    pageCount: 31,
+    builtAt: '2026-12-02',
+    pdfSha256: 'f8bc15a5a49de1a9a72f6a0b69390584d4a7f617deb5c14f280e7758a4a31a0c',
+    citationKey: null,
+    bibtexSuggestion: null,
+    blockers: Object.freeze([
+      'The proofs of the imported statements (94.2 percent of the lines) were not read',
+      'No person has read the manuscript; the referee report is an AI pass',
     ]),
     relatedTickets: Object.freeze([]),
   }),

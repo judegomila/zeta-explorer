@@ -102,3 +102,27 @@ Arbitrariness is unchanged: 1 = canonical, no choices; 5 = an artefact of the pr
 - No literature search was made for the added numerical observations; the items say so.
 - Not assessed and not listed: the arithmetic theta geometry package of 20 November 2026, and the Weil
   positivity certificates for support widths 1.3 to 2 of September and October 2026.
+
+## 3 December 2026
+
+Made by one AI agent (Claude) from the documents released on that day (`papers/RELEASE_NOTES_V3.md`); nothing
+was re-run and there was no second reviewer. The table above is the list as assessed on 2 December; the current
+ranks are in `src/data/key-results.js`.
+
+- `intertwiner-last-step`: its text is released (`papers/intertwiner-form/`, 27 pages). Tier "in preparation"
+  to "holds, limited consequence"; rank 35 to 11. Scores unchanged (importance 2, arbitrariness 3). The note now
+  says that ten statements are cited from an unpublished working note.
+- `syk-open-channel`: the study is Section 18 of version 3 of the nucleus paper (`papers/nucleus-horizon/`).
+  Tier "in preparation" to "holds, mainly internal"; rank 36 to 22. Scores unchanged (importance 1,
+  arbitrariness 3).
+- Added: `geometric-form-argument` (`papers/geometric-form/`, 31 pages, with the report of an AI referee pass),
+  rank 10, tier "holds, limited consequence", importance 2, arbitrariness 3. Reason for importance 2 and not 1,
+  by the written tests: it is an exposition with proofs in standard language (hermitian lattices and degrees,
+  not the project's vocabulary) that an outside reader can check against named Lean declarations, of modest
+  content; it shortens no proof (measured reach 0.98 per cent proved by hand, 1.24 with restatements, 0.41
+  inside the three blocks). Not 3: its evidence is a text and an AI pass, not a machine check.
+- Ranks: items formerly ranked 10 to 34 moved down by two or three places as a consequence; no score of any
+  other item changed. The tier "in preparation" is now empty.
+- Wording: the two reader's editions are named "Reader's edition of grh-lean: the argument" and "Reader's
+  edition of grh-lean: declaration by declaration" in `readers-editions`; three items of the nucleus paper refer
+  to sections of version 3 where they said "in preparation".

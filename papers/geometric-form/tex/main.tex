@@ -1,0 +1,1721 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\emergencystretch=2em
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\rpath}[1]{\nolinkurl{#1}}
+\newcommand{\lab}[1]{\textsc{#1}}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Qlbar}{\overline{\Q}_{l}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\hmain}{h_{\mathrm{main}}}
+\newcommand{\hdir}{h_{\mathrm{dir}}}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\loss}{\lambda}
+\newcommand{\eu}{u}
+\newcommand{\Lb}{L}
+\newcommand{\sfin}{s_{\mathrm{fin}}}
+\newcommand{\sinf}{s_{\infty}}
+\newcommand{\smain}{s_{\mathrm{main}}}
+\newcommand{\Arch}{\mathrm{Arch}}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\gain}{\mathrm{gain}}
+\newcommand{\cdeg}{\widehat{\deg}_{\mathrm{c}}}
+\newcommand{\ndeg}{\widehat{\deg}_{\mathrm{n}}}
+\newcommand{\hfin}{h_{\mathrm{fin}}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Gbar}{\overline{G}}
+\newcommand{\Pt}{\widetilde{P}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{import}[theorem]{Import}
+\newtheorem{identity}[theorem]{Identity}
+\newtheorem{analogy}[theorem]{Analogy}
+\newtheorem{open}[theorem]{Open problem}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A geometric form of the argument of \texttt{grh-lean}:\\ degrees, frames and the theta chain\\ (after Alp\"oge)}
+\author{Jude Gomila}
+\date{2 December 2026; released 3 December 2026 with \cref{sec:related}. Working manuscript, not refereed externally; revised after an internal adversarial check by a second AI pass, not by a person (\cref{sec:refchanges}). Prepared by an AI system (Claude, Anthropic) under the author's direction; no person has checked it. \texttt{grh-lean} is the work of L.~Sernau and colleagues at Anthropic, with Claude, after L.~Alp\"oge; the author of this manuscript is not an author of it.}
+\hypersetup{pdftitle={A geometric form of the argument of grh-lean: degrees, frames and the theta chain (after Alpöge)},pdfauthor={Jude Gomila}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\texttt{grh-lean} is a Lean~4 development whose final declaration has the type ``no Dirichlet
+$L$-function vanishes for $\Re s>1/2$''. Its argument rests on three theorems (A: short integral
+forms with divisible lifts; B: few translates of a Poincar\'e map span almost all of the target;
+C: integral forms are long) and on one inequality that combines them. This manuscript gives the
+three theorems and their combination in the language of the geometry of numbers: hermitian
+lattices and their degrees, frames, and Gram determinants of a chain of theta lifts. Each
+geometric statement is given with the names of the Lean declarations it stands for and with a
+proof that it is equivalent to the Lean statement, follows from it, or implies it. The combination
+is proved in full as a comparison of two bounds for the degree of one sub-lattice; Theorem~B is
+proved in full from three analytic inputs as a statement on a nearly tight frame; Theorem~C is
+proved in full from the heights of determinants of single lifts as a product formula with one
+twist for each prime. The proofs of the inputs are not shortened. Measured on the Lean text, the
+statements proved by hand here and in two earlier manuscripts cover $100$ declarations and
+$1{,}873$ lines of the $191{,}998$ lines of the argument ($0.98\%$; before: $0.45\%$ by the same
+count); a further $44$ declarations ($501$ lines) are restated with a proved relation to the Lean
+statement. The manuscript does not state that the Riemann Hypothesis is proved, and it adds no
+evidence for the conclusion of \texttt{grh-lean}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Status of this document}\label{sec:status}
+
+\emph{What it is.} A restatement, with proofs of the restated steps, of the top layers of the
+argument of \texttt{grh-lean} \cite{grhlean} at commit \texttt{72fead10}. The end-to-end statement
+is \cref{thm:E}: \emph{if the Imports listed there hold, then no Dirichlet $L$-function vanishes
+for $\Re s>1/2$}. Every Import is either the statement of a named declaration of \texttt{grh-lean},
+compared here with the Lean file, or a published theorem with a reference.
+
+\emph{What it is not.} It is not a proof of the conclusion that is independent of
+\texttt{grh-lean}. The conclusion of \cref{thm:E} is the type of the declaration \lean{New.grh};
+whoever trusts the development has the conclusion without this document. The authors of
+\texttt{grh-lean} report machine checks only; no report of a human referee on the mathematical
+argument has been published. Nothing below says, in the author's voice, that the Riemann
+Hypothesis or its analogue for Dirichlet $L$-functions is proved.
+
+\emph{Verification record (the paragraph used in the other documents of the repository of this
+manuscript, version~2, 1~December 2026; it was not re-read against its sources for this
+manuscript).}
+\input{verification}
+
+\emph{What was read.} The Lean files were read as text; nothing of \texttt{grh-lean} was built or
+run for this manuscript. Read in full: \rpath{New/Reduction/MainInequality.lean},
+\rpath{New/Reduction/Lattices/TwistedLattice.lean},
+\rpath{New/Determinant/Twist/LongForms.lean}, \rpath{New/Reduction/ShortAndEnough.lean}; read
+for the statements used: \rpath{New/Reduction/Lattices/Heights.lean},
+\rpath{New/Reduction/IntegralTargetForms.lean}, \rpath{New/Reduction/PrimeSums.lean},
+\rpath{New/Reduction/OneSidedBound.lean},
+\rpath{New/Spanning/SecondMoment/FewTranslates.lean},
+\rpath{New/Spanning/SecondMoment/SpanningTheorem.lean},
+\rpath{New/Determinant/Chain/NormOfChain.lean},
+\rpath{New/UpperBound/Size/ShortColumns.lean}, \rpath{New/UpperBound/Size/ArchimedeanSize.lean},
+\rpath{New/Reduction/Data/AdmissibleData.lean}. The proofs of the Imports (the folders
+\rpath{New/Derivatives}, \rpath{New/UpperBound}, \rpath{New/Spanning}, \rpath{New/Determinant},
+\rpath{New/OneLift}, \rpath{New/Congruences}) were not read beyond head notes and the statements
+quoted in the reader's edition \cite{readers}.
+
+\emph{Labels.} Every numbered statement carries one label.
+\lab{Theorem}: proved here, or an exact reference is given.
+\lab{Identity}: checked numerically or in exact arithmetic; the range is stated.
+\lab{Import}: a statement of \texttt{grh-lean}, with its Lean name; not proved here.
+\lab{Analogy}: a correspondence of roles; the place where it breaks is stated.
+\lab{Open}: not decided. A statement that depends on \cref{hyp:D} says so.
+
+\emph{What is not repeated.} Three earlier readings were refuted in the author's earlier notes and
+are not used: the normalising factor of an intertwining operator as the source of the
+cancellation of the main terms; the reach of the twistor reading beyond rank one; the
+surface-tension reading.
+
+\emph{Earlier manuscripts used.} \cite{geov2} proves, and has compiled in Lean against
+\texttt{grh-lean}, the passage from Theorems A, B, C to the conclusion; it is used in
+\cref{sec:last}. \cite{readers} is the reader's edition of the whole argument.
+
+\section{Results}\label{sec:results}
+
+Notation for the data (all from \lean{New.Data}): scales $x$, $x_1$, $b$ with $\Lb=\log b$,
+$a=xb$; the number $m$ of theta lifts; $f$ the number of infinite places of the CM field $E$;
+$k$ the rank of the source; the \emph{loss} $\loss=f\,a\,\Lb^{4}$ and the \emph{error unit}
+$\eu=f\,a\,\Lb^{3}$; the \emph{main amount} $\hmain$ (\lean{D.mainAmount}) and the \emph{total
+remainder} $\rem$ (\lean{D.totalRemainder}); the space $V$ of target forms of dimension $d$
+(\lean{D.targetForms}, \lean{D.targetDim}); the space $S_{\mathrm{ram}}$ of ramified source forms
+of dimension $d_{\mathrm{ram}}$; the finite group $\Gbar$ (\lean{D.chosenGL}); the maps
+$\Pt_\gamma\colon S_{\mathrm{ram}}\to V$ for $\gamma\in\Gbar$ (\lean{D.normalizedPoincare}).
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}p{0.18\linewidth}Xp{0.2\linewidth}@{}}
+\toprule
+object&geometric form&relation to Lean\\
+\midrule
+lattices, index, covolume, height (\cref{sec:dict})&a pair $(c,\delta)$ certifies a sub-lattice of
+degree at least $-(c+2\delta)/2$; the certified degree $\cdeg$ is at most the normalised Arakelov
+degree, with equality over $\Q$&exact for the certificates; the bundle under \cref{hyp:D}\\
+Theorem A (\cref{sec:A})&sections $\Pi_\gamma\varphi$ of norm $e^{(H+2\deg D^{\flat})/2}$ that lie in
+$F(-D^{\flat})$ up to a bounded index, $D^{\flat}=\sum_l g_l[l]$ (integer coefficients, not
+explicit, not effective at $N$: \cref{rem:Dflat})&equivalent to A(a) and A(b) by a change of
+normalisation (\cref{prop:Asec})\\
+Theorem B (\cref{sec:B})&the $\Gbar$-orbit of the Poincar\'e map is a tight frame for the target up
+to Hilbert--Schmidt error $\sqrt{19}\,b^{-2}\sqrt d$&the Lean statement is proved from the
+inputs of \cref{imp:B} (\cref{thm:Bfull}); the frame form follows from these inputs and does not by
+itself imply the Lean statement (\cref{rem:framedir})\\
+Theorem C (\cref{sec:C})&every sub-lattice of rank at least $(1-4/b^{2})d$ has certified degree at
+most $-\tfrac d2(\hmain-3\loss)$; proved from the product formula for one Gram determinant&
+equivalent (\cref{prop:Cequiv}); proved from five Imports (\cref{thm:Cfull})\\
+main inequality (\cref{sec:main})&two bounds for $\cdeg$ of the span of the sections&proved
+(\cref{thm:main}); the Arakelov form of the upper bound for a proper subspace is not proved
+(\cref{op:D})\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Verdicts on the objectives, in the order of the sections.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \emph{Dictionary}: \lab{Theorem}. The Lean notions \lean{CovolumeLe}, \lean{IndexLe},
+\lean{HeightLe} are bounds from above for the archimedean part, the finite part and the height in
+the frame of all conjugates and all places above each prime. Under the descent hypothesis
+\cref{hyp:D} they bound the normalised Arakelov degree from below (\cref{prop:dict}), with
+equality over $\Q$. The Lean text does not contain \cref{hyp:D}; it is \lab{Open} for the target
+lattice.
+\item \emph{Theorem C as a product formula}: \lab{Theorem} (\cref{thm:Cprime,thm:Cfull}). The exact
+defect of the inequality over $\Q$, for one twist for each prime, no completion, and the index
+taken in the lattice $F^{\theta}$ of that twist, is twice an index plus a discriminant
+(\cref{prop:defect}; \lab{Identity} in eight exact cases). The inequality of \texttt{grh-lean}
+takes the index in the smaller lattice $F$ and has a further slack that is not computed here.
+\item \emph{Theorem A as sections vanishing along a divisor}: \lab{Theorem} for the equivalent
+restatement (\cref{prop:Asec}); the wording ``the section vanishes on the fibre at $p$'' is
+refuted and replaced (\cref{rem:fibre}).
+\item \emph{Theorem B as a frame statement}: \lab{Theorem} (\cref{lem:frameid,prop:tight,%
+thm:spread,thm:greedy,thm:Bfull}) for the proof of Theorem~B from the inputs of \cref{imp:B}. The
+frame statement \cref{prop:sharp} is a consequence of these inputs, not an equivalent of
+Theorem~B (\cref{rem:framedir}). Sharpness: the second moment is within $1+O(b^{-4})$ of its least
+possible value; that a constant cannot be lost is proved for arguments that use only
+\textup{(H1)} and a bound for the frame operator (\cref{rem:sharpscope}), not for every method.
+\item \emph{The main inequality as a comparison of degrees}: \lab{Theorem} (\cref{thm:main}), in
+terms of certified degrees. Under \cref{hyp:D} and \textup{(D3)} the upper bound is the identity
+$\widehat\deg E=\widehat\deg F+h(\det\phi)$ for an isomorphism of hermitian bundles, that is, the
+product formula on a determinant line. This is not Bost's slope inequality, which bounds a maximal
+slope by a maximal slope plus the height of $\phi$ in operator norms; the relation to it is an
+\lab{Analogy}, and the published inequality applied to the same map gives a bound that is too weak
+(\cref{prop:obstruction}). That the data of an abstract twisted lattice give no bound for a
+maximal slope is a \lab{Theorem} (\cref{prop:obstruction}(c)); for the lattice of target forms it
+is \lab{Open} (\cref{op:mumax}).
+\item \emph{Why the main terms cancel}: the rung identity \cref{prop:rung} is a \lab{Theorem} (one
+line of algebra). The reading ``the same jets are bounded from above (A) and attained (C), prime
+power by prime power'' rests on \cref{imp:degree,imp:sharp}, whose statements were compared with
+the Lean files and whose proofs were not read; it is an \lab{Import} reading, not a proof of the
+cancellation that is independent of the development.
+\item \emph{Reach} (\cref{sec:reach}): replaced $1{,}873$ lines ($0.98\%$), reorganised a further
+$501$ lines ($0.26\%$); together $1.24\%$ of the $191{,}998$ lines of \rpath{src/New} (the library
+\rpath{src/Lib}, $285{,}088$ lines, is not in the denominator). Inside the three blocks that prove
+the Imports ($180{,}801$ lines, $94.2\%$) the replaced part is $736$ lines ($0.41\%$ of the
+blocks; $495$ of them new), all in the top files that derive Theorems B and C from their inputs;
+no analytic or arithmetic proof inside a block is replaced or shortened.
+\item \emph{What stays arithmetic} (\cref{sec:open}): six open problems, each with a test.
+\end{enumerate}
+
+\section{The dictionary}\label{sec:dict}
+
+\subsection{Places and heights}
+
+Following \texttt{grh-lean}, an archimedean ``place'' is a ring automorphism $\sigma$ of $\C$, not
+assumed continuous, and a finite ``place'' is a pair $\iota=(l,\ \C\cong\Qlbar)$ of a prime $l$ and
+a field isomorphism (\lean{New.PrimePadicIso}). Write $\abs{\iota x}$ for the $l$-adic absolute
+value of the image of $x$, normalised by $\abs{\iota l}=l^{-1}$, $\OO_\iota=\{x:\abs{\iota x}\le1\}$,
+and $\bar\iota(x)=\iota(\bar x)$. We write $\iota\mid l$.
+
+\begin{definition}[\lab{Import}: \lean{New.HeightLe}]\label{def:height}
+A family $(y_\iota)_\iota$ of complex numbers has \emph{height at most $c$} if there are $H\ne0$
+in $\C$, $\alpha\in\R$ and $h\colon\N\to\R_{\ge0}$ with $\abs{\sigma H}\le e^{\alpha}$ for all
+$\sigma$, $\abs{\iota(Hy_\iota)}\le l^{h(l)}$ for all $\iota\mid l$, and
+$\alpha+\sum_{l\in T}h(l)\log l\le c$ for every finite set $T$ of primes.
+\end{definition}
+
+\begin{lemma}[\lab{Theorem}; calculus of heights]\label{lem:calc}
+\textup{(i)} If $y$ has height at most $c$ and $c\le c'$, then $y$ has height at most $c'$.
+\textup{(ii)} If $y,y'$ have heights at most $c,c'$, then $yy'$ has height at most $c+c'$; so
+$y^{n}$ has height at most $nc$, and a finite product has height at most the sum.
+\textup{(iii)} If $H\neq0$ and $\abs{\sigma H}\le e^{c}$ for all $\sigma$, the constant family
+$H^{-1}$ has height at most $c$.
+\textup{(iv)} If $\abs{\iota(y_\iota)}\le l^{h(l)}$ with $h\ge0$ and $\sum_{l\in T}h(l)\log l\le c$
+for all finite $T$, then $y$ has height at most $c$.
+\end{lemma}
+\begin{proof}
+(i) and (iv) are the definition (with $H=1$, $\alpha=0$ in (iv)). (ii): multiply the multipliers
+and add $\alpha$ and $h$. (iii): take the multiplier $H$, $\alpha=c$, $h=0$.
+\end{proof}
+These are \lean{HeightLe.mono}, \lean{HeightLe.mul}, \lean{HeightLe.pow}, \lean{HeightLe.prod},
+\lean{HeightLe.inv_const}, \lean{HeightLe.of_le}.
+
+\begin{lemma}[\lab{Theorem}; product formula, mean form]\label{lem:P}
+Let $z\ne0$ be an algebraic number with conjugates $z_1,\dots,z_r$, and suppose that the constant
+family $z$ has height at most $c$. Then
+\[-c\ \le\ \frac1r\sum_{j=1}^{r}\log\abs{z_j}\ \le\ \max_j\log\abs{z_j}.\]
+In particular, if $z\neq0$ is any complex number with $\abs{\sigma z}\le e^{c'}$ for all
+$\sigma\in\Aut(\C)$ and the constant family $z$ has height at most $c$, then $c+c'\ge0$.
+\end{lemma}
+\begin{proof}
+A complex number whose orbit under $\Aut(\C)$ is bounded is algebraic, since $\Aut(\C)$ carries a
+transcendental number to every transcendental number. So $H$ of \cref{def:height} is algebraic,
+and in the second statement so is $z$. Let $L=\Q(H,z)$, $r'=[L:\Q]$. Every embedding of $L$ in
+$\C$ is the restriction of some $\sigma$, and every embedding of $L$ in $\Qlbar$ is the
+restriction of some $\iota\mid l$. Hence $\log\abs{N_{L/\Q}H}\le r'\alpha$ and
+$\log\abs{N_{L/\Q}(Hz)}_l\le r'h(l)\log l$ for every $l$. Let $T$ be the set of primes at which the
+rational number $N(Hz)\ne0$ is not a unit. The product formula gives
+$\log\abs{N(Hz)}=-\sum_{l\in T}\log\abs{N(Hz)}_l\ge-r'\sum_{l\in T}h(l)\log l$, so
+$\log\abs{Nz}=\log\abs{N(Hz)}-\log\abs{NH}\ge-r'c$, and
+$\log\abs{N_{L/\Q}z}=(r'/r)\sum_j\log\abs{z_j}$.
+\end{proof}
+The second statement is \lean{HeightLe.neg_le_of_norm_map_le} (with \lean{HeightLe.nonneg_of_one},
+\lean{HeightLe.norm_algebraMap_norm_gen_le}, \lean{log_product_formula}). The mean form is not in
+the Lean text.
+
+\begin{lemma}[\lab{Theorem}; what a height bounds]\label{lem:hfin}
+Let $K\subset\C$ be a number field, and let $(y_\iota)$ depend on $\iota$ only through the prime $P$
+of $K$ induced by $\iota$, with values $y_P\in K^{\times}$ that are units at almost all $P$. If
+$(y_\iota)$ has height at most $c$, then
+\[\hfin(y):=\frac1{[K:\Q]}\sum_{P}n_P\log\abs{y_P}_P\ \le\ c,\]
+where $n_P=[K_P:\Q_l]$ and $\abs{\cdot}_P$ extends $\abs{\cdot}_l$. Over $K=\Q$ the least such $c$
+is $\hfin(y)$.
+\end{lemma}
+\begin{proof}
+Let $H,\alpha,h$ be as in \cref{def:height}; $H$ is algebraic. Let $L\supset K(H)$ be Galois over
+$\Q$, $r=[L:\Q]$, and $T$ a finite set of primes containing those below a prime where some $y_P$
+or $H$ is not a unit. Summing $\log\abs{j(y)}_l=\log\abs{j(Hy)}_l-\log\abs{jH}_l$ over the
+embeddings $j\colon L\to\Qlbar$, $l\in T$, and using the product formula
+$\sum_{l}\sum_j\log\abs{jH}_l=-\sum_{\tau\colon L\to\C}\log\abs{\tau H}$:
+\[\frac r{[K:\Q]}\sum_P n_P\log\abs{y_P}_P\le r\sum_{l\in T}h(l)\log l+\sum_\tau\log\abs{\tau H}
+\le r\Bigl(\sum_{l\in T}h(l)\log l+\alpha\Bigr)\le rc.\]
+Over $\Q$ take $H=\prod_l l^{-v_l(y_l)}$.
+\end{proof}
+
+\subsection{Twisted lattices and certificates}
+
+\begin{definition}[\lab{Import}: \lean{New.TwistedLattice}]\label{def:twisted}
+A \emph{twisted lattice} on a complex vector space $V$ consists of: a set $T$ of \emph{twists} with
+an element $1$; for each $\xi\in T$ an inner product space $\mathcal H_\xi$ and a linear map
+$\Theta_\xi\colon V\to\mathcal H_\xi$; a relation ``$\xi$ is allowed at $l$''; for each $\xi$ and
+$\iota$ an $\OO_\iota$-submodule $\Lambda_{\xi,\iota}\subset\mathcal H_\xi$ such that
+$\abs{\iota\ip{\varphi}{\varphi'}}\le1$ for $\varphi\in\Lambda_{\xi,\bar\iota}$,
+$\varphi'\in\Lambda_{\xi,\iota}$, $\xi$ allowed at $l$; and linear coordinates
+$\mathrm{c}\colon\mathcal H_1\to\C^{N}$ in which the inner product is $\ip\varphi{\varphi'}=
+\mathrm c(\varphi)^{*}G\,\mathrm c(\varphi')$ for a rational positive definite matrix $G$.
+\end{definition}
+
+For $v\in V$ and $\sigma\in\Aut(\C)$ let $v^{\sigma}=\sigma(\mathrm c(\Theta_1v))\in\C^{N}$
+(coordinatewise; \lean{conjCoord}) and, for a family $y=(y_1,\dots,y_n)$ in $V$,
+\[\Gram_\sigma(y)=\bigl((y_i^{\sigma})^{*}G\,y_k^{\sigma}\bigr)_{i,k},\qquad
+\norm{v}_\sigma^{2}=(v^{\sigma})^{*}G\,v^{\sigma}\quad(\text{\lean{normSqAt}}).\]
+Each $\Gram_\sigma(y)$ is a positive semidefinite hermitian matrix. The integral vectors at $\iota\mid l$
+are $F_\iota=\{v\in V:\Theta_\xi v\in\Lambda_{\xi,\iota}\text{ for all }\xi\text{ allowed at }l\}$
+(\lean{integralVectors}).
+
+\begin{definition}[\lab{Import}: \lean{CovolumeLe}, \lean{IndexLe}, \lean{volume}]\label{def:cert}
+A family $y$ in $V$ has \emph{covolume at most $c$} if $\det\Gram_\sigma(y)\le e^{c}$ for every
+$\sigma$. It has \emph{index at most $\delta$} if there are $e\colon\N\to\R_{\ge0}$ with
+$\sum_{l\in U}e(l)\log l\le\delta$ for all finite sets $U$ of primes, and for every $\iota\mid l$ a
+square matrix $u_\iota$ over $\OO_\iota$ with $\abs{\iota\det u_\iota}\ge l^{-e(l)}$ and
+$\sum_k(u_\iota)_{ik}y_k\in F_\iota$ for all $i$. For $V$ of finite dimension with an inner
+product, $Z(\xi)=\det(\Theta_\xi^{*}\Theta_\xi)$.
+\end{definition}
+
+\begin{definition}[certified degree]\label{def:cdeg}
+Let $W\subset V$ be a subspace of finite dimension. A \emph{certificate} for $W$ is a triple
+$(y,c,\delta)$ with $y$ a basis of $W$ of covolume at most $c$ and index at most $\delta$. The
+\emph{certified degree} of $W$ is
+\[\cdeg(W)=\sup\bigl\{-\tfrac12(c+2\delta)\ :\ (y,c,\delta)\text{ a certificate for }W\bigr\}
+\in[-\infty,+\infty].\]
+\end{definition}
+
+The Lean text has the certificates and not the supremum; \cref{def:cdeg} only names the quantity
+that the statements bound. \Cref{prop:dict} justifies the word ``degree''.
+
+\begin{lemma}[\lab{Theorem}; calculus of certificates]\label{lem:certcalc}
+\textup{(i) Hadamard.} If $\norm{z_i}_\sigma^{2}\le e^{h}$ for all $i\le n$ and all $\sigma$, then
+$z$ has covolume at most $nh$.
+\textup{(ii) Fischer.} If $y$ has covolume at most $c$ and $z$ is as in \textup{(i)}, then the
+family $(y,z)$ has covolume at most $c+nh$.
+\textup{(iii)} If $y$ and $y'$ have index at most $\delta$ and $\delta'$, then $(y,y')$ has index
+at most $\delta+\delta'$. If $t$ is a finite set and every finite family in $A_s\subset V$ has
+index at most $\delta$ for each $s\in t$, then every finite family in $\bigcup_{s\in t}A_s$ has
+index at most $\#t\cdot\delta$.
+\textup{(iv)} If $y$ has covolume at most $c$, then
+$\abs{\sigma\det(\ip{\Theta_1y_i}{\Theta_1y_k})}\le e^{c}$ for every $\sigma$.
+\end{lemma}
+\begin{proof}
+(i), (ii): Hadamard's and Fischer's inequalities for the positive semidefinite matrix
+$\Gram_\sigma$, at each $\sigma$. (iii): take the block diagonal matrix of the two matrices and add
+the functions $e$; for the second statement sort the family by the least $s$ with $y_i\in A_s$.
+(iv): since $G$ is rational,
+$\sigma\ip{\Theta_1v}{\Theta_1w}=(v^{\sigma'})^{*}G\,w^{\sigma}$ with
+$\sigma'=\overline{\phantom{x}}\circ\sigma\circ\overline{\phantom{x}}$. So
+$\sigma\det(\ip{\Theta_1y_i}{\Theta_1y_k})=\det(A^{*}GB)$ with $A$, $B$ the matrices of the vectors
+$y_i^{\sigma'}$, $y_i^{\sigma}$, and $\abs{\det(A^{*}GB)}^{2}\le\det(A^{*}GA)\det(B^{*}GB)$ by the
+Cauchy--Schwarz inequality in the $n$-th exterior power.
+\end{proof}
+These are \lean{covolumeLe_of_normSqAt_le}, \lean{CovolumeLe.sumElim}, \lean{IndexLe.sumElim},
+\lean{indexLe_card_mul}, \lean{map_inner_lift_one}, \lean{CovolumeLe.norm_map_det_gram_le}.
+
+\subsection{The hermitian bundle, under a descent hypothesis}
+
+\begin{hypothesis}[descent]\label{hyp:D}
+There are a number field $K\subset\C$, Galois over $\Q$ and stable under complex conjugation, and
+a $K$-form $V_K$ of $V$ (so $V=V_K\otimes_K\C$, $\dim V=D<\infty$), such that:
+\begin{enumerate}[label=\textup{(D\arabic*)},leftmargin=2.8em]
+\item $\Theta_1$ is injective and $\mathrm c(\Theta_1(V_K))\subset K^{N}$;
+\item for every prime $P$ of $K$ there is an $\OO_{K,P}$-lattice $F_P\subset V_K$ with
+$F_\iota=F_P\otimes\OO_\iota$ for every $\iota$ inducing $P$ on $K$, and
+$F_P=F_0\otimes\OO_{K,P}$ for a fixed $\OO_K$-lattice $F_0$ and almost all $P$.
+\end{enumerate}
+\end{hypothesis}
+
+\Cref{hyp:D} is not a statement of \texttt{grh-lean} and was not checked for the lattice of target
+forms. The Lean text is written so as not to need it: its bounds are suprema over all $\sigma$ and
+all $\iota$, and algebraicity is derived where needed. See \cref{op:D}.
+
+Under \cref{hyp:D}, for an embedding $\sigma\colon K\to\C$ let
+$h_\sigma(v,w)=\sigma(\mathrm c\Theta_1v)^{*}G\,\sigma(\mathrm c\Theta_1w)$ on $V_K$. It is
+positive definite, and $h_{\bar\sigma}=\overline{h_\sigma}$. With $F=V_K\cap\bigcap_PF_P$, the pair
+$\overline F=(F,(h_\sigma)_\sigma)$ is a hermitian vector bundle over $\operatorname{Spec}\OO_K$
+of rank $D$. For a $K$-subspace $W_K\subset V_K$ of dimension $n$ with a $K$-basis $y$ and
+$Y=\bigoplus\OO_Ky_i$, the normalised Arakelov degree of $F\cap W_K$ with the induced metrics is
+\begin{equation}\label{eq:deg}
+\ndeg(\overline{F\cap W})=\frac1{[K:\Q]}\Bigl(-\frac12\sum_{\sigma}\log\det h_\sigma(y)
++\sum_P\log\bigl[(F\cap W)_P:Y_P\bigr]\Bigr),
+\end{equation}
+with $[M:M']$ the generalised index, a positive rational number. It does not depend on $y$.
+
+\begin{proposition}[\lab{Theorem} under \cref{hyp:D}; dictionary]\label{prop:dict}
+Assume \cref{hyp:D}, let $W_K\subset V_K$ be a $K$-subspace and $W=W_K\otimes\C$. Then for every
+certificate $(y,c,\delta)$ for $W$ (the basis $y$ need not lie in $V_K$)
+\[-\tfrac12(c+2\delta)\ \le\ \ndeg(\overline{F\cap W}),\qquad\text{so}\qquad
+\cdeg(W)\le\ndeg(\overline{F\cap W}).\]
+If $K=\Q$, then $\cdeg(W)=\widehat{\deg}(\overline{F\cap W})$, and the supremum is attained by
+every $\Z$-basis of $F\cap W_\Q$ with $\delta=0$.
+\end{proposition}
+\begin{proof}
+Let $y^{0}$ be a $K$-basis of $W_K$ and $y=gy^{0}$ with $g\in GL_n(\C)$, $t=\det g$. Then
+$\Gram_\sigma(y)=\overline{\sigma(g)}\,\Gram_\sigma(y^{0})\,\sigma(g)^{T}$, and $\Gram_\sigma(y^{0})$
+is the matrix of $h_{\sigma|K}$ on $y^{0}$. So
+\begin{equation}\label{eq:arch}
+2\log\abs{\sigma t}+\log\det h_{\sigma|K}(y^{0})\le c\qquad\text{for all }\sigma\in\Aut(\C);
+\end{equation}
+in particular $t$ is algebraic. At $\iota\mid l$ inducing $P$, let $u=u_\iota$. The module
+$F_P\cap W_K$ is a direct summand of $F_P$, so $F_\iota\cap W=(F_P\cap W_K)\otimes\OO_\iota$. Let
+$\phi$ be an $\OO_{K,P}$-basis of $F_P\cap W_K$ and $y^{0}=m_P\phi$, $m_P\in GL_n(K)$. Then
+$u\,g\,m_P$ has entries in $\OO_\iota$, so
+\begin{equation}\label{eq:fin}
+\log\abs{\iota t}\le e(l)\log l-\log\abs{\iota\det m_P}.
+\end{equation}
+Let $L\supset K(t)$ be Galois over $\Q$, $r=[L:\Q]$. Sum \eqref{eq:arch} over the embeddings of $L$
+in $\C$ and \eqref{eq:fin} over the embeddings of $L$ in $\Qlbar$, for $l$ in a finite set
+containing every prime with a nonzero term; each $\sigma\colon K\to\C$ has $r/[K:\Q]$ extensions,
+and each $P$ has $rn_P/[K:\Q]$. The product formula for $t$ gives
+\[0\le\frac r2c+r\delta-\frac r{[K:\Q]}\Bigl(\frac12\sum_\sigma\log\det h_\sigma(y^{0})
++\sum_Pn_P\log\abs{\det m_P}_P\Bigr).\]
+Since $\log[(F\cap W)_P:Y^{0}_P]=-n_P\log\abs{\det m_P}_P$, the bracket is
+$-[K:\Q]\,\ndeg(\overline{F\cap W})$ by \eqref{eq:deg}. For $K=\Q$ and $y$ a $\Z$-basis of
+$F\cap W_\Q$: the coordinates are rational, so $\Gram_\sigma(y)$ does not depend on $\sigma$,
+$c=\log\det h(y)$ is admissible, and $u_\iota=1$ gives $\delta=0$.
+\end{proof}
+
+\begin{remark}\label{rem:supmean}
+For $K\ne\Q$ the inequality of \cref{prop:dict} can be strict: a certificate bounds the supremum of
+$\log\det h_\sigma$ over the embeddings and the supremum of the local indices over the primes above
+$l$, and the degree \eqref{eq:deg} contains their means. Consequently a lower bound for $\cdeg$
+(as in Theorem~A) is a lower bound for the Arakelov degree, and an upper bound for $\cdeg$ (as in
+Theorem~C) is not by itself an upper bound for the Arakelov degree; the Arakelov form of
+Theorem~C is \cref{prop:C1}. An earlier working note stated the second implication in the wrong
+direction; this remark corrects it.
+\end{remark}
+
+\subsection{The degree of the lattice read through one twist for each prime}
+
+Let all $\Theta_\xi$ be injective. For a basis $w$ of $V$ put
+$D_\xi(w)=\det(\ip{\Theta_\xi w_i}{\Theta_\xi w_k})$. Fix an inner product on $V$.
+
+\begin{lemma}[\lab{Theorem}; comparison on the determinant line]\label{lem:detline}
+$D_\xi(w)=Z(\xi)\det(\ip{w_i}{w_k})$. Hence $D_1(w)/D_\xi(w)=Z(1)/Z(\xi)$ for every basis $w$, and
+$D_\xi(w)\ne0$.
+\end{lemma}
+\begin{proof}
+If $w=g\,\epsilon$ for an orthonormal basis $\epsilon$, both sides are
+$\abs{\det g}^{2}\det(\Theta_\xi^{*}\Theta_\xi)$.
+\end{proof}
+This is \lean{det_gram_comp} with \lean{volume_eq_det_adjoint_comp}. The two hermitian forms
+$\ip{\Theta_1\cdot}{\Theta_1\cdot}$ and $\ip{\Theta_\xi\cdot}{\Theta_\xi\cdot}$ on $V$ are
+compared on the line $\det V$ only; see \cref{prop:obstruction}.
+
+Now assume \cref{hyp:D} and in addition: \textup{(D3)} a twist $\theta_l$ allowed at $l$ is given
+for every prime $l$, the lattices $F^{\theta}_\iota=\Theta_{\theta_l}^{-1}(\Lambda_{\theta_l,\iota})$
+descend to $\OO_{K,P}$-lattices $F^{\theta}_P$ as in \textup{(D2)}, and
+$Z(1)/Z(\theta_l)\in K^{\times}$, a unit at almost all primes. Then $F_P\subset F^{\theta}_P$, and
+$\overline{F^{\theta}}=(F^{\theta},(h_\sigma))$ is a hermitian vector bundle with the archimedean
+metrics of the twist $1$ and the finite structure of the twists $\theta_l$. For $P\mid l$ let
+$\disc_P=\det(\ip{\Theta_{\theta_l}\bar\phi_i}{\Theta_{\theta_l}\phi_k})$ for bases $\phi$ of
+$F^{\theta}_P$ and $\bar\phi$ of $F^{\theta}_{\bar P}$; by \cref{def:twisted},
+$\abs{\disc_P}_P\le1$.
+
+\begin{proposition}[\lab{Theorem} under \cref{hyp:D} and \textup{(D3)}; the degree]\label{prop:C1}
+\[2\,\ndeg(\overline{F^{\theta}})\ \le\ \hfin\bigl(Z(1)/Z(\theta)\bigr)-\frac1{[K:\Q]}\sum_Pn_P
+\log\frac1{\abs{\disc_P}_P}\ \le\ \hfin\bigl(Z(1)/Z(\theta)\bigr),\]
+with equality on the left if complex conjugation is central in $\operatorname{Gal}(K/\Q)$
+\textup{(}$K$ totally real or CM\textup{)}. If the family $Z(1)/Z(\theta_l)$ has height at most
+$b_{\mathrm{vol}}$, then $2\,\ndeg(\overline{F})\le2\,\ndeg(\overline{F^{\theta}})\le
+b_{\mathrm{vol}}$.
+\end{proposition}
+\begin{proof}
+Let $w$ be a $K$-basis of $V_K$. Then $D_1(w)\in K^{\times}$, and for $\sigma\colon K\to\C$, as in
+\cref{lem:certcalc}(iv), $2\log\abs{\sigma D_1(w)}\le\log\det h_{\sigma'}(w)+\log\det h_\sigma(w)$,
+with equality if $\sigma'=\sigma$ on $K$. Summing over $\sigma$ and using the product formula:
+$\sum_\sigma\log\det h_\sigma(w)\ge-\sum_Pn_P\log\abs{D_1(w)}_P$. At $P\mid l$ write
+$w=g_P\phi=g_{\bar P}\bar\phi$; then by \cref{lem:detline}
+\[D_1(w)=\frac{Z(1)}{Z(\theta_l)}\,D_{\theta_l}(w)=\frac{Z(1)}{Z(\theta_l)}\,
+\overline{\det g_{\bar P}}\;\disc_P\;\det g_P .\]
+Since $P\mapsto\bar P$ permutes the primes and $\log[F^{\theta}_P:\OO_{K,P}w]=-n_P\log
+\abs{\det g_P}_P$, summation gives
+$\sum_\sigma\log\det h_\sigma(w)\ge-[K:\Q]\hfin(Z(1)/Z(\theta))-\sum_Pn_P\log\abs{\disc_P}_P
++2\sum_P\log[F^{\theta}_P:\OO_{K,P}w]$; insert in \eqref{eq:deg}. The last statement is
+\cref{lem:hfin} and $F\subset F^{\theta}$.
+\end{proof}
+
+In words: the degree of the lattice of integral vectors is at most half the height of the ratio
+of the two determinants, less the discriminants of the twisted pairings.
+
+\begin{proposition}[\lab{Theorem} for $K=\Q$; the exact defect]\label{prop:defect}
+Let $K=\Q$ in \cref{hyp:D}, \textup{(D3)}, let $w$ be a rational basis of $V_\Q$ and $Y=\Z w$.
+Put $c=\log\det h(w)$, $\delta=\sum_p\len_p\bigl(Y_p/(Y_p\cap F^{\theta}_p)\bigr)\log p$ and
+$b_{\mathrm{vol}}=\hfin(Z(1)/Z(\theta))$. Then
+\[c+2\delta+b_{\mathrm{vol}}=\sum_p\Bigl(2\len_p\bigl(F^{\theta}_p/(F^{\theta}_p\cap Y_p)\bigr)
++v_p(\disc_p)\Bigr)\log p\ \ge0 .\]
+\end{proposition}
+\begin{proof}
+For $K=\Q$ the proof of \cref{prop:C1} gives equalities:
+$-2\widehat{\deg}(\overline{F^{\theta}})=-b_{\mathrm{vol}}+\sum_pv_p(\disc_p)\log p$. By
+\eqref{eq:deg}, $-2\widehat{\deg}(\overline{F^{\theta}})=c-2\sum_p\log[F^{\theta}_p:Y_p]
+=c+2\delta-2\sum_p\len_p(F^{\theta}_p/(F^{\theta}_p\cap Y_p))\log p$.
+\end{proof}
+
+\begin{remark}\label{rem:defectscope}
+In \cref{prop:defect} the index $\delta$ is the index of $Y$ in the lattice $F^{\theta}$ of the one
+chosen twist. The index of \texttt{grh-lean} (\cref{def:cert}) is taken in
+$F=\bigcap_{\xi}F^{\xi}\subset F^{\theta}$ and is at least as large. So \cref{prop:defect} is the
+exact defect of the inequality for $F^{\theta}$; the inequality of \cref{thm:Cprime} for $n'=0$ has
+this defect plus twice the difference of the two indices, which is not computed here.
+\end{remark}
+
+\begin{identity}[exact rational arithmetic]\label{id:defect}
+Script \rpath{scripts/slope_toy.py}, checks (T1), (T2): for eight twisted lattices over $\Q$
+($D=3$ to $6$, $\dim\mathcal H_\xi=3$ to $8$, twists at $2,3,5,7$) the two sides of
+\cref{prop:defect} were computed by independent routines (determinants for the left side; a
+$p$-adic Smith form for the right side) and are equal as rational numbers in all eight cases;
+the discriminant term is nonzero in three. Check (T3): the inequality of \cref{thm:Cprime} with
+completion, five cases with $n'=1,2,3$; the left sides are $36.5$ to $67.5$.
+\end{identity}
+
+\subsection{Summary of the dictionary}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}p{0.34\linewidth}X@{}}
+\toprule
+\texttt{grh-lean}&geometry of numbers\\
+\midrule
+twisted lattice; \lean{integralVectors}&hermitian lattices $F\subset F^{\theta}$ on $V$: metric of
+the twist $1$ at infinity, lattice read through $\theta_l$ at $l$ (under \cref{hyp:D})\\
+\lean{CovolumeLe y c}&$\sup_\sigma\log\det\Gram_\sigma(y)\le c$: the archimedean part of
+$-2\widehat\deg$ of the free module on $y$\\
+\lean{IndexLe y delta}&the logarithmic index of the integral part of $\OO y$ in $\OO y$ is at most
+$\delta$ (supremum over the places above each $l$)\\
+$c+2\delta$&an upper bound for $-2\,\ndeg$ of the integral part of the span
+(\cref{prop:dict}); exact over $\Q$\\
+\lean{HeightLe b y}&$\hfin(y)\le b$ (\cref{lem:hfin}); for a constant, minus the mean logarithm
+of the conjugates is at most $b$ (\cref{lem:P})\\
+$Z(1)/Z(\theta_l)$&the ratio of the two metrics on the line $\det V$ (\cref{lem:detline})\\
+\lean{covolume_add_index_nonneg}&product formula for $D_1(w)$; over $\Q$ its defect is twice an
+index plus a discriminant (\cref{prop:defect})\\
+``a twist for each prime''&the finite part of the metric on $\det F^{\theta}$ is a family of
+local metrics, one twist for each $l$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Theorem A: sections of small norm that vanish along a divisor}\label{sec:A}
+
+\subsection{The Lean statements}
+
+From here on, the twisted lattice is that of the target forms (\lean{D.targetLattice}): $V$ is the
+space of target forms, the twists are the $m$-fold twists $\vartheta$, a twist is allowed at $l$
+if the norm of its modulus is prime to $l$, $\Theta_\vartheta$ is the chain of $m$ theta lifts
+restricted to $V$ (\lean{D.Theta} (written with the Greek letter in Lean)), and $\Lambda_{\vartheta,\iota}$ is the module of forms on $Y_m$
+integral at $\iota$. A ramified source form is \emph{integral} if it is integral at every $\iota$
+(\lean{D.integralRamified}). Put
+\[H=\hmain-m\,\rem+\loss .\]
+
+\begin{import}[Theorem A(a); \lean{New.Data.span_short_integralRamified_eq_top}]\label{imp:Aa}
+$S_{\mathrm{ram}}$ is spanned by the integral forms $\varphi$ with
+$\norm{\Pt_\gamma\varphi}_\sigma^{2}\le e^{H}$ for all $\gamma\in\Gbar$ and all
+$\sigma\in\Aut(\C)$.
+\end{import}
+
+\begin{import}[Theorem A(b), one translate]\label{imp:Ab}
+\textup{(}\lean{New.Data.indexLe_of_mem_image_normalizedPoincare}\textup{)} For every $\gamma\in\Gbar$, every finite family of forms $\Pt_\gamma\varphi$ with $\varphi$ integral
+has index at most $2\,d_{\mathrm{ram}}\,\eu$.
+\end{import}
+
+For a finite set $G\subset\Gbar$ put $W_G=\sum_{\gamma\in G}\Pt_\gamma(S_{\mathrm{ram}})\subset V$.
+
+\begin{proposition}[\lab{Theorem}; the form of Theorem A that the combination uses]\label{prop:A1}
+Assume \cref{imp:Aa,imp:Ab}. For every finite $G\subset\Gbar$, with $n=\dim W_G$,
+\[\cdeg(W_G)\ \ge\ -\tfrac12\bigl(nH+4\,\#G\,d_{\mathrm{ram}}\,\eu\bigr).\]
+\end{proposition}
+\begin{proof}
+By \cref{imp:Aa} the vectors $\Pt_\gamma\varphi$, $\gamma\in G$, $\varphi$ integral with the size
+bound, span $W_G$; choose a basis $y$ of $W_G$ among them. By \cref{lem:certcalc}(i) it has
+covolume at most $nH$; by \cref{imp:Ab} and \cref{lem:certcalc}(iii) it has index at most
+$\#G\cdot2d_{\mathrm{ram}}\eu$.
+\end{proof}
+The second step is \lean{indexLe_normalizedPoincare}. \Cref{prop:A1} is weaker than
+\cref{imp:Aa,imp:Ab}: a bound for a Gram determinant does not bound each vector, and
+\cref{imp:Ab} holds for every family. The main inequality uses Theorem~A only through
+\cref{prop:A1} (lines 91 to 134 of the Lean proof of \lean{star_inequality}).
+
+\subsection{The section form}
+
+\texttt{grh-lean} defines $\Pt_\gamma=c_B\,\Pi_\gamma$, where $\Pi_\gamma$ is the map
+\lean{D.projectedPoincare} (the Poincar\'e map, a translation by $\gamma$ and the projection to the
+target) and
+\[c_B=\prod_{l\in\mathcal P}l^{-g_l},\qquad g_l=\lfloor\gain_l-\mathrm{err}_l\rfloor\in\Z,\]
+with $\mathcal P$ the set of primes below $x_1$ that do not split in $K=\Q(\sqrt{-d})$, together
+with the level $N$ (\lean{D.invGainFactor}, \lean{D.gainExponent}); $\gain_l$ is the divisibility
+asked of the chain at $l$ (\cref{ssec:exponent}) and $\mathrm{err}_l\ge0$ the error allowed in it.
+Define the divisor on $\operatorname{Spec}\Z$ and the twisted integral structure
+\[D^{\flat}=\sum_{l\in\mathcal P}g_l\,[l],\qquad\deg D^{\flat}=\sum_{l\in\mathcal P}g_l\log l=-\log c_B,
+\qquad F(-D^{\flat})_\iota=l^{\,g_l}F_\iota\quad(\iota\mid l).\]
+
+\begin{remark}[what $D^{\flat}$ is and is not]\label{rem:Dflat}
+\textup{(i)} $D^{\flat}$ is not explicit: $\mathrm{err}_l$ is \lean{D.divisibilityError}, obtained by
+choice from an existence statement (\lean{exists_err_gaugeLe_compositeLift}). Explicit are the
+real divisor $D_v$ of \cref{ssec:exponent} and the bounds $\deg D_v-\eu-b\le\deg D^{\flat}\le\deg D_v$
+(\cref{imp:degree}(iv); the upper bound because $g_l\le\gain_l$ and $g_N\le0$).
+\textup{(ii)} $D^{\flat}$ need not be effective: $\gain_N=0$, so $g_N=\lfloor-\mathrm{err}_N\rfloor\le0$,
+and $g_l<0$ is possible wherever $\mathrm{err}_l>\gain_l$. ``Vanishing along $D^{\flat}$'' below means
+membership in $F(-D^{\flat})$, with a pole allowed where a coefficient is negative.
+\textup{(iii)} \Cref{prop:Asec} is a change of normalisation ($\Pt_\gamma=c_B\Pi_\gamma$ with $c_B$
+rational); it carries no content beyond \cref{imp:Aa,imp:Ab}.
+\end{remark}
+
+\begin{proposition}[\lab{Theorem}; Theorem A in section form]\label{prop:Asec}
+\textup{(a)} \Cref{imp:Aa} is equivalent to: $S_{\mathrm{ram}}$ is spanned by integral forms
+$\varphi$ with
+\[\norm{\Pi_\gamma\varphi}_\sigma^{2}\le\exp\bigl(H+2\deg D^{\flat}\bigr)\qquad
+\text{for all }\gamma,\sigma .\]
+\textup{(b)} \Cref{imp:Ab} is equivalent to: for every $\gamma$, every finite family of vectors
+$\Pi_\gamma\varphi$, $\varphi$ integral, has index at most $2d_{\mathrm{ram}}\eu$ with respect to
+$F(-D^{\flat})$.
+\end{proposition}
+\begin{proof}
+$c_B$ is a positive rational number, so $\norm{c_Bv}_\sigma^{2}=c_B^{2}\norm v_\sigma^{2}$ for
+every $\sigma$ (\lean{normSqAt_normalizedPoincare}), and $\abs{\iota c_B}=l^{g_l}$ for $\iota\mid l$
+(\lean{norm_invGainFactor}), so $c_B^{-1}F_\iota=l^{g_l}F_\iota$. Hence $u\,(c_By)$ has entries in
+$F_\iota$ if and only if $u\,y$ has entries in $F(-D^{\flat})_\iota$.
+\end{proof}
+
+So Theorem~A says: the lifts of the Poincar\'e series of short integral forms are sections of the
+lattice of integral target forms that \emph{vanish along $D^{\flat}$} (they lie in $F(-D^{\flat})$
+up to a bounded index) and have squared norm at most $e^{H+2\deg D^{\flat}}$ at every conjugate.
+Multiplication by $c_B$ turns vanishing into size: in the notation of heights of morphisms,
+$h(\Pt_\gamma)=h(\Pi_\gamma)-\deg D^{\flat}$.
+
+\begin{remark}[\lab{Theorem}: a refuted wording]\label{rem:fibre}
+The vanishing is a divisibility of the lifted forms in the lattice at $\iota$. It is not a
+vanishing of sections of a theta bundle on the fibre at $p$: an integral section of the theta
+bundle has integral values at torsion points, some of them nonzero (\lean{Parameters.norm_intVacuum_le_one},
+\lean{Parameters.exists_intVacuum_ne_zero}), and its expansion in the integral parameter has no
+forced divisibility. What is divisible is the Taylor-coefficient map in the logarithmic
+coordinate of the formal group (\cref{ssec:local}).
+\end{remark}
+
+\subsection{The exponent, and the divisor of guaranteed vanishing}\label{ssec:exponent}
+
+Let $\kappa$ be the weight (\lean{D.weight}: $b$ on the $b$-places $\Phi_b$, $a/x_1$ elsewhere),
+$\Phi_a$ the $a$-places, $\varepsilon_p=\tfrac12$ for $p=d$ and $1$ otherwise, $I_p$ the set of
+all $e\ge1$ for $p=d$, of odd $e$ for $p$ inert in $K$, empty for $p$ split, and
+{\small\begin{align*}
+s_p(y,\sigma)&=\varepsilon_p\!\sum_{e\in I_p}\Bigl(\frac y{p^{e}}-\kappa([-p^{e}]\sigma)\Bigr)_{+}
+&&(\text{\lean{D.localPrimeSum}}),\\
+\gain_p&=m\Bigl(\sum_{\tau\in\Phi_a}s_p(a,\tau)+k\sum_{\sigma}s_p(\kappa_\sigma,\sigma)\Bigr)
+&&(\text{\lean{D.gain}}),\\
+\sfin(y,\sigma)&=\sum_{\nu\le a}\Lambda(\nu)\bigl(1-\chi_K(\nu)\bigr)\Bigl(\frac y\nu-\kappa([-\nu]\sigma)\Bigr)_{+}
+&&(\text{\lean{D.primeSum}}),\\
+\sinf(j)&=\log j!+j\log(M/\Omega)&&(\text{\lean{D.jetSize}}),\\
+\hmain&=mk\sum_\sigma\bigl(\sinf(\kappa_\sigma)-\sfin(\kappa_\sigma,\sigma)\bigr),\qquad
+\rem=\sum_{\tau\in\Phi_a}\bigl(\sfin(a,\tau)-\smain\bigr).
+\end{align*}}
+Let $D_v=\sum_{p<x_1,\ \chi_K(p)\ne1}\gain_p\,[p]$, a divisor on $\operatorname{Spec}\Z$ with real
+coefficients, and
+\[\Fin=2\deg D_v=2\sum_p\gain_p\log p,\qquad
+\Arch=m\,\#\Phi_a\,\smain+mk\sum_\sigma\sinf(\kappa_\sigma).\]
+
+\begin{import}[the prime sums are degrees]\label{imp:degree}
+\textup{(i)} \lean{Data.primeSum_eq_sum_localPrimeSum}: for $y\le a$,
+$\sfin(y,\sigma)=2\sum_{p<U}s_p(y,\sigma)\log p$ for every integer $U\ge x_1$.
+\textup{(ii)} \lean{Data.two_mul_sum_gain_mul_log}:
+$2\deg D_v=m\sum_{\tau\in\Phi_a}\sfin(a,\tau)+mk\sum_\sigma\sfin(\kappa_\sigma,\sigma)$.
+\textup{(iii)} \lean{Data.mainAmount_sub_add_two_mul_sum_gain}: $\hmain-m\,\rem=\Arch-\Fin$.
+\textup{(iv)} \lean{Data.log_invGainFactor_le}: $\deg D^{\flat}\ge\deg D_v-\eu-b$.
+\textup{(v)} \lean{Data.weylNormSq_compositeLift_le}: the composite of the $m$ lifts multiplies
+the squared norms of the values of a source form, at every conjugate, by at most
+$\exp(\Arch+\eu)$.
+\end{import}
+Items (i) to (iii) are proved by hand in \cite[Section on single-prime sub-ladders]{geov2}; the
+proof of (i) is the remark that $\Lambda(p^{e})(1-\chi_K(p^{e}))=2\varepsilon_p[e\in I_p]\log p$.
+In the twin-ladder terms of \cite{geov2} this applies exactly: a rung is a prime power $p^{e}$, and
+the coefficient $s_p$ of $[p]$ is the response of the single-prime sub-ladder to the ramp. The
+factor $2$ is the squared norm: a form divisible by $p^{\gain_p}$ has Gram determinant divisible
+by $p^{2\gain_p}$ per vector.
+
+\begin{identity}[exact]\label{id:divisor}
+Script \rpath{scripts/degree_of_divisor.py}: both sides of \textup{(i)} and \textup{(ii)} are
+$\Q$-linear combinations of the numbers $\log p$; their coefficients agree as fractions on three
+model systems of places ($d=7,23,31$; $f=8,32,16$), five pairs $(y,\sigma)$ each. Example
+$d=7$: $D_v=\tfrac{3460}{9}[3]+318[5]+\tfrac{495}{7}[7]+\tfrac{810}{13}[13]+\tfrac{630}{19}[19]
++\tfrac{270}{31}[31]$, $2\deg D_v=2718.233375$. Item \textup{(iii)}: differences
+$0$, $7.5\cdot10^{-37}$, $7.5\cdot10^{-37}$ at $\Arch=36579.7$, $46920.5$, $51323.5$.
+The model systems are not admissible data.
+\end{identity}
+
+By (iii), $H+2\deg D_v=\Arch+\loss$: the bound of \cref{prop:Asec}(a) is the archimedean size
+$\Arch$ of the composite lift, up to the stated errors, and the exponent $H$ of Theorem~A(a) is
+size minus guaranteed vanishing. The divisor $D_v$ is a lower bound for the true divisor of the
+lifts, on a submodule of bounded colength; that the bound is attained is proved in
+\texttt{grh-lean} for the column part $k\sum_\sigma s_p(\kappa_\sigma,\sigma)$ only
+(\cref{imp:sharp}).
+
+\subsection{The local statements behind the gain}\label{ssec:local}
+
+This subsection identifies the local inputs of Theorem~A with standard objects. It restates; it
+shortens nothing. Let $E_0=\C/\Omega_0\OO_K$ be the CM curve of the development, $p$ a prime that
+does not split in $K$, $\rho_p=\varepsilon_p/(q_p-1)$ with $q_p$ the residue cardinality, and
+$\gamma_p=\frac1{p-1}-\rho_p=\varepsilon_p\sum_{e\in I_p}p^{-e}$
+(\lean{gammaPrime}, \lean{hasSum_gammaPrime}); $\gamma_p=p/(p^{2}-1)$ for $p$ inert.
+
+\begin{import}[Lubin--Tate scale; \lean{CMLattice.exists_scaled_formalParam}]\label{imp:LT}
+There are $\varpi\in\C_p$ with $\abs{\varpi}=p^{-\rho_p}$ and an integral series $Y$ with
+$T(\varpi z)=\varpi Y$, $Y-Y^{q}=z$ modulo $\pi_p$, for the formal parameter $T$ of $E_0$ and
+its logarithmic coordinate $z$.
+\end{import}
+
+\begin{lemma}[\lab{Theorem}; one curve]\label{lem:onecurve}
+For $G$ integral in $T$: $v_p\bigl(n!\,[z^{n}]G\bigr)\ge\gamma_pn-s_p(n)/(p-1)$, with $s_p(n)$ the
+sum of the digits of $n$ in base $p$.
+\end{lemma}
+\begin{proof}
+$G(\varpi z)$ is integral by \cref{imp:LT}, so $v_p([z^{n}]G)\ge-\rho_pn$; and
+$v_p(n!)=(n-s_p(n))/(p-1)$.
+\end{proof}
+
+\begin{import}[\lean{CMLattice.katz_divisibility_limit}]\label{imp:katz}
+For every $n$ some integral $G$ has $v_p(n!\,[z^{n}]G)\le\gamma_pn$.
+\end{import}
+
+\begin{identity}[exact]\label{id:katz}
+\textup{(i)} Script \rpath{scripts/a02_formal_group_checks.py}: on the curve 49a1 (CM by
+$\Q(\sqrt{-7})$), parameter translated by the rational $2$-torsion point, for $n\le90$ and
+$p=3,5,13$ (inert), $11,23$ (split): the bounds of \cref{lem:onecurve,imp:katz} hold in all $450$
+cases; the largest value of $\gamma_pn-v$ is $1.000$, $1.000$, $0.964$, $0$, $0$.
+\textup{(ii)} Script \rpath{checks/check_04_katz_rate.py}: on $y^{2}=x^{3}-35x-98$, $t=-x/y$,
+for $n\le200$ (the script takes the bound as its argument; its default is $110$): the least
+valuation of the $n$-th jet of an integral series is
+$\lceil\gamma_pn\rceil-1$ for $p=3,5,13$ in all $600$ cases, and $0$ for $p=11,23$. The closed
+form is an observation in this model, not a theorem (\cref{op:H}).
+\end{identity}
+
+The number $p/(p^{2}-1)$ is the valuation of the $p$-adic period of a CM curve at a supersingular
+prime and the exponent of the radius of convergence of its theta function
+(Bannai--Kobayashi \cite{BK}, Section~4; read in the source). For several places the exponent is
+governed by a hermitian form twisted by Frobenius:
+
+\begin{import}[Frobenius-twisted hermitian form]\label{imp:frob}
+\textup{(}\lean{piPrimeInt_dvd_sum_linearSeries_sub_coupling}, \lean{norm_conj_pow_sub_partner_le}, \lean{Parameters.exists_hasNormalForm}\textup{)} For $e\in I_p$, the map $x\mapsto x^{p^{e}}$ induces complex conjugation on $\OO_K/\pi_p$, and for
+a resolution of the identity $(L_j,m_j)$ over $E$:
+$\sum_jm_jL_j^{p^{e}}L_j\equiv\sum_{(\tau,\alpha)}z_{(\tau,\alpha)}^{p^{e}}z_{([-p^{e}]\tau,\alpha)}$ modulo
+$\pi_p$. In the coordinate $\varpi z$ a theta product is an integral series times the exponential
+of a combination of these forms.
+\end{import}
+
+So the partner rule $\tau\mapsto[-p^{e}]\tau$ in $s_p$ is the hermitian form
+$\sum_jm_jL_j\overline{L_j}=\sum\abs{z_{(\tau,\alpha)}}^{2}$ with complex conjugation replaced by a
+power of Frobenius, and the clip $(y/p^{e}-\kappa)_{+}$ is the cost of making a family of
+directions isotropic for these forms (\lean{exists_newDirection_dvd}; the Lean file is named
+\texttt{NullFrames}). At a split prime complex conjugation is not induced by a power of
+Frobenius, there is no coupling, and $\gamma_p=0$.
+
+At the complex places, a jet is a pairing in the Bargmann--Fock space of the hermitian form
+(\lean{Parameters.norm_jet_le_of_isVacuumCombination}); $\sinf(j)=\log j!+j\log(M/\Omega)$ is the
+logarithm of the squared norm of a monomial of degree $j$ at the scale given by the degree $M$ of
+the theta bundle and the period: by \lean{CMLattice.chowla_selberg} and \lean{Parameters.bigOmega},
+$\Omega=e^{c_{CS}}2\pi/\mathrm{rd}_E$ with $c_{CS}=\gamma-\Re\frac{L'}{L}(1,\chi_K)$, and
+$\Omega=\operatorname{area}(u\Lambda)\sqrt d/(\pi\,\mathrm{rd}_E)$ for the period lattice
+normalised to unit discriminant.
+
+\begin{lemma}[\lab{Theorem}, classical; the period constant is the regularised sum of the local
+gains]\label{lem:period}
+$c_{CS}=\lim_{X\to\infty}\bigl(\log X-1-\sum_{\nu\le X}\Lambda(\nu)(1-\chi_K(\nu))(\nu^{-1}-X^{-1})\bigr)$,
+and the sum is the truncation of $\sum_p2\gamma_p\log p$ over the non-split primes.
+\end{lemma}
+\begin{proof}
+Partial summation from $\sum_{\nu\le X}\Lambda(\nu)/\nu=\log X-\gamma+o(1)$ and
+$\sum_{\nu\le X}\Lambda(\nu)\chi_K(\nu)/\nu=-\frac{L'}{L}(1,\chi_K)+o(1)$, with the prime number
+theorem for both. The second statement is $\Lambda(p^{e})(1-\chi_K(p^{e}))=
+2\varepsilon_p[e\in I_p]\log p$ and $\varepsilon_p\sum_{e\in I_p}p^{-e}=\gamma_p$.
+\end{proof}
+
+\begin{identity}\label{id:period}
+Script \rpath{scripts/a02_period_product_formula.py}, $d=7$, curve 49a1: \textup{(P1)}
+$\operatorname{area}^{6}\abs\Delta=5012228.15561946577$ and
+$(2\pi^{2}e^{c_{CS}}/\sqrt7)^{6}=5012228.15561946629$, relative difference $1.0\cdot10^{-16}$ at
+$30$ working digits; \textup{(P2)} at $X=2\cdot10^{7}$ the truncation of \cref{lem:period} is
+$0.56159431$ against $c_{CS}=0.56157997$.
+\end{identity}
+
+In the terms of \cite{geov2}, $c_{CS}$ is the centring constant of the ladder with weights
+$\Lambda(\nu)(1-\chi_K(\nu))$; this applies exactly. The cancellation of this constant between the
+period and the expected value of the prime sums is \lean{Data.jetSize_sub_mainPrimeSum_le}.
+\begin{analogy}\label{an:colmez}
+\Cref{lem:period} has the shape of a product formula for the periods of a CM curve (Colmez
+\cite{Colmez}). It breaks at the definition of the local terms: Colmez's $p$-adic periods are
+defined through $p$-adic Hodge theory, and their equality with $\gamma_p$ was not checked.
+\end{analogy}
+
+\section{Theorem B: a nearly tight frame}\label{sec:B}
+
+\subsection{Frame operators of a group orbit}
+
+Let $T$ be a finite-dimensional complex Hilbert space, $\Gamma$ a finite group acting unitarily on
+$T$ by $\rho$, $\pr_0$ the orthogonal projection onto a $\Gamma$-stable subspace $T_0$ of
+dimension $d_0>0$, $S$ a Hilbert space of dimension $s>0$ and $B\colon S\to T$ linear. Norms of
+operators are Hilbert--Schmidt norms, $\ip XY=\tr(X^{*}Y)$. The \emph{frame operator} of the
+family $(\rho(\gamma)B)_{\gamma\in\Gamma}$ is
+\[\mathcal F=\frac1{\#\Gamma}\sum_{\gamma\in\Gamma}\rho(\gamma)BB^{*}\rho(\gamma)^{-1}.\]
+It is positive, commutes with $\Gamma$, and $\tr(\pr_W\mathcal F)=\frac1{\#\Gamma}\sum_\gamma
+\norm{\pr_W\rho(\gamma)B}^{2}$ for every subspace $W$. The family is a \emph{tight frame} for
+$T_0$ if $\mathcal F=(s/d_0)\pr_0$.
+
+\begin{lemma}[\lab{Theorem}; second moment]\label{lem:frameid}
+$\norm{\mathcal F}^{2}=\frac1{\#\Gamma}\sum_{g\in\Gamma}\norm{B^{*}\rho(g)B}^{2}$.
+\end{lemma}
+\begin{proof}
+$\norm{\mathcal F}^{2}=\#\Gamma^{-2}\sum_{\gamma,\delta}\tr\bigl(\rho(\gamma)BB^{*}\rho(\gamma)^{-1}
+\rho(\delta)BB^{*}\rho(\delta)^{-1}\bigr)=\#\Gamma^{-2}\sum_{\gamma,\delta}
+\norm{B^{*}\rho(\gamma^{-1}\delta)B}^{2}$.
+\end{proof}
+
+Consider the two hypotheses of \lean{New.isSpread_of_second_moment}, for $\varepsilon_1,
+\varepsilon_2\ge0$:
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=2.8em]
+\item \lean{IsNearIsometry}: $\norm{\pr_0B\,\pr_U}^{2}\ge\dim U-\varepsilon_1s$ for every subspace
+$U\subset S$;
+\item $d_0\sum_{g\in\Gamma}\norm{B^{*}\rho(g)B}^{2}\le\#\Gamma\,(1+\varepsilon_2)\,s^{2}$, that is,
+$\norm{\mathcal F}^{2}\le(1+\varepsilon_2)s^{2}/d_0$.
+\end{enumerate}
+
+\begin{proposition}[\lab{Theorem}; the hypotheses say that the frame is nearly tight]\label{prop:tight}
+Under \textup{(H1)} for $U=S$ and \textup{(H2)},
+\[\Bigl\lVert\frac{d_0}s\mathcal F-\pr_0\Bigr\rVert^{2}\le(\varepsilon_2+2\varepsilon_1)\,d_0 .\]
+Conversely, if $\norm{(d_0/s)\mathcal F-\pr_0}^{2}\le\eta\,d_0$, then \textup{(H2)} holds with
+$1+\varepsilon_2=(1+\sqrt\eta)^{2}$ and \textup{(H1)} for $U=S$ with $\varepsilon_1=\sqrt\eta$.
+\end{proposition}
+\begin{proof}
+With $c=s/d_0$: $\norm{\mathcal F-c\pr_0}^{2}=\norm{\mathcal F}^{2}-2c\tr(\pr_0\mathcal F)+c^{2}d_0$,
+$\tr(\pr_0\mathcal F)=\norm{\pr_0B}^{2}\ge(1-\varepsilon_1)s$. Conversely
+$\norm{\mathcal F}\le c\sqrt{d_0}+c\sqrt{\eta d_0}$ and
+$\tr(\pr_0\mathcal F)\ge cd_0-\norm{\pr_0}\norm{\mathcal F-c\pr_0}$.
+\end{proof}
+The remaining content of (H1), for $U\ne S$, is that $\pr_0B$ itself is close to an isometry.
+
+\begin{remark}[direction of the frame form]\label{rem:framedir}
+Near tightness of the frame, $\norm{(d_0/s)\mathcal F-\pr_0}^{2}\le\eta d_0$, follows from
+\textup{(H1)} for $U=S$ and \textup{(H2)}, and gives back only these two. It does not give
+\textup{(H1)} for $U\ne S$, and without that it does not give the count of translates: if
+$B=\sqrt s\,v\,u^{*}$ has rank one ($\norm u=\norm v=1$, $v\in T_0$) and the orbit of $v$ is a tight
+frame for $T_0$, then $\mathcal F=(s/d_0)\pr_0$ exactly, \textup{(H2)} holds with $\varepsilon_2=0$,
+\textup{(H1)} holds for $U=S$ with $\varepsilon_1=0$ and fails for $U=u^{\perp}$, and every translate
+adds one dimension instead of about $s$, so $d_0$ translates are needed and not $O(d_0/s)$. Hence
+the frame form is implied by the inputs of Theorem~B and cannot be used as an Import in place of
+them. What is proved here is \cref{thm:Bfull}: Theorem~B from \cref{imp:B} in full.
+\end{remark}
+
+\begin{theorem}[\lab{Theorem}; one translate; \lean{New.isSpread_of_second_moment}]\label{thm:spread}
+Assume \textup{(H1)}, \textup{(H2)} with $\varepsilon_1=\varepsilon_2=\varepsilon$. For every
+subspace $W\subset T_0$, of dimension $\alpha d_0$, there is $\gamma\in\Gamma$ with
+\[\dim\bigl(\pr_0\rho(\gamma)B\bigr)^{-1}(W)\le\Bigl(\frac{1+\alpha}2+\frac{3\varepsilon}2\Bigr)s .\]
+\end{theorem}
+\begin{proof}
+By the Cauchy--Schwarz inequality for $\pr_W$ and $\mathcal F$, and \cref{lem:frameid} with (H2),
+\[\frac1{\#\Gamma}\sum_\gamma\norm{\pr_W\rho(\gamma)B}^{2}=\tr(\pr_W\mathcal F)\le
+\sqrt{\alpha d_0}\,\sqrt{1+\varepsilon}\,\frac s{\sqrt{d_0}}\le\frac{1+\alpha+\varepsilon}2\,s .\]
+Choose $\gamma$ with $\norm{\pr_W\rho(\gamma)B}^{2}$ at most the mean, and let
+$W'=(\pr_0\rho(\gamma)B)^{-1}(W)$. Since $\pr_0$ commutes with $\rho(\gamma)$ and $W\subset T_0$,
+$\norm{\pr_0B\pr_{W'}}=\norm{\pr_0\rho(\gamma)B\pr_{W'}}=\norm{\pr_W\rho(\gamma)B\pr_{W'}}
+\le\norm{\pr_W\rho(\gamma)B}$. With (H1) for $U=W'$:
+$\dim W'-\varepsilon s\le\frac{1+\alpha+\varepsilon}2s$.
+\end{proof}
+
+\begin{theorem}[\lab{Theorem}; few translates]\label{thm:greedy}
+\textup{(}\lean{New.IsSpread.exists_few_le_finrank_iSup_range}\textup{)} Let $A_\gamma\colon S\to T_0$, $\gamma\in\Gamma$, be linear maps such that for every subspace
+$W\subset T_0$ of dimension $\alpha d_0$ some $\gamma$ has
+$\dim A_\gamma^{-1}(W)\le(\frac{1+\alpha}2+\frac{3\varepsilon}2)s$, with $0<\varepsilon<\frac1{16}$.
+Then there is $t\subset\Gamma$ with
+\[\#t\cdot s\le\tfrac52\bigl(1+\log\tfrac1{16\varepsilon}\bigr)d_0\qquad\text{and}\qquad
+\dim\sum_{\gamma\in t}A_\gamma(S)\ge(1-16\varepsilon)\,d_0 .\]
+\end{theorem}
+\begin{proof}
+For a subspace $W$ and the $\gamma$ of the hypothesis,
+$\dim(W+A_\gamma S)-\dim W=s-\dim A_\gamma^{-1}(W)\ge(\frac{1-\alpha}2-\frac{3\varepsilon}2)s$. If
+$1-\alpha>16\varepsilon$ this is at least $\frac{13}{32}(1-\alpha)s\ge\frac25(1-\alpha)s$, so the
+codimension of $W+A_\gamma S$ is at most $(1-\varrho)$ times that of $W$, $\varrho=2s/(5d_0)$.
+The case $W=0$ shows $\varrho\le1$. Starting from $W=0$ and adding one translate while the
+codimension exceeds $16\varepsilon d_0$, after $j$ steps the codimension is at most
+$\max(16\varepsilon,e^{-j\varrho})d_0$. Take $j=\lceil\varrho^{-1}\log\frac1{16\varepsilon}\rceil\le
+\varrho^{-1}(1+\log\frac1{16\varepsilon})$.
+\end{proof}
+
+\begin{corollary}[\lab{Theorem}; the rank inequality gives the share and not the count]\label{cor:rank}
+Under \textup{(H1)} for $U=S$ and \textup{(H2)}:
+$\rk(\pr_0\mathcal F\pr_0)\ge\tr(\pr_0\mathcal F)^{2}/\norm{\pr_0\mathcal F\pr_0}^{2}\ge
+(1-2\varepsilon_1-\varepsilon_2)d_0$.
+\end{corollary}
+This bounds the span of all translates. The main inequality needs the number of translates as
+well, because every translate costs index (\cref{imp:Ab}); the count comes from
+\cref{thm:spread,thm:greedy}.
+
+\subsection{Theorem B from three analytic statements}
+
+Let $T$ be the space of forms of principal level on $Y_0$ with the unitary action $\rho$ of
+$\Gbar$, $e_0$ the central projection whose range is the target $V$, $S$ the space of all source
+forms, of dimension $d_S$, and $P\colon S\to T$ the scaled Poincar\'e map
+(\lean{D.scaledPoincare}). The map \lean{D.goodPoincare}~$\gamma$ is a nonzero multiple of
+$e_0\rho(\gamma)P$ in coordinates (\lean{comap_scaledPoincare_eq_comap_goodPoincare}), and
+$\Pt_\gamma$ is a nonzero multiple of its restriction to $S_{\mathrm{ram}}$
+(\lean{range_normalizedPoincare}).
+
+\begin{import}[the analytic inputs of Theorem B]\label{imp:B}
+\textup{(i)} \lean{Data.isNearIsometry_e0_comp_scaledPoincare}: \textup{(H1)} holds for
+$\pr_0=e_0$, $B=P$ with $\varepsilon_1=5b^{-4}$.
+\textup{(ii)} \lean{Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le}:
+$\sum_{g\in\Gbar}\norm{P^{*}\rho(g)P}^{2}\le(1+9b^{-4})\,d_S^{2}/(\deg\cdot\mathrm{mass})$, with
+$\deg$ the formal degree of the Bessel datum and $\mathrm{mass}$ the mass of the genus.
+\textup{(iii)} \lean{Data.targetDim_le_card_mul_besselDegree_mul_mass}:
+$d\le\#\Gbar\cdot\deg\cdot\mathrm{mass}$; and $d>0$ \textup{(}\lean{targetDim_pos}\textup{)}.
+\textup{(iv)} \lean{Data.le_finrank_ramifiedSourceForms}, \lean{Data.f_div_N_sub_one_le}:
+$d_S-d_{\mathrm{ram}}\le b^{-8}d_S$.
+\textup{(v)} The setting stated before this Import: $\rho$ is unitary \textup{(}\lean{Space.inner_formRep}\textup{)};
+$e_0$ is a central idempotent acting as an orthogonal projection with range $V$
+\textup{(}\lean{isCentralProj_e0}\textup{)}; $d_S>0$ and $S$ has the coordinates in which $P$ is defined
+\textup{(}\lean{sourceFormCoords}, \lean{finrank_source_eq_sourceDim}\textup{)}. These declarations are used
+and were read at the place of use only (the proof of \lean{isSpread_goodPoincare}).
+\end{import}
+
+\begin{theorem}[\lab{Theorem}; Theorem B, \lean{New.Data.enough_forms}, from \cref{imp:B}]\label{thm:Bfull}
+Assume \cref{imp:B} and $b\ge9$. Then there is $G\subset\Gbar$ with
+\[\#G\cdot d_{\mathrm{ram}}\le5\,d\log(1+2b^{2})\qquad\text{and}\qquad\dim W_G\ge(1-4/b^{2})\,d .\]
+\end{theorem}
+\begin{proof}
+By (ii), (iii): $d\sum_g\norm{P^{*}\rho(g)P}^{2}\le\#\Gbar(1+9b^{-4})d_S^{2}$, which is (H2) with
+$\varepsilon_2=9b^{-4}$. Put $\varepsilon=(8b^{2})^{-1}$; then $5b^{-4}\le\varepsilon$,
+$9b^{-4}\le\varepsilon<\frac1{16}$. By \cref{thm:spread,thm:greedy} for $A_\gamma=e_0\rho(\gamma)P$
+there is $G$ with $\#G\,d_S\le\frac52(1+\log\frac{b^{2}}2)d\le5d\log(1+2b^{2})$ and
+$\dim\sum_{\gamma\in G}A_\gamma(S)\ge(1-2/b^{2})d$. Restricting each $A_\gamma$ to
+$S_{\mathrm{ram}}$ lowers the dimension of the sum by at most
+$\#G\,(d_S-d_{\mathrm{ram}})\le b^{-8}\cdot5d\log(1+2b^{2})\le2d/b^{2}$ by (iv).
+\end{proof}
+
+\begin{proposition}[\lab{Theorem}; the frame form, and sharpness]\label{prop:sharp}
+Assume \cref{imp:B}. Let $\mathcal F$ be the frame operator of $(\rho(\gamma)P)_{\gamma\in\Gbar}$.
+Then
+\[\Bigl\lVert\frac d{d_S}\mathcal F-e_0\Bigr\rVert_{\HS}^{2}\le19\,b^{-4}\,d,\qquad
+(1-19\,b^{-4})\,\#\Gbar\cdot\deg\cdot\mathrm{mass}\ \le\ d\ \le\ \#\Gbar\cdot\deg\cdot\mathrm{mass},\]
+and
+\[\#\Gbar\,(1-5b^{-4})^{2}\,\frac{d_S^{2}}{d}\ \le\ \sum_{g\in\Gbar}\norm{P^{*}\rho(g)P}^{2}\ \le\
+(1+9b^{-4})\,\frac{d_S^{2}}{\deg\cdot\mathrm{mass}} .\]
+\end{proposition}
+\begin{proof}
+The first bound is \cref{prop:tight}. For the last line, by \cref{lem:frameid} and the
+Cauchy--Schwarz inequality,
+$\sum_g\norm{P^{*}\rho(g)P}^{2}=\#\Gbar\norm{\mathcal F}^{2}\ge\#\Gbar\,\tr(e_0\mathcal F)^{2}/d$
+and $\tr(e_0\mathcal F)\ge(1-5b^{-4})d_S$; the upper bound is (ii). Comparing the two sides gives
+$d\ge(1-5b^{-4})^{2}(1+9b^{-4})^{-1}\#\Gbar\deg\mathrm{mass}$.
+\end{proof}
+
+So the analytic statement (ii) is an upper bound that agrees with an unconditional lower bound up
+to the factor $1+O(b^{-4})$: the second moment of the Poincar\'e map is at its Cauchy--Schwarz
+minimum, and the content of Theorem~B is that the eigenvalues of the frame operator on the target
+have relative variance $O(b^{-4})$.
+
+\begin{remark}[\lab{Theorem}; scope of the sharpness]\label{rem:sharpscope}
+Let $C>1$ with $d_0/C$ an integer, and suppose $T_0$ has a $\Gamma$-stable subspace $T_1$ of
+dimension $d_0/C$ and $B$ is an isometry of $S$ into $T_1$ whose orbit is a tight frame for $T_1$.
+Then \textup{(H1)} holds with $\varepsilon_1=0$, $\mathcal F=C(s/d_0)\pr_{T_1}$, so
+$\norm{\mathcal F}^{2}=C\,s^{2}/d_0$ and $\mathcal F\le C(s/d_0)\pr_0$ in operator norm, and all
+translates together span $T_1$, of share $1/C$. So an argument whose only inputs are
+\textup{(H1)} and a bound for the frame operator (in Hilbert--Schmidt or in operator norm) with a
+constant $C>1$ in place of $1+\varepsilon_2$ cannot give a share above $1/C$; the main inequality
+needs the share $1-O(b^{-2})$ in the present arrangement (\cref{prop:obstruction}(d)). This does
+not exclude a method that uses other information on the Poincar\'e map. \Cref{id:frame} contains
+an instance with $C=2$.
+\end{remark}
+
+\begin{identity}[numerical model]\label{id:frame}
+Script \rpath{scripts/b03_frame_toy.py}: $\Gamma=\Z/n$ acting on $\C^{n}$ by shifts, $T_0$ a span of
+$d_0$ frequencies, $B$ random with $\pr_0B$ an isometry or with singular values spread by $5\%$;
+$(n,d_0,s)$ from $(240,200,60)$ to $(1200,1000,200)$. In every case: \cref{lem:frameid} holds to
+$10^{-15}$; the bounds of \cref{prop:tight,cor:rank,thm:spread,thm:greedy} hold; the greedy choice
+uses $3$ to $8$ translates against bounds $21$ to $84$. In a case where \textup{(H2)} fails by a
+factor $2$ the span is exactly half of $T_0$.
+\end{identity}
+
+\subsection{What the three inputs are}\label{ssec:Bdict}
+
+The following identifications are a dictionary of definitions (Lean files in
+\rpath{New/Spanning}); they do not shorten the proofs.
+\begin{itemize}[leftmargin=1.6em]
+\item The hermitian space of rank $r=2\varrho+k+1$ with its subspace of rank $k$, the unipotent
+group \lean{besselU} and its character \lean{simpleRootSum}: the Bessel case of a
+Gan--Gross--Prasad pair $U(r)\supset U(k)$ of odd corank $2\varrho+1$.
+\item \lean{Filling.Fits.poincareSeries}: a Bessel--Poincar\'e series attached to a form on the
+definite $U(k)$; its adjoint is the Bessel period.
+\item \lean{petersson_poincare}: a Petersson formula, the geometric side of a relative trace
+formula of Kuznetsov type; $\sum_g\norm{P^{*}\rho(g)P}^{2}$ is the squared Hilbert--Schmidt norm
+of that side, summed over the finite group at the level primes.
+\item The main term is not the identity term: by the admissibility conditions of the data,
+$D_{\mathrm{main}}=d_S^{2}/(\deg\cdot\mathrm{mass})\ge b^{11kf}\,\#\overline{R}_0\,d_S$, the
+identity contribution. It sits in the big Bruhat cell (\lean{linkSecondMoment_isOpenElement_le})
+and is evaluated by Siegel's formula and one-sided Poisson summation.
+\item At the real place: the stationary point of \lean{IsStationary.trace_eq_and_phase_eq} is the
+point where the coadjoint orbit of the discrete series restricts to the character of the Bessel
+subgroup; the weights of its first frame vector are those of a divided difference
+(\lab{Identity}: \rpath{scripts/b03_stationary_toy.py}, $40$ digits, $d=1,2,4,7$: the Gram matrix
+of the Krylov frame vanishes off the corner to $2\cdot10^{-34}$).
+\end{itemize}
+
+\begin{analogy}\label{an:sieve}
+\Cref{prop:sharp} is an approximate Parseval identity for the Bessel periods of the translates of
+a target form, of the type of a dual large sieve inequality in the range where its constant is
+asymptotically exact. It breaks in three places: only the Hilbert--Schmidt deviation is bounded,
+not the operator norm; the average is over conjugates at fixed frequency, not over frequencies;
+and the classical proofs treat the Kloosterman side as an error, while here it carries the main
+term with constant $1+O(b^{-4})$.
+\end{analogy}
+
+\section{Theorem C: a product formula with one twist for each prime}\label{sec:C}
+
+\subsection{The slope form}
+
+\begin{theorem}[\lab{Theorem}; \lean{TwistedLattice.covolume_add_index_nonneg}]\label{thm:Cprime}
+Let a twisted lattice on $V$, $\dim V=n+n'$, have all $\Theta_\xi$ injective. Let
+$w=(y_1,\dots,y_n,z_1,\dots,z_{n'})$ be a basis of $V$ and $\theta_\iota$ a twist allowed at the
+prime of $\iota$, for every $\iota$. Suppose that $y$ has covolume at most $c$ and index at most
+$\delta$; that $\norm{z_i}_\sigma^{2}\le e^{b_{\mathrm{short}}}$ for all $\sigma$; that there are
+$\gamma(\xi)\ne0$ with $\gamma(\xi)\Theta_\xi z_i\in\Lambda_{\xi,\iota}$ for all $\iota\mid l$ and
+$\xi$ allowed at $l$; and that the families $\abs{\gamma(\theta_\iota)}^{-2}$ and
+$Z(1)/Z(\theta_\iota)$ have heights at most $b_{\mathrm{denom}}$ and $b_{\mathrm{vol}}$. Then
+\[0\le c+2\delta+n'\,(b_{\mathrm{short}}+b_{\mathrm{denom}})+b_{\mathrm{vol}} .\]
+\end{theorem}
+\begin{proof}
+By \cref{lem:detline}, $D_1(w)\ne0$ and
+$D_1(w)=\bigl(Z(1)/Z(\theta_\iota)\bigr)D_{\theta_\iota}(w)$ for every $\iota$.
+\emph{Finite places.} Fix $\iota\mid l$, $\xi=\theta_\iota$. Let $u$, $u'$ be the matrices of the
+index at $\iota$ and at $\bar\iota$ (both lie over $l$, and the matrices do not depend on the
+twist), and $v=\operatorname{diag}(u,\gamma(\xi)1_{n'})$, $v'=\operatorname{diag}(u',\gamma(\xi)
+1_{n'})$. The vectors $v\,\Theta_\xi w$ lie in $\Lambda_{\xi,\iota}$ and $v'\Theta_\xi w$ in
+$\Lambda_{\xi,\bar\iota}$, so the matrix of their pairings, $\overline{v'}\,(\ip{\Theta_\xi w_i}
+{\Theta_\xi w_k})\,v^{T}$, has entries in $\OO_\iota$. Taking determinants,
+$\abs{\bar\iota(\det u')}\,\abs{\iota(\abs{\gamma(\xi)}^{2n'}D_\xi(w))}\,\abs{\iota(\det u)}\le1$,
+hence $\abs{\iota(\abs{\gamma(\xi)}^{2n'}D_\xi(w))}\le l^{2e(l)}$. By \cref{lem:calc}(iv) the family
+$\abs{\gamma(\theta_\iota)}^{2n'}D_{\theta_\iota}(w)$ has height at most $2\delta$, and by
+\cref{lem:calc}(ii) the constant family
+\[D_1(w)=\abs{\gamma(\theta_\iota)}^{2n'}D_{\theta_\iota}(w)\cdot\bigl(\abs{\gamma(\theta_\iota)}^{-2}
+\bigr)^{n'}\cdot\frac{Z(1)}{Z(\theta_\iota)}\]
+has height at most $2\delta+n'b_{\mathrm{denom}}+b_{\mathrm{vol}}$.
+\emph{Infinite places.} By \cref{lem:certcalc}(ii), (iv),
+$\abs{\sigma D_1(w)}\le e^{c+n'b_{\mathrm{short}}}$ for all $\sigma$.
+\emph{Product formula.} \Cref{lem:P}.
+\end{proof}
+
+The proof is the Lean proof ($50$ lines with its four lemmas). Under \cref{hyp:D} and
+\textup{(D3)}, with $n'=0$ and $K=\Q$, the statement is \cref{prop:C1} and its slack is given
+exactly by \cref{prop:defect}. With the mean form of \cref{lem:P} the same proof gives the
+inequality with $c$ replaced by the mean of $\log\det\Gram_\sigma(y)$ over the conjugates, when
+the coordinates of $y$ are algebraic; this refinement is not in the Lean text and is not used.
+
+\subsection{Theorem C from the heights of the determinants}
+
+\begin{import}[the inputs of Theorem C]\label{imp:C}
+For the twisted lattice of target forms, $d=\dim V$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item \lean{Data.injective_lift_targetLattice}: every $\Theta_\vartheta$ is injective.
+\item \lean{Data.exists_hasSmallRatios_heightLe_liftDeterminant_div}: there is a family
+$\theta_\iota$ of $m$-fold twists with small ratios \textup{(}\lean{HasSmallRatios}; in particular
+$\theta_\iota$ is allowed at the prime of $\iota$\textup{)} such that for $1\le j\le m$ the family
+$Z_j(1)/Z_j(\theta_\iota)$ of ratios of Gram determinants of the $j$-th single lift has height at
+most $d\,(\loss/m-k\,\hdir)$, where $\hdir=\hmain/(mk)$.
+\item \lean{Data.exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq}: there is an integer
+$e$ with $Z(1)/Z(\vartheta)=q(\vartheta)^{-d}\prod_{j=1}^{m}Z_j(1)/Z_j(\vartheta)$ for every
+$\vartheta$, where $q(\vartheta)=N(\vartheta)^{e/2}\prod_{0<i<j\le m}q_{i,j}(\vartheta)$ and each
+$q_{i,j}$ is a product of $t$ ratios of twisted to untwisted Hecke $L$-values.
+\item \lean{HasSmallRatios.heightLe_inv_rpow_mul_prod_quotientRatio}: for a family with small
+ratios, $q(\theta_\iota)^{-1}$ has height at most $m^{2}t\,x_1$.
+\item \lean{Data.exists_span_isAuxiliaryForm_eq_top}: there are $\gamma(\vartheta)\ne0$, with
+$\abs{\gamma(\vartheta)}$ a power of $N(\vartheta)^{1/2}$ times $m^{2}$ ratios of the same kind,
+such that $V$ is spanned by forms $z$ with $\norm z_\sigma^{2}\le e^{2x_1^{2}b^{2}}$ for all
+$\sigma$ and $\gamma(\vartheta)\Theta_\vartheta z$ integral at every $\iota$ whose prime does not
+divide the norm of the modulus of $\vartheta$.
+\item \lean{HasSmallRatios.heightLe_inv_rpow_mul_prod_turnRatio}: for a family with small ratios,
+$\abs{\gamma(\theta_\iota)}^{-1}$ has height at most $m^{2}t\,x_1$.
+\end{enumerate}
+\end{import}
+
+\begin{import}[sizes; instances of \lean{Data.le_of_hasLogBound}, and \lean{Data.mainAmount_nonneg}]%
+\label{imp:sizes}
+$\Lb\ge128$; $b\ge9$; $2m^{2}t\,x_1\le b$; $4(2x_1^{2}+b^{-1})\le b$; $b\le\loss$; $\hmain\ge0$.
+\end{import}
+The Lean text uses the third to fifth inequalities as written. It does not state $\Lb\ge128$: it
+takes $\abs{2(4\loss+2\pi)}\le f\,a\,\Lb^{5}$ (notation of \cref{thm:main}) and $4/b^{2}\le\frac12$
+directly from \lean{le_of_hasLogBound}. The bound $\Lb\ge128$ follows from the scale condition
+$\log\Lb\ge10^{12}c_P$, $c_P\ge64$ (\lean{Data.scale_inequalities}, \lean{Data.le_constantBound}, as
+listed in \cite{geov2}); these two declarations were not re-read for this manuscript.
+
+\begin{theorem}[\lab{Theorem}; Theorem C, \lean{New.Data.integral_forms_long}, from
+\cref{imp:C,imp:sizes}]\label{thm:Cfull}
+Let $y_1,\dots,y_n$ be linearly independent target forms with $n\ge(1-4/b^{2})d$, of covolume at
+most $c$ and index at most $\delta$. Then
+\[d\,(\hmain-3\loss)\le c+2\delta .\]
+\end{theorem}
+\begin{proof}
+By (iii), (iv), (ii) and \cref{lem:calc}, the family $Z(1)/Z(\theta_\iota)$ has height at most
+$d\,m^{2}tx_1+m\,d(\loss/m-k\hdir)\le d\,(b+\loss-\hmain)=:b_{\mathrm{vol}}$
+(this step is \lean{heightLe_chainDeterminant_one_div}). By (vi), $\abs{\gamma(\theta_\iota)}^{-2}$
+has height at most $2m^{2}tx_1\le b=:b_{\mathrm{denom}}$. By (v) complete $y$ to a basis by
+$n'=d-n\le4d/b^{2}$ forms $z$, with $b_{\mathrm{short}}=2x_1^{2}b^{2}$. Then
+$n'(b_{\mathrm{short}}+b_{\mathrm{denom}})\le d\cdot4(2x_1^{2}+b^{-1})\le d\,b$
+(\lean{mul_completion_cost_le}), and \cref{thm:Cprime} with (i) gives
+$0\le c+2\delta+d\,b+d\,(b+\loss-\hmain)\le c+2\delta+d\,(3\loss-\hmain)$.
+\end{proof}
+
+\begin{proposition}[\lab{Theorem}; geometric form of Theorem C, equivalent]\label{prop:Cequiv}
+The statement of \cref{thm:Cfull} is equivalent to:
+\[\cdeg(W)\le-\tfrac d2\,(\hmain-3\loss)\qquad\text{for every subspace }W\subset V\text{ with }
+\dim W\ge(1-4/b^{2})\,d .\]
+Under \cref{hyp:D} and \textup{(D3)} for the family of \cref{imp:C}\textup{(ii)}, moreover
+$2\,\ndeg(\overline F)\le2\,\ndeg(\overline{F^{\theta}})\le-d\,(\hmain-\loss-b)$.
+\end{proposition}
+\begin{proof}
+A certificate for $W$ is an independent family with the two bounds, and an independent family is
+a basis of its span. The second statement is \cref{prop:C1} with the height of
+$Z(1)/Z(\theta)$ from the proof of \cref{thm:Cfull}.
+\end{proof}
+
+In the geometry of numbers: the lattice of integral target forms, with the norms of the chain at
+the trivial twist, has no sub-lattice of nearly full rank and small covolume. This is a lower
+bound for the arithmetic degree of the dual lattice, obtained from \emph{non-vanishing}
+(the injectivity (i), which makes $D_1(w)$ a nonzero number to which the product formula applies)
+and \emph{integrality} (the pairings of integral forms, and the heights (ii), (iv), (vi)).
+
+\subsection{Where the main amount comes from}
+
+\begin{import}[attainment in the column directions]\label{imp:sharp}
+\lean{Data.exists_rpow_neg_localPrimeSumTotal_le_norm_coeff},
+\lean{Data.sum_localPrimeSumTotal_mul_log_le}, \lean{Data.heightLe_inv_ratio}: each of the $d\,m\,k$
+quotients $\norm{\varphi_1}^{2}/\norm{\varphi_\vartheta}^{2}$ of squared norms of CM jet vectors
+that occur in the product $\prod_jZ_j(1)/Z_j(\vartheta)$ has height at most
+$6B-\hdir$, $B=\eu/(mk)$. \textup{(}As stated in Lean: for a \emph{regular} family of twists
+\textup{(}\lean{IsRegularFamily}, stronger than small ratios\textup{)} and for the inverse ratio of
+a \emph{main pair}; the attainment is for Taylor coefficients of degrees $l_\tau$ with
+$\kappa_\tau\le l_\tau\le\kappa_\tau+x^{42}$ and up to a factor $t\ne0$ whose conjugates are at most
+$e^{fmb/k}$. The count $d\,m\,k$ and the next sentence are quoted from \cite{readers} and were not
+checked against the Lean proofs.\textup{)} The archimedean part is $-\sum_\sigma\sinf(\kappa_\sigma)$, by the Galois
+law for jets; the $l$-adic part is $2F(l)\log l$,
+$F(l)=\sum_\sigma s_l(\kappa_\sigma,\sigma)$, because a Taylor coefficient of order
+$\kappa_\sigma$ attains the divisibility bound, and $\sum_l2F(l)\log l=\sum_\sigma
+\sfin(\kappa_\sigma,\sigma)$.
+\end{import}
+
+By \lean{Data.CriticalPair.ratio_eq_algPart_div} each such quotient is a ratio of a twisted to an
+untwisted critical Hecke $L$-value, so $\hmain=mk\,\hdir$ is $d^{-1}$ times the height of a
+product of $dmk$ such ratios. The remaining factors of $Z(1)/Z(\vartheta)$ are error terms of
+three kinds: ratios of ramified Hecke values (height $x_1$ each, by the choice of the twist),
+determinants of the compression of a comparison operator (controlled by the denominators of the
+projection to the lifts), and a power of a norm prime to $l$. These identifications are quoted
+from the reader's edition \cite{readers}, Parts 7 to 9; the corresponding Lean proofs were not
+read.
+
+The denominators of the projection have a geometric statement and an arithmetic proof.
+\begin{lemma}[\lab{Theorem}, standard; the glue group]\label{lem:glue}
+Let $\Lambda$ be a lattice in $\mathcal H=Z\oplus Z^{\perp}$ with $\Lambda\cap Z$ and
+$\Lambda\cap Z^{\perp}$ of full rank. Then $\pr_Z(\Lambda)/(\Lambda\cap Z)\cong
+\Lambda/(\Lambda\cap Z\oplus\Lambda\cap Z^{\perp})\cong\pr_{Z^{\perp}}(\Lambda)/(\Lambda\cap Z^{\perp})$.
+\end{lemma}
+\begin{proof}
+The map $\Lambda\to\pr_Z(\Lambda)/(\Lambda\cap Z)$ is onto with kernel
+$\Lambda\cap Z\oplus\Lambda\cap Z^{\perp}$; symmetrically for $Z^{\perp}$.
+\end{proof}
+The Lean notion \lean{ClearsProjection} bounds the $l$-part of this group for $Z$ the space of
+lifts inside the integral forms orthogonal to the false lifts. In terms of degrees, the
+sub-lattice $\Lambda\cap Z$ and the quotient lattice $\pr_Z\Lambda$ differ by the logarithm of the
+order of the glue group. The proof in \texttt{grh-lean} bounds that order by the length of a
+Selmer group of a twist chosen for the prime $l$ (\rpath{New/Congruences}, $34{,}811$ lines); see
+\cref{op:selmer}.
+
+\section{The main inequality}\label{sec:main}
+
+\begin{theorem}[\lab{Theorem}; main inequality, \lean{New.star_inequality}]\label{thm:main}
+Assume \cref{prop:A1} \textup{(}Theorem A\textup{)}, \cref{thm:Bfull} \textup{(}Theorem B\textup{)},
+\cref{prop:Cequiv} \textup{(}Theorem C\textup{)} and \cref{imp:sizes}. Then
+\[m\,\rem\le f\,a\,\Lb^{5}.\]
+More precisely, for the set $G$ of Theorem B, $W=W_G$, $n=\dim W\ge(1-4/b^{2})d$:
+\begin{equation}\label{eq:sandwich}
+-\tfrac12\bigl(n\,(\hmain-m\,\rem+\loss)+20\,d\log(1+2b^{2})\,\eu\bigr)\ \le\ \cdeg(W)\ \le\
+-\tfrac d2\,(\hmain-3\loss).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The left inequality is \cref{prop:A1} with $\#G\,d_{\mathrm{ram}}\le5d\log(1+2b^{2})$; the right
+one is \cref{prop:Cequiv}. Hence, with $\pi=10\log(1+2b^{2})\eu$,
+\[d\,(\hmain-3\loss)\le n\,\hmain-n\,m\,\rem+n\loss+2d\pi .\]
+Since $n\le d$ and $\hmain+\loss\ge0$, $n(\hmain+\loss)\le d(\hmain+\loss)$: the terms $d\,\hmain$
+cancel, and $n\,m\,\rem\le d\,(4\loss+2\pi)$. If $\rem\le0$ there is nothing to prove. Otherwise
+$n\ge d/2>0$ gives $m\,\rem\le8\loss+4\pi=f\,a\,\Lb^{3}\bigl(8\Lb+40\log(1+2b^{2})\bigr)\le
+f\,a\,\Lb^{5}$, because $\log(1+2b^{2})\le2\Lb+2$ and $88\Lb+80\le\Lb^{2}$ for $\Lb\ge128$.
+\end{proof}
+
+\Cref{eq:sandwich} is a comparison of two bounds for one degree: the certified degree of the span $W$ of the
+sections is bounded from below by minus their logarithmic size and the index they cost, and from
+above because $W$ is a sub-lattice of nearly full rank of a lattice that has no such sub-lattice
+of small covolume. Under \cref{hyp:D} the middle term can be replaced by
+$\ndeg(\overline{F\cap W})$ on the left (\cref{prop:dict}). On the right this replacement is not
+proved: \cref{prop:C1} bounds the degree of the whole lattice $F^{\theta}$, and by
+\cref{rem:supmean} an upper bound for $\cdeg(W)$ does not bound $\ndeg(\overline{F\cap W})$. An
+upper bound for $\ndeg(\overline{F\cap W})$, $W\ne V$, would follow from \cref{prop:C1} and
+Fischer's inequality if the auxiliary forms $z_i$ lay in $V_K$ and the scalars
+$\gamma(\theta_l)$ in $K$; neither was checked. It is part of \cref{op:D}.
+
+\begin{proposition}[\lab{Theorem}; the reason for the cancellation]\label{prop:rung}
+For a prime $p$ and $e\ge1$ put, with $w_{p,e}(y,\sigma)=(y/p^{e}-\kappa([-p^{e}]\sigma))_{+}$,
+\begin{align*}
+A(p,e)&=2m\,\varepsilon_p[e\in I_p]\Bigl(\sum_{\tau\in\Phi_a}w_{p,e}(a,\tau)+k\sum_\sigma
+w_{p,e}(\kappa_\sigma,\sigma)\Bigr),\\
+C(p,e)&=2mk\,\varepsilon_p[e\in I_p]\sum_\sigma w_{p,e}(\kappa_\sigma,\sigma),
+\end{align*}
+the coefficients of $\log p$ at the rung $p^{e}$ in $2\deg D_v$ \textup{(}the vanishing used in
+Theorem A\textup{)} and in the finite part $mk\sum_\sigma\sfin(\kappa_\sigma,\sigma)$ of $\hmain$
+\textup{(}the valuation attained in Theorem C, \cref{imp:sharp}\textup{)}. Then
+\[A(p,e)-C(p,e)=m\,(1-\chi_K(p^{e}))\sum_{\tau\in\Phi_a}w_{p,e}(a,\tau),\]
+which is the term $\nu=p^{e}$, divided by $\log p$, of $m\sum_{\tau\in\Phi_a}\sfin(a,\tau)$.
+\end{proposition}
+\begin{proof}
+$2\varepsilon_p[e\in I_p]=1-\chi_K(p^{e})$ in the three cases $p$ split, inert, $p=d$.
+\end{proof}
+\begin{identity}[exact]\label{id:rung}
+Script \rpath{checks/check_04_rungs.py}: four model systems of places ($d=7,23,31,7$;
+$f=8,32,16,96$), all $200$ rungs $p^{e}\le a$, exact rationals: no failure. The check confirms
+the algebra only; $C(p,e)\ne0$ at $1$, $2$, $0$, $1$ rungs of the four models.
+\end{identity}
+
+So the number $\hmain$ occurs on both sides of \eqref{eq:sandwich} for one reason: it is the
+height (archimedean size $\sum\sinf(\kappa_\sigma)$ minus valuation $\sum\sfin(\kappa_\sigma,
+\sigma)$, times $mk$) of the jets of order $\kappa_\sigma$ of theta functions at CM points, and
+\texttt{grh-lean} knows this height from both sides: Theorem~A uses the upper bound for the size
+and the lower bound for the valuation of the sections, Theorem~C uses the attainment
+(\cref{imp:sharp}) inside the determinant. The archimedean parts agree by the Galois law, the
+finite parts agree rung by rung (\cref{prop:rung}). What does not cancel is the part of the
+vanishing that belongs to the rows of length $a$ at the $a$-places: it is present in the
+sections only, and it is the prime sum $m\sum_{\Phi_a}\sfin(a,\tau)$ whose excess over its
+expected value is $m\,\rem$. In the terms of an earlier note of the author: the same jets' height
+is read on the kernel side and on the $L$-value side; here each side is a named degree.
+A direct formula for the middle term of \eqref{eq:sandwich} is \cref{op:H}.
+
+\begin{proposition}[the degree identity, Bost's slope inequality, and an obstruction]%
+\label{prop:obstruction}
+\textup{(a)} \lab{Theorem} under \cref{hyp:D} and \textup{(D3)}. For an isomorphism
+$\phi\colon E_K\to F_K$ of the generic fibres of hermitian bundles of the same rank,
+$\widehat\deg E=\widehat\deg F+h(\det\phi)$, where $h(\det\phi)=\sum_v\log\norm{\det\phi}_v$ over all
+places. Applied to $\phi\colon\OO_K^{d}\to F^{\theta}$, $e_i\mapsto w_i$, with the terms bounded as in
+the list below, this gives the inequality of \cref{thm:Cprime} in the mean form. Without
+\cref{hyp:D} and \textup{(D3)} there is no bundle $F^{\theta}$ (in \texttt{grh-lean} the twist may
+depend on $\iota$ and not only on $l$), and the statement is \cref{thm:Cprime} itself.
+\textup{(a$'$)} \lab{Analogy}. Bost's slope inequality \cite{Bost96,Bost01} says: for an injective
+$\phi\colon E_K\to F_K$, $\hat\mu_{\max}(E)\le\hat\mu_{\max}(F)+h(\phi)$ with $h(\phi)$ the sum of
+the logarithms of the operator norms, and in filtered form $\widehat\deg E\le\sum_i\rk(E^{i}/E^{i+1})
+\bigl(\hat\mu_{\max}(G^{i})+h(\phi^{i})\bigr)$. The identity in \textup{(a)} is the rank-one case on
+$\det$, with equality; no maximal slope, no filtration and no operator norm occurs in
+\texttt{grh-lean}. The analogy breaks at \textup{(b)} and \textup{(c)}.
+\textup{(b)} \lab{Theorem}. The published inequality in operator-norm form,
+$\widehat\deg E\le\widehat\deg F+d\,h(\phi)$ for equal ranks, is not sufficient: the bound for
+$\log\norm{z_i}$ is $x_1^{2}b^{2}$, and $\hmain\le25\,mkfb\Lb$
+\textup{(}\lean{directionAmount_mem_Icc}\textup{)} is smaller.
+\textup{(c)} \lab{Theorem} for abstract twisted lattices; \lab{Open} for the lattice of target
+forms (\cref{op:mumax}). For every integer $N\ge2$ there is a twisted lattice over $\Q$ on
+$V=\C^{2}$ that satisfies \cref{hyp:D} and \textup{(D3)}, has $Z(1)/Z(\theta)=1$ (so
+$b_{\mathrm{vol}}=0$ and $\widehat\deg F^{\theta}=0$) and contains a vector $y\in F^{\theta}$ with
+$\norm y^{2}=N^{-2}$: the line $\Z y$ has degree $\log N$. So the data that enter
+\cref{thm:Cprime} bound $\widehat\deg F^{\theta}$ and give no bound for the maximal slope of
+$F^{\theta}$.
+\textup{(d)} In the arrangement of \cref{thm:Cfull}, Theorem B has to give nearly full rank: each
+missing dimension costs $b_{\mathrm{short}}+b_{\mathrm{denom}}\le2x_1^{2}b^{2}+b$ against a budget
+of $b$ per dimension, which forces $n'/d\le4/b^{2}$. A bound for maximal slopes would remove this
+constraint; none is known (\cref{op:mumax}).
+\end{proposition}
+\begin{proof}
+(a) is the definition of the degree of $\det F$ through the section $\det\phi$ and the product
+formula; the proof of \cref{prop:C1} is this computation. Term by term, with
+$0=\widehat\deg\OO^{d}=\ndeg F^{\theta}+h(\det\phi)/[K:\Q]$:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}p{0.33\linewidth}Xp{0.2\linewidth}@{}}
+\toprule
+term of the identity&bound used&source\\
+\midrule
+$\ndeg F^{\theta}$&$\le\frac12 b_{\mathrm{vol}}$ (less the discriminants)&\cref{prop:C1}\\
+archimedean part of $h(\det\phi)$: the mean over $\sigma$ of $\frac12\log\det h_\sigma(w)$&
+$\le\frac12(c+n'b_{\mathrm{short}})$; a supremum bounds a mean&Fischer, Hadamard\\
+finite part of $h(\det\phi)$: minus the mean of $\log[F^{\theta}_P:\OO w]$&$\le\delta+\frac12n'
+b_{\mathrm{denom}}$; a supremum over the places above $l$ bounds a mean&index; $\gamma z_i$
+integral\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Twice the sum is $0\le c+2\delta+n'(b_{\mathrm{short}}+b_{\mathrm{denom}})+b_{\mathrm{vol}}$. The
+factor $2$ on $\delta$: $c$ and the $b$'s are logarithms of Gram determinants (squared covolumes)
+and $\delta$ is the logarithm of an index. The constant $3$ of Theorem~C is $1+1+1$: $\loss$ from
+the $m$ single lifts (\cref{imp:C}(ii)), $b\le\loss$ from the scalar $q(\theta)^{-d}$
+(\cref{imp:C}(iv)), $b\le\loss$ from the completion. The constant $4/b^{2}$ is $2/b^{2}+2/b^{2}$ on
+the side of Theorem~B ($16\varepsilon$ with $\varepsilon=1/(8b^{2})$, and the restriction to
+ramified forms) and is what the completion can pay on the side of Theorem~C
+($4(2x_1^{2}+b^{-1})\le b$).
+(a$'$): the statement of the slope inequality was checked against a published survey and
+lecture notes (see the bibliography); it is quoted, not used. (b), (d) are the stated computations;
+(d) is the arithmetic in the proof of \cref{thm:Cfull}.
+(c) Let $\mathcal H_1=\mathcal H_\theta=\C^{2}$ with the standard inner product and coordinates
+($G=1$), $\Theta_1=1$, $\Theta_\theta=\operatorname{diag}(N,N^{-1})$,
+$\Lambda_{\theta,\iota}=\OO_\iota^{2}$, the twist $\theta$ allowed at every prime and the twist $1$ at
+none. The axiom of \cref{def:twisted} holds because $\iota(\bar x)$ is integral for
+$x\in\OO_{\bar\iota}$. Then $Z(\theta)=N^{2}N^{-2}=1=Z(1)$, $F=F^{\theta}=N^{-1}\Z\oplus N\Z$ with the
+standard metric, of degree $0$ and slopes $\pm\log N$, and $y=e_1/N$. Script
+\rpath{checks/referee_R1_maxslope.py} evaluates the example; with $z=Ne_2$ the inequality of
+\cref{thm:Cprime} for $(y,z)$ is an equality.
+\end{proof}
+
+\begin{analogy}[Stepanov's method, after Bombieri \cite{Bombieri}]\label{an:stepanov}
+The head note of \rpath{MainInequality.lean} cites Bombieri's exposition. The correspondence of
+roles is:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}p{0.36\linewidth}Xp{0.14\linewidth}@{}}
+\toprule
+Stepanov--Bombieri (curve over $\mathbb F_q$)&\texttt{grh-lean}&status\\
+\midrule
+rational points $Q\ne P$&primes $p<x_1$ not split in $K$&roles\\
+the auxiliary function $f$&the lift $\Pi_\gamma\varphi$ of a short integral form&roles\\
+$f$ vanishes to order $p^{\mu}$ at each point, by Frobenius&$\Pi_\gamma\varphi\in F(-D^{\flat})$;
+source: a Frobenius congruence for theta functions at supersingular primes (\cref{imp:frob})&
+roles\\
+total vanishing $p^{\mu}(N-1)$&$\deg D_v$, a weighted count of non-split prime powers
+(\cref{imp:degree})&exact\\
+pole order&$\Arch$ (\cref{imp:degree}(v))&roles\\
+zeros $\le$ poles: a principal divisor has degree $0$&\eqref{eq:sandwich}: the comparison is with
+the degree of a lattice, which is not $0$ and needs Theorem C&breaks\\
+$f\ne0$ by a dimension count&no form is selected; a basis is used, and Theorem B supplies its
+rank&breaks\\
+one-sided bound for $N$&one-sided bound $m\,\rem\le f a\Lb^{5}$&same type\\
+\bottomrule
+\end{tabularx}
+\end{center}
+It is an identity only in the row ``total vanishing'' and in
+$m\,\rem=2\deg D_v-(\Arch-\hmain)$ (\cref{imp:degree}(iii)).
+\end{analogy}
+
+\section{The last step}\label{sec:last}
+
+The passage from \cref{thm:main} to the zeros is written out and compiled in Lean in
+\cite{geov2}; this section records it and adds the reading of the prime sum as a degree.
+
+\emph{The prime sum as an arithmetic degree.} By \cref{imp:degree},
+\[m\,\rem=2\deg D_v-(\Arch-\hmain),\qquad
+\Arch-\hmain=m\,\#\Phi_a\,\smain+mk\sum_\sigma\sfin(\kappa_\sigma,\sigma),\]
+so the quantity bounded from above by the main inequality is twice the degree of the divisor of
+guaranteed vanishing (the total order of vanishing of the sections along the non-split primes),
+less an explicit amount: the expected value $m\,\#\Phi_a\,\smain$ of the long rows and the column
+part $mk\sum_\sigma\sfin(\kappa_\sigma,\sigma)$ of the vanishing, which is a sum over primes and not
+an archimedean constant. The main inequality is an upper bound for the vanishing, as in
+Stepanov's method (zeros against poles). (An earlier version of this paragraph had the opposite
+sign; the figures of \cref{id:divisor} decide it: for $d=7$, $2\deg D_v-(\Arch-\hmain)=
+2718.23-36579.69+34303.13=441.67=m\,\rem$; script \rpath{checks/referee_R2_sign.py}.) By \cref{prop:rung} its long-row part is
+\[m\sum_{\tau\in\Phi_a}\sfin(a,\tau)=m\sum_{\tau\in\Phi_a}\sum_{\nu\le a}\Lambda(\nu)(1-\chi_K(\nu))
+\Bigl(\frac a\nu-\kappa([-\nu]\tau)\Bigr)_{+},\]
+a sum of ramps over the rungs $\nu=p^{e}$; this is the ramp response of the ladder of
+\cite{geov2}, exactly.
+
+\emph{From the remainder to the one-sided bound.} \lean{Data.totalRemainder_eq}
+(\cite{geov2}, Proposition ``remainder identity'', proved there):
+$\rem=a\bigl(\#\Phi_b\,(R_{q_0}(x)-R_{q_0}(x_1))+\#\Phi_a\,R_1(x_1)\bigr)$, where
+$R_q(y)=\sum_{n\le y,\ n\equiv1\,(q)}\Lambda(n)(1-\chi_K(n))(1/n-1/y)-\log y/\varphi(q)-c_q$. With
+\cref{thm:main}, $f=\#\Phi_a\varphi(q_0)$ and $\#\Phi_a\le\#\Phi_b\Lb$ this gives
+$R_{q_0}(x)\le\varphi(q_0)\Lb^{6}/m+\abs{R_{q_0}(x_1)}+\Lb\abs{R_1(x_1)}$
+(\lean{Data.primeRemainder_le}); with the existence of data at every large $x$ and the prime
+number theorem at the cut-off $x_1$: $R_{q_0}(y)\le y^{-1/2+\varepsilon}$ for all large $y$
+(\cite{geov2}, Theorem ``one-sided bound''; \lean{eventually_primeRemainder_le_rpow}).
+
+\emph{The Landau step.} The weights $\Lambda(n)(1-\chi_K(n))$ are non-negative, so the one-sided
+bound makes the Mellin transform of the remainder holomorphic up to the abscissa $1/2$, by
+Landau's theorem \cite{Landau1905} in the form of the two-rail criterion of \cite{geov2}; its
+poles are zeros of the functions $L(s,\psi)$ and $L(s,\psi\chi_K)$, $\psi$ modulo $q_0$, and the
+twisted ones are removed by a choice of the prime $d$ (\cite{geov2}, Theorem ``one-sided
+criterion''; \lean{New.LFunction_ne_zero_of_primeRemainder_le}).
+
+\emph{What is machine-checked.} The whole passage of this section: the main theorem of \cite{geov2}
+(``reduction'') derives the conclusion from eight Imports J1 to J8 (Theorems A(a), A(b), B, C;
+existence of data; the prime number theorem for $R_{d,q}$; the choice of the prime; ten lemmas on
+the data) and three classical facts, and its Lean counterpart was compiled against
+\texttt{grh-lean}. Sections \ref{sec:dict} to \ref{sec:main} of the present manuscript are not
+formalised. The Lean package of \cite{geov2} was not rebuilt for this manuscript; its compilation
+is reported from \cite{geov2}.
+
+\section{The end-to-end statement}\label{sec:E}
+
+\begin{theorem}[\lab{Theorem}, conditional on the Imports]\label{thm:E}
+Assume the Imports of \cref{tab:imports}. Then for every $N\ge1$, every Dirichlet character
+$\chi$ modulo $N$ and every $s\in\C$ with $\Re s>1/2$, $\chi$ not principal or $s\ne1$:
+$L(s,\chi)\ne0$.
+\end{theorem}
+\begin{proof}
+Imports G-A give J1 and, by \cref{lem:certcalc}(iii), J2 of \cite{geov2}. Imports G-B give J3 by
+\cref{thm:Bfull}. Imports G-C and G-S give J4 by \cref{thm:Cfull}. With J5 to J8 and C1 to C3 the
+main theorem of \cite{geov2} gives the conclusion. Alternatively, \cref{thm:main} gives the main
+inequality directly from \cref{prop:A1,thm:Bfull,prop:Cequiv}, and \cref{sec:last} continues.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}p{0.07\linewidth}Xp{0.2\linewidth}@{}}
+\toprule
+&Import (geometric form; Lean declarations)&class\\
+\midrule
+G-A&sections of norm$^{2}$ at most $e^{H+2\deg D^{\flat}}$ in $F(-D^{\flat})$ up to index
+$2d_{\mathrm{ram}}\eu$ per translate (\cref{prop:Asec}): \lean{span_short_integralRamified_eq_top},
+\lean{indexLe_of_mem_image_normalizedPoincare}&Lean only; restatement equivalent, proved here\\
+G-B&the orbit of the Poincar\'e map is a nearly tight frame (\cref{imp:B,prop:sharp}):
+\lean{isNearIsometry_e0_comp_scaledPoincare}, \lean{sum_hilbertSchmidtNorm_scaledPoincare_sq_le},
+\lean{targetDim_le_card_mul_besselDegree_mul_mass}, \lean{targetDim_pos},
+\lean{le_finrank_ramifiedSourceForms}, \lean{f_div_N_sub_one_le},
+\lean{comap_scaledPoincare_eq_comap_goodPoincare}, \lean{range_normalizedPoincare}; the setting
+\cref{imp:B}(v)&Lean only; they imply Theorem B, proved here (\cref{thm:Bfull}); the frame form is
+a consequence of them and is not the Import (\cref{rem:framedir})\\
+G-C&non-vanishing and the heights of the determinants (\cref{imp:C}):
+\lean{injective_lift_targetLattice}, \lean{exists_hasSmallRatios_heightLe_liftDeterminant_div},
+\lean{exists_chainDeterminant_pos_and_div_chainDeterminant_one_eq},
+\lean{heightLe_inv_rpow_mul_prod_quotientRatio}, \lean{exists_span_isAuxiliaryForm_eq_top},
+\lean{heightLe_inv_rpow_mul_prod_turnRatio}&Lean only; they imply Theorem C, proved here; the
+degree form of C is equivalent\\
+G-S&sizes (\cref{imp:sizes}): \lean{le_of_hasLogBound}, \lean{mainAmount_nonneg}; that the target
+forms are a twisted lattice (\lean{targetLattice})&Lean only\\
+J5&existence of data at every large $x$: \lean{New.eventually_exists_data}&Lean only\\
+J6&prime number theorem for $R_{d,q}$ with error $(\log y)^{-B}$:
+\lean{New.eventually_abs_primeRemainder_le}&published: the prime number theorem in arithmetic
+progressions with the classical error term \cite[Ch.~20, 22]{Davenport}; the deduction for
+$R_{d,q}$ is Lean only\\
+J7&choice of the prime $d$: \lean{New.exists_entireL_quadTwist_ne_zero}&Lean only (library)\\
+J8&ten lemmas on the data, listed in \cite{geov2}&Lean only\\
+C1--C3&Dirichlet $L$-functions; $L(1,\chi)\ne0$; Chebyshev's bound&published
+\cite[Ch.~1, 4, 7, 9]{Davenport}\\
+\midrule
+used&product formula; Hadamard's and Fischer's inequalities; Cauchy--Schwarz;
+&published; proofs or references in the text\\
+\bottomrule
+\end{tabularx}
+\caption{The Imports of \cref{thm:E}. G-A, G-B, G-C and G-S name $19$ declarations of
+\texttt{grh-lean} ($2+8+6+3$). Used in addition and not named in the table: the setting of
+\cref{imp:B}(v) (four declarations), the identifications \lean{normSqAt_targetLattice},
+\lean{volume_targetLattice}, \lean{mem_integralVectors_targetLattice}, the definition
+\lean{IsAuxiliaryForm}, and the field \lean{HasSmallRatios.coprime}. ``Lean only'' means: the statement was compared with the Lean file, its proof
+is that of the development, and no published proof is known to the author.}\label{tab:imports}
+\end{table}
+
+Compared with \cite{geov2}, the Imports J3 and J4 (Theorems B and C as stated in Lean) are
+replaced by the lower statements G-B and G-C from which they are proved here, and J1, J2 are kept
+with an equivalent geometric reading. No Import was removed without a proof: the list is longer
+and each item is closer to one analytic or arithmetic fact.
+
+\section{Measured reach}\label{sec:reach}
+
+Counts are by \rpath{scripts/reach_final.py} (log alongside), on the Lean text of
+\rpath{src/New}: $191{,}998$ lines, $9{,}220$ declarations by this script. A declaration runs
+from its docstring to the next declaration. Three classes:
+\emph{replaced}: the statement is proved in this manuscript, or in \cite{geov2}, from named lower
+Imports and classical facts; \emph{reorganised}: the statement is restated in geometric form and
+its relation to the Lean statement (equivalent, implied, implying) is proved here, while its Lean
+proof stays an Import; \emph{described}: named by a dictionary entry only.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+class&declarations&lines&share of lines\\
+\midrule
+replaced, earlier manuscripts (last step; prime-sum identities), recounted&38&864&$0.45\%$\\
+replaced, new: heights and product formula ($11$), twisted lattices and \cref{thm:Cprime} ($21$),
+Theorem C and the height of $Z(1)/Z(\theta)$ ($4$), Theorem B from the frame inputs ($26$)&62&
+1{,}009&$0.53\%$\\
+\textbf{replaced, total}&100&1{,}873&$0.98\%$\\
+\textbf{reorganised} (definitions of the dictionary; G-A, G-B, G-C as stated)&44&501&$0.26\%$\\
+replaced and reorganised&144&2{,}374&$1.24\%$\\
+\midrule
+described: Theorem A (\rpath{Derivatives}, \rpath{UpperBound})&2{,}572&47{,}709&$24.8\%$\\
+described: Theorem B (\rpath{Spanning})&2{,}815&59{,}251&$30.9\%$\\
+described: Theorem C (\rpath{Determinant}, \rpath{OneLift}, \rpath{Congruences})&3{,}118&73{,}841&
+$38.5\%$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\emph{Against the earlier figures.} The earlier manuscripts report $0.42\%$ (the last step:
+$26$ declarations, $816$ lines by whole files) to $0.55\%$ (with the sub-ladder identities: $38$
+declarations, $1{,}058$ lines). The same $38$ declarations are $864$ lines by the present rule. On
+the same rule the replaced part goes from $0.45\%$ to $0.98\%$, and with the reorganised
+statements to $1.24\%$.
+
+\emph{Where the counted lines lie} (recount of the internal check, same script).
+Of the $1{,}873$ replaced lines, $1{,}137$ are in \rpath{New/Reduction} and \rpath{New/Main.lean}
+(the combination and the last step) and $736$ are inside the three blocks: $241$ from the earlier
+manuscripts (prime-sum identities in \rpath{UpperBound/Size} and \rpath{Derivatives/Divisibility}),
+$389$ new in \rpath{Spanning/SecondMoment} (the abstract frame lemmas and the derivation of
+Theorem~B), $106$ new in \rpath{Determinant/Twist/LongForms.lean} (the derivation of Theorem~C).
+That is $0.41\%$ of the blocks ($0.27\%$ new). Of the $501$ reorganised lines, $241$ are inside the
+blocks ($0.13\%$). Every counted declaration is in the file that states or assembles a theorem;
+none is inside the analytic or arithmetic proofs. The denominator $191{,}998$ is \rpath{src/New};
+with the library \rpath{src/Lib} ($285{,}088$ lines), on which those proofs depend, the replaced
+share is $0.39\%$ and the replaced and reorganised share $0.50\%$ of $477{,}086$ lines.
+
+\emph{What the count does and does not say.} (1) Replaced means that a proof is on these pages;
+it does not mean that the development can do without the declaration, and nothing here is
+formalised. (2) The hand proofs are not shorter than the Lean proofs in any strong sense: the
+Lean proofs of \cref{thm:Cprime,thm:Cfull,thm:main,thm:spread,thm:greedy} are already $50$ to $75$
+lines each. In Lean nothing is saved. (3) The three described blocks, $180{,}801$ lines
+($94.2\%$), are reached at the level of statements only: they prove the $19$ named declarations of
+G-A, G-B, G-C, G-S. Within them, statements were given an exact standard form with a local
+formula (\cref{ssec:local,ssec:Bdict,imp:sharp}) for about $5{,}700$ lines of Theorem~A and
+$1{,}900$ lines of Theorem~C; no proof there is replaced. (These two figures and the figure in (4)
+are estimates by folder; \rpath{reach_final.py} does not produce them and the internal check did
+not recount them.) (4) By citation, at most $1{,}534$ lines
+(the one-curve formal group statements, for inert $p\ge5$) have a published counterpart
+\cite{BK,Katz}; this was not counted as replaced, because the published statements do not cover
+$p=d$, $p=3$ and the normal form used.
+
+\section{What stays arithmetic}\label{sec:open}
+
+The geometric form isolates the statements that are not consequences of the product formula and
+of linear algebra. Each is stated as a problem whose solution would shorten the argument, with a
+test that can be run without the development.
+
+\begin{open}[uniform Selmer bounds; replaces up to $34{,}811$ lines]\label{op:selmer}
+For every prime $l$ find, by an argument that does not construct Galois representations place by
+place, a twist $\theta_l$ of modulus prime to $l$ such that the glue group of \cref{lem:glue}, for
+the lifts inside the integral forms on $U(W_j)$, has $l$-length at most $\beta_l\dim Z\cdot
+r/\log l$ with $\sum_l\beta_l\le\eu/(mk)$. Known main conjectures for CM fields do not apply, for
+four independent reasons: rank up to $r\approx x^{5}$; the primes that do not split in $K$, which
+carry the main term, are not ordinary; the primes $l\le r$ and the ramified primes; uniformity in
+the degree $2f$ of $E$. \emph{Test}: for $K=\Q(\sqrt{-7})$, a definite $U(2)\supset U(1)$ of small
+level and $l\in\{3,5\}$, compute the glue group of the theta lifts in the lattice of integral
+algebraic modular forms, with and without a twist of $l$-power order, and compare with the class
+group side. If the twisted glue group is not smaller, the mechanism is misread.
+\end{open}
+
+\begin{open}[the second moment; replaces up to $21{,}765$ lines]\label{op:moment}
+Prove that the open-cell term of the Bessel relative trace formula on $U(r)$, at principal level
+at two primes and discrete series weight with a large gap, has $\ell^{2}$ mass at most
+$(1+o(1))\,d_S^{2}/(\deg\cdot\mathrm{mass})$, uniformly in the rank, by equidistribution of
+integral points on the variety of frames with given Gram matrix. By \cref{prop:sharp} the constant
+$1$ is forced. Alternatively, prove the operator-norm bound
+$\mathcal F\le(1+o(1))(d_S/d)$ on the target, which implies the conclusion of \cref{thm:spread}
+without \textup{(H2)}. \emph{Test}: for a definite unitary group of rank $3$ and a level of size
+$\le50$, compute the frame operator of the orbit of one Bessel--Poincar\'e map and the relative
+variance of its eigenvalues on the target; compare with $9b^{-4}+10b^{-4}$ for the corresponding
+weight. The linear-algebra side of the test is \cref{id:frame}.
+\end{open}
+
+\begin{open}[the height of the jet map; would join the local inputs of A and C]\label{op:H}
+Prove as one theorem of Arakelov geometry that the height of the jet map of order $\kappa$ of the
+theta bundle of degree $M$ at the CM point, from the lattice of standard data to the Weyl
+lattice, equals $\hdir$ up to $O(fN^{3}\log)$ per lift, with local terms: $\tfrac12\sinf$ at the
+complex places, $0$ at split primes, $-s_p\log p$ at non-split primes. Theorem~A uses the upper
+bound and Theorem~C the attainment; they are proved separately in the development. Obstruction:
+arithmetic Riemann--Roch and the slope formula for $H^{0}(A,L^{n})$ \cite{Bost96} give the sum
+over a full filtration, not one weight place by place. \emph{Tests}: (i) the closed form
+$\lceil\gamma_pn\rceil-1$ of \cref{id:katz}(ii), to be proved for inert $p$ and tested at $p=d$;
+(ii) the two-place clip $(y/p^{e}-\kappa)_{+}$ in a CM field of degree $4$, on Taylor coefficients
+of a theta product, which was checked so far on the exponent formula only.
+\end{open}
+
+\begin{open}[descent]\label{op:D}
+Prove \cref{hyp:D} and \textup{(D3)} for the lattice of target forms: a number field and global
+lattices behind \lean{integralVectors}, and a family $\theta$ that depends on the prime $l$ only.
+It is needed only to replace certified degrees by Arakelov degrees. \emph{Test}: for the smallest
+data for which the target can be computed, check that the values of integral forms at class
+representatives generate a lattice over the ring of integers of one number field.
+\end{open}
+
+\begin{open}[maximal slopes]\label{op:mumax}
+Find a bound for the maximal slope of $F^{\theta}$, or a comparison of the forms of two twists on
+sub-quotients. By \cref{prop:obstruction}(c), (d) this is what would allow Theorem~B to be
+weakened from the share $1-4/b^{2}$ to a positive proportion, and with it the constant
+$1+O(b^{-4})$ in \cref{op:moment}. \emph{Test}: in the toy lattices of \cref{id:defect}, compute
+the successive slopes of $F^{\theta}$ and compare them with the bound that the spanning families
+give for the minimal slope.
+\end{open}
+
+\begin{open}[the determinant of the chain through local integrals; up to $12{,}194$ lines]%
+\label{op:doubling}
+Prove \cref{imp:C}\textup{(iii)} from the fact that the Hecke parameters of a theta lift are those
+of the source together with a string of $t$ characters, by computing the local doubling integrals
+for the tame data of the development; whether the constant of the exchange identity is a
+normalising factor of an intertwining operator is part of this problem. No reference computes
+these integrals. \emph{Test}: for $m=2$ and rank one, compare numerically the ratio
+$Z(\vartheta)Z_1(1)Z_2(1)/(Z(1)Z_1(\vartheta)Z_2(\vartheta))$ with the product of $t$ ratios of
+Hecke $L$-values.
+\end{open}
+
+Two points are not open but negative. The $q$-expansion principle does not apply: the groups are
+definite and the forms are functions on finite class sets. The works of Gross--Zagier type are
+not relevant: all $L$-values in the argument are critical values away from the centre, and no
+derivative and no cycle occurs.
+
+\section{Referee changes}\label{sec:refchanges}
+
+An internal adversarial check (2 December 2026; report \rpath{REFEREE.md}) compared every
+statement with the Lean files, rederived the proofs and reran the scripts. No error was found in
+the proofs of \cref{lem:P,lem:hfin,prop:dict,prop:C1,prop:defect,thm:Cprime,thm:Cfull,thm:spread,%
+thm:greedy,thm:Bfull,thm:main}, and the statements of the Imports agree with the Lean text up to
+the hypotheses now added. The following was changed.
+\begin{enumerate}[label=(R\arabic*),leftmargin=2.6em]
+\item \emph{Sign.} $m\,\rem=2\deg D_v-(\Arch-\hmain)$; the earlier text had
+$\Arch-\hmain-2\deg D_v$ and ``minus twice the degree'' (\cref{sec:last,an:stepanov}).
+$\Arch-\hmain$ is not an archimedean constant.
+\item \emph{Bost.} The upper bound is the degree identity for an isomorphism, conditional on
+\cref{hyp:D} and \textup{(D3)}; it is not ``the equal-rank case of the slope inequality''. The
+relation to the slope inequality is now an \lab{Analogy}; \cref{prop:obstruction} carries one label
+for each part and a term-by-term table. The word ``slopes'' was removed from the title.
+\item \emph{Theorem B, direction.} ``The frame form implies the Lean statement'' was false as
+written; see \cref{rem:framedir}. The Import is \cref{imp:B}, not the frame form.
+\item \emph{Sharpness.} ``No reformulation can afford to lose a constant'' was replaced by
+\cref{rem:sharpscope}, which proves the statement for a stated class of arguments.
+\item \emph{Maximal slopes.} The example of \cref{prop:obstruction}(c) compared two metrics on a
+line and did not exhibit a lattice; a complete example was supplied. The statement is a theorem
+for abstract twisted lattices and open for the target lattice.
+\item \emph{Arakelov form of the upper bound} for a proper subspace: was asserted in one sentence,
+is not proved, and is now listed as open (after \cref{thm:main}).
+\item \emph{Defect.} \Cref{prop:defect} is the defect for the lattice of one twist, not of the
+inequality of \texttt{grh-lean} (\cref{rem:defectscope}).
+\item \emph{Theorem A.} $D^{\flat}$ is neither explicit nor effective (\cref{rem:Dflat}); the section
+form is a change of normalisation.
+\item \emph{Imports.} Hypotheses added in \cref{imp:degree}(i), \cref{imp:sharp}, \cref{imp:sizes};
+the setting \cref{imp:B}(v); the count of named declarations is $19$, with further declarations
+used implicitly (caption of \cref{tab:imports}).
+\item \emph{Labels.} Verdict (6) of \cref{sec:results} is an identity with an Import reading, not a
+theorem on the cause of the cancellation.
+\item \emph{Reach.} The counts were reproduced exactly. Added: where the lines lie, and the share
+with the library in the denominator (\cref{sec:reach}).
+\end{enumerate}
+\emph{Not checked by the internal review:} the proofs of all Imports; the working notes
+\rpath{01-slopes.md} to \rpath{04-theorem-C.md} (note 01 still has the sign of (R1));
+the Lean package of \cite{geov2}; the content of \cite{BK}, \cite{Katz}, \cite{Colmez}; the
+figures $5{,}700$, $1{,}900$, $1{,}534$ of \cref{sec:reach}; the four reasons given in
+\cref{op:selmer}; the dictionary of \cref{ssec:Bdict} beyond the existence of the named
+declarations; \cref{hyp:D} for any actual data.
+
+\section*{Checks}
+All scripts are in \rpath{scripts} and \rpath{checks}; they were run again on
+2~December 2026 under an $8$~GB memory cap, one process each, and passed:
+\rpath{slope_toy.py} (\cref{id:defect}), \rpath{degree_of_divisor.py} (\cref{id:divisor}),
+\rpath{a02_formal_group_checks.py}, \rpath{check_04_katz_rate.py} (\cref{id:katz}),
+\rpath{a02_period_product_formula.py} (\cref{id:period}; log of the first run),
+\rpath{b03_frame_toy.py} (\cref{id:frame}; random data, the figures vary with the run),
+\rpath{check_04_rungs.py} (\cref{id:rung}), \rpath{reach_final.py} (\cref{sec:reach}). The internal
+check reran all of them (the period script included) with the same results, the random frame
+model up to the variation stated, and added \rpath{checks/referee_R1_maxslope.py} and
+\rpath{checks/referee_R2_sign.py}.
+
+\section*{Related expositions}\addcontentsline{toc}{section}{Related expositions}\label{sec:related}
+
+This section was added for the public release of 3~December 2026. The list below is the one
+printed in the other documents of the repository of this manuscript (the reduction \cite{geov2},
+the two reader's editions of \texttt{grh-lean} and the nucleus paper), in its state of
+2~December 2026; it is reproduced without change. In it, ``the first release of this document''
+means the first release of those documents, 30~November 2026; the present manuscript was first
+released on 3~December 2026, after every text of group~(a). The list was not taken again for
+this manuscript.
+
+\input{related}
+
+\medskip\noindent\textbf{What the present manuscript is, relative to these.} The texts above
+that follow \texttt{grh-lean} retell its argument in the language of analytic number theory and
+automorphic forms. The present manuscript restates the top layers of the same argument
+(Theorems A, B, C and the inequality that combines them) in the language of hermitian lattices
+and their degrees, and proves the restated steps from named lower declarations. It shortens no
+proof: measured on the Lean text, $0.98\%$ of the lines of the argument are proved by hand here
+and in the two earlier manuscripts, $1.24\%$ with the restatements, and $0.41\%$ of the three
+blocks that prove Theorems A, B, C (\cref{sec:reach,sec:refchanges}). It was prepared by an AI
+system under the author's direction and checked by a second AI pass (file \rpath{REFEREE.md}),
+and no person has checked it.
+
+\begin{thebibliography}{99}
+\bibitem{BK} K.~Bannai, S.~Kobayashi, Algebraic theta functions and $p$-adic interpolation of
+Eisenstein--Kronecker numbers, arXiv:math/0610163. Section~4 (explicit calculation for the
+supersingular case) read by the author; the internal check confirmed that the section exists and
+did not re-read the exponent $p/(p^{2}-1)$ there.
+\bibitem{Bombieri} E.~Bombieri, Counting points on curves over finite fields (d'apr\`es
+S.~A.~Stepanov), S\'eminaire Bourbaki 430 (1973). Cited in the Lean head note; the argument is
+quoted from memory.
+\bibitem{Bost96} J.-B.~Bost, P\'eriodes et isog\'enies des vari\'et\'es ab\'eliennes sur les corps
+de nombres, S\'eminaire Bourbaki 795, Ast\'erisque 237 (1996); Intrinsic heights of stable
+varieties and abelian varieties, Duke Math. J. 82 (1996). Bibliographic data from memory. The
+statement of the slope inequality quoted in \cref{prop:obstruction}(a$'$) was checked in the
+internal review against J.-B.~Bost, Evaluation maps, slopes, and algebraicity criteria, Proc.
+ICM 2006, and lecture notes ``Slopes'' (H.~Hao, Berkeley; found by a search, year not verified);
+the Bourbaki text itself was not opened.
+\bibitem{Bost01} J.-B.~Bost, Algebraic leaves of algebraic foliations over number fields, Publ.
+Math. IH\'ES 93 (2001), 161--221. Existence and venue verified; cited in the Lean head note.
+\bibitem{Colmez} P.~Colmez, P\'eriodes des vari\'et\'es ab\'eliennes \`a multiplication complexe,
+Ann. of Math. 138 (1993). From memory.
+\bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer, 2000.
+\bibitem{geov2} J.~Gomila, \emph{The twin ladder: a geometric reduction of the Riemann Hypothesis
+for Dirichlet $L$-functions to stated theorems of \texttt{grh-lean} (after Alp\"oge)}, version 2,
+with a Lean package; released in the folder \texttt{geometric-v2/} beside the folder of this
+document. Not refereed.
+\bibitem{grhlean} L.~Sernau and colleagues (Anthropic), with Claude, after L.~Alp\"oge,
+\texttt{grh-lean}, readable edition, repository \texttt{lsernau/grh-lean}, commit
+\texttt{72fead10}, folder \texttt{grh/}.
+\bibitem{Katz} N.~Katz, Divisibilities, congruences and Cartier duality, J. Fac. Sci. Univ. Tokyo
+28 (1981), 667--678. Bibliographic record verified; content not read.
+\bibitem{Landau1905} E.~Landau, \"Uber einen Satz von Tschebyschef, Math. Ann. 61 (1905), 527--550.
+\bibitem{readers} J.~Gomila, \emph{Reader's edition of \texttt{grh-lean}: the argument}
+(the $386$-page text, formerly called the short edition; first version 26~November 2026,
+version~2 of 1~December 2026); released in the folder \texttt{short-proof/} beside the folder of
+this document.
+\end{thebibliography}
+
+\end{document}

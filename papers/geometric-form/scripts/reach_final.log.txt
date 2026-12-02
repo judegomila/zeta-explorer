@@ -1,0 +1,51 @@
+src/New: 191998 lines (wc convention), 9220 declarations
+
+== REPLACED, earlier papers (geometric-v2 Table 'replaced' and SUB_LADDER_SCOPE), recounted by this script
+   Reduction/MainInequality.lean                          1 decl    75 lines
+   Reduction/OneSidedBound.lean                           9 decl   233 lines
+   Reduction/Zeros/Criterion.lean                         1 decl    61 lines
+   Main.lean                                              2 decl    40 lines
+   Reduction/PrimeSums.lean                               7 decl    84 lines
+   Reduction/Zeros/PrimeError.lean                        6 decl   130 lines
+   UpperBound/Size/Estimates.lean                         7 decl   111 lines
+   UpperBound/Size/ArchimedeanSize.lean                   3 decl    73 lines
+   Derivatives/Divisibility/Count.lean                    2 decl    57 lines
+   total: 38 declarations, 864 lines = 0.450% of src/New lines, 0.412% of declarations
+
+== REPLACED, new in this manuscript (statements proved in Sections 2-5)
+   Reduction/Lattices/Heights.lean                       11 decl   150 lines
+   Reduction/Lattices/TwistedLattice.lean                21 decl   295 lines
+   Determinant/Twist/LongForms.lean                       4 decl   106 lines
+   Reduction/ShortAndEnough.lean                          4 decl    69 lines
+   Spanning/SecondMoment/FewTranslates.lean              19 decl   325 lines
+   Spanning/SecondMoment/PositiveType.lean                1 decl    10 lines
+   Spanning/SecondMoment/SpanningTheorem.lean             2 decl    54 lines
+   total: 62 declarations, 1009 lines = 0.526% of src/New lines, 0.672% of declarations
+
+REPLACED, union: 100 declarations, 1873 lines = 0.976% of src/New lines, 1.085% of declarations
+
+== REORGANISED (restated, relation to the Lean statement proved; Lean proof still imported)
+   Reduction/Lattices/Heights.lean                        2 decl    17 lines
+   Reduction/Lattices/TwistedLattice.lean                12 decl    78 lines
+   Reduction/IntegralTargetForms.lean                     5 decl    57 lines
+   Reduction/ShortAndEnough.lean                          6 decl    93 lines
+   Spanning/SecondMoment/FewTranslates.lean               2 decl    21 lines
+   Spanning/SecondMoment/SpanningTheorem.lean             4 decl    67 lines
+   UpperBound/Size/ShortColumns.lean                      2 decl    18 lines
+   Determinant/Twist/LongForms.lean                       4 decl    89 lines
+   Determinant/Chain/NormOfChain.lean                     2 decl    35 lines
+   Determinant/Twist/FitTwists.lean                       1 decl    11 lines
+   Reduction/PrimeSums.lean                               4 decl    15 lines
+   total: 44 declarations, 501 lines = 0.261% of src/New lines, 0.477% of declarations
+
+== blocks whose only role is to prove the reorganised imports (DESCRIBED; no credit)
+   Theorem A: New/Derivatives + New/UpperBound                     47709 lines  2572 decl  24.8%
+   Theorem B: New/Spanning                                         59251 lines  2815 decl  30.9%
+   Theorem C: New/Determinant + New/OneLift + New/Congruences      73841 lines  3118 decl  38.5%
+   New/Appendix                                                     4979 lines   264 decl  2.6%
+   New/Reduction                                                    6153 lines   449 decl  3.2%
+
+SUMMARY
+   REPLACED   earlier 38/864 (0.45%), new 62/1009 (0.53%), union 100/1873 (0.98%)
+   REORGANISED 44 declarations, 501 lines (0.26%)
+   REPLACED + REORGANISED 144 declarations, 2374 lines (1.24%)

@@ -1,0 +1,12 @@
+   eps_iso=0.0000 eps_mom=0.0108  max over stable W of [tr(pr_W F) - s sqrt(alpha(1+eps))] = -0.3236 (<=0 required)
+[generic] n=240 d0=200 s=60: eps=0.0108  identity relerr=7.8e-16  dev=0.1947<=3eps s^2/d0=0.5841:True  rank=200>= (trF)^2/trF^2=197.9  CS slack(max avg - s sqrt(alpha(1+eps)))=0.000  spread slack(max)=-30.97  greedy t=3 span=180 target=165.4  bound on t=23.0
+   eps_iso=0.0000 eps_mom=0.0065  max over stable W of [tr(pr_W F) - s sqrt(alpha(1+eps))] = -0.3268 (<=0 required)
+[generic] n=360 d0=300 s=100: eps=0.0065  identity relerr=4.2e-16  dev=0.2182<=3eps s^2/d0=0.6547:True  rank=300>= (trF)^2/trF^2=298.0  CS slack(max avg - s sqrt(alpha(1+eps)))=0.000  spread slack(max)=-50.98  greedy t=3 span=300 target=268.6  bound on t=24.4
+   eps_iso=0.0000 eps_mom=0.0038  max over stable W of [tr(pr_W F) - s sqrt(alpha(1+eps))] = -0.3769 (<=0 required)
+[generic] n=1200 d0=1000 s=200: eps=0.0038  identity relerr=1.8e-16  dev=0.1509<=3eps s^2/d0=0.4527:True  rank=1000>= (trF)^2/trF^2=996.2  CS slack(max avg - s sqrt(alpha(1+eps)))=0.000  spread slack(max)=-101.13  greedy t=5 span=1000 target=939.6  bound on t=47.6
+   eps_iso=0.0233 eps_mom=0.0075  max over stable W of [tr(pr_W F) - s sqrt(alpha(1+eps))] = -1.9493 (<=0 required)
+[isometry defect] n=1200 d0=1000 s=200: eps=0.0233  identity relerr=3.5e-16  dev=0.1518<=3eps s^2/d0=2.7976:True  rank=1000>= (trF)^2/trF^2=996.2  CS slack(max avg - s sqrt(alpha(1+eps)))=0.000  spread slack(max)=-106.99  greedy t=4 span=800 target=627.0  bound on t=24.8
+   eps_iso=0.0000 eps_mom=0.0445  max over stable W of [tr(pr_W F) - s sqrt(alpha(1+eps))] = -0.4284 (<=0 required)
+[small source] n=600 d0=500 s=20: eps=0.0445  identity relerr=1.2e-15  dev=0.0356<=3eps s^2/d0=0.1068:True  rank=500>= (trF)^2/trF^2=478.7  CS slack(max avg - s sqrt(alpha(1+eps)))=0.000  spread slack(max)=-11.33  greedy t=8 span=160 target=144.1  bound on t=83.8
+   eps_iso=0.0000 eps_mom=1.0107  max over stable W of [tr(pr_W F) - s sqrt(alpha(1+eps))] = -0.1609 (<=0 required)
+[concentrated on half the frequencies: hypothesis (5) fails] n=240 d0=200 s=60: eps=1.0107  identity relerr=3.9e-16  dev=18.1933<=3eps s^2/d0=54.5800:True  rank=100>= (trF)^2/trF^2=99.5  CS slack(max avg - s sqrt(alpha(1+eps)))=-1000000000.000  spread slack(max)=-1000000000.00  greedy t=0 span=0 target=-3034.4  bound on t=nan

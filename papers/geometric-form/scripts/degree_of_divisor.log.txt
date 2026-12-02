@@ -1,0 +1,21 @@
+D1   d=7 q1=24 f=8 #Phi_a=2 #Phi_b=2: primeSum = sum_p 2 s_p log p, coefficientwise (5 pairs) exact  ok
+D2   d=7 q1=24 f=8 #Phi_a=2 #Phi_b=2: 2 deg Dv = m sum s_fin(a,tau) + m k sum s_fin(kappa,tau), coefficientwise exact  ok
+D4   d=7 q1=24 f=8 #Phi_a=2 #Phi_b=2: h_main - m rem = Arch - 2 deg Dv                      0.0  ok
+       Arch = 36579.69215  2 deg Dv = 2718.233375  h_main = 34303.12665  m rem = 441.6678729  (Arch - 2 deg Dv)/2 = 16930.72939
+       Dv = 3460/9[3] + 318[5] + 495/7[7] + 810/13[13] + 630/19[19] + 270/31[31] + ...  (6 primes)
+D1   d=23 q1=120 f=32 #Phi_a=8 #Phi_b=4: primeSum = sum_p 2 s_p log p, coefficientwise (5 pairs) exact  ok
+D2   d=23 q1=120 f=32 #Phi_a=8 #Phi_b=4: 2 deg Dv = m sum s_fin(a,tau) + m k sum s_fin(kappa,tau), coefficientwise exact  ok
+D4   d=23 q1=120 f=32 #Phi_a=8 #Phi_b=4: h_main - m rem = Arch - 2 deg Dv                   7.5e-37  ok
+       Arch = 46920.52165  2 deg Dv = 3667.266967  h_main = 43633.98043  m rem = 380.7257511  (Arch - 2 deg Dv)/2 = 21626.62734
+       Dv = 880/3[5] + 5680/21[7] + 5360/33[11] + 1720/51[17] + 3280/57[19] + 1480/69[23] + ...  (9 primes)
+D1   d=31 q1=48 f=16 #Phi_a=2 #Phi_b=2: primeSum = sum_p 2 s_p log p, coefficientwise (5 pairs) exact  ok
+D2   d=31 q1=48 f=16 #Phi_a=2 #Phi_b=2: 2 deg Dv = m sum s_fin(a,tau) + m k sum s_fin(kappa,tau), coefficientwise exact  ok
+D4   d=31 q1=48 f=16 #Phi_a=2 #Phi_b=2: h_main - m rem = Arch - 2 deg Dv                    7.5e-37  ok
+       Arch = 51323.52145  2 deg Dv = 3302.541389  h_main = 48215.77634  m rem = 194.7962756  (Arch - 2 deg Dv)/2 = 24010.49003
+       Dv = 28544/45[3] + 7488/55[11] + 7104/65[13] + 5184/115[23] + 4032/145[29] + 1824/155[31] + ...  (8 primes)
+D3   d=7 y=3000 kappa=30: ladder sum = 2 deg(sum_p s_p [p]); 15 primes; value 9152.41666649 exact  ok
+D3   d=23 y=20000 kappa=7: ladder sum = 2 deg(sum_p s_p [p]); 213 primes; value 119287.239492 exact  ok
+D3   d=31 y=517 kappa=517: ladder sum = 2 deg(sum_p s_p [p]); 0 primes; value 0.0           exact  ok
+D3   d=7 y=100000 kappa=1: ladder sum = 2 deg(sum_p s_p [p]); 4814 primes; value 995145.073284 exact  ok
+
+13 checks, 0 failed

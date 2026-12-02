@@ -1,0 +1,13 @@
+CHECK K  (v = v_p(c_n);  lower = gamma n - s_p(n)/(p-1);  upper = gamma n)
+  p= 3 inert gamma=3/8  n<= 90: violations=0  max(gamma n - v)=1.000  v(c_90)/90=0.3667 vs gamma=0.3750
+  p= 5 inert gamma=5/24  n<= 90: violations=0  max(gamma n - v)=1.000  v(c_90)/90=0.2000 vs gamma=0.2083
+  p=13 inert gamma=13/168  n<= 90: violations=0  max(gamma n - v)=0.964  v(c_90)/90=0.0667 vs gamma=0.0774
+  p=11 split gamma=0  n<= 90: violations=0  max(gamma n - v)=0.000  v(c_90)/90=0.0000 vs gamma=0.0000
+  p=23 split gamma=0  n<= 90: violations=0  max(gamma n - v)=0.000  v(c_90)/90=0.0000 vs gamma=0.0000
+  K passed
+CHECK G  (inert p; n = p+1 mod p^2-1; e_n = v_p(c_n) + (n-p-1)/(p^2-1) + 1)
+  p=3: n=4:e=0(S) n=12:e=0(S) n=20:e=1(-) n=28:e=0(S) n=36:e=0(S) n=44:e=2(-) n=52:e=2(-) n=60:e=1(-) n=68:e=2(-) n=76:e=2(-) n=84:e=0(S) n=92:e=1(-) n=100:e=1(-) n=108:e=0(S) n=116:e=2(-) n=124:e=2(-)
+  p=5: n=6:e=0(S) n=30:e=0(S) n=54:e=1(-) n=78:e=1(-) n=102:e=1(-) n=126:e=0(S)
+  p=13: n=14:e=0(S)
+  G passed
+unit coefficient [z^(p-1)] P: {3: 0, 5: 0, 13: 0}

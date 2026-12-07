@@ -271,8 +271,8 @@ so the variance is $C_a(0)=4V(a)$, with $V(a)=\tfrac12\sum\Lambda(n)^2n^{-1-2a}$
 $4V=7.1828,\,1.6104,\,0.3210$ for $a=\tfrac14,\tfrac12,1$. For $a\le\tfrac12$ the series for $\tilde\tau_a$ does
 not converge absolutely, and the status of the limit $C_a(0)=4V(a)$ is that of
 Proposition~\ref{prop:lim-var}: \THM\ for $a\ge\tfrac12$; for $0<a<\tfrac12$ \THM\ under the hypothesis that $\zeta$ has no zero with real part above $\tfrac12+a-\delta$ for some $\delta>0$, hence for every $a>0$ under RH; values in finite windows \NUM. The windows of Table~\ref{tab:heavy-tau} are of the last
-kind. The behaviour of $V(a)$ as $a\to0$ and its rounding at finite height are in
-Section~\ref{sec:lim-rail}. The relative fluctuation is therefore
+kind. The behaviour of $V(a)$ as $a\to0$ and the form of the variance at finite height,
+\eqref{eq:lim-finite}, are in Section~\ref{sec:lim-rail}. The relative fluctuation is therefore
 \begin{equation}\label{eq:relfluct}
 \frac{\mathrm{sd}(\tau_a)}{\langle\tau_a\rangle}\approx\frac{2\sqrt{V(a)}}{\log(t/2\pi)}
 =\frac{2a\sqrt{V(a)}}{\pi}\cdot\frac1{\kappa}.
@@ -282,12 +282,12 @@ Section~\ref{sec:lim-rail}. The relative fluctuation is therefore
 \centering\footnotesize
 \begin{tabular}{rrrrrrrrrr}
 \toprule
-$t_0$ & $W$ & $a$ & $\kappa$ & $\langle\tau_a\rangle$ & sd$(\tau_a)$ & sd/mean & $2\sqrt V$/mean & truncated & half width\\
+$t_0$ & $W$ & $a$ & $\kappa$ & $\langle\tau_a\rangle$ & sd$(\tau_a)$ & sd/mean & $2\sqrt V$/mean & \eqref{eq:lim-finite} & half width\\
 \midrule
-$10^{2}$ & 200 & 0.25 & 0.275 & 3.4154 & 2.4532 & 0.7183 & 0.7847 & 0.7142 & 0.284\\
-$10^{2}$ & 200 & 0.5 & 0.551 & 3.4137 & 1.2565 & 0.3681 & 0.3717 & 0.3674 & 0.464\\
-$10^{2}$ & 200 & 1.0 & 1.101 & 3.4137 & 0.5663 & 0.1659 & 0.1660 & 0.1660 & 0.803\\
-$10^{4}$ & 2000 & 0.25 & 0.594 & 7.4678 & 2.6537 & 0.3554 & 0.3589 & 0.3542 & 0.239\\
+$10^{2}$ & 200 & 0.25 & 0.275 & 3.4154 & 2.4532 & 0.7183 & 0.7847 & 0.7184 & 0.284\\
+$10^{2}$ & 200 & 0.5 & 0.551 & 3.4137 & 1.2565 & 0.3681 & 0.3717 & 0.3677 & 0.464\\
+$10^{2}$ & 200 & 1.0 & 1.101 & 3.4137 & 0.5663 & 0.1659 & 0.1660 & 0.1659 & 0.803\\
+$10^{4}$ & 2000 & 0.25 & 0.594 & 7.4678 & 2.6537 & 0.3554 & 0.3589 & 0.3551 & 0.239\\
 $10^{4}$ & 2000 & 0.5 & 1.189 & 7.4675 & 1.2689 & 0.1699 & 0.1699 & 0.1699 & 0.446\\
 $10^{4}$ & 2000 & 1.0 & 2.377 & 7.4671 & 0.5665 & 0.0759 & 0.0759 & 0.0759 & 0.802\\
 $10^{6}$ & 2000 & 0.25 & 0.953 & 11.9770 & 2.6778 & 0.2236 & 0.2238 & 0.2235 & 0.232\\
@@ -296,10 +296,10 @@ $10^{6}$ & 2000 & 1.0 & 3.813 & 11.9779 & 0.5663 & 0.0473 & 0.0473 & 0.0473 & 0.
 $10^{8}$ & 2000 & 0.25 & 1.320 & 16.5814 & 2.6767 & 0.1614 & 0.1616 & 0.1616 & 0.231\\
 $10^{8}$ & 2000 & 0.5 & 2.639 & 16.5820 & 1.2689 & 0.0765 & 0.0765 & 0.0765 & 0.445\\
 $10^{8}$ & 2000 & 1.0 & 5.278 & 16.5825 & 0.5663 & 0.0341 & 0.0342 & 0.0342 & 0.801\\
-$10^{10}$ & 1000 & 0.25 & 1.686 & 21.1856 & 2.6795 & 0.1265 & 0.1265 & 0.1264 & 0.229\\
+$10^{10}$ & 1000 & 0.25 & 1.686 & 21.1856 & 2.6795 & 0.1265 & 0.1265 & 0.1265 & 0.229\\
 $10^{10}$ & 1000 & 0.5 & 3.372 & 21.1861 & 1.2682 & 0.0599 & 0.0599 & 0.0599 & 0.447\\
 $10^{10}$ & 1000 & 1.0 & 6.744 & 21.1868 & 0.5668 & 0.0268 & 0.0267 & 0.0267 & 0.802\\
-$10^{12}$ & 200 & 0.25 & 2.053 & 25.8018 & 2.6967 & 0.1045 & 0.1039 & 0.1038 & 0.229\\
+$10^{12}$ & 200 & 0.25 & 2.053 & 25.8018 & 2.6967 & 0.1045 & 0.1039 & 0.1039 & 0.229\\
 $10^{12}$ & 200 & 0.5 & 4.105 & 25.7988 & 1.2707 & 0.0493 & 0.0492 & 0.0492 & 0.444\\
 $10^{12}$ & 200 & 1.0 & 8.210 & 25.7959 & 0.5665 & 0.0220 & 0.0220 & 0.0220 & 0.805\\
 \bottomrule
@@ -308,8 +308,12 @@ $10^{12}$ & 200 & 1.0 & 8.210 & 25.7959 & 0.5665 & 0.0220 & 0.0220 & 0.0220 & 0.
 evaluated at the window midpoint $t_0+W/2$: for $t_0=10^4$, $W=2000$ that is $t=11\,000$, where
 $\kappa=1.1885$ at $a=\tfrac12$ (at $t=10^4$ itself $\kappa=1.1734$; Table~\ref{tab:lim-var} uses the window
 $[10^4,10^4+400]$ and has $1.1765$). ``$2\sqrt V$/mean'':
-\eqref{eq:relfluct} with the measured mean. ``Truncated'': diagonal prime sum cut at $n\le t/2\pi$ plus the term
-$(L/a)(t/2\pi)^{-2a}$ (heuristic). Half width: half width at half maximum of the measured autocorrelation of
+\eqref{eq:relfluct} with the measured mean. Ninth column: square root of the right-hand side
+of~\eqref{eq:lim-finite}, with the power averaged over the window, over the measured mean (conjectural; outside
+the stated range of the formula for $a\ge\tfrac14$; at $a=\tfrac12$ the correction to $4V$ is $-2\pi/t$, at $a=1$
+it is below $3\times10^{-4}$ of $4V$). Until 6 December 2026 this column held the heuristic ``diagonal prime sum cut at $n\le t/2\pi$
+plus $(L/a)(t/2\pi)^{-2a}$''; six entries changed ($0.7142$, $0.3674$, $0.1660$, $0.3542$, $0.1264$, $0.1038$
+before). Half width: half width at half maximum of the measured autocorrelation of
 $\tilde\tau_a$; the prime sum~\eqref{eq:tau-fluct} gives $0.230,\,0.446,\,0.802$ for $a=\tfrac14,\tfrac12,1$.}
 \label{tab:heavy-tau}
 \end{table}
@@ -317,9 +321,12 @@ $\tilde\tau_a$; the prime sum~\eqref{eq:tau-fluct} gives $0.230,\,0.446,\,0.802$
 \NUM\ (Table~\ref{tab:heavy-tau}; $\tau_a$ computed with Arb at 80 bits on grids of step 0.05, ball radii below
 $10^{-21}$; windows as in the table; 27 values checked against an independent \texttt{mpmath} evaluation to $4\times10^{-15}$). The
 measured relative fluctuation agrees with~\eqref{eq:relfluct} within $0.2\,\%$ for $a\ge\tfrac12$ at every
-height from $10^4$, and for $a=\tfrac14$ once the diagonal sum is cut at $n\le t/2\pi$ and the term
-$(L/a)(t/2\pi)^{-2a}$, $L=\log(t/2\pi)$, is added (a heuristic of the type of~\cite{Berry88,BogomolnyKeating},
-not a theorem). The relative fluctuation falls like $1/\log t$. \emph{Falsifier}: a window at larger height
+height from $10^4$, and for $a=\tfrac14$ once the finite-height term of~\eqref{eq:lim-finite} is included (within
+$0.15\,\%$ from $10^2$ to $10^{10}$; $0.6\,\%$ in the window of 200 units at $10^{12}$). That term is a formula
+of the literature that follows from the ratios conjecture~\cite{ConreySnaith07,BogomolnyKeating}, not a theorem;
+it replaced, on 6 December 2026, the heuristic of a prime sum cut at $n\le t/2\pi$ plus $(L/a)(t/2\pi)^{-2a}$,
+which amounts to its leading term for small $a$ and was low by up to $0.6\,\%$ in the variance on the zeros
+numbered $1\,000\,001$ to $2\,000\,000$ (Section~\ref{sec:lim-rail}). The relative fluctuation falls like $1/\log t$. \emph{Falsifier}: a window at larger height
 with a relative fluctuation differing from~\eqref{eq:relfluct} by more than the window-to-window scatter.
 
 Comparison spectrum. For the sine-kernel point process of mean density $L/2\pi$ with every point carrying a
@@ -342,7 +349,10 @@ series: half width $0.0482,\,0.0951,\,0.2302,\,0.4455,\,0.8016,\,1.198,\,1.447$ 
 $a=0.05,\,0.1,\,0.25,\,0.5,\,1,\,2,\,4$. \NUM: measured half widths $0.232,\,0.445,\,0.802$ at $t=10^6$
 for $a=\tfrac14,\tfrac12,1$ (Table~\ref{tab:heavy-tau}). So the correlation length is set by the width when
 $a\ll1/\log2$ (as in Ericson's regime, where it equals $\Gamma$; here it is $0.49\,\Gamma$ and the correlation
-function has a negative lobe, the mark of a rigid spectrum), by the prime 2 when $a\gtrsim2$, and by both in
+function has a negative lobe, the mark of a rigid spectrum; this small-$a$ form, with its zero at one width, is
+the published autocorrelation function of the time delay of the
+class~\cite{ShushinWardlaw92,LehmannEtAl95,VallejosEtAl98}, Section~\ref{sec:realdata-constants}), by the prime 2
+when $a\gtrsim2$, and by both in
 between. It does not depend on height. Unlike an Ericson correlation function, $C_a$ does not decay: it is
 almost periodic, with recurrences at multiples of $2\pi/\log2$.
 

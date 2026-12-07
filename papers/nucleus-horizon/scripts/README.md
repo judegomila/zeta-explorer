@@ -4,23 +4,29 @@
 `nucleus-horizon-twin-ladder.pdf` (and of the standalone copy of Section 14, `From_Nucleus_To_Horizon.pdf`).
 `data/` holds the result files they wrote. Both are organised by section of the paper. `sNN_name` is Section NN of the 106-page and 108-page versions
 (versions 1 and 2; 29 November and 1 December 2026). In the draft of 1 December 2026 three sections were inserted after Section 14,
-and in the draft of 2 December 2026 a fourth after them; the text of the draft of 2 December 2026 is version 3 of the paper (3 December 2026, 145 pages);
-their directories are named after their source files (`sec_l_forces`, `sec_m_surface`, `sec_n_hawking`,
-`sec_o_syk_open`), and the directories `s15_limiting`, `s16_fluid`, `s17_strings` were not renamed:
+and in the draft of 2 December 2026 a fourth after them; the text of the draft of 2 December 2026 is version 3 of the paper (3 December 2026, 145 pages).
+In the drafts of 6 and 7 December 2026 a fifth section was inserted after them; the text of the draft of 7 December 2026 is version 4 of the paper (7 December 2026; 164 pages, one more than the draft because of the paragraph on version 4 in Section 1.6).
+Their directories are named after their source files (`sec_l_forces`, `sec_m_surface`, `sec_n_hawking`,
+`sec_o_syk_open`, `sec_p_real_data`), and the directories `s15_limiting`, `s16_fluid`, `s17_strings` were not renamed:
 
-| directory | section in the 106- and 108-page versions | section in the draft of 1 December 2026 (134 pages) | section in version 3 (the draft of 2 December 2026, 145 pages) |
-|---|---|---|---|
-| `s02_model_checks` .. `s14_path` | 2 .. 14 | 2 .. 14 | 2 .. 14 |
-| `sec_l_forces` | - | 15 (forces in the nucleus, strings, and the ladder) | 15 |
-| `sec_m_surface` | - | 16 (surface tension) | 16 |
-| `sec_n_hawking` | - | 17 (Hawking radiation, the interior, and black-hole statistics) | 17 |
-| `sec_o_syk_open` | - | - | 18 (one open channel in the SYK model against the two-rail system) |
-| `s15_limiting` | 15 | 18 | 19 |
-| `s16_fluid` | 16 | 19 | 20 |
-| `s17_strings` | 17 | 20 | 21 |
+| directory | section in the 106- and 108-page versions | section in the draft of 1 December 2026 (134 pages) | section in version 3 (the draft of 2 December 2026, 145 pages) | section in version 4 (the drafts of 6 and 7 December 2026, 155 and 163 pages; released with 164) |
+|---|---|---|---|---|
+| `s02_model_checks` .. `s14_path` | 2 .. 14 | 2 .. 14 | 2 .. 14 | 2 .. 14 |
+| `sec_l_forces` | - | 15 (forces in the nucleus, strings, and the ladder) | 15 | 15 |
+| `sec_m_surface` | - | 16 (surface tension) | 16 | 16 |
+| `sec_n_hawking` | - | 17 (Hawking radiation, the interior, and black-hole statistics) | 17 | 17 |
+| `sec_o_syk_open` | - | - | 18 (one open channel in the SYK model against the two-rail system) | 18 |
+| `sec_p_real_data` | - | - | - | 19 (a search for predictions in experimental data) |
+| `s15_limiting` | 15 | 18 | 19 | 20 |
+| `s16_fluid` | 16 | 19 | 20 | 21 |
+| `s17_strings` | 17 | 20 | 21 | 22 |
 
 Section, table and figure numbers quoted below under the headings of 1 December 2026 are those of that draft; in the
-draft of 2 December 2026 (version 3) the tables after Table 29 and the figures after Figure 14 moved by four and by two.
+draft of 2 December 2026 (version 3) the tables after Table 29 and the figures after Figure 14 moved by four and by two, and in
+the draft of 6 December 2026 the tables after Table 33 moved by two more (no figure was added). In the draft of
+7 December 2026 (version 4) Section 19 was revised: it has two more tables (35 and 36; the variance table is 37 and
+the later tables moved by two), four figures (17 to 20; the later figures moved by four) and one more numbered
+equation (85; the corrected variance formula is (87)).
 
 Public copy of version 3 (3 December 2026). Of the four `sec_*` directories the public copy holds the scripts and
 the result files, with these exceptions: the run logs (`*.log`, 18 files) are not stored; the eleven extracts of
@@ -29,6 +35,10 @@ below; SHA-256 values in `data/PUBLIC_INPUTS.sha256`); `data/sec_o_syk_open/zeta
 (regenerated in 8 s by `zeta_side.py`; listed in `data/OMITTED_FILES.txt`). The two arrays
 `data/sec_o_syk_open/one_syk30.npz` and `one_syk32.npz` (0.4 MB together) are stored, because regenerating them
 needs a graphics processor with 85 GB of memory.
+
+Public copy of version 4 (7 December 2026). `sec_p_real_data` holds 51 scripts and `data/sec_p_real_data` two
+result files. No third-party data set of Section 19 is stored (the list, with sources, is under Section 19 below),
+and no output of the scripts of the three studies is stored.
 
 Nothing here tests the Riemann Hypothesis; all zeta computations are inside the verified range of zeros.
 
@@ -216,6 +226,13 @@ agrees with the stored `out/casimir_check.json` to 19 digits (the check itself i
 | `variance.py [out.json]` | `variance.json` | Tables 21 and 22 | 10 s |
 | `meanvalue.py out.json h Tmax sigma ...`, `delay_small_a.py t0 W out.json a ...`, `show.py` | `meanvalue_*.json`, `delay_*.json` | Section 15.3 | minutes |
 
+Corrected on 6 December 2026: the entry `truncated form` of `delay_*.json` (prime sum cut at t/2pi plus
+(L/a)(t/2pi)^(-2a)) is no longer the sixth column of the table of variances in short windows. That column is now
+the finite-height formula 4V(a) - C(a) <(t/2pi)^(-2a)>, written by `sec_p_real_data/finite_height_tables.py`
+from the same stored measurements. The same holds for `pred_rel_truncated` of
+`data/s13_heavy/timedelay_stats.json` (`s13_heavy/analyse.py`, `make_tables.py`) and the ninth column of the
+time-delay table of Section 13. The old scripts and outputs are kept unchanged as the record of the earlier form.
+
 ### Section 16 (the fluid and the horizon): `s16_fluid`
 
 | script | output | produces | time |
@@ -380,6 +397,111 @@ No script was run again.
 
 Sections 8, 9, 10 and Appendix C contain no computation of their own.
 
+### Section 19 of the draft of 6 December 2026 (a search for predictions in experimental data): `sec_p_real_data`
+
+Added on 6 December 2026. The first two scripts were written for the paper on that day: they recompute the
+comparison behind the corrected finite-height variance formula (equation (86), Section 20.3 of that draft). The
+directory `study/` holds the scripts of the study of 6 December 2026 as written (its pre-registrations, test
+reports, referee report and idea files are a working note of the author, not published); they
+were not rerun for the paper and their outputs are not stored. Nothing here is evidence for or against the
+Riemann Hypothesis; the zeros used are in the numerically verified range.
+
+| script | output | produces | time |
+|---|---|---|---|
+| `variance_zeros.py <zeros6[.gz]> [<zeros3>]` | `data/sec_p_real_data/variance_zeros.json` | variance of the time delay at a = 0.05, 0.1, 0.25 (and the identity rows a = 1/2, 1) from pair sums on zeros 1,000,001 to 2,000,000, 200,001 to 400,000, 50,001 to 100,000 and on the block at the 10^12-th zero, against the earlier form, the corrected form and the sine-kernel term; 4V(a) by two methods; the coefficient C(a) and both forms of the arithmetic factor (Table 35; the numbers of the correction in Section 20.3) | about 1 min |
+| `finite_height_tables.py` | `data/sec_p_real_data/finite_height_tables.json` | the corrected formula on the stored windows of the earlier tables: sixth column of Table 37, ninth column of Table 12, and the ratios quoted in Section 18.4 (reads `data/s15_limiting/delay_*.json`, `data/s13_heavy/timedelay_stats.json`, `data/sec_o_syk_open/zeta_side.json`) | under 1 min |
+| `study/prereg/pA_rice.py seed out.json`, `pB_comb.py <dir of Planck files> out.json [...]`, `pC_zeros.py mode out.json [...]` | not stored | numbers of the three pre-registrations: Rice constants and simulations of the class; error budget of the comb from the error columns only; predictions for the zeros | minutes |
+| `study/test1/t1_comb_pol.py <datadir> <outprefix> <nsims> <rescale 0 or 1> <seed>`, `t1_posthoc_diag.py <datadir> <outprefix>` | not stored | test 1: comb statistics on Planck 2018 TE, EE, TT with 2000 simulations (seed 20261206); post hoc diagnostics | about 55 s per run |
+| `study/test2/predict.py seed out.json`, `armB.py file.mat D_f_GHz label out.json out.npz`, `posthoc.py file.mat armB_json out.json` | not stored | test 2: constants and simulation; gates and statistic on the three `det S` files; post hoc smoothed counts | minutes |
+| `study/test3/t3_measure.py zeros6.gz a stepdiv out.json`, `t3_predict.py A B out.json`, `t3_analyze.py <dir> ...`, `t3_posthoc_cs.py <dir>`, `t3_posthoc_detrend.py <dir>`, `t3_posthoc_deriv.py zeros6.gz a out.json`, `t3_posthoc_primesum.py a A B NT dt out.json` | not stored | test 3: grid measurement of the time delay on zeros 1,000,001 to 2,000,000, predictions, analysis, and the post hoc steps (corrected coefficient, block residuals, derivative moments, prime sum on the window) | minutes each |
+| `study/referee/ref_t1.py`, `ref_t1_null.py`, `ref_t2.py`, `ref_rice.py`, `ref_t3.py`, `ref_gue_maxima.py` | not stored | the referee's recomputations (comb at fixed points and the check of the noise model; first microwave file; Rice constants; variance by pair sums; maxima of unitary-class levels with equal widths) | seconds to minutes |
+
+Input that is not stored: Odlyzko's `zeros6` (first 2,001,052 zeros, 14.4 MB compressed, sha256
+`6acacb4707c429bf368f32823a8eef0e0737b6318d3e144c78975a4986d155da` for the `.gz` file,
+https://www-users.cse.umn.edu/~odlyzko/zeta_tables/ ); the four Planck 2018 release-3 power-spectrum files (Planck
+Legacy Archive); the three `.mat` files of doi:10.13016/lxva-rkcs (1.15 GB). `zeros3` is stored
+(`data/s05_nucleus/odlyzko/`). The two scripts of the first rows need `numpy` and `mpmath` only; the scripts of
+`study/` need `scipy` as well, and take every path as an argument.
+
+Not checked: that each script of `study/` still runs from this directory (they pass a syntax check); the
+figures of the study (not used in the paper) are not stored.
+
+#### Added on 7 December 2026: the two later studies of Section 19
+
+Section 19 was revised on 7 December 2026 from two further studies of 6 December 2026. Their scripts are stored
+as written, in two directories; they were not rerun for the paper, their outputs are not stored, and the
+third-party data they read are not stored (list and fetch notes below). The four figures of Section 19
+(`figs/realdata_fig1_comb_scans.png`, `realdata_fig2_comb_replication.png`, `realdata_fig3_maxima_overlap.png`,
+`realdata_fig4_public_data.png`) are copies of figures written by `comb_sharpened/10_figures.py` (its `fig3`,
+`fig6`) and `maxima_constants/figs.py` (its `fig1`, `fig4`). In Section 19 of the draft of 7 December 2026:
+Sections 19.3 (comb), 19.4 (constants and corrections), 19.5 (public data), 19.8 (literature); Tables 35 and 36;
+Figures 17 to 20; equation (85). Nothing here is evidence for or against the Riemann Hypothesis, and nothing is a
+test of the two-rail model: the comb is a template without a physical derivation, and the maxima counts test a
+universality class.
+
+`comb_sharpened/` (15 scripts; the sharpened test of the prime-power comb template on Planck 2018, ACT DR6 and
+SPT-3G D1). The scripts take the directory above `comb_sharpened/` as their root and expect `data/` (inputs) and
+`out/` (products) beside it; `fig/` is written by the last script. They need `numpy`, `scipy`, `camb` (2.0.5 in
+the study), `astropy`, `matplotlib`, and `healpy` for `05_hm_cross.py`. Seeds: 2026120601 (Planck scans),
+2026120602 (ACT with SPT), 2026120603 (all), 2026120604 (injections).
+
+| script | produces |
+|---|---|
+| `comblib.py`, `pk_lib.py` | shared definitions: the template; data sets, whitening, projection of the nuisance directions, the comb and single-tone scans |
+| `00_camb_timing.py lmax out` | timing and convergence of CAMB |
+| `01_camb_response.py lmax_calc lmax_out w_lo w_hi dw out.npz [boost]`, `01b_merge_hybrid.py resp_planck resp_wide out` | linear response of the lensed and unlensed spectra to a log-oscillation of the primordial spectrum (every multipole to 2600; sparser sampling to 4300) |
+| `02_camb_derivs.py lmax_calc lmax_out out.npz` | fiducial spectra and derivatives with respect to the six LCDM parameters |
+| `03_scan.py <dataset> <which> <response.npz> <nsim> <seed> <outprefix>` | the scans of Table 35 with 5000 simulations each (Figure 17); the single-tone scan; the comb-specificity statistics |
+| `04_transfer_report.py resp_planck resp_wide out.json` | what survives projection, lensing and binning; overlap with the first-look shape; effective number of teeth |
+| `05_hm_cross.py rawdir out.npz` | the Planck half-mission cross spectrum in temperature (own mode-coupling code) |
+| `06a_camb_exact_comb.py out.npz s,t0,a,eps ...`, `06_injection.py ...` | exact CAMB spectra of the full comb; calibration of the specificity statistics; injection and recovery |
+| `07_prereg_sens.py ...` | sensitivities for the registration, from covariances only |
+| `08_replication.py resp_planck resp_hybrid out.json` | the fixed-point replication tests (Figure 18) |
+| `09_posthoc.py resp_planck resp_hybrid out.json` | post hoc: anatomy of the Planck polarisation fluctuation; single-tone limits |
+| `10_figures.py` | the figures and the summary tables |
+
+Order of the study: 01 (twice) and 01b, 02, 05, 03 (TT; TE+EE), 07, 03 (TT+TE+EE), 07, 08, 03 (ACT with SPT;
+all), 06a, 06, 04, 09, 10.
+
+`maxima_constants/` (13 scripts; the maxima constants with corrections, and the registered counts on public
+data). They need `numpy`, `scipy`, `matplotlib`; `room_test.py`, `d1_posthoc.py` and `em_test.py` read HDF5 files
+with `pyfive` 0.4.0, which the study kept in a `vendor/` directory beside the scripts (not stored: install the
+package, or place it there); `summary.py` and `figs.py` read `out/*.json` from the current directory.
+
+| script | produces |
+|---|---|
+| `gp_limits.py SEED OUT.json` | the large-overlap limits by FFT synthesis (0.551, 0.712, 0.872, 1.031; one cross section 0.561; group delay 0.869); the grid and noise formula |
+| `analytic.py OUT.json` | Rice values with the exact form factors; number of ports (equation (85)); width scatter; grid; smoothing |
+| `rmt_weights.py ENSEMBLE NREAL SEED OUT.json [N]` | all weighted observables on random-matrix spectra, N = 400, 300 matrices |
+| `dense_scan.py BETA NREAL SEED OUT.json` | fine scan in the overlap on circular ensembles (Figure 19) |
+| `heidelberg.py BETA NREAL SEED OUT.json` | determinant delay from the poles of the effective Hamiltonian: one and two ports; lossless many channels |
+| `zeta_check.py OUT.json ZEROS.npy ODLYZKO_DIR` | the same observables on zeros of zeta (heights 6e5 to 1e6; blocks near the 10^12-th, 10^21-st and 10^22-nd zero). Its first line says that all zeros are inside the numerically verified range; the blocks near the 10^21-st and 10^22-nd zero are above it, as the paper says |
+| `room_models.py OUT.json` | the registered table of counts on a grid (Ericson limit) and the finite-overlap factors |
+| `room_test.py FILE.h5 D1\|D2 OUT.json` | the registered room tests, part 1 (two rooms) |
+| `em_test.py E1\|E2\|E3 DATA_DIR OUT.json` | the registered tests, part 2 (two cavities, one reverberation chamber) |
+| `cuboid_posthoc.py OUT.json`, `d1_posthoc.py FILE.h5 OUT.json` | post hoc: exact modes of an ideal cuboid; power spectrum of the summed energy |
+| `summary.py`, `figs.py` | tables and figures (Figures 19 and 20 are its `fig1` and `fig4`) |
+
+Not stored from that study: 14 helper scripts that inspect or fetch remote files, the vendored copy of `pyfive`,
+the outputs, the proposal for a measurement (a working note of the author, not published).
+
+Third-party data of the two studies, NOT STORED (public; cite the sources; sizes are those of the files used):
+
+| data | source | used by |
+|---|---|---|
+| Planck 2018 `plik_lite` v22 (613 band powers, covariance, bin weights) | the public repository `planck-lite-py` (H. Prince, J. Dunkley), directory `data/`; a copy, not the official Planck Legacy Archive tarball | `pk_lib.py` (expects `data/pliklite_dl/`) |
+| ACT DR6 CMB-only band powers v1.0 (`dr6_data_cmbonly.fits`) | NASA LAMBDA archive, ACT DR6 products | `pk_lib.py` (expects `data/act_dl/v1.0/`) |
+| SPT-3G D1 "SPT-lite" band powers and covariance (`SPT3G_D1_TnE_lite_bdp.txt`, `..._cov.txt`) | public repository of the SPT-3G collaboration | `pk_lib.py` (expects `data/spt_dl/`) |
+| Planck 2018 SMICA half-mission maps and common mask | Planck Legacy Archive | `05_hm_cross.py` |
+| D1, empty cuboid room; D2, furnished classroom (HDF5; CC BY 4.0) | Technical University of Denmark, doi:10.11583/DTU.13315289 and doi:10.11583/DTU.13315286 | `room_test.py`, `d1_posthoc.py` |
+| E1, cavity with programmable metasurface; E3, quarter-bow-tie cavity, one port | Digital Repository at the University of Maryland, doi:10.13016/lqos-6auz and doi:10.13016/hozi-03g2 | `em_test.py` |
+| E2, mode-stirred reverberation chamber | NIST, doi:10.18434/mds2-4091 | `em_test.py` |
+| Odlyzko's blocks of 10^4 zeros near the 10^12-th, 10^21-st and 10^22-nd zero | https://www-users.cse.umn.edu/~odlyzko/zeta_tables/ | `zeta_check.py` |
+
+Not checked: that each script still runs from these directories (they pass a syntax check). The names `PREREG.md`,
+`THEORY.md`, `REPORT.md` and `DATA.md` in comments and printed labels of these scripts are working notes of the
+studies; they are not released, and what was taken from them is Section 19 of the paper.
+
 ## Tests of 30 November 2026
 
 After the paths were changed, the following were run from the repository copy (8 GB cap, python 3.14 with
@@ -405,6 +527,9 @@ python-flint 0.9.0) and their outputs compared with the stored files.
 
 ## Size
 
+Added for version 4 (6 and 7 December 2026): 51 scripts (0.2 MB) in `sec_p_real_data` (2 written for the paper;
+21, 15 and 13 copies of the scripts of the three studies of Section 19), 2 data files (0.03 MB) and four figures
+(0.6 MB).
 In the working copy before 1 December 2026: 175 scripts (1 MB) and 656 data files (90 MB on disk). In the public copy `data/` holds the
 small result files only (see the note at the head of this file). The largest groups, all intermediate arrays that the analysis and
 figure scripts read, are omitted from the public copy and can be regenerated with the scripts named above: `data/s03_hamiltonian/server/` (14 MB),

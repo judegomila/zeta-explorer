@@ -18,7 +18,7 @@
  * in this module is a statement about the location of zeros beyond the window
  * it samples, and a sampled window establishes nothing about RH.
  */
-import { evaluatePolar, logGamma } from './math.js';
+import { evaluatePolar, logGamma, zeta } from './math.js';
 import { RAILS_TABLE, V_EXPANSION } from './rails-data.js';
 
 const TAU=2*Math.PI,LOGPI=Math.log(Math.PI);
@@ -147,19 +147,143 @@ export function primeJitterDirect(a,N=200000){
 }
 /** L = log(t/2π). */
 export const heightLog=t=>Math.log(Math.max(t,TAU*1.0001)/TAU);
+// ---- finite-height coefficient (Conrey–Snaith; conjectural) ------------------
 /**
- * Rounding at finite height. `rounded` is (1 − e^(−2aL))/(2a²), the variance
- * for sine-kernel points of density L/2π carrying Lorentzians of half-width a;
- * `smallA` is its expansion L/a − L² for a ≪ 1/L; `infinite` is 4V(a).
+ * Status of everything in this block: CONJECTURAL. The expression is a formula
+ * of the literature (Conrey and Snaith, "Applications of the L-functions ratios
+ * conjectures", Theorem 2.5 with both shifts equal to a), derived from the
+ * ratios conjecture of Conrey, Farmer and Zirnbauer, under RH, and stated there
+ * for 1/log T ≪ a < ¼. It is evaluated here for 0 < a ≤ ½; ¼ ≤ a ≤ ½ is an
+ * extrapolation. It is not a theorem and not a result of this project.
+ *
+ *   (1/T) ∫_T^2T (2 Re ζ′/ζ(½ + a + it))² dt = 4V(a) − C(a) ⟨(t/2π)^(−2a)⟩ + lower order,
+ *   C(a) = −2 ζ(1−2a) ζ(1+2a) A(2a),   A(η) = Π_p [1 − (1 − p^(−η))² / (p−1)²].
+ *
+ * Corrected 7 December 2026: until then this module used the leading term
+ * 1/(2a²) of C(a) in place of C(a).
+ */
+export const COEFFICIENT_PRIME_LIMIT=20000;
+/** Below this thickness C(a) is summed from its expansion at a = 0. */
+export const COEFFICIENT_SERIES_LIMIT=.02;
+/**
+ * C(a) = 1/(2a²) + C₀ + C₁ a + … + C₈ a⁸ + O(a⁹), with C₀ = 4V₀; there is no 1/a term.
+ * C₁ … C₈ from scripts/build-variance-coefficient.py (mpmath; primes below 2·10⁷
+ * plus an integral tail). The coefficients alternate and grow like 2^j; the
+ * truncation error at a ≤ 0.02 is below 2·10⁻¹⁵ of C(a).
+ */
+export const C_SERIES=Object.freeze([4*V_EXPANSION.V0,9.2633855463600937,-20.160497989732068,40.89667583869158,-81.753105740429481,
+  163.33620124842238,-326.9263658656624,655.15774342431948,-1313.4581453714186]);
+/** C(a) from the same script by direct evaluation at 30 digits (primes below 2·10⁷ plus tail), 15 digits kept. */
+export const C_REFERENCE=Object.freeze([[.002,124996.872144312],[.005,19996.8995158339],[.01,4996.94435575798],[.02,1247.03121596436],
+  [.03,552.670052265405],[.05,197.271113416622],[.1,47.6125138074017],[.15,20.1179955228007],[.25,6.33550475036115],[.4,1.91206145077426],[.5,1]]);
+
+let primeCache=null;
+function primesBelow(limit){
+  if(primeCache&&primeCache.limit===limit)return primeCache;
+  const sieve=new Uint8Array(limit+1),p=[],lp=[];
+  for(let n=2;n<=limit;n++){if(sieve[n])continue;p.push(n);lp.push(Math.log(n));for(let q=n*n;q<=limit;q+=n)sieve[q]=1;}
+  return primeCache={limit,p:Float64Array.from(p),lp:Float64Array.from(lp)};
+}
+/** Exponential integral E₁(x) = ∫_x^∞ e^(−u)/u du for x ≥ 1 (continued fraction, modified Lentz). */
+export function expIntegralE1(x){
+  if(!(x>=1))return NaN;
+  let b=x+1,c=1e300,d=1/b,h=d;
+  for(let i=1;i<200;i++){
+    const an=-i*i;b+=2;d=1/(an*d+b);c=b+an/c;const del=c*d;h*=del;
+    if(Math.abs(del-1)<1e-16)break;
+  }
+  return h*Math.exp(-x);
+}
+/**
+ * Estimate of the part of log A(η) carried by the primes above P,
+ *   Σ_{p>P} log(1 − (1−p^(−η))²/(p−1)²) ≈ −[E₁(ℓ) − 2E₁((1+η)ℓ) + E₁((1+2η)ℓ)],  ℓ = log P,
+ * from the prime number theorem. Bound, for every η ≥ 0: the exact tail lies
+ * between −1.01/(P−1) and 0 for P ≥ 100, since each term is at most 1/(p−1)² in
+ * absolute value and Σ_{n>P} 1/(n−1)² < 1/(P−1).
+ */
+export function arithmeticFactorTail(eta,limit=COEFFICIENT_PRIME_LIMIT){
+  if(!(eta>0))return 0;
+  const l=Math.log(limit);return -(expIntegralE1(l)-2*expIntegralE1((1+eta)*l)+expIntegralE1((1+2*eta)*l));
+}
+/**
+ * A(η) = Π_p [1 − (1 − p^(−η))²/(p−1)²] for η ≥ 0: the primes up to `limit`
+ * multiplied out, times exp of the tail estimate. With the default limit the
+ * whole tail is below 5.1·10⁻⁵ in the logarithm (bound above) and its estimate
+ * is below 5·10⁻⁶; against 30-digit values the result is within 10⁻⁸
+ * (relative) for 0 < η ≤ 1. A(0) = 1 and A(1) = 1/ζ(2).
+ */
+export function arithmeticFactor(eta,limit=COEFFICIENT_PRIME_LIMIT){
+  if(!(eta>=0))return NaN;
+  const {p,lp}=primesBelow(limit);let sum=0;
+  for(let i=0;i<p.length;i++){const u=-Math.expm1(-eta*lp[i])/(p[i]-1);sum+=Math.log1p(-u*u);}
+  return Math.exp(sum+arithmeticFactorTail(eta,limit));
+}
+/** C(a) from its expansion at a = 0 (for a ≤ COEFFICIENT_SERIES_LIMIT). */
+export function varianceCoefficientSeries(a){
+  let tail=0;for(let j=C_SERIES.length-1;j>=0;j--)tail=tail*a+C_SERIES[j];
+  return 1/(2*a*a)+tail;
+}
+/** C(a) = −2 ζ(1−2a) ζ(1+2a) A(2a), each factor evaluated as written. */
+export function varianceCoefficientDirect(a){
+  return -2*zeta(1-2*a,0).re*zeta(1+2*a,0).re*arithmeticFactor(2*a);
+}
+/**
+ * C(a) for 0 < a ≤ ½; NaN outside. Below COEFFICIENT_SERIES_LIMIT the
+ * expansion is used, so that neither ζ is evaluated next to its pole; C(½) = 1.
+ */
+export function varianceCoefficient(a){
+  if(!(a>0)||a>LIMITING_THICKNESS)return NaN;
+  return a<COEFFICIENT_SERIES_LIMIT?varianceCoefficientSeries(a):varianceCoefficientDirect(a);
+}
+/** Leading term 1/(2a²) of C(a): the coefficient used before 7 December 2026. */
+export const leadingTermCoefficient=a=>1/(2*a*a);
+/** ⟨(t/2π)^(−2a)⟩ over lo ≤ t ≤ hi, in closed form. */
+export function meanHeightPower(a,lo,hi){
+  if(!(hi>lo))return Math.pow(lo/TAU,-2*a);
+  const k=1-2*a,r=Math.log(hi/lo),f=Math.abs(k*r)<1e-9?r*(1+k*r/2):Math.expm1(k*r)/k;
+  return TAU*Math.pow(lo/TAU,k)*f/(hi-lo);
+}
+/**
+ * Variance of the fluctuating part of the delay at finite height, from the
+ * window average `power` of (t/2π)^(−2a):
+ *   `infinite`   4V(a);
+ *   `corrected`  4V(a) − C(a)·power for a ≤ ½ (conjectural, Conrey–Snaith), 4V(a) above;
+ *   `leading`    4V(a) − power/(2a²), the form with the leading term of C(a) (used before 7 December 2026);
+ *   `sineKernel` (1 − power)/(2a²), exact for sine-kernel points carrying Lorentzians
+ *                of half-width a (a comparison process, not a formula for ζ).
+ */
+export function finiteHeightVariance(a,power){
+  const infinite=4*varianceSeries(a),coefficient=varianceCoefficient(a),lead=leadingTermCoefficient(a);
+  return {infinite,coefficient,power,corrected:a<=LIMITING_THICKNESS?infinite-coefficient*power:infinite,
+    leading:infinite-lead*power,sineKernel:(1-power)*lead};
+}
+/**
+ * Rounding at a single height, L = log(t/2π), so that the power is e^(−2aL).
+ * `rounded` is the corrected (conjectural) value 4V(a) − C(a) e^(−2aL);
+ * `leading` and `sineKernel` are as in finiteHeightVariance; `smallA` = L/a − L²
+ * is the limit of `sineKernel` and of `leading` for a ≪ 1/L (the three differ by O(aL) + O(1) there).
  */
 export function roundedVariance(a,L){
-  return {infinite:4*varianceSeries(a),rounded:(1-Math.exp(-2*a*L))/(2*a*a),smallA:L/a-L*L,crossover:1/(2*L)};
+  const f=finiteHeightVariance(a,Math.exp(-2*a*L));
+  return {infinite:f.infinite,coefficient:f.coefficient,rounded:f.corrected,leading:f.leading,sineKernel:f.sineKernel,smallA:L/a-L*L,crossover:1/(2*L)};
 }
-/** Diagonal prime sum cut at n ≤ t/2π plus (L/a)(t/2π)^(−2a) (heuristic form). */
+function primeSumBelow(a,x){
+  let sum=0;for(const [n,lp] of mangoldtTable(Math.max(2,Math.floor(x))))sum+=lp*lp*Math.pow(n,-1-2*a);
+  return 2*sum;
+}
+/**
+ * Diagonal prime sum 2 Σ_{n ≤ t/2π} Λ(n)² n^(−1−2a) completed at height t. The
+ * tail of the sum is (L/a + 1/(2a²))(t/2π)^(−2a) by the prime number theorem;
+ * for a ≤ ½ the conjectural term −C(a)(t/2π)^(−2a) is added. This is the
+ * corrected form of the earlier heuristic (truncatedVarianceLeading).
+ */
 export function truncatedVariance(a,t){
-  const x=t/TAU,L=heightLog(t);let sum=0;
-  for(const [n,lp] of mangoldtTable(Math.max(2,Math.floor(x))))sum+=lp*lp*Math.pow(n,-1-2*a);
-  return 2*sum+L/a*Math.pow(x,-2*a);
+  const x=t/TAU,L=heightLog(t),lead=leadingTermCoefficient(a);
+  return primeSumBelow(a,x)+(L/a+lead-(a<=LIMITING_THICKNESS?varianceCoefficient(a):0))*Math.pow(x,-2*a);
+}
+/** The same with 1/(2a²) in place of C(a): prime sum plus (L/a)(t/2π)^(−2a) (form used before 7 December 2026). */
+export function truncatedVarianceLeading(a,t){
+  const x=t/TAU;return primeSumBelow(a,x)+heightLog(t)/a*Math.pow(x,-2*a);
 }
 /**
  * Sample variance of the fluctuating part 2 Re ζ′/ζ of the delay on

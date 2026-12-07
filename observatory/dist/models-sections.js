@@ -13,7 +13,7 @@ import { ZERO_HEIGHTS, evaluatePolar } from './math.js';
 import { railsInput, blackHoleInput, nucleusInput } from './models.js';
 import { C, TAU, clamp, fmt, sig, esc, surface, label, line, dot, frame, curve, linspace, ticks, staircase, legend } from './models-draw.js';
 import { railsConfig, railScan, delayPositivity, overlap, timeDelay, delayParts, varianceSeries, varianceExpansion, roundedVariance,
-  truncatedVariance, measuredDelayVariance, heightLog, primeJitter, regularisedLadderSum, jitterConstant, ZETA_MINUS_ONE, sawtooth,
+  finiteHeightVariance, meanHeightPower, measuredDelayVariance, heightLog, primeJitter, regularisedLadderSum, jitterConstant, ZETA_MINUS_ONE, sawtooth,
   railRungs, vacuumBalance, ONE_POINT_TABLE, VARIANCE_REFERENCE, LIMITING_THICKNESS } from './rails-model.js';
 import { RAILS_TABLE, ZETA_ZEROS_1000 } from './rails-data.js';
 import { ENSEMBLES, ENSEMBLE_LABELS, SPACING_DENSITIES, SPACING_LAWS, RATIO_DENSITIES, RATIO_MEANS, NUMBER_VARIANCE, unfoldLinear, unfoldZeros,
@@ -112,6 +112,8 @@ function drawTemperature(panel){
   const step=Math.max(.05,c.span/1500);
   const measured=panel.defer('variance'+c.t0+','+c.span,()=>MEASURE_GRID.map(a=>[a,measuredDelayVariance(a,c.t0,c.span,step).variance]));
   const here=measuredDelayVariance(c.a,c.t0,c.span,step),round=roundedVariance(c.a,L);
+  // window average of (t/2π)^(−2a); heights below 2π are left out of the average
+  const lo=Math.max(c.t0,TAU),hi=Math.max(c.t0+c.span,lo+1),finite=a=>finiteHeightVariance(a,meanHeightPower(a,lo,hi)),fin=finite(c.a);
   const as=RAILS_TABLE.map(r=>r[0]).filter(a=>a>=.01&&a<=1.5);
   {const {ctx,w,h}=surface(panel.canvas('hero')),p=frame(ctx,{left:54,top:26,right:w-16,bottom:h-28},{x:[.01,1.5],y:[.1,2e4],logX:true,logY:true,
       xticks:[.01,.02,.05,.1,.25,.5,1],yticks:[.1,1,10,100,1000,1e4],xlabel:'thickness a (log scale)',tick:v=>v>=1e3?'10^'+Math.round(Math.log10(v)):String(v)});
@@ -122,13 +124,16 @@ function drawTemperature(panel){
     const cross=round.crossover;if(cross>.01){line(ctx,p.X(cross),p.box.top,p.X(cross),p.box.bottom,C.axis,1,[2,4]);label(ctx,'2aL = 1',p.X(cross)+4,p.box.top+10,{color:C.dim,size:8});}
     curve(ctx,as,as.map(a=>4*varianceSeries(a)),p,C.direct,2);
     const small=as.filter(a=>a<=.25);curve(ctx,small,small.map(a=>4*varianceExpansion(a)),p,C.white,1,[2,3]);
-    curve(ctx,as,as.map(a=>roundedVariance(a,L).rounded),p,C.dual,1.6);
-    const tiny=as.filter(a=>a*L<.45);curve(ctx,tiny,tiny.map(a=>L/a-L*L),p,C.pink,1.2,[5,3]);
+    // finite height, a ≤ ½: leading term of C(a) (form drawn before 7 December 2026) and the conjectural Conrey–Snaith form
+    const below=as.filter(a=>a<=LIMITING_THICKNESS).map(a=>[a,finite(a)]);
+    curve(ctx,below.map(r=>r[0]),below.map(r=>r[1].leading),p,C.pink,1.2,[5,3]);
+    curve(ctx,below.map(r=>r[0]),below.map(r=>r[1].corrected),p,C.dual,1.6);
     for(const ref of VARIANCE_REFERENCE)for(const [a,v] of ref.rows){ctx.strokeStyle=C.dim;ctx.lineWidth=1;ctx.strokeRect(p.X(a)-2.5,p.Y(v)-2.5,5,5);}
     if(measured)for(const [a,v] of measured)if(v>0)dot(ctx,p.X(a),p.Y(v),3.2,C.bridge);
     if(here.variance>0){dot(ctx,p.X(c.a),p.clipY(here.variance),5,C.white);line(ctx,p.X(c.a),p.box.top,p.X(c.a),p.box.bottom,C.white,1);}
     legend(ctx,[['4V(a) = 2 Σ Λ(n)² n^(−1−2a) · infinite height',C.direct],['4[1/(8a²) − 0.7866 + 6.024 a] · expansion, |a| < ¼',C.white],
-      [`(1 − e^(−2aL))/(2a²) · rounded, L = log(t/2π) = ${fmt(L,2)}`,C.dual],['L/a − L² · isolated resonances, a ≪ 1/L',C.pink],
+      [w<640?'4V − C(a)⟨x^(−2a)⟩ · conjectural (Conrey–Snaith)':'4V(a) − C(a)⟨(t/2π)^(−2a)⟩ · finite height, conjectural (Conrey–Snaith), a ≤ ½',C.dual],
+      [w<640?'4V − ⟨x^(−2a)⟩/(2a²) · leading term of C(a)':'4V(a) − ⟨(t/2π)^(−2a)⟩/(2a²) · leading term of C(a) only',C.pink],
       [`● measured variance of τ_a on ${fmt(c.t0,0)} ≤ t ≤ ${fmt(c.t0+c.span,0)}`,C.bridge],['□ source paper, windows at t = 10⁴ and 10⁶',C.dim]],
       p.box.left+10,p.box.bottom-(w<640?60:76),{align:'left',size:w<640?7:9,gap:w<640?10:13});
     if(!measured)label(ctx,'measuring the window…',p.box.left+70,p.box.top+12,{color:C.dim,size:9});}
@@ -150,13 +155,16 @@ function drawTemperature(panel){
     line(ctx,p.X(1),p.box.top,p.X(1),p.box.bottom,C.good,1.2,[4,4]);
     const b=.5+c.a;if(b>1&&b<=3)line(ctx,p.X(b),p.box.top,p.X(b),p.box.bottom,C.white,1);
     legend(ctx,[['U(β) = −ζ′/ζ(β)',C.direct],['1/(β−1) − γ',C.white]],p.box.right-4,p.box.top+9);}
-  const V=varianceSeries(c.a),E=varianceExpansion(c.a);
+  const V=varianceSeries(c.a),E=varianceExpansion(c.a),below5=c.a<=LIMITING_THICKNESS;
+  const off=v=>here.variance>0?`${v>=here.variance?'+':'−'}${sig(Math.abs(v/here.variance-1)*100,2)} %`:'—';
   panel.status(c.a>LIMITING_THICKNESS?'a > ½ · prime series converges absolutely':c.a===LIMITING_THICKNESS?'a = ½ · the limiting point':'a < ½ · beyond the limiting point','caution');
   panel.readouts([
     ['Thickness a · β = ½ + a',`${fmt(c.a,3)} · ${fmt(.5+c.a,3)}`],['V(a) = ½ Σ Λ(n)² n^(−1−2a)',sig(V,7)],
     ['1/(8a²) − 0.786575… + 6.02404… a',c.a<.25?`${sig(E,7)} (${sig((E-V)/V*100,2)} %)`:'outside |a| < ¼'],['Infinite-height variance 4V(a)',sig(4*V,5)],
-    ['Measured variance on the window',`${sig(here.variance,5)} · ${here.samples} samples`],['Rounded (1 − e^(−2aL))/(2a²)',sig(round.rounded,5)],
-    ['L/a − L² · L = log(t/2π)',`${c.a*L<.45?sig(round.smallA,5):'needs a ≪ 1/L'} · L = ${fmt(L,3)}`],['Truncated prime sum (heuristic)',sig(truncatedVariance(c.a,Math.max(tm,13)),5)],
+    ['Measured variance on the window',`${sig(here.variance,5)} · ${here.samples} samples`],['Finite height 4V − C(a)⟨(t/2π)^(−2a)⟩ · conjectural (Conrey–Snaith)',below5?`${sig(fin.corrected,5)} (${off(fin.corrected)} from measured)`:'stated for a < ¼; drawn to a = ½'],
+    ['C(a) · its leading term 1/(2a²)',below5?`${sig(fin.coefficient,6)} · ${sig(1/(2*c.a*c.a),6)}`:'—'],
+    ['Leading term only: 4V − ⟨(t/2π)^(−2a)⟩/(2a²)',below5?`${sig(fin.leading,5)} (${off(fin.leading)} from measured)`:'—'],
+    ['Sine-kernel comparison process (1 − e^(−2aL))/(2a²)',`${sig(round.sineKernel,5)} · L = log(t/2π) = ${fmt(L,3)}`],['Window average ⟨(t/2π)^(−2a)⟩',sig(fin.power,4)],
   ]);
   panel.table('');
 }
@@ -419,13 +427,13 @@ export const SECTIONS=Object.freeze({
       'The inequality drawn is τ_a(t) > 0, property (T). The curve is its minimum over the sampled window for each a. Right of the dashed line it is a THEOREM at all heights; left of it the statement for all heights and all a > 0 is EQUIVALENT TO RH.'],
     note:RAILS_NOTE,aria:'The two rails of ξ on the line one half plus a, and the time delay with its prime-series approximation',draw:drawRails},
   temperature:{mode:'ladder',tab:'Limiting temperature',eyebrow:'PRIME GAS · VARIANCE OF THE DELAY',title:'How the delay fluctuates as the line approaches ½.',
-    lede:'The fluctuating part of the time delay has mean square 4V(a) at infinite height, with V(a) = ½ Σ Λ(n)² n^(−1−2a). The series converges for every a > 0 and grows like 1/(8a²) as a → 0. At a finite height that growth is rounded. The thickness a = ½ is the inverse temperature β = 1 at which the gas of primes, whose states are the integers n with energy log n, reaches infinite energy: no finite energy takes the gas to that temperature.',
+    lede:'The fluctuating part of the time delay has mean square 4V(a) at infinite height, with V(a) = ½ Σ Λ(n)² n^(−1−2a). The series converges for every a > 0 and grows like 1/(8a²) as a → 0. At a finite height that growth is rounded: for a < ½ the curve drawn is 4V(a) − C(a)⟨(t/2π)^(−2a)⟩, a conjectural formula of the literature (Conrey–Snaith). The thickness a = ½ is the inverse temperature β = 1 at which the gas of primes, whose states are the integers n with energy log n, reaches infinite energy: no finite energy takes the gas to that temperature.',
     heads:[['8a² V(a)','TENDS TO 1'],['FLUCTUATING PART','2 Re ζ′/ζ IN THE WINDOW'],['ENERGY OF THE PRIME GAS','U(β) = −ζ′/ζ(β)'],['','']],
     captions:['IDENTITY. V(a) = 1/(8a²) − 0.786575535662477614 + 6.02404097319776 a + … for |a| < ¼. The curve is the tabulated series; the dotted line is the three-term expansion.',
       'NUMERICAL OBSERVATION. The fluctuating part of τ_a on the chosen window at the chosen a, with its sample standard deviation.',
       'THEOREM. The mean energy of the prime gas diverges as β → 1⁺ like 1/(β − 1) − γ. Its abscissa β = 1 is the line Re s = 1, that is a = ½, where the prime series of the delay stops converging absolutely.',''],
-    note:'THEOREM for a > ½ (mean value of an absolutely convergent Dirichlet series): the variance of τ_a over all heights is 4V(a). For 0 < a ≤ ½ the same limit is a NUMERICAL OBSERVATION in the windows computed. NUMERICAL OBSERVATION: at height t the growth is rounded; for a ≪ 1/L the measured variance follows L/a − L², the leading terms of (1 − e^(−2aL))/(2a²), with L = log(t/2π). ANALOGY: calling a < ½ a temperature is a label, since ζ(β) < 0 for 0 < β < 1. The rounding and the series are the same for functions with zeros off the line; nothing here bears on the Riemann hypothesis.',
-    aria:'Variance of the time delay against the bridge thickness, with the infinite-height series, its expansion, the rounded form and measured points',draw:drawTemperature,hideFourth:true},
+    note:'THEOREM for a > ½ (mean value of an absolutely convergent Dirichlet series): the variance of τ_a over all heights is 4V(a). For 0 < a ≤ ½ the same limit is a NUMERICAL OBSERVATION in the windows computed. CONJECTURAL (a formula of the literature, not a result of this project): at height t and for a < ½ the variance is 4V(a) − C(a)⟨(t/2π)^(−2a)⟩ + lower order, with C(a) = −2 ζ(1−2a) ζ(1+2a) A(2a) and A an Euler product; Conrey and Snaith derive it from the ratios conjecture, under RH, for a < ¼, and it is drawn here up to a = ½ as an extrapolation. The dashed curve keeps only the leading term 1/(2a²) of C(a). For a ≪ 1/L, L = log(t/2π), both reduce to L/a − L² at leading order. Corrected 7 December 2026: this tab previously drew the form with the leading term 1/(2a²) as the finite-height formula; on zeros 1,000,001 to 2,000,000 that form is low by 0.61, 0.52 and 0.065 per cent at a = 0.05, 0.1 and 0.25. NUMERICAL OBSERVATION: the measured points lie on single windows below t = 2000 and scatter by about one per cent between windows. ANALOGY: calling a < ½ a temperature is a label, since ζ(β) < 0 for 0 < β < 1. The rounding and the series are the same for functions with zeros off the line; nothing here bears on the Riemann hypothesis.',
+    aria:'Variance of the time delay against the bridge thickness, with the infinite-height series, its expansion, the conjectural finite-height form, its leading-term form and measured points',draw:drawTemperature,hideFourth:true},
   vacuum:{mode:'ladder',tab:'Vacuum energy',eyebrow:'PERFECT LADDER · ζ(−1)',title:'A ladder, its vacuum sum and its jitter.',
     lede:'For rungs at 1, 2, 3, … the regularised sum of the positions is ζ(−1) = −1/12, and the mean square of the counting sawtooth is ζ(2)/(2π²) = +1/12. The two cancel. With the primes switched on, the rungs are those of a rail, displaced from the integers, and both numbers shift by the same prime term v_a.',
     heads:[['REGULARISED SUM','Σ n e^(−εn) − 1/ε²'],['THE BALANCE','FROM THE RUNGS · JITTER'],['PRIME TERM v_a','AGAINST THICKNESS'],['ONE-POINT ENERGY','FALSE AS A BALANCE']],

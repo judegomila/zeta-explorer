@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {evaluatePolar} from '../dist/math.js';
 import {railsConfig,mangoldtTable,logSmoothFactor,railPoint,timeDelay,delayParts,primeDelaySeries,railScan,delayPositivity,overlap,
   varianceSeries,primeJitter,varianceExpansion,varianceDirect,primeJitterDirect,heightLog,roundedVariance,truncatedVariance,measuredDelayVariance,
+  varianceCoefficient,varianceCoefficientSeries,varianceCoefficientDirect,leadingTermCoefficient,arithmeticFactor,arithmeticFactorTail,expIntegralE1,
+  meanHeightPower,finiteHeightVariance,truncatedVarianceLeading,C_SERIES,C_REFERENCE,COEFFICIENT_PRIME_LIMIT,COEFFICIENT_SERIES_LIMIT,
   ZETA_MINUS_ONE,jitterConstant,regularisedLadderSum,sawtooth,bernoulli2,hurwitzMinusOne,jitterEnergy,ladderEnergyFrom,rungEnergyMean,railRungs,
   vacuumBalance,ONE_POINT_TABLE,VARIANCE_REFERENCE,LIMITING_THICKNESS} from '../dist/rails-model.js';
 import {RAILS_TABLE,V_EXPANSION,ZETA_ZEROS_1000} from '../dist/rails-data.js';
@@ -94,19 +96,91 @@ test('V(a) agrees with direct summation, with the source values, and with its ex
   assert.ok(RAILS_TABLE.length>100);for(let i=1;i<RAILS_TABLE.length;i++){assert.ok(RAILS_TABLE[i][0]>RAILS_TABLE[i-1][0]);assert.ok(RAILS_TABLE[i][1]<RAILS_TABLE[i-1][1]);}
 });
 
-test('measured variance of the delay follows 4V(a) above the crossover and the rounded form below it',()=>{
+test('finite-height coefficient C(a) = −2 ζ(1−2a) ζ(1+2a) A(2a): series, direct evaluation, reference values',()=>{
+  // Reference values of the source paper's script (primes below 2·10⁷), to 1e-6.
+  close(varianceCoefficient(.05),197.271113,1e-6);close(varianceCoefficient(.1),47.612514,1e-6);close(varianceCoefficient(.25),6.335505,1e-6);
+  // 30-digit values from scripts/build-variance-coefficient.py, on both sides of the switch to the series.
+  for(const [a,c] of C_REFERENCE){
+    rel(varianceCoefficient(a),c,2e-8);rel(varianceCoefficientDirect(a),c,2e-8);
+    if(a<=.05)rel(varianceCoefficientSeries(a),c,a<=COEFFICIENT_SERIES_LIMIT?1e-12:1e-10);
+  }
+  assert.equal(COEFFICIENT_SERIES_LIMIT,.02);
+  // The two evaluations agree where the function switches from one to the other.
+  rel(varianceCoefficientSeries(.02),varianceCoefficientDirect(.02),2e-8);rel(varianceCoefficient(.019999),varianceCoefficient(.02),3e-4);
+  // Small a: C(a) = 1/(2a²) + 4V₀ + C₁ a + …, with no 1/a term; 1/(2a²) is the leading term.
+  assert.equal(C_SERIES[0],4*V_EXPANSION.V0);close(C_SERIES[0],-3.14630214265,1e-10);close(leadingTermCoefficient(.1),50,1e-12);
+  for(const a of [.001,.004,.01])close(varianceCoefficient(a)-leadingTermCoefficient(a),C_SERIES[0]+C_SERIES[1]*a,25*a*a);
+  // Relative size of the difference from the leading term at the three thicknesses of the correction.
+  close(leadingTermCoefficient(.05)/varianceCoefficient(.05)-1,.013833,1e-6);close(50/varianceCoefficient(.1)-1,.050144,1e-6);close(8/varianceCoefficient(.25)-1,.262725,1e-6);
+  // 4V(a) − C(a) = O(a): the double pole and the constant cancel.
+  for(const a of [.005,.01,.02,.05]){const d=(4*varianceSeries(a)-varianceCoefficient(a))/a;assert.ok(d>10&&d<15,`a=${a}: ${d}`);}
+  // C > 0 on (0, ½], decreasing, C(½) = 1 (ζ(0) = −½, A(1) = 1/ζ(2)); not defined outside.
+  let previous=Infinity;for(let a=.005;a<=.5;a+=.005){const c=varianceCoefficient(a);assert.ok(c>0&&c<previous);previous=c;}
+  rel(varianceCoefficient(.5),1,2e-8);rel(arithmeticFactor(1),6/Math.PI**2,2e-8);assert.equal(arithmeticFactor(0),1);
+  for(const a of [0,-.1,.51,NaN])assert.ok(Number.isNaN(varianceCoefficient(a)));
+});
+
+test('Euler product A(η): the truncation at 20000 and its tail',()=>{
+  assert.equal(COEFFICIENT_PRIME_LIMIT,20000);
+  // First factors by hand: p = 2 gives 1 − (1 − 2^(−η))², p = 3 gives 1 − (1 − 3^(−η))²/4.
+  rel(arithmeticFactor(1,3),(1-.25)*(1-(2/3)**2/4)*Math.exp(arithmeticFactorTail(1,3)),1e-14);
+  for(const eta of [.1,.5,1]){
+    const tail=arithmeticFactorTail(eta);
+    // Stated bound: the part above P lies between −1.01/(P−1) and 0; the estimate used is inside it.
+    assert.ok(tail<0&&tail>-1.01/(COEFFICIENT_PRIME_LIMIT-1));
+    // A larger truncation changes the result by much less than the tail that is estimated.
+    rel(arithmeticFactor(eta),arithmeticFactor(eta,200000),2e-8);
+    assert.ok(Math.abs(arithmeticFactor(eta)/arithmeticFactor(eta,200000)-1)<Math.abs(tail)/50);
+  }
+  // E₁ against known values.
+  close(expIntegralE1(1),.21938393439552027,1e-14);rel(expIntegralE1(10),4.156968929685324e-6,1e-13);assert.ok(Number.isNaN(expIntegralE1(.5)));
+});
+
+test('measured variance of the delay: 4V(a) above the crossover; below it the corrected form against its leading term',()=>{
   const high=measuredDelayVariance(1,1000,200,.1);
   rel(high.variance,4*varianceSeries(1),.03);
   rel(high.mean,Math.log(1100/(2*Math.PI)),.01);
-  const L=heightLog(1100),low=measuredDelayVariance(.05,1000,200,.05),round=roundedVariance(.05,L);
-  assert.ok(low.variance<.75*round.infinite,'rounded well below the infinite-height value');
-  rel(low.variance,round.rounded,.2);
-  // The rounded form reduces to L/a − L² for a ≪ 1/L, and to 1/(2a²) for a ≫ 1/L.
-  const tiny=roundedVariance(.002,L);rel(tiny.rounded,tiny.smallA,.01);close(tiny.crossover,1/(2*L));
-  rel(roundedVariance(2,L).rounded,1/8,1e-6);
+  // Window average of the power in closed form, against a midpoint sum.
+  for(const a of [.05,.25,.5]){let sum=0;const n=4000;for(let i=0;i<n;i++)sum+=Math.pow((1000+200*(i+.5)/n)/(2*Math.PI),-2*a);rel(meanHeightPower(a,1000,1200),sum/n,1e-8);}
+  rel(meanHeightPower(.5,1000,1200),2*Math.PI*Math.log(1.2)/200,1e-12);rel(meanHeightPower(.5-1e-11,1000,1200),meanHeightPower(.5,1000,1200),1e-9);
+  // Two windows inside the browser's range (t ≤ 2000). The tolerances are set by the data, not by the formula:
+  // single windows of this length scatter by several parts in a thousand. The corrected (conjectural) form is
+  // within 0.6 % of the measured variance; the form with the leading term 1/(2a²) is low by 1.5 to 3 %;
+  // the sine-kernel comparison form is high by 0.9 to 11 %.
+  for(const [t0,span] of [[1000,200],[1500,400]])for(const a of [.05,.1,.25]){
+    const m=measuredDelayVariance(a,t0,span,.05).variance,f=finiteHeightVariance(a,meanHeightPower(a,t0,t0+span));
+    assert.ok(m<.96*f.infinite,'rounded below the infinite-height value');
+    rel(f.corrected,m,.006);
+    const lead=f.leading/m-1;assert.ok(lead<-.015&&lead>-.03,`leading term, a=${a}: ${lead}`);
+    assert.ok(Math.abs(f.corrected/m-1)<Math.abs(lead)/4);
+    assert.ok(f.sineKernel/m-1>.009&&f.sineKernel/m-1<.11);
+    close(f.corrected,f.infinite-varianceCoefficient(a)*f.power,1e-12);close(f.leading,f.infinite-f.power/(2*a*a),1e-12);
+  }
+  // Very small a at these heights: one window does not separate the forms (sample scatter of a few per cent).
+  {const m=measuredDelayVariance(.02,1000,200,.05).variance,f=finiteHeightVariance(.02,meanHeightPower(.02,1000,1200));
+    for(const v of [f.corrected,f.leading,f.sineKernel])rel(v,m,.02);}
+  // Single height: the power is e^(−2aL).
+  const L=heightLog(1100),round=roundedVariance(.05,L);
+  close(round.rounded,round.infinite-varianceCoefficient(.05)*Math.exp(-.1*L),1e-12);close(round.leading,round.infinite-200*Math.exp(-.1*L),1e-12);
+  close(round.sineKernel,200*(1-Math.exp(-.1*L)),1e-12);close(round.crossover,1/(2*L));
+  // L/a − L² is the limit for a ≪ 1/L of the sine-kernel form and of the leading-term form (which differ by 4V − 1/(2a²) = O(1)).
+  const tiny=roundedVariance(.002,L);rel(tiny.sineKernel,tiny.smallA,.01);
+  const small=roundedVariance(.005,L);rel(small.leading,small.smallA,.03);rel(small.rounded,small.smallA,.03);
+  close(small.leading-small.sineKernel,4*varianceSeries(.005)-1/(2*.005**2),1e-9);
+  rel(roundedVariance(2,L).sineKernel,1/8,1e-6);
+  // Above ½ no finite-height term is applied.
+  assert.equal(finiteHeightVariance(1,.01).corrected,4*varianceSeries(1));assert.ok(Number.isNaN(finiteHeightVariance(1,.01).coefficient));
+  // Prime sum cut at t/2π: completed with the tail and the same coefficient; the earlier heuristic kept under its own name.
   rel(truncatedVariance(.5,1100),4*varianceSeries(.5),.02);
+  for(const a of [.05,.1,.25]){
+    const x=1100/(2*Math.PI);
+    close(truncatedVariance(a,1100)-truncatedVarianceLeading(a,1100),(1/(2*a*a)-varianceCoefficient(a))*Math.pow(x,-2*a),1e-10);
+    rel(truncatedVariance(a,1100),roundedVariance(a,L).rounded,.012);rel(truncatedVarianceLeading(a,1100),roundedVariance(a,L).leading,.012);
+  }
   // Reference rows from the source obey the same ordering: measured < 4V for small a.
   for(const ref of VARIANCE_REFERENCE)for(const [a,v] of ref.rows)if(a<=.1)assert.ok(v<4*varianceSeries(a));
+  // Source windows at t = 10⁴ and 10⁶ (beyond the browser's range): the corrected form within 0.35 % for a ≤ 0.1.
+  for(const ref of VARIANCE_REFERENCE)for(const [a,v] of ref.rows)if(a<=.1)rel(finiteHeightVariance(a,meanHeightPower(a,ref.t,ref.t+ref.window)).corrected,v,.0035);
 });
 
 test('the perfect ladder: ζ(−1) = −1/12 and the jitter constant ζ(2)/(2π²) = +1/12',()=>{

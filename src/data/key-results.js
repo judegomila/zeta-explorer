@@ -1,7 +1,7 @@
 // Content of the /key-results page. Static and import-free: this module must
 // stay light (no data bundles, no zeros table).
 //
-// The page lists what the project has found as of 3 December 2026, grouped by
+// The page lists what the project has found as of 7 December 2026, grouped by
 // the five directions of the README (KEY_RESULT_GROUPS) and ranked 1..n.
 //
 // Two sets of items, told apart by `assessed`:
@@ -25,6 +25,11 @@
 //                  (geometric-form-argument, for the manuscript of 2 December
 //                  2026); the ranks after rank 9 moved, no score of another
 //                  item changed (same record, section "3 December 2026").
+//                  On 2026-12-07, with version 4 of the nucleus paper, one of
+//                  them was lowered (time-delay-maxima, importance 2 to 1 and
+//                  tier "holds, mainly internal", rank 9 to 11: its constant is
+//                  a corollary of published results); ranks 10 and 11 moved up
+//                  by one (same record, section "7 December 2026").
 //
 // Fields per item:
 //   statement   one sentence: what holds
@@ -324,8 +329,8 @@ const RAW = [
     arbitrariness: 3,
     importance: 2,
     statement: 'The bridge objects built from ξ are, without change, the objects of one-channel resonance theory: m_a = B_a/A_a is an R-function in Wigner’s sense, S_a a collision function and τ_a = 2 Re ξ′/ξ(1/2 + a + it) a time delay.',
-    evidence: 'A 145-page paper (version 3) in which every connection is labelled theorem, identity, equivalent to RH, numerical observation, analogy or speculation, with 212 scripts and 337 result files; 44 scripts were rerun on 30 November 2026 with byte-identical output. Passivity in each of its forms is a theorem for a ≥ 1/2. For control functions with an off-line zero of displacement δ the construction is positive at a = δ + 10^(−5) and not at δ − 10^(−5).',
-    statusNote: 'A model with an exact dictionary; it is not evidence about RH. Passivity for every a > 0 is equivalent to RH by classical theorems (Hermite-Biehler, de Branges), so the dictionary restates it. A nucleus shares the function class only in the elastic one-channel idealisation: radiative capture carries 94 per cent of the width of the 6.674 eV resonance of U-238. A Schwarzschild horizon supplies only the archimedean factor, in which the nontrivial zeros cancel. No person has checked the paper. In preparation: a comparison with an open SYK model, listed below, finds that statistically the system matches many weak channels and not one.',
+    evidence: 'A 164-page paper (version 4) in which every connection is labelled theorem, identity, equivalent to RH, numerical observation, analogy or speculation, with 263 scripts and 339 result files; 44 scripts were rerun on 30 November 2026 with byte-identical output. Passivity in each of its forms is a theorem for a ≥ 1/2. For control functions with an off-line zero of displacement δ the construction is positive at a = δ + 10^(−5) and not at δ − 10^(−5).',
+    statusNote: 'A model with an exact dictionary; it is not evidence about RH. Passivity for every a > 0 is equivalent to RH by classical theorems (Hermite-Biehler, de Branges), so the dictionary restates it. A nucleus shares the function class only in the elastic one-channel idealisation: radiative capture carries 94 per cent of the width of the 6.674 eV resonance of U-238. A Schwarzschild horizon supplies only the archimedean factor, in which the nontrivial zeros cancel. No person has checked the paper. A comparison with an open SYK model, listed below, finds that statistically the system matches many weak channels and not one. A search for predictions testable in experimental data (Section 19 of the paper) found none that is specific to the model: its prime-specific numbers are in its own variable, with no map to physical units; a prime-comb template tested on Planck, ACT and SPT spectra is null, and the constants it shares with absorbing wave systems belong to a universality class.',
     links: [
       { to: '/hamiltonian', label: 'Hamiltonian' },
       { to: '/twin-ladder', label: 'Twin-ladder explorer' },
@@ -335,7 +340,7 @@ const RAW = [
     ],
     repo: [
       { path: 'papers/nucleus-horizon/README.md', label: 'Paper: status, checks, limits' },
-      { path: 'papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf', label: 'Paper (145 pages)' },
+      { path: 'papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf', label: 'Paper, version 4 (164 pages)' },
       { path: 'papers/nucleus-horizon/scripts/README.md', label: 'Scripts and their outputs' },
     ],
   },
@@ -343,22 +348,23 @@ const RAW = [
     id: 'time-delay-maxima',
     group: 'understanding',
     title: 'Maxima law for the time delay',
-    rank: 9,
-    tier: 'holds, limited consequence',
+    rank: 11,
+    tier: 'holds, mainly internal',
     status: 'numerical',
     assessed: 'december',
     verification: 'numerical; scripts in the repository',
-    novelty: 'no literature search is recorded',
+    novelty: 'the constant is a corollary of published results; the counts on zeros are the project’s',
     arbitrariness: 2,
-    importance: 2,
+    importance: 1,
     statement: 'With κ = (a/π) log(t/2π), the number of local maxima of τ_a per zero is 1 for κ ≲ 0.3 and c(a)/κ, with c → √5/π = 0.7118 as a → 0, for κ ≳ 2.',
-    evidence: 'Counts in windows inside the verified range of zeros: agreement with c(a)/κ within 6 per cent in the nine windows with κ > 2 and within 2 per cent in six of them (74 to 1396 maxima per window); also in 8 further windows up to height 2.9·10^12 and for Dirichlet L-functions of conductor up to 1009 (0.988 to 1.007 maxima per zero in 13 windows with κ ≤ 0.31). The constant is the rate of maxima of a stationary Gaussian process with the spectrum of the fluctuation.',
-    statusNote: 'A numerical observation with a stated falsifier, not a theorem. For products of L-functions the count at small κ is 0.85 to 0.95 per zero, so the degree does not replace the height there. It gives no information on the location of zeros.',
+    evidence: 'Counts in windows inside the verified range of zeros: agreement with c(a)/κ within 6 per cent in the nine windows with κ > 2 and within 2 per cent in six of them (74 to 1396 maxima per window); also in 8 further windows up to height 2.9·10^12 and for Dirichlet L-functions of conductor up to 1009 (0.988 to 1.007 maxima per zero in 13 windows with κ ≤ 0.31). The constant is the rate of maxima of a stationary Gaussian process with the spectrum of the fluctuation (Rice’s formula). Its limit √5/π is the value of the unitary class with equal widths: Rice’s formula applied to the published autocorrelation function of the time delay (Shushin and Wardlaw 1992; Lehmann, Savin, Sokolov and Sommers 1995; Vallejos, Ozorio de Almeida and Lewenkopf 1998), and the same number is published as a density of maxima for the conductance of quantum dots (Barbosa, Hussein and Ramos 2013). Simulations of the class give it within 0.5 per cent for κ ≥ 3.5, with deviations of −2.6 to +14 per cent for κ between 1.25 and 3. Counts registered in advance on public room and reverberation-chamber data test two neighbouring constants of the class (0.561 for one cross section, 0.869 for one group delay): 9 of 15 usable bands consistent.',
+    statusNote: 'A numerical observation with a stated falsifier, not a theorem. The limit √5/π is an immediate corollary of published results and is not new; what the item adds is the count on zeros and L-functions and the deviations at finite overlap. Importance 1 by the written criteria: the main content is a recomputation of a known constant in the project’s vocabulary. The tests on public data concern a universality class and not the zeta model, and no public data exist for the constant itself. For products of L-functions the count at small κ is 0.85 to 0.95 per zero, so the degree does not replace the height there. It gives no information on the location of zeros.',
     external: [
       { href: './observatory/?view=twinLadder', label: 'Observatory: rails and bridge' },
     ],
     repo: [
-      { path: 'papers/nucleus-horizon/From_Nucleus_To_Horizon.pdf', label: 'Section 14 of the paper (24 pages)' },
+      { path: 'papers/nucleus-horizon/From_Nucleus_To_Horizon.pdf', label: 'Section 14 of the paper (28 pages)' },
+      { path: 'papers/nucleus-horizon/sec_p_real_data.tex', label: 'Section 19: constants, literature, tests on data' },
       { path: 'papers/nucleus-horizon/sec_k_path.tex', label: 'Source of the section' },
     ],
   },
@@ -366,7 +372,7 @@ const RAW = [
     id: 'geometric-form-argument',
     group: 'compressed',
     title: 'A geometric form of the argument of grh-lean: degrees, frames and the theta chain',
-    rank: 10,
+    rank: 9,
     tier: 'holds, limited consequence',
     status: 'notes',
     assessed: 'december',
@@ -388,7 +394,7 @@ const RAW = [
     id: 'intertwiner-last-step',
     group: 'compressed',
     title: 'The last step as relative scattering of two spinor pairs, and an obstruction',
-    rank: 11,
+    rank: 10,
     tier: 'holds, limited consequence',
     status: 'notes',
     assessed: 'december',
@@ -467,7 +473,7 @@ const RAW = [
     arbitrariness: 2,
     importance: 1,
     statement: 'V(a) = ½ Σ Λ(n)² n^(−1−2a) = 1/(8a²) − 0.786575535662… + 6.02404097… a + … for |a| < 1/4, and 4V(a) is the infinite-height variance of τ_a; a = 1/2 is the limiting inverse temperature β = 1 of the gas whose states are the integers with energy log n.',
-    evidence: 'Variance = 4V(a) is a theorem for a ≥ 1/2 and, for 0 < a < 1/2, a theorem under a zero-free condition that RH implies; in finite windows it is a numerical observation. The constant term is computed to 30 digits. The statements on the limiting temperature (no finite energy reaches β = 1; the two ensembles are inequivalent) are proved in the paper.',
+    evidence: 'Variance = 4V(a) is a theorem for a ≥ 1/2 and, for 0 < a < 1/2, a theorem under a zero-free condition that RH implies; in finite windows it is a numerical observation. At finite height t and a < 1/2 the variance is lower than 4V(a) by C(a)(t/2π)^(−2a), with C(a) = −2ζ(1−2a)ζ(1+2a)A(2a) and A an Euler product: a conjectural formula of the literature (Conrey and Snaith, from the ratios conjecture), not a result of the paper; 1/(2a²) is its leading term at small a, and on the zeros numbered 1,000,001 to 2,000,000 the formula agrees with the measured variance to 6 parts in 10^5, where the leading term alone is low by up to 0.6 per cent. The constant term is computed to 30 digits. The statements on the limiting temperature (no finite energy reaches β = 1; the two ensembles are inequivalent) are proved in the paper.',
     statusNote: 'The gas and the divergence of its energy at β = 1 are standard. "RH holds if and only if the two-rail system is passive at every thickness in (0, 1/2)" is a restatement, and the same abscissae hold for the Davenport-Heilbronn function. "Temperature" below β = 1 is a label.',
     external: [
       { href: './observatory/?view=twinLadder', label: 'Observatory: limiting temperature' },
@@ -588,7 +594,7 @@ const RAW = [
       { href: './observatory/?view=blackHole', label: 'Observatory: horizon workbench' },
     ],
     repo: [
-      { path: 'papers/nucleus-horizon/From_Nucleus_To_Horizon.pdf', label: 'Section 14 of the paper (24 pages)' },
+      { path: 'papers/nucleus-horizon/From_Nucleus_To_Horizon.pdf', label: 'Section 14 of the paper (28 pages)' },
     ],
   },
   {
@@ -656,7 +662,7 @@ const RAW = [
     statusNote: 'Produced by an AI system with no referee pass. The store files of the runs and the intermediate arrays behind two tables are not in the repository. For κ ≥ 0.6 the delay variance of the two-rail system is below the limit by the factors 0.93, 0.89, 0.79, 0.61 at κ = 0.6, 1, 2, 4: the zeros are more rigid at long range than a spectrum of the unitary class. The comparison bears on the analogy, not on RH, and makes no statement about real black holes.',
     repo: [
       { path: 'papers/nucleus-horizon/sec_o_syk_open.tex', label: 'Section 18 of the paper (source)' },
-      { path: 'papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf', label: 'Paper, version 3 (145 pages)' },
+      { path: 'papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf', label: 'Paper, version 4 (164 pages)' },
       { path: 'papers/nucleus-horizon/scripts/README.md', label: 'Scripts, seeds and what is stored' },
       { path: 'papers/nucleus-horizon/data/sec_o_syk_open/tables.md', label: 'Full tables of the study' },
     ],

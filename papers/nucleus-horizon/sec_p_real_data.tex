@@ -1,0 +1,612 @@
+% =====================================================================
+% A search for predictions of the model in experimental data (added 6 December 2026; revised 7 December 2026).
+% Record of three studies of 6 December 2026 (working notes of the author, not published): the search with its
+% three tests and referee report; the sharpened test of the comb template on Planck, ACT DR6 and SPT-3G; the
+% maxima constants with corrections, literature status and tests on public room and chamber data. Numbers of the
+% studies unchanged unless a recomputation is stated. Released in version 4 (7 December 2026).
+% =====================================================================
+\section{Is anything here measurable? A search for predictions in experimental data}\label{sec:realdata}
+
+This section records a study of 6 December 2026 that asked whether the two-rail system predicts anything that can
+be compared with laboratory or observational data. Candidates were collected in four areas (cosmology and gravity;
+nuclear and atomic resonances; wave chaos; tables of zeros and primes), ranked by fixed criteria, and the first
+three were written down as tests before the data were opened, run, and then recomputed by a referee who wrote
+none of the files. Two further studies of the same date sharpened tests 1 and 2, and their results stand here in
+place of the first accounts (revision of 7 December 2026): the comb template with a Boltzmann transfer, the
+published covariance, two further experiments and a pre-registered replication
+(Section~\ref{sec:realdata-planck}); and the maxima constants with their corrections, their status in the
+literature and pre-registered counts on public room and reverberation-chamber data
+(Sections~\ref{sec:realdata-microwave}--\ref{sec:realdata-constants}). Nothing in this section is evidence for or
+against RH; the zeros used lie in the range verified numerically, except the blocks of Odlyzko's zeros near the $10^{21}$-st and $10^{22}$-nd
+zero, used here for counts of maxima, and no result below is a connection
+between $\zeta$ and an experiment. Two results change earlier statements of this paper: the finite-height form of
+the variance of the time delay for $a<\tfrac12$ (Section~\ref{sec:realdata-zeros}; corrected in
+Section~\ref{sec:lim-rail}), and the status of the maxima constant $\sqrt5/\pi$, which the earlier versions listed
+among what is new and which is an immediate corollary of published results
+(Section~\ref{sec:realdata-constants}; corrected in Sections~\ref{sec:path-model}, \ref{sec:path-shows}
+and~\ref{sec:path-limits}).
+
+\noindent\textbf{Answer.} \NUM/\NOC\ No. The model has no model-specific connection to experimental data, and none
+can be derived from it as it stands: every number that comes from the primes (the periods $\log p$, the constants
+in $V(a)$, the excess of the maxima constant $c(a)$ of~\eqref{eq:path-rice} over $\sqrt5/\pi$) is expressed in
+the model's own variable $t$, and the model has no map from $t$ to a frequency, a mass or a length. What it shares
+with laboratory systems is a universality class (uniform absorption with equal level weights, unitary symmetry).
+One template was run on public cosmological data (Planck, ACT, SPT): no detection, and the one fluctuation found
+does not replicate. The constants of the class for single transfer functions (cross section, group delay) agree
+with public room and chamber data of the orthogonal class; for the one constant that $\tau_a$ shares with the
+class ($0.712$, equal weights) no public data exist. On a table of zeros, which is mathematics and not an
+experiment, the arithmetic terms hold, with one correction to the formula of this paper.
+
+\subsection{Criteria}\label{sec:realdata-criteria}
+
+Every candidate carries one of three kinds.
+\begin{description}[leftmargin=1.5em,itemsep=0.1em]
+\item[(A) universal.] The statement is shared with a whole class of chaotic scattering systems. Agreement tests
+ the class and not the model. (This letter is the kind of the study; it is not the label \CLA\ of
+ Section~\ref{sec:intro}.)
+\item[(B) model-specific.] The statement comes from the primes or from $\zeta$, and $\zeta$ is not an input of
+ the device.
+\item[(C) template.] A shape taken from the model, with no derivation that the physical system carries it. No
+ outcome of a test of kind C is a test of the model.
+\end{description}
+Each candidate was scored from 0 to 2 on five criteria: its kind (B: 2; A, or C carrying the primes: 1; no
+prediction, or $\zeta$ programmed into the device: 0); its derivation (no free function and no free parameter
+once the stated scales are fixed: 2; parameters fixed by the same data: 1; none: 0); the data available now
+(public table or file: 2; figures only or on request: 1; none: 0); discrimination on those data (a separation of
+three standard errors from a stated alternative: 2; a limit: 1; outcome fixed in advance: 0); and cost (a day:
+2; up to two weeks: 1; more, or hardware: 0). A candidate with discrimination 0 was not eligible. Laboratory and
+observational data were ranked apart from tables of zeros and primes; the two best eligible experimental candidates
+and the best mathematical candidate, as a control, were tested. The scores of the column ``prior of a
+model-specific contact'' of the study are judgements and are not reproduced here.
+
+\subsection{The ranked list}\label{sec:realdata-rank}
+
+Table~\ref{tab:realdata-rank} is the list in the order of the first study's report, by what each idea could show. In
+the scored ranking the comb (row 3 here) preceded the maxima count (rows 1 and 2) by the tie-break ``executable on
+public data today''; that order is not one of content. All four idea files reached the statement of the Answer
+independently: no candidate of kind B for a physical system was found, and the referee found none omitted. A device
+built with delays $\log p$ would contain $\zeta$ by construction and would be an analogue computer, not a test.
+The columns ``data'' and ``verdict'' of rows 1 to 3 are those after the two later studies.
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{>{\raggedright}p{0.3cm}>{\raggedright}p{4.9cm}>{\raggedright}p{1.2cm}>{\raggedright}p{3.2cm}>{\raggedright\arraybackslash}p{4.0cm}}
+\toprule
+ & idea & kind & data & verdict\\
+\midrule
+1 & Maxima of an equal-weight absorbed spectrum: $\sqrt5/(\pi\kappa)=0.712/\kappa$ maxima per level for
+$\kappa\ge3.5$ (unitary class; $-1.4\,\%$ at $\kappa=3$, $+1.4\,\%$ at $\kappa=2$); autocorrelation zero at one
+width & A & none public; needs a response summed over at least $15\kappa$ weak ports or antenna positions &
+derived, no free function; an immediate corollary of published results
+(Section~\ref{sec:realdata-constants}); untested; a success would confirm the class, not $\zeta$\\
+2 & Neighbouring constants of the class: one cross section $0.561$ per width; group delay of one transfer
+function $0.869$; determinant delay of a two-port device, loss-dominated, $0.872$ ($0.85$ to $0.94$ at overlap 2
+to 8) & A & Erb and Anlage~\cite{ErbAnlage25}, three files; two rooms, two cavities and a reverberation
+chamber (Section~\ref{sec:realdata-public}) & looked at; the two-port devices are not in the required regime;
+cross-section and group-delay counts consistent with the registered values in 9 of 15 usable bands; tests the
+class\\
+3 & Prime-power comb in the primordial spectrum (teeth at log-frequency ratios $\log n/\log2$) & C &
+Planck 2018 TT, TE, EE~\cite{Planck18V}; ACT DR6; SPT-3G D1 & looked at twice; no detection; one Planck
+polarisation fluctuation does not replicate; cannot test the model whatever the outcome\\
+4 & Phase of the inverted-oscillator S-matrix in a point contact or an analogue horizon & A, no primes & none & a
+design only\\
+5 & Trapped-ion and NMR ``measurements'' of zeros & none ($\zeta$ is in the drive) & table of 80
+values~\cite{He21} & looked at; three of four data sets are low by $0.15$ to $0.17$, scatter $2.5$ to $10$ times
+the quoted errors; tests the apparatus only\\
+6 & Nuclear resonances, Ericson fluctuations, quantum dots, atoms, molecules & A, other class or other
+observable & public & no test: nuclei are in the orthogonal class and the measured quantities are weighted by the
+couplings to the ports\\
+7 & Gravitational-wave echoes, ringdown, photon ring, pulsar timing & C or none & public & no prediction; not
+run\\
+\midrule
+ & Control: variance, skewness and maxima of $\tau_a$ on the zeros numbered $1\,000\,001$ to $2\,000\,000$ & B, on
+a table of zeros & Odlyzko's table (Appendix~\ref{app:data}) & looked at; holds, with one correction to the variance formula
+of this paper\\
+\bottomrule
+\end{tabular}
+\caption{Candidate contacts between the two-rail system and data, in the order of the first study's report; rows 1
+to 3 as they stand after the two later studies. Row 5: the
+table was a machine transcription of the arXiv version, not checked against the journal. The limiting temperature
+against hadron thermodynamics, the horizon hooks and the string hooks of
+Sections~\ref{sec:forces}--\ref{sec:hawking} and~\ref{fs:strings} were not ranked: they are refuted or without
+prediction there.}
+\label{tab:realdata-rank}
+\end{table}
+
+\subsection{Test 1: a prime-power comb in the CMB power spectra (kind C)}\label{sec:realdata-planck}
+
+The object tested is a template with no physical derivation. No outcome is evidence for or against the model,
+$\zeta$ or RH, and a null result was the expected one. This subsection records the test of 6 December
+2026 in its sharpened form. An earlier crude look of the same day (one thin-shell projection factor for all spectra, diagonal errors,
+fixed cosmology, 2000 white-noise simulations, Planck only) gave the same verdict, no detection.
+
+\emph{Template.} A modulation of the primordial power spectrum,
+\[
+P(k)=P_0(k)\bigl[1+\epsilon\,D_a\bigl(s\ln(k/k_*)+t_0\bigr)\bigr],\quad
+D_a(t)=-2\sum_{n=p^m}\Lambda(n)\,n^{-1/2-a}\cos(t\log n),\quad k_*=0.05~\mathrm{Mpc}^{-1},
+\]
+over the prime powers $n\le97$ with $s\log n\le100$. Four parameters ($s$, $\epsilon$, $t_0$, $a$) are free and
+none is fixed by the model; the model has no mechanism that maps $t$ to $\ln k$. For $a\le\tfrac12$ the sum over
+$n$ does not converge, so the template depends on the cut $n\le97$: a convention, not a prediction.
+
+\emph{Method.} Transfer: CAMB~\cite{CAMB} at the Planck 2018 best fit, lensing included; the response of the
+lensed spectra to $\cos$ and $\sin(\omega\ln k/k_*)$ was computed at 405 log-frequencies $\omega\le101$ and
+interpolated, and the comb response, linear in $\epsilon$, agrees with CAMB run on the full comb at a
+five-standard-error amplitude to $10^{-5}$. Data: the Planck 2018 \texttt{plik\_lite}
+likelihood~\cite{Planck18V} (613 binned points: TT at $\ell=30$ to 2508, TE and EE at $\ell=30$ to 1996, with the
+foreground-marginalised covariance and the exact bin weights; taken from the public copy
+of~\cite{PrinceDunkley19}, not from the official archive; no multipole below 30), ACT DR6~\cite{ACTDR6} (117 of
+135 bands, $\ell\le4000$) and SPT-3G D1~\cite{SPT3GD1}. Removed exactly from residual and template, in the metric
+of the covariance: the six $\Lambda$CDM parameters (linear response), the calibration, the polarisation
+efficiency, and for ACT and SPT an aberration mode. Statistic: the matched filter $z=\hat\epsilon/\sigma$ on a grid
+of $823\times4000\times7$ values of $(s,t_0,a)$, $s=4.33$ to $86.5$,
+$a\in\{0,\tfrac18,\tfrac14,\tfrac38,\tfrac12,\tfrac34,1\}$, with one $t_0$ for all teeth, spectra and
+experiments. Global significance: the same scan on 5000 Gaussian simulations drawn from the covariance, so that
+the search over the grid is included in every global $p$ quoted. The Planck TT+TE+EE scan was declared the primary
+statistic before it was run, and the rules of the replication were written before the second data sets were
+evaluated at the points found; no $s$, $t_0$ or $a$ was fitted again in a second data set.
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{lrrlr}
+\toprule
+data & points & largest $|z|$ & at $(s,t_0,a)$ & global $p$\\
+\midrule
+Planck TT+TE+EE (primary) & 613 & 4.05 & $(16.03,\ 40.80,\ \tfrac38)$ & 0.43\\
+Planck TT & 215 & 3.43 & $(15.33,\ 72.20,\ 0)$ & 0.82\\
+Planck TE+EE & 398 & 5.35 & $(17.23,\ 41.425,\ \tfrac18)$ & 0.0056 ($0.017$ for three scans)\\
+ACT DR6 + SPT-3G D1 & 313 & 3.17 & $(33.63,\ 90.75,\ 0)$ & 0.87\\
+Planck + ACT + SPT & 926 & 3.93 & $(16.53,\ 69.35,\ 0)$ & 0.52\\
+\bottomrule
+\end{tabular}
+\caption{Scans for the comb template (study of 6 December 2026; not recomputed here). Global $p$: fraction of 5000
+simulations of the same scan whose largest $|z|$ exceeds that of the data. The median, $95\,\%$ and $99.73\,\%$
+levels of the largest $|z|$ under the null are $3.97$, $4.82$, $5.54$ for the primary scan. \NUM}
+\label{tab:realdata-comb}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{realdata_fig1_comb_scans.png}
+\caption{The comb template in CMB spectra: largest $|z|$ over $t_0$ and $a$ against the scale $s$ for the five
+scans of Table~\ref{tab:realdata-comb} (blue), with the null band per $s$ from 5000 simulations (grey: median to
+$95\,\%$; dotted: $99.73\,\%$) and the $95\,\%$ level of the global maximum (dashed). Only the Planck
+polarisation scan exceeds the dashed line, at $s=17.2$. \NUM}
+\label{fig:realdata-comb-scans}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{realdata_fig2_comb_replication.png}
+\caption{Replication at fixed points. For the point of largest fluctuation of Planck TT (T), of Planck TE+EE
+(P) and of the joint Planck scan (J): the amplitude $\hat\epsilon$ with one-standard-error bars in each data set,
+with $s$, $t_0$, $a$ held at the values of the point. Band: the value in the scan that defined the point. Orange:
+ACT and SPT, independent instruments. Green: the Planck half-mission cross spectrum (same sky). None of the three
+points is replicated. \NUM}
+\label{fig:realdata-comb-repl}
+\end{figure}
+
+\NUM\ Results (Table~\ref{tab:realdata-comb}, Figure~\ref{fig:realdata-comb-scans}). Primary scan: largest
+deviation $4.05$ standard errors, global $p=0.43$: no detection. With ACT and SPT added: $3.93$, $p=0.52$; ACT
+with SPT alone: $p=0.87$. The data do not select $a$ (the largest $|z|$ changes by less than $0.2$ across $a$ in
+every scan). The fluctuations of the first look near $s=46.5$ are $3.2$ to $4.0$ locally and lie below the null
+median of the global maximum.
+
+\emph{Comb-specificity}, the only part of the test that is about primes. The statistic is the largest $z^2$ of
+the comb scan minus the largest $\Delta\chi^2$ of a scan for a single tone at any frequency. It was calibrated on
+simulations: an injected single tone of six standard errors exceeds the null $95\,\%$ level of the statistic in
+$2.5\,\%$ of cases and an injected comb of the same strength in $86\,\%$. (The statistic first specified, the comb
+against a tone at the comb's own fundamental, responds to a tone as often as to a comb, $95\,\%$ against
+$94\,\%$, and is not used.) Data: $7.6$, $p=0.38$, for Planck and for Planck with ACT and SPT: no preference for
+companions at prime ratios over a single tone, and no significant single tone either ($p=0.50$ and $0.66$).
+
+\emph{The one fluctuation.} Planck polarisation alone (TE+EE) has a local deviation of $5.35$ standard errors at
+$s=17.23$, global $p=0.0056$ for that scan and $0.017$ after allowing for the three Planck scans. A primordial
+comb at that point would have to appear in Planck temperature at $5.3$ standard errors and in the polarisation
+spectra of ACT with SPT at $7.3$. Found (Figure~\ref{fig:realdata-comb-repl}): Planck TT gives
+$\hat\epsilon=+0.0010\pm0.0030$ against $-0.0158\pm0.0030$ in TE+EE, of the opposite sign and $4.0$ standard
+errors of the difference away; ACT with SPT in TE+EE gives $-0.0005\pm0.0022$, $4.2$ away. By the rule written
+before these numbers were computed: \emph{it does not replicate}. The points of largest fluctuation of Planck TT
+and of the joint Planck scan do not replicate in ACT with SPT either (expected $5.0$ and $4.4$ standard errors if
+real; found $0.49$ and $0.12$). Post hoc, not registered: the mean of $z^2$ over the whole grid is $1.67$ for
+Planck TE+EE against $1.0$ expected ($0.76$ for TT), and the more precise polarisation data of ACT and SPT do not
+show it; the fluctuation is a property of the Planck polarisation data (a statistical fluctuation or a residual
+systematic effect), not of the sky.
+
+\emph{Limits} ($95\,\%$, median over $t_0$; Planck with ACT and SPT): $|\epsilon|<0.0012$ to $0.013$ for $a=0$,
+$0.0020$ to $0.016$ for $a=\tfrac14$, $0.0031$ to $0.020$ for $a=\tfrac12$, as $s$ goes from 5 to 80; with Planck
+alone $0.0019$ to $0.021$. For the fundamental tooth this is 2 to 5 times below the single-tone limit of the same
+pipeline, because the template fixes the companions; it is a limit on that shape only. Combs injected as exact
+CAMB spectra at five standard errors are recovered without bias (within $1.6$ standard errors of the mean); the
+scan places such a comb at the right $s$ in 30 to $50\,\%$ of cases, so a detection would have needed follow-up
+at fixed $s$.
+
+\emph{Limits of the analysis.} A Gaussian binned likelihood at $\ell\ge30$; the cosmology marginalised by linear
+response around one fiducial model, with flat priors and no sampling; the published covariances taken as exact;
+Planck, ACT and SPT treated as independent although they share sky, so that the joint error is somewhat optimistic
+in temperature; the Planck likelihood from a public copy; the ACT bands above $\ell=4000$ dropped; the
+half-mission check in temperature only; the conventions of the template ($n\le97$, $\omega_n\le100$, the ranges
+of $s$ and $t_0$) inherited from the first look. The study expects a sampled analysis with the official
+likelihoods to change the limits by 10 to $20\,\%$ and not the verdict. The numbers are those of the study's
+report; they were not recomputed for this paper, and no referee pass is recorded for that study.
+
+\subsection{Test 2: maxima counts in absorbing wave systems (kind A)}\label{sec:realdata-microwave}
+
+Every statement of this subsection and of the next is of kind A: it holds for a symmetry class of chaotic
+scattering systems, involves no prime, and tests that class and not the two-rail model. This subsection records
+the first look of 6 December 2026 and the constants and corrections of the later study of the same day.
+
+\emph{Constants.} Rice's formula for a stationary Gaussian signal with spectral weight $w(T)$ gives
+$(1/2\pi)\sqrt{m_4/m_2}$ maxima per unit of the variable, $m_k=\int T^kw(T)\,\dd T$; for
+$w=T^p\e^{-\Gamma T}$ this is $\sqrt{(p+3)(p+4)}/(2\pi)$ per width $\Gamma$. For levels of common full width
+$\Gamma$ (uniform absorption) and overlap $\kappa=\Gamma/\Delta$, with $K$ the spectral form factor, the values
+in the limit of large overlap are in Table~\ref{tab:realdata-constants}. The factor $T$ of row (a) is the ramp of
+the form factor; rows (b$'$) and (d) are not Gaussian and were obtained by simulation. The determinant delay of a
+lossy device is \emph{not} $\tau_a$: poles and zeros of $S$ enter it with opposite signs and with the port
+couplings as weights, so the constant $0.712$ does not apply to published two-port data.
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{>{\raggedright}p{0.45cm}>{\raggedright}p{5.3cm}>{\raggedright}p{2.7cm}>{\raggedright}p{2.5cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+ & observable & spectral weight & maxima per width & status\\
+\midrule
+(a) & equal-weight time delay: sum of equal Lorentzians, one per level ($\tau_a$ with $\Gamma=2a$; the absorbed
+power summed over many weak ports) & $K\,\e^{-\Gamma T}$ & $\sqrt5/\pi=0.7118$ & Rice's formula; simulated;
+corollary of published results\\
+(b) & cross sections summed over many independent channel pairs & $\e^{-\Gamma T}$ & $\sqrt3/\pi=0.5513$ &
+classical\\
+(b$'$) & one cross section $|S_{ab}|^2$ & -- & $0.5613\pm0.0005$ & simulation; $0.562$ from the published
+room-acoustics value\\
+(c) & determinant delay, $M$ weak ports, absorption above the port widths & $T^2[K+2/(\beta M)]\e^{-\Gamma T}$ &
+$\sqrt{30}/(2\pi)=0.8717$ ($M$ fixed); $\sqrt{42}/(2\pi)=1.0314$ ($M\gg2\pi\kappa$) & Rice's formula; simulated\\
+(d) & group delay of one transfer function $S_{ab}$ & -- & $0.869\pm0.001$ ($0.869$ to $0.886$ with a direct
+component) & simulation; not found in the literature searched\\
+\bottomrule
+\end{tabular}
+\caption{Maxima per absorption width in the limit of large overlap (study of 6 December 2026; not recomputed
+here). $\Gamma$ is the full width at half maximum of one resonance, equal to the half width of the cross-section
+autocorrelation; in room acoustics $\Gamma=3\ln10/(\pi T_{60})=2.199/T_{60}$. Literature:
+Section~\ref{sec:realdata-constants}. \NUM}
+\label{tab:realdata-constants}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{realdata_fig3_maxima_overlap.png}
+\caption{Maxima per width against the overlap $\kappa$. Left: the equal-weight time delay, row (a) of
+Table~\ref{tab:realdata-constants}; right: the equal-weight sum of width-derivative shapes (row (c) with many
+weak ports). Circles: circular ensembles, $N=400$, 200 matrices (blue: unitary; red: orthogonal). Dashed: Rice's
+formula with the exact form factor. Squares and triangles: unfolded zeros of $\zeta$ at heights $6\times10^5$ to
+$10^6$ and near the $10^{22}$-nd zero. \NUM}
+\label{fig:realdata-overlap}
+\end{figure}
+
+\NUM\ \emph{Corrections} (random-matrix simulations, $N=400$, 200 to 300 matrices, errors $0.002$ to $0.004$;
+Figure~\ref{fig:realdata-overlap}). \emph{Finite overlap}, row (a), unitary class: within $0.5\,\%$ of $0.712$
+for $\kappa\ge3.5$; below that the count is not Gaussian: one maximum per level for $\kappa<0.5$, $+14\,\%$ at
+$\kappa=1.25$, $+1.4\,\%$ at $\kappa=2$, $-2.6\,\%$ at $\kappa=2.5$, $-1.4\,\%$ at $\kappa=3$. Orthogonal class:
+$0.679$, $0.691$, $0.694$, $0.702$ at $\kappa=3$, $4$, $6$, $8$, following Rice's formula with the exact form
+factor within $0.5\,\%$; the autocorrelation function crosses zero at $1.055$ to $1.015$ widths there and at
+$0.99$ to $1.00$ widths in the unitary class, with a minimum of $-0.123$ to $-0.130$ of the variance (Gaussian
+value $-\tfrac18$ at $\sqrt3$ widths). The variance differs between the classes by the factor $2/\beta$ and is
+the stronger discriminator. Rows (b$'$) and (d) approach their limits like $1/\kappa$; in the orthogonal class
+the factors are $1-0.40/\kappa$ and $1-0.35/\kappa$. \emph{Number of ports.} For the response summed over $M$
+weak ports or antenna positions of one configuration the level weights have variance $2/(\beta M)$, the weight
+is $[K+2/(\beta M)]\e^{-\Gamma T}$, and at large overlap
+\begin{equation}\label{eq:realdata-ports}
+n_{\max}\Gamma=\frac1{2\pi}\sqrt{\frac{120+24x}{6+2x}},\qquad x=\frac{2\pi\kappa}{M},
+\end{equation}
+which runs from $\sqrt3/\pi$ ($M\ll2\pi\kappa$) to $\sqrt5/\pi$ ($M\gg2\pi\kappa$). The relative deficit is
+$0.066\,x$ for small $x$: $1\,\%$ needs $M=40\kappa$ and $2.5\,\%$ needs $M=15\kappa$. Simulation at $\kappa=8$:
+$0.551$, $0.595$, $0.650$, $0.695$ at $M=1$, $5$, $20$, $100$ against $0.562$, $0.592$, $0.644$, $0.691$
+from~\eqref{eq:realdata-ports} (for $M\le2$ the process is not Gaussian). \emph{Width scatter} of relative size
+$s$: $(1/2\pi)\sqrt{(20+30y)/(1+y)}$ per width with $y=2\pi\kappa s^2$, to first order in $s^2$; a scatter of $5\,\%$ raises the count by 2 to
+$3\,\%$. \emph{Grid and noise.} Counting on a grid of step $\Gamma/8$ loses $2.7\,\%$ of the maxima of row (a)
+and a step $\Gamma/4$ about $10\,\%$; white noise adds maxima at the scale of the grid; both effects are
+contained in an exact formula for Gaussian processes on a grid, which is used in the tests below. \emph{Width.}
+Every constant scales as $1/\Gamma$, so an error of the width is the same relative error of the result; the ratio
+of two counts on the same data needs no width, for example (d) over (b$'$), $1.548$. \emph{Zeros of $\zeta$ as a
+third check} (unfolded; random weights where an observable needs them): near the $10^{21}$-st and $10^{22}$-nd
+zero the counts of row (a) equal the class values within errors of $0.005$ to $0.010$ for $\kappa=1$ to 8; for
+$6\times10^5<t<10^6$ they lie 1 to $2\,\%$ above for $\kappa=3$ to 6 and $6\,\%$ above at $\kappa=8$ ($a=2.1$),
+where the width is no longer small against $\log2$. That excess is the prime-specific part of $c(a)$
+in~\eqref{eq:path-rice}, of kind B, and is not part of any proposal for a laboratory.
+
+\emph{First look: the determinant delay of two-port devices.} \emph{Data.} Complex $\det S$ deposited by Erb and
+Anlage~\cite{ErbAnlage25}: two tetrahedral cable networks ($9$ to $10$~GHz, $32\,001$ frequencies by 301 and 601
+settings) and one flat cavity ($8$ to $9$~GHz). The registration required the mean delay to be small against its
+fluctuation, an exponential decay of the time-domain power, a width of at least twice the level spacing, and 300
+extrema. \NUM\ Results. The requirements fail in all three files, as the registration expected. The networks have
+width over spacing $0.56$ and $0.54$ and are dominated by the couplings: about one maximum per level ($0.85$ to
+$1.11$), which measures the level density. The cavity is near the required regime (width over spacing about 2)
+and gives, post hoc, $0.74$ to $0.77\pm0.03$ maxima per width with a further $\pm15\,\%$ from the uncertainty of
+the width; this covers $0.872$, $0.712$ and the lower edge of the registered band alike. Verdict: not
+discriminating; no statement about the model or about the class follows. The time delay is negative on $2.4$ to
+$18\,\%$ of the band; in a lossy device this reports on which side of the real axis the zeros of $S$ lie and has
+no content about $\zeta$. Referee: the numbers of the first file were recomputed and agree; the other two files
+($1.0$~GB) were not fetched again.
+
+\subsection{Pre-registered counts on public room and reverberation-chamber data (kind A)}\label{sec:realdata-public}
+
+\emph{What was looked for.} The constant $0.712$ needs one configuration of a chaotic cavity or network with
+$\kappa\ge3.5$, complex data, and the response summed over at least $15\kappa$ weak ports or antenna positions,
+preferably with time reversal broken. \emph{No public data set meets this}, and none with broken time reversal in
+the overlapping regime was found. Data that allow the neighbouring constants (b$'$) and (d) to be counted were
+found and tested. All five systems are time-reversal invariant (orthogonal class), and none measures the
+equal-weight time delay: the rooms have one source, the first cavity one pair of ports, and in the other two the
+cavity changes between sweeps.
+
+\emph{Data.} D1: an empty cuboid room of $43.35$~m$^3$~\cite{DTUrooms} (complex transfer functions, 0 to
+1000~Hz in steps of $0.1$~Hz, one corner source, 2023 receiver positions; $\kappa=3$ to 11 in the bands used).
+D2: a furnished classroom of 186~m$^3$~\cite{DTUrooms} (0 to 5000~Hz in steps of 1~Hz, 4761 positions;
+$\kappa>100$). E1: a cavity of $0.76$~m$^3$ with a programmable metasurface~\cite{UMDcavities} ($S_{21}$, 3 to
+4~GHz, 100 configurations used; $\kappa=8$ to 11). E2: a mode-stirred reverberation
+chamber~\cite{NISTchamber} (the $2\times2$ matrix $S$ at $3.9$ to $4.0$~GHz, 200 stirrer positions used). E3: a
+quarter-bow-tie cavity with one port~\cite{UMDcavities} ($S_{11}$, 120 realisations; width over spacing 3 to 7).
+
+\emph{Registration.} Written before any statistic was computed on the room data (part 1), and, for the three
+microwave sets, after part 1 was run and before any statistic was computed on those files (part 2). Registered:
+$S_1$, the maxima of $|H|^2$ per width; $S_2$, the maxima of the group delay of $H$ per width; $S_3=S_2/S_1$,
+which needs no width. Predictions: the continuum values $0.5613$ and $0.869$ (ratio $1.548$) reduced to the grid
+of each file by a simulated table, times $1-a/\kappa$ with $a=0.35$ to $0.40$. The width is taken from the decay
+of the band impulse response. A noise gate compares a surrogate with the measured energy--time curve, with and
+without its floor, and decimates the grid until the two agree within $2\,\%$. Tolerance for ``consistent'': the
+quadrature sum of the uncertainty of the width (at least $3\,\%$), the statistical error and $3\,\%$; $3\,\%$ for
+$S_3$; ``inconsistent'' outside twice that.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{realdata_fig4_public_data.png}
+\caption{Public data against the registered values: measured over predicted, for the maxima of the squared modulus
+per width (left), the maxima of the group delay per width (middle) and their ratio (right), in the 15 usable
+bands. Grey: registered tolerance. Crosses: the envelope surrogate, which uses the measured decay in place of a
+single exponential. D1, D2: rooms; E1: metasurface cavity; E2: reverberation chamber; E3: one-port cavity.
+All systems are in the orthogonal class. \NUM}
+\label{fig:realdata-public}
+\end{figure}
+
+\NUM\ Results (Figure~\ref{fig:realdata-public}; 15 usable bands; four bands did not pass the noise gate).
+\begin{itemize}
+\item \emph{Cross-section constant} (row (b$'$); known since 1962--1963). In the twelve usable bands with a
+ transmission-type observable the count is within $-6.7$ to $+4.0\,\%$ of the registered value, inside the
+ tolerance set by the width in every band. This confirms a classical result and checks the procedure.
+\item \emph{Group-delay constant} (row (d)). Where the decay is close to a single exponential (the cuboid room,
+ the lowest classroom band, the metasurface cavity, the chamber) the count is within $-1.5$ to $+2.5\,\%$ of the
+ registered value in ten bands and $+6.9\,\%$ in one (width known to $10\,\%$). In the two upper classroom bands
+ the count is $10\,\%$ above the single-width value; the decay there has two slopes, and the surrogate with the
+ measured decay reproduces the data within $0.3\,\%$. By the registered reading, Gaussian statistics hold there
+ and the assumption of a single exponential does not.
+\item \emph{Ratio of the two counts}, which needs no width. Reverberation chamber: $1.432$ and $1.435$, each
+ $\pm0.013$, against $1.434$. Metasurface cavity: within $2.4\,\%$. Cuboid room: 3 to $6\,\%$ above the
+ registered value, more at lower overlap; the registered statement that the ratio does not change by more than
+ $2\,\%$ at finite overlap is not confirmed for this room.
+\item \emph{One-port reflection delay} (E3): 7 and $13\,\%$ below the registered values with statistical errors
+ of 3 to $7\,\%$; not discriminating.
+\item \emph{Tally by the registered rule}: 9 of the 15 usable bands consistent; 4 marginal or inconsistent
+ through a secondary criterion (the ratio in the cuboid room at low overlap; E3); 2 inconsistent with the
+ single-width value and consistent with the surrogate.
+\item \emph{Summed energy} (the cuboid room; energy summed over all 2023 receivers; the one attempt at a summed
+ observable). Maxima per width $0.40\pm0.04$, $0.40\pm0.01$, $0.35\pm0.02$ in the three bands, against the three
+ registered alternatives $0.54$ (uncorrelated levels, equal weights), $0.67$ to $0.69$ (rigid levels, equal
+ weights) and $0.50$ to $0.53$ (rigid levels, weights of a single source): 25 to $35\,\%$ below all of them.
+ The autocorrelation function is positive throughout, so the shape of a rigid spectrum is absent, as expected
+ for a cuboid; the variance agrees with the third alternative and the count does not. Post hoc: the exact modes
+ of an ideal cuboid of these dimensions give $0.53$ to $0.58$, so degeneracies do not explain the low count; the
+ part of the fluctuation common to all receivers has a shorter memory than that of one receiver. The cause was
+ not identified. This is reported as an unexplained deviation, in a room that is not chaotic and with one source.
+\end{itemize}
+Departures from the registration: 200 surrogate draws in place of 20; the floor subtraction implemented with an
+exponential continuation; for E3 no value of the ratio was registered.
+
+\emph{What these counts say.} They test the Gaussian statistics of single transfer functions in the orthogonal
+class and the procedure an experiment would use (width from the decay, grid correction, noise gate). They do not
+test the constant $0.712$, its autocorrelation zero or the unitary class. They are a test of a universality
+class and not of the zeta model: the two-rail system shares with these rooms and cavities only the general
+mechanism, a Gaussian process whose spectrum is fixed by the absorption, which is common to every reverberant
+system. The numbers are those of the study's files; they were not recomputed for this paper.
+
+\subsection{Test 3: the zeros as control (kind B, mathematics data)}\label{sec:realdata-zeros}
+
+\emph{Data.} Odlyzko's table of the first $2\,001\,052$ zeros (stated accuracy $4\times10^{-9}$; sha256 of the
+compressed file \texttt{6acacb47\ldots86d155da}), zeros numbered $1\,000\,001$ to $2\,000\,000$, which had not
+been used before in this paper; interior window $600\,330.3\le t\le1\,131\,884.5$ with $999\,774$ zeros.
+$\tau_a(t)$ is the sum of the Lorentzians of the zeros near $t$ plus the smooth density for the others.
+
+\emph{Rows $a\ge\tfrac12$ (identities; they test the table and the pipeline).} \NUM\ Variance $1.610402\pm0.000032$
+at $a=\tfrac12$ and $0.320966\pm0.000004$ at $a=1$ against $4V=1.610405$ and $0.320968$ (grid of the study; the
+referee's pair sums and those of this revision give $1.610359$ and $0.320919$, a method accurate to
+$5\times10^{-5}$, so the agreement is confirmed to $1.5\times10^{-4}$). Skewness $-0.20686\pm0.00009$ and
+$-0.30044\pm0.00004$ against $-0.20700$ and $-0.30043$ from the third cumulant
+$-6\sum_p(\log p)^3x^2/(1-x)^2$, $x=p^{-1-2a}$.
+
+\emph{Rows $a<\tfrac12$: the correction.} The registered prediction was the formula of the earlier versions of
+this paper, $4V(a)-\langle(t/2\pi)^{-2a}\rangle/(2a^2)$. It was neither ``consistent'' nor ``refuted'' by its
+registered thresholds (refutation at $1\,\%$): it is low by $0.61$, $0.52$, $0.065\,\%$ of the measured value at $a=0.05$, $0.1$,
+$\tfrac14$ (the study quotes $0.62\,\%$ at $a=0.05$, relative to the prediction). Post hoc, the study replaced the coefficient $1/(2a^2)$ by $C(a)$ of~\eqref{eq:lim-finite}, the
+coefficient of the known formula of Bogomolny and Keating~\cite{BogomolnyKeating} and of Conrey and
+Snaith~\cite{ConreySnaith07}, of which $1/(2a^2)$ is the leading term at small $a$; the agreement is then
+$6\times10^{-5}$ or better with no free parameter. The study and its referee quoted that formula from memory.
+For this revision the source was read (statement and status in Section~\ref{sec:lim-rail}: it follows from the
+ratios conjecture and is not a theorem), and the comparison was recomputed from the table with a program written
+for the purpose (pair sums, no grid; Table~\ref{tab:realdata-var}). The recomputation reproduces the measured
+variances of the study to $5\times10^{-6}$ in relative terms and both sets of predictions, and adds two lower
+windows of the same table and the block of $10^4$ zeros at the $10^{12}$-th zero. The term without primes, the
+sine-kernel value $(1-\langle\e^{-2aL}\rangle)/(2a^2)$, is $138.64$, $45.29$, $7.978$ in the first window, above
+the measured values by $1.0$, $3.2$, $11\,\%$: the prime terms are required. This agreement is post hoc; it is a
+statement about a known conjectural formula of number theory on a table of zeros, and not a new prediction of
+the model.
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{llrrrrrr}
+\toprule
+zeros & $a$ & measured & block error & earlier form & \eqref{eq:lim-finite} & earlier, rel. & \eqref{eq:lim-finite}, rel.\\
+\midrule
+$1\,000\,001$ to $2\,000\,000$ & 0.05 & 137.2721 & 0.0124 & 136.4302 & 137.2673 & $-0.61\,\%$ & $-3.5\times10^{-5}$\\
+($L=11.47$ to $12.10$) & 0.1 & 43.88218 & 0.00488 & 43.65490 & 43.87967 & $-0.52\,\%$ & $-5.7\times10^{-5}$\\
+ & 0.25 & 7.165687 & 0.000490 & 7.161033 & 7.165571 & $-0.065\,\%$ & $-1.6\times10^{-5}$\\
+$200\,001$ to $400\,000$ & 0.05 & 127.7088 & 0.0265 & 126.7548 & 127.7240 & $-0.75\,\%$ & $+1.2\times10^{-4}$\\
+($L=10.01$ to $10.63$) & 0.1 & 42.3473 & 0.0136 & 42.0533 & 42.3545 & $-0.69\,\%$ & $+1.7\times10^{-4}$\\
+ & 0.25 & 7.14670 & 0.00184 & 7.13749 & 7.14693 & $-0.13\,\%$ & $+3.3\times10^{-5}$\\
+$50\,001$ to $100\,000$ & 0.05 & 118.4569 & 0.0526 & 117.3466 & 118.4442 & $-0.94\,\%$ & $-1.1\times10^{-4}$\\
+($L=8.77$ to $9.39$) & 0.1 & 40.6669 & 0.0314 & 40.2714 & 40.6578 & $-0.97\,\%$ & $-2.2\times10^{-4}$\\
+ & 0.25 & 7.11736 & 0.00591 & 7.09838 & 7.11596 & $-0.27\,\%$ & $-2.0\times10^{-4}$\\
+$10^{12}+1$ to $10^{12}+10^4$ & 0.05 & 181.08 & 0.70 & 180.49 & 180.72 & $-0.33\,\%$ & $-0.20\,\%$\\
+($L=24.48$) & 0.1 & 48.21 & 0.32 & 47.99 & 48.01 & $-0.46\,\%$ & $-0.43\,\%$\\
+\bottomrule
+\end{tabular}
+\caption{Variance of the time delay for $a<\tfrac12$ on tables of zeros, recomputed for this revision
+(6 December 2026). ``Measured'': mean of $(\tau_a-\log(t/2\pi))^2$ over the interior of the window, from pair
+sums of the zeros to separation 400 (150 in the last block) and the smooth density beyond. ``Block error'':
+standard error of the mean over 20 blocks (10 in the last block) of the residual against~\eqref{eq:lim-finite}
+evaluated with the block's own average of $(t/2\pi)^{-2a}$. ``Earlier form'': $4V(a)-\langle(t/2\pi)^{-2a}\rangle/(2a^2)$.
+Relative columns: prediction over measurement minus 1. The three values of $a$ in a window share the same zeros.
+In the first three windows the earlier form is off by $68$, $47$, $9.5$; $36$, $22$, $5.0$; $21$, $13$, $3.2$ block
+errors and~\eqref{eq:lim-finite} by at most $0.6$. The block at the $10^{12}$-th zero does not discriminate
+($8753$ zeros; both forms within $0.8$ block errors). $a=\tfrac14$ is the edge of the range in
+which~\cite{ConreySnaith07} state the formula. \NUM}
+\label{tab:realdata-var}
+\end{table}
+
+\emph{Maxima.} \NUM\ (study; not recomputed here.) At $a=1$ the count of maxima, converged in the grid step, is
+$191\,914\pm152$, that is $0.7221\pm0.0006$ per width $2a$: $0.9930\pm0.0008$ of the Gaussian value
+$c(1)=0.727$ of~\eqref{eq:path-rice}, and $1.2\pm0.4\,\%$ above a simulation of
+unitary-class levels with equal widths at the same overlap ($0.7133\pm0.0030$; $2.9$ standard errors, limited by
+the simulation). At $a=\tfrac12$ the count is $395\,986\pm544$, $2.4\,\%$ above the Gaussian value; the
+registered correction had the opposite sign and was not met. The referee's simulation of the class at the same
+overlap ($\kappa=1.88$) gives $+2.9\pm0.3\,\%$: the excess is an effect of finite overlap in the class, kind A,
+and the registered number was wrong because it came from a prime sum cut where its fourth moment had not
+converged. So the heuristic status of the constant in~\eqref{eq:path-rice} (P56) is made more precise: at $a=1$
+the Gaussian value is $0.7\,\%$ too high, at $a=\tfrac12$ it is $2.4\,\%$ too low.
+
+\subsection{The corrected formula and what else it touches}\label{sec:realdata-formula}
+
+The corrected statement is~\eqref{eq:lim-finite}, with its status, in Section~\ref{sec:lim-rail}. Checked for the
+same slip: (i) the expansion $V(a)=1/(8a^2)+V_0+V_1a+\dots$ and Table~\ref{tab:lim-V} concern the prime sum at
+infinite height and are not affected ($4V=197.787136$, $48.362297$, $7.182845$ at $a=0.05$, $0.1$, $\tfrac14$
+were recomputed by the identity of Section~\ref{sec:lim-rail} and by a direct sum over primes to $2\times10^7$);
+(ii) the statements ``$4V(a)\to1/(2a^2)$ as $a\to0$'' in the dictionary are about that sum and stand;
+(iii) the columns of Tables~\ref{tab:lim-var} and~\ref{tab:heavy-tau} that held the earlier heuristic were
+recomputed (changes up to $1.2\,\%$ of the variance, all inside the window scatter of those tables);
+(iv) the ratios of the two-rail variance to the sine-kernel value in Section~\ref{sec:sykopen-many} are
+measured numbers and stand; \eqref{eq:lim-finite} reproduces them within $1.1$ standard errors where the earlier
+form was $0.4$ to $0.9\,\%$ low for $\kappa\le0.34$ (windows at $5\times10^5$ and $3\times10^4$, $\tau_a$ from ball
+arithmetic and not from a table of zeros); (v) no figure of this paper used the earlier form. The
+variance~\eqref{eq:lim-finite} is known number theory restated in scattering language: for $a\ge\tfrac12$ it is
+the explicit formula, and for $a<\tfrac12$ the formula of Bogomolny and Keating and of Conrey and Snaith.
+
+\subsection{The maxima constants in the literature}\label{sec:realdata-constants}
+
+Status after a literature search of 6 December 2026 (general queries; the sources read where they could be
+fetched) and a check of the three attributions below on 7 December 2026; the level of each check is stated in
+the bibliography.
+\begin{itemize}
+\item \emph{The cross-section constant.} Counting the maxima of a fluctuating cross section to obtain its
+ correlation width is the method of Brink and Stephen~\cite{BrinkStephen63} (1963). The value
+ $\sqrt3/\pi\approx0.55$ per width for many channels is reported as theirs, with Dallimore and
+ Hall~\cite{DallimoreHall65}, by Dietz, Richter and Samajdar~\cite{DietzRichterSamajdar15}, who measured the
+ saturation at $0.55$ on a microwave billiard and found it the same with and without time-reversal invariance;
+ the letter of 1963 itself was not read. In room acoustics Schroeder and Kuttruff~\cite{SchroederKuttruff62}
+ (1962) give the mean spacing of the maxima of a frequency response as $3.91/T_{60}$ from theory and
+ $3.90/T_{60}$ from a Monte Carlo computation, that is $0.562$ per width: the value for a single transfer
+ function, row (b$'$) of Table~\ref{tab:realdata-constants}, $2\,\%$ above the Gaussian value. The same
+ authors~\cite{DietzRichterSamajdar15} and Ramos et al.~\cite{RamosEtAl11} give $3/(\pi\sqrt2)=0.675$ for a
+ squared-Lorentzian correlation function (variation of a parameter).
+\item \emph{The autocorrelation function of the time delay},
+ $\Gamma^2(\Gamma^2-\varepsilon^2)/(\Gamma^2+\varepsilon^2)^2$ with its zero at one width, is published:
+ by Shushin and Wardlaw~\cite{ShushinWardlaw92} (1992), in a scattering model whose $S$-matrix poles are the
+ zeros of $\zeta$, from Montgomery's pair correlation (the form as quoted by Eckhardt~\cite{Eckhardt93}); by
+ Lehmann, Savin, Sokolov and Sommers~\cite{LehmannEtAl95} (1995) for many channels in the orthogonal class; and
+ by Vallejos, Ozorio de Almeida and Lewenkopf~\cite{VallejosEtAl98} (1998) for both classes. It is the small-$a$
+ form of $C_a(\delta)$ of Section~\ref{sec:heavy-observables}.
+\item \emph{The number $\sqrt5/\pi$ as a density of maxima} is published by Barbosa, Hussein and
+ Ramos~\cite{BarbosaHusseinRamos13} (2013), for the conductance of a chaotic quantum dot with many channels and
+ opaque barriers, whose correlation function has the same form; they call it ``a new chaos number''.
+\end{itemize}
+Consequence. The constant $\sqrt5/\pi=0.712$ per width for the time delay is Rice's formula applied to the
+published autocorrelation function, and the same number as the published one for another observable with the same
+correlation function. \emph{It is an immediate corollary of published results and not new theory.} No source was
+found that states it for a time delay, a group delay or a smoothed level density; a negative search result is not
+a proof of absence (a keyword search for the number did not find the article of 2013, which was reached through
+a list of citing papers). Earlier wording, corrected with this revision: versions 1 to 3 listed the
+constant~\eqref{eq:path-rice} among what is new on the model side (Section~\ref{sec:path-shows}) and said that
+$0.551$ ``was not compared with the literature'' (Section~\ref{sec:path-limits}); a draft of 6 December 2026, not released,
+said that $0.712$ was ``not found in the literature after a limited search''. What this paper adds to the published results is limited to: the
+identification of $\tau_a$ with the equal-weight observable of the class; the corrections of
+Section~\ref{sec:realdata-microwave} (overlap, number of ports, width scatter, grid); the counts on zeros and on
+$L$-functions; and the prime-specific excess of $c(a)$ over $\sqrt5/\pi$ at larger $a$, which is arithmetic and
+has no laboratory counterpart. The group-delay constant $0.869$ of row (d) was not found in the same search
+(room acoustics, reverberation chambers, random media); it is a simulation value, and the public data of
+Section~\ref{sec:realdata-public} agree with it at the level of 1 to $2.5\,\%$.
+
+\subsection{Bottom line}\label{sec:realdata-bottom}
+
+\NOC\ There is no model-specific connection between the two-rail system and experimental data, and none can be
+derived from the model as it stands. The reason is one: the model has no map from its variable $t$ to physical
+units, and a real device has its own shortest orbits in place of $\log2$, $\log3$, $\log5$. The earlier remarks of
+this paper are confirmed after examination: nothing in the black-hole or gravitational-wave material is testable,
+because no prediction exists; for the cosmic microwave background there is only a template, now run with the
+published covariance on three experiments, without detection, and its one fluctuation failed a pre-registered
+replication. What the model shares with laboratory systems is of kind A only; the constants of that kind for
+single transfer functions agree with public room and chamber data, which tests a universality class, and the one
+constant that applies to $\tau_a$ is a corollary of published results for which no public data exist. The
+prime-specific numbers that were confirmed were confirmed on zeros, where they are known mathematics.
+
+\subsection{The one proposed experiment, and its limit}\label{sec:realdata-experiment}
+
+\SPEC\ (a proposal; not run.) Measure the count of maxima of an equal-weight spectrum under uniform absorption.
+Set-up: a microwave network or cavity with time reversal broken (circulator or ferrite), absorption width of
+$3.5$ or more level spacings, and the absorbed power summed over $M\ge15\kappa$ weakly coupled ports or antenna
+positions of one configuration ($40\kappa$ for an accuracy of $1\,\%$; \eqref{eq:realdata-ports}); the spacing
+from the Weyl count and the width from the decay of the time-domain power, each known independently of the
+statistic, the width to 2 to $3\,\%$; counts on grids of step $\Gamma/4$ and $\Gamma/2$ compared with the grid
+formula. Prediction with nothing left free: $0.712$ maxima per absorption width (against $0.551$ for many summed
+cross sections, $0.561$ for one, and $0.869$ for the group delay of one transfer function), and an
+autocorrelation function that crosses zero at one width and has its minimum, $-0.125$ of the variance, at
+$1.73$ widths. The count is sub-Poissonian (variance over mean about $0.2$), so 2000 maxima give $1\,\%$. The orthogonal
+value is lower by $3\,\%$ at $\kappa=4$ and $1.4\,\%$ at $\kappa=8$; to separate the classes by the count at
+three standard errors needs 2000 maxima and the width to $1\,\%$ at $\kappa=4$, and the variance, which differs
+by a factor of nearly 2, separates them sooner. A deviation above $5\,\%$ after the stated corrections, with the
+counts for single transfer functions in agreement, would mean that the device is not described by the class at
+that overlap. The constant is not new (Section~\ref{sec:realdata-constants}); the measurement for a time delay
+was not found in the literature. A written proposal exists as a working note of the author, not published;
+groups with apparatus of this kind are named in it (College Park, Warsaw, Nice); no request was sent.
+\emph{Limit, which must be stated with the proposal:} agreement would confirm a universality class of which the
+model is one member. It would not connect $\zeta$ to the laboratory, and it would not test the model.
+
+\subsection{Not worth pursuing}\label{sec:realdata-not}
+
+\begin{itemize}
+\item The comb in cosmological data beyond what was done: a sampled analysis with the official likelihoods would
+ change the limits by 10 to $20\,\%$ and can deliver only a limit on a shape that the model does not predict;
+ large-scale-structure data likewise, unless a derivation fixes $s$, $t_0$ or $a$.
+\item Gravitational-wave echoes, ringdown, the photon ring, pulsar timing: no prediction exists.
+\item Public two-port data for the constant $0.712$: a different observable.
+\item Further public room and chamber data for the constants of single transfer functions: they would repeat
+ Section~\ref{sec:realdata-public} with less data.
+\item Nuclear and atomic resonance statistics as tests of the model: orthogonal class; the \U{238} file is partly
+ constructed to follow the laws of the class (Section~\ref{sec:nucleus}).
+\item Trapped-ion and NMR realisations of the zeros: $\zeta$ is an input of the device.
+\item Any search for a physical mass, frequency or length from the model: it has no units.
+\end{itemize}
+
+\subsection{Limits of this record}\label{sec:realdata-limits}
+
+The three registrations of the first study were written minutes before the runs by the same pipeline; they fix
+the statistics but are not independent registrations. Every central number of that study was recomputed by its
+referee with separate programs, except the 2000-simulation scans of the first look at test 1, two of the three
+microwave files, and the grid measurement of test 3 (a different method was used). The two later studies
+(Sections~\ref{sec:realdata-planck}, \ref{sec:realdata-microwave} from the constants on,
+and~\ref{sec:realdata-public}) were made on the same day by the same pipeline; their registrations were written
+before the statistics they fix, as stated in each place, and are not independent registrations either; no
+referee pass is recorded for them, and their numbers are quoted from their reports. For this paper only the
+variance rows of test 3 and the coefficient $C(a)$ were recomputed (6 December 2026). Of the references,
+\cite{ConreySnaith07} was read on 6 December; on 7 December the three attributions of
+Section~\ref{sec:realdata-constants} were checked at the level stated in the bibliography (two abstracts, one
+full text, one bibliographic record with its content through a later paper). The scripts of the three studies
+are stored as written and were not rerun; the third-party data are cited and not stored. Not done: a sampled
+likelihood analysis of the comb with the multipoles below 30; the half-mission check in polarisation; any
+measurement of the equal-weight observable; the form factor of the zeros in $1<\tau<1.5$ against the formula
+of~\cite{BogomolnyKeating} (the unexplained observation recorded after the table of tests); families of
+$L$-functions; any request for data. No person has checked this section.

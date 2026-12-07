@@ -126,3 +126,35 @@ ranks are in `src/data/key-results.js`.
 - Wording: the two reader's editions are named "Reader's edition of grh-lean: the argument" and "Reader's
   edition of grh-lean: declaration by declaration" in `readers-editions`; three items of the nucleus paper refer
   to sections of version 3 where they said "in preparation".
+
+## 7 December 2026
+
+Made by one AI agent (Claude) with version 4 of the nucleus paper (`papers/RELEASE_NOTES_V4.md`); nothing was
+re-run and there was no second reviewer.
+
+- `time-delay-maxima`: importance 2 to 1; tier "holds, limited consequence" to "holds, mainly internal"; rank 9
+  to 11; novelty label "no literature search is recorded" to "the constant is a corollary of published results;
+  the counts on zeros are the project's". Reason, by the written tests: a literature search of 6 December 2026
+  (checked on 7 December) shows that the limit √5/π of the constant is Rice's formula applied to the published
+  autocorrelation function of the time delay (Shushin and Wardlaw 1992; Lehmann, Savin, Sokolov and Sommers
+  1995; Vallejos, Ozorio de Almeida and Lewenkopf 1998), and that the same number is published as a density of
+  maxima for the conductance of quantum dots (Barbosa, Hussein and Ramos 2013). The main content of the item is
+  therefore a recomputation of a known constant in the project's vocabulary, which is the test for score 1 ("a
+  restatement of known mathematics in the project's vocabulary ... a recomputation of known facts"), and the
+  tier whose meaning is "the consequence is inside the project, or the content is known". What remains the
+  project's own (the counts on zeros and on L-functions, the deviations at finite overlap) is a numerical
+  observation of modest content and does not carry score 2 by itself, because its headline number is the known
+  one. The item was placed first in its new tier. Arbitrariness unchanged (2).
+- Ranks: `geometric-form-argument` 10 to 9 and `intertwiner-last-step` 11 to 10, as a consequence. No score of
+  any other item changed.
+- `limiting-temperature`: scores unchanged (importance 1). Its evidence line now gives the finite-height form of
+  the variance for a < 1/2 as the conjectural formula of the literature with coefficient
+  C(a) = −2ζ(1−2a)ζ(1+2a)A(2a) (version 4 of the paper). The item never quoted the coefficient 1/(2a²) that
+  version 3 of the paper used; its statement (the expansion of V(a), the infinite-height variance 4V(a)) is not
+  affected.
+- `nucleus-r-function`: scores unchanged (importance 2). Page, script and file counts are those of version 4; the
+  note names the result of Section 19 (no prediction specific to the model for experimental data) and no longer
+  says "in preparation" of the open-channel SYK comparison, which has been in the paper since version 3.
+- Labels: the links to the paper and to the standalone Section 14 give the page counts of version 4 (164 and 28).
+- The sentence "No literature search was made for the added numerical observations" under "Not done" above
+  still holds for the other added numerical observations.

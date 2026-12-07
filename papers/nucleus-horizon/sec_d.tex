@@ -34,6 +34,36 @@ $10^{22}$: Odlyzko's tables \texttt{zeros3}, \texttt{zeros4}, \texttt{zeros5}, r
 zeros at large height were recomputed. Zeros of $A_a$, $B_a$ and the low zeros used in the Hamiltonian runs were
 computed afresh in ball arithmetic.
 
+\paragraph{Data of Section~\ref{sec:realdata} (added 6 December 2026).} Zeros: Odlyzko's table \texttt{zeros6}
+(the first $2\,001\,052$ zeros, stated accuracy $4\times10^{-9}$), fetched on 6 December 2026 from the address
+above; $14\,369\,780$ bytes compressed, sha256 \texttt{6acacb47\ldots86d155da}; zero $1\,000\,001$ is at
+$600\,270.301$ and zero $2\,000\,000$ at $1\,131\,944.472$; not stored with the paper. Planck 2018 unbinned TT, TE and EE spectra and the
+best-fit theory spectrum (release 3, files \texttt{COM\_PowerSpect\_CMB-TT/TE/EE-full\_R3.01.txt} and the
+\texttt{base-plikHM-TTTEEE-lowl-lowE-lensing-minimum-theory} file): Planck Legacy Archive, with identical copies
+(sha256) from the NASA/IPAC mirror; not stored. Microwave data: J.~Erb and S.~Anlage, data set of
+\cite{ErbAnlage25} in the repository of the University of Maryland, doi:10.13016/lxva-rkcs (CC0), three files of
+$146$, $291$ and $713$~MB, MD5 sums equal to the repository values; not stored. Trapped-ion table: a machine
+transcription of two tables of the arXiv version of~\cite{He21}, not checked against the journal. No figure was
+digitised. The values of tests 1 and 2 of Section~\ref{sec:realdata} are those of the study of 6 December 2026;
+they were not recomputed for this paper.
+
+\paragraph{Data of the two later studies of Section~\ref{sec:realdata} (added 7 December 2026).} None is stored
+with the paper; each is public and is cited with what is needed to fetch it. Comb test: the Planck 2018
+\texttt{plik\_lite} likelihood (version 22: 613 band powers, covariance, bin weights) in the copy of the public
+repository \texttt{planck-lite-py} of~\cite{PrinceDunkley19}, not the official archive; the ACT DR6 CMB-only
+band powers, version 1.0, from the NASA LAMBDA archive~\cite{ACTDR6}; the SPT-3G D1 band powers and covariance
+in the ``SPT-lite'' form from the public repository of the collaboration~\cite{SPT3GD1}; the Planck 2018 SMICA
+half-mission maps and mask (Planck Legacy Archive) for the half-mission cross spectrum in temperature. Maxima
+counts: the two DTU room data sets~\cite{DTUrooms} (doi:10.11583/DTU.13315289 and 10.11583/DTU.13315286;
+CC~BY~4.0); the two cavity data sets of the University of Maryland~\cite{UMDcavities} (doi:10.13016/lqos-6auz
+and 10.13016/hozi-03g2); the reverberation-chamber data set of NIST~\cite{NISTchamber}
+(doi:10.18434/mds2-4091); Odlyzko's blocks of $10^4$ zeros near the $10^{12}$-th, $10^{21}$-st and $10^{22}$-nd
+zero (address above). Found and not used, with the reason, in the notes of the study: six further room data sets
+(few positions per room or a short decay), three further cavity or chamber deposits (frequency step of one width
+or more, or small overlap). The values quoted in Sections~\ref{sec:realdata-planck},
+\ref{sec:realdata-microwave} and~\ref{sec:realdata-public} are those of the two studies; they were not
+recomputed for this paper.
+
 \paragraph{Horizon numbers.} Computed from CODATA constants and the solar mass $1.98841\times10^{30}$~kg:
 $r_s=2953.25$~m, $\kappa=1.5216\times10^{13}$~m/s$^2$, $T_H=6.170\times10^{-8}$~K,
 $S_{\rm BH}/k_B=1.0489\times10^{77}$.
@@ -183,7 +213,10 @@ of that section (not always the nucleus) and the fourth column is a horizon or a
 ``T--H'' are then the labels of the first--second and second--third correspondences. Rows 55 to 74 were added on 1 December 2026 for Sections~\ref{sec:forces}--\ref{sec:hawking}, with the
 same conventions. Rows 75 to 79 were added on 2 December 2026 for Section~\ref{sec:sykopen}; row 75 is the
 corrected reading of the bridge thickness, and rows 4, 5, 8, 9, 24, 25, 55, 68, 71 and 72 were changed with it
-(the function class of row 2 is unchanged). No row adds a statement
+(the function class of row 2 is unchanged). Rows 80 to 83 were added on 6 December 2026 for
+Section~\ref{sec:realdata}, and row 33 was changed with the correction of the finite-height variance; on
+7 December 2026 rows 80 to 82 were revised from the two later studies, row 84 was added, and rows 18 and 80 now
+say that the limit $\sqrt5/\pi$ is a corollary of published results. No row adds a statement
 to those sections, and no row is information on the location of zeros.
 
 {\scriptsize
@@ -294,7 +327,8 @@ $s=0$); no derivation follows\\[0.4em]
 18 & Path parameter: $A$, from 1 to about $3\times10^{57}$; $\Gamma/D$ at threshold rises from $3\times10^{-5}$ to
 $8\times10^{-2}$ over the known nuclei & Overlap parameter $\kappa=(a/\pi)\log(t/2\pi)$, raised by $t$ at fixed $a$
 (the degree of an $L$-function is the closer counterpart of $A$); one maximum of $\tau_a$ per zero for
-$\kappa\lesssim0.3$, $c(a)/\kappa$ maxima per zero for $\kappa\gtrsim2$, $c\to\sqrt5/\pi$ & Mass $M$ above about
+$\kappa\lesssim0.3$, $c(a)/\kappa$ maxima per zero for $\kappa\gtrsim2$, $c\to\sqrt5/\pi$ (the value of the
+class; a corollary of published results, row 80) & Mass $M$ above about
 $2$ to $3\,\Msun$; no upper limit & ANALOGY & ANALOGY & Exponential growth of overlap in $\sqrt{AU}$ against
 logarithmic in $t$; the model has no bulk, no density, no radius\\[0.4em]
 19 & The gap: no bound object at nuclear density for $300\lesssim A<1.1\times10^{56}$ (neutral matter at $n_0$
@@ -384,7 +418,8 @@ statements of Section~\ref{sec:lim-phys} are SPECULATION (one tested and false a
 $\zeta$ on the line $\sigma$ is $\zeta(2\sigma)$ (theorem): the critical line is half the limiting inverse
 temperature. Variance of the time delay $4V(a)\sim1/(2a^2)$ as $a\to0$ (status as in row 24) & none & IDENTITY
 of the statement for every gas with a limiting temperature & NO COUNTERPART & Not specific to $\zeta$; in finite
-windows the divergence at $a=0$ is rounded to $L/a-L^2$\\[0.4em]
+windows the divergence at $a=0$ is rounded: $4V(a)-C(a)(t/2\pi)^{-2a}$ of~\eqref{eq:lim-finite} (conjectural;
+row 83), which is $L/a-L^2$ to leading order for $a\ll1/L$\\[0.4em]
 \multicolumn{7}{l}{\emph{Rows 34--46: the zeta fluid (Section~\ref{fs:fluid}; row numbers of Table~\ref{fs:tab:dict} in brackets). First column: gravitating nuclear fluid or other physical object.}}\\[0.2em]
 34 & Free Bose gas: pressure, energy, specific heat & [I1--I4] $a=\sigma-\tfrac12$, $\beta=\sigma$; Burgers velocity
 at height $a$ $=\nu\,\tau_a$~\eqref{fs:eq:link1}; zeros $=$ complex-temperature zeros, mean-energy jump $2\pi$ times
@@ -616,7 +651,45 @@ autocorrelation oscillates with the period $2\pi/\log2$\\[0.4em]
 79 & Long range: level sets too short (row 74) & Number variance of the zeros near $t=5\times10^5$: $0.31$ to
 $0.45$ for $L=5$ to 200 (unitary class: $0.58$ at $L=10$, $0.88$ at $L=200$) & SYK, $N=30$: $0.92$ at $L=100$,
 $3.2$ at $L=1000$ (cubic unfolding), $0.98$ at $L=1000$ after a degree-8 refit & -- & differs, in opposite
-directions (row 74) & Uniform absorption on a unitary-class spectrum is not the ladder at long range\\
+directions (row 74) & Uniform absorption on a unitary-class spectrum is not the ladder at long range\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 80--83: contact with measured data (Section~\ref{sec:realdata}; added 6 December 2026). First column: laboratory or observational system. Fourth column: the data examined.}}\\[0.2em]
+80 & Absorbing microwave network or cavity, response summed over many weak ports or antenna positions
+(equal-weight sum of Lorentzians of one width $\Gamma$) & $\tau_a$ with $\Gamma=2a$: $c(a)/\Gamma$ maxima per unit
+$t$, $c\to\sqrt5/\pi=0.712$; autocorrelation zero at $\delta=2a$ & no public data of this observable; proposed
+experiment (at least $15\kappa$ ports, $\kappa\ge3.5$, 2000 maxima for $1\,\%$), not run & ANALOGY of universality class (uniform
+absorption, equal weights, unitary class) & not run & A class statement: agreement would not connect $\zeta$ to the
+device. The constant is an immediate corollary of published results (autocorrelation of the time delay: Shushin
+and Wardlaw 1992 and later; the number for quantum-dot conductance: Barbosa, Hussein and Ramos 2013), not new.
+The model has no map from $t$ to physical units; a device has its own short orbits in place of
+$\log p$\\[0.4em]
+81 & Fluctuating cross section (Ericson): $0.551/\Gamma$ maxima for many channels (reported as Brink and Stephen
+1963; measured on microwave billiards), $0.561/\Gamma$ for one (Schroeder and Kuttruff 1962). Determinant delay of
+a lossy two-port device: $0.872/\Gamma$, poles and zeros of $S$ with opposite
+signs and port weights & no counterpart of either: $\tau_a$ is the equal-weight sum & Erb and Anlage, $\det S$ of
+two cable networks and one cavity: width over spacing $0.56$, $0.54$ (about one maximum per level) and about 2
+($0.74$ to $0.77\pm0.03$, width known to $\pm15\,\%$) & NO COUNTERPART for the observable; same formula of Rice &
+not discriminating (NUMERICAL OBSERVATION) & Published two-port time delays are a different observable from
+$\tau_a$; the constant $0.712$ does not apply to them\\[0.4em]
+82 & Primordial power spectrum: oscillations in $\ln k$ & Template only: comb with teeth at
+$s\log n$ and weights $\Lambda(n)n^{-1/2-a}$ & Planck 2018 with ACT DR6 and SPT-3G D1, published covariance:
+largest deviation $4.05$ standard errors, global $p=0.43$ (Planck), $0.52$ (joint); comb against single tone
+$p=0.38$; a Planck polarisation fluctuation of $5.35$ does not replicate; limits $0.0012$ to $0.020$ & NONE: no
+derivation that the early universe carries the comb & no detection & Four free parameters, none fixed by the
+model; no outcome tests the model\\[0.4em]
+83 & -- & Variance of $\tau_a$ at finite height, $a<\tfrac12$: $4V(a)-C(a)\langle(t/2\pi)^{-2a}\rangle$ of~\eqref{eq:lim-finite},
+$C(a)=-2\zeta(1-2a)\zeta(1+2a)\mathcal A(2a)=1/(2a^2)+4V_0+O(a)$ & Zeros $1\,000\,001$ to $2\,000\,000$ (a table,
+not an experiment): agreement $6\times10^{-5}$ or better at $a=0.05$, $0.1$, $\tfrac14$; the earlier form with
+$1/(2a^2)$ low by $0.61$, $0.52$, $0.065\,\%$ & -- & -- & A formula of the literature that follows from the
+ratios conjecture (conjectural; not a theorem; not a result of the model). Known number theory restated; no
+contact with physics\\[0.4em]
+84 & Rooms, cavities and reverberation chambers, one transfer function $H$: maxima of $|H|^2$, $0.561/\Gamma$;
+maxima of the group delay, $0.869/\Gamma$ & no counterpart of either observable; shared: a Gaussian process whose
+spectrum is fixed by the absorption & Public data of two rooms, two cavities and one chamber (orthogonal class),
+registered counts: 9 of 15 usable bands consistent; group delay within $-1.5$ to $+2.5\,\%$ in ten bands; ratio
+in the chamber $1.432\pm0.013$ against $1.434$; two classroom bands $10\,\%$ high (two-slope decay); summed energy
+of a cuboid room 25 to $35\,\%$ below the registered alternatives, unexplained & NO COUNTERPART for the
+observable; same formula of Rice & class constants agree (NUMERICAL OBSERVATION); one deviation unexplained &
+A test of a universality class, not of the zeta model\\
 \bottomrule
 \end{longtable}
 }

@@ -1,5 +1,38 @@
-% v2_record.tex -- subsection added in version 2 (1 December 2026); paragraph on version 3 added 3 December 2026.
-\subsection{Versions 2 and 3: changes, verification record, related expositions}\label{sec:v2-record}
+% v2_record.tex -- subsection added in version 2 (1 December 2026); paragraph on version 3 added 3 December 2026;
+% paragraph on version 4 added 7 December 2026.
+\subsection{Versions 2, 3 and 4: changes, verification record, related expositions}\label{sec:v2-record}
+\emph{Changes since version~3.} Version~3 is dated 3~December 2026 (145 pages; it remains in the history of the
+repository of this paper). Version~4, 7~December 2026, \emph{corrects version~3 in two places}.
+(1)~\emph{The finite-height variance of the time delay for bridge thickness $a<\tfrac12$.} Versions 1 to 3 gave
+it as $4V(a)-(t/2\pi)^{-2a}/(2a^2)$ (and, to leading order, $L/a-L^2$ with $L=\log(t/2\pi)$). That form is
+inaccurate: on the zeros numbered $1\,000\,001$ to $2\,000\,000$ it is low by $0.61$, $0.52$, $0.065\,\%$ at
+$a=0.05$, $0.1$, $\tfrac14$. It is replaced by $4V(a)-C(a)(t/2\pi)^{-2a}$ with
+$C(a)=-2\zeta(1-2a)\zeta(1+2a)\mathcal A(2a)$ (\eqref{eq:lim-finite}, Section~\ref{sec:lim-rail}), of which
+$1/(2a^2)$ is the leading term at small $a$ and which agrees with the same zeros to 6 parts in $10^5$. The
+replacement is a formula of the literature (Conrey and Snaith, from the ratios conjecture): it is conjectural,
+not a theorem and not a result of this paper. The limit $4V(a)$ at infinite height and its proof are unchanged;
+two table columns computed from the earlier form were recomputed (Tables~\ref{tab:heavy-tau}
+and~\ref{tab:lim-var}).
+(2)~\emph{The novelty of the maxima constant.} Versions 1 to 3 listed the constant $\sqrt5/\pi=0.712$ of the
+maxima law~\eqref{eq:path-rice} among what is new in Section~\ref{sec:path} and said that the companion value
+$0.551$ had not been compared with the literature. The autocorrelation function of the time delay from which the
+constant follows is published (Shushin and Wardlaw 1992, and later papers), the number $\sqrt5/\pi$ is published
+as a density of maxima for the conductance of quantum dots (Barbosa, Hussein and Ramos 2013), and $0.551$ is the
+classical cross-section constant (reported as that of Brink and Stephen 1963; Schroeder and Kuttruff 1962 for
+rooms). The value $0.712$ for the time delay is therefore an immediate corollary of published results and not
+new theory; the text now says so wherever the maxima law is presented
+(Sections~\ref{sec:intro}, \ref{sec:heavy-observables}, \ref{sec:path-model}, \ref{sec:path-shows},
+\ref{sec:path-limits}, \ref{sec:realdata-constants}).
+Additions: (3)~Section~\ref{sec:realdata}, a search for predictions testable in experimental data, with the
+tests of a prime-comb template on cosmological spectra (null) and of the maxima constants of a universality
+class on public room and reverberation-chamber data; the corresponding paragraph of the abstract, item of the
+summary of findings, rows of the table of tests (91 to 99 rows) and of the dictionary (79 to 84 rows), and
+bibliography entries; (4)~the former Sections 19, 20, 21 are now Sections 20, 21, 22; (5)~this paragraph, the
+date line and the title field of the PDF. No theorem, identity or equivalence was changed, and nothing added
+gives information on the location of zeros. The passages changed are listed one by one in the file
+\texttt{REVISION\_NOTES.md} beside this paper. The verification record below is that of 1~December 2026 and was
+not taken again.
+
 \emph{Changes since version~2.} Version~2 is dated 1~December 2026 (109 pages with the correction of
 2~December 2026 to the list of related expositions; release tag \texttt{papers-2026-12-01-v2} of the repository
 of this paper). Changes in version~3, 3~December 2026: (1) four new sections:

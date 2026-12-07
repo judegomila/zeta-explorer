@@ -787,3 +787,451 @@ Made by an AI system (Claude) at the author's request. No person has checked it.
 - References to the unpublished working note of the open-channel study were reworded in this file (4 places) and
   in `scripts/README.md` (2 places); the note itself is not released, and only what was taken into Section 18 is.
 - Not done: no script was rerun for the release; no person has read the new sections.
+
+## Revision of 6 December 2026 (2026-12-06): the finite-height variance formula corrected; Section 19 added
+
+Made by an AI system (Claude). No person has checked it. Nothing in this revision is evidence for or against the
+Riemann Hypothesis. No theorem, identity or equivalence of the earlier sections was changed; one heuristic formula
+was replaced by a conjectural formula of the literature, and the table columns computed from it were recomputed.
+The author line and the statements on the status of the paper and of RH were not changed. This entry was
+written for the working draft of that date; the draft was released, with the revision of 7 December 2026, as
+version 4 (last entry of this file).
+
+### The correction
+
+Before (all versions up to the draft of 2 December 2026): for bridge thickness `a < 1/2` the variance of the time
+delay in a window at height `t` was taken as
+
+    4V(a) - <(t/2pi)^(-2a)> / (2a^2),      written in the text as
+    2 sum_{n <= t/2pi} Lambda(n)^2 n^(-1-2a) + (L/a)(t/2pi)^(-2a),  L = log(t/2pi)   ("truncated", heuristic),
+
+with the limit `L/a - L^2` for `a << 1/L`.
+
+After:
+
+    (1/T) int_T^2T tau~_a(t)^2 dt = 4V(a) - C(a) <(t/2pi)^(-2a)> + O(T^(-1/2+eps)),
+    C(a) = -2 zeta(1-2a) zeta(1+2a) A(2a),
+    A(eta) = prod_p (1 - p^(-1-eta)) (1 - 2/p + p^(-1-eta)) / (1 - 1/p)^2 = prod_p [1 - (1 - p^(-eta))^2/(p-1)^2],
+
+equation (86), label `eq:lim-finite`, Section 20.3. `C(a) = 1/(2a^2) + 4V_0 + O(a)` with `4V_0 = -3.1463`, so the
+earlier form is the leading term of the coefficient at small `a`; `C = 197.271, 47.6125, 6.33550` at
+`a = 0.05, 0.1, 0.25` (earlier: 200, 50, 8). `4V(a) - C(a) = O(a)`, so for `a << 1/L` the corrected form is
+`(1 - e^(-2aL))/(2a^2) + O(aL) = L/a - L^2 + ...` with no constant term (the earlier form had the constant
+`4V_0`).
+
+Status, as written in the paper. Conjectural: the formula is Theorem 2.5 (equation (2.12)) of Conrey and Snaith,
+"Applications of the L-functions ratios conjectures" (arXiv:math/0509480, read on 6 December 2026) with both
+shifts equal to `a`; it is derived there from the ratios conjecture of Conrey, Farmer and Zirnbauer (their
+Conjecture 2.1), the paper assumes RH throughout, and the stated range is `1/log T << a < 1/4`. For
+`1/4 <= a < 1/2` the paper uses the same expression as an extrapolation and says so. The pair-correlation form is
+their Theorem 4.1 (equations (4.25) to (4.27), principal value at r = 0); integrating it against the overlap of
+two Lorentzians gives the same expression from the residue at `r = -2ia`, a formal step because that theorem is
+stated for test functions holomorphic in `|Im r| < 2`. First found heuristically by Bogomolny and Keating.
+Proved: only the limit `4V(a)` (Proposition 20.3: without hypothesis for `a >= 1/2`, under RH for `0 < a < 1/2`).
+Identity (checked numerically): the two product forms of `A`; `(zeta'/zeta)'(s) - B(s-1) = sum Lambda(n)^2 n^(-s)`;
+the expansions of `C(a)` above (to `a = 0.002`). Numerical: everything in the next paragraph.
+
+Recomputation for this revision (`scripts/sec_p_real_data/variance_zeros.py`; pair sums on Odlyzko's `zeros6`,
+sha256 of the `.gz` file `6acacb47...86d155da`; python with numpy and mpmath under an 8 GB cap):
+
+| zeros | a | measured | block error | earlier form | corrected form | earlier, rel. | corrected, rel. |
+|---|---|---|---|---|---|---|---|
+| 1,000,001 to 2,000,000 | 0.05 | 137.272066 | 0.0124 | 136.430153 | 137.267334 | -0.61 % (68 errors) | -3.5e-5 (0.4) |
+| | 0.1 | 43.882177 | 0.0049 | 43.654896 | 43.879673 | -0.52 % (47) | -5.7e-5 (0.5) |
+| | 0.25 | 7.165687 | 0.00049 | 7.161033 | 7.165571 | -0.065 % (9.5) | -1.6e-5 (0.2) |
+| 200,001 to 400,000 | 0.05 | 127.708790 | 0.0265 | 126.754770 | 127.723966 | -0.75 % | +1.2e-4 |
+| | 0.1 | 42.347289 | 0.0136 | 42.053277 | 42.354531 | -0.69 % | +1.7e-4 |
+| | 0.25 | 7.146695 | 0.0018 | 7.137491 | 7.146927 | -0.13 % | +3.3e-5 |
+| 50,001 to 100,000 | 0.05 | 118.456859 | 0.0526 | 117.346636 | 118.444201 | -0.94 % | -1.1e-4 |
+| | 0.1 | 40.666898 | 0.0314 | 40.271447 | 40.657783 | -0.97 % | -2.2e-4 |
+| | 0.25 | 7.117362 | 0.0059 | 7.098383 | 7.115956 | -0.27 % | -2.0e-4 |
+| 10^12+1 to 10^12+10^4 | 0.05 | 181.08 | 0.70 | 180.49 | 180.72 | not discriminating | |
+
+The study's numbers for the first window (0.62, 0.52, 0.065 % low; agreement 6 parts in 10^5) are confirmed
+(0.61 % here against 0.62 % there at a = 0.05: the same difference 0.842 divided by the measured value instead of
+the predicted one). The earlier form is low by up to 0.6 % on the window of the test, and by up to 1.0 % on the
+two lower windows of the same table. Further check on data not taken from a table of zeros
+(`finite_height_tables.py`, stored ball-arithmetic grids of Section 18, windows of 3000 at 5e5 and 3e4): the
+corrected form is within 1.1 standard errors of the measured variance at the five overlaps with a < 1/2; the
+earlier form is 0.4 to 0.9 % low at overlap 0.1 to 0.34.
+
+### Every changed passage for the correction (before and after)
+
+1. `sec_j_limiting.tex`, remark after Proposition 20.3 (15.3 in the numbering of the 106-page version). Before:
+   "... which is reached only as T -> infinity at fixed a. The proof of case (ii) ..." After: "... at fixed a; the
+   approach to the limit is (86) below. The proof of case (ii) ...". The proposition and its proof are unchanged.
+2. `sec_j_limiting.tex`, Table 37 (`tab:lim-var`), sixth column. Before: header "truncated", values 1.609, 6.993,
+   37.05, 102.5, 317.6, 684.7 (t = 10^4) and 1.610, 7.163, 43.81, 137.4, 473.1, 1062.2 (t = 10^6). After: header
+   "(86)", values 1.610, 7.026, 37.51, 103.6, 319.5, 686.9 and 1.610, 7.167, 44.02, 138.2, 475.0, 1064.6.
+3. Same table, caption. Before: "'Truncated': 2 sum_{n <= t/2pi} Lambda(n)^2 n^(-1-2a) + (L/a)(t/2pi)^(-2a)
+   (heuristic of Section 13.5). Sixth column: exact variance for sine-kernel points ..." After: "Sixth column: the
+   right-hand side of (86) with the power averaged over the window (conjectural; for a >= 1/4 outside the range in
+   which [Conrey-Snaith] state it; at a = 1/2, where C = 1, it differs from 4V by 2pi/t). Until 6 December 2026
+   this column held the heuristic ..., with the values ..., lower by up to 1.2 %. Seventh column: exact variance
+   for sine-kernel points ..." (the old text miscounted the sine-kernel column as the sixth).
+4. `sec_j_limiting.tex`, paragraph after the tables. Before: "[NUM] (Table 37). At a finite height the 1/a^2
+   divergence is rounded: for a >~ 1/L the measured variance is 4V(a) within 1.5 %; for a << 1/L it is
+   L/a - L^2 + ..., the sum of isolated Lorentzians corrected by the repulsion of neighbouring zeros, and agrees
+   with both rounded forms within 1.2 %. The crossover is at 2aL of order 1." After: a paragraph headed "The
+   variance at finite height (corrected on 6 December 2026)" with equation (86), the definition of C and A, the
+   status statement, the expansions of C, the two regimes, a paragraph "Correction" stating the earlier form, that
+   it is the leading term of C, and the measured sizes of its error (0.61, 0.52, 0.065 % on zeros 1,000,001 to
+   2,000,000; 0.13 to 0.97 % on the lower windows), and for Table 37: "4V(a) within 1.5 % for a >~ 1/L; (86)
+   within 0.7 % in the twelve rows and within 0.35 % in the eight rows with a <= 0.1 (the sine-kernel form within
+   0.35 % in the four rows with a <= 0.02)". The sentences on the reduced widths that follow are unchanged.
+5. `sec_g_heavy.tex`, Section 13.5, sentence before (64). Before: "The behaviour of V(a) as a -> 0 and its
+   rounding at finite height are in Section 20.3." After: "... and the form of the variance at finite height, (86),
+   are in Section 20.3."
+6. `sec_g_heavy.tex`, Table 12 (`tab:heavy-tau`), ninth column. Before: header "truncated". After: header "(86)".
+   Six entries changed: 0.7142 -> 0.7184 and 0.3674 -> 0.3677 and 0.1660 -> 0.1659 (t_0 = 10^2, a = 1/4, 1/2, 1);
+   0.3542 -> 0.3551 (10^4, a = 1/4); 0.1264 -> 0.1265 (10^10, a = 1/4); 0.1038 -> 0.1039 (10^12, a = 1/4). The
+   other twelve entries are the same to four digits.
+7. Same table, caption. Before: "'Truncated': diagonal prime sum cut at n <= t/2pi plus the term
+   (L/a)(t/2pi)^(-2a) (heuristic)." After: "Ninth column: square root of the right-hand side of (86), with the
+   power averaged over the window, over the measured mean (conjectural; outside the stated range of the formula
+   for a >= 1/4; at a = 1/2 the correction to 4V is -2pi/t, at a = 1 it is below 3e-4 of 4V). Until 6 December
+   2026 this column held the heuristic ...; six entries changed (...)."
+8. `sec_g_heavy.tex`, text after Table 12. Before: "... and for a = 1/4 once the diagonal sum is cut at
+   n <= t/2pi and the term (L/a)(t/2pi)^(-2a), L = log(t/2pi), is added (a heuristic of the type of [Berry;
+   Bogomolny-Keating], not a theorem)." After: "... and for a = 1/4 once the finite-height term of (86) is included
+   (within 0.15 % from 10^2 to 10^10; 0.6 % in the window of 200 units at 10^12). That term is a formula of the
+   literature that follows from the ratios conjecture [Conrey-Snaith; Bogomolny-Keating], not a theorem; it
+   replaced, on 6 December 2026, the heuristic of a prime sum cut at n <= t/2pi plus (L/a)(t/2pi)^(-2a), which
+   amounts to its leading term for small a and was low by up to 0.6 % in the variance on the zeros numbered
+   1,000,001 to 2,000,000 (Section 20.3)." (The exception at 10^12 was already present with the old column and
+   was not stated before.)
+9. `sec_k_path.tex`, Section 14.7, regime (a). Before: "the variance is that of separate Lorentzians, L/a - L^2
+   with L = log(t/2pi), far below its limit 4V(a) (Section 20.3)". After: "... L/a - L^2 with L = log(t/2pi) to
+   leading order in aL, far below its limit 4V(a) (the form at finite height, corrected on 6 December 2026, is in
+   Section 20.3)".
+10. `sec_o_syk_open.tex`, Section 18.4. Added after "... for kappa >= 1.": "(Added 6 December 2026: for
+    kappa <= 1 the finite-height form (86) gives 0.997, 0.988, 0.972, 0.936, 0.886 for these ratios at
+    kappa = 0.1, 0.2, 0.34, 0.6, 1, each within one standard error of the measured variance; the form used before
+    that date gives 0.991, 0.982, 0.966, 0.934, 0.886.)" The measured ratios 0.996, 0.987, 0.970, 0.934, 0.885
+    are unchanged.
+11. `sec_c.tex`, table of tests, row P28. Before: "Window variance of tau_a: 4V(a) for a >~ 1/L, L/a - L^2 for
+    a << 1/L | limit: as for P24; the rounded forms are heuristic; windows NUM | 4V(a) within 1.5 % for a >~ 1/L;
+    both rounded forms within 1.2 % for a << 1/L". After: "... L/a - L^2 to leading order for a << 1/L; in between,
+    (86) for a < 1/2 (corrected 6 December 2026, P92) | limit: as for P24; (86) is conjectural (ratios conjecture,
+    quoted); windows NUM | 4V(a) within 1.5 % for a >~ 1/L; (86) within 0.7 % in the twelve rows and 0.35 % for
+    a <= 0.1; the sine-kernel form within 0.35 % for a <= 0.02 ... The heuristic used before was lower than (86)
+    by up to 1.2 % in these windows".
+12. `sec_d.tex`, dictionary row 33, last column. Before: "in finite windows the divergence at a = 0 is rounded to
+    L/a - L^2". After: "in finite windows the divergence at a = 0 is rounded: 4V(a) - C(a)(t/2pi)^(-2a) of (86)
+    (conjectural; row 83), which is L/a - L^2 to leading order for a << 1/L".
+13. `sec_a.tex`, Summary of findings, item on the heavy limit. Added after "in finite windows NUM).": "At finite
+    height and a < 1/2 the variance is lower than 4V(a) by the term C(a)(t/2pi)^(-2a) of (86), a formula of the
+    literature that follows from the ratios conjecture (conjectural); earlier versions used the leading term
+    1/(2a^2) of C(a) and were low by up to 0.6 % on the zeros numbered 1,000,001 to 2,000,000 (corrected
+    6 December 2026; item 20)."
+14. `main.tex`, abstract: new paragraph (12) (see below) states the earlier form, its error and the corrected
+    coefficient with its status. The earlier abstract did not quote the finite-height form.
+
+Checked and not changed, with the reason:
+
+- `sec_j_limiting.tex`, expansion `V(a) = 1/(8a^2) + V_0 + V_1 a + ...` and Table 36 (`tab:lim-V`): the prime sum
+  at infinite height. `4V` at a = 0.05, 0.1, 0.25 recomputed by the identity and by a direct sum (197.787136,
+  48.362297, 7.182845): equal to the table.
+- "4V(a) ~ 1/(2a^2) as a -> 0" in dictionary rows 33 and 72, in `sec_n_hawking.tex` (table of the interior) and
+  "sum Lambda(n)^2 n^(-s) ~ (s-1)^(-2)" in Section 13.5: statements about the same sum; they stand.
+- Sine-kernel comparison values `(1 - e^(-2aL))/(2a^2)` (Tables 17, 37, Section 13.5, Section 18, Figure 12): a
+  theorem about a comparison process, not the formula corrected here.
+- Measured variances and ratios of Tables 12, 17, 32, 33, 37: measurements; unchanged.
+- No figure used the earlier form (`figs/` unchanged; no figure script reads the `truncated` entries).
+- The Observatory: no text of the paper quotes it (search for the word in all source files: none).
+
+### The record: new Section 19
+
+15. New file `sec_p_real_data.tex`, "Is anything here measurable? A search for predictions in experimental data"
+    (5 pages), placed after `sec_o_syk_open.tex`: answer; criteria (kinds A, B, C and the five scores); the ranked
+    table of the study's report; the three pre-registered tests with outcomes; the corrected formula and what
+    else it touches; the status of the maxima constants in the literature (0.551: Brink and Stephen 1963; 0.712
+    and 0.872 not found after a limited search); bottom line; the one proposed experiment with its limit; what is
+    not worth pursuing; limits of the record. Table 34 (ranking), Table 35 (variance, recomputed for this
+    revision). Numbers of tests 1 and 2, the maxima counts and the skewness are those of the study
+    (a working note of the author, not published) and were not recomputed.
+16. `sec_c.tex`: rows P92 to P97 added to the table of tests (91 -> 97 rows); "Rows P13 to P91" -> "P13 to P97";
+    the paragraph after the table extended; new paragraph "Section 19" in "What was not done".
+17. `sec_d.tex`: dictionary rows 80 to 83 with a heading row (79 -> 83 rows); the introduction of the appendix
+    names them; new paragraph "Data of Section 19" in the data appendix (zeros6 with size and sha256, Planck
+    files, the Maryland deposit, the trapped-ion table).
+18. `main.tex`: `\input{sec_p_real_data}` after `sec_o_syk_open`; abstract paragraph (12); "91 tests and
+    comparisons (12 ... and 79 ...)" -> "97 ... (12 ... and 85 ...)"; the date line and the PDF title now read
+    "Draft of 6 December 2026 after version 2" and name Section 19 and the corrected formula. The author line,
+    its footnote, the words "not released" and the last sentence of the abstract on the machine-checked proof are
+    unchanged.
+19. `sec_a.tex`: Summary of findings, new item 20 (written here as "item 12" until 7 December 2026; 12 is the
+    number of the paragraph of the abstract); "Standard of evidence": the date of the new bibliography
+    entries added to the sentence on flags.
+20. `sec_k_path.tex`: Section 14.7 (after (68)): "..., which is the classical count of maxima of Brink and
+    Stephen (Section 19.7)" added. Section 14.10. Before: "the density 0.551/Gamma for the Ericson case is derived
+    here from the same formula and was not compared with the literature on Ericson fluctuations." After: "...,
+    derived here from the same formula, is the constant of Brink and Stephen (identified on 6 December 2026 from
+    the notes of the study of Section 19; the article was not read)."
+21. `refs.tex`: nine entries added at the end, none a duplicate of an existing key (`ConreySnaith07`, `CFZ08`,
+    `GGM01`, `FGLL13`, `BrinkStephen63`, `DietzRichterSamajdar15`, `Planck18V`, `ErbAnlage25`, `He21`); the note
+    at the head of the list extended. `BogomolnyKeating`, `Berry88`, `Ericson63`, `Odlyzko` existed.
+22. `scripts/sec_p_real_data/` (new): `variance_zeros.py`, `finite_height_tables.py` (written for this revision),
+    and `study/` with 21 scripts of the study as written (no absolute path, machine name or address in any of
+    them; all paths are arguments). `data/sec_p_real_data/`: the two result files. `scripts/README.md`: mapping
+    table, a note under Section 15, the new section, the size line.
+
+### Section, table and equation numbers
+
+The new section is 19. The former Sections 19 (limiting temperature), 20 (fluid) and 21 (strings) are now 20, 21
+and 22; Proposition 19.3 of the draft of 2 December is Proposition 20.3. New tables 34 and 35 (later tables moved
+by two); new equation (86); no new figure. All cross-references are symbolic and follow.
+
+### Build
+
+`latexmk -pdf -outdir=<temporary directory> main.tex`; PDF copied in place.
+`nucleus-horizon-twin-ladder.pdf`: 155 pages (145 in the draft of 2 December 2026). No undefined reference or
+citation, no multiply defined label; widest overfull box 8.8 pt (the earlier one). No build by-products are left
+in the directory.
+
+### Could not be confirmed, or not done
+
+- Read for the corrected coefficient: only the arXiv version of Conrey and Snaith. Its theorem and equation
+  numbers are those of that version; the journal volume, year and pages are from memory. Not read: Bogomolny and
+  Keating (1996); Conrey, Farmer and Zirnbauer (title and arXiv number from a search record); Goldston, Gonek and
+  Montgomery (record confirmed; its content is quoted from later papers); Farmer, Gonek, Lee and Lester (record
+  through citing papers).
+- The stated range of the source is a < 1/4. The comparison at a = 1/4 is at the edge of that range, and the
+  paper uses the expression up to a < 1/2 (and, in two table columns, formally at a = 1/2 and 1, where the term
+  is at most 2pi/t) as an extrapolation.
+- The O(T^(-1/2+eps)) error term is that of the conjecture; the measured agreement (6 parts in 10^5 on 10^6
+  zeros) is of the size of the block errors and does not test it.
+- Second height: no second table of zeros with enough zeros was available. The two lower windows are from the
+  same table; the block of 10^4 zeros at the 10^12-th zero does not discriminate between the two forms (0.8
+  against 0.5 block errors at a = 0.05).
+- The pair-sum method uses full-line integrals for the pairs; its absolute accuracy is about 5e-5, which matters
+  only for the identity rows a = 1/2, 1 (1.610359, 0.320919 here against 1.610402, 0.320966 on the study's grid).
+- Tests 1 and 2, the maxima counts, the skewness and the class simulations were not recomputed; the scripts of
+  `study/` were not rerun. The five references of the study (Brink and Stephen; Dietz, Richter and Samajdar;
+  Planck; Erb et al.; He et al.) were not searched again and carry that flag; some titles and initials are from
+  memory.
+- "0.712 not found in the literature" rests on two searches made in the study; none was made for this revision.
+- `From_Nucleus_To_Horizon.pdf` (standalone copy of Section 14) was not rebuilt; `sec_k_path.tex` now carries two
+  references to Section 19 and the citation of Brink and Stephen.
+- The files of the study were not edited; three of its scripts (not copied) contain a local path.
+- The earlier scripts `s15_limiting/delay_small_a.py` and `s13_heavy/analyse.py`, `make_tables.py` still compute
+  the earlier form; they are kept as the record and are superseded for the two columns by
+  `sec_p_real_data/finite_height_tables.py`.
+
+## Revision of 7 December 2026 (2026-12-07): the novelty wording on the maxima constant corrected; Section 19 revised from two later studies
+
+Revised by an AI system (Claude) at the author's request. No person has checked this revision. Sources: the two
+studies of 6 December 2026 that followed the study of Section 19, both working notes of the author, not
+published: the sharpened test of the comb (report, pre-registration, figures, scripts) and the maxima constants
+(theory, literature, data, pre-registration, proposal, figures, scripts). Their numbers are quoted and were not recomputed. No theorem, identity or
+equivalence changed. The correction of 6 December (the finite-height variance formula) stands as entered above.
+
+### Correction 2: the maxima constant sqrt(5)/pi is not new
+
+What was wrong. Versions 1 to 3 presented the constant sqrt(5)/pi = 0.712 of the maxima law (equation (68)) as a
+result of Section 14 ("What is new in this section: ... the count of maxima of tau_a per zero as a function of
+kappa and the constant (68)"), said that the companion value 0.551 "was not compared with the literature", and
+the draft of 6 December said that 0.712 "was not found in the literature after a limited search". The literature
+search of the later study, and a check of three attributions on 7 December 2026, show:
+
+- the autocorrelation function of the time delay, Gamma^2 (Gamma^2 - eps^2)/(Gamma^2 + eps^2)^2, is published:
+  Shushin and Wardlaw (1992; in a scattering model whose poles are the zeros of zeta), Lehmann, Savin, Sokolov
+  and Sommers (1995), Vallejos, Ozorio de Almeida and Lewenkopf (1998);
+- the number sqrt(5)/pi as a density of maxima is published for the conductance of quantum dots, whose
+  correlation function has that form: Barbosa, Hussein and Ramos (2013);
+- the cross-section constant sqrt(3)/pi = 0.551 is reported as that of Brink and Stephen (1963), and the
+  single-transfer-function value 0.562 is that of Schroeder and Kuttruff (1962: 3.91/T60).
+
+So 0.712 per width for the time delay is Rice's formula applied to a published correlation function: an immediate
+corollary of published results, not new theory. No source was found that states it for a time delay.
+
+Level of the check of 7 December 2026 (web search and fetch, general queries only):
+
+| attribution | checked how | result |
+|---|---|---|
+| Shushin and Wardlaw 1992, time-delay autocorrelation | publisher's abstract; the form of the function in Eckhardt, arXiv:chao-dyn/9303013, equation (15), text read | verified at that level; the article itself not read |
+| Barbosa, Hussein and Ramos 2013, sqrt(5)/pi | arXiv:1306.5157, text read ("from sqrt(3)/pi to a new chaos number sqrt(5)/pi") | verified |
+| Brink and Stephen 1963 | Crossref record (no abstract); Dietz, Richter and Samajdar, arXiv:1507.04966, text read | record verified; content "reported as" (the letter not read) |
+| Schroeder and Kuttruff 1962, 3.91/T60 | Crossref record with deposited abstract | verified at the level of the abstract |
+
+Passages changed for this correction (before -> after):
+
+1. `sec_k_path.tex`, Section 14.7, after (68). Before: "..., which is the classical count of maxima of Brink and
+   Stephen (Section 19.7)." After: "..., which is the classical count of maxima for many channels, reported as
+   that of Brink and Stephen by [Dietz et al.] (Section 19.8). The limit sqrt(5)/pi is not new either: it is
+   Rice's formula applied to the published autocorrelation function of the time delay of the class [three
+   references], and the same number is published as a density of maxima for the conductance of a quantum dot,
+   whose correlation function has that form [reference]; it is an immediate corollary of those results
+   (Section 19.8; stated here on 7 December 2026). For the unitary class with equal widths the value holds within
+   0.5 % for kappa >= 3.5, with corrections of -1.4 to +14 % below that (Section 19.4)."
+2. `sec_k_path.tex`, Section 14.9, "What is new in this section". Before: "on the model side, the count of maxima
+   of tau_a per zero as a function of kappa and the constant (68) [NUMERICAL OBSERVATION], and the outcomes ...".
+   After: "on the model side, the count of maxima of tau_a per zero as a function of kappa on zeros and
+   L-functions [NUMERICAL OBSERVATION] (the limit sqrt(5)/pi of the constant (68) is not new: it is a corollary
+   of published results, Section 19.8; versions 1 to 3 listed the constant here as new), and the outcomes ...".
+3. `sec_k_path.tex`, Section 14.10. Before: "the constant (68) rests on a Gaussian heuristic; the density
+   0.551/Gamma for the Ericson case, derived here from the same formula, is the constant of Brink and Stephen
+   (identified on 6 December 2026 ...; the article was not read)." After: "the constant (68) rests on a Gaussian
+   heuristic, and its limit sqrt(5)/pi is an immediate corollary of published results (the autocorrelation
+   function of the time delay, 1992 to 1998, and the same number for the conductance of a quantum dot, 2013;
+   Section 19.8), which the versions before 7 December 2026 did not say; the density 0.551/Gamma ... is the
+   constant reported as that of Brink and Stephen (identified on 6 December 2026 ...; checked on 7 December 2026
+   through [Dietz et al.]; the letter itself was not read)."
+4. `sec_g_heavy.tex`, Section 13.5, "Correlation length". Added after "the mark of a rigid spectrum": "this
+   small-a form, with its zero at one width, is the published autocorrelation function of the time delay of the
+   class [three references], Section 19.8". (The paragraph did not claim novelty; it did not cite the source.)
+5. `sec_a.tex`, Summary of findings, the item on the path in mass. Added after "c -> sqrt(5)/pi for kappa >~ 2
+   [NUMERICAL OBSERVATION]": "(the limit sqrt(5)/pi is an immediate corollary of published results on the time
+   delay of chaotic scattering and is not new; item 20)".
+6. `sec_a.tex`, Summary of findings, item 20 (the entry of 6 December above called it item 12, which is the
+   number of the paragraph of the abstract). Before (last sentence): "The constant 0.551 of the Ericson case is
+   that of Brink and Stephen (1963); 0.712 was not found in the literature after a limited search." After: the
+   item is rewritten in three parts (comb; class constants and their literature status; zeros); its part (ii)
+   says "The constant sqrt(5)/pi = 0.712 is not new: ... 0.712 for the time delay is an immediate corollary.
+   Versions 1 to 3 listed it among what is new in Section 14; that is corrected."
+7. `main.tex`, abstract, paragraph (12): rewritten (below); it now says that the constant "is an immediate
+   corollary of published results ... and is not new theory, contrary to the wording of the earlier versions".
+8. `sec_c.tex`: row P56, second column, "its limit sqrt(5)/pi is a corollary of published results and not new
+   (Section 19.8)" added; row P97, second column, the same statement. `sec_d.tex`: rows 18 and 80 of the
+   dictionary say the same; row 81 now reads "reported as Brink and Stephen 1963" and names Schroeder and
+   Kuttruff for the single-channel value.
+9. `sec_p_real_data.tex`, Section 19.8 (was 19.7), "The maxima constants in the literature": rewritten. Before:
+   "The constant sqrt(5)/pi = 0.712 for the equal-weight time delay and the constant 0.872 for the determinant
+   delay of a lossy device were not found in the literature after a limited search ... Both follow from Rice's
+   formula in two lines, so no priority is claimed". After: the three attributions above with the level of each
+   check, the sentence "It is an immediate corollary of published results and not new theory", the earlier
+   wording quoted, and what the paper adds (the identification of tau_a with the equal-weight observable; the
+   corrections; the counts on zeros and L-functions; the prime-specific excess of c(a)).
+
+Not claimed as known: the group-delay constant 0.869 for one transfer function and the port-number formula were
+not found in the same search; they are stated as "not found in the literature searched", which is not a proof of
+absence.
+
+### Section 19 revised from the two later studies
+
+10. Section 19.3 (test 1, the comb): the account of the first look (thin-shell projection factor, diagonal
+    errors, 2000 white-noise simulations; TE with EE 3.96 standard errors, global p = 0.48; largest fluctuation
+    p = 0.024, 0.07 after trials; limits 0.003 to 0.04) is replaced by the sharpened test: CAMB transfer with
+    lensing, the Planck plik_lite covariance, LCDM and nuisance directions projected out, ACT DR6 and SPT-3G D1
+    added, 5000 simulations per scan, a comb-specificity statistic, and a replication registered in advance.
+    Numbers: Planck 4.05 standard errors, global p = 0.43; joint 3.93, p = 0.52; comb against single tone
+    p = 0.38; Planck TE+EE fluctuation of 5.35 standard errors (p = 0.0056; 0.017 over three scans) not
+    replicated in Planck TT (expected 5.3; found 0.3 of the opposite sign) or in ACT with SPT (expected 7.3;
+    found 0.25); 95 % limits 0.0012 to 0.020. One sentence keeps the verdict of the first look. New Table 35
+    (the five scans) and Figures 17 and 18.
+11. Section 19.4 (test 2): the paragraph on the three constants is replaced by Table 36 (five observables:
+    0.7118, 0.5513, 0.5613 +- 0.0005, 0.8717 / 1.0314, 0.869 +- 0.001) and a paragraph of corrections (finite
+    overlap in both classes; the port-number formula, new equation (85); width scatter; grid and noise; width;
+    zeros as a third check), with Figure 19. The first look at the three two-port files is kept unchanged as the
+    last paragraph.
+12. New Section 19.5, "Pre-registered counts on public room and reverberation-chamber data (kind A)": the five
+    data sets, the registration, the results (cross-section count within -6.7 to +4.0 % in twelve bands;
+    group-delay count within -1.5 to +2.5 % in ten bands and +6.9 % in one; chamber ratio 1.432 +- 0.013 and
+    1.435 against 1.434; 9 of 15 usable bands consistent; two classroom bands 10 % high against the single-width
+    value; one-port reflection delay not discriminating; summed energy 25 to 35 % below all registered
+    alternatives, unexplained), Figure 20, and the statement that this is a test of a universality class and not
+    of the zeta model.
+13. Section head, Answer, Table 34 (rows 1 to 3), Sections 19.9 (bottom line), 19.10 (the proposed experiment:
+    at least 15 kappa ports, kappa >= 3.5, 2000 maxima for 1 %, deviation threshold 5 % after corrections; the
+    constant not new; a written proposal exists as a working note), 19.11 (two items changed, one added) and
+    19.12 (limits) brought into line. The former Sections 19.5 to 19.10 are now 19.6 to 19.12.
+14. `sec_c.tex`: rows P96 and P97 rewritten; rows P98 (single transfer functions on public data) and P99 (summed
+    energy, unexplained) added (97 -> 99 rows); "Rows P13 to P97" -> "P13 to P99"; the paragraphs after the table
+    and under "What was not done" extended. `main.tex`: "97 tests and comparisons (12 ... and 85 ...)" ->
+    "99 ... (12 ... and 87 ...)".
+15. `sec_d.tex`: dictionary rows 80 to 82 revised, row 84 added (83 -> 84 rows), row 18 extended; the
+    introduction of the appendix says so; new paragraph "Data of the two later studies of Section 19" in the
+    data appendix (Planck plik_lite copy, ACT DR6, SPT-3G D1, the half-mission maps; the DTU, Maryland and NIST
+    data sets with their DOIs; Odlyzko's blocks). None of these data is stored.
+16. `main.tex`: abstract paragraph (12) rewritten (the comb result; the constant as a corollary of published
+    results; the counts on public data as a test of a class; the variance formula unchanged); "used for spacing
+    statistics" -> "used for spacing statistics and for counts of maxima" (the blocks near the 10^21-st and
+    10^22-nd zero); date line and PDF title "Draft of 7 December 2026 after version 2", naming the withdrawn
+    novelty statement. Author line, footnote, "not released" and the last sentence of the abstract unchanged.
+17. `sec_a.tex`, "Standard of evidence": "on 6 December 2026" -> "on 6 and 7 December 2026" for the entries of
+    Section 19.
+18. `refs.tex`: 15 entries added at the end (`ShushinWardlaw92`, `Eckhardt93`, `LehmannEtAl95`, `VallejosEtAl98`,
+    `BarbosaHusseinRamos13`, `SchroederKuttruff62`, `DallimoreHall65`, `RamosEtAl11`, `CAMB`, `PrinceDunkley19`,
+    `ACTDR6`, `SPT3GD1`, `DTUrooms`, `UMDcavities`, `NISTchamber`), none a duplicate of an existing key; the flags
+    of `BrinkStephen63` and `DietzRichterSamajdar15` updated after the check of 7 December; the note at the head
+    of the list extended.
+19. `figs/`: four figures added, copies of figures of the two studies (`realdata_fig1_comb_scans.png`,
+    `realdata_fig2_comb_replication.png`, `realdata_fig3_maxima_overlap.png`, `realdata_fig4_public_data.png`;
+    0.6 MB together).
+20. `scripts/sec_p_real_data/comb_sharpened/` (15 scripts) and `scripts/sec_p_real_data/maxima_constants/`
+    (13 scripts): copies of the scripts of the two studies as written (no absolute path, machine name or address
+    in any of them). Not copied: 14 helper scripts that inspect or fetch remote files, the vendored HDF5 reader,
+    the outputs, and all third-party data. `scripts/README.md`: the numbering note, a section "Added on
+    7 December 2026" with both tables and the list of third-party data with their sources, the size line.
+21. `From_Nucleus_To_Horizon.tex`: date line and PDF title "Draft of 7 December 2026 after version 2" with the
+    list of changes of 2, 6 and 7 December; preface "Sections 1 to 13 and 15 to 22". The standalone PDF was
+    rebuilt (its source `sec_k_path.tex` changed).
+
+### Section, table, figure and equation numbers
+
+Section 19 has twelve subsections (ten before). New tables 35 and 36 (the variance table is 37; later tables moved
+by two; the two tables whose columns were recomputed on 6 December are Tables 12 and 39). New figures 17 to 20
+(later figures moved by four). New equation (85), the port-number formula; the corrected variance formula is (87).
+All cross-references are symbolic and follow.
+
+### Build
+
+`latexmk -pdf -outdir=<temporary directory> main.tex`; PDF copied in place.
+`nucleus-horizon-twin-ladder.pdf`: 163 pages (155 in the draft of 6 December 2026). No undefined reference or
+citation, no multiply defined label; widest overfull box 8.8 pt (the earlier one).
+`From_Nucleus_To_Horizon.pdf`: rebuilt with the labels of the full paper, 28 pages (26 in version 3; the
+bibliography is longer), no undefined reference or citation. No build by-products are left in the directory.
+
+### Could not be confirmed, or not done
+
+- The numbers of the two later studies were not recomputed, their scripts were not rerun, and no referee pass is
+  recorded for either study. Their registrations were written by the same pipeline on the same day as the runs.
+- Not read: Brink and Stephen (1963); Shushin and Wardlaw (1992; abstract only); Schroeder and Kuttruff (1962;
+  abstract only); Dallimore and Hall (1965). Lehmann et al. (1995), Vallejos et al. (1998) and Ramos et al. (2011)
+  were read in the study of 6 December and not again; their records were checked on 7 December, the last one not.
+- The entries `CAMB` and the three data-set entries (`DTUrooms`, `UMDcavities`, `NISTchamber`) are from the notes
+  of the studies; the names of the depositors of the data sets were not recorded.
+- "Not found in the literature" for the group-delay constant 0.869, for a maxima count of a time delay, and for
+  the port-number formula rests on the search of 6 December (25 queries, listed in the notes of the study); a
+  keyword search for the number sqrt(5)/pi did not find the 2013 article, which was reached through citing
+  papers, so the negative results are weak.
+- The earlier scripts of the first look at test 1 (`study/test1/`, `study/prereg/pB_comb.py`,
+  `study/referee/ref_t1*.py`) are kept as the record of that look; the paper now quotes the later study.
+- The files of the two studies were not edited.
+
+---
+
+## Release as version 4 (7 December 2026)
+
+Made by an AI system (Claude) at the author's request. No person has checked it. Version 4 corrects version 3
+in two places and adds Section 19.
+
+- The text of the draft of 7 December 2026 (the two entries above) is released as version 4. The two
+  corrections, with every changed passage before and after, are in the entries of 6 December (the finite-height
+  variance formula) and of 7 December (the novelty wording on the maxima constant); a summary is in `README.md`
+  under "CORRECTIONS to version 3".
+- Changed for the release: the date line and the PDF title field of `main.tex` ("Version 4, 7 December 2026. It
+  corrects version 3 in two places ..." in place of "Draft of 7 December 2026 after version 2 ... not
+  released"); a paragraph "Changes since version 3" at the head of Section 1.6 (`v2_record.tex`, whose title is
+  now "Versions 2, 3 and 4: ..."), which states both corrections; in `sec_p_real_data.tex` the source comment at
+  the head, "a draft of 6 December 2026, not released, said ..." in Section 19.8, and one clause of the first
+  paragraph of Section 19.3; in `sec_j_limiting.tex` "Earlier versions of this paper (versions 1 to 3; up to the
+  text of 2 December 2026)". No other sentence, formula, number, table or figure of the draft was changed.
+- The public sources were not overwritten with the working files: the changes of the two entries above were
+  merged into the released sources file by file (three-way merge against the text from which version 3 was
+  made), so that the release edits of versions 1 to 3 stand. Conflicts, resolved by hand: the date lines of
+  `main.tex` and `From_Nucleus_To_Horizon.tex`, the preface of the latter, the end of this file, and two
+  paragraphs of `scripts/README.md` (head and "Size"). `v2_related.tex` and `v2_verification.tex` are unchanged.
+- `nucleus-horizon-twin-ladder.pdf` rebuilt: 164 pages (145 in version 3; 163 in the draft, one more with the
+  paragraph of Section 1.6), no undefined reference or citation, no multiply defined label, widest overfull box
+  8.8 pt.
+- `From_Nucleus_To_Horizon.pdf` (Section 14 alone) rebuilt, because its source `sec_k_path.tex` changed with
+  both corrections: 28 pages (26 in version 3; the two pages are the longer list of references). Version line
+  and preface updated; section, equation, table and figure numbers equal those of the paper.
+- References to the working notes of the three studies of Section 19 were reworded in this file (5 places) and
+  in `scripts/README.md` (1 place): the notes are not released, and only what was taken into Section 19 is.
+- Scripts and data of Section 19: 51 scripts and 2 result files, as described in `scripts/README.md`. Not
+  stored: every third-party data set (listed there with its source or DOI), the outputs of the scripts of the
+  three studies, 14 helper scripts of the third study and its copy of an HDF5 reader.
+- Not done: no script was rerun for the release; the verification record of Section 1.6 was not taken again;
+  no person has read Section 19 or checked the two corrections.

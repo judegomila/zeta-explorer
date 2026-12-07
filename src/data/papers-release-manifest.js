@@ -261,6 +261,8 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
   // Release of 2026-11-30 (papers/RELEASE_NOTES.md), version 2 of 2026-12-01
   // (papers/RELEASE_NOTES_V2.md; version 1 remains at the tag papers-2026-11-30). The PDFs are
   // in the repository under papers/, not under public/; pdfPath is a raw GitHub URL.
+  // Nucleus paper: version 4 of 2026-12-07, which corrects version 3 in two places
+  // (papers/RELEASE_NOTES_V4.md).
   Object.freeze({
     id: 'nucleus-horizon-twin-ladder-2026-11',
     releaseOrder: 5,
@@ -271,18 +273,26 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'DRAFT. A physical analogy model with exact dictionaries and numerical comparisons ' +
       '(U-238 resonances, horizons, dense matter). It is not a proof of the Riemann Hypothesis, ' +
       'not evidence for it and not a physical derivation of it. Prepared by an AI system under ' +
-      'the author\'s direction; no person has checked it. Version 3, 3 December 2026 (145 pages): ' +
-      'new sections on forces and strings, surface tension, Hawking radiation and black-hole ' +
-      'statistics, and an open-channel SYK study; the reading of the bridge thickness is ' +
-      'corrected to uniform absorption in 67 passages. No theorem, identity or equivalence of ' +
-      'the earlier sections was changed. Sections 15 to 17 were refereed by a second AI pass, ' +
-      'not by a person. Sources, scripts and result files: papers/nucleus-horizon/ in the ' +
-      'repository.' + SEE_VERIFICATION_RECORD,
+      'the author\'s direction; no person has checked it. Version 4, 7 December 2026 (164 pages), ' +
+      'corrects version 3 in two places: (1) the finite-height variance formula of the time ' +
+      'delay for bridge thickness a < 1/2, whose coefficient 1/(2a²) was low by up to 0.6 per ' +
+      'cent on the zeros numbered 1,000,001 to 2,000,000, is replaced by a conjectural formula ' +
+      'of the literature (Conrey and Snaith, from the ratios conjecture; not a result of the ' +
+      'paper); (2) the maxima constant √5/π, listed as new in version 3, is an immediate ' +
+      'corollary of published results (Shushin and Wardlaw 1992; Barbosa, Hussein and Ramos ' +
+      '2013) and is no longer described as new. Added: a section on predictions testable in ' +
+      'experimental data (a prime-comb template on Planck, ACT and SPT spectra: null; maxima ' +
+      'constants of a universality class on public room and chamber data: a test of the class, ' +
+      'not of the zeta model). Version 3 (3 December 2026, 145 pages) added sections on forces ' +
+      'and strings, surface tension, Hawking radiation and black-hole statistics, and an ' +
+      'open-channel SYK study. No theorem, identity or equivalence was changed. Sections 15 to ' +
+      '17 were refereed by a second AI pass, not by a person. Sources, scripts and result ' +
+      'files: papers/nucleus-horizon/ in the repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf',
-    fileSizeBytes: 4279552,
-    pageCount: 145,
-    builtAt: '2026-12-02',
-    pdfSha256: '98db755f2e67c1e3f9fa152c92fa7d4bc827a687b82e608f9d3cd817e845e4a6',
+    fileSizeBytes: 4908815,
+    pageCount: 164,
+    builtAt: '2026-12-07',
+    pdfSha256: 'e53a84a8d24476265ce0e97a562480efa9b21b046611d26e78fa0c9c48d2ab60',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([

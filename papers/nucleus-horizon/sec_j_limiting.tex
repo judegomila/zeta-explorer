@@ -179,7 +179,7 @@ zeros off the line. The condition in (iii) is used only to bound the sum over ze
 without it is open (Section~\ref{sec:open}). The agreement of the variance in finite windows with $4V(a)$
 (Table~\ref{tab:lim-var}, Tables~\ref{tab:heavy-tau} and~\ref{tab:path-model}) is a \NUM\ at every $a$; for
 $\kappa\lesssim1$ the window variance is far below the limit, which is reached only as $T\to\infty$ at fixed
-$a$. The proof of case (ii) was written for this paper and was not compared with a reference. \IDN\ With
+$a$; the approach to the limit is~\eqref{eq:lim-finite} below. The proof of case (ii) was written for this paper and was not compared with a reference. \IDN\ With
 $g=(\log\zeta)''$ and $c(K)=\prod_{p\mid K}(1-p)$,
 \[
 \sum_n\Lambda(n)^2n^{-s}=\sum_{K\ge1}c(K)\,g(Ks),\qquad
@@ -217,20 +217,20 @@ $a$ & $V(a)$ & $8a^2V(a)$ & $\zeta(1+2a)$ & $\sum_p\sum_kp^{-k(1+2a)}/k^2$\\
 \centering\footnotesize
 \begin{tabular}{llrrrrrr}
 \toprule
-$t$ & $a$ & $\kappa$ & $\mathrm{Var}\,\tau_a$ & $4V(a)$ & truncated & $\dfrac{1-\e^{-2aL}}{2a^2}$ & rel.\ var.\ of $w_n$\\
+$t$ & $a$ & $\kappa$ & $\mathrm{Var}\,\tau_a$ & $4V(a)$ & \eqref{eq:lim-finite} & $\dfrac{1-\e^{-2aL}}{2a^2}$ & rel.\ var.\ of $w_n$\\
 \midrule
-$10^4$ & 0.5 & 1.177 & 1.618 & 1.610 & 1.609 & 1.999 & $1.7\times10^{-2}$\\
-$10^4$ & 0.25 & 0.588 & 7.073 & 7.183 & 6.993 & 7.801 & $9.7\times10^{-3}$\\
-$10^4$ & 0.1 & 0.235 & 37.63 & 48.36 & 37.05 & 38.60 & $8.8\times10^{-4}$\\
-$10^4$ & 0.05 & 0.118 & 103.7 & 197.8 & 102.5 & 104.5 & $7.7\times10^{-5}$\\
-$10^4$ & 0.02 & 0.047 & 320.1 & 1247.3 & 317.6 & 320.0 & $2.8\times10^{-6}$\\
-$10^4$ & 0.01 & 0.024 & 688.6 & 4997.1 & 684.7 & 687.2 & $\le8\times10^{-7}$\\
+$10^4$ & 0.5 & 1.177 & 1.618 & 1.610 & 1.610 & 1.999 & $1.7\times10^{-2}$\\
+$10^4$ & 0.25 & 0.588 & 7.073 & 7.183 & 7.026 & 7.801 & $9.7\times10^{-3}$\\
+$10^4$ & 0.1 & 0.235 & 37.63 & 48.36 & 37.51 & 38.60 & $8.8\times10^{-4}$\\
+$10^4$ & 0.05 & 0.118 & 103.7 & 197.8 & 103.6 & 104.5 & $7.7\times10^{-5}$\\
+$10^4$ & 0.02 & 0.047 & 320.1 & 1247.3 & 319.5 & 320.0 & $2.8\times10^{-6}$\\
+$10^4$ & 0.01 & 0.024 & 688.6 & 4997.1 & 686.9 & 687.2 & $\le8\times10^{-7}$\\
 $10^6$ & 0.5 & 1.906 & 1.603 & 1.610 & 1.610 & 2.000 & $1.0\times10^{-2}$\\
-$10^6$ & 0.25 & 0.953 & 7.169 & 7.183 & 7.163 & 7.980 & $1.5\times10^{-2}$\\
-$10^6$ & 0.1 & 0.381 & 43.96 & 48.36 & 43.81 & 45.44 & $3.2\times10^{-3}$\\
-$10^6$ & 0.05 & 0.191 & 138.1 & 197.8 & 137.4 & 139.6 & $3.8\times10^{-4}$\\
-$10^6$ & 0.02 & 0.076 & 474.3 & 1247.3 & 473.1 & 475.8 & $1.3\times10^{-5}$\\
-$10^6$ & 0.01 & 0.038 & 1063.5 & 4997.1 & 1062.2 & 1065.1 & $\le1.6\times10^{-6}$\\
+$10^6$ & 0.25 & 0.953 & 7.169 & 7.183 & 7.167 & 7.980 & $1.5\times10^{-2}$\\
+$10^6$ & 0.1 & 0.381 & 43.96 & 48.36 & 44.02 & 45.44 & $3.2\times10^{-3}$\\
+$10^6$ & 0.05 & 0.191 & 138.1 & 197.8 & 138.2 & 139.6 & $3.8\times10^{-4}$\\
+$10^6$ & 0.02 & 0.076 & 474.3 & 1247.3 & 475.0 & 475.8 & $1.3\times10^{-5}$\\
+$10^6$ & 0.01 & 0.038 & 1063.5 & 4997.1 & 1064.6 & 1065.1 & $\le1.6\times10^{-6}$\\
 \bottomrule
 \end{tabular}
 \caption{Variance of the time delay in windows $[10^4,10^4+400]$ and $[10^6,10^6+200]$; $L=\log(t/2\pi)$,
@@ -239,17 +239,71 @@ $a=\tfrac12$ ($a=\tfrac14$ is half of each value): $\kappa=1.1734$ at $t=10^4$ i
 $10\,200$ of this window (range $1.1734$ to $1.1796$); $1.1885$ at the midpoint $11\,000$ of the window
 $[10^4,1.2\times10^4]$ of Table~\ref{tab:heavy-tau} (range $1.1734$ to $1.2024$). The entries $1.177$ here and
 $1.189$ there are the same function at different points; the measured variances differ for the same reason.
-At $t_0=10^6$ the two midpoint values are $1.9063$ and $1.9065$. ``Truncated'': $2\sum_{n\le t/2\pi}\Lambda(n)^2n^{-1-2a}+(L/a)(t/2\pi)^{-2a}$ (heuristic of
-Section~\ref{sec:heavy-observables}). Sixth column: exact variance for sine-kernel points of density $L/2\pi$ carrying
+At $t_0=10^6$ the two midpoint values are $1.9063$ and $1.9065$. Sixth column: the right-hand side
+of~\eqref{eq:lim-finite} with the power averaged over the window (conjectural; for $a\ge\tfrac14$ outside the
+range in which~\cite{ConreySnaith07} state it; at $a=\tfrac12$, where $C=1$, it differs from $4V$ by $2\pi/t$). Until
+6 December 2026 this column held the heuristic $2\sum_{n\le t/2\pi}\Lambda(n)^2n^{-1-2a}+(L/a)(t/2\pi)^{-2a}$,
+with the values $1.609$, $6.993$, $37.05$, $102.5$, $317.6$, $684.7$ at $10^4$ and $1.610$, $7.163$, $43.81$,
+$137.4$, $473.1$, $1062.2$ at $10^6$, lower by up to $1.2\,\%$. Seventh column: exact variance for sine-kernel points of density $L/2\pi$ carrying
 Lorentzians of half-width $a$ (a comparison process). Last column: reduced widths $w_n=2/\tau_a(t_n)$ at the zeros
 of $A_a$.}
 \label{tab:lim-var}
 \end{table}
 
-\NUM\ (Table~\ref{tab:lim-var}). At a finite height the $1/a^2$ divergence is rounded: for $a\gtrsim1/L$ the
-measured variance is $4V(a)$ within $1.5\,\%$; for $a\ll1/L$ it is $L/a-L^2+\dots$, the sum of isolated
-Lorentzians corrected by the repulsion of neighbouring zeros, and agrees with both rounded forms within
-$1.2\,\%$. The crossover is at $2aL$ of order $1$. The reduced widths become uniform, $w_n/a\to1$ with relative
+\paragraph{The variance at finite height (corrected on 6 December 2026).} At a finite height the $1/a^2$
+divergence is rounded. For $0<a<\tfrac12$, with $\langle\,\cdot\,\rangle$ the average over the window $[T,2T]$,
+\begin{equation}\label{eq:lim-finite}
+\frac1T\int_T^{2T}\tilde\tau_a(t)^2\,\dd t
+=4V(a)-C(a)\,\Bigl\langle\Bigl(\frac{t}{2\pi}\Bigr)^{-2a}\Bigr\rangle+O\bigl(T^{-1/2+\epsilon}\bigr),\qquad
+C(a)=-2\,\zeta(1-2a)\,\zeta(1+2a)\,\mathcal A(2a),
+\end{equation}
+\[
+\mathcal A(\eta)=\prod_p\frac{(1-p^{-1-\eta})(1-2p^{-1}+p^{-1-\eta})}{(1-p^{-1})^2}
+=\prod_p\Bigl[1-\frac{(1-p^{-\eta})^2}{(p-1)^2}\Bigr],\qquad C(a)>0\ \text{ for }0<a<\tfrac12 .
+\]
+Status of~\eqref{eq:lim-finite}: \emph{conjectural; a formula of the literature, not a theorem and not a result of
+this paper.} It is Theorem~2.5 of Conrey and Snaith~\cite{ConreySnaith07} (equation (2.12) of the arXiv version,
+read on 6 December 2026) with both shifts equal to $a$: that statement gives the mean of
+$|\zeta'/\zeta(\tfrac12+a+\ii t)|^2$ as $(\zeta'/\zeta)'(1+2a)-B(2a)+\langle(t/2\pi)^{-2a}\rangle\zeta(1+2a)\zeta(1-2a)\mathcal A(2a)$
+with $B(\eta)=\sum_p(\log p)^2/(p^{1+\eta}-1)^2$, and $(\zeta'/\zeta)'(s)-B(s-1)=\sum\Lambda(n)^2n^{-s}$ \IDN; the
+variance of $\tilde\tau_a=2\re\zeta'/\zeta$ is twice that mean, the mean of $(\zeta'/\zeta)^2$ having no main term.
+The theorem of~\cite{ConreySnaith07} is derived from the ratios conjecture of Conrey, Farmer and
+Zirnbauer~\cite{CFZ08}, which is a conjecture; \cite{ConreySnaith07} assume RH throughout; and the range stated
+there is $1/\log T\ll a<\tfrac14$. For $\tfrac14\le a<\tfrac12$ the same expression is used here outside that
+range (the product converges; an extrapolation). The term with $(t/2\pi)^{-2a}$ was first obtained heuristically
+by Bogomolny and Keating~\cite{BogomolnyKeating} in the pair correlation of the zeros; the pair-correlation form
+is Theorem~4.1 of~\cite{ConreySnaith07}, and integrating it against the overlap $8\pi a/(r^2+4a^2)$ of two
+Lorentzians gives~\eqref{eq:lim-finite} from the residue at $r=-2\ii a$ (a formal step: that theorem is stated for
+test functions holomorphic in $|\im r|<2$). What is proved is less: the limit $4V(a)$ of
+Proposition~\ref{prop:lim-var} (without hypothesis for $a\ge\tfrac12$, under RH for $0<a<\tfrac12$), with
+which~\eqref{eq:lim-finite} is consistent since its second term tends to 0; and, under RH and for $a$ of order
+$1/\log T$, the relation of the leading form $(1-\e^{-2aL})/(2a^2)$ to the pair correlation conjecture, due to
+Goldston, Gonek and Montgomery~\cite{GGM01} (quoted from later papers; not read; see
+also~\cite{FGLL13}). \IDN\ (Laurent expansions at $a=0$; checked numerically down to $a=0.002$):
+\[
+C(a)=\frac1{2a^2}+4V_0+O(a),\qquad 4V(a)-C(a)=O(a)\quad(\text{about }15\,a),
+\]
+with $V_0$ as above; $C=197.271$, $47.6125$, $6.33550$ at $a=0.05$, $0.1$, $\tfrac14$, against
+$1/(2a^2)=200$, $50$, $8$. Hence, with $L=\log(t/2\pi)$: for $aL\gg1$ the variance is $4V(a)$; for $a\ll1/L$
+it is $(1-\e^{-2aL})/(2a^2)+O(aL)=L/a-L^2+\dots$, the sum of isolated Lorentzians corrected by the repulsion
+of neighbouring zeros, which is the value for sine-kernel points; the crossover is at $2aL$ of order $1$.
+
+\emph{Correction.} Earlier versions of this paper (versions 1 to 3; up to the text of 2 December 2026) used
+$4V(a)-\langle(t/2\pi)^{-2a}\rangle/(2a^2)$, in the form of a prime sum cut at $n\le t/2\pi$ plus the term
+$(L/a)(t/2\pi)^{-2a}$ (the two agree by the prime number theorem). That is~\eqref{eq:lim-finite} with $C(a)$
+replaced by its leading term $1/(2a^2)$; it has the constant $4V_0=-3.146$ in place of 0 as $a\to0$. \NUM\ On
+the zeros numbered $1\,000\,001$ to $2\,000\,000$ ($t$ from $6.0\times10^5$ to $1.13\times10^6$) the measured
+variance is $137.2721$, $43.8822$, $7.16569$ at $a=0.05$, $0.1$, $\tfrac14$; the earlier form gives
+$136.4302$, $43.6549$, $7.16103$, low by $0.61$, $0.52$, $0.065\,\%$ ($68$, $47$, $9.5$ block errors),
+and~\eqref{eq:lim-finite} gives $137.2673$, $43.8797$, $7.16557$, within $3\times10^{-5}$, $6\times10^{-5}$,
+$2\times10^{-5}$ ($0.4$, $0.5$, $0.2$ block errors), with no free parameter. On zeros $200\,001$ to $400\,000$
+and $50\,001$ to $100\,000$ the earlier form is low by $0.13$ to $0.97\,\%$ and~\eqref{eq:lim-finite} is within
+$2.3\times10^{-4}$ (Section~\ref{sec:realdata-zeros}, Table~\ref{tab:realdata-var}). The three values of $a$
+share the same zeros and are not independent tests. \NUM\ (Table~\ref{tab:lim-var}, windows of 400 and 200 units
+of $t$.) For $a\gtrsim1/L$ the measured variance is $4V(a)$ within $1.5\,\%$; \eqref{eq:lim-finite} agrees with
+the measured variance within $0.7\,\%$ in the twelve rows and within $0.35\,\%$ in the eight rows with
+$a\le0.1$ (the sine-kernel form within $0.35\,\%$ in the four rows with $a\le0.02$). The differences are of the
+size of the scatter between such windows. The reduced widths become uniform, $w_n/a\to1$ with relative
 variance falling from $10^{-2}$ to $10^{-6}$, while the variance of $\tau_a$ along the line grows: the widths
 sample the peaks of $\tau_a$. The approach to the critical line is thus a second limiting-temperature phenomenon,
 for fluctuations, in the variable $2\sigma$; at fixed height it is seen in rounded form.

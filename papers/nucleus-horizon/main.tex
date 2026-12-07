@@ -58,9 +58,9 @@
 \author{Jude Gomila\thanks{This paper was prepared by an AI system (Claude, Anthropic) under the author's
 direction. No person has yet checked it. It has not been refereed. All computations, proofs, literature
 statements and bibliographic flags are those of the AI system and should be read with that in mind.}}
-\hypersetup{pdftitle={A heavy nucleus, a horizon, and the twin ladder: the Riemann Hypothesis as passivity of a coupled system. Version 3},
+\hypersetup{pdftitle={A heavy nucleus, a horizon, and the twin ladder: the Riemann Hypothesis as passivity of a coupled system. Version 4},
  pdfauthor={Jude Gomila}}
-\date{Version 3, 3 December 2026 (changes since version~2: Section~\ref{sec:v2-record}): Sections~\ref{sec:forces}--\ref{sec:hawking} (1 December) and Section~\ref{sec:sykopen} (2 December) added to the text of version~2, with the corresponding rows of the tables of tests and of the dictionary, and the reading of the bridge thickness corrected (Section~\ref{sec:sykopen-reading}); the corrections of an internal (AI) referee pass of 1 December 2026 are applied to Sections~\ref{sec:forces}--\ref{sec:hawking}. Version 2, 1 December 2026 (changes since version~1 of 29 November 2026: Section~\ref{sec:v2-record}). Text of 29 November 2026 (draft; revised after two internal referee reports; Sections~\ref{sec:vacuum}--\ref{fs:strings} added, Section~\ref{sec:path} on 27 November; tables of tests and dictionary extended and the four tests of Section~\ref{sec:path-shows} run on 29 November)}
+\date{Version 4, 7 December 2026. It corrects version~3 in two places (changes since version~3: Section~\ref{sec:v2-record}): the finite-height form of the variance of the time delay for $a<\tfrac12$ (\eqref{eq:lim-finite}), and the statement that the maxima constant $\sqrt5/\pi$ is new (Section~\ref{sec:realdata-constants}); Section~\ref{sec:realdata} is added, with the corresponding rows of the tables of tests and of the dictionary. Version 3, 3 December 2026: Sections~\ref{sec:forces}--\ref{sec:hawking} (1 December) and Section~\ref{sec:sykopen} (2 December) added to the text of version~2, with the corresponding rows of the tables of tests and of the dictionary, and the reading of the bridge thickness corrected (Section~\ref{sec:sykopen-reading}); the corrections of an internal (AI) referee pass of 1 December 2026 are applied to Sections~\ref{sec:forces}--\ref{sec:hawking}. Version 2, 1 December 2026 (changes since version~1 of 29 November 2026: Section~\ref{sec:v2-record}). Text of 29 November 2026 (draft; revised after two internal referee reports; Sections~\ref{sec:vacuum}--\ref{fs:strings} added, Section~\ref{sec:path} on 27 November; tables of tests and dictionary extended and the four tests of Section~\ref{sec:path-shows} run on 29 November)}
 
 \begin{document}
 \maketitle
@@ -194,11 +194,37 @@ model less. The comparison with the nucleus is corrected accordingly throughout:
 R-functions) is unchanged, and the bridge thickness is read as uniform absorption, not as the coupling of each
 level to one channel.
 
+One section was added on 6 December 2026 and revised on 7 December 2026, and two statements were corrected:
+one formula, and the description of one constant as new. None of the statements of the section gives
+information on the location of zeros, and none is evidence for or against RH.
+(12) A search for predictions of the model in experimental data found no model-specific one: every number that
+comes from the primes is expressed in the model's own variable, and the model has no map from that variable to
+physical units. A prime-power comb in the primordial spectrum, which is a template without a physical derivation
+and not a prediction, was tested on the Planck 2018, ACT DR6 and SPT-3G spectra with a Boltzmann transfer, the
+published covariance and a pre-registered replication: no detection (global $p=0.43$ for Planck, $0.52$
+jointly), no preference for companions at prime ratios ($p=0.38$), and a Planck polarisation fluctuation of
+$5.35$ standard errors that does not replicate in Planck temperature or in ACT with SPT; the $95\,\%$ limits on
+the amplitude are $0.0012$ to $0.020$. The one number that the time delay of the model shares with a class of
+absorbing systems, $\sqrt5/\pi=0.712$ maxima per width, is an immediate corollary of published results (the
+autocorrelation function of the time delay, 1992 and later; the same number for the conductance of quantum dots,
+2013) and is not new theory, contrary to the wording of the earlier versions. The neighbouring constants of the
+class for single transfer functions ($0.561$ for a cross section, $0.869$ for a group delay) were counted on
+public room and reverberation-chamber data under a written registration: 9 of 15 usable bands consistent, the
+group-delay count within $-1.5$ to $+2.5\,\%$ in ten bands, one test on summed energy unexplained. This tests a
+universality class and not the zeta model; for $0.712$ itself no public data exist, and an experiment is
+proposed. On the zeros numbered $1\,000\,001$
+to $2\,000\,000$, a table and not an experiment, the variance of the time delay agrees with the prime sum
+$4V(a)$ for $a\ge\tfrac12$; for $a<\tfrac12$ the finite-height formula of the earlier versions,
+$4V(a)-(t/2\pi)^{-2a}/(2a^2)$, is low by $0.61$, $0.52$, $0.065\,\%$ at $a=0.05$, $0.1$, $\tfrac14$, and is replaced by
+$4V(a)-C(a)(t/2\pi)^{-2a}$ with $C(a)=-2\zeta(1-2a)\zeta(1+2a)\mathcal A(2a)$, a known formula that follows
+from the ratios conjecture (a conjecture, not a theorem) and of which $1/(2a^2)$ is the leading term at small
+$a$; it agrees to $6\times10^{-5}$ with no free parameter.
+
 The paper states in what sense ``RH holds because the coupled system is passive'' is a reformulation, lists
 what a physical explanation would have to supply (an operator defined without the zeros whose
-self-adjointness or dissipativity is proved independently), and records 91 tests and comparisons (12 from
-the first ten sections and 79 from the later ones), all zeta computations at heights where the zeros are verified to be on the line, except two blocks of Odlyzko's
-zeros near the $10^{21}$-st and $10^{22}$-nd zero used for spacing statistics, none of
+self-adjointness or dissipativity is proved independently), and records 99 tests and comparisons (12 from
+the first ten sections and 87 from the later ones), all zeta computations at heights where the zeros are verified to be on the line, except two blocks of Odlyzko's
+zeros near the $10^{21}$-st and $10^{22}$-nd zero used for spacing statistics and for counts of maxima, none of
 which tests RH. A machine-checked proof of RH announced on 20 November 2026
 is recorded with its reported verification status in Section~\ref{sec:alpoge-intro}; it was not examined here
 and no statement of this paper depends on it.
@@ -217,6 +243,7 @@ and no statement of this paper depends on it.
 \input{sec_m_surface}
 \input{sec_n_hawking}
 \input{sec_o_syk_open}
+\input{sec_p_real_data}
 \input{sec_j_limiting}
 \input{sec_h_fluid}
 \input{sec_i_strings}

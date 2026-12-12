@@ -261,7 +261,8 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
   // Release of 2026-11-30 (papers/RELEASE_NOTES.md), version 2 of 2026-12-01
   // (papers/RELEASE_NOTES_V2.md; version 1 remains at the tag papers-2026-11-30). The PDFs are
   // in the repository under papers/, not under public/; pdfPath is a raw GitHub URL.
-  // Nucleus paper: version 4 of 2026-12-07, which corrects version 3 in two places
+  // Nucleus paper: version 5 of 2026-12-11, which corrects version 4 in three places
+  // (papers/RELEASE_NOTES_V5.md). Version 4 of 2026-12-07 corrected version 3 in two places
   // (papers/RELEASE_NOTES_V4.md).
   Object.freeze({
     id: 'nucleus-horizon-twin-ladder-2026-11',
@@ -273,26 +274,33 @@ export const PAPERS_RELEASE_MANIFEST = Object.freeze([
       'DRAFT. A physical analogy model with exact dictionaries and numerical comparisons ' +
       '(U-238 resonances, horizons, dense matter). It is not a proof of the Riemann Hypothesis, ' +
       'not evidence for it and not a physical derivation of it. Prepared by an AI system under ' +
-      'the author\'s direction; no person has checked it. Version 4, 7 December 2026 (164 pages), ' +
-      'corrects version 3 in two places: (1) the finite-height variance formula of the time ' +
-      'delay for bridge thickness a < 1/2, whose coefficient 1/(2a²) was low by up to 0.6 per ' +
-      'cent on the zeros numbered 1,000,001 to 2,000,000, is replaced by a conjectural formula ' +
-      'of the literature (Conrey and Snaith, from the ratios conjecture; not a result of the ' +
-      'paper); (2) the maxima constant √5/π, listed as new in version 3, is an immediate ' +
-      'corollary of published results (Shushin and Wardlaw 1992; Barbosa, Hussein and Ramos ' +
-      '2013) and is no longer described as new. Added: a section on predictions testable in ' +
-      'experimental data (a prime-comb template on Planck, ACT and SPT spectra: null; maxima ' +
-      'constants of a universality class on public room and chamber data: a test of the class, ' +
-      'not of the zeta model). Version 3 (3 December 2026, 145 pages) added sections on forces ' +
+      'the author\'s direction; no person has checked it. Version 5, 11 December 2026 (186 pages), ' +
+      'corrects version 4 in three places: (1) the verdict that the model is lossless where a ' +
+      'horizon absorbs is replaced: |S_a| = 1 on the real axis is the unitarity of a ' +
+      'determinant, and every one-channel reading with coupling b and absorption c absorbs, ' +
+      'A = 1 − |ξ(1/2+c−b+it)|²/|ξ(1/2+c+b+it)|², an identity; the differences from a horizon ' +
+      'are the law of the mean, the lines at the zeros, the fate of the absorbed flux and a ' +
+      'non-zero absorption at zero frequency; (2) statements that read the bridge thickness as ' +
+      'a distance to a horizon now carry a consistency test that fails (three quantities demand ' +
+      'three different distances); (3) the heat-flow collision time of the zeros 9 and 10 is ' +
+      '−1.877909073 (the site recorded −1.8837; the paper had not quoted it). Added: a section ' +
+      'on the horizon as an absorber (Kirchhoff\'s law, greybody factors, echoes at the delays ' +
+      'log n within the model; as a statement about gravitational waves this is speculation) ' +
+      'and a section on motion (the heat flow of the zeros; the thickness as a heat time ' +
+      't = 2a², with an exact integral formula; no counterpart of free fall, rotation or ' +
+      'superradiance). Version 4 (7 December 2026, 164 pages) corrected version 3 in two ' +
+      'places (the finite-height variance formula of the time delay; the maxima constant √5/π ' +
+      'is a corollary of published results) and added a section on predictions testable in ' +
+      'experimental data (null). Version 3 (3 December 2026, 145 pages) added sections on forces ' +
       'and strings, surface tension, Hawking radiation and black-hole statistics, and an ' +
       'open-channel SYK study. No theorem, identity or equivalence was changed. Sections 15 to ' +
       '17 were refereed by a second AI pass, not by a person. Sources, scripts and result ' +
       'files: papers/nucleus-horizon/ in the repository.' + SEE_VERIFICATION_RECORD,
     pdfPath: 'https://raw.githubusercontent.com/judegomila/zeta-explorer/main/papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf',
-    fileSizeBytes: 4908815,
-    pageCount: 164,
-    builtAt: '2026-12-07',
-    pdfSha256: 'e53a84a8d24476265ce0e97a562480efa9b21b046611d26e78fa0c9c48d2ab60',
+    fileSizeBytes: 3730383,
+    pageCount: 186,
+    builtAt: '2026-12-11',
+    pdfSha256: 'ea84e58b07bce8187aa87e06f56a1ff9dd3a2bec729bf8ac71c7be829baaba49',
     citationKey: null,
     bibtexSuggestion: null,
     blockers: Object.freeze([

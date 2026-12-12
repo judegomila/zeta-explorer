@@ -7,11 +7,13 @@ const DATA = WINDING_MONOTONICITY_RIGOR;
 const T_GRID = DATA.tGrid; // decreasing t, +1 .. -20
 const EXACT_COUNT = DATA.exactCount; // real-zero count in window [20,104]
 const MIN_GAP = DATA.minGapLadder;
-const FIRST_COLLISION = DATA.firstCollision; // t_c = -1.8837 for gamma_9,gamma_10
+const FIRST_COLLISION = DATA.firstCollision; // t_c = -1.87791 for gamma_9,gamma_10 (corrected 11 December 2026; was -1.8837)
+const TC_DISPLAY = FIRST_COLLISION.tExact.toFixed(5); // -1.87791
+const TAU_DISPLAY = FIRST_COLLISION.tauRepoUnits.toFixed(4); // 0.4695
 
 // -- dual-axis chart: exact real-zero count (step line, left axis) and minGap ladder
 // (line, right axis) against de Bruijn time t, with vertical markers at every even
-// count-drop (pair merger) and the imp-34813 first-collision landmark t_c = -1.8837. --
+// count-drop (pair merger) and the imp-34813 first-collision landmark t_c = -1.87791. --
 function WindingLadderChart() {
   const xs = T_GRID;
   const xMin = Math.min(...xs);
@@ -51,7 +53,7 @@ function WindingLadderChart() {
         Exact real-zero count and minGap ladder vs de Bruijn time t (window [20,104])
       </text>
 
-      {/* first-collision landmark: vertical dashed line at t_c = -1.8837 */}
+      {/* first-collision landmark: vertical dashed line at t_c = -1.87791 */}
       <line
         x1={sx(FIRST_COLLISION.tExact)}
         x2={sx(FIRST_COLLISION.tExact)}
@@ -62,7 +64,7 @@ function WindingLadderChart() {
         strokeDasharray="5 4"
       />
       <text x={sx(FIRST_COLLISION.tExact) + 4} y={padT + 12} fill={ED.series7} fontSize={9}>
-        t_c={FIRST_COLLISION.tExact}
+        t_c={TC_DISPLAY}
       </text>
 
       {/* pair-merger markers: vertical ticks at every count-drop rung */}
@@ -150,7 +152,7 @@ export default function Imp34825WindingCountLadderViz() {
         (10&rarr;8&rarr;6&rarr;4&rarr;2) is even &mdash; a pure conjugate-pair merger, no boundary flux in
         this range &mdash; and the first such merger (the tightest pair, gamma_9&nbsp;=&nbsp;48.005,
         gamma_10&nbsp;=&nbsp;49.774) lands at the exact collision time t_c&nbsp;=
-        &nbsp;{FIRST_COLLISION.tExact}, retarded relative to the isolated two-body prediction t_2b&nbsp;=
+        &nbsp;{TC_DISPLAY}, retarded relative to the isolated two-body prediction t_2b&nbsp;=
         &nbsp;{FIRST_COLLISION.tTwoBody} by the many-body neighbour interaction.
       </p>
 
@@ -202,9 +204,11 @@ export default function Imp34825WindingCountLadderViz() {
           color: 'var(--ink-soft)',
         }}
       >
-        First-collision pair: {FIRST_COLLISION.pair}. Exact t_c&nbsp;=&nbsp;{FIRST_COLLISION.tExact} vs
+        First-collision pair: {FIRST_COLLISION.pair}. Exact t_c&nbsp;=&nbsp;{TC_DISPLAY} vs
         two-body t_2b&nbsp;=&nbsp;{FIRST_COLLISION.tTwoBody} (tau_repo&nbsp;&asymp;
-        &nbsp;{FIRST_COLLISION.tauRepoUnits}). {FIRST_COLLISION.reconciles}.
+        &nbsp;{TAU_DISPLAY}). {FIRST_COLLISION.reconciles}. The collision time was corrected on
+        11&nbsp;December&nbsp;2026: the earlier value &minus;1.8837 came from a double-precision run; the present
+        value was recomputed at 50 digits by Newton iteration on the double zero and by bisection.
       </div>
 
       <div

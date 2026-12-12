@@ -62,7 +62,7 @@
  *        (computational, not topological, bottleneck). PT 0.2 stays SOTA.
  *    Genuine new-to-repo instrument: the exact H_t integral turns the winding
  *    ladder into an exact-flow collision-time meter (first window collision
- *    t_c = -1.8837 for the (gamma_9, gamma_10) pair vs two-body -(2 dgamma)^2/8
+ *    t_c = -1.877909 for the (gamma_9, gamma_10) pair vs two-body -(2 dgamma)^2/8
  *    = -1.5641; many-body d(g^2)/dt ~ 5.78 vs two-body 8) -- usable to
  *    cross-validate Route A/B truncated-N CM collision-time machinery against
  *    the infinite system. Follow-up seed, not done here.
@@ -89,6 +89,25 @@
  * thread closed, relabelled. NO new bound, NO false QED; Rodgers-Tao
  * Lambda>=0 and Platt-Trudgian Lambda<=0.2 unchanged.
  *
+ * CORRECTION (11 December 2026). The first-collision time was recorded here as
+ * -1.8837 on 2026-07-06. That value came from a double-precision run (Simpson
+ * rule, grid step 0.005 in x, 18 bisection steps in t): near the double zero
+ * |H_t| between the two zeros falls below the rounding of the quadrature sum,
+ * so the sign test that drives the bisection is not determined and the
+ * bisection ends 0.0058 too far back. The exact collision time of H_t for the
+ * pair is t_c = -1.877909073 (double zero at x_c = 99.328469306, height
+ * 49.664235): recomputed 11 December 2026 at 50 digits by Newton iteration on
+ * the double zero and by bisection (agreement 1e-17), and reproduced by
+ * sections C1/C2 of the offline solver in 256-bit arithmetic. Derived numbers
+ * changed with it: tau_repo = -t_c/4 0.4709 -> 0.4694773; ratio to the
+ * two-body time 1.2043 -> 1.2006; many-body correction 0.3196 -> 0.3138.
+ * The other double-precision values for the same event in this module are
+ * within their attainable accuracy and are left as measured: census -1.8782
+ * (3.1e-4 off), t_land -1.87842 (5.1e-4 off), continuation -1.925 +/- 0.05
+ * (0.047 off). No qualitative statement changes: the collision lies between
+ * the ladder points t = -2 and t = -1.75, and neighbours delay it relative to
+ * the two-body time.
+ *
  * @see imp-2696-winding-lyapunov-experiment (orientation + artifact claim corrected here)
  * @see supercritical-winding-experiment-2026-06-19 (imp-2673, same correction)
  * @see imp-winding-lyapunov-scope (imp-2859 scope cap -- ceiling refined here)
@@ -112,9 +131,16 @@ export const WINDING_MONOTONICITY_RIGOR = {
   minGapLadder: [4.178, 3.823, 3.686, 3.538, 3.102, 2.540, 2.174, 1.709, 1.005, 3.705, 3.272, 2.689, 0.519, 6.431, 5.547, 1.973, 52.544],
   firstCollision: {
     pair: 'gamma_9 = 48.005151, gamma_10 = 49.773832 (tightest window pair)',
-    tExact: -1.8837,
+    tExact: -1.877909073, // corrected 11 December 2026 (was -1.8837, from a double-precision run)
+    tExactDisplay: '-1.87791',
+    tExactReference: '-1.877909072972535265',
+    xCollision: 99.328469306, // position of the double zero (height x/2 = 49.664235)
+    tExactProvenance: 'recomputed 11 December 2026 at 50 digits by Newton iteration on the double zero and by bisection (agreement 1e-17); reproduced by sections C1/C2 of scripts/imp-34813-exact-debruijn-winding-offline.mjs in 256-bit arithmetic',
+    tExactSuperseded: -1.8837, // 2026-07-06 double-precision grid bisection (section C0 of the offline solver); off by 0.0058
     tTwoBody: -1.5641,
-    tauRepoUnits: 0.4709,
+    tauRepoUnits: 0.4694773, // -tExact/4 (was 0.4709)
+    ratioToTwoBody: 1.2006, // tExact/tTwoBody (1.2043 with the superseded value)
+    manyBodyCorrection: 0.3138, // tTwoBody - tExact (0.3196 with the superseded value)
     reconciles: 'imp-2673 saw its first count drop between tau_repo 0.2 and 0.5 -- the genuine collision, not an artifact',
   },
   manyBodyGapSlope: {
@@ -131,6 +157,8 @@ export const WINDING_MONOTONICITY_RIGOR = {
     // CLEAN subset -- the two tightest, well-separated collisions whose merging
     // pair sits in an unreorganized part of the window (t=0 proximity match reliable):
     clean: [
+      // 10->8 is the (gamma_9, gamma_10) event of firstCollision: this double-precision bisection gives -1.8782,
+      // 3.1e-4 from the 50-digit -1.877909073 (retard 1.2002 here vs 1.2006 there; mergeX 99.259 vs x_c 99.3285).
       { drop: '10->8', tExact: -1.8782, mergeX: 99.259, gapX: 3.5383, tTwoBody: -1.5649, retard: 1.2002 },
       { drop: '8->6', tExact: -3.9548, mergeX: 66.140, gapX: 5.0204, tTwoBody: -3.1505, retard: 1.2553 },
     ],
@@ -192,7 +220,7 @@ export const WINDING_MONOTONICITY_RIGOR = {
     // (H(z)=int w(u)cos(zu)du, H'(z)=-int w(u)u sin(zu)du; validated by the scale-free
     // residual |H(z)| / sum|w cosh|, ~1e-17 at a genuine zero). Offline solver
     // scripts/imp-34866-thm13-landing-bound-offline.mjs.
-    tLand: -1.87842, // exact all-real (last-pair = tightest gamma_9,gamma_10 landing) time; consistent with firstCollision.tExact/continuation -1.925
+    tLand: -1.87842, // all-real (last-pair = tightest gamma_9,gamma_10 landing) time, double-precision count bisection; 5.1e-4 from firstCollision.tExact = -1.877909073 (within the ~1e-3 attainable in double precision near the double zero); continuation bracket -1.925 +/- 0.05
     // WINDOW-WIDE bound (Delta = max |Im z| over ALL complex pairs at t0), CLEAN rows
     // (complex-zero census complete: pair count = (10 - realCount)/2, no boundary drift):
     window: [
@@ -323,13 +351,40 @@ export const WINDING_MONOTONICITY_RIGOR_ASSERTIONS = [
   },
   {
     id: 'wmr-first-collision-brackets-and-two-body-consistency',
-    description: 'Tightest-pair exact collision t_c = -1.8837 sits between the t=-2 and t=-1.75 ladder rungs, maps to tau_repo ~ 0.47 (reconciling imp-2673 first drop in (0.2, 0.5]), and is within 30% of the two-body -(2 dgamma)^2/8',
+    description: 'Tightest-pair exact collision t_c = -1.877909073 sits between the t=-2 and t=-1.75 ladder rungs, maps to tau_repo = 0.4694773 (reconciling imp-2673 first drop in (0.2, 0.5]), and is within 30% of the two-body -(2 dgamma)^2/8 (ratio 1.2006, many-body correction 0.3138)',
     holds: () => {
       const fc = WINDING_MONOTONICITY_RIGOR.firstCollision;
       const ratio = fc.tExact / fc.tTwoBody;
       return fc.tExact > -2 && fc.tExact < -1.75 && ratio > 1 && ratio < 1.3 &&
-        Math.abs(fc.tauRepoUnits - (-fc.tExact / 4)) < 1e-3 &&
+        Math.abs(fc.tauRepoUnits - (-fc.tExact / 4)) < 5e-8 &&
+        Math.abs(fc.ratioToTwoBody - ratio) < 5e-5 &&
+        Math.abs(fc.manyBodyCorrection - (fc.tTwoBody - fc.tExact)) < 5e-5 &&
         fc.tauRepoUnits > 0.2 && fc.tauRepoUnits <= 0.5;
+    },
+  },
+  {
+    id: 'wmr-first-collision-matches-50-digit-reference',
+    description: 'Corrected 11 December 2026: the stored first-collision time equals the 50-digit reference -1.877909072972535265 to its 10 stored figures, the displayed value is its 5-decimal rounding, the superseded double-precision value -1.8837 is 0.0058 away (so the comparison rejects it), and the double zero sits between gamma_9 and gamma_10 in x = 2 gamma',
+    holds: () => {
+      const fc = WINDING_MONOTONICITY_RIGOR.firstCollision;
+      const ref = Number(fc.tExactReference);
+      return Math.abs(fc.tExact - ref) < 5e-10 &&
+        fc.tExact.toFixed(5) === fc.tExactDisplay &&
+        Math.abs(Math.abs(fc.tExactSuperseded - ref) - 0.0058) < 1e-4 &&
+        !(Math.abs(fc.tExactSuperseded - ref) < 5e-10) &&
+        fc.xCollision > 2 * 48.005150881 && fc.xCollision < 2 * 49.773832478 &&
+        /11 December 2026/.test(fc.tExactProvenance);
+    },
+  },
+  {
+    id: 'wmr-same-event-double-precision-values-within-attainable-accuracy',
+    description: 'The three other values this module holds for the same (gamma_9, gamma_10) event are double-precision measurements and agree with the 50-digit time within the accuracy each method can reach: census bisection -1.8782 (3.1e-4 off, bound 1e-3), landing time -1.87842 (5.1e-4 off, bound 1e-3), order-continuation -1.925 (0.047 off, stated resolution 0.05)',
+    holds: () => {
+      const W = WINDING_MONOTONICITY_RIGOR;
+      const tc = W.firstCollision.tExact;
+      return Math.abs(W.multiPairCollisionCensus.clean[0].tExact - tc) < 1e-3 &&
+        Math.abs(W.thm13LandingBound.tLand - tc) < 1e-3 &&
+        Math.abs(W.continuationAttribution.merges[0].tc - tc) <= W.continuationAttribution.tcResolutionInT;
     },
   },
   {

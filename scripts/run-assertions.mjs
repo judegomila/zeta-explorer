@@ -8712,7 +8712,8 @@ const DATA_MODULES = [
   // winding drop was genuine zeros-leaving-the-line dynamics, not a smoothing artifact
   // (root cause: heat-equation sign inverted in supercritical.js docs). Exact-integral H_t
   // ladder: count flat 10 for all t>=0, even pair-merger drops for t<0; first collision
-  // t_c=-1.8837 (tau_repo 0.471, reconciling imp-2673's first drop); monotonicity is the
+  // t_c=-1.877909073 (tau_repo 0.4695, reconciling imp-2673's first drop; corrected 11 December
+  // 2026, the earlier -1.8837 came from a double-precision run); monotonicity is the
   // CLASSICAL de Bruijn Thm 13 + jet lemma, orientation corrected. Ceiling refined, no new
   // bound: lower hard-capped (Lambda>0 iff RH false), upper = existing PT-0.2 architecture.
   '/src/data/imp-34813-winding-monotonicity-rigor.js',

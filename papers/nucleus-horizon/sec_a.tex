@@ -90,7 +90,8 @@ An analogy is never used as a step of an argument. Bibliographic entries carry a
 confirmed by web search, or read, on 24 November 2026, or on 27 November 2026 for the entries of
 Section~\ref{sec:path}, or on 30 November and 1 December 2026 for the entries of
 Sections~\ref{sec:forces}--\ref{sec:hawking}, or on 6 and 7 December 2026 for the entries of
-Section~\ref{sec:realdata}) or [U] (not verified); see the note at the head of the
+Section~\ref{sec:realdata}, or on 8 December 2026 for the entries of Sections~\ref{sec:absorber}
+and~\ref{sec:motion}) or [U] (not verified); see the note at the head of the
 bibliography.
 
 \subsection{The three systems}
@@ -226,11 +227,15 @@ discrete spectrum, number $\e^{S}$ with $S=1.0489\times10^{77}k_B$ for one solar
  Weyl law (a boundary term by analogy only) (Proposition~\ref{prop:surface-cusp}; Section~\ref{sec:surface}).
 \item \IDN/\NUM/\ANA/\FAL/\NOC\ (added 1 December 2026) The Planck factor without its classical part has
  Mellin transform $\Gamma(s)\zeta(s)$ in the critical strip~\eqref{eq:hawking-planck}, a restatement of the
- definition of the zeros. The horizon exterior absorbs and the model does not. Nucleon pairing has no
+ definition of the zeros. The horizon exterior absorbs, and so does the model in every one-channel reading:
+ $|S_a|=1$ on the real axis is the unitarity of a determinant, not the losslessness of a one-channel scatterer
+ (corrected 11 December 2026, item~\ref{item:absorber}; the earlier text said ``the horizon exterior absorbs and
+ the model does not''). Nucleon pairing has no
  counterpart among primes or zeros (no alternation of spacings in any sequence tested). The effective number
  of rungs is finite for $a>0$~\eqref{eq:hawking-neff} and unrelated to the horizon entropy. The quasi-normal
  tower set by the surface gravity is \FAL\ as counterpart of the fixed-width poles; the light-ring family is
- an \ANA\ that breaks in four places. $a\to-a$ is time reversal; the interior has no counterpart. Actinide
+ an \ANA\ that breaks in four places. $a\to-a$ is time reversal; the interior has no counterpart, and the
+ thickness is not a distance to a horizon (item~\ref{item:motion}). Actinide
  resonances up to $^{252}$Cf are in the orthogonal class (the unitary class is excluded at $5.6$ standard
  deviations with the lower halves of the evaluated files and at $3.7$ with their full ranges); the Sachdev--Ye--Kitaev model takes all three
  classes with $N$ mod 8; long-range statistics of zeros and of that model deviate from their class in
@@ -276,6 +281,39 @@ discrete spectrum, number $\e^{S}$ with $S=1.0489\times10^{77}k_B$ for one solar
  term~\eqref{eq:lim-finite} in place of the earlier $(t/2\pi)^{-2a}/(2a^2)$, which was low by $0.61$, $0.52$,
  $0.065\,\%$; the corrected term is a known conjectural formula and agrees to $6\times10^{-5}$
  (Section~\ref{sec:realdata}).
+\item\label{item:absorber} \IDN/\THM/\NUM/\ANA/\SPEC/\NOC\ (added 11 December 2026; corrects a verdict of
+ item 18) $|S_a|=1$ on the real axis is the unitarity of a determinant. Every one-channel reading with coupling
+ $b$ and absorption $c$ absorbs:
+ $A_{b,c}(t)=1-|\xi(\tfrac12+c-b+\ii t)|^2/|\xi(\tfrac12+c+b+\ii t)|^2=1-\exp(-\int_{c-b}^{c+b}\tau_u(t)\,\dd u)$
+ \IDN, with $0<A\le1$ a \THM\ for $\max(b,c)\ge\tfrac12$ and $A=1$ at every zero when $c=b$; the mean is
+ $1-M(b,c)(t/2\pi)^{-2b}$ with an explicit Euler product $M$ ($1.04393$ against $1.0438$ to $1.0443$ measured)
+ and the ripple falls as $\e^{-2\pi\kappa}$. The differences from a horizon are the law of the mean (a power law
+ against one exponential step per mode; greybody factors recomputed, Hawking powers within $0.2\,\%$ of the
+ published values), the lines at the zeros, the fate of the absorbed flux, and $A(0)>0$; ``a black hole is the
+ strong-overlap limit'' is an \ANA\ that holds only for the absence of resolved lines. Emission by Kirchhoff's
+ law is a definition; the model has no natural temperature ($\beta=1$ of the prime gas weights $\log n$, the
+ dilation temperature $1/2\pi$ weights $t$). The reflection is a product of one cavity per prime, so that a
+ pulse returns as echoes at the delays $\log n$ \IDN\ within the model (amplitudes confirmed to $0.5\,\%$); as a
+ statement about gravitational waves this is \SPEC, with no unit of time, no derivation and null searches. On
+ the Klein surface of the author's Observatory the dilation S-matrix is twice the phase of the gamma part of
+ $\xi$ along the seam \IDN; the puncture as the place of horizon data and the Klein involution as the antipodal
+ gluing of two exteriors (the $\mathbb{RP}^3$ geon, which is orientable) are \ANA; a temperature from regularity
+ at the puncture and Hawking points are \NOC\ (Section~\ref{sec:absorber}).
+\item\label{item:motion} \THM/\IDN/\NUM/\ANA/\NOC/\EQV\ (added 11 December 2026) Nothing moves in the model;
+ three motions are attached to it. Under the de~Bruijn--Newman heat flow the zeros obey a first-order law with
+ no inertia; backward, pairs collide and leave the line (Table~\ref{tab:motion-fall}: the pair 453, 454 first
+ among the first 649 zeros, at $t_c=-0.04933$; the pair at height $273193.66$ first among the first $10^6$, at
+ $-1.6267\times10^{-5}$; the zeros 9 and 10 at $-1.877909$, recomputed here), and forward they land one-way with
+ the square-root law of overdamped motion, drift inward at speed $\pi/4$ and equalise their gaps. This is an
+ \ANA\ with infall for the one-way property only; free fall, inertia and a smooth crossing are \NOC. The
+ thickness is a heat time, $t_{\rm h}=2a^2$: $H_t(2T)=(4\sqrt{\pi t})^{-1}\int_0^\infty A_a(T)\,\e^{-a^2/t}\,\dd a$
+ exactly, and the levels of the model follow the heat flow to $O(a^4)$ (Proposition~\ref{prop:motion-links}).
+ The thickness is not a distance to a horizon: in a Rindler consistency test three temperature-like quantities
+ demand three different distances. The time delay integrates to $2\pi$ per zero and is not a dwell time at a
+ surface. For complex characters the time delay has an exact odd part~\eqref{eq:motion-chirality}, an \ANA\ with
+ the azimuthal number of Kerr modes; there is no superradiance ($|S_a|=1$ at every real frequency, \THM), no
+ second horizon, no extremal limit and no ergoregion \NOC; gain at complex frequency is \EQV\ and would be an
+ instability. None of this is evidence for or against RH (Section~\ref{sec:motion}).
 \end{enumerate}
 
 \subsection{The machine-checked proof of RH announced on 20 November 2026}\label{sec:alpoge-intro}

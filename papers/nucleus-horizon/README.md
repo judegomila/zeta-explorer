@@ -1,13 +1,15 @@
 # A heavy nucleus, a horizon, and the twin ladder
 
-> **Status (7 December 2026, version 4; corrects version 3).** Draft. A physical analogy model with exact dictionaries and numerical
+> **Status (11 December 2026, version 5; corrects version 4).** Draft. A physical analogy model with exact dictionaries and numerical
 > comparisons. It is not a proof of the Riemann Hypothesis, not evidence for it and not a physical derivation
 > of it; the equivalences with the Riemann Hypothesis that it uses are classical. Prepared by an AI system
 > (Claude) under the author's direction. No person has checked it. Refereed in part by a second AI pass
 > (`REFEREE.md`), not by a person.
 >
-> **Version 4 corrects two statements of version 3** (the finite-height variance formula; the novelty wording on
-> the maxima constant). They are listed first under "Version 4" below.
+> **Version 5 corrects version 4 in three places** (the verdict that the model is lossless where a horizon
+> absorbs; statements that read the bridge thickness as a distance to a horizon; one number, the heat-flow
+> collision time of the zeros 9 and 10). They are listed first under "Version 5" below. Version 4 corrected two
+> statements of version 3 (the finite-height variance formula; the novelty wording on the maxima constant).
 
 Author: Jude Gomila.
 
@@ -15,16 +17,18 @@ Author: Jude Gomila.
 
 | path | what |
 |---|---|
-| `nucleus-horizon-twin-ladder.pdf` | the paper, 164 pages, version 4 of 7 December 2026 (corrects version 3) |
-| `From_Nucleus_To_Horizon.pdf` | standalone copy of Section 14 ("From one nucleus to a horizon"), 28 pages, version 4 |
+| `nucleus-horizon-twin-ladder.pdf` | the paper, 186 pages, version 5 of 11 December 2026 (corrects version 4) |
+| `From_Nucleus_To_Horizon.pdf` | standalone copy of Section 14 ("From one nucleus to a horizon"), 30 pages, version 5 (text of the section unchanged; rebuilt so that its references into the paper carry the section numbers of version 5) |
 | `main.tex`, `sec_*.tex`, `v2_*.tex`, `refs.tex`, `From_Nucleus_To_Horizon.tex`, `figs/` | LaTeX sources and figures |
-| `scripts/` | 263 scripts, one subdirectory per section of the paper; `scripts/README.md` maps each script to its output and to the figure, table or number it produces |
+| `scripts/` | 292 scripts, one subdirectory per section of the paper; `scripts/README.md` maps each script to its output and to the figure, table or number it produces |
 | `data/` | 339 small result files written by the scripts (JSON, CSV, text, a few arrays below 2 MB) and two lists (`OMITTED_FILES.txt`, `PUBLIC_INPUTS.sha256`) |
-| `REVISION_NOTES.md` | what was changed in each revision and what was not done; for the revisions of 2, 6 and 7 December 2026 it lists every changed passage, before and after |
+| `REVISION_NOTES.md` | what was changed in each revision and what was not done; for the revisions of 2, 6, 7 and 11 December 2026 it lists every changed passage, before and after |
 | `REFEREE.md` | report of the internal referee pass of 1 December 2026 on Sections 15 to 17 (a second AI pass, not a person): no fatal error, nine serious and fifteen minor points, all applied |
 | `ANSWERS.md` | short answers to the questions that led to Sections 15 to 18, with a correction of 2 December 2026 |
 
-Size: 29 MB (data 16 MB, figures 5.0 MB, PDFs 5.7 MB, scripts 1.6 MB). No file is larger than 5 MB (the paper is 4.9 MB).
+Size: 29 MB (data 16 MB, figures 5.8 MB, PDFs 4.4 MB, scripts 1.8 MB). No file is larger than 5 MB: the paper is
+3.7 MB (4.9 MB in version 4), because its PNG figures are embedded with palettes of at most 256 colours; see
+"Build" below.
 
 ## What the paper is
 
@@ -40,14 +44,131 @@ proved.
 
 Section 1.5 of the paper reports the status of the Lean proof as of 24 November 2026 from the sources it cites;
 Section 1.6, added in version 2, gives the record as of 1 December 2026 (not re-read against its sources for
-versions 3 and 4):
+versions 3 to 5):
 
 **Verification record (version 2, 1 December 2026).** Two Lean artefacts are to be kept apart. *(i) Alpöge's release* (L. Alpöge, with Claude; 20 November 2026; 175,187 files). The joint statement of the Lean FRO and the Mathlib Initiative of 21 November 2026 says of this release: "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct"; the statement meant is Mathlib's `RiemannHypothesis`, and the criteria named are reproduced compilation, comparison of the statement by Comparator and by `con-leche --compare`, and acceptance of the exported proof by Lean's kernel, `con-leche`, `con-ron` and third-party checkers. The joint statement names the Riemann Hypothesis only; it was issued before `grh-lean` existed and says nothing about it. The checks of all five final theorems of that release, the three on Dirichlet L-functions included, are recorded by A. V. Sutherland (MIT; page last updated 27 November 2026) and, for compilation, axioms, kernel replay and `nanoda`, by M. O. Rubinstein (Waterloo; 21 November 2026). *(ii) `grh-lean`* (L. Sernau and colleagues at Anthropic, with Claude; after Alpöge; one commit, `72fead10`, 25 November 2026; a readable and a compact edition), the development that the present documents follow in its readable edition. Its README says: "The proof has passed machine checks only ... No mathematician has read it through, and no paper comes with it"; no maintainer has replied to any of the eight issues opened on the repository up to 30 November 2026. Independent checks of `grh-lean`: Sutherland's second page reports, for both editions and the same five theorems, compilation, the axioms `propext`, `Classical.choice`, `Quot.sound` only, kernel replay of every module, and `lake comparator --paranoid` (Lean v4.35.0) ending with "Your solution is okay!"; for the readable edition that run finished on 26 November 2026 on one machine and includes `lean4lean`, which accepted the readable export on the same day with 332 GB of memory (on a second machine with 128 GB it was stopped without a verdict). Rubinstein's second page (26 November 2026) reports `lake comparator --paranoid` on the compact edition, run without the sandbox. *Our own runs*, beside these: an offline build of commit `72fead10` (readable edition) on 26 November 2026, with the three axioms only; on 30 November 2026 (UTC) the official replay tool `leanchecker` (also in its paranoid, fresh and from-export modes), `nanoda`, `con-leche` and `con-ron` accepted both `grh-lean` (readable edition) and the package `TwinLadder`; our `lean4lean` run gave no verdict (stopped at 60 GiB of memory), and we did not run Comparator, so for `TwinLadder` neither of these two checks has been done. No human referee report on the mathematics has been published, for either artefact. Each sentence above reports what named programs accepted or what named persons state; the present document does not state in its own voice that the Riemann Hypothesis is proved. Sources (read on 30 November 2026): <https://leanprover-community.github.io/blog/posts/riemann-hypothesis/>; <https://math.mit.edu/~drew/grh/> and <https://math.mit.edu/~drew/shortgrh/>; <https://mrubinst.github.io/grh-lean-verification/> and <https://mrubinst.github.io/grh-lean-compact-check/>; <https://github.com/lsernau/grh-lean> (README and issues); our record: `papers/geometric-v2/lean/CHECKERS.md`.
+
+## Version 5 (11 December 2026): changes since version 4
+
+Version 4 (164 pages, 7 December 2026) is replaced in this folder and stays in the history of the repository.
+No release, tag or release asset was created or changed for version 5.
+
+### CORRECTIONS to version 4
+
+1. **The horizon verdict: "the model is lossless where a horizon absorbs".**
+   *What version 4 said* (as did version 3). Abstract: "The exterior of a horizon absorbs (greybody factors
+   computed) and the model does not." Section 17.2, to the question whether the fluid at the horizon is lossless
+   like the idealised nucleus: "No for the horizon seen from outside: it absorbs. The model on the real axis
+   returns all flux (|S_a| = 1) [...] It does not match the absorbing exterior". The same verdict stood in
+   item 18 of the summary of findings, in row P77 of the table of tests and in row 68 of the dictionary
+   ("NO COUNTERPART for the exterior").
+   *What is right.* |S_a| = 1 on the real axis is the unitarity of a determinant over all channels. Every
+   one-channel reading of the two-rail system with coupling b and absorption c absorbs:
+   A_{b,c}(t) = 1 − |ξ(1/2+c−b+it)|² / |ξ(1/2+c+b+it)|² = 1 − exp(−∫_{c−b}^{c+b} τ_u(t) du),
+   an identity (equation (86); checked to 10^−40), with complete absorption at every zero when c = b. The
+   differences from a horizon are: the law of the mean (a power of t against one exponential step per mode);
+   the lines at the zeros; the fate of the absorbed flux (the other channels of a determinant; the model has no
+   interior); and A(0) > 0, a non-zero absorption at zero frequency. "A black hole is the strong-overlap limit
+   of the model" is an analogy that holds only for the absence of resolved lines.
+   *Why.* The earlier answer compared the determinant S_a with a one-mode transmission. It was written before
+   the bridge thickness was read as uniform absorption (Section 18.5, version 3) and was not revised then.
+   *What did not change.* The unitarity of S_a as a formal analogue of an assumed unitary evaporation; no
+   information on the zeros passes in either direction; 0 < A ≤ 1 is a theorem for max(b, c) ≥ 1/2 and, for all
+   b, c > 0, equivalent to the Riemann Hypothesis and not asserted. No theorem, identity or number of the
+   earlier sections changed.
+   *Where the text changed.* Abstract, item (10); summary of findings, item 18; Section 17.2 (answer and items
+   (i), (ii)); Section 17.8, summary item 3; row P77 of the table of tests; row 68 of the dictionary; Section
+   6.7 (one item added). Nine further passages were brought into line without a change of verdict. The
+   corrected verdict is stated in Section 20.6.
+
+2. **The bridge thickness read as a distance to a horizon.**
+   *What version 4 said.* Section 17.6: "Its only inward parameter is the thickness a." Table 28 (interior):
+   "the double pole of V is at a = 0, the 'horizon', not deeper", a row "a = 0 as the bifurcation surface"
+   (label ANALOGY), and "a is not a distance" without a test. Sections 21.5 and 22.6 of version 4 (class B,
+   every statement labelled SPECULATION and refuted as a map) read σ = 1/2 + a as a proper distance,
+   σ = ℓ/ℓ_H.
+   *What is right.* The thickness is not a distance to a horizon. At proper distance d from a horizon the local
+   temperature is 1/(2πd) (Rindler form). Three temperature-like quantities of the model demand three
+   different distances: the standard deviation of the time delay gives d = a/(π√2) at small a; the temperature
+   1/(1/2 + a) of the prime gas gives d = (1/2 + a)/2π, which is finite at a = 0; the boost temperature 1/2π
+   of the gamma factor gives d = 1 for every a. In addition the positions of the resonances do not depend on a,
+   and thinning the bridge lowers the mean absorption, where a horizon is approached toward complete
+   absorption (Section 21.7).
+   *Why.* Version 4 denied the reading in one row and used the words "inward" and "horizon" for the thickness
+   in others; no consistency test had been made. The test fails.
+   *What did not change.* The labels of these passages (ANALOGY; SPECULATION, already refuted as maps); each
+   now cites the failed test. It follows also that the model has no natural temperature: the value β = 1 of the
+   prime gas weights log n and the dilation temperature 1/2π weights the frequency (Section 20.2).
+   *Where the text changed.* Section 17.6 (answer); Table 28 (three rows); row 72 of the dictionary; Section
+   23.5 and Section 24.6 (the former 21.5 and 22.6); Section 6.7 (one item added).
+
+3. **One number: the heat-flow collision time of the zeros 9 and 10.**
+   *What was public.* Version 4 of the paper did not quote this number. The site in this repository recorded
+   −1.8837 as the exact time at which the zeros 9 and 10 (heights 48.005151 and 49.773832) collide under the
+   backward de Bruijn–Newman heat flow.
+   *What is right.* −1.877909073 (−1.877909072972535 from Newton iteration on the double zero of the exact H_t
+   at 50 digits with two quadrature rules; a bisection agrees to 10^−17, two extrapolations to 10^−7). The
+   computation was run again for this release and reproduces the value.
+   *Why.* The stored value is for the same definition and the same pair and is not reproduced; it is low by
+   0.0058. Probable cause, not verified by running the site's program: near the double zero the function is
+   3.2 × 10^−18 while the terms of the quadrature sum to 0.06, so that its sign is not resolved in double
+   precision. No local approximation gives −1.8837 either (two bodies −1.5641; eight bodies −1.785).
+   *Where.* Section 21.3; row P106 of the table of tests. The key-results page of the site gives −1.877909 and
+   records the difference; the other site files that carry −1.8837 are not changed by this release.
+
+Each changed passage is listed, before and after, in `REVISION_NOTES.md` (entry of 11 December 2026).
+
+### Additions
+
+- New Section 20, "The horizon as an absorber: Kirchhoff's law, greybody factors, and echoes within the model"
+  (`sec_q_absorber.tex`). The absorption identity above, its mean (a constant M(b,c) times (t/2π)^(−2b); an
+  estimate on the diagonal) and its ripple; emission by Kirchhoff's law as a definition, with no natural
+  temperature; greybody factors of a Schwarzschild hole recomputed for spins 0, 1, 2 (Hawking powers within
+  0.2 per cent of the published values); the reflection as a product of one cavity per prime, so that a pulse
+  returns as echoes at the delays log n with amplitude n^−(1/2+c−b) Π_{p|n}(1 − p^−2b) (an identity within the
+  model for c − b > 1/2; measured 0.1228 against 0.1232 at n = 2); as a statement about gravitational waves
+  this is SPECULATION (no unit of time, no derivation, published searches null); the membrane; the corrected
+  verdict; the Klein surface of the Observatory and its puncture (one identity on the seam, two analogies, two
+  statements without counterpart).
+- New Section 21, "Motion: the heat flow of the zeros, thickness as heat time, and what does not resemble infall
+  or spin" (`sec_r_motion.tex`). Nothing moves in the model. Under the de Bruijn–Newman flow the zeros obey a
+  first-order law without inertia; forward they drift inward at speed π/4 (measured −0.7809 against −0.7854 at
+  t = 1) and equalise their gaps; backward, pairs collide and leave the line (Table 38: the next pairs to
+  leave). The thickness is a heat time, t = 2a²: for t > 0, H_t(2T) = (4√(πt))^−1 ∫_0^∞ A_a(T) e^(−a²/t) da
+  exactly, and the levels of the model follow the heat flow to fourth order in a (Proposition 21.1). The time
+  delay is not a dwell time at a horizon; the Rindler test of correction 2; for complex characters the time
+  delay has an exact odd part (an analogy with the azimuthal number of the modes of a rotating hole; no
+  superradiance, no second horizon, no ergoregion); tracers.
+- Table of tests: 99 to 113 rows; dictionary: 84 to 94 rows; the former Sections 20, 21, 22 are now 22, 23, 24.
+  Seven figures (21 to 27), two tables (38, 39), ten numbered equations (86 to 95) and 21 bibliography entries
+  added.
+- 28 scripts added under `scripts/sec_q_absorber/` and `scripts/sec_r_motion/` (`scripts/README.md`); their
+  outputs are not stored. Run again on 11 December 2026 from this copy of the scripts, with every compared
+  number reproduced to the digits printed in the paper: the residuals of the absorption identity (at most
+  3.4 × 10^−41 and 4.9 × 10^−41, against 10^−40 and 5 × 10^−41 quoted); the echo amplitudes (0.12275 measured,
+  0.12315 predicted at n = 2); the forward drift (−0.39052, −0.78090, −1.56111, −3.89637 at t = 0.5, 1, 2, 5);
+  the first zeros of the character mod 5 (+6.183578, −4.132904); the first eight rows of Table 38 and the count
+  of 29 pairs; the collision time of correction 3 with its nine local approximations. Not run again: the scripts
+  for the measured means and ripples, the emissivities, the greybody factors, the lower block of Table 38 and
+  the figures. The table is in `REVISION_NOTES.md` (addendum of 11 December 2026).
+- Section 1.6 has a paragraph "Changes since version 4"; date line and PDF title field say version 5.
+- `From_Nucleus_To_Horizon.pdf` was rebuilt: the text of Section 14 did not change, but the copy of version 4
+  would cite the limiting temperature, the fluid and the strings as Sections 20, 21, 22, which are 22, 23, 24
+  in version 5. 30 pages (28 before; the difference is the longer list of references).
+- The PDFs are built with copies of the PNG figures that have palettes of at most 256 colours ("Build" below).
+
+No theorem, identity or equivalence of the earlier sections was changed, and none of the additions gives
+information on the location of zeros or is evidence for or against the Riemann Hypothesis. Nothing is a
+statement about real black holes beyond the established physics quoted. Sections 20 and 21 and the three
+corrections were prepared by an AI system from two studies of 8 December 2026; no second AI pass and no person
+has checked them. Several statements of the literature in them are marked "from memory" in the paper.
 
 ## Version 4 (7 December 2026): changes since version 3
 
 Version 3 (145 pages, 3 December 2026) is replaced in this folder and stays in the history of the repository.
-No release, tag or release asset was created or changed for version 4.
+No release, tag or release asset was created or changed for version 4. Three statements of version 4 are
+corrected in version 5 (above). Section, equation and table numbers in this part are those of version 4; in
+version 5 the former Section 20 is Section 22 and equation (87) is (97).
 
 ### CORRECTIONS to version 3
 
@@ -196,8 +317,11 @@ refereed on 1 December 2026 by a second AI pass, not by a person (`REFEREE.md`: 
 by hand, corrections applied); Section 18 and the corrected reading of the bridge thickness were not refereed.
 Section 19 (version 4): the central numbers of the first study were recomputed by a second AI pass; the numbers of
 the two later studies (the comb on three experiments; the maxima constants and the counts on public data) are
-quoted from their reports and had no second pass; the variance rows behind correction 1 were recomputed for the
-paper with a separate program (`scripts/sec_p_real_data/variance_zeros.py`).
+quoted from their reports and had no second pass; the variance rows behind correction 1 of version 4 were
+recomputed for the paper with a separate program (`scripts/sec_p_real_data/variance_zeros.py`).
+Sections 20 and 21 (version 5): the numbers are those of two studies of 8 December 2026; eleven of their scripts
+were run again on 11 December 2026 and reproduce the numbers compared (list under "Version 5" above); the
+remaining numbers were not recomputed, and the sections had no second pass.
 On 30 November 2026,
 44 scripts were rerun from the repository copy and wrote output byte-identical to the stored files; the list
 is in `scripts/README.md` ("Tests of 30 November 2026"); the tests of the scripts of Sections 15 to 18 are
@@ -230,6 +354,9 @@ listed there under the sections.
   SHA-256 of the files used in the original runs. `data/s05_nucleus/u238_basic.json`, a table of single
   ground-state values compiled by hand with a source for each entry, is included.
 - The inputs above 5 MB named in `scripts/README.md` ("Input that is not stored").
+- Of Sections 20 and 21: the outputs of the scripts, the working notes of the two studies (notes, answers,
+  the record of the check of the collision time) and six figures that the paper does not use; the files of
+  zeros that five scripts read (`scripts/README.md`, "Input that is not stored").
 - Of Section 19: every third-party data set (the Planck, ACT and SPT band powers and covariances; the room,
   cavity and reverberation-chamber measurements; A. M. Odlyzko's table of the first 2,001,052 zeros and his
   blocks at greater height), the outputs of the scripts of the three studies, and the working notes of the
@@ -241,7 +368,18 @@ Analysis and figure scripts that read an omitted file need it regenerated or fet
 ## Build
 
 `latexmk -pdf main.tex` and `latexmk -pdf From_Nucleus_To_Horizon.tex` (pdfLaTeX). The standalone file takes
-its cross-reference labels from the full paper; build `main.tex` first.
+its cross-reference labels from the full paper; build `main.tex` first (the three steps are in the first lines
+of `From_Nucleus_To_Horizon.tex`).
+
+Figure size. Built with the files of `figs/` as they are, the paper of version 5 is 5.8 MB, above the limit of
+5 MB that this repository sets for one file. The released PDFs were therefore built with copies of the 42 PNG
+figures written by `scripts/common/small_figs_for_pdf.py` (`python scripts/common/small_figs_for_pdf.py figs
+<directory>`, then build with that directory in place of `figs/`): each copy has a palette of at most 256
+colours and is recompressed without further loss. The pixel dimensions are unchanged; the largest change of a
+colour channel in any pixel of any figure is 19 on the scale 0 to 255. Reducing the pixel dimensions (to a width of 1130 pixels) was
+tried first and was not used: it made many of these line plots larger as files. The paper is 3.7 MB and the
+standalone section 0.9 MB. Text and formulas are not affected and remain selectable; the seven PDF figures are
+embedded as they are; `figs/` holds the figures at full colour depth.
 
 ## Licence
 

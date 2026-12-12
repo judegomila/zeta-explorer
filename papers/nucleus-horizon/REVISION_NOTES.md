@@ -1235,3 +1235,373 @@ in two places and adds Section 19.
   three studies, 14 helper scripts of the third study and its copy of an HDF5 reader.
 - Not done: no script was rerun for the release; the verification record of Section 1.6 was not taken again;
   no person has read Section 19 or checked the two corrections.
+
+---
+
+## Revision of 11 December 2026 (2026-12-11): Sections 20 and 21 added (the horizon as an absorber; motion); the verdict "lossless where a horizon absorbs" corrected; one stored number checked
+
+This entry was written for the working draft of that date; the draft was released, with the addendum below, as
+version 5 (last entry of this file). Made by an AI system (Claude) from two studies of 8 December 2026 (working
+notes of the author, not published: a note, answers to the author's questions, section drafts, scripts, figures).
+No person has checked the studies, the new sections or this revision. Nothing added is evidence for or against the
+Riemann Hypothesis, and nothing is a statement about real black holes beyond the established physics quoted.
+Author line, footnote, "not released" and the last sentence of the abstract (status of the proof announced on
+20 November 2026) are unchanged. The public copy (version 4) was not touched by this revision.
+
+### New files
+
+- `sec_q_absorber.tex`: Section 20, "The horizon as an absorber: Kirchhoff's law, greybody factors, and echoes
+  within the model" (eight subsections; the Klein surface, its puncture and Hawking points are Section 20.7), from
+  the section draft of the study. Harmonised: the diagonal absorption is written `A_{a,a}` (in the
+  paper `A_a` is the even rail); three figures and the citations added; statements taken over from the note of the study where
+  the draft was shorter (the Beer-Lambert reading, the status of (S) below 1/2, the echo literature with its
+  limits, what is from memory in the Klein part, the stable-observable remark on greybody factors).
+- `sec_r_motion.tex`: Section 21, "Motion: the heat flow of the zeros, thickness as heat time, and what does not
+  resemble infall or spin" (ten subsections), from the section draft of the study. Harmonised: zero
+  ordinates `g_n` (the draft had `gamma_n`; `gamma_a` is the Hamiltonian profile in the paper); the sum of
+  Csordas, Smith and Varga is `Sigma_K` (the draft had `g_K`); the logarithmic derivative of the fluid paragraph
+  is `w` as in (fs:eq:burgers) (the draft had `G`, which is the gamma part of xi in Section 20); a sentence on
+  which `t` is the heat time; three more figures; new Section 21.3 (below).
+- `figs/`: `abs_fig1_absorption.png`, `abs_fig3_greybody.png`, `abs_fig5_echo.png`, `mot_fig1_tracks.png`,
+  `mot_fig5_thickness.png`, `mot_fig6_rindler.png`, `mot_fig7_chirality.png` (copies; the other six figures of the
+  studies are not released).
+- `scripts/sec_q_absorber/` (9 scripts), `scripts/sec_r_motion/` (19 scripts: 16 of the study and 3 written on
+  11 December for Section 21.3). Copies with two changes: output directory `data/<section>/`, and the first 10^6
+  zeros from the environment variable `ZEROS_1E6_NPY` (three scripts loaded them from a local path). No absolute path, machine name or address. `scripts/README.md`: new section with both tables, numbering
+  note, size line.
+- For the check of the stored number: a record of the check (a working note of the author, not published), the
+  three scripts `t15_check_zeros_9_10.py`, `t15b_local_approximations.py`, `t15c_csv_criterion.py` (released in
+  `scripts/sec_r_motion/`) and their two output files (not released).
+
+### 1. The corrected verdict, every passage (before -> after)
+
+Corrected statement, as written in Section 17.2 and repeated in Section 20.6: |S_a| = 1 on the real axis is the
+unitarity of a determinant over all channels; every one-channel reading with coupling b and absorption c absorbs,
+A_{b,c}(t) = 1 - |xi(1/2+c-b+it)|^2 / |xi(1/2+c+b+it)|^2 = 1 - exp(-int_{c-b}^{c+b} tau_u(t) du) (IDENTITY); the
+differences from a horizon are the law of the mean, the lines at the zeros, the fate of the absorbed flux, and
+A(0) > 0; "a black hole is the strong-overlap limit of the model" is an analogy that holds only for the absence
+of resolved lines.
+
+1. `main.tex`, abstract, item (10).
+   Before: "The exterior of a horizon absorbs (greybody factors computed) and the model does not."
+   After: "The exterior of a horizon absorbs (greybody factors computed), and so does the model in every
+   one-channel reading, by a different law (item 13; the earlier drafts said here that the model does not absorb)."
+2. `sec_a.tex`, summary of findings, item 18.
+   Before: "The horizon exterior absorbs and the model does not."
+   After: "The horizon exterior absorbs, and so does the model in every one-channel reading: |S_a| = 1 on the real
+   axis is the unitarity of a determinant, not the losslessness of a one-channel scatterer (corrected 11 December
+   2026, item 21; the earlier text said 'the horizon exterior absorbs and the model does not')."
+3. `sec_n_hawking.tex`, Section 17.2, answer to "Is the fluid at the horizon lossless, like the idealised nucleus?".
+   Before: "[NO COUNTERPART]/[ANALOGY] No for the horizon seen from outside: it absorbs. The model on the real axis
+   returns all flux (|S_a| = 1), which matches the idealised nucleus and, as a formal analogy only, the assumption
+   that the complete process of formation and evaporation is unitary. It does not match the absorbing exterior,
+   and no information passes in either direction."
+   After: "[IDENTITY]/[ANALOGY] (corrected 11 December 2026; Section 20.) Neither is lossless in the sense of the
+   question: the horizon seen from outside absorbs, and so does the model in every one-channel reading. |S_a| = 1
+   on the real axis is the unitarity of a determinant over all channels; it matches the idealised nucleus and, as
+   a formal analogy only, the assumption that the complete process of formation and evaporation is unitary. Every
+   one-channel reading with coupling b and absorption c absorbs, [displayed formula A_{b,c}] [IDENTITY] (86). The
+   differences from a horizon are the law of the mean, the lines at the zeros, the fate of the absorbed flux, and
+   A(0) > 0. 'A black hole is the strong-overlap limit of the model' is an analogy that holds only for the absence
+   of resolved lines. No information on the zeros passes in either direction. (The drafts up to 7 December 2026
+   said here that the model returns all flux and does not match the absorbing exterior; that compared the
+   determinant S_a with a one-mode transmission.)"
+4. `sec_n_hawking.tex`, Section 17.2, "Which side the model matches", item (i).
+   Before: "[NO COUNTERPART] A classical horizon has transmission tending to 1 above the barrier; the model has
+   none at any real energy. The fluid of the membrane paradigm is dissipative (Section 6.6)."
+   After: "[IDENTITY]/[ANALOGY] A classical horizon has transmission tending to 1 above the barrier. The
+   determinant S_a has modulus 1 at every real energy; that is a statement about the determinant only. In a
+   one-channel reading with coupling b and absorption c the system absorbs, with A_{b,c} of (86), complete at
+   every zero when c = b (87). The fluid of the membrane paradigm is dissipative (Section 6.6); the model in that
+   reading is dissipative as well, without a universal resistivity (Section 20.5)."
+5. Same place, item (ii).
+   Before: "The absorbing exterior corresponds to S_a read on a line Im z = h > 0, as for the Reich-Moore nucleus:
+   |S_a| = 0.9505, 0.5681 at h = 0.1 and 0.8057, 0.2594 at h = 0.5 (a = 1/4; t = 20, 1000). It breaks at the
+   functional form: ..."
+   After: "The absorbing exterior corresponds to the two-parameter family S_b(t+ic), the function S_b read on the
+   line Im z = c > 0, as for the Reich-Moore nucleus: [same numbers, h renamed c]. The absorption is exact,
+   A_{b,c} = 1 - |xi(s_1)|^2/|xi(s_2)|^2 with s_{1,2} = 1/2 + c -+ b + it, symmetric in b and c (86); its mean is
+   1 - M(b,c)(t/2pi)^(-2b) with the constant M(b,c) of (88), and its ripple falls as exp(-2 pi kappa)
+   (Section 20.1). It breaks at the functional form: ... [unchanged numbers]; the other breaks are listed in
+   Section 20.6." Item (iii) is unchanged.
+6. `sec_n_hawking.tex`, Section 17.8, summary item 3.
+   Before: "the model matches a unitary description and not the absorbing exterior"
+   After: "the determinant S_a is unitary on the real axis, and each one-channel reading of the model absorbs, by a
+   different law from a horizon (corrected 11 December 2026, Section 20.6)"
+7. `sec_c.tex`, table of tests, row P77.
+   Before: "The model is lossless on the real axis; a horizon exterior absorbs | ... | ...; model transmission 0 at
+   real energy; power-law against exponential approach to 1 on a line Im z = h"
+   After: "A horizon exterior absorbs. The determinant S_a has modulus 1 on the real axis (unitarity over all
+   channels); every one-channel reading of the model absorbs, A_{b,c} of (86) (corrected 11 December 2026: [the
+   old wording is quoted]) | ... | ...; one-channel absorption of the model in rows P100 to P102; power-law against
+   exponential approach to 1"
+8. `sec_d.tex`, dictionary row 68.
+   Before: model column "|S_a| = 1 on the real axis; |S_a| < 1 on Im z = h > 0; the thickness a is itself a shift
+   of this kind, applied to R_zeta (row 75)"; T-H label "NO COUNTERPART for the exterior; ANALOGY for an assumed
+   unitary S-matrix"; breaks "Power-law against exponential approach of the transmission to 1; a scalar function
+   and no entropy against e^S states".
+   After: model column "|S_a| = 1 on the real axis: unitarity of a determinant over all channels. Every one-channel
+   reading with coupling b and absorption c absorbs, A_{b,c} = 1 - |S_b(t+ic)|^2 (86); the thickness a is itself a
+   shift of this kind, applied to R_zeta (rows 75, 85)"; T-H label "ANALOGY for the absorbing exterior (both
+   absorb; corrected 11 December 2026, the entry was 'NO COUNTERPART for the exterior'); ANALOGY for an assumed
+   unitary S-matrix"; breaks "Law of the mean (power law against exponential step); lines at the zeros; fate of
+   the absorbed flux (other channels of a determinant, no interior); A(0) > 0; a scalar function and no entropy
+   against e^S states".
+9. `sec_b.tex`, Section 6.7 ("What breaks, in one list"). The list did not carry the verdict; item 6 was added:
+   absorption does not separate the two systems as kinds; what breaks is the law (four differences), and the
+   strong-overlap sentence holds only for the absence of resolved lines.
+
+Passages brought into line with it without a change of verdict (list of the note of the absorber study):
+
+10. `sec_n_hawking.tex`, contact (c): sentence added (with the model's absorption the transform is elementary: the
+    optical part subtracts a copy of Gamma zeta shifted by 2b; the arithmetic factor gives a double Hurwitz series).
+11. `sec_n_hawking.tex`, "Greybody factors". Before: "This fills the entry 'greybody factors (not computed)' of
+    dictionary row 9." After: "Dictionary row 9 quotes these values. They were recomputed with the far-field tail
+    corrected and for l <= 8 in Section 20.3; the entries of the table are unchanged to the digits shown, and the
+    Hawking powers that follow from them agree with the published ones to 0.2 %." Caption of Table 25: "far-field
+    tail not corrected" -> "the recomputation with the far-field tail corrected, Section 20.3, leaves these digits
+    unchanged".
+12. `sec_n_hawking.tex`, limits. Before: "The greybody factors were not compared with a published table." After:
+    "... in this section; the Hawking powers computed from them in Section 20.3 agree with the published values to
+    0.2 %."
+13. `sec_n_hawking.tex`, "Quasi-normal modes": sentence added (the stable quantity of the black-hole side is the
+    greybody factor; its counterpart is A_{b,c}).
+14. `sec_d.tex` row 9. Before: horizon column "Absorption cross-section / greybody factors (not computed)". After:
+    "(computed: Table 25, Section 20.3; one smooth step per mode; Hawking powers within 0.2 % of the published
+    values)"; the model column gains the exact absorption and the mean with M(b,c); the last column gains "Against
+    a horizon: power law against one exponential step per mode (row 85)".
+15. `sec_d.tex` rows 25 and 45 ("black absorber not adopted" stands): added "ripple of the absorption
+    exp(-2 pi kappa); the reflected part stays fully modulated", and in row 45 "'a black hole is the strong-overlap
+    limit' holds only for the absence of resolved lines (row 85)".
+16. `sec_d.tex` row 67 (Planck transform): the two elementary identities with absorption added.
+17. `sec_p_real_data.tex`, Table 34 row 7 and the list of Section 19.11. Before: "no prediction; not run" and "no
+    prediction exists." After: the same, followed by "Within the model the reflection has echoes at the delays
+    log n (90), an identity; as a statement about gravitational waves it is SPECULATION (Section 20.4)" and "...
+    no search was run."
+18. `sec_c.tex`, Section 10. Before: "Greybody factors for Hawking emission were not computed." After: "... were
+    not computed for the first ten sections (computed since: Table 25 and Section 20.3)."
+
+Not done from that list: the scalar l = 1 column of Table 25 (the output files of the study are not stored).
+
+### 2. Other corrections
+
+(a) Thickness is not a distance to a horizon (failed Rindler test, Section 21.7: the delay fluctuation demands
+d = a/(pi sqrt2), the primon temperature d = (1/2 + a)/2pi, the boost temperature d = 1). Seven passages changed
+and one added. Searched: `sec_c`, `sec_h_fluid`, `sec_j_limiting`, `sec_k_path` as instructed, and also `sec_a`,
+`sec_b`, `sec_d`, `sec_g_heavy`, `sec_i_strings`, `sec_n_hawking`, `main.tex`. No sentence read the thickness as a
+proper distance without a label. What was found and done:
+
+1. `sec_n_hawking.tex`, Section 17.6, answer. Before: "Its only inward parameter is the thickness a." After: "The
+   only parameter that could be read as inward is the thickness a, and that reading fails: a is not a distance to
+   a horizon (the Rindler consistency test of Section 21.7 fails; three quantities demand three different
+   distances)."
+2. Table 28 (interior), first row (label ANALOGY, kept). Before: "...; a is not a distance". After: "...; a is not
+   a distance: the Rindler consistency test fails, three temperature-like quantities demanding three different
+   distances (Section 21.7)".
+3. Table 28, singularity row. Before: "the double pole of V is at a = 0, the 'horizon', not deeper". After: "the
+   double pole of V is at a = 0, which is not a horizon (Section 21.7) and not a deeper point".
+4. Table 28, row of the two exteriors ("a = 0 as the bifurcation surface", label ANALOGY): breaks extended by "a is
+   not a distance from that surface (Section 21.7); the quotient of the two exteriors by the antipodal map (the
+   RP^3 geon, which is orientable) is compared with the Klein involution in Section 20.7".
+5. `sec_d.tex` row 72. Before: "a is not a distance or a time; ...". After: "a is not a distance or a time: the
+   Rindler consistency test fails (row 90); ...".
+6. `sec_h_fluid.tex`, Section 23.5 (class B, every statement labelled SPECULATION), after "sigma = l/l_H and l_H
+   the proper distance at which T_loc = T_H. No adopted row reaches r < r_s.": added that this reading of
+   sigma = 1/2 + a as a proper distance, and of the primon temperature as a local temperature, is the hypothesis
+   of the subsection and not a property of the model; the Rindler test fails; the two temperatures weight
+   different variables.
+7. `sec_i_strings.tex`, B10 (radial map sigma = l/l_H, SPECULATION, already "refuted as a map"): added
+   "Independently, the Rindler consistency test of Section 21.7 fails: the thickness is not a proper distance to a
+   horizon." And the sentence on the composite "sigma = 1 <-> Hagedorn point <-> stretched horizon" (SPECULATION):
+   added that it does not make sigma a distance from the horizon and that beta = 1 is not the dilation temperature.
+8. `sec_b.tex`, Section 6.7: item 7 added (the thickness is not a distance to the horizon; no infall, rotation or
+   superradiance).
+
+The instruction was to relabel such sentences ANALOGY with the failed test cited, or to remove them. Passages 2 and
+4 already carried ANALOGY and now cite the test; 6 and 7 are conditional statements labelled SPECULATION and
+already refuted, and were left with that label (ANALOGY would be a stronger label than they have) with the test
+cited; `sec_c` rows P40 and P52 summarise them and are unchanged, and the new row P109 records the test.
+`sec_j_limiting.tex` and `sec_k_path.tex`: nothing found ("Stages 6 and 7: the approach to the horizon" in Section
+14 is about a star, not about the thickness).
+
+(b) No natural temperature (beta = 1 of the prime gas weights log n; the dilation temperature 1/(2 pi) weights
+the frequency t). No sentence identified the two outright. Three passages extended, and the two of (a) 6 and 7:
+
+1. `sec_n_hawking.tex`, contact (b), after "with inverse temperature 2 pi in boost units, are moduli of the same
+   gamma function.": added "This temperature weights the frequency E; the limiting value beta = 1 of the prime gas
+   weights log n, a delay in the scattering picture. The two are not the same temperature and the model has no
+   natural one (Section 20.2)."
+2. `sec_d.tex` row 15 ("No temperature"): the conjugate-variable statement added.
+3. `sec_b.tex`, Section 6.7, item 5: sentence added (the dilation temperature is not the temperature of the prime
+   gas).
+
+(c) The glued two-exterior hole of the literature (RP^3 geon) is orientable. Nothing in the paper called it
+non-orientable; it was not mentioned before this revision (0 passages changed). It is now stated as orientable in
+Section 20.7 (b), in Table 28 (item (a) 4 above), in the abstract, in summary item 21 and in dictionary row 88,
+each time against the Klein bottle, which is not. The statements about the geon are flagged "from memory".
+
+### 3. One stored number checked (Section 21.3)
+
+The heat-flow collision time of the zeros 9 and 10: the study had -1.87791, the author's site -1.8837. Both are for
+the same definition (the exact collision time of H_t for this pair). Recomputed with mpmath at 50 digits:
+-1.877909072972535 (double zero by Newton iteration, two quadrature rules; bisection on the sign of the extremum
+agrees to 1e-17; two extrapolations agree to 1e-7). Two-body value -1.564117; three bodies -1.608 or -1.656; other
+truncations -1.71 to -1.88; the bound lambda_K is not defined for this pair (criterion value 1.31 against the
+required 4/5). The site value is not reproduced
+(difference 0.0058); probable cause, not verified by running the site's program: double-precision rounding near
+the double zero. The files of the site that carry -1.8837 are listed in the record of the check (a working note of
+the author, not published); they were not edited in this revision.
+
+### 4. Abstract, summary, tables
+
+- `main.tex`: abstract paragraph for 11 December with items (13) and (14); "99 tests and comparisons (12 ... and
+  87 ...)" -> "113 ... (12 ... and 101 ...)"; date line and PDF title "Draft of 11 December 2026 after version 2",
+  naming the two sections and the corrected verdict; `\input{sec_q_absorber}`, `\input{sec_r_motion}` after
+  `sec_p_real_data`.
+- `sec_a.tex`: summary items 21 (absorber) and 22 (motion) added; item 18 corrected (above) and extended by "the
+  thickness is not a distance to a horizon (item 22)"; "Standard of evidence": the flags of the new entries refer
+  to 8 December 2026.
+- `sec_c.tex`: table of tests, rows P100 to P113 added (99 -> 113): absorption identity; mean and ripple; the
+  strong-overlap analogy with the recomputed greybody factors; echoes at log n; Klein verdicts; heat-flow law and
+  the next pairs to collide; the collision time of zeros 9 and 10; forward flow; thickness as heat time with the
+  exact integral formula; the failed Rindler test; the dwell-time reading; the chirality formula; no
+  superradiance; tracers. Paragraph after the table, the header sentence ("P13 to P113") and Section 10 (a
+  paragraph for the two sections) updated.
+- `sec_d.tex`: dictionary rows 85 to 94 added (84 -> 94): absorption; Kirchhoff emission and no natural
+  temperature; echoes; Klein verdicts; heat flow against collapse with the next pairs; thickness as heat time and
+  the Rindler test; dwell time; chirality; superradiance and the other signatures of rotation; tracers. Row 44
+  extended (the exponent 1/2 is that of overdamped motion). Introduction of the appendix and a paragraph of the
+  data appendix added.
+- `refs.tex`: 21 entries added at the end (13 for Section 20, 8 for Section 21), none a duplicate of an existing
+  key (`Hawking75`, `Page76`, `Damour78`, `ThornePriceMacdonald`, `tHooft16`, `FSdeBruijn`, `FSNewman`,
+  `FSRodgersTao`, `Whiting`, `Hinkkanen`, `Lagarias99`, `SondowDumitrescu` were reused). Flags are those of the
+  studies; "from memory" is kept ([U]), in particular for the RP^3 geon, the Euclidean period, the Kerr
+  statements, Csordas-Smith-Varga 1994 and Ki-Kim-Lee 2009. Titles that the notes of the studies do not record
+  were written from memory and say so. No web search was made on 11 December (no reference was changed).
+
+### Section, table, figure and equation numbers
+
+Sections 20 and 21 are new; the limiting temperature, the fluid and the strings are now Sections 22, 23, 24. New
+figures 21 to 27, new tables 38 (next pairs to leave the line) and 39 (summary of Section 21), new equations (86)
+to (95); later numbers moved accordingly. All cross-references are symbolic and follow.
+
+### Build
+
+`latexmk -pdf -outdir=<temporary directory> main.tex`; PDF copied in place. `nucleus-horizon-twin-ladder.pdf`:
+184 pages (163 in the draft of 7 December 2026). No undefined reference or citation, no multiply defined label;
+widest overfull box 8.8 pt (the earlier one). No build by-products are left in the directory.
+`From_Nucleus_To_Horizon.pdf` was not rebuilt: its source section `sec_k_path.tex` did not change.
+
+### Could not be confirmed, not done, or left inconsistent
+
+- The numbers of the two studies were not recomputed and their scripts were not rerun (their output files are not
+  stored), except the collision time of Section 21.3. No referee pass by a second system is recorded for the new
+  sections beyond the referee parts of the two notes.
+- `From_Nucleus_To_Horizon.pdf` (standalone Section 14) reads its cross-references from the label file of the full
+  paper as built on 7 December: where it cites the limiting temperature, the fluid or the strings it prints
+  Sections 20, 21, 22, which are 22, 23, 24 in the full paper from this draft on; its preface says "Sections 1 to
+  13 and 15 to 22". Its text is otherwise unaffected. It should be rebuilt when Section 14 next changes.
+- Table 25 has no scalar l = 1 column (see above).
+- `scripts/README.md`: the output-file names of the copied scripts were read from the scripts and the run times are
+  not recorded. (The copies were syntax-checked only when this entry was written; see the addendum below.)
+- Literature marked "from memory" was not looked up. The titles of eight entries are from memory.
+- The site records -1.8837 in several files (listed in the record of the check); they were not edited, as
+  instructed.
+- The files of the two studies were not edited; the record of the check, three scripts and two small output
+  files were added to them.
+
+### Addendum of 11 December 2026: two loose ends closed
+
+Made by an AI system (Claude); not checked by a person.
+
+1. `From_Nucleus_To_Horizon.pdf` (standalone Section 14) was rebuilt with the label file of the full paper of
+   11 December 2026 (184 pages). Its references into the paper now print the section numbers of that paper: the
+   limiting temperature, the fluid and the strings are Sections 22, 23 and 24 (the copy of 7 December printed 20,
+   21, 22). `From_Nucleus_To_Horizon.tex`: preface "Sections 1 to 13 and 15 to 24", date line and PDF title
+   field; the counters are unchanged (Section 14 lies before the inserted sections). 30 pages (28 before: the
+   bibliography, which is that of the paper, has 21 more entries); no undefined reference. The text of Section 14
+   did not change. This replaces the item "was not rebuilt" above.
+2. Scripts of Sections 20 and 21 run from the copies in `scripts/sec_q_absorber` and `scripts/sec_r_motion`
+   (in a scratch copy of the directory tree, so that no output file was written into this folder; 8 GB cap,
+   at most four processes; python 3.14, python-flint 0.9.0). Every number compared reproduces to the digits
+   printed in the paper; no number of the paper was changed.
+
+   | script | quantity | paper | run of 11 December |
+   |---|---|---|---|
+   | `abs_identities.py` | absorption identity (86): modulus form at four points; exponential form | 1e-40; 5e-41 | at most 3.4e-41; 4.9e-41 |
+   | | A_{a,a}(0) at a = 1/4, 1/2, 1 | 0.0115, 0.0451, 0.168 | 0.011484, 0.045123, 0.168273 |
+   | | M(1/4, 1); rms of X; G_0(1/4), g_1(1/4) | 1.04393; 0.31954; 0.23125, 3.2477 | 1.04393104; 0.319537; 0.23125221, 3.24768722 |
+   | `mellin_check.py` | Mellin identity, optical and with the arithmetic factor | 30 digits | residuals 4.6e-41 and 1.1e-39 |
+   | `echo_fft.py 10000 3000` | echo amplitudes n = 2..6, (b,c) = (1/4, 1), measured | 0.1228, 0.1069, 0.0515, 0.0739, 0.0131 | 0.12275, 0.10685, 0.05146, 0.07389, 0.01307 |
+   | | the same, predicted | 0.1232, 0.1071, 0.0518, 0.0739, 0.0132 | 0.12315, 0.10705, 0.05178, 0.07393, 0.01318 |
+   | `klein_puncture.py` | seam identity S_even = G/conj(G) | 6e-42 | 5.7e-42 |
+   | `t01_validate.py` | 649 zeros of H_0 against 2 g_n | 4e-11 | 3.7e-11 |
+   | `t02_flow.py fwd` | mean displacement of zeros 101 to 640 at t = 0.5, 1, 2, 5 (against -pi t/4) | -0.3905, -0.7809, -1.5611, -3.8964 | -0.39052, -0.78090, -1.56111, -3.89637 |
+   | | variance of the normalised gaps at t = 0, 0.5, 1, 2, 5 | 0.1415, 0.0506, 0.0213, 0.0047, 0.00013 | 0.14153, 0.05058, 0.02129, 0.00466, 0.000127 |
+   | `t03_collisions.py` | Table 38, first eight rows (g_K, gap, two-body time, t_c, lambda_K) | as printed | all 40 entries agree to the digits printed |
+   | | pairs with lambda_K defined, each with lambda_K < t_c < -dx^2/8 | 29 | 29 |
+   | `t09_spin.py` | character mod 5, chi(2) = i: first zeros, t > 0 | 6.18358, 8.45723, 12.67495 | 6.183578, 8.457229, 12.674946 |
+   | | the same, t < 0 | -4.13290, -9.44293, -11.28290 | -4.132904, -9.442931, -11.282896 |
+   | | zeros with abs(t) < 100; rms of the odd and of the even fluctuating part of the delay at a = 1/4 | 54 and 53; 3.59, 1.70 | 54 and 53; 3.586, 1.699 |
+   | `t15_check_zeros_9_10.py` | collision time of zeros 9 and 10 (Newton, 1200 and 1900 nodes); x_c; H_0 at x = 97 | -1.877909072972535; 99.328469305576; 8e-39 | -1.87790907297253526; 99.32846930557575; 7.6e-39 |
+   | `t15b_local_approximations.py` | the nine local approximations of Section 21.3 | as printed | all agree to the six decimals printed |
+   | `t15c_csv_criterion.py` | criterion value with 400 zeros | 1.31 | 1.3059 |
+
+   The mean displacement is not an output of `t02_flow.py`; it was computed from its file `flow_fwd.npz` as the
+   mean of z_k(t) - z_k(0) over the zeros 101 to 640 (the definition in `t10_analysis.py`). The first 10^6 zeros
+   for `t03_collisions.py` were a float64 file made earlier from Odlyzko's table. Not rerun: `abs_stats.py`,
+   `abs_emission.py`, `greybody.py`, both `make_figs.py`, `t01b_velocity.py`, `t02_flow.py bwd`,
+   `t04_tracks.py`, `t06_lehmer.py` (the lower block of Table 38), `t07_delay.py`, `t08_thickness.py`,
+   `t10_analysis.py` to `t14_tracers.py`. Sections 20.8 and 21 (first paragraph), the paragraph on the two sections in
+   Section 10, the paragraph of the data appendix and `scripts/README.md` now say which numbers were recomputed.
+3. The paper was rebuilt after these four sentences changed: 184 pages, no undefined reference or citation.
+
+---
+
+## Release as version 5 (11 December 2026)
+
+Made by an AI system (Claude) at the author's request. No person has checked it. Version 5 corrects version 4
+in three places and adds Sections 20 and 21.
+
+- The text of the draft of 11 December 2026 (the entry above with its addendum) is released as version 5. The
+  three corrections are: the horizon verdict (section 1 of the entry: every changed passage before and after);
+  the reading of the thickness as a distance to a horizon (section 2 (a)); the collision time of the zeros 9 and
+  10 (section 3; version 4 of the paper did not quote the number, the site did). A summary is in `README.md`
+  under "CORRECTIONS to version 4".
+- Changed for the release: the date line and the PDF title field of `main.tex` ("Version 5, 11 December 2026.
+  It corrects version 4 in three places ..." in place of "Draft of 11 December 2026 after version 2 ... not
+  released"); a paragraph "Changes since version 4" at the head of Section 1.6 (`v2_record.tex`, whose title is
+  now "Versions 2 to 5: ..."), which states the three corrections; "versions 3 and 4" in place of "the earlier
+  drafts" and "the drafts up to 7 December 2026" in the abstract (two places), in Section 17.2 and in the first
+  paragraph of Section 20; the source comments at the head of `sec_q_absorber.tex` and `sec_r_motion.tex`; the
+  reference to the record of the check in Section 21.3 and to the two studies in the data appendix ("working
+  notes of the author, not published"). No other sentence, formula, number, table or figure of the draft was
+  changed.
+- The public sources were not overwritten with the working files: the changes of the entry above were merged
+  into the released sources file by file (three-way merge against the text from which version 4 was made), so
+  that the release edits of versions 1 to 4 stand. Thirteen files were merged; conflicts, resolved by hand: the
+  date lines of `main.tex` and `From_Nucleus_To_Horizon.tex`, the end of this file, and two paragraphs of
+  `scripts/README.md` (head and "Size"). `v2_related.tex` and `v2_verification.tex` are unchanged.
+- `nucleus-horizon-twin-ladder.pdf` rebuilt: 186 pages (164 in version 4; 184 in the draft, two more with the
+  paragraphs on versions 4 and 5 in Section 1.6), no undefined reference or citation, no multiply defined
+  label, widest overfull box 8.8 pt.
+- `From_Nucleus_To_Horizon.pdf` (Section 14 alone) rebuilt with the labels of version 5: 30 pages (28 in
+  version 4; the two pages are the longer list of references). Its text did not change; version line and
+  preface updated; section, equation, table and figure numbers equal those of the paper.
+- Size of the PDF. Built with the figures of `figs/` as they are, the paper is 5.8 MB, above the limit of 5 MB
+  for one file of the repository. Both PDFs were built with copies of the 42 PNG figures that have palettes of
+  at most 256 colours (`scripts/common/small_figs_for_pdf.py`; maximum-coverage quantisation without dithering,
+  then lossless recompression with zopfli; pixel dimensions unchanged; largest change of a colour channel in
+  any pixel 19 of 255). The paper is 3,730,383 bytes, the standalone section 861,136 bytes. Text and formulas
+  are not affected. The files of `figs/` are not changed. A reduction of the pixel dimensions was tried first
+  and made many of the line plots larger as files. One page with a figure was compared by eye.
+- References to the working notes of the two studies of Sections 20 and 21 were reworded in this file (13
+  places) and in `scripts/README.md` (4 places): the notes are not released, and only what was taken into the
+  two sections is.
+- Scripts of Sections 20 and 21: 28 scripts, released as written, as described in `scripts/README.md`; one
+  script written for the release (`scripts/common/small_figs_for_pdf.py`). Not stored: the outputs of the
+  scripts, the files of zeros that five of them read, six figures of the studies that the paper does not use.
+- Not done: no person has read Sections 20 and 21 or checked the three corrections; the scripts named as "not
+  rerun" in the addendum were not rerun; the verification record of Section 1.6 was not taken again; the
+  literature marked "from memory" was not looked up.
+

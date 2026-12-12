@@ -6,8 +6,10 @@
 (versions 1 and 2; 29 November and 1 December 2026). In the draft of 1 December 2026 three sections were inserted after Section 14,
 and in the draft of 2 December 2026 a fourth after them; the text of the draft of 2 December 2026 is version 3 of the paper (3 December 2026, 145 pages).
 In the drafts of 6 and 7 December 2026 a fifth section was inserted after them; the text of the draft of 7 December 2026 is version 4 of the paper (7 December 2026; 164 pages, one more than the draft because of the paragraph on version 4 in Section 1.6).
+In the draft of 11 December 2026 two more sections were inserted after them, `sec_q_absorber` and `sec_r_motion`; its text is version 5 of the paper (11 December 2026; 186 pages, two more than the draft because of the paragraphs on versions 4 and 5 in Section 1.6).
 Their directories are named after their source files (`sec_l_forces`, `sec_m_surface`, `sec_n_hawking`,
-`sec_o_syk_open`, `sec_p_real_data`), and the directories `s15_limiting`, `s16_fluid`, `s17_strings` were not renamed:
+`sec_o_syk_open`, `sec_p_real_data`, `sec_q_absorber`, `sec_r_motion`), and the directories `s15_limiting`, `s16_fluid`, `s17_strings` were not renamed
+(the table does not show version 5, in which they are Sections 22, 23, 24; see the entry of 11 December 2026 below):
 
 | directory | section in the 106- and 108-page versions | section in the draft of 1 December 2026 (134 pages) | section in version 3 (the draft of 2 December 2026, 145 pages) | section in version 4 (the drafts of 6 and 7 December 2026, 155 and 163 pages; released with 164) |
 |---|---|---|---|---|
@@ -39,6 +41,14 @@ needs a graphics processor with 85 GB of memory.
 Public copy of version 4 (7 December 2026). `sec_p_real_data` holds 51 scripts and `data/sec_p_real_data` two
 result files. No third-party data set of Section 19 is stored (the list, with sources, is under Section 19 below),
 and no output of the scripts of the three studies is stored.
+
+Public copy of version 5 (11 December 2026). `sec_q_absorber` holds 9 scripts and `sec_r_motion` 19. No output of
+these scripts is stored (there is no `data/sec_q_absorber` or `data/sec_r_motion` until a script is run), and the
+files of zeros that five of them read are not stored ("Input that is not stored" below). The scripts named in the
+entry of 11 December 2026 below were run again on that day and reproduce the numbers quoted from them.
+`common/small_figs_for_pdf.py` (new; needs `pillow`, `numpy`, `zopfli`) writes the copies of the PNG figures with
+which the released PDFs of version 5 were built (palettes of at most 256 colours, pixel dimensions unchanged);
+it computes no number of the paper, and `figs/` holds the figures as the plotting scripts wrote them.
 
 Nothing here tests the Riemann Hypothesis; all zeta computations are inside the verified range of zeros.
 
@@ -502,6 +512,73 @@ Not checked: that each script still runs from these directories (they pass a syn
 `THEORY.md`, `REPORT.md` and `DATA.md` in comments and printed labels of these scripts are working notes of the
 studies; they are not released, and what was taken from them is Section 19 of the paper.
 
+### Sections 20 and 21 of version 5 (the draft of 11 December 2026): `sec_q_absorber`, `sec_r_motion`
+
+Added on 11 December 2026. In the draft of that day (184 pages) two sections were inserted after Section 19:
+Section 20 (the horizon as an absorber; `sec_q_absorber`) and Section 21 (motion; `sec_r_motion`). The directories
+`s15_limiting`, `s16_fluid`, `s17_strings` now correspond to Sections 22, 23, 24. New figures 21 to 23 (Section 20)
+and 24 to 27 (Section 21); new tables in Section 21; later figures, tables and equations moved accordingly.
+
+The scripts are copies of those of the two studies of 8 December 2026 (working notes of the author, not
+published; the notes, the answers and six further figures are not released). Changes
+made to the copies: the output directory is `data/sec_q_absorber/` or `data/sec_r_motion/` (created on demand;
+figures in its subdirectory `fig/`), and the three scripts that read the first 10^6 zeros take the file from the
+environment variable `ZEROS_1E6_NPY` instead of a local path. No absolute path, machine name
+or address is in any of them. The three `t15*` scripts were written and run on 11 December 2026. Of the copies, the following were run from
+this directory tree on 11 December 2026 (8 GB cap, python 3.14, python-flint 0.9.0) and reproduce the numbers
+quoted from them in Sections 20 and 21 to the digits printed there: `abs_identities.py`, `mellin_check.py`,
+`echo_fft.py 10000 3000`, `klein_puncture.py`; `t01_validate.py`, `t02_flow.py fwd`, `t03_collisions.py` (with
+the first 10^6 zeros), `t09_spin.py`, and the three `t15*` scripts. Not rerun: `abs_stats.py`, `abs_emission.py`,
+`greybody.py`, both `make_figs.py`, `t01b_velocity.py`, `t02_flow.py bwd`, `t04_tracks.py`, `t06_lehmer.py`,
+`t07_delay.py`, `t08_thickness.py`, `t10` to `t14`. Each of the runs
+named finished within ten minutes on one core (`t15_check_zeros_9_10.py` and `t09_spin.py` are the longest); the
+other run times are not recorded. The outputs of the studies are not stored (`data/sec_q_absorber/`
+and `data/sec_r_motion/` do not exist until a script is run). Nothing here is evidence for or against the
+Riemann Hypothesis; the zeros used are in the numerically verified range.
+
+`sec_q_absorber` (Section 20):
+
+| script | output | produces | time |
+|---|---|---|---|
+| `abs_identities.py` (needs `mpmath`, `sympy`; `abslib.py`: ball-arithmetic helpers, `python-flint`) | `identities.json` | the absorption identity, its symmetry and exponential form, the product over zeros, S = 0 on the diagonal, the optical Mellin identities (40 digits; Section 20.1, 20.2) | not recorded |
+| `abs_stats.py zeros_1e6.npy T0 W` | `stats_<T0>.json`, `grid_1e4.npz` | mean and ripple of the absorption against M(b,c) and the diagonal estimate (Section 20.1) | not recorded |
+| `abs_emission.py zeros_1e6.npy` | `emission.json`, `emission_grid.npz` | Kirchhoff emission and emissivity (Section 20.2) | not recorded |
+| `mellin_check.py` | `mellin.json` | Mellin transform with the arithmetic factor (Hurwitz series) | not recorded |
+| `greybody.py 0\|1\|2`, then `greybody.py post` | `greybody_s*.json`, `greybody.json` | greybody factors, Hawking powers, scalar cross-section (Section 20.3, Fig. 22) | not recorded |
+| `echo_fft.py 10000 3000` | `echo_10000.json`, `.npz` | echo lines at log n (Section 20.4, Fig. 23) | not recorded |
+| `klein_puncture.py` | `klein.json` | seam identity and expansion at the puncture (Section 20.7) | not recorded |
+| `make_figs.py` | `fig/abs_fig1..5*.png` | Fig. 21 (`abs_fig1_absorption`), Fig. 22 (`abs_fig3_greybody`), Fig. 23 (`abs_fig5_echo`); `abs_fig2`, `abs_fig3b`, `abs_fig4` are not used in the paper and not released | not recorded |
+
+`zeros_1e6.npy` is the file of zeros up to height 10^6 of "Input that is not stored".
+
+`sec_r_motion` (Section 21):
+
+| script | output | produces | time |
+|---|---|---|---|
+| `hf.py` | (module) | H_t in double precision on a shifted contour, zeros, collisions by Newton iteration | - |
+| `t01_validate.py`, `t01b_velocity.py` | `validate.json`, `zeros_t0.npy` | validation against xi and against quadrature at 90 digits; velocity law at five zeros | not recorded |
+| `t02_flow.py fwd\|bwd` | `flow_fwd.json`, `flow_bwd.json` | drift, gap variance, pairs gone (Section 21.2) | not recorded |
+| `t03_collisions.py`, `t06_lehmer.py` | `collisions_low.json`, `lehmer.json` | Table of the next pairs to leave the line (first 649 zeros, exact H_t; first 10^6 zeros, local integration) | not recorded |
+| `t04_tracks.py` | `tracks.npz`, `tracks_events.json` | Fig. 24 (`mot_fig1_tracks`) | not recorded |
+| `t10_analysis.py`, `t11_rungs.py` | `analysis.json`, `rungs.json` | pair laws at a collision, fluid modes, damping of prime powers (Sections 21.2, 21.4) | not recorded |
+| `t08_thickness.py` | `thickness.json` | heat time and thickness: Proposition 21.1 (ii) to (iv), Fig. 25 | not recorded |
+| `t07_delay.py` | `delay.json` | dwell-time integrals (Section 21.6) | not recorded |
+| `t09_spin.py`, `t13_chirality_formula.py`, `t12_byhand.py` | `spin.json`, `spin_*.npz`, ... | zeros of three Dirichlet L-functions, chirality formula, rail shifted by hand (Section 21.8, Fig. 27) | not recorded |
+| `t14_tracers.py` | `tracers.json` | sink-vortex capture law (Section 21.9) | not recorded |
+| `make_figs.py` | `fig/mot_fig1..7*.png` | Fig. 24 (`mot_fig1_tracks`), 25 (`mot_fig5_thickness`), 26 (`mot_fig6_rindler`), 27 (`mot_fig7_chirality`); `mot_fig2`, `mot_fig3`, `mot_fig4` are not used in the paper and not released | not recorded |
+| `t15_check_zeros_9_10.py [out.json]` | json (default `check_zeros_9_10.json` in the current directory) | Section 21.3: collision time of the zeros 9 and 10 from the exact H_t at 50 digits (Newton on the double zero with two quadrature rules; bisection; two extrapolations): -1.877909072972535 | 10 min |
+| `t15b_local_approximations.py [out.json]` | json | Section 21.3: two-, three-, ... body approximations to the same time | under 1 min |
+| `t15c_csv_criterion.py` | printed | Section 21.3: the criterion of Csordas, Smith and Varga for the pair (1.31 > 4/5: lambda_K not defined) | 1 min |
+
+The three scripts that need the first 10^6 zeros (`t01b_velocity.py`, `t03_collisions.py`, `t06_lehmer.py`) read
+`ZEROS_1E6_NPY`: the float64 `.npy` of "Input that is not stored" (first line of that table). Output file names in
+the third and later rows are as in the notes of the study and were not checked against the scripts line by line.
+The copies named above as run on 11 December 2026 run from these directories; the copies not rerun pass a syntax
+check only. The name `NOTE.md` in comments of two scripts is the working note of the study of Section 21; it is not
+released, and what was taken from it is Section 21 of the paper. The first lines of `sec_r_motion/make_figs.py`
+name an interpreter in a virtual environment two directories up, which is not part of the release: use any python
+with `matplotlib`.
+
 ## Tests of 30 November 2026
 
 After the paths were changed, the following were run from the repository copy (8 GB cap, python 3.14 with
@@ -527,6 +604,9 @@ python-flint 0.9.0) and their outputs compared with the stored files.
 
 ## Size
 
+Added for version 5 (11 December 2026): 28 scripts (0.11 MB; 25 copies of the scripts of the two studies of
+8 December 2026 and 3 written for the check of one collision time) in `sec_q_absorber` and `sec_r_motion`, and
+seven figures (0.8 MB); no data file.
 Added for version 4 (6 and 7 December 2026): 51 scripts (0.2 MB) in `sec_p_real_data` (2 written for the paper;
 21, 15 and 13 copies of the scripts of the three studies of Section 19), 2 data files (0.03 MB) and four figures
 (0.6 MB).

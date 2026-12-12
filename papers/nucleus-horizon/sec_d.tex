@@ -104,6 +104,19 @@ the verified range; windows $[5\times10^5,5\times10^5+3000]$ and $[3\times10^4,3
 above (numpy, scipy, mpmath; one process, 8~GB cap). Scripts and small output files:
 \texttt{scripts/sec\_o\_syk\_open/} and \texttt{data/sec\_o\_syk\_open/}.
 
+\paragraph{Sections~\ref{sec:absorber} and~\ref{sec:motion} (added 11 December 2026).} From two studies of
+8 December 2026 (working notes of the author, not published).
+Zeros: the list of ordinates below height $10^6$ computed for Section~\ref{sec:path} and Odlyzko's table of the
+first $10^6$ zeros (9 decimals), both inside the verified range; the pair at index $1\,115\,578$ was computed
+with mpmath, and the pair at index $1\,048\,449\,114$ is quoted from~\cite{COSV93}. Zeros of the Dirichlet
+$L$-functions of Section~\ref{sec:motion-spin}: a public database, for $|t|\le100$ (from the notes of the study).
+Greybody factors: computed in the study from the Regge--Wheeler equation. Local runs (mpmath, numpy, scipy,
+python-flint; at most four processes, 8~GB cap each). The numbers of the two sections are those of the studies.
+Recomputed on 11 December 2026: the collision time of the zeros 9 and 10 (Section~\ref{sec:motion-check};
+mpmath, 50 digits, one process, about 10 minutes) and the numbers named in Section~\ref{sec:abs-limits} and at the
+head of Section~\ref{sec:motion}, by running the scripts again; the others were not recomputed. Scripts: \texttt{scripts/sec\_q\_absorber/} and \texttt{scripts/sec\_r\_motion/}; the output files of
+the studies are not stored.
+
 % =====================================================================
 \section{Numerical methods and precision}\label{app:methods}
 
@@ -216,7 +229,10 @@ corrected reading of the bridge thickness, and rows 4, 5, 8, 9, 24, 25, 55, 68, 
 (the function class of row 2 is unchanged). Rows 80 to 83 were added on 6 December 2026 for
 Section~\ref{sec:realdata}, and row 33 was changed with the correction of the finite-height variance; on
 7 December 2026 rows 80 to 82 were revised from the two later studies, row 84 was added, and rows 18 and 80 now
-say that the limit $\sqrt5/\pi$ is a corollary of published results. No row adds a statement
+say that the limit $\sqrt5/\pi$ is a corollary of published results. Rows 85 to 94 were added on
+11 December 2026 for Sections~\ref{sec:absorber} and~\ref{sec:motion}; row 68 was corrected with them (the
+model absorbs in every one-channel reading; the entry ``NO COUNTERPART for the exterior'' is withdrawn), and
+rows 9, 15, 25, 44, 45, 67 and 72 were extended. No row adds a statement
 to those sections, and no row is information on the location of zeros.
 
 {\scriptsize
@@ -280,10 +296,15 @@ The ladder's $H_{\rm eff}$ is assembled from $\xi$ itself. The rank-one form is 
 does not say that each level is coupled to one channel with a strength of its own\\[0.4em]
 9 & Optical model: neutron transmission coefficient $T\approx2\pi S_0\sqrt{E/\text{eV}}=6.4\times10^{-4}$ (1~eV),
 $2.0\times10^{-2}$ (1~keV), $9.1\times10^{-2}$ (20~keV) & $\langle S_a\rangle\to(E/2\pi)^{-a}\e^{\ii\pi a/2}$;
-$T=1-(E/2\pi)^{-2a}\to1$ (``black'') & Absorption cross-section / greybody factors (not computed) & IDENTITY of
+$T=1-(E/2\pi)^{-2a}\to1$ (``black''). Exact one-channel absorption at coupling $b$ and absorption $c$:
+$A_{b,c}=1-|\xi(\tfrac12+c-b+\ii t)|^2/|\xi(\tfrac12+c+b+\ii t)|^2$, mean $1-M(b,c)(t/2\pi)^{-2b}$ with the
+constant $M(b,c)$ of~\eqref{eq:abs-mean} (row 85) & Absorption cross-section / greybody factors (computed:
+Table~\ref{tab:hawking-grey}, Section~\ref{sec:abs-grey}; one smooth step per mode; Hawking powers within
+$0.2\,\%$ of the published values) & IDENTITY of
 the averaging theorem; ANALOGY otherwise & ANALOGY & The ladder tends to complete absorption; the nucleus is
 weakly coupled to its neutron channel at these energies. The ladder's transmission is the summed transmission
-of the weak channels of uniform absorption (row 75), not that of one strongly coupled channel\\[0.4em]
+of the weak channels of uniform absorption (row 75), not that of one strongly coupled channel. Against a
+horizon: power law against one exponential step per mode (row 85)\\[0.4em]
 10 & Level density: Bethe $\exp(2\sqrt{a_{\rm LD}U})$ (fitted model; the cited source finds constant-temperature
 behaviour); $\dd\ln N/\dd\ln E\approx10$ to 12 at $S_n$; $D_0=21.19\pm0.55$~eV (evaluated, missing-level
 corrected; $20.3\pm0.6$~eV in the other evaluation) &
@@ -313,7 +334,10 @@ inverted oscillator & Unruh / Hawking: inverse temperature $2\pi$ in boost units
 greybody factors; $T_H=6.170\times10^{-8}$~K; negative specific heat & NO COUNTERPART & ANALOGY (common element:
 the ratio $\e^{-2\pi E}$; a Fermi function on one side, a Bose function on the other). IDENTITY only for
 ``even-parity phase $=2\theta(E)$''
-& The thermal term enters the zero density as $-1/(4\cosh\pi E)=-2.6\times10^{-20}$ at the first zero\\[0.4em]
+& The thermal term enters the zero density as $-1/(4\cosh\pi E)=-2.6\times10^{-20}$ at the first zero. The
+model has no natural temperature: the limiting value $\beta=1$ of the prime gas weights $\log n$ (a delay), the
+dilation value $2\pi$ weights the frequency $t$; the two scale oppositely under a change of unit and are not
+to be identified (row 86)\\[0.4em]
 16 & Bulk: saturated quantum fluid drop, $n_0=0.16$~fm$^{-3}$, $B/A=7570.13$~keV; liquid drop $1789.9$ against
 $1801.69$~MeV & none & No stationary fluid inside a Schwarzschild horizon: every timelike worldline reaches
 $r=0$ within $15.5~\mu$s ($1\,\Msun$); Buchdahl $R>\tfrac98r_s$ (isotropic pressure, density non-increasing);
@@ -368,7 +392,9 @@ not exponentially\\[0.4em]
 25 & ``Fluid'': saturated Fermi liquid in the bulk; optical-model absorber for $\Gamma/D>1$ & Averaged S-matrix of
 modulus $(t/2\pi)^{-a}$: a nearly black absorber, the same absorption on every level (row 75) & Membrane paradigm for the exterior response,
 $\eta/s=\hbar/4\pi k_B$; no stationary interior fluid & ANALOGY (spectral sense only) & ANALOGY; ``black
-absorber'' not adopted (row 45) & The model has no bulk, no density and no equation of state\\[0.4em]
+absorber'' not adopted (row 45) & The model has no bulk, no density and no equation of state. The ripple of the
+absorption falls as $\e^{-2\pi\kappa}$; the reflected part stays fully modulated; the horizon is matched at all
+frequencies by a universal resistivity, the model only at the zeros on the diagonal $c=b$ (row 85)\\[0.4em]
 26 & What limits growth: fission (barrier of the charged drop gone at $Z\approx120$ to 140); with gravity, the
 maximum mass (row 22) & Nothing known: no shape degree of freedom and no competition of two energies; passive
 for $a\ge\tfrac12$ at all heights (theorem); for $a<\tfrac12$ equivalent to RH & Nothing: mass unbounded;
@@ -457,9 +483,12 @@ $\kappa_{\rm g}$'' & A property of the gamma factor; the spacing 1 needs both pa
 $\eta/s=1/4\pi$; longitudinal viscosity $\eta+\zeta_{\rm bulk}=0$ & -- & no relation & $\nu$ is not convention-free\\[0.4em]
 44 & Collapse to $r=0$: exponents $\tfrac23$ (radius), 2 (density) & [8] pair collision of zeros in de~Bruijn time:
 exponent $\tfrac12$ & -- & ANALOGY: fails & -- & $\tfrac12$ against $\tfrac23$ and 2; the fold
-$\omega^2\propto(M_{\max}-M)^{1/2}$ of the stellar sequence is a different exponent (Section~\ref{sec:path-shows})\\[0.4em]
+$\omega^2\propto(M_{\max}-M)^{1/2}$ of the stellar sequence is a different exponent (Section~\ref{sec:path-shows}).
+The exponent $\tfrac12$ is that of overdamped motion under a force $1/r$, not of free fall (row 88)\\[0.4em]
 45 & Optical-model absorber for $\Gamma/D>1$ & [9] heavy limit: transmission $1-(t/2\pi)^{-2a}$~\eqref{eq:T-kappa} &
-Black absorber & ANALOGY (row 25) & not adopted & Power-law against exponential approach\\[0.4em]
+Black absorber & ANALOGY (row 25) & not adopted & Power-law against exponential approach; ripple of the
+absorption $\e^{-2\pi\kappa}$, reflected part fully modulated; ``a black hole is the strong-overlap limit'' holds
+only for the absence of resolved lines (row 85)\\[0.4em]
 46 & Nuclear matter held or falling at a horizon (class A: tidal disruption of a nucleus $9.7\times10^{-23}$~s
 before the end; local temperature $\hbar c/2\pi k_B\ell$) & none: no adopted row reaches $r<r_s$; the zeta side has
 no volume variable & Class A physics, no $\zeta$ & NO COUNTERPART & NO COUNTERPART & Every horizon quantity used
@@ -575,11 +604,18 @@ part~\eqref{eq:hawking-planck}; zeros $=$ frequencies of zero amplitude (a resta
 $=$ Planck factor $\times$ greybody factor; $T_H$, $S_{\rm BH}$ contain no zeta value & -- & IDENTITY for the ideal
 Planck factor; ANALOGY for every programme that brings in the zeros & $\zeta$ enters as a sum over occupation
 numbers, without the primes; with greybody factors the transform is not $\Gamma\zeta$; no principle fixes
-$\re s$\\[0.4em]
-68 & Lossless one-channel idealisation (measured system: capture) & $|S_a|=1$ on the real axis; $|S_a|<1$ on
-$\im z=h>0$; the thickness $a$ is itself a shift of this kind, applied to $R_\zeta$ (row 75) & Exterior: absorption $0.909$ at $M\omega=0.2$ ($s=0$, $l=0$); complete evaporation assumed unitary
-& IDENTITY of class (row 2) & NO COUNTERPART for the exterior; ANALOGY for an assumed unitary S-matrix & Power-law
-against exponential approach of the transmission to 1; a scalar function and no entropy against $\e^S$ states\\[0.4em]
+$\re s$. With the model's absorption in the place of the greybody factor (two elementary identities,
+Section~\ref{sec:abs-emission}): the optical part gives
+$\beta^{-s}\Gamma(s)\zeta(s)-(2\pi)^{2b}\beta^{2b-s}\Gamma(s-2b)\zeta(s-2b)$, and the arithmetic factor turns the
+second term into a double series of Hurwitz zeta values\\[0.4em]
+68 & Lossless one-channel idealisation (measured system: capture) & $|S_a|=1$ on the real axis: unitarity of a
+determinant over all channels. Every one-channel reading with coupling $b$ and absorption $c$ absorbs,
+$A_{b,c}=1-|S_b(t+\ii c)|^2$~\eqref{eq:abs-A}; the thickness $a$ is itself a shift of this kind, applied to
+$R_\zeta$ (rows 75, 85) & Exterior: absorption $0.909$ at $M\omega=0.2$ ($s=0$, $l=0$); complete evaporation assumed unitary
+& IDENTITY of class (row 2) & ANALOGY for the absorbing exterior (both absorb; corrected 11 December 2026, the
+entry was ``NO COUNTERPART for the exterior''); ANALOGY for an assumed unitary S-matrix & Law of the mean (power law
+against exponential step); lines at the zeros; fate of the absorbed flux (other channels of a determinant, no
+interior); $A(0)>0$; a scalar function and no entropy against $\e^S$ states\\[0.4em]
 69 & Pairing: attraction, gap $0.78$~MeV at $A=238$ ($3.7\times10^4$ level spacings), fixed particle number &
 Twin primes (fraction falling as $4C_2/\log X$); pair correlation of the zeros (repulsion); no alternation of
 spacings (statistic $-0.02$ to $1.6$ standard errors) & Holographic superconductors: paired condensate at a
@@ -598,7 +634,8 @@ width over spacing 1 at every $l$; $\lambda\ne\kappa_{\rm g}$; classical modes\\
 72 & -- & $a\to0$: variance $4V\to1/2a^2$, $S_0=1$; $a\to-a$: $S_{-a}=1/S_a$, $\tau_{-a}=-\tau_a$ (time reversal) &
 Interior: timelike $r$, end of every worldline within $15.5~\mu$s, singularity, unstable inner horizon, Page
 curve & -- & NO COUNTERPART for the interior; ANALOGY of $a\to0$ with the divergences seen by static observers,
-and of $a\to-a$ with the white hole or the second exterior & $a$ is not a distance or a time; coefficient $0.707$
+and of $a\to-a$ with the white hole or the second exterior & $a$ is not a distance or a time: the Rindler
+consistency test fails (row 90); coefficient $0.707$
 against $0.159$; a scalar $S_a$, no entangled state\\[0.4em]
 73 & s-wave resonances of Th, U, Pu, Cm, Cf: orthogonal class ($0.530\pm0.012$ for Pu, Cm, Cf pooled over the
 lower halves of the files, $0.555\pm0.012$ over the full ranges); widths Porter--Thomas in the four large files
@@ -689,7 +726,82 @@ registered counts: 9 of 15 usable bands consistent; group delay within $-1.5$ to
 in the chamber $1.432\pm0.013$ against $1.434$; two classroom bands $10\,\%$ high (two-slope decay); summed energy
 of a cuboid room 25 to $35\,\%$ below the registered alternatives, unexplained & NO COUNTERPART for the
 observable; same formula of Rice & class constants agree (NUMERICAL OBSERVATION); one deviation unexplained &
-A test of a universality class, not of the zeta model\\
+A test of a universality class, not of the zeta model\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 85--88: the horizon as an absorber (Section~\ref{sec:absorber}; added 11 December 2026). Row 68 was corrected with them.}}\\[0.2em]
+85 & Absorbing nucleus: radiative width; Kirchhoff's law and detailed balance & One-channel reading with coupling
+$b$ and absorption $c$:
+$A_{b,c}(t)=1-|\xi(\tfrac12+c-b+\ii t)|^2/|\xi(\tfrac12+c+b+\ii t)|^2=1-\exp(-\int_{c-b}^{c+b}\tau_u(t)\,\dd u)$,
+symmetric in $b,c$; $A=1$ at every zero when $c=b$; mean $1-M(b,c)(t/2\pi)^{-2b}$, $M(\tfrac14,1)=1.04393$
+(measured $1.0438$ to $1.0443$); ripple $\e^{-2\pi\kappa}$; $A(0)=0.0115$ at $a=\tfrac14$ & Greybody factor
+$\Gamma_l(\omega)$: one smooth step per mode, $1-\Gamma_l$ exponentially small above it; emission $=$ thermal
+factor $\times\ \Gamma_l$; membrane of resistivity $377~\Omega$ & ANALOGY (radiative width, row 75) & IDENTITY for
+the formula (THEOREM that $0<A\le1$ for $\max(b,c)\ge\tfrac12$; for all $b,c>0$ EQUIVALENT TO RH); ANALOGY with
+the horizon: both absorb & Law of the mean; lines at the zeros and a fully modulated reflected part; fate of the
+absorbed flux; $A(0)>0$; no angular momentum, barrier or mass. ``A black hole is the strong-overlap limit'' holds
+only for the absence of resolved lines\\[0.4em]
+86 & Thermal emission of a hot nucleus (not treated) & Kirchhoff emission $A_{b,c}(t)/(\e^{t/T}-1)$, a definition:
+no state, no bath, no natural temperature ($\beta=1$ weights $\log n$, $2\pi$ weights $t$); Planck factor at the
+first zero $2.7\times10^{-39}$ ($T=1/2\pi$), $7.3\times10^{-7}$ ($T=1$); emissivity $0.0115$ to $0.540$ for
+$T=1/2\pi$ to $100$ ($a=\tfrac14$) & Hawking spectrum: thermal factor times a smooth greybody factor; $T_H$ fixed by
+the absence of a conical singularity & -- & ANALOGY for the Kirchhoff form; NO COUNTERPART for lines in the
+emission and for a temperature & Kirchhoff's law is applied to a function; no closed product of zeta values for
+the transform\\[0.4em]
+87 & -- & Reflection $S_b(t+\ii c)$ as a product of cavities, one per prime, round-trip delay $\log p$,
+amplitude $p^{-(1/2+c-b)}$~\eqref{eq:abs-cavity}: echoes at $\log n$ for every $n$, relative amplitude
+$n^{-(1/2+c-b)}\prod_{p\mid n}(1-p^{-2b})$ ($0.1228$, $0.1069$, $0.0515$ measured against $0.1232$, $0.1071$,
+$0.0518$ at $n=2,3,4$) & Echoes proposed for exotic compact objects: one cavity, equal spacing; searches in
+gravitational-wave data null & -- & IDENTITY within the model ($c-b>\tfrac12$); ANALOGY with one-cavity echoes;
+SPECULATION as a statement about gravitational waves & The delays are pure numbers with no unit of time; two
+free parameters; no derivation of a prime cavity; the prime comb of row 82 in another observable\\[0.4em]
+88 & -- & Klein surface of the Observatory: seam $\re s=\tfrac12$, puncture at $s=\infty$ (essential singularity
+of $\xi$); $S_{\rm even}(E)=G(s)/\overline{G(s)}$ on the seam & (a) horizon data ``at the puncture''; (b) antipodal
+gluing of the two exteriors ($\mathbb{RP}^3$ geon, orientable; 't~Hooft); (c) conical singularity removed by the
+Hawking period; (d) Hawking points of conformal cyclic cosmology & -- & (a) IDENTITY of a factor, ANALOGY as a
+statement of place; (b) ANALOGY; (c) NO COUNTERPART; (d) NO COUNTERPART & (a) the phase has no limit at the
+puncture and the zeros cancel; (b) a spacetime with a state against a parameter plane; the geon is orientable,
+the Klein bottle is not; (c) an essential singularity is removed by no parameter; (d) only the picture of
+infinity drawn as a point\\[0.4em]
+\multicolumn{7}{l}{\emph{Rows 89--94: motion (Section~\ref{sec:motion}; added 11 December 2026). First column: a collapsing or rotating body. Fourth column: a horizon.}}\\[0.2em]
+89 & Collapse: second-order law with inertia; attraction and infall together; dust with shocks & Heat flow of
+the zeros: $\dd z_k/\dd t=2\sum'_{j\ne k}(z_k-z_j)^{-1}$, a first-order gradient flow; pairs attract backward and
+land forward at finite time with $\im z=\sqrt{2(t_c-t)}$; the bulk drifts inward forward at speed $\pi/4$;
+one-field fluid equation~\eqref{eq:motion-fluid}. Next pairs to leave the line backward
+(Table~\ref{tab:motion-fall}): zeros 453, 454 at $t_c=-0.04933$ among the first 649; pair at height
+$273193.66$ at $-1.6267\times10^{-5}$ among the first $10^6$; zeros 9, 10 at $-1.877909$ & Body crossing a horizon:
+finite speed, nothing local; $\e^{-t/r_s}$ for a distant observer; area never decreases & NO COUNTERPART for free
+fall and inertia & ANALOGY for the one-way property only (the number of real zeros never decreases: THEOREM of
+de~Bruijn) & Exponent $\tfrac12$ of overdamped motion; landing at infinite speed; attraction and inward drift in
+opposite directions of the flow time; end state forward is a lattice\\[0.4em]
+90 & -- & Thickness as heat time: $t_{\rm h}=2a^2$. Exact: $H_t(2T)=(4\sqrt{\pi t})^{-1}\int_0^\infty A_a(T)\,\e^{-a^2/t}\dd a$
+for $t>0$ ($A_a$ the even rail); the levels $t_n(a)$ follow the heat flow to $O(a^4)$ (root mean square of the
+difference $2.1\times10^{-7}$ at $a=0.02$, $0.054$ at $a=\tfrac12$, 640 levels) & Proper distance $d$ from a
+horizon: local temperature $1/(2\pi d)$. Rindler test: delay fluctuation demands $d=a/(\pi\sqrt2)$, the primon
+temperature $d=(\tfrac12+a)/2\pi$, the boost temperature $d=1$ & -- & IDENTITY for the heat-time relations;
+the reading ``$a$ is the distance to a horizon'': test fails, NO COUNTERPART & Three quantities demand three
+different distances; the resonance positions do not redshift with $a$; thinning the bridge lowers the mean
+absorption. The relation with the heat flow is not uniform in height\\[0.4em]
+91 & -- & $\int\tau_a\,\dd t=2\pi$ per zero for every $a$ ($182.23$ to $182.91$ up to $t=100$ against
+$2\pi N(100)=182.21$): the delay is integrable & Tortoise and Shapiro delay: logarithmic divergence at the
+horizon & -- & NO COUNTERPART (the dwell-time reading itself is SPECULATION) & $\tau_a$ is a derivative with
+respect to frequency, not a time spent at a place\\[0.4em]
+92 & Rotating nucleus (not treated) & Complex characters: zeros not symmetric under $t\to-t$; symmetry
+$(t,\chi)\to(-t,\bar\chi)$; the odd part $\tau_a(t;\chi)-\tau_a(-t;\chi)$ of the time delay is the prime
+sum~\eqref{eq:motion-chirality} with weights $\Lambda(n)\,\im\chi(n)\,n^{-1/2-a}$
+($a>\tfrac12$; checked to $7\times10^{-10}$) & Kerr: azimuthal number $m$; symmetry
+$(\omega,m)\to(-\bar\omega,-m)$ & -- & IDENTITY for the formula; ANALOGY with $m$ & A character is discrete: no
+parameter turns the asymmetry on from zero, no angular velocity, no band of frequencies\\[0.4em]
+93 & -- & $|S_a(t)|=1$ at every real $t$, for every $a>0$ and every character: no amplified reflection. Gain at
+complex frequency is equivalent to a zero off the line (Theorem~\ref{thm:D}) and would be a growing mode &
+Superradiance for $0<\omega<m\Omega_H$ with stable modes; two horizons, extremality, ergoregion & -- & NO
+COUNTERPART for superradiance and for the other signatures of rotation; EQUIVALENT TO RH (GRH for $\chi$) for
+the gain & A growing mode is an instability, which Kerr does not have; a shift of one rail gives gain from the
+elementary factors, put in by hand\\[0.4em]
+94 & -- & Tracers in the fixed field: sink of strength $2\pi\alpha$ and vortex of circulation $2\pi\beta$ at
+every zero; capture in finite time along a logarithmic spiral; the relaxation flow crosses every line
+$\re s=\tfrac12+a$ toward the critical line if and only if (T) holds & Draining-bathtub analogue of a rotating
+hole: horizon and ergosurface for waves of speed $c$ on the flow & -- & IDENTITY of the velocity field; ANALOGY;
+EQUIVALENT TO RH for the inward crossing (a restatement of (T)) & No waves and no signal speed in the model;
+$\alpha$, $\beta$ free; rotation law $\beta/r$, not Kepler's\\
 \bottomrule
 \end{longtable}
 }

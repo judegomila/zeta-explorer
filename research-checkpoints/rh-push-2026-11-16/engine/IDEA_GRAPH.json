@@ -10193,7 +10193,7 @@
    "id": "exact-flow-collision-meter",
    "type": "measured-phenomenon",
    "name": "Exact H_t collision times in the window x in [20,104]",
-   "statement": "Real-zero count of H_t: 10 for t>=-1.75, 8 at t=-2, 6 at -4, 4 at -6, 2 at -20 (pair mergers only). First collision (gamma_9,gamma_10) at t_c=-1.8837 versus two-body -(2 dgamma)^2/8=-1.5641; d(g^2)/dt about 5.78 versus 8; retardation factors 1.20 and 1.26.",
+   "statement": "Real-zero count of H_t: 10 for t>=-1.75, 8 at t=-2, 6 at -4, 4 at -6, 2 at -20 (pair mergers only). First collision (gamma_9,gamma_10) at t_c=-1.8837 [corrected 11 December 2026: -1.87791; the value -1.8837 came from a double-precision run] versus two-body -(2 dgamma)^2/8=-1.5641; d(g^2)/dt about 5.78 versus 8; retardation factors 1.20 and 1.26.",
    "status": "measured",
    "usesMultiplicativity": "no",
    "heightUniform": "no",

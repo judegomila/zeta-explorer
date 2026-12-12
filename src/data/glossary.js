@@ -13781,14 +13781,16 @@ export const glossary = [
       'doubly-exponential Polymath15 kernel), then bisect the exact negative-time t_c at which each conjugate ' +
       'pair of real zeros collides and leaves the line. This turns the quantized-winding count ladder into an ' +
       'exact MANY-BODY collision clock: on the window gamma in [10,52] the tightest pair (gamma_9, gamma_10) ' +
-      'collides at t_c = -1.8837, retarded relative to the isolated TWO-BODY prediction t_2b = -(2 dgamma)^2/8 ' +
+      'collides at t_c = -1.87791 (corrected 11 December 2026 from a double-precision -1.8837; recomputed at 50 ' +
+      'digits by Newton iteration on the double zero and by bisection), retarded relative to the isolated ' +
+      'TWO-BODY prediction t_2b = -(2 dgamma)^2/8 ' +
       '= -1.5641 -- the neighbouring zeros slow the approach, measured as a many-body gap-squared closing rate ' +
       'd(gap^2)/dt ~ 5.78 versus the isolated two-body rate of exactly 8. The meter is a clock, not a bound: it ' +
       'gives a ground-truth t_c against which cheaper approximate machinery can be checked. imp-34814 used it ' +
       'this way, integrating the truncated-N Calogero-Moser (CM) backward flow dg_k/dt = 2 sum_{j != k} ' +
       '1/(x_k - x_j) for the same pair and finding its t_c migrates monotonically toward the exact value as the ' +
       'truncation window N grows (t_c = -1.5642, -1.7063, -1.7581, -1.7854, -1.7964, -1.8028 at N = 2, 4, 6, 8, ' +
-      '10, 13), the truncation error shrinking from 0.32 to 0.08 but not vanishing at N=13 -- quantifying, not ' +
+      '10, 13), the truncation error shrinking from 0.31 to 0.075 but not vanishing at N=13 -- quantifying, not ' +
       'eliminating, the finite-N error in Route A/B CM machinery. HONEST SCOPE: a measurement/cross-validation ' +
       'tool only; no new theorem, no new bound; the classical monotonicity underneath is de Bruijn 1950 Thm 13 ' +
       'plus the jet-lemma argument (see Winding Orientation Correction); Rodgers-Tao Lambda>=0 and Platt-' +

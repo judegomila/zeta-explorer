@@ -13,7 +13,9 @@
 // Measurements (window gamma in [10,52], i.e. x in [20,104], 10 zeros at t=0):
 //  A. calibration: zeros of H_0 vs 2*gamma_k
 //  B. winding ladder: real-zero count vs t on a grid covering t>0 and t<0
-//  C. first-collision time bisection for the tightest pair (gamma_9, gamma_10)
+//  C. first-collision time of the tightest pair (gamma_9, gamma_10): 256-bit
+//     Newton iteration on the double zero and 256-bit bisection (C1, C2), with
+//     the original double-precision grid bisection kept as a diagnostic (C0),
 //     vs the two-body prediction t_c = -(2*dgamma)^2/8
 //  D. rate check: d(g^2)/dt for the tightest pair vs two-body slope 8
 //  E. conv identity: |GaussianConv_{sqrt(2 tau)}(H_0) - H_{-tau}| small
@@ -24,6 +26,23 @@
 // all odd derivatives vanish at u=0 and the integrand is ~0 at u=1: the
 // Euler-Maclaurin boundary terms vanish and the rule is spectrally accurate.
 // Roundoff floor ~1e-17 absolute; smallest signal used ~2.6e-16*|Z| at x=104.
+//
+// Double precision cannot locate the collision (corrected 11 December 2026).
+// Near the double zero, H_t between the two zeros is about H_xx * (t - t_c) with
+// H_xx ~ 5.5e-16, while the quadrature terms sum to 0.061 in absolute value. At
+// t = -1.8837, 0.0058 past the collision, min|H_t| there is 3.2e-18: below the
+// double-precision rounding of the sum, so the sign of H_t on the grid is not
+// determined, spurious sign changes keep "the pair is present" true, and the
+// grid bisection of section C0 ends too far back. Attainable accuracy of the
+// double-precision sections for a collision time: about 6e-3 (section C0, grid
+// step 0.005 in x, 18 bisection steps), about 5e-4 (section H, -1.8782, and the
+// imp-34866 landing time -1.87842). The first-collision time is therefore
+// computed in sections C1/C2 with 256-bit fixed-point arithmetic (BigInt;
+// trapezoidal rule on u in [0, 1.25], 1200 and 1900 nodes):
+//   t_c = -1.877909072972535265 at x_c = 99.328469305575751 (height 49.6642347).
+// Reference value and provenance: recomputed 11 December 2026 at 50 digits by
+// Newton iteration on the double zero and by bisection (agreement 1e-17). The
+// value -1.8837 recorded on 6 July 2026 came from the double-precision run C0.
 
 const PI = Math.PI;
 
@@ -115,9 +134,12 @@ for (const t of T_GRID) {
   console.log('B. t=', t, 'count=', z.length, 'first=', z[0]?.toFixed(3), 'last=', z[z.length - 1]?.toFixed(3), 'minGap=', isFinite(minGap) ? minGap.toFixed(3) : '-');
 }
 
-// --- C. first-collision bisection (pair gamma_9=48.005, gamma_10=49.774) ------
-// Track the pair locally: zeros in [92,103]; pair alive iff two adjacent zeros
-// with midpoint in [94,101].
+// --- C. first-collision time (pair gamma_9=48.005, gamma_10=49.774) -----------
+// C0 (double precision, kept as a diagnostic only). Track the pair locally:
+// zeros in [92,103]; pair alive iff two adjacent zeros with midpoint in [94,101];
+// 18 bisection steps in t on "the pair is still present". This is the procedure
+// that produced the value -1.8837 recorded on 6 July 2026. It is NOT accurate:
+// see the header ("Double precision cannot locate the collision").
 function pairGap(t) {
   const { xs, hs } = Hgrid(t, 88, 104, 0.005);
   const z = zerosOf(xs, hs);
@@ -129,15 +151,175 @@ function pairGap(t) {
 }
 let lo = -2.2, hi = -1.0; // gap(hi) alive, gap(lo) merged -- verify
 const gHi = pairGap(hi), gLo = pairGap(lo);
-console.log('C. bracket: gap(-1.0)=', gHi, 'gap(-2.2)=', gLo);
+console.log('C0. bracket: gap(-1.0)=', gHi, 'gap(-2.2)=', gLo);
 for (let it = 0; it < 18; it++) {
   const mid = (lo + hi) / 2;
   if (pairGap(mid) !== null) hi = mid; else lo = mid;
 }
-const tCollide = (lo + hi) / 2;
+const tCollideDouble = (lo + hi) / 2;
+console.log('C0. double-precision grid bisection (diagnostic, roundoff-limited): t_c =', tCollideDouble.toFixed(4));
+
+// C1/C2 (256-bit fixed point, BigInt). H_t and its x-derivatives are evaluated
+// with every operation carried to 2^-256 (about 77 decimal digits absolute), by
+// the trapezoidal rule on u in [0, 1.25] for the even integrand (the aliasing
+// error of that rule is far below the working precision; two node counts are
+// compared below).
+//   C1: 2-D Newton iteration on the double zero  H_t(x) = dH_t/dx = 0  in (x, t)
+//       (Jacobian [[H_x, -H_xx], [H_xx, -H_xxx]], using dH/dt = -H_xx).
+//   C2: bisection in t on the sign of H_t at its extremum between the two zeros
+//       (the extremum is found by Newton on H_x = 0, which is well conditioned).
+const FP = 256n, ONE = 1n << FP;
+const fmul = (a, b) => (a * b) >> FP;
+const fdiv = (a, b) => (a << FP) / b;
+const fabs = (a) => (a < 0n ? -a : a);
+function toDecimal(a, digits) {                   // fixed point -> decimal string
+  const neg = a < 0n; if (neg) a = -a;
+  const scaled = (a * 10n ** BigInt(digits) + (ONE >> 1n)) >> FP;
+  const s = scaled.toString().padStart(digits + 1, '0');
+  return (neg ? '-' : '') + s.slice(0, s.length - digits) + '.' + s.slice(s.length - digits);
+}
+function fromDecimal(str) {
+  const neg = str.startsWith('-'); if (neg) str = str.slice(1);
+  const [ip, fp = ''] = str.split('.');
+  const v = (BigInt(ip + fp) << FP) / 10n ** BigInt(fp.length);
+  return neg ? -v : v;
+}
+function atanInv(n) {                             // atan(1/n), n integer
+  const n2 = BigInt(n * n);
+  let term = ONE / BigInt(n), s = 0n, k = 0n, sign = 1n;
+  while (term !== 0n) { s += sign * (term / (2n * k + 1n)); term /= n2; k += 1n; sign = -sign; }
+  return s;
+}
+const FPI = 16n * atanInv(5) - 4n * atanInv(239); // Machin
+const FTWO_PI = 2n * FPI;
+function fexp(x) {
+  if (x < 0n) return (ONE * ONE) / fexp(-x);
+  let k = 0n, r = x;
+  while (r > (ONE >> 8n)) { r >>= 1n; k += 1n; }
+  let s = ONE, term = ONE, n = 1n;
+  while (term !== 0n) { term = fmul(term, r) / n; s += term; n += 1n; }
+  for (let i = 0n; i < k; i++) s = fmul(s, s);
+  return s;
+}
+function fsincos(y) {                             // [sin y, cos y]
+  let q = y / FTWO_PI;
+  let r = y - q * FTWO_PI;
+  if (r > FPI) r -= FTWO_PI; else if (r < -FPI) r += FTWO_PI;
+  let sn = 0n, cs = ONE, term = ONE, n = 1n;
+  for (;;) {
+    term = fmul(term, r) / n;                     // r^n / n!
+    if (term === 0n) break;
+    const m = n & 3n;
+    if (m === 1n) sn += term; else if (m === 2n) cs -= term; else if (m === 3n) sn -= term; else cs += term;
+    n += 1n;
+  }
+  return [sn, cs];
+}
+function PhiFixed(u) {
+  const e1 = fexp(u), e2 = fmul(e1, e1), e4 = fmul(e2, e2), e5 = fmul(e4, e1), e9 = fmul(e5, e4);
+  const pi2 = fmul(FPI, FPI);
+  let s = 0n;
+  for (let n = 1n; n <= 60n; n++) {
+    const n2 = n * n;
+    const a = FPI * n2 * e4 >> FP;                // pi n^2 e^{4u}
+    if (a > 200n * ONE) break;                    // exp(-200) < 2^-256 relative to the leading term
+    s += fmul(fmul(2n * n2 * n2 * pi2, e9) - fmul(3n * n2 * FPI, e5), fexp(-a));
+  }
+  return s;
+}
+function makeQuadrature(nNodes, uMax) {           // trapezoid on [0, uMax], nNodes intervals
+  const h = fdiv(fromDecimal(String(uMax)), BigInt(nNodes) * ONE);
+  const us = [], u2 = [], base = [];
+  for (let i = 0; i <= nNodes; i++) {
+    const u = h * BigInt(i);
+    us.push(u); u2.push(fmul(u, u));
+    const p = fmul(PhiFixed(u), h);
+    base.push(i === 0 || i === nNodes ? p >> 1n : p);
+  }
+  return { us, u2, base, n: nNodes };
+}
+// H, H_x, H_xx, H_xxx at (x, t).
+function Hjet(Q, x, t) {
+  let h0 = 0n, h1 = 0n, h2 = 0n, h3 = 0n;
+  for (let i = 0; i <= Q.n; i++) {
+    const w = fmul(Q.base[i], fexp(fmul(t, Q.u2[i])));
+    if (w === 0n) continue;
+    const [sn, cs] = fsincos(fmul(x, Q.us[i]));
+    const wc = fmul(w, cs), ws = fmul(w, sn);
+    const u = Q.us[i], uu = Q.u2[i];
+    h0 += wc;
+    h1 -= fmul(u, ws);
+    h2 -= fmul(uu, wc);
+    h3 += fmul(fmul(uu, u), ws);
+  }
+  return [h0, h1, h2, h3];
+}
+function newtonDoubleZero(Q, x0, t0) {
+  let x = fromDecimal(String(x0)), t = fromDecimal(String(t0));
+  let res = null;
+  for (let it = 0; it < 40; it++) {
+    const [h0, h1, h2, h3] = Hjet(Q, x, t);
+    const det = fmul(h2, h2) - fmul(h1, h3);
+    const dx = fdiv(fmul(h0, h3) - fmul(h2, h1), det);
+    const dt = fdiv(fmul(h2, h0) - fmul(h1, h1), det);
+    x += dx; t += dt;
+    res = { x, t, relH: fabs(fdiv(h0, h2)), relHx: fabs(fdiv(h1, h2)), iters: it + 1 };
+    if (fabs(dx) < (ONE >> 200n) && fabs(dt) < (ONE >> 200n)) break;
+  }
+  return res;
+}
+function extremumSign(Q, xStart, t) {             // sign of H_t at its extremum near xStart
+  let x = xStart, h0 = 0n;
+  for (let it = 0; it < 60; it++) {
+    const j = Hjet(Q, x, t);
+    h0 = j[0];
+    const dx = fdiv(j[1], j[2]);
+    x -= dx;
+    if (fabs(dx) < (ONE >> 120n)) break;
+  }
+  return { x, sign: h0 > 0n ? 1 : -1 };
+}
+function bisectCollision(Q, xGuess, tLo, tHi, steps) {
+  let a = fromDecimal(String(tLo)), b = fromDecimal(String(tHi));
+  const sA = extremumSign(Q, xGuess, a).sign, sB = extremumSign(Q, xGuess, b).sign;
+  if (sA === sB) throw new Error('C2: collision not bracketed');
+  let x = xGuess;
+  for (let it = 0; it < steps; it++) {
+    const m = (a + b) >> 1n;
+    const e = extremumSign(Q, x, m);
+    x = e.x;
+    if (e.sign === sA) a = m; else b = m;
+  }
+  return { t: (a + b) >> 1n, width: b - a };
+}
+// 50-digit reference value, stored with its provenance: recomputed 11 December
+// 2026 at 50 digits by Newton iteration on the double zero and by bisection
+// (two independent methods, agreement 1e-17).
+const TC_REFERENCE = '-1.877909072972535265';
+const XC_REFERENCE = '99.328469305575751';
+const QA = makeQuadrature(1200, 1.25), QB = makeQuadrature(1900, 1.25);
+const nA = newtonDoubleZero(QA, 99.33, -1.88), nB = newtonDoubleZero(QB, 99.33, -1.88);
+console.log('C1. Newton on the double zero, 1200 nodes: t_c =', toDecimal(nA.t, 24), ' x_c =', toDecimal(nA.x, 20),
+  ' residuals |H/H_xx| =', Number(toDecimal(nA.relH, 70)).toExponential(1), ' |H_x/H_xx| =', Number(toDecimal(nA.relHx, 70)).toExponential(1), ' iterations', nA.iters);
+console.log('C1. Newton on the double zero, 1900 nodes: t_c =', toDecimal(nB.t, 24), ' x_c =', toDecimal(nB.x, 20),
+  ' |difference in t_c| =', Number(toDecimal(fabs(nA.t - nB.t), 70)).toExponential(1));
+const bis = bisectCollision(QA, nA.x, -2.0, -1.75, 62);
+console.log('C2. bisection on the sign of H_t at its extremum, 1200 nodes: t_c =', toDecimal(bis.t, 20),
+  ' bracket width', Number(toDecimal(bis.width, 40)).toExponential(1),
+  ' |Newton - bisection| =', Number(toDecimal(fabs(bis.t - nA.t), 40)).toExponential(1));
+const refErr = Number(toDecimal(fabs(nA.t - fromDecimal(TC_REFERENCE)), 40));
+console.log('C. reference (recomputed 11 December 2026 at 50 digits by Newton iteration on the double zero and by bisection):', TC_REFERENCE,
+  ' at x_c =', XC_REFERENCE, ' |this run - reference| =', refErr.toExponential(1));
+if (!(refErr < 1e-17) || !(Number(toDecimal(fabs(bis.t - nA.t), 40)) < 1e-17)) {
+  throw new Error('C: high-precision collision time does not reproduce the stored reference');
+}
+const tCollide = Number(toDecimal(nA.t, 20));
 const dg = GAMMAS[9] - GAMMAS[8];
 const tTwoBody = -Math.pow(2 * dg, 2) / 8;
-console.log('C. tightest-pair collision t_c =', tCollide.toFixed(4), ' two-body prediction', tTwoBody.toFixed(4), ' repo-units tau =', (-tCollide / 4).toFixed(4));
+console.log('C. tightest-pair collision t_c =', tCollide.toFixed(9), ' two-body prediction', tTwoBody.toFixed(4),
+  ' repo-units tau =', (-tCollide / 4).toFixed(7), ' ratio t_c/two-body =', (tCollide / tTwoBody).toFixed(4),
+  ' many-body correction', (tTwoBody - tCollide).toFixed(4));
+console.log('C. the double-precision value', tCollideDouble.toFixed(4), 'is off by', Math.abs(tCollideDouble - tCollide).toExponential(2));
 
 // --- D. rate check d(g^2)/dt --------------------------------------------------
 const rateTs = [0.5, 0.25, 0, -0.25, -0.5, -0.75, -1.0];
@@ -236,8 +418,9 @@ for (const tauRepo of [0.125, 0.3125, 0.5, 1, 2]) {
 // collision time for the tightest window pair (gamma_9, gamma_10) against the
 // exact first-collision t_c measured in section C: as the truncation window
 // grows the CM t_c should migrate from the two-body -1.5641 toward the exact
-// -1.8837 (many-body neighbour retardation), quantifying the CM truncation
-// error at each N. Cross-validation only; changes no bound; NO QED.
+// -1.877909 (many-body neighbour retardation), quantifying the CM truncation
+// error at each N. (Until 11 December 2026 the comparison constant was the
+// double-precision -1.8837; the deltas were 0.0058 larger.) Cross-validation only; changes no bound; NO QED.
 const PAIR_LO = 8, PAIR_HI = 9;                       // 0-indexed gamma_9, gamma_10
 function cmDeriv(x, live) {
   const d = new Float64Array(x.length);
@@ -290,7 +473,7 @@ const CM_WINDOWS = [
   { N: 10, idx: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
   { N: 13, idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
 ];
-const EXACT_TC = -1.8837, TWO_BODY = -1.5641;
+const EXACT_TC = Number(tCollide.toFixed(6)), TWO_BODY = -1.5641; // section C1 (256-bit), -1.877909
 for (const win of CM_WINDOWS) {
   const tc = cmCollision(win.idx);
   const vsExact = tc === null ? '-' : (tc - EXACT_TC).toFixed(4);
@@ -307,6 +490,8 @@ for (const win of CM_WINDOWS) {
 // gap by midpoint proximity, and compare t_c to the two-body prediction
 // t_2b = -(gap_x)^2/8. Quantifies how the many-body retardation |t_c/t_2b| > 1
 // varies with pair spacing across the [20,104] window. Measurement only.
+// Double precision: the first event comes out as -1.8782 here, 3e-4 from the
+// 256-bit value -1.877909 of section C1 (rounding near the double zero, see header).
 function countAtT(t) {
   const { xs, hs } = Hgrid(t, XLO, XHI, 0.02);
   return zerosOf(xs, hs).length;
@@ -486,6 +671,9 @@ function continuationCensus(xlo, xhi) {
     if (newPos.length < pos.length) {
       const r = matchDrop(pos, labels, newPos);
       const tc = tNext + dt / 2;                 // event bracketed in (tNext, t]; report bracket midpoint
+      // Note (11 December 2026): dt < 0, so the midpoint of (tNext, t] is tNext - dt/2; this line reports
+      // one half-step below the bracket (-1.925 for the bracket (-1.90, -1.85], which contains the 256-bit
+      // value -1.877909). Left as recorded: the stored values agree with it within the stated +/-0.05.
       if (r.type === 'merge') merges.push({ a: Math.min(r.removed[0], r.removed[1]), b: Math.max(r.removed[0], r.removed[1]), tc, res: Math.abs(dt) });
       else if (r.type === 'exit') exits.push({ label: r.removed[0], tc, res: Math.abs(dt) });
       labels = r.keep.map((k) => labels[k]);

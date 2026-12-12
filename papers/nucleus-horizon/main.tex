@@ -58,9 +58,9 @@
 \author{Jude Gomila\thanks{This paper was prepared by an AI system (Claude, Anthropic) under the author's
 direction. No person has yet checked it. It has not been refereed. All computations, proofs, literature
 statements and bibliographic flags are those of the AI system and should be read with that in mind.}}
-\hypersetup{pdftitle={A heavy nucleus, a horizon, and the twin ladder: the Riemann Hypothesis as passivity of a coupled system. Version 4},
+\hypersetup{pdftitle={A heavy nucleus, a horizon, and the twin ladder: the Riemann Hypothesis as passivity of a coupled system. Version 5},
  pdfauthor={Jude Gomila}}
-\date{Version 4, 7 December 2026. It corrects version~3 in two places (changes since version~3: Section~\ref{sec:v2-record}): the finite-height form of the variance of the time delay for $a<\tfrac12$ (\eqref{eq:lim-finite}), and the statement that the maxima constant $\sqrt5/\pi$ is new (Section~\ref{sec:realdata-constants}); Section~\ref{sec:realdata} is added, with the corresponding rows of the tables of tests and of the dictionary. Version 3, 3 December 2026: Sections~\ref{sec:forces}--\ref{sec:hawking} (1 December) and Section~\ref{sec:sykopen} (2 December) added to the text of version~2, with the corresponding rows of the tables of tests and of the dictionary, and the reading of the bridge thickness corrected (Section~\ref{sec:sykopen-reading}); the corrections of an internal (AI) referee pass of 1 December 2026 are applied to Sections~\ref{sec:forces}--\ref{sec:hawking}. Version 2, 1 December 2026 (changes since version~1 of 29 November 2026: Section~\ref{sec:v2-record}). Text of 29 November 2026 (draft; revised after two internal referee reports; Sections~\ref{sec:vacuum}--\ref{fs:strings} added, Section~\ref{sec:path} on 27 November; tables of tests and dictionary extended and the four tests of Section~\ref{sec:path-shows} run on 29 November)}
+\date{Version 5, 11 December 2026. It corrects version~4 in three places (changes since version~4: Section~\ref{sec:v2-record}): the verdict that the model is lossless where a horizon absorbs (Section~\ref{sec:abs-q2}); the statements that read the bridge thickness as a distance to a horizon, which now carry a failed consistency test (Section~\ref{sec:motion-rindler}); and the heat-flow collision time of the zeros 9 and 10, $-1.877909073$ (Section~\ref{sec:motion-check}; the author's site recorded $-1.8837$). Sections~\ref{sec:absorber} and~\ref{sec:motion} are added, with the corresponding rows of the tables of tests and of the dictionary. Version 4, 7 December 2026: it corrected version~3 in two places, the finite-height form of the variance of the time delay for $a<\tfrac12$ (\eqref{eq:lim-finite}) and the statement that the maxima constant $\sqrt5/\pi$ is new (Section~\ref{sec:realdata-constants}), and added Section~\ref{sec:realdata}. Version 3, 3 December 2026: Sections~\ref{sec:forces}--\ref{sec:hawking} (1 December) and Section~\ref{sec:sykopen} (2 December) added to the text of version~2, with the corresponding rows of the tables of tests and of the dictionary, and the reading of the bridge thickness corrected (Section~\ref{sec:sykopen-reading}); the corrections of an internal (AI) referee pass of 1 December 2026 are applied to Sections~\ref{sec:forces}--\ref{sec:hawking}. Version 2, 1 December 2026 (changes since version~1 of 29 November 2026: Section~\ref{sec:v2-record}). Text of 29 November 2026 (draft; revised after two internal referee reports; Sections~\ref{sec:vacuum}--\ref{fs:strings} added, Section~\ref{sec:path} on 27 November; tables of tests and dictionary extended and the four tests of Section~\ref{sec:path-shows} run on 29 November)}
 
 \begin{document}
 \maketitle
@@ -166,8 +166,9 @@ The nuclear surface tension is $0.98$ to $1.08$~MeV\,fm$^{-2}$; the two-rail sys
 any of five places examined, and in the modular-surface realisation the main term of the count of zeros is
 the cusp term of the Weyl law (a boundary term by analogy only). (10) At a horizon the Planck factor has Mellin transform
 $\Gamma(s)\zeta(s)$, which after removal of its classical part holds in the critical strip and vanishes at
-the zeros; this is a restatement. The exterior of a horizon absorbs (greybody factors computed) and the model
-does not. Nucleon pairing has no counterpart in the primes or the zeros. The rungs are infinitely many and
+the zeros; this is a restatement. The exterior of a horizon absorbs (greybody factors computed), and so does
+the model in every one-channel reading, by a different law (item 13; versions 3 and 4 said here that the model
+does not absorb). Nucleon pairing has no counterpart in the primes or the zeros. The rungs are infinitely many and
 the number that carry the fluctuation is $11.5$ at $a=\tfrac12$ and $0.0118/a^4$ as $a\to0$, with no relation
 to the horizon entropy. The tower of quasi-normal modes governed by the surface gravity is not the
 counterpart of the fixed-width poles; the family of modes of the light ring is a partial one. Negative
@@ -220,10 +221,44 @@ $4V(a)-C(a)(t/2\pi)^{-2a}$ with $C(a)=-2\zeta(1-2a)\zeta(1+2a)\mathcal A(2a)$, a
 from the ratios conjecture (a conjecture, not a theorem) and of which $1/(2a^2)$ is the leading term at small
 $a$; it agrees to $6\times10^{-5}$ with no free parameter.
 
+Two sections were added on 11 December 2026, and one verdict was corrected; none of their statements gives
+information on the location of zeros, none is evidence for or against RH, and none is a statement about real
+black holes beyond established physics.
+(13) The horizon as an absorber. Versions 3 and 4 said that the model is lossless where a horizon absorbs.
+Corrected: $|S_a|=1$ on the real axis is the unitarity of a determinant; every one-channel reading with coupling
+$b$ and absorption $c$ absorbs, with
+$A_{b,c}(t)=1-|\xi(\tfrac12+c-b+\ii t)|^2/|\xi(\tfrac12+c+b+\ii t)|^2=1-\exp(-\int_{c-b}^{c+b}\tau_u(t)\,\dd u)$,
+an identity, and with complete absorption at every zero when $c=b$. The differences from a horizon are the law
+of the mean (a power of the frequency against one exponential step per mode; the greybody factors of a
+Schwarzschild hole were recomputed and give the published Hawking powers to $0.2\,\%$), the lines at the zeros,
+the fate of the absorbed flux, and a non-zero absorption at zero frequency; ``a black hole is the
+strong-overlap limit'' is an analogy that holds only for the absence of resolved lines. By Kirchhoff's law the
+model would emit as it absorbs, but it has no natural temperature: the value $\beta=1$ of the prime gas and the
+dilation temperature $1/2\pi$ weight different variables. The reflected part is a product of one cavity per
+prime, so that a pulse returns as echoes at the delays $\log n$: an identity within the model, confirmed
+numerically, and a speculation as a statement about gravitational waves (no unit of time, no derivation, null
+searches). On the Klein surface of the author's Observatory the dilation S-matrix is twice the phase of the
+gamma part of $\xi$ along the seam (identity); the puncture as the place of horizon data and the Klein involution
+as the antipodal gluing of two exteriors (the $\mathbb{RP}^3$ geon, which is orientable) are analogies; a
+temperature from regularity at the puncture and Hawking points have no counterpart.
+(14) Motion. Nothing moves in the model. Under the de~Bruijn--Newman heat flow the zeros obey a first-order law
+without inertia: backward in the flow time pairs collide and leave the line, and forward they land one-way with a
+square-root law, drift inward at speed $\pi/4$ and equalise their gaps. The next pairs to leave are tabulated
+(zeros 453 and 454 first among the first 649, at $t_c=-0.04933$; the pair at height $273193.66$ first among the
+first $10^6$, at $-1.6267\times10^{-5}$); the collision time of the zeros 9 and 10 was recomputed by four methods
+as $-1.877909$. The thickness is a heat time, $t=2a^2$: for $t>0$,
+$H_t(2T)=(4\sqrt{\pi t})^{-1}\int_0^\infty A_a(T)\,\e^{-a^2/t}\,\dd a$ exactly, and the levels of the model follow
+the heat flow to fourth order in $a$. The thickness is not a distance to a horizon: in a Rindler consistency
+test three temperature-like quantities demand three different distances. The resemblance to infall is the
+one-way property only; free fall, inertia and a smooth crossing have no counterpart. For complex characters the
+time delay has an exact odd part, $-4\sum_n\Lambda(n)\,\im\chi(n)\,n^{-1/2-a}\sin(t\log n)$, an analogy with the
+azimuthal number of the modes of a rotating hole; there is no superradiance ($|S_a|=1$ at every real frequency),
+no second horizon and no ergoregion.
+
 The paper states in what sense ``RH holds because the coupled system is passive'' is a reformulation, lists
 what a physical explanation would have to supply (an operator defined without the zeros whose
-self-adjointness or dissipativity is proved independently), and records 99 tests and comparisons (12 from
-the first ten sections and 87 from the later ones), all zeta computations at heights where the zeros are verified to be on the line, except two blocks of Odlyzko's
+self-adjointness or dissipativity is proved independently), and records 113 tests and comparisons (12 from
+the first ten sections and 101 from the later ones), all zeta computations at heights where the zeros are verified to be on the line, except two blocks of Odlyzko's
 zeros near the $10^{21}$-st and $10^{22}$-nd zero used for spacing statistics and for counts of maxima, none of
 which tests RH. A machine-checked proof of RH announced on 20 November 2026
 is recorded with its reported verification status in Section~\ref{sec:alpoge-intro}; it was not examined here
@@ -244,6 +279,8 @@ and no statement of this paper depends on it.
 \input{sec_n_hawking}
 \input{sec_o_syk_open}
 \input{sec_p_real_data}
+\input{sec_q_absorber}
+\input{sec_r_motion}
 \input{sec_j_limiting}
 \input{sec_h_fluid}
 \input{sec_i_strings}

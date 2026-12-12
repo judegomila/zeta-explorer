@@ -158,3 +158,34 @@ re-run and there was no second reviewer.
 - Labels: the links to the paper and to the standalone Section 14 give the page counts of version 4 (164 and 28).
 - The sentence "No literature search was made for the added numerical observations" under "Not done" above
   still holds for the other added numerical observations.
+
+## 11 December 2026
+
+Made by one AI agent (Claude) with version 5 of the nucleus paper (`papers/RELEASE_NOTES_V5.md`); there was no
+second reviewer. Two candidates from the two new sections of the paper were scored by the written tests.
+
+- Added: `thickness-heat-time` ("Bridge thickness as a heat time: t = 2a², with an exact formula joining the
+  two-rail model to the de Bruijn-Newman flow"), importance 1, arbitrariness 2, tier "holds, mainly internal",
+  rank 23 (last in its tier). Reason for the score: the formula is the classical Gaussian representation of H_t
+  written with the even rail of the model, which is the test for score 1 ("a restatement of known mathematics
+  in the project's vocabulary"); the measured a⁴ agreement of the levels concerns an object of the project. It
+  is listed because it is a proved, checkable statement that joins two parts of the project (the two-rail model
+  and the heat-flow pages). Its script (`t08_thickness.py`) was not re-run for the release.
+- Not added: "echoes at the delays log n within the absorbing model; speculation for gravitational waves".
+  Reason: the verified part is the Dirichlet series of a quotient of zeta values read as delays (score 1 as a
+  restatement, and the same prime comb that Section 19 of the paper tested in another observable, already named
+  in `nucleus-r-function`); the part that would make it a separate item is labelled SPECULATION in the paper (no
+  unit of time, no derivation, published searches null), and the page lists what holds.
+- Ranks: the 17 items from `route-i-ln2` on moved down by one (23 to 39 became 24 to 40), as a consequence. No
+  score of any other item changed.
+- `nucleus-r-function`: scores unchanged (importance 2). Page and script counts are those of version 5 (186
+  pages, 292 scripts); the evidence names the scripts run again on 11 December 2026; the note states the
+  verdict on absorption as version 5 of the paper has it (every one-channel reading of the model absorbs, by a
+  law that differs from a horizon's) and that the thickness is not a distance to a horizon. The item did not
+  quote the verdict of versions 3 and 4 ("the model is lossless where a horizon absorbs").
+- `gaussian-proxy`: not changed; it already gives the collision time of the first pair as −1.877909 and records
+  the difference from the stored value −1.8837.
+- Labels: the links to the paper and to the standalone Section 14 give the page counts of version 5 (186 and 30).
+- Not changed, because outside the files of this release: the page `src/pages/KeyResultsPage.jsx`, whose text
+  dates the later items "24 November to 2 December 2026" and the summary "2 December 2026".
+

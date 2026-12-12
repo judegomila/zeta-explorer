@@ -1,0 +1,409 @@
+% =====================================================================
+% Motion (added 11 December 2026 from the study of 8 December 2026, a working note of the author, not published).
+% =====================================================================
+\section{Motion: the heat flow of the zeros, thickness as heat time, and what does not resemble infall or spin}\label{sec:motion}
+
+A black hole forms from rotating matter in free fall. The two-rail system is stationary: $t$ is a frequency
+and $a$ a parameter. This section collects the motions that are attached to it, states their laws, and sets
+them against infall and rotation. No statement here is evidence for or against the Riemann Hypothesis: all
+computations are at heights where the zeros are known to lie on the line, and every identity used holds for
+functions with zeros off the line. Statements that depend on RH are marked ``if RH'' (status of RH as in
+Section~\ref{sec:ifproved}). Nothing here is a statement about real black holes beyond the established physics
+quoted. The section is from a study of 8 December 2026 (added 11 December 2026); the forward drift and gap variances, the first eight
+rows of Table~\ref{tab:motion-fall}, the zeros of the character mod~5 and the collision time of
+Section~\ref{sec:motion-check} were recomputed on 11 December 2026; the other numbers were not. Heat-flow normalisation: $H_t(z)=\int_0^\infty\e^{tu^2}\Phi(u)\cos(zu)\,\dd u$,
+$H_0(z)=\tfrac18\xi(\tfrac12+\tfrac{\ii z}2)$, as in Section~\ref{fs:two}; its zeros at $t=0$ are $x=2g_n$. In this section $t$ is the heat time and $x$ or $T$
+the height, except in $\tau_a(t)$ and $S_a(t)$, where $t$ is the height as elsewhere in the paper; the heat time is
+written $t_{\rm h}$ where the two could be confused. $A_a$ is the even rail.
+
+\subsection{Three motions}\label{sec:motion-three}
+
+\begin{description}[leftmargin=2.6em,labelwidth=2.2em,itemsep=0.1em]
+\item[(M1)] The zeros $z_k(t_{\rm h})$ of $H_{t_{\rm h}}$ under the de~Bruijn--Newman flow.
+\item[(M2)] The levels $t_n(a)$ of the model (zeros of $A_a$, poles of $m_a$) as the thickness $a$ varies.
+\item[(M3)] Tracers in the fixed field $\xi$: $\dd s/\dd u=(-\alpha+\ii\beta)\,\overline{(\xi'/\xi)(s)}$ (the
+ modulus-descent and phase-circulation flows of the author's Observatory).
+\end{description}
+Nothing moves in the model itself. The time delay $\tau_a(t)$ is a derivative with respect to frequency; it is
+not a time spent at a height (Section~\ref{sec:motion-delay}).
+
+\subsection{The heat flow as a many-body system}\label{sec:motion-heat}
+
+\THM\ (de~Bruijn~\cite{FSdeBruijn}; Newman~\cite{FSNewman}; Rodgers--Tao~\cite{FSRodgersTao}): $H_t$ has only
+real zeros for $t\ge\tfrac12$; real zeros at $t$ imply real zeros at every $t'>t$; $\Lambda\ge0$; RH is
+$\Lambda\le0$. At every simple zero \IDN, and for the real zeros in $t>\Lambda$ \THM~\cite{CSV94},
+\begin{equation}\label{eq:motion-ode}
+\frac{\dd z_k}{\dd t}=\frac{H_t''(z_k)}{H_t'(z_k)}=2\sum_{j\ne k}{}^{\!\prime}\,\frac1{z_k-z_j},
+\end{equation}
+summed symmetrically over the zeros and their mirror images (checked at five zeros of $H_0$ against the first
+$10^6$ zeros with a density tail: $1.5\times10^{-10}$). For finitely many real points \eqref{eq:motion-ode} is
+the gradient flow of the convex function $\mathcal H=\sum_{j\ne k}\log(1/|x_j-x_k|)$ \IDN:
+\begin{equation}\label{eq:motion-lyap}
+\frac{\dd\mathcal H}{\dd t}=-4\mathcal E,\qquad\mathcal E=\sum_{j\ne k}\frac1{(x_j-x_k)^2},\qquad
+\frac{\dd\mathcal E}{\dd t}\le0,\qquad\frac{\dd}{\dd t}\sum_kx_k^2=2N(N-1)
+\end{equation}
+(formal for the zeros of $H_t$, where both sums need a cut-off~\cite{FSRodgersTao}). The law prescribes
+velocities, not accelerations: there is no inertia and no conserved energy; in the words of~\cite{FSRodgersTao}
+the dynamics ``are not Newtonian in nature''. Near a double zero $(x_c,t_c)$ \IDN
+\begin{equation}\label{eq:motion-collision}
+z=x_c\pm\ii\sqrt{2(t_c-t)}\quad(t<t_c),\qquad z=x_c\pm\sqrt{2(t-t_c)}\quad(t>t_c),
+\end{equation}
+a right-angle scattering with speed $\propto|t-t_c|^{-1/2}$. \THM\ (de~Bruijn): in forward time a real zero never
+leaves the axis; conjugate pairs can only arrive.
+
+\paragraph{Computation.} $H_t$ was evaluated from its integral on a shifted contour in double precision
+(relative error below $10^{-9}$ against $\xi$ for $x\le2000$ and against direct quadrature at 90 digits for
+$-2\le t\le2$; the 649 zeros of $H_0$ below $x=2000$ agree with $2g_n$ to $4\times10^{-11}$). Collisions were
+found by Newton iteration on $H_t=\partial_xH_t=0$. The poles of $m_{1/2}$ quoted in Section~\ref{sec:passive}
+were reproduced to all digits.
+
+\paragraph{Forward.} \NUM\ (649 zeros, $x<2000$). The zeros drift toward the origin at a common speed: the mean
+displacement of zeros 101 to 640 is $-0.3905$, $-0.7809$, $-1.5611$, $-3.8964$ at $t=0.5,1,2,5$, against
+$-\pi t/4=-0.3927,-0.7854,-1.5708,-3.9270$. The gaps equalise: the variance of the normalised gaps is $0.1415$,
+$0.0506$, $0.0213$, $0.0047$, $0.00013$ at $t=0,0.5,1,2,5$ (for $t>0$ the zeros are spaced like an arithmetic
+progression on average \THM~\cite{KKL09}, as quoted in~\cite{FSRodgersTao}).
+
+\paragraph{Backward.} \NUM\ Pairs attract, collide and leave the line. Of the 649 zeros, 1 pair has left by
+$t=-0.05$, 8 by $-0.1$, 25 by $-0.2$, 91 by $-0.5$ (Figure~\ref{fig:motion-tracks}). For adjacent real zeros of
+gap $\Delta x$, \eqref{eq:motion-ode} gives $\dd(\Delta x^2)/\dd t\le8$ while all zeros are real, so the collision
+time obeys $t_c\le-\Delta x^2/8$ \IDN. \THM~\cite{CSV94} (as stated in~\cite{COSV93}): with
+$\Sigma_K=\sum_{j\ne K,K+1}[(x_K-x_j)^{-2}+(x_{K+1}-x_j)^{-2}]$, if $\Delta x^2\Sigma_K<\tfrac45$ then
+$\lambda_K=\bigl((1-\tfrac54\Delta x^2\Sigma_K)^{4/5}-1\bigr)/(8\Sigma_K)\le\Lambda$. Every computed collision time lies in
+$(\lambda_K,-\Delta x^2/8)$ (29 pairs; Table~\ref{tab:motion-fall}).
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllll}
+\toprule
+zeros $K$, $K+1$ & $g_K$ & gap $g_{K+1}-g_K$ & $-\Delta x^2/8$ & $t_c$ & $\lambda_K$\\
+\midrule
+\multicolumn{6}{l}{\emph{first 649 zeros; $t_c$ from the exact $H_t$}}\\
+453, 454 & 750.6560 & 0.3104 & $-0.04818$ & $-0.04933$ & $-0.04942$\\
+606, 607 & 946.7658 & 0.3133 & $-0.04909$ & $-0.05105$ & $-0.05135$\\
+363, 364 & 630.4739 & 0.3319 & $-0.05508$ & $-0.05689$ & $-0.05711$\\
+315, 316 & 564.1609 & 0.3452 & $-0.05957$ & $-0.06140$ & $-0.06160$\\
+436, 437 & 728.4055 & 0.3533 & $-0.06240$ & $-0.06509$ & $-0.06553$\\
+619, 620 & 963.1821 & 0.3850 & $-0.07409$ & $-0.07801$ & $-0.07887$\\
+298, 299 & 540.2132 & 0.4182 & $-0.08746$ & $-0.09261$ & $-0.09392$\\
+212, 213 & 415.0188 & 0.4364 & $-0.09522$ & $-0.09907$ & $-0.09966$\\
+9, 10 & 48.0052 & 1.7687 & $-1.56412$ & $-1.87791$ (Section~\ref{sec:motion-check}) & --\\
+\multicolumn{6}{l}{\emph{first $10^6$ zeros; $t_c$ from a local integration of \eqref{eq:motion-ode} (within $5\times10^{-4}$ of the exact value on the rows above)}}\\
+420891 & 273193.663138 & 0.005704 & $-1.626613\times10^{-5}$ & $-1.626697\times10^{-5}$ & $-1.626697\times10^{-5}$\\
+839026 & 511464.895651 & 0.006808 & $-2.317206\times10^{-5}$ & $-2.317383\times10^{-5}$ & $-2.317384\times10^{-5}$\\
+415587 & 270071.294060 & 0.008636 & $-3.729361\times10^{-5}$ & $-3.729814\times10^{-5}$ & $-3.729815\times10^{-5}$\\
+714183 & 441649.818343 & 0.008926 & $-3.983449\times10^{-5}$ & $-3.983962\times10^{-5}$ & $-3.983963\times10^{-5}$\\
+930374 & 562011.459067 & 0.009255 & $-4.282592\times10^{-5}$ & $-4.283173\times10^{-5}$ & $-4.283176\times10^{-5}$\\
+\multicolumn{6}{l}{\emph{published pairs}}\\
+1\,115\,578 & 663318.508310 & 0.0029587 & $-4.376817\times10^{-6}$ & $-4.376864\times10^{-6}$ & $-4.376865\times10^{-6}$\\
+1\,048\,449\,114 & $3.8886\times10^{8}$ & 0.00010857 & $-5.894\times10^{-9}$ & -- & --\\
+\bottomrule
+\end{tabular}
+\caption{The next pairs to leave the line under the backward heat flow. $\Delta x=2(g_{K+1}-g_K)$; in the lower
+two blocks the first column is the index $K$ of the lower zero. For the pair 9, 10 the criterion
+$\Delta x^2\Sigma_K<\tfrac45$ is not met and $\lambda_K$ is not defined.
+Published lower bounds for $\Lambda$ from the last two pairs: $-4.379\times10^{-6}$~\cite{CSV94} and
+$-5.895\times10^{-9}$~\cite{COSV93}. The value $t_c=-0.09907$ of the pair 212, 213, the first collision below
+height $540$, agrees to three digits with the bound $-0.0991$ of~\cite{CRV91}; that identification is ours.
+\NUM}\label{tab:motion-fall}
+\end{table}
+
+\paragraph{$\Lambda$ as the last landing.} For every $t<0$ there are zeros off the line \THM~\cite{FSRodgersTao}.
+If RH, all of them have landed by $t=0$, none collides for $t>0$, and the landing times of
+Table~\ref{tab:motion-fall} and of closer pairs at greater heights accumulate at $0$ from below. Whether a
+landing occurs at $t=0$ itself is the question of a multiple zero of $\xi$, which RH does not decide.
+
+\subsection{The collision time of the zeros 9 and 10: a stored value checked}\label{sec:motion-check}
+
+The author's site records $t_c=-1.8837$ for the pair $g_9=48.005151$, $g_{10}=49.773832$ (``first collision''
+in the window $10<g<52$), obtained as the exact collision time of $H_t$ by bisection on a grid in double
+precision; the study of this section found $-1.87791$. The value was recomputed independently for this paper
+(mpmath, 50 digits; trapezoidal rule for the even integrand with 1200 and with 1900 nodes, which agree to all
+digits shown; $H_0$ reproduced to $8\times10^{-39}$ relative at $x=97$). \NUM
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.62\textwidth}l}
+\toprule
+definition and method & $t_c$\\
+\midrule
+\multicolumn{2}{l}{\emph{exact $H_t$: the time at which the zeros 9 and 10 form a double zero}}\\
+Newton iteration on $H_t=\partial_xH_t=0$ in $(x,t)$; $x_c=99.328469305576$ (height $49.664235$) & $-1.877909072972535$\\
+bisection in $t$ on the sign of $H_t$ at its extremum between the two zeros (bracket $10^{-18}$) & $-1.87790907297253527$\\
+real zeros tracked down to $t=-1.8775$, gap$^2$ extrapolated linearly to zero & $-1.87790911$\\
+conjugate pair tracked from $t=-1.9$ up to $-1.8785$, $(\im z)^2$ extrapolated linearly to zero & $-1.87790920$\\
+\midrule
+\multicolumn{2}{l}{\emph{local approximations: the law~\eqref{eq:motion-ode} with a truncated set of bodies (double precision)}}\\
+two bodies: $-\Delta x^2/8$ & $-1.564117$\\
+three bodies: zeros 9, 10, 11; zeros 8, 9, 10 & $-1.656164$; $-1.608276$\\
+four bodies (8 to 11); six (7 to 12); eight (6 to 13) & $-1.706039$; $-1.757926$; $-1.785085$\\
+the pair moving, zeros 1 to 60 and their mirror images frozen; the same with 200 zeros & $-1.866006$; $-1.879810$\\
+zeros 7 to 12 moving, the other zeros 1 to 200 and their mirror images frozen & $-1.871089$\\
+\midrule
+bound of Csordas, Smith and Varga $\lambda_K$ (criterion value from 400 zeros) & none: $\Delta x^2\Sigma_K=1.31>\tfrac45$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact collision time of the pair is $t_c=-1.877909073$, to the nine decimals on which the first two methods
+and the two quadrature rules agree to many more digits; the two extrapolations confirm it to $10^{-7}$. The
+stored value $-1.8837$ is for the same definition and the same pair, and it is not reproduced: it is low by
+$0.0058$. No local approximation gives it either (two bodies $-1.5641$, the value the site also quotes; three
+bodies $-1.61$ or $-1.66$; the free truncated systems approach the exact value from above as bodies are added,
+reaching $-1.785$ with eight; with the other zeros frozen in place the result depends on how many are kept and
+on which of them move, $-1.866$ to $-1.880$, values that lie on both sides of the exact one and do not converge
+to it). A likely cause, not verified by rerunning the site's program:
+at $t=-1.8837$ the minimum of $|H_t|$ between the two former zeros is $3.2\times10^{-18}$, while the terms of the
+quadrature sum to $0.06$ in absolute value, so that in double precision the sign of $H_t$ there is not resolved
+(rounding about $10^{-17}$) and a bisection on sign changes stops early. Two later entries of the same site,
+$-1.8782$ (a census of collisions) and $-1.87842$, are within $3\times10^{-4}$ and $5\times10^{-4}$ of the
+exact value. The row of Table~\ref{tab:motion-fall} stands. Scripts: \texttt{scripts/sec\_r\_motion/t15\_check\_zeros\_9\_10.py}
+and \texttt{t15b\_local\_approximations.py}; the record of the check is a working note of the author, not
+published. The pair is not the first to collide below height 100: that is the pair near
+$x_c=191.08$ (height $95.5$), at $t_c=-0.88108$ (Section~\ref{fs:limits}; the value $-0.8810771225$ recorded there
+is the author's and agrees).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{mot_fig1_tracks.png}
+\caption{Zeros of $H_t$ with $x<150$ for $-6\le t\le1$. Left: real zeros (black) and the real parts of
+conjugate pairs (orange); circles mark collisions. Right: height of the pairs above the axis; dashed:
+$\sqrt{2(t_c-t)}$. \NUM}\label{fig:motion-tracks}
+\end{figure}
+
+\subsection{Is the heat flow an infall?}\label{sec:motion-infall}
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.2\textwidth}>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}}
+\toprule
+ & a pair landing on the line & a body crossing a horizon \CLA\\
+\midrule
+law of approach & $\im z=\sqrt{2(t_c-t)}$; measured $\im^2z/(t_c-t)=2.004$, $2.008$, $2.020$ at
+$t_c-t=0.009$, $0.019$, $0.049$ & linear in proper time; $r-r_s\propto\e^{-t/r_s}$ in coordinate time\\
+speed at arrival & infinite & finite (falling body); zero (distant observer)\\
+at the surface & a double zero: a singular event & nothing local\\
+afterwards & the zeros separate along the line, gap $\sqrt{8(t-t_c)}$ (measured $7.998$, $7.966$ for
+gap${}^2/(t-t_c)$) & the body reaches $r=0$ within proper time $\pi r_s/2c$\\
+origin of the one-way property & reality of $H_t$ and the sign of the heat equation: first order,
+dissipative & causal structure of a reversible second-order law\\
+\bottomrule
+\end{tabular}
+\end{center}
+\ANA, for the one-way property only: the number of real zeros never decreases, as the area of a horizon never
+decreases; every gradient flow has such a quantity. The exponent $\tfrac12$ is that of overdamped motion under
+a force $1/r$ ($\dd r/\dd t=-c/r$), which is what \eqref{eq:motion-ode} is in backward time; it is not the
+exponent of free fall (row 8 of Table~\ref{fs:tab:dict} stays as it is). Further, the two features of a
+collapse occur in opposite directions of $t$: pairs attract backward; the bulk drifts inward forward, at
+constant speed and pushed from outside. \NOC\ for free fall.
+
+\paragraph{The fluid.} \IDN\ With $w=\partial_z\log H_t$, $w_t=-w_{zz}-2ww_z$ (the Cole--Hopf
+form~\eqref{fs:eq:burgers}). Without the term $w_{zz}$ the density $\rho$ of zeros obeys
+\begin{equation}\label{eq:motion-fluid}
+\rho_t+\partial_x(\rho v)=0,\qquad v(x)=2\,\mathrm{P}\!\!\int\frac{\rho(y)\,\dd y}{x-y},
+\end{equation}
+a continuity equation with one field: the velocity is a nonlocal functional of the density, and there is no
+pressure law (formally $P=-\tfrac43\pi^2\rho^3$). For $\rho=\log(x/4\pi)/4\pi$, \eqref{eq:motion-fluid} gives
+$v=-\pi/4$ for all $x$ \IDN, the drift measured above. Linearised about a lattice, a fluctuation of wavenumber $k$
+decays at the rate $2\pi\rho k-k^2$ \IDN; at $k=\tfrac12\log n$ this is $\tfrac14\log n\,\log(x/4\pi n)$, the
+damping of the prime power $n$ under the flow. \NUM: power of the fluctuation at $t$ over that at $0$ in the
+band containing $\log2$: $0.7545$, $0.5007$, $0.2530$ at $t=0.2,0.5,1$, against $0.7546$, $0.4947$, $0.2448$;
+other bands within 12 per cent, except the band below the frequency of the prime 2, which decays faster and is
+not explained. Forward time smooths; the collisions of backward time occur at the scale of one spacing, where
+the omitted term is not small: they are not shocks of \eqref{eq:motion-fluid}. The pressure of
+Section~\ref{fs:two} belongs to the primon gas and has no relation to this fluid.
+
+\subsection{Heat time and thickness}\label{sec:motion-thickness}
+
+\begin{proposition}[\IDN]\label{prop:motion-links}
+\textup{(i)} In the variable $x=2T$ the function $A_a(T)=\re\xi(\tfrac12+a+\ii T)$ has the kernel
+$\cosh(2au)\Phi(u)$ and $H_t$ has $\e^{tu^2}\Phi(u)$; $\cosh(2au)=\e^{2a^2u^2}(1-\tfrac{(2au)^4}{12}+\dots)$ and
+$\e^{tu^2}=\lim_n\cosh(2au)^n$ with $2na^2=t$.\\
+\textup{(ii)} For $t>0$: $H_t(2T)=\dfrac1{4\sqrt{\pi t}}\displaystyle\int_0^\infty A_a(T)\,\e^{-a^2/t}\,\dd a$.\\
+\textup{(iii)} For $t<0$: $H_t(x)=(4\pi|t|)^{-1/2}\int H_0(y)\,\e^{-(x-y)^2/4|t|}\,\dd y$.\\
+\textup{(iv)} $t_n(a)=g_n+a^2\sum_{m\ne n}'(g_n-g_m)^{-1}+O(a^4)$, the position of the $n$-th zero
+under the heat flow at $t_{\rm h}=2a^2$ to the same order.\\
+\textup{(v)} If the zeros of $\xi$ have displacement at most $D$, the zeros of $\cos\omega\,A_a+\sin\omega\,B_a$
+have imaginary part at most $\sqrt{\max(D^2-a^2,0)}$; the zeros of $H_{t_{\rm h}}$, in the same units, at most
+$\sqrt{\max(D^2-t_{\rm h}/2,0)}$. The two bounds coincide for $t_{\rm h}=2a^2$.
+\end{proposition}
+\begin{proof}
+(i) $\xi(\tfrac12\pm a+\ii T)=8H_0(2T\mp2\ii a)$ and $\cos((x\mp2\ii a)u)$ sums to $2\cosh(2au)\cos(xu)$.
+(ii) $\int\cosh(yu)\e^{-y^2/4t}\dd y=\sqrt{4\pi t}\,\e^{tu^2}$ with $y=2a$. (iii) The same with a real shift.
+(iv) Near $\rho_n$, $\xi(s)=c\,(s-\rho_n)\exp((s-\rho_n)K_n+\dots)$ with $c$ imaginary and
+$K_n=-\ii\sum_{m\ne n}'(g_n-g_m)^{-1}$; the condition $\re\xi=0$ at $s=\tfrac12+a+\ii(g_n+\delta)$ is
+$\arctan(\delta/a)=a\sum'+O(a^3)$. (v) is the computation in the proof of Theorems~\ref{thm:B} and~\ref{thm:C}
+with $\sigma$ replaced by the imaginary part (de~Bruijn's lemma~\cite{FSdeBruijn}).
+\end{proof}
+\noindent Checked: (ii) and (iii) at five points to $2\times10^{-14}$. (iv) \NUM, first 640 levels: root mean
+square of $t_n(a)-g_n(2a^2)$ equal to $2.1\times10^{-7}$, $8.3\times10^{-6}$, $1.3\times10^{-4}$,
+$4.5\times10^{-3}$, $5.4\times10^{-2}$ at $a=0.02$, $0.05$, $0.1$, $0.25$, $0.5$ (while $t_n(a)-g_n$ is
+$4.7\times10^{-4}$ to $0.19$); the remainder is $0.70\,a^4$ for levels 20 to 150 and $1.60\,a^4$ for levels 400
+to 640, so the relation is not uniform in height. Consequence of (v), without hypothesis: for $a<\tfrac12$ the
+levels of the model lie within $\sqrt{\tfrac14-a^2}$ of the real axis. In words: thickening the bridge moves
+the levels of the model as the heat flow moves the zeros, to leading order; the heat flow at positive time is a
+Gaussian mixture of the model over thicknesses; and in rung language the thickness damps the rung $n$ by
+$n^{-a}$ at every height while the heat flow damps it by $n^{-(t_{\rm h}/4)\log(T/2\pi n)}$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{mot_fig5_thickness.png}
+\caption{Left: displacement of the levels $t_n(a)$ of the model and its difference from the heat-flow position at
+$t_{\rm h}=2a^2$ (dotted: $a^2$, $a^4$). Right: variance of the normalised gaps under thickening and under the
+heat flow. \NUM}\label{fig:motion-thickness}
+\end{figure}
+
+\subsection{The time delay is not a dwell time at a horizon}\label{sec:motion-delay}
+
+$\tau_a(t)$ is a derivative with respect to the frequency $t$; the conjugate variable is $\log n$
+(Section~\ref{sec:absorber}). \SPEC\ If it is nevertheless read as a slowness along the line, the travel time
+is $\int\tau_a=2\Delta\varphi_a$ \IDN: each zero contributes a Lorentzian of height $2/a$ and area $2\pi$ (if RH,
+\eqref{eq:lorentz}). \NUM: $\int_0^{100}\tau_a=182.91$, $182.56$, $182.28$, $182.23$ at $a=\tfrac12$, $\tfrac14$,
+$0.05$, $0.01$, against $2\pi N(100)=182.21$; the integral from $g_1-1$ to $g_1-\delta$ saturates
+($3.10$ at $\delta=10^{-4}$, $a=0.01$; limit $\pi$) where the coordinate time to $r_s(1+\delta)$ grows as
+$r_s\log(1/\delta)$ ($11.9\,r_s/c$ at $\delta=10^{-4}$, from $3r_s$). The slowness $2a/((t-g_n)^2+a^2)$ is
+integrable for every $a\ge0$; that of a horizon, $r_s/(r-r_s)$, is not. \NOC\ for the tortoise and Shapiro
+delays. The only logarithm is the mean $\log(t/2\pi)$, the gamma-factor delay of Section~\ref{sec:horizon}; it
+does not depend on $a$.
+
+\subsection{The thickness is not a distance: a Rindler test}\label{sec:motion-rindler}
+
+\CLA\ At proper distance $d$ from a horizon the redshift factor is $\kappa_{\rm g}d$ and the local temperature is
+$1/(2\pi d)$. If $a$ were a distance, every temperature-like quantity of the model would obey this law with one
+constant. Three quantities: (1) the standard deviation of the delay, $\sqrt{4V(a)}\to0.7071/a$; (2) the
+temperature $1/(\tfrac12+a)$ of the primon gas (Section~\ref{sec:lim-rail}); (3) the boost temperature
+$1/2\pi$ of the gamma factor. The distance $d=1/(2\pi Q)$ demanded by each:
+\begin{center}\small
+\begin{tabular}{lllllll}
+\toprule
+$a$ & 0.01 & 0.05 & 0.1 & 0.25 & 0.5 & 1\\
+\midrule
+$d_1=1/(2\pi\sqrt{4V})$ & 0.00225 & 0.01132 & 0.02289 & 0.05938 & 0.12542 & 0.28092\\
+$d_2=(\tfrac12+a)/2\pi$ & 0.0812 & 0.0875 & 0.0955 & 0.1194 & 0.1592 & 0.2387\\
+$d_3$ & 1 & 1 & 1 & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\NUM/\IDN\ The test fails (Figure~\ref{fig:motion-rindler}). Only (1) has the Rindler form at small $a$, with $d=a/(\pi\sqrt2)$; (2) is finite at
+$a=0$ and would place the horizon at $\sigma=0$; (3) does not depend on $a$. Anchored at the single point
+$a=\tfrac12$, $T=1$ the map would be $2\pi d=2a$, against $2\pi d=\sqrt2\,a$ from (1). In addition the positions
+$g_n$ of the resonances do not depend on $a$, while in Rindler space every local frequency redshifts by the
+same factor; and thinning the bridge lowers the mean absorption $1-(t/2\pi)^{-2a}$, where a horizon is
+approached toward complete absorption. \NOC\ for ``$a$ is the proper distance to the horizon''. The row of
+Table~\ref{tab:hawking-interior} that records the power $-1$ keeps its label \ANA\ and now cites this test; the
+conditional statements of Sections~\ref{fs:classB} and~\ref{fs:classB-strings} that read $\sigma=\tfrac12+a$ as a
+proper distance ($\sigma=\ell/\ell_H$) were already labelled \SPEC\ and refuted, and now cite it as well. The
+test also bears on temperature: the primon temperature (2) and the boost temperature (3) are different
+quantities with different dependence on $a$, and neither is a natural temperature of the model
+(Section~\ref{sec:abs-emission}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\textwidth]{mot_fig6_rindler.png}
+\caption{Rindler test: the distance $d$ demanded by $T=1/(2\pi d)$ for three temperature-like quantities of the
+model, against the thickness $a$. \NUM/\IDN}\label{fig:motion-rindler}
+\end{figure}
+
+\subsection{Rotation}\label{sec:motion-spin}
+
+\CLA\ Kerr: two horizons $r_\pm$, an ergoregion, temperature zero at extremality; a mode
+$\e^{-\ii\omega t+\ii m\phi}$ is amplified on reflection exactly for $0<\omega<m\Omega_H$
+(superradiance~\cite{TeukolskyPress74}), while all modes are stable~\cite{Whiting}; the mode set has the
+symmetry $(\omega,m)\to(-\bar\omega,-m)$.
+
+\paragraph{Chirality.} \IDN\ For a complex primitive character $\chi$ the zero set of $L(s,\chi)$ is not
+symmetric under $t\to-t$, and is mapped to that of $\bar\chi$: the symmetry $(t,\chi)\to(-t,\bar\chi)$ of the
+resonances $g-\ii a$ of $S_a$ is that of the Kerr modes, with real characters in the place of $m=0$. With
+$\tau_a(t;\chi)=2\re(\Lambda'/\Lambda)(\tfrac12+a+\ii t,\chi)$,
+\begin{equation}\label{eq:motion-chirality}
+\tau_a(t;\chi)-\tau_a(-t;\chi)=-4\sum_n\Lambda(n)\,\im\chi(n)\,n^{-1/2-a}\sin(t\log n)\qquad(a>\tfrac12),
+\end{equation}
+checked to $7\times10^{-10}$ at $a=\tfrac32$ for the character mod~5 with $\chi(2)=\ii$. \NUM: its first zeros
+are $6.18358$, $8.45723$, $12.67495$ for $t>0$ and $-4.13290$, $-9.44293$, $-11.28290$ for $t<0$ (54 and 53
+zeros with $|t|<100$); at $a=\tfrac14$ the odd part of the delay has root mean square $3.59$ against $1.70$ for
+the fluctuation of the even part. \ANA\ with the azimuthal number: a character is discrete; there is no
+parameter that turns the asymmetry on from zero, no angular velocity, and no band of frequencies
+(Figure~\ref{fig:motion-chirality}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{mot_fig7_chirality.png}
+\caption{Left: zeros of $L(\tfrac12+\ii t,\chi)$ for $t>0$ and $t<0$, for two complex characters and one real
+character. Right: the time delay at $t$ and at $-t$ for the character mod 5 with $\chi(2)=\ii$. \NUM}
+\label{fig:motion-chirality}
+\end{figure}
+
+\paragraph{Superradiance.} \THM\ $|S_a(t)|=1$ for real $t$, every $a>0$, every character, wherever the zeros
+are. Amplified reflection at real frequency in a stable system: \NOC. \THM\ For $a\ge\tfrac12$,
+$|S_a|<1$ in the upper half-plane for every primitive Dirichlet character (the proof of Theorem~\ref{thm:B}
+uses only the pairing $\rho\leftrightarrow1-\bar\rho$; cf.~\cite{Lagarias06}). \EQV\ (for $\chi$: equivalent to
+GRH for $\chi$; a restatement of Theorem~\ref{thm:D}) In the absorbing reading of Section~\ref{sec:absorber} the
+reflection at coupling $b$ and absorption $c>0$ is $|S_b(t+\ii c)|^2$. If it exceeds 1 somewhere, $L(s,\chi)$
+has a zero with $\re s>\tfrac12+b$; if such a zero with displacement $d$ exists, the reflection is unbounded
+near $(t,c)=(g,d-b)$ for all but finitely many $b\in(0,d)$. So gain for some $b>0$ is equivalent to a zero off
+the line. This is not superradiance: it does not involve the twist, and it comes with a pole of $S_b$ in the
+upper half-plane, a growing mode; its Kerr counterpart would be an instability, which Kerr does not have.
+
+\paragraph{Other signatures.} Two horizons, extremality, ergoregion: \NOC\ (the thresholds $a=\tfrac12$ and
+$a=\Delta$ enclose nothing and no temperature vanishes when they meet). The quadratic character of the pair
+$(\mathbb Q,K)$ and elliptic-curve $L$-functions have symmetric zero sets: \NOC. A twist by $n^{\ii\alpha}$ is a
+translation of the whole system. A shift of the prime rail alone, $G(s)\zeta(s+\ii\alpha)$ with $G$ the gamma part of $\xi$, has no
+functional equation and shows $|E^\#/E|$ up to $1.46$, $6.9$, $62$ in the upper half-plane at $\alpha=0.5$, $2$,
+$5$ ($a=\tfrac12$), from the uncompensated elementary factors: gain put in by hand.
+
+\subsection{Tracers}\label{sec:motion-tracers}
+
+\IDN\ The tracer velocity is the gradient of $\re[-(\alpha+\ii\beta)\log\xi(s)]$: an ideal planar flow with a
+sink of strength $2\pi\alpha$ and a vortex of circulation $2\pi\beta$ at every zero. Near a simple zero
+$\dd r/\dd u=-\alpha/r$, $\dd\phi/\dd u=\beta/r^2$: capture in finite time, $r^2=2\alpha(u_c-u)$, along the
+spiral $\phi=-(\beta/\alpha)\log r$ (\NUM: slopes $-2.06\,\alpha$ and $-1.997$, $-5.009$ for $\beta/\alpha=2,5$
+at the first zero). This is the ``draining bathtub'' field $(A\hat r+B\hat\phi)/r$~\cite{Visser98}, the
+laboratory analogue of a rotating black hole, which has a horizon at $|A|/c$ and an ergosurface at
+$\sqrt{A^2+B^2}/c$ for waves of speed $c$ on the flow, and superradiates~\cite{Torres17}. \ANA: the tracer flow
+has no waves and no speed $c$, and $\alpha,\beta$ are free. The rotation law $\beta/r$ is not Kepler's, there
+is no innermost orbit, and the capture law has the exponent $\tfrac12$ of \eqref{eq:motion-collision}.
+
+\EQV\ The $\sigma$-component of the relaxation flow on the line $\re s=\tfrac12+a$ is $-\tfrac\alpha2\tau_a(t)$.
+So the relaxation flow crosses every line $\re s=\tfrac12+a$, $a>0$, only toward the critical line if and only
+if {\rm(T)} holds for all $a>0$, that is, if and only if RH; for $a\ge\tfrac12$ it is a theorem
+(Theorem~\ref{thm:B}). This is property (T) said with tracers
+(\cite{Hinkkanen,Lagarias99,SondowDumitrescu}); the mean inward speed $\tfrac\alpha2\log(t/2\pi)$ is the same at
+every $a$.
+
+\subsection{Summary and limits}\label{sec:motion-summary}
+
+{\small
+\begin{longtable}{>{\raggedright}p{0.3\textwidth}>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}}
+\caption{Infall, collapse and rotation against the model.}\label{tab:motion-summary}\\
+\toprule
+feature \CLA & counterpart & label\\
+\midrule
+\endfirsthead
+\toprule
+feature \CLA & counterpart & label\\
+\midrule
+\endhead
+second-order law with inertia; conserved energy & first-order gradient flow \eqref{eq:motion-ode},
+\eqref{eq:motion-lyap} & \NOC\\
+point of no return & a pair on the line stays on it & \THM; \ANA\ as a monotone property\\
+smooth crossing; $\e^{-t/r_s}$ outside & landing at finite $t$, infinite speed, exponent $\tfrac12$ & \NOC\\
+attraction and infall together & attraction backward, inward drift forward & \NOC\\
+pressureless fluid with shocks & one-field equation \eqref{eq:motion-fluid}; forward smoothing & \ANA\ (a fluid; not dust)\\
+end state: a horizon & end state forward: a lattice & \NOC\\
+infinite delay at the horizon & $2\pi$ per zero & \NOC\\
+Tolman temperature $1/(2\pi d)$ & three quantities, three maps $d(a)$ & test fails\\
+azimuthal number; $(\omega,m)\to(-\bar\omega,-m)$ & complex character; \eqref{eq:motion-chirality} & \IDN; \ANA\\
+superradiance & $|S_a|=1$ on the real axis & \NOC\\
+growing mode & zero off the line & \EQV\ (Theorem~\ref{thm:D})\\
+two horizons, extremality, ergoregion & none & \NOC\\
+swirl around the hole & sink--vortex of the tracer flow at each zero & \IDN\ of the field; \ANA\\
+everything falls in & relaxation tracers move toward the line & \EQV\ (property (T))\\
+\bottomrule
+\end{longtable}}
+
+\noindent There is motion attached to the model and none in it. What resembles falling is one-way landing on
+the line, under an overdamped logarithmic law and not under free fall; what resembles spinning is the handedness
+of complex characters and the sink--vortex of the tracer flow, without angular velocity, ergoregion or
+superradiance. To give the model motion of its own one would have to supply a time, inertia with a force, a
+signal speed or metric, and a differential shift of the rails; none of these is forced by $\zeta$, and a model
+so extended could not be tested against the function. \emph{Limits}: collision times above $x=2000$ are local
+estimates; the forward flow was followed to $t=5$; the remainder in
+Proposition~\ref{prop:motion-links}(iv) is measured, not bounded; the Kerr statements, the theorem of Csordas, Smith and Varga and the result of Ki, Kim and Lee are quoted from
+memory of the cited sources (the first as restated in~\cite{COSV93}, which was read); the identification of two
+published bounds with specific pairs is ours; the zeros of the characters were taken from a public database and
+checked only for $|t|\le100$.

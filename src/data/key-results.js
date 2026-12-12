@@ -1,7 +1,7 @@
 // Content of the /key-results page. Static and import-free: this module must
 // stay light (no data bundles, no zeros table).
 //
-// The page lists what the project has found as of 7 December 2026, grouped by
+// The page lists what the project has found as of 11 December 2026, grouped by
 // the five directions of the README (KEY_RESULT_GROUPS) and ranked 1..n.
 //
 // Two sets of items, told apart by `assessed`:
@@ -30,6 +30,11 @@
 //                  tier "holds, mainly internal", rank 9 to 11: its constant is
 //                  a corollary of published results); ranks 10 and 11 moved up
 //                  by one (same record, section "7 December 2026").
+//                  On 2026-12-11, with version 5 of the nucleus paper, one item
+//                  was added (thickness-heat-time, importance 1, rank 23, last
+//                  in the tier "holds, mainly internal"); the ranks after it
+//                  moved down by one, no score of another item changed (same
+//                  record, section "11 December 2026").
 //
 // Fields per item:
 //   statement   one sentence: what holds
@@ -329,8 +334,8 @@ const RAW = [
     arbitrariness: 3,
     importance: 2,
     statement: 'The bridge objects built from ξ are, without change, the objects of one-channel resonance theory: m_a = B_a/A_a is an R-function in Wigner’s sense, S_a a collision function and τ_a = 2 Re ξ′/ξ(1/2 + a + it) a time delay.',
-    evidence: 'A 164-page paper (version 4) in which every connection is labelled theorem, identity, equivalent to RH, numerical observation, analogy or speculation, with 263 scripts and 339 result files; 44 scripts were rerun on 30 November 2026 with byte-identical output. Passivity in each of its forms is a theorem for a ≥ 1/2. For control functions with an off-line zero of displacement δ the construction is positive at a = δ + 10^(−5) and not at δ − 10^(−5).',
-    statusNote: 'A model with an exact dictionary; it is not evidence about RH. Passivity for every a > 0 is equivalent to RH by classical theorems (Hermite-Biehler, de Branges), so the dictionary restates it. A nucleus shares the function class only in the elastic one-channel idealisation: radiative capture carries 94 per cent of the width of the 6.674 eV resonance of U-238. A Schwarzschild horizon supplies only the archimedean factor, in which the nontrivial zeros cancel. No person has checked the paper. A comparison with an open SYK model, listed below, finds that statistically the system matches many weak channels and not one. A search for predictions testable in experimental data (Section 19 of the paper) found none that is specific to the model: its prime-specific numbers are in its own variable, with no map to physical units; a prime-comb template tested on Planck, ACT and SPT spectra is null, and the constants it shares with absorbing wave systems belong to a universality class.',
+    evidence: 'A 186-page paper (version 5) in which every connection is labelled theorem, identity, equivalent to RH, numerical observation, analogy or speculation, with 292 scripts and 339 result files; 44 scripts were rerun on 30 November 2026 with byte-identical output, and 11 scripts of Sections 20 and 21 on 11 December 2026, reproducing the numbers compared. Passivity in each of its forms is a theorem for a ≥ 1/2. For control functions with an off-line zero of displacement δ the construction is positive at a = δ + 10^(−5) and not at δ − 10^(−5).',
+    statusNote: 'A model with an exact dictionary; it is not evidence about RH. Passivity for every a > 0 is equivalent to RH by classical theorems (Hermite-Biehler, de Branges), so the dictionary restates it. A nucleus shares the function class only in the elastic one-channel idealisation: radiative capture carries 94 per cent of the width of the 6.674 eV resonance of U-238. A Schwarzschild horizon supplies only the archimedean factor, in which the nontrivial zeros cancel. Against a horizon: |S_a| = 1 on the real axis is the unitarity of a determinant, and in every one-channel reading with coupling b and absorption c the system absorbs, A = 1 − |ξ(1/2+c−b+it)|²/|ξ(1/2+c+b+it)|², by a law that differs from a horizon’s (a power of t in the mean, lines at the zeros, A(0) > 0); the thickness a is not a distance to a horizon (Sections 20 and 21 of the paper). No person has checked the paper. A comparison with an open SYK model, listed below, finds that statistically the system matches many weak channels and not one. A search for predictions testable in experimental data (Section 19 of the paper) found none that is specific to the model: its prime-specific numbers are in its own variable, with no map to physical units; a prime-comb template tested on Planck, ACT and SPT spectra is null, and the constants it shares with absorbing wave systems belong to a universality class.',
     links: [
       { to: '/hamiltonian', label: 'Hamiltonian' },
       { to: '/twin-ladder', label: 'Twin-ladder explorer' },
@@ -340,7 +345,7 @@ const RAW = [
     ],
     repo: [
       { path: 'papers/nucleus-horizon/README.md', label: 'Paper: status, checks, limits' },
-      { path: 'papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf', label: 'Paper, version 4 (164 pages)' },
+      { path: 'papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf', label: 'Paper, version 5 (186 pages)' },
       { path: 'papers/nucleus-horizon/scripts/README.md', label: 'Scripts and their outputs' },
     ],
   },
@@ -363,7 +368,7 @@ const RAW = [
       { href: './observatory/?view=twinLadder', label: 'Observatory: rails and bridge' },
     ],
     repo: [
-      { path: 'papers/nucleus-horizon/From_Nucleus_To_Horizon.pdf', label: 'Section 14 of the paper (28 pages)' },
+      { path: 'papers/nucleus-horizon/From_Nucleus_To_Horizon.pdf', label: 'Section 14 of the paper (30 pages)' },
       { path: 'papers/nucleus-horizon/sec_p_real_data.tex', label: 'Section 19: constants, literature, tests on data' },
       { path: 'papers/nucleus-horizon/sec_k_path.tex', label: 'Source of the section' },
     ],
@@ -594,7 +599,7 @@ const RAW = [
       { href: './observatory/?view=blackHole', label: 'Observatory: horizon workbench' },
     ],
     repo: [
-      { path: 'papers/nucleus-horizon/From_Nucleus_To_Horizon.pdf', label: 'Section 14 of the paper (28 pages)' },
+      { path: 'papers/nucleus-horizon/From_Nucleus_To_Horizon.pdf', label: 'Section 14 of the paper (30 pages)' },
     ],
   },
   {
@@ -662,16 +667,40 @@ const RAW = [
     statusNote: 'Produced by an AI system with no referee pass. The store files of the runs and the intermediate arrays behind two tables are not in the repository. For κ ≥ 0.6 the delay variance of the two-rail system is below the limit by the factors 0.93, 0.89, 0.79, 0.61 at κ = 0.6, 1, 2, 4: the zeros are more rigid at long range than a spectrum of the unitary class. The comparison bears on the analogy, not on RH, and makes no statement about real black holes.',
     repo: [
       { path: 'papers/nucleus-horizon/sec_o_syk_open.tex', label: 'Section 18 of the paper (source)' },
-      { path: 'papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf', label: 'Paper, version 4 (164 pages)' },
+      { path: 'papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf', label: 'Paper, version 5 (186 pages)' },
       { path: 'papers/nucleus-horizon/scripts/README.md', label: 'Scripts, seeds and what is stored' },
       { path: 'papers/nucleus-horizon/data/sec_o_syk_open/tables.md', label: 'Full tables of the study' },
+    ],
+  },
+  {
+    id: 'thickness-heat-time',
+    group: 'understanding',
+    title: 'Bridge thickness as a heat time: t = 2a², with an exact formula joining the two-rail model to the de Bruijn-Newman flow',
+    rank: 23,
+    tier: 'holds, mainly internal',
+    status: 'notes',
+    assessed: 'december',
+    verification: 'proved in the paper; checked numerically at five points; the script was not re-run',
+    novelty: 'known in a different form',
+    arbitrariness: 2,
+    importance: 1,
+    statement: 'For heat time t > 0, H_t(2T) = (4√(πt))^(−1) ∫_0^∞ A_a(T) e^(−a²/t) da, where A_a(T) = Re ξ(1/2 + a + iT) is the even rail at thickness a; the levels of the model at thickness a follow the zeros under the flow at t = 2a² up to a remainder of order a⁴.',
+    evidence: 'Proposition 21.1 of the nucleus paper, with a short proof: the kernel of A_a is cosh(2au)Φ(u), that of H_t is e^(tu²)Φ(u), and the Gaussian integral of cosh gives the formula. Checked at five points to 2·10^(−14). For the first 640 levels the root-mean-square difference between t_n(a) and the heat-flow position at t = 2a² is 2.1·10^(−7) at a = 0.02 and 4.5·10^(−3) at a = 1/4. The displacement bounds of the two families coincide at t = 2a².',
+    statusNote: 'The formula is the classical Gaussian representation of H_t (de Bruijn; Polymath15) written with the rail of the model, so the content is a restatement in the project’s vocabulary. The a⁴ remainder is measured, not bounded, and is not uniform in height (coefficient 0.70 for levels 20 to 150, 1.60 for levels 400 to 640). The thickness is a parameter and not a time: nothing moves in the model, and the relation gives no information on the zeros. The same section finds that the thickness is not a distance to a horizon: three temperature-like quantities demand three different distances.',
+    links: [
+      { to: '/debruijn-departure', label: 'De Bruijn departure' },
+    ],
+    repo: [
+      { path: 'papers/nucleus-horizon/sec_r_motion.tex', label: 'Section 21 of the paper (source)' },
+      { path: 'papers/nucleus-horizon/nucleus-horizon-twin-ladder.pdf', label: 'Paper, version 5 (186 pages)' },
+      { path: 'papers/nucleus-horizon/scripts/sec_r_motion/t08_thickness.py', label: 'Script of the check' },
     ],
   },
   {
     id: 'route-i-ln2',
     group: 'alternative',
     title: 'Route I: one step of the archimedean argument is not available past ln 2',
-    rank: 23,
+    rank: 24,
     tier: 'weakened',
     status: 'obstruction',
     assessed: 'stress-test',
@@ -695,7 +724,7 @@ const RAW = [
     id: 'pole-riesz',
     group: 'independent',
     title: 'Riesz-type truncations of zeta have zeros off the critical line',
-    rank: 24,
+    rank: 25,
     tier: 'weakened',
     status: 'interval',
     assessed: 'stress-test',
@@ -716,7 +745,7 @@ const RAW = [
     id: 'y-transfer-01758',
     group: 'alternative',
     title: 'Candidate Λ ≤ 0.1758354 (y-transfer with an excision budget)',
-    rank: 25,
+    rank: 26,
     tier: 'weakened',
     status: 'candidate',
     assessed: 'stress-test',
@@ -738,7 +767,7 @@ const RAW = [
     id: 'pick-hankel',
     group: 'alternative',
     title: 'Pick positivity for K ≤ 12 and the anchor Hankel-pair rule',
-    rank: 26,
+    rank: 27,
     tier: 'weakened',
     status: 'interval',
     assessed: 'stress-test',
@@ -760,7 +789,7 @@ const RAW = [
     id: 'twistor',
     group: 'understanding',
     title: 'Twistor pages (illustration) and a bound for a truncated Hankel operator',
-    rank: 27,
+    rank: 28,
     tier: 'weakened',
     status: 'interval',
     assessed: 'stress-test',
@@ -784,7 +813,7 @@ const RAW = [
     id: 'obstruction-map',
     group: 'alternative',
     title: 'Obstruction map',
-    rank: 28,
+    rank: 29,
     tier: 'weakened',
     status: 'obstruction',
     assessed: 'stress-test',
@@ -812,7 +841,7 @@ const RAW = [
     id: 'lambda-0116',
     group: 'alternative',
     title: 'Λ ≤ 0.116091, conditional',
-    rank: 29,
+    rank: 30,
     tier: 'weakened',
     status: 'conditional',
     assessed: 'stress-test',
@@ -836,7 +865,7 @@ const RAW = [
     id: 't3-zero-free-strip',
     group: 'alternative',
     title: 'Twin-ladder T3 is a zero-free strip statement',
-    rank: 30,
+    rank: 31,
     tier: 'weakened',
     status: 'notes',
     assessed: 'stress-test',
@@ -859,7 +888,7 @@ const RAW = [
     id: 'gaussian-proxy',
     group: 'understanding',
     title: 'Gaussian convolution of H_0 is the de Bruijn flow at negative time',
-    rank: 31,
+    rank: 32,
     tier: 'weakened',
     status: 'numerical',
     assessed: 'stress-test',
@@ -869,7 +898,7 @@ const RAW = [
     importance: 1,
     statement: 'Gaussian convolution of H_0 with variance 2τ equals the de Bruijn function H_{−τ}.',
     evidence: 'Classical identity (the Polymath15 heat-kernel formula at t < 0); the proxy counts and merger times are numerical.',
-    statusNote: 'The identity is classical; the proxy counts and merger times are numerical. "Exact" applies to convolution of H_0, not to the implemented Z-based proxy. The merger is a property of the flow, not a numerical artifact. The record module’s headline merger time −1.8837 differs from the computed −1.877909 by 0.0058.',
+    statusNote: 'The identity is classical; the proxy counts and merger times are numerical. "Exact" applies to convolution of H_0, not to the implemented Z-based proxy. The merger is a property of the flow, not a numerical artifact. The record module’s headline merger time was −1.8837, from a double-precision run; it was corrected on 11 December 2026 to −1.877909.',
     detail: 'Gaussian convolution of H_0 with variance 2τ equals the de Bruijn function H_{−τ}. This is the Polymath15 heat-kernel formula (section 4) read at t < 0. The proxy implemented on the site averages the Riemann-Siegel Z function, not Ξ; its real zeros correspond one-to-one with those of the exact flow, shifted by about 1.45 τ in γ in the tested range. First pair merger: t = −1.877909 for the exact flow and −1.8766 for the proxy. Window counts of the proxy match the exact flow only when no shifted zero crosses a window edge: on γ in [10, 52] they agree at every τ tested, and on [10, 80] the proxy gives 7, 7, 5 against the exact 6, 6, 4 at τ = 2, 3, 5. Monotonicity of a window count (de Bruijn, Theorem 13, with a jet lemma) needs the hypothesis that no zero crosses the window ends.',
     links: [
       { to: '/viz-imp34825-winding-count-ladder', label: 'Exact de Bruijn winding count ladder' },
@@ -880,7 +909,7 @@ const RAW = [
     id: 'flow-blindness',
     group: 'alternative',
     title: 'Flow-blindness no-go',
-    rank: 32,
+    rank: 33,
     tier: 'weakened',
     status: 'notes',
     assessed: 'stress-test',
@@ -904,7 +933,7 @@ const RAW = [
     id: 'pr48-weil',
     group: 'alternative',
     title: 'The PR-48 residual quantity is the Weil explicit-formula form on one-sided tests',
-    rank: 33,
+    rank: 34,
     tier: 'weakened',
     status: 'notes',
     assessed: 'stress-test',
@@ -926,7 +955,7 @@ const RAW = [
     id: 'anti-bridge-square',
     group: 'alternative',
     title: 'Anti-bridge reflection and the bridge energy as a square',
-    rank: 34,
+    rank: 35,
     tier: 'weakened',
     status: 'obstruction',
     assessed: 'stress-test',
@@ -952,7 +981,7 @@ const RAW = [
     id: 'bridge-shear',
     group: 'alternative',
     title: 'Bridge shear and bridge energy',
-    rank: 35,
+    rank: 36,
     tier: 'weakened',
     status: 'notes',
     assessed: 'stress-test',
@@ -981,7 +1010,7 @@ const RAW = [
     id: 'pt-floor',
     group: 'alternative',
     title: 'What binds Λ ≤ 0.2',
-    rank: 36,
+    rank: 37,
     tier: 'weakened',
     status: 'numerical',
     assessed: 'stress-test',
@@ -1002,7 +1031,7 @@ const RAW = [
     id: 'observatory-surfaces',
     group: 'understanding',
     title: 'Zeta on the torus, the sphere and the Klein surface',
-    rank: 37,
+    rank: 38,
     tier: 'weakened',
     status: 'visualisation',
     assessed: 'stress-test',
@@ -1028,7 +1057,7 @@ const RAW = [
     id: 'catalan-ladder',
     group: 'independent',
     title: 'Catalan signed ladder: two integral identities',
-    rank: 38,
+    rank: 39,
     tier: 'not established',
     status: 'withdrawn',
     assessed: 'stress-test',
@@ -1049,7 +1078,7 @@ const RAW = [
     id: 'hidden-square',
     group: 'alternative',
     title: 'Hidden-square program and the statement ‖V‖ ≤ 1',
-    rank: 39,
+    rank: 40,
     tier: 'not established',
     status: 'withdrawn',
     assessed: 'stress-test',

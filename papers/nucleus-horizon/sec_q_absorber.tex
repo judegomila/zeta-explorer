@@ -1,0 +1,240 @@
+% =====================================================================
+% The horizon as an absorber (added 11 December 2026 from the study of 8 December 2026,
+% a working note of the author, not published). Corrects the verdict of Section~\ref{sec:hawking-q2}.
+% =====================================================================
+\section{The horizon as an absorber: Kirchhoff's law, greybody factors, and echoes within the model}\label{sec:absorber}
+
+Section~\ref{sec:hawking-q2} concluded in versions 3 and 4 of this paper that the model is lossless where a
+horizon absorbs. That verdict was written before the bridge thickness was read as uniform absorption
+(Section~\ref{sec:sykopen-reading}), and it compared the determinant $S_a$ with a one-mode transmission. This
+section computes the absorption of the two-rail system, sets it beside the greybody factors of a Schwarzschild
+hole, and states the corrected verdict (Section~\ref{sec:abs-q2}); the passages that carried the earlier
+verdict are changed accordingly. It then treats the reflected part (echoes), the membrane, and the Klein
+surface of the author's Observatory with its puncture. Nothing below is evidence for or against RH, and
+nothing is a statement about real black holes beyond the established physics quoted. The zeta computations
+use zeros below height $10^6$, where all zeros are verified to be on the line, or ball arithmetic. Notation:
+$b$ is a thickness used as the coupling of the levels to a channel, $c$ an absorption (a shift of the line on
+which the lossless function is read), $s_{1,2}=\tfrac12+c\mp b+\ii t$; on the diagonal $b=c=a$.
+
+\noindent\textbf{Answer.} \IDN/\ANA\ $|S_a|=1$ on the real axis is the unitarity of a determinant over all
+channels. The two-rail system at positive thickness absorbs in every one-channel reading, with the
+absorption~\eqref{eq:abs-A}. Its absorption differs from that of a horizon in the law of its mean, in its lines
+at the zeros, in the fate of the absorbed flux, and in being non-zero at zero frequency. ``A black hole is the
+strong-overlap limit of the model'' is an analogy that holds for one property only, the absence of resolved
+lines. No information on the zeros is obtained.
+
+\subsection{The absorption}\label{sec:abs-formula}
+
+\CLA\ The number of particles emitted by a black hole in a mode is the thermal factor times the absorption
+probability $\Gamma_l(\omega)$ of the hole for that mode~\cite{Hawking75,Page76}: Kirchhoff's law. For
+external observers the horizon is a dissipative membrane of surface resistivity $4\pi=377~\Omega$, shear
+viscosity $1/16\pi$ and bulk viscosity $-1/16\pi$~\cite{Damour78,ThornePriceMacdonald} (numbers from secondary
+sources; the primary papers were not opened).
+
+A one-channel reading of the two-rail system needs two numbers: the thickness $b$ of the lossless function
+(the coupling of the levels to the channel) and the absorption $c$ (the shift of the line).
+\IDN\ With $s_{1,2}=\tfrac12+c\mp b+\ii t$,
+\begin{equation}\label{eq:abs-A}
+A_{b,c}(t):=1-|S_b(t+\ii c)|^2=1-\frac{|\xi(s_1)|^2}{|\xi(s_2)|^2}
+=1-\exp\Bigl(-\int_{c-b}^{c+b}\tau_u(t)\,\dd u\Bigr),\qquad A_{b,c}=A_{c,b},
+\end{equation}
+(checked to $10^{-40}$ at four points; the exponential form, a Beer--Lambert law in the thickness, by
+quadrature to $5\times10^{-41}$). By~\eqref{eq:flux}, $A_{b,c}(t)=4\pi c\,K_b(z,z)/|E_b(z)|^2$ at $z=t+\ii c$.
+For zeros on the line $|S_b(t+\ii c)|^2=\prod_n\frac{(t-g_n)^2+(c-b)^2}{(t-g_n)^2+(c+b)^2}$: each zero is a line
+of half-width $b+c$. $0<A_{b,c}\le1$ is \THM\ for $\max(b,c)\ge\tfrac12$ (Theorem~\ref{thm:B}); for all
+$b,c>0$ it is (S), \EQV, and is not asserted here beyond the heights computed, where it follows from the known
+location of the zeros. On the diagonal $c=b=a$ (absorption equal to coupling)
+\begin{equation}\label{eq:abs-diag}
+A_{a,a}(t)=1-\frac{|\xi(\tfrac12+\ii t)|^2}{|\xi(\tfrac12+2a+\ii t)|^2},\qquad A_{a,a}(g_n)=1\ \text{at every zero on the line}
+\end{equation}
+\IDN: every resonance is critically coupled (Figure~\ref{fig:abs-absorption}; $A_{a,a}$ is written with two indices to keep it apart from the
+even rail $A_a$). As $a\to0$ the system is transparent except for lines of
+half-width $2a$; as $a\to\infty$, $A_{a,a}\to1$ at fixed $t$. $A_{a,a}(0)=1-\xi(\tfrac12)^2/\xi(\tfrac12+2a)^2=0.0115$,
+$0.0451$, $0.168$ at $a=\tfrac14,\tfrac12,1$: the absorption does not vanish at zero frequency.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{abs_fig1_absorption.png}
+\caption{Absorption of the two-rail system in a one-channel reading~\eqref{eq:abs-A}. Top: the diagonal
+$c=b=a$, with complete absorption at every zero (dotted). Bottom: absorption larger than coupling; dashed: the
+optical value $1-(t/2\pi)^{-2b}$. \IDN\ for the formula; the curves lie in the range of verified zeros.}
+\label{fig:abs-absorption}
+\end{figure}
+
+\paragraph{Mean and ripple.} With $X=|\zeta(s_1)/\zeta(s_2)|^2$, $1-A_{b,c}=(t/2\pi)^{-2b}X\,(1+O(t^{-2}))$ \IDN.
+For $c>b$, \THM\ (absolutely convergent for $c-b>\tfrac12$; classical mean-value theorem for $c-b>0$,
+$c+b>\tfrac12$, quoted from memory):
+\begin{equation}\label{eq:abs-mean}
+\langle A_{b,c}\rangle=1-M(b,c)\Bigl(\frac t{2\pi}\Bigr)^{-2b},\qquad
+M(b,c)=\prod_p\Bigl[1+\frac{(1-p^{-2b})^2}{p^{1+2(c-b)}-1}\Bigr].
+\end{equation}
+\NUM: $M=1.04393$ for $(b,c)=(\tfrac14,1)$; measured $1.0438$, $1.0438$, $1.0441$, $1.0443$ at $t=10^3$, $10^4$,
+$10^5$, $5\times10^5$; root mean square of $X$ $0.3195$ to $0.3198$ against $0.31954$ from the fourth-moment
+product. The optical value $T=1-(t/2\pi)^{-2b}$ of Section~\ref{sec:optical} is this mean without the
+constant $M$. On the diagonal, \EST\ (twisted second moment; consistent with the ratios conjecture, not a
+theorem),
+\begin{equation}\label{eq:abs-diagmean}
+\begin{aligned}
+\langle1-A_{a,a}\rangle&=\Bigl(\frac t{2\pi}\Bigr)^{-2a}G_0(a)\Bigl[\log\frac t{2\pi}+2\gE+g_1(a)\Bigr],\\
+G_0&=\prod_p\bigl(1-2p^{-1-2a}+p^{-1-4a}\bigr),\qquad g_1=\sum_p\frac{2\log p\;p^{-1-2a}}{1-2p^{-1-2a}+p^{-1-4a}},
+\end{aligned}
+\end{equation}
+\NUM: for $a=\tfrac14$ ($G_0=0.23125$, $g_1=3.2477$) the bracketed mean is $2.3391$, $2.7632$, $3.2594$,
+$3.6305$ against $2.3402$, $2.7640$, $3.2599$, $3.6285$ at the four heights, with no fitted number. The
+ripple of the absorption is $\e^{-2\pi\kappa_b}$ times the root mean square of $X$, with
+$\kappa_b=(b/\pi)\log(t/2\pi)$ the overlap~\eqref{eq:kappa}: $0.042$, $1.2\times10^{-3}$, $3.8\times10^{-6}$,
+$2.0\times10^{-11}$ at $\kappa_b=0.2$, $1$, $2$, $4$ ($c=b+\tfrac12$, $t\approx10^5$) \NUM. The ripple of the
+time delay falls only as $1/\kappa$~\eqref{eq:tau-fluct}. The reflected part $1-A$ stays fully modulated by
+$X$ at every overlap.
+
+\subsection{Emission by Kirchhoff's law}\label{sec:abs-emission}
+
+\ANA\ (a definition: the model has no state and no bath; Kirchhoff's law is applied to a function.)
+$E(t)=A_{b,c}(t)\,/(\e^{t/T}-1)$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \emph{No natural temperature.} The limiting value $\beta=1$ of the prime gas weights $\log n$, which in
+the scattering picture is a delay; the dilation value $2\pi$ (temperature $1/2\pi$ in boost units) weights
+the frequency $t$. They scale oppositely under a change of unit and do not coincide. In
+$\beta^{-s}\Gamma(s)\zeta(s)$ the pole at $s=1$ is the Rayleigh--Jeans term, present at every temperature. At
+$T=1/2\pi$ and $T=1$ the Planck factor at the first zero is $2.7\times10^{-39}$ and $7.3\times10^{-7}$: the
+emission would show no zero.
+\item \emph{Mellin transform.} \IDN\ (elementary; 30 digits.) For the optical absorber $1-(t/2\pi)^{-2b}$ and
+$n_\beta(t)=1/(\e^{\beta t}-1)$,
+$\int_0^\infty t^{s-1}A\,n_\beta\,\dd t=\beta^{-s}\Gamma(s)\zeta(s)-(2\pi)^{2b}\beta^{2b-s}\Gamma(s-2b)\zeta(s-2b)$:
+the absorption subtracts a copy shifted by $2b$. With the arithmetic factor ($c-b>\tfrac12$,
+$a_n=\prod_{p\mid n}(1-p^{-2b})$) the second term becomes
+$(2\pi)^{2b}\beta^{2b-s}\Gamma(s-2b)\sum_{m,n}a_ma_n(mn)^{-\re s_1}\zeta_{\rm H}\bigl(s-2b,1-\ii\log(n/m)/\beta\bigr)$
+with the Hurwitz zeta function. No closed product of zeta values exists in the forms examined.
+\item \emph{Total power.} \NUM\ The emissivity relative to a black body rises from $A(0)$ at low $T$ to
+$1-M(b,c)(2\pi)^{2b}\Gamma(k+1-2b)\zeta(k+1-2b)T^{-2b}/\Gamma(k+1)\zeta(k+1)$ at high $T$ (weight $t^k$):
+$0.0115$, $0.069$, $0.274$, $0.540$ at $T=1/2\pi$, $5$, $20$, $100$ for $a=\tfrac14$, $k=1$.
+\end{enumerate}
+
+\subsection{Greybody factors}\label{sec:abs-grey}
+
+\CLA\ (computed; Regge--Wheeler equation, spins $0,1,2$, $l\le8$, far-field tail corrected.) Hawking powers in
+units $\hbar c^6/G^2M^2$: $7.440\times10^{-5}$, $3.364\times10^{-5}$, $3.837\times10^{-6}$ for the scalar,
+photons and gravitons (published: $7.44\times10^{-5}$~\cite{TaylorChambersHiscock98}, $3.37\times10^{-5}$,
+$3.84\times10^{-6}$~\cite{Page76}); scalar cross-section $1.034\times16\pi M^2$ at $M\omega=0.005$ (the limit
+$16\pi M^2$, the horizon area, is not yet reached there) and within $0.7\,\%$ of Sanchez's
+formula~\cite{Sanchez78} about $27\pi M^2$ for $M\omega>0.5$. Each mode is one smooth step ($10$ to $90\,\%$
+between $M\omega=0.060$ and $0.197$ for $s=l=0$) with $1-\Gamma_l$ exponentially small above it and no resonant
+structure (Figure~\ref{fig:abs-grey}; the values of Table~\ref{tab:hawking-grey} are unchanged to the digits
+shown; $1-\Gamma_l$ is reliable to about $10^{-6}$).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{abs_fig3_greybody.png}
+\caption{Left: greybody factors of a Schwarzschild hole, one smooth step per mode. Middle: $1-\Gamma_l$, an
+exponential approach to 1. Right: the mean reflected fraction $(t/2\pi)^{-2b}$ of the model, a power law.
+\CLA\ (computed here); \IDN\ for the model curve.}
+\label{fig:abs-grey}
+\end{figure}
+
+\ANA\ ``A black hole is the limit $\kappa\to\infty$ of the model'' holds for one property, complete absorption
+without resolved lines. It breaks in the law of the mean (a power of $t$ against one exponential step per
+$l$), in the absence of angular momentum, barrier and mass, at low frequency ($A(0)>0$), in the reflected
+part (fully modulated by $X$), and in the fate of the flux (other channels of a determinant; no interior).
+
+\subsection{Echoes}\label{sec:abs-echo}
+
+\IDN\ (Euler product; $c-b>\tfrac12$; $G$ the gamma part of $\xi$.) With $r_p=p^{-(1/2+c-b)}$,
+\begin{equation}\label{eq:abs-cavity}
+S_b(t+\ii c)=\frac{G(\bar s_1)}{G(\bar s_2)}\prod_p\frac{1-p^{-2b}r_p\e^{\ii t\log p}}{1-r_p\e^{\ii t\log p}},
+\end{equation}
+one cavity per prime with round-trip delay $\log p$ and round-trip amplitude $r_p$; the gamma ratio is
+$(t/2\pi)^{-b}\e^{\ii\pi b/2}$ up to $O(1/t)$ and is not dispersive. The response to a pulse has echoes at the
+delays $\log n$ for every integer $n\ge2$, of relative amplitude $n^{-(1/2+c-b)}\prod_{p\mid n}(1-p^{-2b})$.
+\NUM: $0.1228$, $0.1069$, $0.0515$, $0.0739$, $0.0131$ measured at $n=2,\dots,6$ against $0.1232$, $0.1071$,
+$0.0518$, $0.0739$, $0.0132$ for $(b,c)=(\tfrac14,1)$, $t\in[10^4,1.3\times10^4]$
+(Figure~\ref{fig:abs-echo}); the lines are also seen for $c=b$, inside the strip, where the series does not
+converge (windowed spectra at this height; not a theorem). The time delay has lines at prime powers only
+\eqref{eq:tau-fluct}; the reflected power has lines at $\log(m/n)$ for all pairs.
+
+\ANA\ with the echoes proposed for an exotic compact object~\cite{CardosoFranzinPani16,CardosoPani19}: one
+cavity between a reflecting surface and the light-ring barrier, with equally spaced echoes; here one cavity per
+prime, with incommensurate delays. \SPEC\ as a statement about gravitational waves: the delays $\log n$ are
+pure numbers with no conversion to seconds, the amplitudes have two free parameters, no derivation of a prime
+cavity from any model of a compact object exists, and the published searches for echoes are
+null~\cite{LVKechoes21} (a claim at $2.5$ standard deviations~\cite{AbediDykaarAfshordi17} was not confirmed;
+published limits on the echo amplitude are $0.1$ to $0.75$ of the merger--ringdown signal~\cite{Miani23}). It
+is the prime comb of Section~\ref{sec:realdata} in another observable. No search was run and none is proposed.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{abs_fig5_echo.png}
+\caption{Fourier transforms over $t\in[10^4,1.3\times10^4]$ against the delay $u$. Top: the reflection
+$S_b(t+\ii c)$, lines at $\log n$ for all $n$. Middle: the time delay, lines at prime powers. Bottom: the
+reflected power, lines at $\log(m/n)$. \IDN\ within the model for $c-b>\tfrac12$; \NUM\ otherwise.}
+\label{fig:abs-echo}
+\end{figure}
+
+\subsection{The membrane and the fluid}\label{sec:abs-membrane}
+
+\IDN/\ANA\ The matched condition $S=0$, $m=\ii$, holds at $t=g_n$ on the diagonal and in the limit
+$\im z\to\infty$; on average $|\langle S_b\rangle|=(t/2\pi)^{-b}$ and the one-channel coupling stays below
+1~\eqref{eq:sykopen-map}. A horizon is matched at all frequencies by a universal resistivity. \NOC\ for the
+viscosities and for $\eta/s$. The absorption corresponds to the radiative width of the nucleus (dictionary
+row 75), not to a property of nuclear matter. On the black-hole side the quantity that is stable under small
+perturbations is the greybody factor and not the quasi-normal spectrum~\cite{RosatoDestounisPani24}; its
+counterpart in the model is $A_{b,c}$.
+
+\subsection{Verdict of Section~\ref{sec:hawking-q2}, corrected}\label{sec:abs-q2}
+
+The earlier answer compared the determinant $S_a$ with a one-mode transmission. Corrected: both systems
+absorb. $|S_a|=1$ on the real axis is the unitarity of a determinant; the two-rail system at thickness $a$
+absorbs in every one-channel reading~\eqref{eq:abs-A} (\IDN\ for the formula; \THM\ for $\max(b,c)\ge\tfrac12$).
+It differs from a horizon exterior in (1) the law of the mean absorption (a power of $t$, with no angular
+momentum, barrier or mass scale, against one exponential step per mode), (2) resolved lines at the zeros at
+small overlap and a fully modulated reflected part at every overlap, (3) the fate of the absorbed flux (the
+other channels of a unitary determinant; the model has no interior), (4) a non-zero absorption at zero
+frequency. ``A black hole is the strong-overlap limit'' is an \ANA\ that holds only for the absence of resolved
+lines. Item (iii) of Section~\ref{sec:hawking-q2} (unitarity of $S_a$ as a formal analogue of an assumed
+unitary evaporation) stands. No information on the zeros passes in either direction.
+
+\subsection{The Klein surface, its puncture, and Hawking points}\label{sec:abs-klein}
+
+In the author's Observatory the $s$-plane is mounted on an elliptic curve; the free antiholomorphic involution
+that composes the reflection $s\to1-\bar s$ with the exchange of the two sheets gives a Klein bottle, on which
+$\xi$ is drawn; the two points over $s=\infty$ become one puncture, where $\xi$ has an essential singularity.
+Four statements were examined.
+
+(a) \IDN\ On the seam, $S_{\rm even}(E)=G(s)/\overline{G(s)}$, $s=\tfrac12+\ii E$ (checked to $6\times10^{-42}$),
+and near the puncture $\log\xi(s)=\tfrac s2\log\tfrac s{2\pi}-\tfrac s2+\tfrac32\log s+\tfrac12\log\pi+\log\zeta(s)+O(1/s)$.
+The dilation S-matrix of Section~\ref{sec:horizon} is twice the phase of the gamma part of $\xi$ along the
+seam; the puncture carries the growth of the same factor in all directions. \ANA\ as a statement of place
+(``the horizon data sit at the puncture''): the phase has no limit at the puncture, $S_{\rm even}$ is defined
+at every point of the seam, and the zeros cancel in it~\eqref{eq:ratio}.
+
+(b) \ANA\ The Klein involution and the antipodal identification of the two exteriors of the Kruskal extension
+(the $\mathbb{RP}^3$ geon~\cite{LoukoMarolf98}; the construction is attributed to Misner and
+Wheeler~\cite{MisnerWheeler57}, from memory; 't~Hooft's antipodal identification~\cite{tHooft16}) are both a
+reflection composed with a fixed-point-free flip. Where it breaks: the geon involution is an isometry of a
+spacetime and acts on fields with a state; its consequences are statements on thermality (on the geon the
+vacuum contains correlated pairs of exterior modes and looks thermal at the Hawking temperature only to
+restricted observers~\cite{LoukoMarolf98}). The Klein involution acts on the plane of a spectral parameter,
+with no state. The $\mathbb{RP}^3$ geon is orientable (as $\mathbb{RP}^3$ is; from memory); the Klein bottle is
+not. 't~Hooft's map also reverses time (from memory); the Klein involution keeps $t$. The freeness of the Klein
+involution comes from a sheet of an auxiliary curve chosen for display, not from a sphere of directions.
+
+(c) \NOC\ The conical singularity of a Euclidean horizon is removed by one choice of period, which fixes the
+temperature~\cite{GibbonsHawking77} (from memory); the puncture is an essential singularity, no real parameter
+removes it, and no condition of this kind exists. The Gaussian weight used to draw the surface near the
+puncture is a display choice. The periodicity that is exact is the one already in
+Section~\ref{sec:hawking-q1}: the unit spacing of the poles of the gamma function.
+
+(d) \NOC\ The Hawking points of conformal cyclic cosmology~\cite{AnMeissnerNurowskiPenrose} (a disputed
+claim~\cite{JowScott}) share with the puncture only the picture of infinity drawn as a point.
+
+\subsection{Limits and falsifiers}\label{sec:abs-limits}
+
+The one-parameter absorption $A_{a,a}$ is a slice of a two-parameter family; the results that do not depend on
+the slice are $A<1$ off the zeros, the mean $1-(t/2\pi)^{-2b}\times O(1)$ and the ripple $\e^{-2\pi\kappa}$.
+Kirchhoff's law is applied to a function, not to a physical system. \eqref{eq:abs-diagmean} is an estimate.
+The mean-value formula~\eqref{eq:abs-mean} was not tested for $c+b\le\tfrac12$. $1-\Gamma_l$ is reliable to
+$10^{-6}$. The statements on the $\mathbb{RP}^3$ geon, on 't~Hooft's map and on the Euclidean period are from
+memory of the literature where so marked; the papers of the LIGO--Virgo--KAGRA collaborations give no limit on
+an echo amplitude. The numbers of this section are those of the study of 8 December 2026; the identity checks, the constants
+$A_{a,a}(0)$, $M$, $G_0$, $g_1$ and the echo amplitudes were reproduced on 11 December 2026 by running the
+scripts again, the other numbers were not recomputed. \emph{Falsifiers}: a window in which the mean of $X$ differs from $M(b,c)$ by more
+than its block error for $c-b>\tfrac12$; a line of the reflection spectrum at a delay that is not $\log n$.

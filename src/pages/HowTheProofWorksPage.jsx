@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { EditorialHeader, InlineMath, BlockMath } from '../components/editorial/PostLayout.jsx';
 import ConceptTerm from '../components/ConceptTerm.jsx';
 import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
+import { SecondClaimedRouteNote } from '../components/ProgramStatus.jsx';
 import {
   HalfPlaneDiagram,
   PrimeWeightsDiagram,
@@ -209,6 +210,11 @@ export default function HowTheProofWorksPage() {
             Hypothesis; it was issued before <code>grh-lean</code> existed and says nothing about it. The README
             of <code>grh-lean</code> says: “The proof has passed machine checks only ... No mathematician has read
             it through, and no paper comes with it”.
+          </p>
+          <SecondClaimedRouteNote />
+          <p>
+            The entry above concerns a different argument from the one this page describes. This page follows
+            <code>grh-lean</code> only; no step of the December 2026 preprint is described or used here.
           </p>
           <Fig caption="The region of the final statement. For every Dirichlet character χ, the declaration grh states L(s, χ) ≠ 0 at every point of the shaded half-plane, the point s = 1 excepted when χ is trivial.">
             <HalfPlaneDiagram />

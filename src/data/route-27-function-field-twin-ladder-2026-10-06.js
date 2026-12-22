@@ -91,6 +91,21 @@ export const ROUTE_27 = Object.freeze({
     O1: 'S_0 = number of zeros is infinite: archimedean term as a regularised self-intersection of the diagonal (HEURISTIC)',
     O3: 'no product Spec Z × Spec Z carrying a Hodge index theorem — the Approach III blocker (HEURISTIC; matches routes-j)',
   }),
+  // Status note of 2026-12-22 on the entry 'Stepanov derivative trick' in qObstructions.doesNot (item O4 of
+  // formalization/paper/function-field-twin-ladder.md). A later third-party claim; the entry is kept.
+  statusNote2026_12_22: Object.freeze({
+    date: '2026-12-22',
+    about: 'qObstructions.doesNot: Stepanov derivative trick (O4)',
+    note: 'The preprint “The extended Riemann hypothesis for Dedekind zeta functions” (public repository openai/math; edition of 11 December 2026) '
+      + 'states that its model is Stepanov’s method in Bombieri’s form and claims an argument over number fields in which each prime is counted with high multiplicity, '
+      + 'with a tensor in place of a single determinant. The entry O4 records that no characteristic-0 analogue of the derivative trick was known to this route; '
+      + 'it is not an impossibility statement, so the claim does not contradict it. The entry is kept as written.',
+    status: 'claimed in a model-produced preprint (OpenAI, December 2026); Lean Comparator statements exist (statement files read; the Lean proofs were not built by us); unrefereed; not checked by us',
+    links: Object.freeze([
+      'https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf',
+      'https://github.com/openai/math/blob/main/lean/docs/384.md',
+    ]),
+  }),
   refereeKilled: Object.freeze([
     'max|α| ≤ q^0.8 hypothesis for d > 60 (false: 0.8926 / 0.9767); conclusion repaired with the true bound',
     'ghost constants as functions of g only (they depend on the on-circle angles)',
@@ -187,6 +202,17 @@ export const ROUTE_27_ASSERTIONS = Object.freeze([
     holds: () => /Nothing is claimed for ζ/.test(R.verdict) && /PT Lambda <= 0\.2 stands/.test(R.verdict) && /NO QED/.test(R.verdict)
       && /Spec Z × Spec Z/.test(R.qObstructions.O3) && R.status === 'done',
     why: 'Route is done as a map; no claim about ζ; the lift is blocked at O3; no QED.',
+  },
+  {
+    id: 'r27-december-2026-status-note',
+    holds: () => {
+      const N = R.statusNote2026_12_22;
+      return R.qObstructions.doesNot.includes('Stepanov derivative trick')
+        && /^claimed in a model-produced preprint \(OpenAI, December 2026\)/.test(N.status) && /unrefereed; not checked by us$/.test(N.status)
+        && /not an impossibility statement/.test(N.note) && /kept as written/.test(N.note)
+        && N.links.every((u) => u.startsWith('https://github.com/openai/math/blob/main/'));
+    },
+    why: 'The O4 entry is kept; the December 2026 preprint is recorded as a claim (unrefereed, not checked here), not as a contradiction of the entry.',
   },
 ]);
 

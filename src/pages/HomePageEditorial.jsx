@@ -7,7 +7,7 @@ import { ZETAEXPLORER_NO_GOS } from '../data/rh-no-go-theorems.js';
 import { FULL_ROUTE_MAP } from '../data/full-route-map-2026-06-19.js';
 import { RESULTS_COUNT } from '../data/graded-results.js';
 import { PROGRAM_STATUS_AS_OF, LAMBDA_BOUNDS_LABEL, RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
-import { LambdaAfterProofNote } from '../components/ProgramStatus.jsx';
+import { LambdaAfterProofNote, SecondClaimedRouteNote } from '../components/ProgramStatus.jsx';
 
 // The real interactive explorers, lazy-loaded so the landing stays light.
 const TwinLadderViz = lazy(() => import('../components/TwinLadderViz.jsx'));
@@ -276,6 +276,7 @@ export default function HomePageEditorial() {
           bound are computer-assisted and unrefereed; the 0.14 value is a conditional completion contract, not a
           bound. Every direct attempt at RH recorded here failed, and the failures are collected in one obstruction
           map.</div>
+        <SecondClaimedRouteNote style={{ margin: '14px 0 0' }} />
         <div style={{ marginTop: 10, fontSize: 14 }}>
           <Link to="/state-of-program">State of the program — each statement with its source file →</Link>
         </div>

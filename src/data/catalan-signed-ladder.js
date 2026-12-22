@@ -23,6 +23,11 @@ const PI = Math.PI;
 const LN2 = Math.LN2;
 const Z2 = (PI * PI) / 6; // ζ(2)
 
+import {
+  OPENAI_DEC_2026_STATUS_COMPARATOR as DEC_STATUS,
+  OPENAI_DEC_2026_LINKS as DEC_LINKS,
+} from './program-status-current.js';
+
 export const CATALAN_SIGNED_LADDER = Object.freeze({
   id: 'catalan-signed-ladder',
   title: 'The signed twin ladder and Catalan’s constant',
@@ -45,6 +50,7 @@ export const CATALAN_SIGNED_LADDER = Object.freeze({
     points: [
       'Correct: ∫∫ (2x−1)(2y−1)/(1−xy) dx dy = 5ζ(2) − 8 and ∫∫ (2x−1)(2y−1)/(1+x²y²) dx dy = G − π + 2ln2 + π²/12 over the unit square (confirmed by 60-digit quadrature and by hand).',
       '"Dimension 5" is a count of generators, an upper bound on the dimension of a span. Linear independence of 1, G, π, π², ln2 is not known.',
+      'Status note (22 December 2026) on the previous point: the sub-statement without G, linear independence over ℚ of 1, π, π², ln2, would follow from the statement that π and the logarithms of all primes are algebraically independent over the algebraic numbers, which is ' + DEC_STATUS + ' (openai/math family 382, preprint “Schanuel’s conjecture”, Corollary 1.3). The statement with G is not addressed: that family makes no statement about G. Linear independence of 1, G, π, π², ln2 stays not known.',
       'The count does not separate the open case from a solved one: the same device on the conductor-3 kernel 1/(1+xy+x²y²) gives 9I = −9L(2,χ₋₃) + 2π² − 18π/√3 + 18ln3, and at degree 3 all five of 1, L(2,χ₋₃), π², π/√3, ln3 occur, while L(2,χ₋₃) is proved irrational (Calegari–Dimitrov–Tang). So the entry for L(2,χ₋₃) in the triage table below is 5 generators under this device, not "dim ≤ 3".',
       'The π term is not forced. In the same kernel family, P₀(x)P₂(y) on 1/(1+x²y²) gives G − 3 + 3ln2 and P₀P₀ gives G alone. Zudilin’s 2003 recurrence gives rational u_n, v_n with u_n G − v_n → 0, forms in 1 and G only.',
       'Those known forms do not prove irrationality because they decay at rate 2.406 per step (5 ln φ) against denominators growing at about 6.77 (proved bound 8.77); the cause is not a π term.',
@@ -197,6 +203,20 @@ export const CATALAN_SIGNED_LADDER = Object.freeze({
       + 'built or checked that Lean proof. Its method (determinants Δ_N of size 48N whose rows have high '
       + 'Taylor contact) is stated to cancel the ζ(2) column in every entry, which is a mechanism outside '
       + 'the list our obstruction covers. Next check: rebuild Δ_N for N = 1, 2 and confirm the cancellation.',
+    externalClaimDecember2026:
+      'Status note (22 December 2026): the openai/math additions of 12 December 2026 (family 382; preprint editions '
+      + 'of 11 December 2026) claim nothing new about G. The word “Catalan” does not occur in the Lean documentation '
+      + 'page of that family or in the texts of its eight preprints (text search). The repository’s only claim about '
+      + 'G remains the irrationality claim of family 005 recorded above. Transcendence of G and independence of G '
+      + 'from π are not claimed in the files read. One claim of that family bears on this page: π and the '
+      + 'logarithms of all primes are algebraically independent over the algebraic numbers, ' + DEC_STATUS
+      + '; it would give linear independence over ℚ of 1, π, π², ln2, the four generators other than G. The '
+      + 'conductor-4 balance described under “Open” is not addressed.',
+    externalClaimDecember2026Links: [
+      ['preprint “Schanuel’s conjecture”', DEC_LINKS.schanuelPreprint],
+      ['ComplexLogarithms.lean', DEC_LINKS.complexLogarithmsLean],
+      ['lean/docs/382.md', DEC_LINKS.docs382],
+    ],
     caveat:
       'Methodology caveat (demonstrated): a double-precision integer-relation search returned a '
       + 'G-FREE relation "12·I₁ = −68 + 11π + 4π² − 9ln2" at the 1e-7 noise floor — a '
@@ -220,6 +240,7 @@ export const CATALAN_SIGNED_LADDER = Object.freeze({
     'M. Kontsevich, D. Zagier, Periods, in Mathematics Unlimited (2001).',
     'Zhi-Wei Sun, Catalan’s constant is irrational, arXiv:2609.04176 (Sep 2026) — UNREFEREED preprint.',
     'openai/math (github.com/openai/math, released 2026-10-06), family 005: Catalan’s constant is irrational — claimed by an internal OpenAI model; Lean-formalized per the repository; NOT peer-reviewed.',
+    'openai/math (github.com/openai/math), family 382, preprint “Schanuel’s conjecture” (edition of 11 December 2026), Corollary 1.3: π and the logarithms of all primes algebraically independent: ' + DEC_STATUS + '. No statement about G.',
   ],
 });
 
@@ -276,6 +297,22 @@ export const CATALAN_SIGNED_LADDER_ASSERTIONS = Object.freeze([
       && /Not peer-reviewed/.test(CATALAN_SIGNED_LADDER.verdict.externalClaim)
       && /not peer-reviewed/.test(CATALAN_SIGNED_LADDER.status)
       && /OPEN in the peer-reviewed literature/.test(CATALAN_SIGNED_LADDER.verdict.open),
+  },
+  {
+    name: 'December 2026 note: claim about π and prime logarithms recorded as a claim; nothing new about G; independence with G stays not known',
+    check: () => {
+      const v = CATALAN_SIGNED_LADDER.verdict;
+      const pts = CATALAN_SIGNED_LADDER.statusNote.points;
+      const note = pts.find((p) => /^Status note \(22 December 2026\)/.test(p));
+      return !!note && /claimed in a model-produced preprint \(OpenAI, December 2026\)/.test(note)
+        && /unrefereed; not checked by us/.test(note) && /stays not known/.test(note)
+        && pts.some((p) => /Linear independence of 1, G, π, π², ln2 is not known\.$/.test(p))
+        && /claim nothing new about G/.test(v.externalClaimDecember2026)
+        && /independence of G\s+from π are not claimed/.test(v.externalClaimDecember2026)
+        && /unrefereed; not checked by us/.test(v.externalClaimDecember2026)
+        && v.externalClaimDecember2026Links.every(([, u]) => u.startsWith('https://github.com/openai/math/blob/main/'))
+        && /OPEN in the peer-reviewed literature/.test(v.open);
+    },
   },
   {
     name: 'status note recorded: generator count is not an obstruction, π-column not forced',

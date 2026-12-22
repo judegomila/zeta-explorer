@@ -138,6 +138,15 @@ export default function CatalanSignedLadderPage() {
         <li style={{ marginBottom: 8 }}><strong>Lever.</strong> {D.verdict.lever}</li>
         <li style={{ marginBottom: 8 }}><strong>Open.</strong> {D.verdict.open}</li>
         <li style={{ marginBottom: 8 }}><strong>External claim.</strong> {D.verdict.externalClaim}</li>
+        <li style={{ marginBottom: 8 }} data-status-note="openai-december-2026">
+          <strong>External claims, December 2026.</strong> {D.verdict.externalClaimDecember2026}{' '}
+          [{D.verdict.externalClaimDecember2026Links.map(([label, href], i) => (
+            <React.Fragment key={href}>
+              {i > 0 && ' · '}
+              <a href={href} target="_blank" rel="noreferrer">{label}</a>
+            </React.Fragment>
+          ))}]
+        </li>
       </ul>
       <p style={{ fontSize: 13.5, color: 'var(--faint)', borderTop: '1px solid var(--hairline)', paddingTop: 10 }}>
         {D.verdict.caveat}

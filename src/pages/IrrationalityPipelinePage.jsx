@@ -76,7 +76,12 @@ export default function IrrationalityPipelinePage() {
               <td className="ed-mono" style={{ padding: '6px 8px' }}>{t.target}</td>
               <td className="ed-mono" style={{ padding: '6px 8px', fontSize: 12.5 }}>{t.enc}</td>
               <td className="ed-mono" style={{ padding: '6px 8px' }}>{t.predDim}</td>
-              <td style={{ padding: '6px 8px', color: /PROVEN|closed/.test(t.verdict) ? 'var(--series-3)' : 'var(--brass)' }}>{t.verdict}</td>
+              <td style={{ padding: '6px 8px', color: /PROVEN|closed/.test(t.verdict) ? 'var(--series-3)' : 'var(--brass)' }}>
+                {t.verdict}
+                {t.statusNote && (
+                  <div style={{ marginTop: 4, fontSize: 12.5, color: 'var(--ink-soft)' }}>{t.statusNote}</div>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -92,6 +97,29 @@ export default function IrrationalityPipelinePage() {
       <p>{D.openaiCase.body}</p>
       <p className="ed-mono" style={{ fontSize: 12.5, color: 'var(--brass, #8c6a1d)' }}>
         status: {D.openaiCase.status}
+      </p>
+
+      <h2>{D.openaiDecember2026Case.heading}</h2>
+      <p>{D.openaiDecember2026Case.body}</p>
+      <ul>
+        {D.openaiDecember2026Case.items.map((it) => (
+          <li key={it.claim} style={{ marginBottom: 8 }}>
+            {it.claim}{' '}
+            <span style={{ fontSize: 13 }}>
+              [{it.links.map(([label, href], i) => (
+                <React.Fragment key={href}>
+                  {i > 0 && ' · '}
+                  <a href={href} target="_blank" rel="noreferrer">{label}</a>
+                </React.Fragment>
+              ))}]
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p>{D.openaiDecember2026Case.notClaimed}</p>
+      <p>{D.fauzanCase.statusNote}</p>
+      <p className="ed-mono" style={{ fontSize: 12.5, color: 'var(--brass, #8c6a1d)' }}>
+        status of every item in this section: {D.openaiDecember2026Case.status}
       </p>
 
       <p style={{ fontSize: 13.5, color: 'var(--faint)', borderTop: '1px solid var(--hairline)', paddingTop: 10 }}>

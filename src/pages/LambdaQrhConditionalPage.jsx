@@ -9,6 +9,7 @@ import { QRH_PATH_PUSH as QP } from '../data/qrh-path-push-2026-10-08.js';
 import { QRH_THETA_IMPROVEMENT as QT } from '../data/qrh-theta-and-improvement-2026-10-08.js';
 import { QRH_LAMBDA_LEAN as QL } from '../data/qrh-lambda-lean-2026-10-09.js';
 import { RH_FORMAL_PROOF_STATUS } from '../data/program-status-current.js';
+import { SecondClaimedRouteNote } from '../components/ProgramStatus.jsx';
 
 /* Λ ≤ 0.116091 from the 7/8 zero-free half-plane (openai/math family 003).
    Read interface for src/data/openai-math-integration-2026-10-08.js and
@@ -457,6 +458,10 @@ theorem QrhLambda.lambda_le_of_raymond78
       </div>
       <p><b>Effect on Λ.</b> The chain reads θ only through q<sub>0</sub> = (2θ − 1)², and near 7/8 the slope is about 0.28 of Λ per unit of θ. Raymond&rsquo;s chain run at θ = 0.8748888 (just above the Xu–Sang value) ends at 0.1184742, against 0.118506 at 7/8: the Xu–Sang half-plane would move value (i) by about −3·10<sup>−5</sup>, to about 0.11847. Liu&rsquo;s 0.874957 would move it by about −1·10<sup>−5</sup> (interpolated, not run). Both are conditional on the respective preprint as well as on (G0) and (PT); the stated values (i) and (ii) are unchanged.</p>
       <p><b>The P<sub>a</sub><sup>1/6</sup> loss (TRO6♮).</b> A campaign in this project (<code>src/data/sextic-theta-campaign-2026-11-03.js</code>, write-up <code>formalization/paper/sextic-theta-synthesis.md</code>) showed that removing a power of the P<sub>a</sub><sup>1/6</sup> loss is exactly equivalent, in the relevant window and given a zero-free hypothesis for the family, to an open hypothesis TRO6♮: a power saving over Cauchy–Schwarz when the complete sextic Kubota theta coefficient is paired with the manuscript&rsquo;s cubic rows. Cauchy–Schwarz gives saving 0; no saving η &gt; 0 is known. Assuming TRO6♮ with η ≥ 0.0219, the fixed-geometry argument gives θ = 0.87477 and a Raymond-chain value of 0.118441. The ≈ 0.864 figure above is a model computation with the term removed entirely, not a derived bound. No rigorous θ below 7/8 comes from this project.</p>
+
+      <h3>Separate entry: a claim of the full statement (December 2026)</h3>
+      <SecondClaimedRouteNote />
+      <p>This claim is not a zero-free abscissa below 7/8 and is listed apart from the table above. The preprint describes its Corollary 1.2 as strengthening the 7/8 half-plane of openai/math family 003 for Dirichlet L-functions and for finite-order Hecke L-functions over ℚ(√−3). It is not used in any Λ value on this page; values (i) and (ii) are unchanged.</p>
 
       <p>Write-ups: <code>{IA.file}</code> and <code>{IB.file}</code>. Record module: <code>src/data/qrh-theta-and-improvement-2026-10-08.js</code>, with the referee corrections (A1–A6, B1–B7, T1–T7).</p>
 

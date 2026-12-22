@@ -11,6 +11,55 @@ import { ODD_ZETA_INCOMPRESSIBILITY_AUDIT as oddZetaAudit } from '../data/odd-ze
 // Twin-Ladder Bridge reading of the explicit formula.
 // Editorial (warm) re-theme: full-width dashboard, identical structure/data.
 
+// Status note of 22 December 2026 (third-party claims in openai/math family 382).
+// Text, status wording and links come from the audit module's december2026Note.
+const DEC_NOTE = oddZetaAudit.december2026Note;
+
+function DecLinks({ links }) {
+  return (
+    <span>
+      [{links.map(([label, href], i) => (
+        <React.Fragment key={href}>
+          {i > 0 && ' · '}
+          <a href={href} target="_blank" rel="noreferrer" style={{ color: 'var(--blue)' }}>{label}</a>
+        </React.Fragment>
+      ))}]
+    </span>
+  );
+}
+
+function DecemberStatusNote() {
+  return (
+    <div data-status-note="openai-december-2026" style={{ marginBottom: 20, padding: 14, background: 'var(--paper)', borderRadius: 8, border: '1px solid var(--hairline)', borderLeft: '3px solid var(--brass)' }}>
+      <strong style={{ color: 'var(--ink)', fontSize: 13 }}>{DEC_NOTE.label}</strong>
+      <p style={{ fontSize: 12, color: 'var(--ink-soft)', lineHeight: 1.7, margin: '6px 0' }}>{DEC_NOTE.summary}</p>
+      <ul style={{ fontSize: 12, color: 'var(--ink-soft)', lineHeight: 1.7, paddingLeft: 18, margin: '6px 0' }}>
+        {DEC_NOTE.items.map((it) => (
+          <li key={it.question}>
+            <strong style={{ color: 'var(--ink)' }}>{it.question}.</strong> Claimed: {it.claim}{' '}
+            <DecLinks links={it.links} />
+          </li>
+        ))}
+        <li>
+          <strong style={{ color: 'var(--ink)' }}>Irrationality measures.</strong> {DEC_NOTE.measure}{' '}
+          <DecLinks links={DEC_NOTE.measureLinks} />
+        </li>
+      </ul>
+      <p className="ed-mono" style={{ fontSize: 11, color: 'var(--brass-dk)', margin: '6px 0 0' }}>
+        status of every claim in this note: {DEC_NOTE.status}
+      </p>
+    </div>
+  );
+}
+
+function DecemberStatusPointer({ children }) {
+  return (
+    <span data-status-pointer="openai-december-2026">
+      {' '}{DEC_NOTE.label}: {children} Status of the claim: {DEC_NOTE.status}. See the note under Open Problems.
+    </span>
+  );
+}
+
 function AperyLiveCalculator() {
   const [steps, setSteps] = useState(6);
 
@@ -284,6 +333,9 @@ export default function OddZetaPage() {
             irrationality exponent. The displayed <InlineMath tex={"\\mu(\\zeta(3)) \\leq 5.51"} /> value
             is a separate rigorous theorem.
           </p>
+          <p data-status-pointer="openai-december-2026" style={{ fontSize: 12, color: 'var(--ink-soft)', lineHeight: 1.7, marginTop: 8 }}>
+            {DEC_NOTE.label}. {DEC_NOTE.measure}
+          </p>
         </div>
 
         {/* ─── Ball-Rivoal Theorem Context ─── */}
@@ -335,6 +387,13 @@ export default function OddZetaPage() {
                 <li>Is the true growth rate <InlineMath tex={"\\delta(s) \\sim s/2"} /> (full independence)?</li>
                 <li>Does the method extend to prove transcendence of any <InlineMath tex={"\\zeta(2n+1)"} />?</li>
               </ul>
+              <p style={{ color: 'var(--ink-soft)', fontSize: 11.5, lineHeight: 1.7, marginTop: 8 }}>
+                <DecemberStatusPointer>
+                  the questions above are addressed by a claim that <InlineMath tex={"\\pi, \\zeta(3), \\zeta(5), \\ldots"} /> are
+                  algebraically independent over the algebraic numbers. The preprint states that its proof uses a monodromy
+                  theorem for periods; it is not an extension of the Ball–Rivoal method.
+                </DecemberStatusPointer>
+              </p>
             </div>
           </div>
         </div>
@@ -392,6 +451,12 @@ export default function OddZetaPage() {
           <p style={{ fontSize: 11, color: 'var(--faint)', marginTop: 12, fontStyle: 'italic' }}>
             {'Ball–Rivoal guarantees infinitely many are irrational. As of August 2026, only ζ(3) is individually confirmed irrational.'}
           </p>
+          <p style={{ fontSize: 11, color: 'var(--faint)', marginTop: 6 }}>
+            <DecemberStatusPointer>
+              irrationality of every <InlineMath tex={"\\zeta(2n+1)"} />, <InlineMath tex={"n \\geq 1"} />, is claimed. The
+              “Known status” column above is unchanged.
+            </DecemberStatusPointer>
+          </p>
         </div>
 
         {/* ─── Open Problems ─── */}
@@ -399,6 +464,7 @@ export default function OddZetaPage() {
           <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 16, color: 'var(--terra-dk)' }}>
             Open Problems
           </h2>
+          <DecemberStatusNote />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
             <div>
               <h3 style={{ fontSize: 14, fontWeight: 600, color: 'var(--brass-dk)', marginBottom: 6 }}>
@@ -522,6 +588,12 @@ export default function OddZetaPage() {
               <InlineMath tex={"\\zeta(2n+1)/\\pi^{2n+1}"} /> is irrational or even non-rational in
               general, so the “broken bridge” explains the failure of this evaluation method, not the
               arithmetic nature of the value.
+            </p>
+            <p style={{ color: 'var(--ink-soft)', fontSize: 12, lineHeight: 1.8, marginTop: 8 }}>
+              <DecemberStatusPointer>
+                irrationality of <InlineMath tex={"\\zeta(2n+1)/\\pi^{2n+1}"} /> would follow from the claimed algebraic
+                independence of <InlineMath tex={"\\pi"} /> and the odd zeta values.
+              </DecemberStatusPointer>
             </p>
           </div>
         </div>
@@ -725,6 +797,9 @@ export default function OddZetaPage() {
           <p style={{ color: 'var(--faint)', fontSize: 11, lineHeight: 1.7, marginTop: 12 }}>
             Research status, 29 August 2026. Neither frontier is presented as a proof of{' '}
             <InlineMath tex={"\\zeta(5)"} /> irrationality.
+          </p>
+          <p data-status-pointer="openai-december-2026" style={{ color: 'var(--faint)', fontSize: 11, lineHeight: 1.7, marginTop: 6 }}>
+            {DEC_NOTE.label}. {DEC_NOTE.effectOnAudit} Status of the claim referred to: {DEC_NOTE.status}. See the note under Open Problems.
           </p>
         </div>
 

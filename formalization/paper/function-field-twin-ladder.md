@@ -63,6 +63,8 @@ Project status context: PT Λ ≤ 0.2 is the accepted benchmark. RH is open. Not
    - (O3) a surface Spec Z × Spec Z with a Hodge index theorem;
    - (O4) a characteristic-0 analogue of the Stepanov derivative trick.
 
+   *Status note (22 December 2026), item (O4).* The preprint [“The extended Riemann hypothesis for Dedekind zeta functions”](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf) (public repository openai/math; edition of 11 December 2026; Lean statements listed in [lean/docs/384.md](https://github.com/openai/math/blob/main/lean/docs/384.md)) states that its model is Stepanov's method in Bombieri's form, and claims an argument over number fields in which each prime is counted with high multiplicity, with a tensor in place of a single determinant. Its conclusion is the Riemann hypothesis for the Dedekind zeta function of every number field. Status: claimed in a model-produced preprint (OpenAI, December 2026); Lean Comparator statements exist (statement files read; the Lean proofs were not built by us); unrefereed; not checked by us. Item (O4) records that no characteristic-0 analogue of the derivative trick was known to this note; a December 2026 preprint claims a characteristic-0 argument modelled on Stepanov's method, with a different device for multiplicity (not derivatives). This is a later claim about where the transplant can go, not a contradiction of (O4) as a record. Items (O1) to (O3) are not addressed by this note.
+
    The Q-analogue of the Hasse–Weil bound, ψ_h(x) = x + O_h(√x), is equivalent to RH.
 
 5. **Quantitative facts that transfer to how the repo reads its own detectors.**
@@ -395,6 +397,8 @@ Over F_q, "Euler product + FE + integrality" is still soft in that sense. The no
 | Λ_C < 0 generically; Λ_E = 4log(\|a\|/2√q)/log²q | heat flow | 0 ≤ Λ ≤ 0.2 (Rodgers–Tao; PT) | boundary vs interior |
 | real ghost β>1 passes one-sided bound | real pole of R_a | Landau–Siegel zero | same structure |
 | detection support ≤ (2g−1) log q ~ log conductor | finite-support Euler detector | support ~ log(γ/2π) (route H) | same scaling |
+
+Status note (22 December 2026), row "Bombieri–Stepanov one-sided count": see the note under item (O4) in the summary. The entry **no** (O4) is kept; a characteristic-0 transplant of Stepanov's method is claimed in a model-produced preprint (OpenAI, December 2026); Lean Comparator statements exist for its conclusion (statement files read; the Lean proofs were not built by us); unrefereed; not checked by us.
 
 ---
 

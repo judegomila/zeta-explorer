@@ -102,6 +102,15 @@ p^λ, and by the six exponentials theorem they can all be algebraic only for λ 
 obstruction O2 ("no lattice of delays") in exact form. With one prime (curves over F_q) there is no obstruction, and with
 two primes the statement would need the open four exponentials conjecture.
 
+**Status note (22 December 2026).** The four exponentials conjecture named in the previous sentence is claimed in the
+preprint [“Schanuel’s conjecture”](https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf)
+(public repository openai/math; edition of 11 December 2026; Corollary 1.3). Status: claimed in a model-produced preprint
+(OpenAI, December 2026); a Lean Comparator statement exists
+([FourExponentials.lean](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/FourExponentials.lean);
+statement file read; the Lean proof was not built by us); unrefereed; not checked by us. Theorem 4.13 as stated here
+(three primes, six exponentials theorem) is unchanged. The two-prime case stays conditional on the four exponentials
+statement and is not asserted here.
+
 **Grades.**
 * **[P]** proved here (complete argument in this note).
 * **[P-L]** proved here from cited theorems.

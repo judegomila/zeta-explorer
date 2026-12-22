@@ -12,7 +12,7 @@
 // No imports: this module must stay light and must never pull in the zeros
 // bundle through a page import.
 
-export const PROGRAM_STATUS_AS_OF = '2026-11-21';
+export const PROGRAM_STATUS_AS_OF = '2026-12-22';
 
 // Status of the Riemann Hypothesis, as an attributed statement. Every page that
 // states the current status of RH uses one of these two constants; the site
@@ -24,6 +24,65 @@ export const RH_FORMAL_PROOF_STATUS =
 // Short form for header tickers and one-line labels.
 export const RH_FORMAL_PROOF_STATUS_SHORT =
   'RH: Lean 4 proof certified 21 November 2026 · no human referee report published';
+
+// Third-party claims of December 2026: preprints in the public repository
+// openai/math (editions of 11 December 2026, added to the repository on
+// 12 December 2026). They are recorded as claims. The wording of each claim was
+// read from the public files named in OPENAI_DEC_2026_LINKS on 22 December 2026;
+// no Lean file of that repository was built here and no proof was read.
+// The statement about the proof certified on 21 November 2026 (above) is
+// unchanged by these entries.
+export const OPENAI_MATH_BLOB = 'https://github.com/openai/math/blob/main/';
+export const OPENAI_DEC_2026_NOTE_DATE = '22 December 2026';
+// Status wording. The first form is the general one; the second is used where
+// the Lean Comparator statement file was opened and its statement read.
+export const OPENAI_DEC_2026_STATUS =
+  'claimed in a model-produced preprint (OpenAI, December 2026); accompanied by Lean statements; unrefereed; ' +
+  'not checked by us';
+export const OPENAI_DEC_2026_STATUS_COMPARATOR =
+  'claimed in a model-produced preprint (OpenAI, December 2026); a Lean Comparator statement exists (statement ' +
+  'file read; the Lean proof was not built by us); unrefereed; not checked by us';
+const OAI_PRE = OPENAI_MATH_BLOB + 'preprints/';
+const OAI_CMP = OPENAI_MATH_BLOB + 'lean/ComparatorChallenges/';
+export const OPENAI_DEC_2026_LINKS = Object.freeze({
+  history: OPENAI_MATH_BLOB + 'history.md',
+  docs382: OPENAI_MATH_BLOB + 'lean/docs/382.md',
+  docs384: OPENAI_MATH_BLOB + 'lean/docs/384.md',
+  oddZetaPreprint: OAI_PRE + 'Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf',
+  schanuelPreprint: OAI_PRE + 'Schanuels-conjecture-December-11-2026/paper.pdf',
+  periodsPreprint: OAI_PRE + 'Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf',
+  erhPreprint: OAI_PRE + 'The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf',
+  hoffmanBasisLean: OAI_CMP + 'HoffmanBasis.lean',
+  zetaValuesLean: OAI_CMP + 'RiemannZetaValues.lean',
+  complexLogarithmsLean: OAI_CMP + 'ComplexLogarithms.lean',
+  fourExponentialsLean: OAI_CMP + 'FourExponentials.lean',
+  curvePeriodLean: OAI_CMP + 'CurvePeriodApproximation.lean',
+  erhLean: OAI_CMP + 'ExtendedRiemannHypothesis.lean',
+  heckeArtinLean: OAI_CMP + 'HeckeArtin.lean',
+});
+
+// A second claimed route to RH, kept apart from RH_FORMAL_PROOF_STATUS. Pages
+// that show the status of RH render this as a separate, labelled entry.
+export const RH_SECOND_CLAIMED_ROUTE_LABEL =
+  'Second claimed route (status note, ' + OPENAI_DEC_2026_NOTE_DATE + ')';
+export const RH_SECOND_CLAIMED_ROUTE_STATUS =
+  'claimed in a model-produced preprint (OpenAI, December 2026); Lean Comparator statements exist for the ' +
+  'Dedekind statement, the classical Riemann Hypothesis, primitive Dirichlet characters, finite-order Hecke ' +
+  'L-functions and Artin L-functions (statement files read; the Lean proofs were not built by us); unrefereed; ' +
+  'not checked by us';
+export const RH_SECOND_CLAIMED_ROUTE =
+  'Separately from the proof certified on 21 November 2026, the preprint “The extended Riemann hypothesis for ' +
+  'Dedekind zeta functions” (OpenAI; edition of 11 December 2026; 145 pages; added to the public repository ' +
+  'openai/math on 12 December 2026) claims that for every number field K every zero of the Dedekind zeta function ' +
+  'ζ_K in the strip 0 < Re s < 1 has real part 1/2; the case K = ℚ is the Riemann Hypothesis. Status: ' +
+  RH_SECOND_CLAIMED_ROUTE_STATUS + '. The preprint states that it “makes no claims of priority”, that it “was ' +
+  'conducted independently of any knowledge about the proofs referred to in” an announcement by L. Alpöge of ' +
+  '7 December 2026, and that “the nature of the argument is very different from [Alp], even when specialized to Q” ' +
+  '([Alp] is Alpöge’s announcement of November 2026). Its stated model is Stepanov’s method in Bombieri’s form, ' +
+  'with a tensor in place of a single determinant. This entry records a claim; it does not change the status of ' +
+  'the proof certified on 21 November 2026.';
+export const RH_SECOND_CLAIMED_ROUTE_SHORT =
+  'second route claimed in a model-produced preprint (OpenAI, December 2026) · unrefereed · not checked by us';
 
 const REPO_BLOB = 'https://github.com/judegomila/zeta-explorer/blob/main/';
 export const sourceUrl = (path) => REPO_BLOB + path;
@@ -41,6 +100,15 @@ export const PROGRAM_STATUS = [
       RH_FORMAL_PROOF_STATUS + ' The proof is not a result of this project: nothing in this repository proves ' +
       'the Riemann Hypothesis, and no work recorded here gives new information about the location of any zero of ζ.',
     sources: [MAP],
+  },
+  {
+    id: 'rh-second-claimed-route',
+    group: 'rh',
+    label: 'Riemann Hypothesis: second claimed route',
+    value: 'claimed; model-produced preprint (OpenAI, December 2026); unrefereed; not checked by us',
+    statement: RH_SECOND_CLAIMED_ROUTE,
+    href: OPENAI_DEC_2026_LINKS.docs384,
+    sources: ['src/data/openai-math-integration-2026-10-08.js'],
   },
   {
     id: 'lambda-accepted',
@@ -303,4 +371,17 @@ export const SUPERSEDED_HEADLINES = [
     }
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(PROGRAM_STATUS_AS_OF)) throw new Error('program-status-current: bad as-of date');
+  // The December 2026 entries are claims: each status string says so, and the
+  // statement about the certified proof keeps its wording.
+  for (const t of [OPENAI_DEC_2026_STATUS, OPENAI_DEC_2026_STATUS_COMPARATOR, RH_SECOND_CLAIMED_ROUTE_STATUS]) {
+    if (!/^claimed in a model-produced preprint \(OpenAI, December 2026\)/.test(t) || !/unrefereed; not checked by us$/.test(t)) {
+      throw new Error('program-status-current: December 2026 status wording changed');
+    }
+  }
+  if (!RH_FORMAL_PROOF_STATUS.startsWith('A Lean 4 proof of the Riemann Hypothesis (L. Alpöge, with Claude) was certified')) {
+    throw new Error('program-status-current: RH_FORMAL_PROOF_STATUS wording changed');
+  }
+  for (const u of Object.values(OPENAI_DEC_2026_LINKS)) {
+    if (!u.startsWith(OPENAI_MATH_BLOB)) throw new Error('program-status-current: December 2026 link outside openai/math');
+  }
 })();

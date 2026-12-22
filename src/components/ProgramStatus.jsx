@@ -4,6 +4,9 @@ import {
   PROGRAM_STATUS,
   PROGRAM_STATUS_AS_OF,
   LAMBDA_AFTER_FORMAL_PROOF,
+  RH_SECOND_CLAIMED_ROUTE,
+  RH_SECOND_CLAIMED_ROUTE_LABEL,
+  OPENAI_DEC_2026_LINKS,
   sourceUrl,
 } from '../data/program-status-current.js';
 
@@ -42,6 +45,25 @@ export function LambdaAfterProofNote({ style }) {
   return (
     <div style={{ ...box, color: 'var(--ink, inherit)', ...style }} role="note" data-status-banner="lambda-after-proof">
       {LAMBDA_AFTER_FORMAL_PROOF}
+    </div>
+  );
+}
+
+/* The second claimed route to RH (openai/math, December 2026), as a separate
+   labelled entry. It is a claim: the text and its status wording live in
+   program-status-current.js (RH_SECOND_CLAIMED_ROUTE). */
+export function SecondClaimedRouteNote({ style }) {
+  const L = OPENAI_DEC_2026_LINKS;
+  return (
+    <div style={{ ...box, ...style }} role="note" data-status-banner="rh-second-claimed-route">
+      <strong style={{ color: 'var(--ink, inherit)' }}>{RH_SECOND_CLAIMED_ROUTE_LABEL}.</strong>{' '}
+      {RH_SECOND_CLAIMED_ROUTE}{' '}
+      Public sources:{' '}
+      <a href={L.erhPreprint} target="_blank" rel="noreferrer">preprint</a>{' · '}
+      <a href={L.docs384} target="_blank" rel="noreferrer">lean/docs/384.md</a>{' · '}
+      <a href={L.erhLean} target="_blank" rel="noreferrer">ExtendedRiemannHypothesis.lean</a>{' · '}
+      <a href={L.heckeArtinLean} target="_blank" rel="noreferrer">HeckeArtin.lean</a>{' · '}
+      <a href={L.history} target="_blank" rel="noreferrer">history.md</a>.
     </div>
   );
 }

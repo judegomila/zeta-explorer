@@ -144,6 +144,69 @@ export const OPENAI_MATH_INTEGRATION = Object.freeze({
     'P6: route-P single-band dependency list made explicit (Track A, route-3 kernel certificates, G0-a, r2-floors-base, wol-pd/r5 pads, RH-head)',
     'P7: route-P strip reference, X1.9–X9 height points, scan proxy and strip-height fits are single runs; none enters the 7/8 or 11/12 values',
   ]),
+  // Status note of 2026-12-22: later additions to the same repository (families 382 and 384). Recorded as claims.
+  // Every `claim` below was read on 2026-12-22 from the public files listed in `publicFiles`; the Comparator files
+  // state each theorem with `sorry` in place of the proof (the repository says the proofs are in its Lean library).
+  // Nothing of these two families was built or checked here, and no value in this module depends on them.
+  december2026: Object.freeze({
+    noteDate: '2026-12-22',
+    released: 'preprint editions of 11 December 2026; added to github.com/openai/math on 12 December 2026 (history.md, "December 12, 2026")',
+    author: 'unnamed internal OpenAI model (repository README: "raw research data"; "Some of the unformalized results could have issues")',
+    status: 'claimed in a model-produced preprint (OpenAI, December 2026); accompanied by Lean statements; unrefereed; not checked by us',
+    statusComparator: 'claimed in a model-produced preprint (OpenAI, December 2026); a Lean Comparator statement exists (statement file read; the Lean proof was not built by us); unrefereed; not checked by us',
+    publicFiles: Object.freeze([
+      'history.md', 'CONTENTS.md (families 382, 384)', 'lean/docs/382.md', 'lean/docs/384.md',
+      'preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/ (README.md, paper.pdf, 18 pages)',
+      'preprints/Schanuels-conjecture-December-11-2026/paper.pdf (21 pages; Corollary 1.3)',
+      'preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/ (README.md, paper.pdf, 145 pages; Section 1)',
+      'lean/ComparatorChallenges/HoffmanBasis.lean', 'lean/ComparatorChallenges/RiemannZetaValues.lean',
+      'lean/ComparatorChallenges/ComplexLogarithms.lean', 'lean/ComparatorChallenges/FourExponentials.lean',
+      'lean/ComparatorChallenges/CurvePeriodApproximation.lean', 'lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean',
+      'lean/ComparatorChallenges/HeckeArtin.lean',
+    ]),
+    claims: Object.freeze([
+      Object.freeze({ id: 'odd-zeta-independence', family: 382,
+        claim: 'The numbers π, ζ(3), ζ(5), ζ(7), … are algebraically independent over the algebraic numbers.',
+        preprint: 'Algebraic independence of odd zeta values, Theorem 1.1',
+        comparator: 'HoffmanBasis.lean, lines 56–59 (algebraicIndependent_pi_oddZeta)' }),
+      Object.freeze({ id: 'odd-zeta-irrational', family: 382,
+        claim: 'ζ(2n+1) is irrational for every n ≥ 1, and ζ(3) is transcendental over ℚ.',
+        preprint: 'consequences of the algebraic independence statement; listed in lean/docs/382.md',
+        comparator: 'RiemannZetaValues.lean, lines 37–64 (irrational_odd, transcendental_three)' }),
+      Object.freeze({ id: 'hoffman-basis', family: 382,
+        claim: 'The multiple zeta values indexed by words in 2 and 3, the empty word included, form a basis of the algebra of multiple zeta values over ℚ and over the algebraic numbers; the dimension in weight w is the coefficient of t^w in 1/(1 − t² − t³).',
+        preprint: 'Algebraic independence of odd zeta values, abstract',
+        comparator: 'HoffmanBasis.lean, lines 62–65 (hoffman_basis_rat, hoffman_basis_alg)' }),
+      Object.freeze({ id: 'pi-and-prime-logarithms', family: 382,
+        claim: 'π and the logarithms of all primes are algebraically independent over the algebraic numbers.',
+        preprint: 'Schanuel’s conjecture, Corollary 1.3',
+        comparator: 'ComplexLogarithms.lean, lines 20–23 (algebraicIndependent_pi_primeLogs)' }),
+      Object.freeze({ id: 'four-exponentials', family: 382,
+        claim: 'Complex four exponentials statement: if x₀, x₁ and y₀, y₁ are two pairs of complex numbers, each linearly independent over ℚ, then some exp(x_i y_j) is transcendental.',
+        preprint: 'Schanuel’s conjecture, Corollary 1.3',
+        comparator: 'FourExponentials.lean, lines 39–41 (four_exponentials_conjecture)' }),
+      Object.freeze({ id: 'curve-period-exponent', family: 382,
+        claim: 'Every irrational real element of the field F generated over the algebraic numbers by iterated integrals along paths with algebraic endpoints on smooth affine curves over the algebraic numbers has irrationality exponent 2.',
+        preprint: 'stated in lean/docs/382.md; not located by text search in the eight preprints of the family',
+        comparator: 'CurvePeriodApproximation.lean, lines 37–39 (irrationality_exponent)',
+        limit: 'Whether a given constant (for example ζ(3) or Catalan’s constant) is an element of F as defined in that Lean file was not checked by us; no such membership is recorded here.' }),
+      Object.freeze({ id: 'extended-rh', family: 384,
+        claim: 'For every number field K, every zero of the Dedekind zeta function ζ_K in 0 < Re s < 1 has real part 1/2; the case K = ℚ is the Riemann Hypothesis. Corollary: in the strip, zeros of finite-order Hecke L-functions and zeros and poles of Artin L-functions over any number field lie on Re s = 1/2.',
+        preprint: 'The extended Riemann hypothesis for Dedekind zeta functions, Theorem 1.1 and Corollary 1.2',
+        comparator: 'ExtendedRiemannHypothesis.lean, lines 58 (riemannHypothesis, Mathlib’s RiemannHypothesis), 81–84 (generalized_riemann_hypothesis, primitive Dirichlet characters), 110–111 (extended_riemann_hypothesis); HeckeArtin.lean, lines 66–69 and 102–108',
+        preprintSays: 'It “makes no claims of priority”; it “was conducted independently of any knowledge about the proofs referred to in the announcement [Twe]” (an announcement by L. Alpöge of 7 December 2026); “The nature of the argument is very different from [Alp], even when specialized to Q” ([Alp]: Alpöge’s announcement of November 2026). “Our model is Stepanov’s method”, following “Bombieri’s simplification”; “The proof uses a tensor … in its place” (in place of a single determinant).' }),
+    ]),
+    notClaimed: Object.freeze([
+      'Catalan’s constant: the word “Catalan” does not occur in lean/docs/382.md or in the texts of the eight preprints of family 382 or the preprint of family 384 (text search). The repository’s claim about G is the irrationality claim of family 005 (preprint of 24 September 2026). Transcendence of G and independence of G from π are not claimed in the files read.',
+      'No statement about the de Bruijn–Newman constant Λ.',
+    ]),
+    notDone: Object.freeze([
+      'no Lean file of families 382 or 384 was built here; no Comparator run; no axiom listing',
+      'the proofs in the preprints were not read; only abstracts, introductions and the cited statements',
+      'the Comparator statement for Zagier’s dimension formula (ZagierMZV.lean) and the p-adic statements were not opened',
+    ]),
+    effectOnThisModule: 'None. Every Λ value in this module is graded as before; none uses family 382 or 384.',
+  }),
   heuristic: Object.freeze([
     'Equivalent strip height for 7/8: strip law c = 3.461 + 0.02836·ln T extrapolates to about 4.7e16 (≈ 1.6e4× PT); ≈ 1.6–2.1e11 core-hours at PT cost scaling',
     'Equivalent strip height for 11/12: ≈ 6.5–6.8e14 (≈ 220× PT; measured interpolation between the 100X and 1000X strip runs)',
@@ -243,6 +306,23 @@ export const OPENAI_MATH_INTEGRATION_ASSERTIONS = Object.freeze([
       && Object.values(C.values).filter((x) => x.label !== 'Raymond\'s stated value').every((x) => /CONDITIONAL|MEASURED/.test(x.grade))
       && C.refereeCorrections.length === 7 && C.routePNotNeeded.includes('MTY') && C.routePConditions.includes('G0-c'),
     why: 'Every Λ value is graded CONDITIONAL or MEASURED; the headline names the half-plane, G0, PT and the route-P ledger; the seven referee corrections are recorded; no QED.',
+  },
+  {
+    id: 'oai-december-2026-claims-are-claims',
+    holds: () => {
+      const D = C.december2026;
+      return D.noteDate === '2026-12-22'
+        && /^claimed in a model-produced preprint \(OpenAI, December 2026\)/.test(D.status) && /unrefereed; not checked by us$/.test(D.status)
+        && /^claimed in a model-produced preprint \(OpenAI, December 2026\)/.test(D.statusComparator) && /not built by us/.test(D.statusComparator)
+        && D.claims.length === 7 && D.claims.every((c) => (c.family === 382 || c.family === 384) && c.claim && c.preprint && /\.lean, lines? \d/.test(c.comparator))
+        && D.claims.filter((c) => c.family === 384).length === 1
+        && /not checked by us/.test(D.claims.find((c) => c.id === 'curve-period-exponent').limit)
+        && D.notClaimed.some((x) => /independence of G from π are not claimed/.test(x))
+        && D.notDone.some((x) => /no Lean file of families 382 or 384 was built/.test(x))
+        && /^None\./.test(D.effectOnThisModule)
+        && !/\b(proved|established|verified)\b/i.test(D.claims.map((c) => c.claim).join(' '));
+    },
+    why: 'The December 2026 families 382 and 384 are recorded as claims with the public file and line range of each Lean Comparator statement; nothing was built here; no Λ value depends on them; the curve-period statement carries its limit; nothing is recorded about G beyond family 005.',
   },
 ]);
 

@@ -11,8 +11,14 @@
  * open with the exact gap β − α.
  *
  * This is a METHOD, not a theorem. It proves no constant irrational; it makes the
- * obstruction to each one explicit and comparable. NO heavy imports.
+ * obstruction to each one explicit and comparable. NO heavy imports (the only
+ * import is program-status-current.js, which has none).
  */
+
+import {
+  OPENAI_DEC_2026_STATUS_COMPARATOR as DEC_STATUS,
+  OPENAI_DEC_2026_LINKS as DEC_LINKS,
+} from './program-status-current.js';
 
 export const IRRATIONALITY_PIPELINE = Object.freeze({
   id: 'irrationality-pipeline',
@@ -97,12 +103,12 @@ export const IRRATIONALITY_PIPELINE = Object.freeze({
 
   // Worked targets — what the pipeline outputs for each (grades honest).
   targets: [
-    { target: 'ζ(3)', enc: 'trivial χ, k=3', predDim: 2, verdict: 'PROVEN (Apéry): α=3.53>β=3' },
+    { target: 'ζ(3)', enc: 'trivial χ, k=3', predDim: 2, verdict: 'PROVEN (Apéry): α=3.53>β=3', statusNote: 'Status note (22 December 2026): transcendence of ζ(3) is ' + DEC_STATUS + ' (openai/math family 382). Irrationality is Apéry’s theorem and is unchanged.' },
     { target: 'ζ(2)', enc: 'trivial χ, k=2', predDim: 2, verdict: 'closed form (π²/6)' },
     { target: 'L(2,χ₋₃)', enc: 'χ₋₃, q=3, k=2', predDim: '≤3', verdict: 'PROVEN (CDT 2024): conductor-3 capacity clears' },
     { target: 'G = β(2)', enc: 'χ₄, q=4, k=2', predDim: 5, verdict: 'OPEN in refereed literature. The π-column is not forced (Zudilin 2003 gives forms in 1 and G alone) and the generator count 5 is not an obstruction; the known forms fail because decay 2.406 is below denominator growth of about 6.77. Claimed irrational in openai/math 005 (2026-10-06; Lean-formalized per the repository; not peer-reviewed)' },
     { target: 'β(4), β(6)', enc: 'χ₄, k=4,6', predDim: '≥5', verdict: 'OPEN: one-of-block (RZ 2003)' },
-    { target: 'ζ(5), ζ(7)', enc: 'trivial χ, k=5,7', predDim: '≥2', verdict: 'OPEN: odd block coupled' },
+    { target: 'ζ(5), ζ(7)', enc: 'trivial χ, k=5,7', predDim: '≥2', verdict: 'OPEN: odd block coupled', statusNote: 'Status note (22 December 2026): irrationality of every ζ(2n+1), n ≥ 1, is ' + DEC_STATUS + ' (openai/math family 382). The row stays OPEN here: no refereed proof, and this pipeline does not produce one.' },
   ],
 
   // Sun's Catalan-irrationality preprint (arXiv:2609.04176) — a live external claim.
@@ -179,6 +185,46 @@ export const IRRATIONALITY_PIPELINE = Object.freeze({
       + 'standing than Sun’s Catalan claim (where a wrong-sign B² was found). Unrelated to '
       + 'RH/Λ (zero-location) and to Raymond/Sun; cites Brown–Zudilin as background.',
     status: 'external, CREDIBLE-UNREFEREED — mechanism-verified, no flaw found; core Lemmas 3.1–3.2 not proof-checked; NOT a certified theorem; ζ(5) still officially open',
+    statusNote:
+      'Status note (22 December 2026), on A. Fauzan’s preprint “ζ(5) is irrational” (Zenodo 22826419): its conclusion '
+      + 'is also contained in a later claim by a different method, the algebraic independence of π, ζ(3), ζ(5), … '
+      + 'over the algebraic numbers, which is ' + DEC_STATUS + ' (openai/math family 382). That preprint cites '
+      + 'Fauzan’s preprint as one of two that “report proofs that ζ(5) is irrational” and gives no assessment of its '
+      + 'own. This project’s assessment of Fauzan’s preprint (credible, unrefereed, not a certified theorem) is '
+      + 'unchanged, and ζ(5) stays open in the refereed literature.',
+  },
+
+  // openai/math additions of 12 December 2026 (family 382; preprint editions of 11 December 2026). Claims only.
+  openaiDecember2026Case: {
+    heading: 'Status note (22 December 2026): external claims in openai/math family 382',
+    body:
+      'On 12 December 2026 the openai/math repository added family 382 (preprint editions of 11 December 2026), '
+      + 'written by an unnamed internal OpenAI model. The items below are the ones that bear on rows of this page. '
+      + 'Each was read from the public files linked beside it. Nothing here was built or checked by this project, '
+      + 'and no row of the table above changes its verdict.',
+    items: [
+      {
+        claim: 'π, ζ(3), ζ(5), ζ(7), … are algebraically independent over the algebraic numbers (preprint “Algebraic independence of odd zeta values”, Theorem 1.1).',
+        links: [['preprint', DEC_LINKS.oddZetaPreprint], ['HoffmanBasis.lean', DEC_LINKS.hoffmanBasisLean]],
+      },
+      {
+        claim: 'ζ(2n+1) is irrational for every n ≥ 1, and ζ(3) is transcendental over ℚ (consequences of the first item; separate Lean Comparator statements).',
+        links: [['RiemannZetaValues.lean', DEC_LINKS.zetaValuesLean], ['lean/docs/382.md', DEC_LINKS.docs382]],
+      },
+      {
+        claim: 'The multiple zeta values indexed by words in 2 and 3, the empty word included, form a basis of the algebra of multiple zeta values over ℚ and over the algebraic numbers (Hoffman basis); the dimension in weight w is the coefficient of t^w in 1/(1 − t² − t³).',
+        links: [['preprint', DEC_LINKS.oddZetaPreprint], ['HoffmanBasis.lean', DEC_LINKS.hoffmanBasisLean]],
+      },
+      {
+        claim: 'π and the logarithms of all primes are algebraically independent over the algebraic numbers; a complex four exponentials statement (preprint “Schanuel’s conjecture”, Corollary 1.3).',
+        links: [['preprint', DEC_LINKS.schanuelPreprint], ['ComplexLogarithms.lean', DEC_LINKS.complexLogarithmsLean], ['FourExponentials.lean', DEC_LINKS.fourExponentialsLean]],
+      },
+    ],
+    notClaimed:
+      'Catalan’s constant: the December family makes no statement about G. The repository’s claim about G remains the '
+      + 'irrationality claim of family 005 recorded above; transcendence of G and independence of G from π are not '
+      + 'claimed in the files read. The rows G = β(2) and β(4), β(6) are not affected.',
+    status: DEC_STATUS,
   },
 
   caveat:
@@ -193,6 +239,7 @@ export const IRRATIONALITY_PIPELINE = Object.freeze({
     'F. Calegari, V. Dimitrov, Y. Tang, The linear independence of 1, ζ(2), L(2,χ₋₃) (2024).',
     'D. Rivoal, W. Zudilin, Diophantine properties of numbers related to Catalan’s constant, Math. Ann. 326 (2003).',
     'openai/math, github.com/openai/math (released 2026-10-06), families 005 and 017 — claimed by an internal OpenAI model; Lean-formalized per the repository; not peer-reviewed.',
+    'openai/math, github.com/openai/math, family 382 (added 12 December 2026; preprints “Algebraic independence of odd zeta values” and “Schanuel’s conjecture”, editions of 11 December 2026): ' + DEC_STATUS + '.',
   ],
 });
 
@@ -243,6 +290,22 @@ export const IRRATIONALITY_PIPELINE_ASSERTIONS = Object.freeze([
     holds: () => /placement-A-specific/.test(IRRATIONALITY_PIPELINE.sunCase.body)
       && /POSITIVE/.test(IRRATIONALITY_PIPELINE.sunCase.body)
       && /0\.037/.test(IRRATIONALITY_PIPELINE.sunCase.body),
+  },
+  {
+    name: 'December 2026 openai/math claims: recorded as claims; ζ(5), ζ(7) row stays OPEN; Fauzan assessment unchanged; nothing new about G',
+    holds: () => {
+      const P = IRRATIONALITY_PIPELINE;
+      const row = P.targets.find((t) => t.target === 'ζ(5), ζ(7)');
+      const D = P.openaiDecember2026Case;
+      const claimed = /^claimed in a model-produced preprint \(OpenAI, December 2026\)/;
+      return /^OPEN/.test(row.verdict) && /stays OPEN here/.test(row.statusNote) && /unrefereed; not checked by us/.test(row.statusNote)
+        && /^PROVEN \(Apéry\)/.test(P.targets.find((t) => t.target === 'ζ(3)').verdict)
+        && claimed.test(D.status) && /unrefereed; not checked by us$/.test(D.status)
+        && D.items.length === 4 && D.items.every((it) => it.links.length > 0 && it.links.every(([, u]) => u.startsWith('https://github.com/openai/math/blob/main/')))
+        && /not\s+claimed/.test(D.notClaimed) && /no statement about G/.test(D.notClaimed)
+        && /CREDIBLE-UNREFEREED/.test(P.fauzanCase.status) && /stays open in the refereed literature/.test(P.fauzanCase.statusNote)
+        && /^OPEN in refereed literature/.test(P.targets.find((t) => t.target === 'G = β(2)').verdict);
+    },
   },
 ]);
 

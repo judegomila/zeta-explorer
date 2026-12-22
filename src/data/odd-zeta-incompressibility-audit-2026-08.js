@@ -1,8 +1,14 @@
 /**
  * @fileoverview Rigorous audit of the proposed Kolmogorov-complexity route to
  * odd-zeta irrationality, with computability-safe replacements and exact proof
- * targets. This module is deliberately self-contained and has no heavy imports.
+ * targets. This module has no heavy imports; its one import is
+ * program-status-current.js, which has none.
  */
+
+import {
+  OPENAI_DEC_2026_STATUS_COMPARATOR as DEC_STATUS,
+  OPENAI_DEC_2026_LINKS as DEC_LINKS,
+} from './program-status-current.js';
 
 export const ODD_ZETA_INCOMPRESSIBILITY_AUDIT = Object.freeze({
   id: 'odd-zeta-incompressibility-audit-2026-08-28',
@@ -362,6 +368,60 @@ export const ODD_ZETA_INCOMPRESSIBILITY_AUDIT = Object.freeze({
     'Use the exact four-ray n<=5 blocks as regression tests for a relative theorem, not for the closed common-capacity route.',
   ]),
 
+  // Status note of 2026-12-22. Third-party claims that address questions this
+  // module and the /odd-zeta page list as open. Recorded as claims; the audit
+  // above and the page's open-problem list are kept.
+  december2026Note: Object.freeze({
+    date: '2026-12-22',
+    label: 'Status note (22 December 2026)',
+    status: DEC_STATUS,
+    summary:
+      'On 12 December 2026 the public repository openai/math added family 382 (preprint editions of 11 December ' +
+      '2026), written by an unnamed internal OpenAI model. Its claims address the questions listed on this page as ' +
+      'open. The questions stay listed as open here: the claims are unrefereed, and this project built no Lean file ' +
+      'of that family and read no proof.',
+    items: Object.freeze([
+      Object.freeze({
+        question: 'Irrationality of individual values',
+        claim: 'ζ(2n+1) is irrational for every n ≥ 1; in particular ζ(5).',
+        links: Object.freeze([['RiemannZetaValues.lean', DEC_LINKS.zetaValuesLean], ['lean/docs/382.md', DEC_LINKS.docs382]]),
+      }),
+      Object.freeze({
+        question: 'Linear independence',
+        claim:
+          'π, ζ(3), ζ(5), ζ(7), … are algebraically independent over the algebraic numbers (preprint “Algebraic ' +
+          'independence of odd zeta values”, Theorem 1.1). This contains the linear independence over ℚ of 1, ζ(3), ' +
+          'ζ(5), … and the irrationality of ζ(2n+1)/π^(2n+1).',
+        links: Object.freeze([['preprint', DEC_LINKS.oddZetaPreprint], ['HoffmanBasis.lean', DEC_LINKS.hoffmanBasisLean]]),
+      }),
+      Object.freeze({
+        question: 'Transcendence',
+        claim: 'ζ(3) is transcendental over ℚ.',
+        links: Object.freeze([['RiemannZetaValues.lean', DEC_LINKS.zetaValuesLean]]),
+      }),
+      Object.freeze({
+        question: 'Multiple zeta values',
+        claim:
+          'The multiple zeta values indexed by words in 2 and 3, the empty word included, form a basis of the algebra ' +
+          'of multiple zeta values over ℚ and over the algebraic numbers (Hoffman basis).',
+        links: Object.freeze([['preprint', DEC_LINKS.oddZetaPreprint], ['HoffmanBasis.lean', DEC_LINKS.hoffmanBasisLean]]),
+      }),
+    ]),
+    measure:
+      'The bound μ(ζ(3)) ≤ 5.513891 (Rhin–Viola 2001) is the bound of that construction and is unchanged. The Lean ' +
+      'documentation of family 382 states that every irrational real element of a field F of curve periods has ' +
+      'irrationality exponent 2 (status: stated in the Lean documentation of a model-produced release, OpenAI, ' +
+      'December 2026; a Lean Comparator statement exists, statement file read, Lean proof not built by us; unrefereed; ' +
+      'not checked by us). Whether ζ(3) is an element of F as defined in the Lean file was not checked by us, ' +
+      'and the files read do not state a value of μ(ζ(3)) by name; no value of μ(ζ(3)) is recorded here from that ' +
+      'statement.',
+    measureLinks: Object.freeze([['lean/docs/382.md', DEC_LINKS.docs382], ['CurvePeriodApproximation.lean', DEC_LINKS.curvePeriodLean]]),
+    effectOnAudit:
+      'The audit on this page is unchanged. Ordinary prefix complexity cannot prove irrationality, whatever the ' +
+      'status of the claims; and the prime-power slot-majorization lemma for the Brown–Zudilin forms is still ' +
+      'missing. The claimed proof does not use that construction.',
+  }),
+
   references: Object.freeze([
     'F. Brown and W. Zudilin, On cellular rational approximations to zeta(5), arXiv:2210.03391v3 (2026 preprint).',
     'F. Brown, Mellin transforms, transfinite diameter and rational approximations of integrals, arXiv:2604.20741 (2026).',
@@ -465,6 +525,20 @@ export const ODD_ZETA_INCOMPRESSIBILITY_AUDIT_ASSERTIONS = Object.freeze([
     check: () => /only numerical/.test(
       ODD_ZETA_INCOMPRESSIBILITY_AUDIT.externalFrontier2026.higherRankDiagnostic
     ),
+  },
+  {
+    name: 'December 2026 claims are recorded as claims; audit verdict and the 5.51 bound are kept',
+    check: () => {
+      const N = ODD_ZETA_INCOMPRESSIBILITY_AUDIT.december2026Note;
+      return /^claimed in a model-produced preprint \(OpenAI, December 2026\)/.test(N.status)
+        && /unrefereed; not checked by us$/.test(N.status)
+        && /stay listed as open/.test(N.summary)
+        && N.items.length === 4
+        && N.items.every((it) => it.links.every(([, u]) => u.startsWith('https://github.com/openai/math/blob/main/')))
+        && /5\.513891/.test(N.measure) && /unchanged/.test(N.measure) && /not checked by us/.test(N.measure)
+        && /unchanged/.test(N.effectOnAudit)
+        && ODD_ZETA_INCOMPRESSIBILITY_AUDIT.status.startsWith('REFUTED');
+    },
   },
 ]);
 

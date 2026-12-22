@@ -4,6 +4,7 @@ import { InlineMath, BlockMath } from '../components/KaTeXMath.jsx';
 import FreshnessBanner from '../components/FreshnessBanner.jsx';
 import { EditorialHeader } from '../components/editorial/PostLayout.jsx';
 import { ED, alpha as TK_ALPHA } from '../styles/tokens.js';
+import { OPENAI_DEC_2026_STATUS_COMPARATOR, RH_SECOND_CLAIMED_ROUTE } from '../data/program-status-current.js';
 
 // Editorial (warm) re-theme: full-width shell, identical structure/data/timeline.
 // The 40+ per-person / per-era / per-result accent hexes below are KEPT literal
@@ -746,6 +747,13 @@ const TIMELINE = [
     title: 'Quasi-Riemann hypothesis claim (openai/math)',
     content: "The openai/math repository (released 2026-10-06) contains a manuscript by an internal OpenAI model claiming that zeta and every Dirichlet L-function have no zeros with real part greater than 7/8 (family 003), with a Lean proof formalized in the repository. This project re-built that Lean proof locally: it compiles using only the standard axioms and its statement matches the published challenge. The claim is not peer-reviewed. Combined with de Bruijn (1950) it gives Lambda <= 9/32, which does not improve Platt-Trudgian's 0.2; as a starting condition for decreasing-barrier chains it gives lower conditional values (src/data/openai-math-integration-2026-10-08.js). RH remains open.",
     math: '\\zeta(s) \\ne 0 \\ \\text{for } \\operatorname{Re}(s) > 7/8 \\quad \\text{(claimed; Lean-formalized; not peer-reviewed)}',
+  },
+  {
+    year: 2026,
+    era: 'recent',
+    title: 'December 2026 preprints in openai/math (status note, 22 December 2026)',
+    content: "On 12 December 2026 the openai/math repository added preprints (editions of 11 December 2026) written by an unnamed internal OpenAI model. Family 382 claims that pi, zeta(3), zeta(5), ... are algebraically independent over the algebraic numbers (so every odd zeta value from zeta(3) on would be irrational and zeta(3) transcendental), a Hoffman basis statement for multiple zeta values, and that pi and the logarithms of all primes are algebraically independent. Status of each: " + OPENAI_DEC_2026_STATUS_COMPARATOR + ". " + RH_SECOND_CLAIMED_ROUTE + " This project built none of the Lean files and read none of the proofs; its open-problem tables keep their rows, with a dated note beside each (src/data/openai-math-integration-2026-10-08.js, field december2026).",
+    math: '\\pi,\\ \\zeta(3),\\ \\zeta(5),\\ \\ldots \\ \\text{algebraically independent} \\quad \\text{(claimed; unrefereed; not checked here)}',
   },
 ];
 

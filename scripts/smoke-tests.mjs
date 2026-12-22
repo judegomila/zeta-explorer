@@ -297,6 +297,37 @@ async function main() {
       '3-residue lead log-density ' + dens + ' should sit in (0.9, 1.0)');
   });
 
+  // ── src/data/rh-landscape-dag.js: literal copies of the status constants ──
+  // The landscape module is import-free and carries literal copies of constants
+  // of program-status-current.js under `mirrored`, keyed by export name.
+  console.log('');
+  console.log('## rh-landscape-dag.js mirrors program-status-current.js');
+  const landscape = await server.ssrLoadModule('/src/data/rh-landscape-dag.js');
+  const programStatus = await server.ssrLoadModule('/src/data/program-status-current.js');
+  const mirrored = landscape.RH_LANDSCAPE_DAG.mirrored;
+
+  ok('landscape DAG mirrors five status constants', () => {
+    assert.deepEqual(Object.keys(mirrored).sort(), [
+      'LAMBDA_AFTER_FORMAL_PROOF', 'RH_FORMAL_PROOF_STATUS', 'RH_SECOND_CLAIMED_ROUTE',
+      'RH_SECOND_CLAIMED_ROUTE_SHORT', 'RH_SECOND_CLAIMED_ROUTE_STATUS',
+    ]);
+  });
+  for (const [name, literal] of Object.entries(mirrored)) {
+    ok('landscape DAG literal equals ' + name, () => {
+      assert.equal(literal, programStatus[name]);
+    });
+  }
+  ok('landscape DAG second-route source links equal OPENAI_DEC_2026_LINKS', () => {
+    const src = landscape.RH_LANDSCAPE_DAG.nodes.find((x) => x.id === 'rh-second-route-openai-2026').source;
+    const L = programStatus.OPENAI_DEC_2026_LINKS;
+    for (const k of ['erhPreprint', 'docs384', 'erhLean', 'heckeArtinLean', 'history']) {
+      assert.ok(src.includes(L[k]), 'missing link ' + k);
+    }
+  });
+  ok('landscape DAG assertions hold', () => {
+    for (const a of landscape.RH_LANDSCAPE_DAG_ASSERTIONS) assert.ok(a.holds(), a.id);
+  });
+
   console.log('');
   console.log('---');
   console.log('Passed : ' + passed);

@@ -8,7 +8,9 @@ import { STATUS, ED } from '../styles/tokens.js';
 /* The general RH dependency graph: equivalent formulations, partial results,
    records, analogues and standing walls, with citations. Column overview SVG
    (columns by node kind, status-colored boxes, typed edges; hover a box to
-   isolate its edges) plus filterable node cards. One interface node links to
+   isolate its edges) plus filterable node cards. Status colours, edge colours,
+   columns and sections are keyed by the legend of the data module; a statusKind,
+   edge type or kind added there needs an entry here (checked at module load). One interface node links to
    the project graph at /project-dag. Documentation only; nothing here promotes
    a bound. Import-light: reads only src/data/rh-landscape-dag.js. */
 
@@ -16,6 +18,8 @@ const { nodes: NODES, edges: EDGES, legend: LEGEND } = RH_LANDSCAPE_DAG;
 const BY_ID = Object.fromEntries(NODES.map((n) => [n.id, n]));
 
 const STATUS_COLOR = {
+  'formally-certified': STATUS.certified.fg,
+  'follows-from-certified': STATUS.rhequiv.fg,
   open: STATUS.open.fg,
   proven: STATUS.proved.fg,
   claimed: STATUS.candidate.fg,
@@ -35,17 +39,21 @@ const EDGE_COLOR = {
   analog: ED.inkFaint,
   closes: ED.series5,
   feeds: ED.brassDeco,
+  'formal-proof-of': STATUS.certified.fg,
+  claims: ED.series7,
 };
 
 const COLUMNS = [
   { id: 'results', label: 'partial results · records', kinds: ['partial-result', 'record', 'record-claim', 'conditional-result', 'evidence'] },
-  { id: 'programs', label: 'programs · analogues', kinds: ['program', 'analog', 'project-link'] },
+  { id: 'programs', label: 'proof · claim · programs · analogues', kinds: ['formal-proof', 'claimed-proof', 'program', 'analog', 'project-link'] },
   { id: 'statements', label: 'RH and related statements', kinds: ['target', 'equivalent-formulation', 'stronger-statement', 'generalization', 'consequence'] },
   { id: 'walls', label: 'walls', kinds: ['wall'] },
 ];
 
 const SECTIONS = [
   ['target', 'The target'],
+  ['formal-proof', 'Certified formal proof (no human referee report published)'],
+  ['claimed-proof', 'Claimed proofs (unrefereed)'],
   ['equivalent-formulation', 'Equivalent formulations'],
   ['stronger-statement', 'Stronger statements'],
   ['generalization', 'Generalizations'],
@@ -60,6 +68,14 @@ const SECTIONS = [
   ['project-link', 'Link to this project'],
   ['wall', 'Walls (standing obstructions)'],
 ];
+
+// Every statusKind and edge type of the legend has a colour; every kind has a column and a section.
+const UNMAPPED = [
+  ...Object.keys(LEGEND.statusKinds).filter((k) => !STATUS_COLOR[k]),
+  ...Object.keys(LEGEND.edgeTypes).filter((k) => !EDGE_COLOR[k]),
+  ...Object.keys(LEGEND.kinds).filter((k) => !COLUMNS.some((c) => c.kinds.includes(k)) || !SECTIONS.some(([s]) => s === k)),
+];
+if (UNMAPPED.length) console.error(`rh-landscape-dag page: legend entries without a rendering: ${UNMAPPED.join(', ')}`);
 
 const BOX_W = 196;
 const BOX_H = 22;

@@ -21446,6 +21446,9 @@ const DATA_MODULES = [
   // partial results, records, analogues, walls; every node cited). Import-free; asserts unique ids,
   // no dangling/duplicate edges, rh + project anchor ids exist, every node sourced, acyclic, honest
   // status (PT Λ≤0.2 accepted benchmark; project 0.1758354 unreviewed candidate). NO QED.
+  // Revision 2026-12-22: node for the Lean proof certified 21 November 2026 and node for the second
+  // claimed route (OpenAI, December 2026); derived status of the nodes RH implies is checked against
+  // the edges; literal copies of program-status-current.js constants are checked in smoke-tests.mjs.
   '/src/data/rh-landscape-dag.js',
   // project-attempts-dag (2026-09-28): detailed project attempts graph merged from three clusters
   // (Λ barrier lineage, twin ladder + bridge models, novel routes + Route I) with ALIAS dedupe;
